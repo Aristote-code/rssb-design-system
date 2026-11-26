@@ -6,6 +6,7 @@ import { ComponentPreview } from "@/components/docs/ComponentPreview";
 import { CellText, Chip, ChipList, DocTable } from "@/components/docs/DocTable";
 import { DocPage } from "@/components/docs/DocPage";
 import { Example } from "@/components/docs/Example";
+import { ExampleWidth, type ExampleWidthName } from "@/components/docs/ExampleWidth";
 import { InheritedProps } from "@/components/docs/InheritedProps";
 import { InstallSteps } from "@/components/docs/InstallSteps";
 import type { TocItem } from "@/components/docs/OnThisPage";
@@ -93,6 +94,8 @@ type ButtonExample = {
   id: string;
   title: string;
   Component: () => React.ReactNode;
+  /** The example's width in the preview (ExampleWidth); fit unless set. */
+  width?: ExampleWidthName;
   notes?: React.ReactNode | React.ReactNode[];
   a11y?: React.ReactNode;
 };
@@ -364,24 +367,28 @@ const examples: ButtonExample[] = [
     id: "claim-form-footer",
     title: "Claim form footer",
     Component: ClaimFormFooter,
+    width: "wide",
     notes: "Back, Save draft and Submit claim: one primary, the others quieter. Submit claim is the form's submit button and loads while the claim is sent (press it to try).",
   },
   {
     id: "payment-confirmation",
     title: "Contribution payment",
     Component: PaymentConfirmation,
+    width: "form",
     notes: "The pay button names the amount, loads while the payment runs and the result is announced. Change amount is the neutral way back.",
   },
   {
     id: "delete-dependant-dialog",
     title: "Delete dependant dialog",
     Component: DeleteDependantDialog,
+    width: "form",
     notes: "The content of the confirmation dialog: a title that asks the question, what will be lost, then Cancel and the solid red confirm button that repeats the verb.",
   },
   {
     id: "table-row-actions",
     title: "Table row actions",
     Component: TableRowActions,
+    width: "full",
     notes: "Actions that repeat on every row are ghost and sm. Less common ones go in a More menu. The table scrolls sideways on a narrow screen.",
     a11y: "Each button is described by its row's period (aria-describedby), and the More button's aria-label names the row, so a screen reader says which payment the action is for.",
   },
@@ -389,12 +396,14 @@ const examples: ButtonExample[] = [
     id: "empty-state",
     title: "Empty state",
     Component: EmptyState,
+    width: "form",
     notes: "An empty list says what belongs there and offers the one action that fills it, as a primary button.",
   },
   {
     id: "toolbar",
     title: "Toolbar with icon-only buttons",
     Component: Toolbar,
+    width: "full",
     notes: "Search, filter and export as outline icon-only buttons beside the page's primary action. Every control in the row is md.",
     a11y: "Each icon-only button has an aria-label that names the action and what it acts on: Search employees, Filter employees, Export employee list.",
   },
@@ -402,6 +411,7 @@ const examples: ButtonExample[] = [
     id: "sign-in",
     title: "Sign in with national ID",
     Component: SignIn,
+    width: "form",
     notes: "A full-width primary button under the field it submits (w-full in className is layout). Press it with an empty field to see the error, then with 16 digits to see it load.",
   },
   {
@@ -653,7 +663,9 @@ export default function ButtonPage() {
 
       <div className="mt-24">
         <ComponentPreview code={source("hero")} label="Button">
-          <Hero />
+          <ExampleWidth id="hero">
+            <Hero />
+          </ExampleWidth>
         </ComponentPreview>
       </div>
 
@@ -705,15 +717,17 @@ export default function ButtonPage() {
         is the complete file that draws it.
       </P>
 
-      {examples.map(({ id, title, Component, notes, a11y }) => (
+      {examples.map(({ id, title, Component, width, notes, a11y }) => (
         <Example key={id} id={id} title={title} notes={notes} a11y={a11y} code={source(id)} label={title}>
-          {id === "primary-loading" ? (
-            <SaveCounter>
+          <ExampleWidth id={id} width={width}>
+            {id === "primary-loading" ? (
+              <SaveCounter>
+                <Component />
+              </SaveCounter>
+            ) : (
               <Component />
-            </SaveCounter>
-          ) : (
-            <Component />
-          )}
+            )}
+          </ExampleWidth>
         </Example>
       ))}
 

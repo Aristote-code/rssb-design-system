@@ -126,6 +126,37 @@
   .docs-preview-min {
     min-height: var(--size-docs-preview-min);
   }
+  /* Example widths (components/docs/ExampleWidth.tsx): every example is a block centred in its
+     preview frame, at a width measured on AlignUI and Untitled (docs/_review/t15/measurements.md).
+     Below its cap the block fills the frame; text inside stays left-aligned. */
+  :root {
+    --size-docs-example-field: 320px;
+    --size-docs-example-form: 400px;
+    --size-docs-example-wide: 768px;
+  }
+  .docs-example {
+    min-width: 0;
+    max-width: 100%;
+    margin-inline: auto;
+  }
+  .docs-example[data-example-width="fit"] {
+    width: fit-content;
+  }
+  .docs-example[data-example-width="field"],
+  .docs-example[data-example-width="form"],
+  .docs-example[data-example-width="wide"],
+  .docs-example[data-example-width="full"] {
+    width: 100%;
+  }
+  .docs-example[data-example-width="field"] {
+    max-width: var(--size-docs-example-field);
+  }
+  .docs-example[data-example-width="form"] {
+    max-width: var(--size-docs-example-form);
+  }
+  .docs-example[data-example-width="wide"] {
+    max-width: var(--size-docs-example-wide);
+  }
   @media (min-width: 1024px) {
     .docs-sidebar {
       display: block;

@@ -1,9 +1,9 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import type { Metadata } from "next";
-import type { ReactNode } from "react";
 import { ComponentDocPage, loadSpec, type ComponentExample } from "@/components/docs/ComponentDocPage";
 import { CellText, Chip, DocTable } from "@/components/docs/DocTable";
+import { ExampleWidth } from "@/components/docs/ExampleWidth";
 import { Code } from "@/components/docs/Typography";
 import { AccidentAtWork } from "./_examples/accident-claim";
 import { HomeAddress } from "./_examples/address-details";
@@ -89,18 +89,6 @@ export function WhatHappened({ onSave }: { onSave: (text: string) => void }) {
   );
 }`;
 
-/* Preview frames: half the column for one field, the full column for wide forms. */
-const half = (id: string, node: ReactNode) => (
-  <div className="grid w-full sm:grid-cols-2" data-example={id}>
-    <div className="min-w-0">{node}</div>
-  </div>
-);
-const wide = (id: string, node: ReactNode) => (
-  <div className="w-full" data-example={id}>
-    {node}
-  </div>
-);
-
 /* Messages for over-limit and empty answers: one row each. */
 const MESSAGES: { field: string; good: string; avoid: string }[] = [
   { field: "Reason for your appeal, too long", good: "Reason for your appeal must be 1,000 characters or less", avoid: "Too many characters" },
@@ -164,7 +152,7 @@ export default function TextareaPage() {
       ],
       a11y: '"(Optional)" is read as part of the label: "Anything else you want to tell us (Optional)".',
       code: source("optional"),
-      render: half("optional", <AnythingElse />),
+      render: <ExampleWidth id="optional" width="form"><AnythingElse /></ExampleWidth>,
     },
     {
       id: "required",
@@ -172,7 +160,7 @@ export default function TextareaPage() {
       notes: ["required shows no mark and sets required and aria-required on the textarea. No asterisk, no red dot."],
       a11y: 'Screen readers announce "required" from the attribute: "Reason for your appeal, required".',
       code: source("required"),
-      render: half("required", <AppealReason />),
+      render: <ExampleWidth id="required" width="form"><AppealReason /></ExampleWidth>,
     },
     {
       id: "with-hint",
@@ -181,7 +169,7 @@ export default function TextareaPage() {
         "One short sentence under the box, 4 below it, at the start of the line: what to write and what to leave out. Free text is hard to start, so a hint that names the parts of a good answer (what, where, how) is worth more here than on a one-line field. Prefer it to a placeholder, which disappears as soon as someone types.",
       ],
       code: source("hint"),
-      render: half("with-hint", <WhatHappened />),
+      render: <ExampleWidth id="with-hint" width="form"><WhatHappened /></ExampleWidth>,
     },
     {
       id: "with-error",
@@ -193,14 +181,14 @@ export default function TextareaPage() {
       a11y: 'The textarea gets aria-invalid, and aria-describedby names the error, read as "Error: Enter the reason for your appeal" when the field gets focus.',
       code: source("with-error"),
       render: (
-        <div className="grid w-full gap-24" data-example="with-error">
-          <div className="grid sm:grid-cols-2">
-            <div className="min-w-0">
+        <ExampleWidth id="with-error" width="full">
+          <div className="grid gap-24">
+            <ExampleWidth id="with-error-field" width="form">
               <AppealReasonMissing />
-            </div>
+            </ExampleWidth>
+            <Messages />
           </div>
-          <Messages />
-        </div>
+        </ExampleWidth>
       ),
     },
     {
@@ -211,7 +199,7 @@ export default function TextareaPage() {
       ],
       a11y: "aria-describedby names the error while it shows, else the hint: one message, read when the field gets focus.",
       code: source("hint-and-error"),
-      render: half("hint-and-error", <WhatHappenedTooShort />),
+      render: <ExampleWidth id="hint-and-error" width="form"><WhatHappenedTooShort /></ExampleWidth>,
     },
     /* ---- Character limit ---- */
     {
@@ -223,7 +211,7 @@ export default function TextareaPage() {
       ],
       a11y: 'The count is in aria-describedby after the hint or error, in words for screen readers ("You have 411 characters remaining"), so it is read when the field gets focus. While people type, a polite status repeats it once they pause for a second, never on every key.',
       code: source("character-limit"),
-      render: half("character-limit", <MessageToRssb />),
+      render: <ExampleWidth id="character-limit" width="form"><MessageToRssb /></ExampleWidth>,
     },
     {
       id: "over-the-limit",
@@ -234,7 +222,7 @@ export default function TextareaPage() {
       ],
       a11y: "Over the limit the textarea gets aria-invalid, and the count in its description says the overrun in words: colour is never the only cue.",
       code: source("over-limit"),
-      render: half("over-the-limit", <ContributionQuery />),
+      render: <ExampleWidth id="over-the-limit" width="form"><ContributionQuery /></ExampleWidth>,
     },
     {
       id: "count-threshold",
@@ -245,7 +233,7 @@ export default function TextareaPage() {
       ],
       a11y: "Below the threshold the count is hidden from everyone and not announced; the hint carries the limit.",
       code: source("count-threshold"),
-      render: half("count-threshold", <DependantDetails />),
+      render: <ExampleWidth id="count-threshold" width="form"><DependantDetails /></ExampleWidth>,
     },
 
     /* ---- Height ---- */
@@ -257,7 +245,7 @@ export default function TextareaPage() {
         "There is no size prop: the text is the md field type (content-regular 16/24) and the first line sits where an md Input's value sits. One row is 40 tall, the md Input and Button height; for a one-line answer use Input.",
       ],
       code: source("rows"),
-      render: half("rows", <ShortAndLongAnswers />),
+      render: <ExampleWidth id="rows" width="form"><ShortAndLongAnswers /></ExampleWidth>,
     },
     {
       id: "resize",
@@ -266,7 +254,7 @@ export default function TextareaPage() {
         "Without maxRows the box has a resize handle in its bottom corner: drag it down to see more of a long answer. It resizes up and down only, never sideways, and never smaller than rows lines. The text scrolls inside the box when it is longer.",
       ],
       code: source("resize"),
-      render: half("resize", <WitnessStatement />),
+      render: <ExampleWidth id="resize" width="form"><WitnessStatement /></ExampleWidth>,
     },
     {
       id: "auto-grow",
@@ -276,7 +264,7 @@ export default function TextareaPage() {
       ],
       a11y: "The page does not jump while the box grows: the caret stays where it was. Enter adds a line; it never submits the form.",
       code: source("auto-grow"),
-      render: half("auto-grow", <HowItHappened />),
+      render: <ExampleWidth id="auto-grow" width="form"><HowItHappened /></ExampleWidth>,
     },
 
     /* ---- Read-only and disabled ---- */
@@ -287,7 +275,7 @@ export default function TextareaPage() {
         'Shown and sent with the form, but not editable: no fill, a light edge, the text at full contrast, still focusable and scrollable. A read-only answer is not something the person gives now, so the label shows no "(Optional)". Say in the hint how to change it.',
       ],
       code: source("read-only"),
-      render: half("read-only", <SubmittedReason />),
+      render: <ExampleWidth id="read-only" width="form"><SubmittedReason /></ExampleWidth>,
     },
     {
       id: "disabled",
@@ -296,7 +284,7 @@ export default function TextareaPage() {
         "Only for a field that does not apply yet, with the reason in the hint. The label and hint keep their colours; the box turns bg-subtle, loses its resize handle, and cannot be focused or sent. Often it is better to show the field only when it applies.",
       ],
       code: source("disabled"),
-      render: half("disabled", <OtherReason />),
+      render: <ExampleWidth id="disabled" width="form"><OtherReason /></ExampleWidth>,
     },
     {
       id: "states",
@@ -308,9 +296,9 @@ export default function TextareaPage() {
       )),
       code: source("states"),
       render: (
-        <div className="w-full" data-example="states">
+        <ExampleWidth id="states" width="wide">
           <TextareaStates />
-        </div>
+        </ExampleWidth>
       ),
     },
 
@@ -322,7 +310,7 @@ export default function TextareaPage() {
         'Pick a language. "(Optional)", the hidden "Error:", the count and its words come from one FieldTextProvider; they are functions of the count, so each language writes its own numbers and picks its own plural. Labels and hints are the form\'s own strings. All of them come from the product\'s translation files; set lang on the content.',
       ],
       code: source("translated"),
-      render: half("translated", <AppealInThreeLanguages />),
+      render: <ExampleWidth id="translated" width="form"><AppealInThreeLanguages /></ExampleWidth>,
     },
     {
       id: "long-labels",
@@ -332,9 +320,9 @@ export default function TextareaPage() {
       ],
       code: source("long-labels"),
       render: (
-        <div className="w-full max-w-measure-narrow" data-example="long-labels">
+        <ExampleWidth id="long-labels" width="form">
           <AccidentDescriptionInFrench />
-        </div>
+        </ExampleWidth>
       ),
     },
 
@@ -348,7 +336,7 @@ export default function TextareaPage() {
       ],
       a11y: "The error is not a live region: it is read with the field when focus lands on it. The status line beside the button announces the save.",
       code: source("accident-claim"),
-      render: half("accident-at-work", <AccidentAtWork />),
+      render: <ExampleWidth id="accident-at-work" width="form"><AccidentAtWork /></ExampleWidth>,
     },
     {
       id: "appeal",
@@ -357,7 +345,7 @@ export default function TextareaPage() {
         "The appeal as it looks after Send appeal with a reason that is too long: every word is still there, the count is red, screen readers hear how many characters to remove (51), and the error under the box says the limit. The decision being appealed is shown as text above the field, not as a read-only field.",
       ],
       code: source("appeal-reason"),
-      render: half("appeal", <AppealAgainstDecision />),
+      render: <ExampleWidth id="appeal" width="form"><AppealAgainstDecision /></ExampleWidth>,
     },
     {
       id: "support-message",
@@ -366,7 +354,7 @@ export default function TextareaPage() {
         "A subject and a message. The hint says the limit and warns people not to share their PIN or password; the count appears only from 640 of 800 characters. The box grows from 6 to 14 lines.",
       ],
       code: source("support-message"),
-      render: half("support-message", <ContactSupport />),
+      render: <ExampleWidth id="support-message" width="form"><ContactSupport /></ExampleWidth>,
     },
     {
       id: "record-notes",
@@ -375,7 +363,7 @@ export default function TextareaPage() {
         "A staff tool on a desktop screen: earlier notes as text, then a New note field that starts at 3 lines and grows to 10. The hint says what a note is for and what it must not hold; the count shows only in the last tenth of the 1,000-character limit.",
       ],
       code: source("employee-note"),
-      render: wide("record-notes", <RecordNotes />),
+      render: <ExampleWidth id="record-notes" width="wide"><RecordNotes /></ExampleWidth>,
     },
     {
       id: "address-details",
@@ -384,7 +372,7 @@ export default function TextareaPage() {
         "Many members have no street name or house number. District, sector, cell and village say the area; a Textarea lets them say how to find the house in their own words. All of it is one question, so it sits in a Fieldset under one legend.",
       ],
       code: source("address-details"),
-      render: wide("address-details", <HomeAddress />),
+      render: <ExampleWidth id="address-details" width="wide"><HomeAddress /></ExampleWidth>,
     },
     {
       id: "facility-complaint",
@@ -393,7 +381,7 @@ export default function TextareaPage() {
         "Press Send complaint with the form empty: both required fields show their errors and focus moves to the first. The complaint has a 2,000-character limit with the count from three quarters of it; what people would like to happen is optional and grows from 2 lines.",
       ],
       code: source("facility-complaint"),
-      render: half("facility-complaint", <HealthFacilityComplaint />),
+      render: <ExampleWidth id="facility-complaint" width="form"><HealthFacilityComplaint /></ExampleWidth>,
     },
   ];
 
@@ -402,7 +390,7 @@ export default function TextareaPage() {
       id="textarea"
       hero={{
         code: source("hero"),
-        render: half("hero", <HeroAppealReason />),
+        render: <ExampleWidth id="hero" width="form"><HeroAppealReason /></ExampleWidth>,
       }}
       usage={{
         path: "/app/claims/accident/what-happened.tsx",

@@ -1,9 +1,9 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import type { Metadata } from "next";
-import type { ReactNode } from "react";
 import { ComponentDocPage, type ComponentExample } from "@/components/docs/ComponentDocPage";
 import { CellText, Chip, DocTable } from "@/components/docs/DocTable";
+import { ExampleWidth } from "@/components/docs/ExampleWidth";
 import { Code } from "@/components/docs/Typography";
 import { AutoCheck } from "./_examples/auto-check";
 import { ChangeNumber } from "./_examples/change-number";
@@ -41,24 +41,6 @@ function source(file: string) {
     .replace(/@\/registry\/ui\//g, "@/components/ui/")
     .trimEnd();
 }
-
-/* Preview frames: half the column for one field, the full column for a scenario with a card, a
-   phone-width frame for the mobile layout. */
-const half = (id: string, node: ReactNode) => (
-  <div className="grid w-full sm:grid-cols-2" data-example={id}>
-    <div className="min-w-0">{node}</div>
-  </div>
-);
-const full = (id: string, node: ReactNode) => (
-  <div className="w-full" data-example={id}>
-    {node}
-  </div>
-);
-const phone = (id: string, node: ReactNode) => (
-  <div className="w-full" data-example={id}>
-    <div className="mx-auto w-full max-w-measure-narrow rounded-xl border border-default bg-page p-16">{node}</div>
-  </div>
-);
 
 const usageCode = `"use client";
 import * as React from "react";
@@ -178,7 +160,7 @@ export default function OtpInputPage() {
       ],
       a11y: 'The cells are drawn over one real input. A screen reader hears one field: "Verification code, edit text, Enter the 6-digit code we sent to the number ending 4512".',
       code: source("empty"),
-      render: half("empty", <EmptyCode />),
+      render: <ExampleWidth id="empty" width="fit"><EmptyCode /></ExampleWidth>,
     },
     {
       id: "typing",
@@ -188,11 +170,12 @@ export default function OtpInputPage() {
         "The picture draws the focus look statically; press in the field to type.",
       ],
       code: source("typing"),
-      render: half(
-        "typing",
-        <div data-force-otp="focus">
-          <TypingCode />
-        </div>,
+      render: (
+        <ExampleWidth id="typing">
+          <div data-force-otp="focus">
+            <TypingCode />
+          </div>
+        </ExampleWidth>
       ),
     },
     {
@@ -200,7 +183,7 @@ export default function OtpInputPage() {
       title: "Filled",
       notes: ["Every cell holds a digit. When the last digit arrives, onComplete runs once: that is where the check starts (see Checked as the last digit arrives). There is no success colour: what happens next shows the code was right."],
       code: source("filled"),
-      render: half("filled", <FilledCode />),
+      render: <ExampleWidth id="filled" width="fit"><FilledCode /></ExampleWidth>,
     },
     {
       id: "verifying",
@@ -210,7 +193,7 @@ export default function OtpInputPage() {
       ],
       a11y: '"Checking the code" is announced in a polite status when the check starts. The Button sets aria-busy; neither is disabled.',
       code: source("verifying"),
-      render: half("verifying", <CheckingCode />),
+      render: <ExampleWidth id="verifying" width="fit"><CheckingCode /></ExampleWidth>,
     },
     {
       id: "wrong-code",
@@ -220,7 +203,7 @@ export default function OtpInputPage() {
       ],
       a11y: 'The input gets aria-invalid and aria-describedby names the error: "Error: The code is not correct. Check the SMS and try again". An error that arrives after a check, while focus is in the field, is also announced, since a changed description is not read on its own.',
       code: source("wrong-code"),
-      render: half("wrong-code", <WrongCode />),
+      render: <ExampleWidth id="wrong-code" width="fit"><WrongCode /></ExampleWidth>,
     },
     {
       id: "expired",
@@ -231,14 +214,14 @@ export default function OtpInputPage() {
       code: source("expired"),
       // The messages a code field shows, after the last error state.
       render: (
-        <div className="grid w-full gap-24" data-example="expired">
-          <div className="grid sm:grid-cols-2">
-            <div className="min-w-0">
+        <ExampleWidth id="expired" width="full">
+          <div className="grid gap-24">
+            <ExampleWidth id="expired-code">
               <ExpiredCode />
-            </div>
+            </ExampleWidth>
+            <ErrorWords />
           </div>
-          <ErrorWords />
-        </div>
+        </ExampleWidth>
       ),
     },
     {
@@ -248,7 +231,7 @@ export default function OtpInputPage() {
         "Only when no code can be typed now, such as after too many wrong codes. The hint says why and when to try again; the cells turn bg-subtle with faded edges, and the field cannot be focused or sent. Leave out the resend part while it is locked.",
       ],
       code: source("disabled"),
-      render: half("disabled", <TooManyTries />),
+      render: <ExampleWidth id="disabled" width="fit"><TooManyTries /></ExampleWidth>,
     },
 
     /* ---- Lengths ---- */
@@ -257,7 +240,7 @@ export default function OtpInputPage() {
       title: "4-digit code",
       notes: ["length sets the number of cells: 4, 5, 6 (the default) or 8. 4 and 5 stay one group. Say the length in the hint, and use the length the service sends."],
       code: source("four-digits"),
-      render: half("four-digits", <FourDigitCode />),
+      render: <ExampleWidth id="four-digits" width="fit"><FourDigitCode /></ExampleWidth>,
     },
     {
       id: "recovery-code",
@@ -266,7 +249,7 @@ export default function OtpInputPage() {
         'charset alphanumeric takes letters and digits and brings the full keyboard; 8 characters are drawn 4 + 4. Here a two-step recovery code at md, for a desktop screen. There is no dash between the groups: it would be read and copied.',
       ],
       code: source("recovery-code"),
-      render: half("recovery-code", <RecoveryCode />),
+      render: <ExampleWidth id="recovery-code" width="fit"><RecoveryCode /></ExampleWidth>,
     },
 
     /* ---- Sizes ---- */
@@ -278,7 +261,7 @@ export default function OtpInputPage() {
         "Six lg cells take 336 wide. On a narrower screen the cells shrink evenly, never below 40, and the row never wraps.",
       ],
       code: source("sizes"),
-      render: full("sizes", <CodeSizes />),
+      render: <ExampleWidth id="sizes" width="fit"><CodeSizes /></ExampleWidth>,
     },
 
     /* ---- Slots ---- */
@@ -290,7 +273,7 @@ export default function OtpInputPage() {
       ],
       a11y: "The link is outside the hint's text, so the field's description stays the hint alone; Tab reaches the link before the field.",
       code: source("change-number"),
-      render: half("change-number", <ChangeNumber />),
+      render: <ExampleWidth id="change-number" width="fit"><ChangeNumber /></ExampleWidth>,
     },
     {
       id: "resend",
@@ -300,7 +283,7 @@ export default function OtpInputPage() {
       ],
       a11y: 'The countdown updates every second on screen, but a polite status speaks only at 1 minute, at 30 seconds and at the end ("You can ask for a new code now"), never every second. After a new code is sent, "We sent you a new code" is announced and focus moves to the empty field.',
       code: source("resend"),
-      render: half("resend", <ResendCode />),
+      render: <ExampleWidth id="resend" width="fit"><ResendCode /></ExampleWidth>,
     },
     {
       id: "hidden-label",
@@ -309,7 +292,7 @@ export default function OtpInputPage() {
         "hideLabel keeps the label for screen readers only, for a screen whose heading right above already says what the code is. The hint stays visible. Everywhere else the label shows.",
       ],
       code: source("hidden-label"),
-      render: half("hidden-label", <CodeUnderHeading />),
+      render: <ExampleWidth id="hidden-label" width="fit"><CodeUnderHeading /></ExampleWidth>,
     },
 
     /* ---- Behaviour ---- */
@@ -321,7 +304,7 @@ export default function OtpInputPage() {
         "The Verify code button stays: for someone who wants to look before sending, after an error, and when an incomplete code is sent, which shows \"Enter all 6 digits of the code\".",
       ],
       code: source("auto-check"),
-      render: half("auto-check", <AutoCheck />),
+      render: <ExampleWidth id="auto-check" width="fit"><AutoCheck /></ExampleWidth>,
     },
     {
       id: "paste-and-autofill",
@@ -331,7 +314,7 @@ export default function OtpInputPage() {
       ],
       a11y: "One input is what makes paste, SMS autofill and password managers work; a row of six inputs breaks all three. The number keyboard comes from inputMode numeric with type text: never type number, which drops a leading 0.",
       code: source("paste"),
-      render: half("paste-and-autofill", <PasteCode />),
+      render: <ExampleWidth id="paste-and-autofill" width="fit"><PasteCode /></ExampleWidth>,
     },
     {
       id: "translated",
@@ -340,7 +323,7 @@ export default function OtpInputPage() {
         'The label, hint and errors are the product\'s own strings. The countdown, Send a new code, the announcements and the hidden "Error:" come from the one FieldTextProvider that translates every form control, from the translation files. Long hints wrap; the cells keep their size.',
       ],
       code: source("translated"),
-      render: half("translated", <CodeInFrench />),
+      render: <ExampleWidth id="translated" width="fit"><CodeInFrench /></ExampleWidth>,
     },
 
     /* ---- RSSB scenarios ---- */
@@ -351,7 +334,7 @@ export default function OtpInputPage() {
         "A member signs in with a code sent to the phone on their RSSB account: the number shows only its last 4 digits, Change number goes back, and the wait for a new code is 45 seconds. 246810 signs in here.",
       ],
       code: source("sign-in"),
-      render: half("sign-in", <SignInWithPhone />),
+      render: <ExampleWidth id="sign-in" width="fit"><SignInWithPhone /></ExampleWidth>,
     },
     {
       id: "confirm-payment",
@@ -360,7 +343,7 @@ export default function OtpInputPage() {
         "A payment is confirmed with a code. The amount and the account are shown above the field and repeated in the hint, so the person knows what the code approves. The label names the code (Payment code) and the button repeats the action (Confirm payment).",
       ],
       code: source("confirm-payment"),
-      render: full("confirm-payment", <ConfirmPayment />),
+      render: <ExampleWidth id="confirm-payment" width="form"><ConfirmPayment /></ExampleWidth>,
     },
     {
       id: "verify-new-phone",
@@ -369,7 +352,7 @@ export default function OtpInputPage() {
         "Two steps. Enter a number and press Send code; the code field opens with focus and the hint shows the number as it was typed. Change number goes back to the number, with focus in it. 246810 confirms the number here.",
       ],
       code: source("verify-new-phone"),
-      render: half("verify-new-phone", <VerifyNewPhone />),
+      render: <ExampleWidth id="verify-new-phone" width="fit"><VerifyNewPhone /></ExampleWidth>,
     },
     {
       id: "reset-password",
@@ -378,7 +361,7 @@ export default function OtpInputPage() {
         "The code proves the phone is the member's; once it is accepted, the new password field opens with focus. The code step's button says Continue, as there is one more step. 246810 is accepted here.",
       ],
       code: source("reset-password"),
-      render: half("reset-password", <ResetPassword />),
+      render: <ExampleWidth id="reset-password" width="fit"><ResetPassword /></ExampleWidth>,
     },
     {
       id: "employer-two-step",
@@ -387,7 +370,7 @@ export default function OtpInputPage() {
         "An employer administrator on a desktop: md cells beside an md button. The hintAction switches to an 8-character recovery code when the phone is not at hand, and back. 246810, or the recovery code 7KQ2M9XA, signs in here.",
       ],
       code: source("employer-two-step"),
-      render: full("employer-two-step", <EmployerTwoStep />),
+      render: <ExampleWidth id="employer-two-step" width="form"><EmployerTwoStep /></ExampleWidth>,
     },
     {
       id: "mobile-layout",
@@ -396,7 +379,14 @@ export default function OtpInputPage() {
         "Drawn 400 wide, about a phone's width. lg cells (48) and an lg button across the width, the main action of the screen. The hint wraps; six cells and their gaps take 336 and fit a 360 phone with 12 margins.",
       ],
       code: source("mobile"),
-      render: phone("mobile-layout", <PensionStatementOnPhone />),
+      // A phone's screen: the example inside a frame with the page fill, 400 wide.
+      render: (
+        <ExampleWidth id="mobile-layout" width="form">
+          <div className="rounded-xl border border-default bg-page p-16">
+            <PensionStatementOnPhone />
+          </div>
+        </ExampleWidth>
+      ),
     },
     {
       id: "ussd",
@@ -405,7 +395,7 @@ export default function OtpInputPage() {
         "For members without a smartphone or mobile data, the code can come from a USSD menu. The hint gives the code to dial in caption-bold, never colour alone.",
       ],
       code: source("ussd"),
-      render: half("ussd", <CodeByUssd />),
+      render: <ExampleWidth id="ussd" width="fit"><CodeByUssd /></ExampleWidth>,
     },
   ];
 
@@ -414,7 +404,7 @@ export default function OtpInputPage() {
       id="otp-input"
       hero={{
         code: source("hero"),
-        render: half("hero", <VerificationCode />),
+        render: <ExampleWidth id="hero" width="fit"><VerificationCode /></ExampleWidth>,
       }}
       usage={{
         path: "/app/sign-in/code.tsx",

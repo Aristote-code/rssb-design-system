@@ -3,6 +3,7 @@ import path from "node:path";
 import type { Metadata } from "next";
 import { ComponentDocPage } from "@/components/docs/ComponentDocPage";
 import { CellText, Chip, DocTable } from "@/components/docs/DocTable";
+import { ExampleWidth } from "@/components/docs/ExampleWidth";
 import { SizeSpecTable } from "@/components/docs/SizeSpecTable";
 import { Code } from "@/components/docs/Typography";
 import { VariantMatrix } from "@/components/docs/VariantMatrix";
@@ -183,7 +184,7 @@ export default function SwitchPage() {
   return (
     <ComponentDocPage
       id="switch"
-      hero={{ code: exampleCode("HeroExample"), render: <HeroExample /> }}
+      hero={{ code: exampleCode("HeroExample"), render: <ExampleWidth id="hero" width="fit"><HeroExample /></ExampleWidth> }}
       usage={{
         path: "/app/settings/sms-reminders.tsx",
         code: usageCode,
@@ -215,14 +216,14 @@ export default function SwitchPage() {
           title: "Off (default)",
           notes: "A switch starts off: an empty track with a border-strong edge, the thumb at the start.",
           code: exampleCode("OffExample"),
-          render: <OffExample />,
+          render: <ExampleWidth id="off" width="fit"><OffExample /></ExampleWidth>,
         },
         {
           id: "on",
           title: "On",
           notes: "On fills the track with bg-primary, moves the thumb to the end and draws a tick in it.",
           code: exampleCode("OnExample"),
-          render: <OnExample />,
+          render: <ExampleWidth id="on" width="fit"><OnExample /></ExampleWidth>,
         },
         {
           id: "size-md",
@@ -233,7 +234,7 @@ export default function SwitchPage() {
             </>
           ),
           code: exampleCode("MediumExample"),
-          render: <MediumExample />,
+          render: <ExampleWidth id="size-md" width="fit"><MediumExample /></ExampleWidth>,
         },
         {
           id: "size-sm",
@@ -244,7 +245,7 @@ export default function SwitchPage() {
             </>
           ),
           code: exampleCode("SmallExample"),
-          render: <SmallExample />,
+          render: <ExampleWidth id="size-sm" width="fit"><SmallExample /></ExampleWidth>,
         },
         {
           id: "sizes",
@@ -252,27 +253,29 @@ export default function SwitchPage() {
           notes: "Both sizes off and on. Each row is at least 40 tall, so the whole row is the target.",
           code: sizesCode,
           render: (
-            <div className="grid w-full gap-24">
-              <VariantMatrix
-                caption="Switch off and on by size"
-                rowHeader="State"
-                rows={[
-                  { id: "off", label: "off" },
-                  { id: "on", label: "on" },
-                ]}
-                columns={SIZES}
-                cell={(state, size) => <Switch size={size as SwitchSize} label="Statements" defaultChecked={state === "on"} />}
-              />
-              <SizeSpecTable
-                component="rssb-switch"
-                caption="Switch track size"
-                sizes={SIZES}
-                rows={[
-                  { label: "Track width", prop: "width" },
-                  { label: "Track height", prop: "height" },
-                ]}
-              />
-            </div>
+            <ExampleWidth id="sizes" width="full">
+              <div className="grid gap-24">
+                <VariantMatrix
+                  caption="Switch off and on by size"
+                  rowHeader="State"
+                  rows={[
+                    { id: "off", label: "off" },
+                    { id: "on", label: "on" },
+                  ]}
+                  columns={SIZES}
+                  cell={(state, size) => <Switch size={size as SwitchSize} label="Statements" defaultChecked={state === "on"} />}
+                />
+                <SizeSpecTable
+                  component="rssb-switch"
+                  caption="Switch track size"
+                  sizes={SIZES}
+                  rows={[
+                    { label: "Track width", prop: "width" },
+                    { label: "Track height", prop: "height" },
+                  ]}
+                />
+              </div>
+            </ExampleWidth>
           ),
         },
         {
@@ -281,14 +284,14 @@ export default function SwitchPage() {
           notes: "One line right under the label, in caption-regular text-muted: when, where or how often.",
           a11y: "The description is linked with aria-describedby, so it is read after the name and the state.",
           code: exampleCode("DescriptionExample"),
-          render: <DescriptionExample />,
+          render: <ExampleWidth id="with-description" width="fit"><DescriptionExample /></ExampleWidth>,
         },
         {
           id: "group",
           title: "A group of switches",
           notes: "Stack related switches with no rule between them. Each row is at least 40 tall, so the labels sit 16 apart.",
           code: exampleCode("GroupExample"),
-          render: <GroupExample />,
+          render: <ExampleWidth id="group" width="fit"><GroupExample /></ExampleWidth>,
         },
         {
           id: "label-start",
@@ -300,7 +303,7 @@ export default function SwitchPage() {
             </>
           ),
           code: exampleCode("LabelStartExample"),
-          render: <LabelStartExample />,
+          render: <ExampleWidth id="label-start" width="form"><LabelStartExample /></ExampleWidth>,
         },
         {
           id: "disabled-off",
@@ -308,14 +311,14 @@ export default function SwitchPage() {
           notes: "Disable a switch only when the setting cannot change here, and say why in the description.",
           a11y: "A disabled switch is skipped by Tab, so the reason must be visible text linked to it, as the description is.",
           code: exampleCode("DisabledOffExample"),
-          render: <DisabledOffExample />,
+          render: <ExampleWidth id="disabled-off" width="fit"><DisabledOffExample /></ExampleWidth>,
         },
         {
           id: "disabled-on",
           title: "Disabled, on",
           notes: "A setting someone else controls. Faded, it keeps its fill, position and tick, so off and on stay apart.",
           code: exampleCode("DisabledOnExample"),
-          render: <DisabledOnExample />,
+          render: <ExampleWidth id="disabled-on" width="fit"><DisabledOnExample /></ExampleWidth>,
         },
         {
           id: "loading",
@@ -333,7 +336,7 @@ export default function SwitchPage() {
             </>
           ),
           code: exampleCode("LoadingExample"),
-          render: <LoadingExample />,
+          render: <ExampleWidth id="loading" width="fit"><LoadingExample /></ExampleWidth>,
         },
         {
           id: "save-fails",
@@ -341,7 +344,7 @@ export default function SwitchPage() {
           notes: ["Set the switch back and say what happened in the status line. No dialog.", "Try it: this save always fails."],
           a11y: "Keep focus on the switch. The status message, not the switch moving back, is what a screen reader hears.",
           code: exampleCode("SaveFailsExample"),
-          render: <SaveFailsExample />,
+          render: <ExampleWidth id="save-fails" width="fit"><SaveFailsExample /></ExampleWidth>,
         },
         {
           id: "long-kinyarwanda",
@@ -353,14 +356,14 @@ export default function SwitchPage() {
             </>
           ),
           code: exampleCode("KinyarwandaExample"),
-          render: <KinyarwandaExample />,
+          render: <ExampleWidth id="long-kinyarwanda" width="form"><KinyarwandaExample /></ExampleWidth>,
         },
         {
           id: "long-french",
           title: "Long French label",
           notes: "The same in French, down to 320 wide.",
           code: exampleCode("FrenchExample"),
-          render: <FrenchExample />,
+          render: <ExampleWidth id="long-french" width="form"><FrenchExample /></ExampleWidth>,
         },
         {
           id: "controlled",
@@ -373,7 +376,7 @@ export default function SwitchPage() {
             "Try it: turn off Email statements.",
           ],
           code: exampleCode("ControlledExample"),
-          render: <ControlledExample />,
+          render: <ExampleWidth id="controlled" width="fit"><ControlledExample /></ExampleWidth>,
         },
         {
           id: "settings-list",
@@ -387,9 +390,11 @@ export default function SwitchPage() {
           ),
           code: exampleCode("SettingsCardExample"),
           render: (
-            <div data-saves="" className="contents">
-              <SettingsCardExample />
-            </div>
+            <ExampleWidth id="settings-list" width="form">
+              <div data-saves="" className="contents">
+                <SettingsCardExample />
+              </div>
+            </ExampleWidth>
           ),
         },
         {
@@ -405,23 +410,25 @@ export default function SwitchPage() {
           a11y: "The focus ring goes around the track: 2px border-focus, 2px away. Never remove it.",
           code: statesCode,
           render: (
-            <div className="grid w-full gap-24">
-              <VariantMatrix
-                caption="Switch states, off and on"
-                rowHeader="State"
-                rows={[
-                  { id: "off", label: "off" },
-                  { id: "on", label: "on" },
-                ]}
-                columns={STATES.map((s) => ({ id: s.id, label: s.label }))}
-                cell={(row, state) => <StateCell on={row === "on"} state={state as (typeof STATES)[number]["id"]} />}
-              />
-              <DocTable
-                caption="Switch colour tokens by part and state"
-                columns={[{ label: "Part · state", width: "28%" }, { label: "Fill (track, thumb or behind)", width: "26%" }, { label: "Edge", width: "22%" }, { label: "Drawn on it (thumb, tick or text)", width: "24%" }]}
-                rows={colourRows()}
-              />
-            </div>
+            <ExampleWidth id="states" width="full">
+              <div className="grid gap-24">
+                <VariantMatrix
+                  caption="Switch states, off and on"
+                  rowHeader="State"
+                  rows={[
+                    { id: "off", label: "off" },
+                    { id: "on", label: "on" },
+                  ]}
+                  columns={STATES.map((s) => ({ id: s.id, label: s.label }))}
+                  cell={(row, state) => <StateCell on={row === "on"} state={state as (typeof STATES)[number]["id"]} />}
+                />
+                <DocTable
+                  caption="Switch colour tokens by part and state"
+                  columns={[{ label: "Part · state", width: "28%" }, { label: "Fill (track, thumb or behind)", width: "26%" }, { label: "Edge", width: "22%" }, { label: "Drawn on it (thumb, tick or text)", width: "24%" }]}
+                  rows={colourRows()}
+                />
+              </div>
+            </ExampleWidth>
           ),
         },
         {
@@ -429,7 +436,7 @@ export default function SwitchPage() {
           title: "Notification settings",
           notes: "Grouped by channel under small headings. Each label still names its channel, as a screen reader may skip the heading.",
           code: exampleCode("NotificationSettingsExample"),
-          render: <NotificationSettingsExample />,
+          render: <ExampleWidth id="notification-settings" width="form"><NotificationSettingsExample /></ExampleWidth>,
         },
         {
           id: "privacy",
@@ -437,35 +444,35 @@ export default function SwitchPage() {
           notes: ["The effect shows at once on the page.", "Try it: turn on Hide amounts on screen."],
           a11y: "Hidden amounts are dots for sighted readers and the word Hidden for screen readers.",
           code: exampleCode("PrivacyExample"),
-          render: <PrivacyExample />,
+          render: <ExampleWidth id="privacy" width="form"><PrivacyExample /></ExampleWidth>,
         },
         {
           id: "display",
           title: "Display option above a list",
           notes: ["One switch beside a heading changes the list below straight away.", "Try it: turn off Show amounts in RWF."],
           code: exampleCode("DisplayExample"),
-          render: <DisplayExample />,
+          render: <ExampleWidth id="display" width="form"><DisplayExample /></ExampleWidth>,
         },
         {
           id: "security",
           title: "Security settings",
           notes: "Plain words for what happens and when; the phone number shows only its last digits.",
           code: exampleCode("SecurityExample"),
-          render: <SecurityExample />,
+          render: <ExampleWidth id="security" width="form"><SecurityExample /></ExampleWidth>,
         },
         {
           id: "employer-portal",
           title: "Employer portal alerts",
           notes: "A dense desktop list used with a pointer, so the switches are sm. The required setting is on and disabled, and says why.",
           code: exampleCode("EmployerPortalExample"),
-          render: <EmployerPortalExample />,
+          render: <ExampleWidth id="employer-portal" width="form"><EmployerPortalExample /></ExampleWidth>,
         },
         {
           id: "accessibility-settings",
           title: "Accessibility settings",
           notes: ["Show the effect next to the switch.", "Try it: turn on Larger text."],
           code: exampleCode("AccessibilityExample"),
-          render: <AccessibilityExample />,
+          render: <ExampleWidth id="accessibility-settings" width="form"><AccessibilityExample /></ExampleWidth>,
         },
       ]}
     />

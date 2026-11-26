@@ -1,9 +1,9 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import type { Metadata } from "next";
-import type { ReactNode } from "react";
 import { ComponentDocPage, loadSpec, type ComponentExample } from "@/components/docs/ComponentDocPage";
 import { CellText, Chip, DocTable } from "@/components/docs/DocTable";
+import { ExampleWidth } from "@/components/docs/ExampleWidth";
 import { Code } from "@/components/docs/Typography";
 import { Select, SelectItem } from "@/registry/ui/select";
 import { ClaimDocument } from "./_examples/claim-document";
@@ -71,26 +71,6 @@ export function HomeDistrict({ error }: { error?: string }) {
     </Select>
   );
 }`;
-
-/* Preview frames: half the column for one field or a short form, the full column for wide groups. */
-const half = (id: string, node: ReactNode) => (
-  <div className="grid w-full sm:grid-cols-2" data-example={id}>
-    <div className="min-w-0">{node}</div>
-  </div>
-);
-const full = (id: string, node: ReactNode) => (
-  <div className="w-full" data-example={id}>
-    {node}
-  </div>
-);
-/* Hover and focus drawn statically (states.css), beside nothing else: the live select does the same on its own. */
-const forced = (id: string, state: "hover" | "focus", node: ReactNode) => (
-  <div className="grid w-full sm:grid-cols-2" data-example={id}>
-    <div className="min-w-0" data-force-field={state}>
-      {node}
-    </div>
-  </div>
-);
 
 const STATE_LABEL: Record<string, string> = {
   default: "Default (placeholder)",
@@ -202,14 +182,14 @@ export default function SelectPage() {
         "Without a placeholder the browser chooses the first option for the person, who may never notice. Leave it out only for a setting or filter that starts on a sensible value.",
       ],
       code: source("placeholder"),
-      render: half("placeholder", <BirthMonth />),
+      render: <ExampleWidth id="placeholder" width="field"><BirthMonth /></ExampleWidth>,
     },
     {
       id: "filled",
       title: "Filled",
       notes: ["Once an option is chosen its text shows in text-primary, like a typed value. The chevron stays: the choice can always be changed."],
       code: source("filled"),
-      render: half("filled", <DistrictFilled />),
+      render: <ExampleWidth id="filled" width="field"><DistrictFilled /></ExampleWidth>,
     },
     {
       id: "required",
@@ -219,7 +199,7 @@ export default function SelectPage() {
       ],
       a11y: 'Screen readers announce "required" from the attribute.',
       code: source("required"),
-      render: half("required", <ReasonForLeaving />),
+      render: <ExampleWidth id="required" width="field"><ReasonForLeaving /></ExampleWidth>,
     },
     {
       id: "optional",
@@ -227,7 +207,7 @@ export default function SelectPage() {
       notes: ['Leave required off and "(Optional)" follows the label. The person can leave the placeholder; nothing is sent for the field.'],
       a11y: '"(Optional)" is read as part of the label: "Highest level of education (Optional)".',
       code: source("optional"),
-      render: half("optional", <Education />),
+      render: <ExampleWidth id="optional" width="field"><Education /></ExampleWidth>,
     },
     {
       id: "with-hint",
@@ -236,7 +216,7 @@ export default function SelectPage() {
         "One short sentence under the box, 4 below it: what the choice means or where to find it. Here it heads off the most common mistake, choosing the month of payment instead of the month worked.",
       ],
       code: source("hint"),
-      render: half("with-hint", <ContributionMonth />),
+      render: <ExampleWidth id="with-hint" width="field"><ContributionMonth /></ExampleWidth>,
     },
     {
       id: "with-error",
@@ -246,14 +226,14 @@ export default function SelectPage() {
       ],
       a11y: 'The select gets aria-invalid, and aria-describedby names the error: "Error: Select why the employee left"',
       code: source("with-error"),
-      render: half("with-error", <ReasonForLeavingError />),
+      render: <ExampleWidth id="with-error" width="field"><ReasonForLeavingError /></ExampleWidth>,
     },
     {
       id: "hover",
       title: "Hover",
       notes: ["Pointing at the box turns its edge border-primary; nothing else changes. Drawn statically here; every select on the page does it under the pointer. No hover change on a select in error or disabled."],
       code: source("filled"),
-      render: forced("hover", "hover", <DistrictFilled />),
+      render: <ExampleWidth id="hover" width="field" forceField="hover"><DistrictFilled /></ExampleWidth>,
     },
     {
       id: "focus",
@@ -263,7 +243,7 @@ export default function SelectPage() {
       ],
       a11y: "The keyboard is the platform's own, as on any native select: Space (and Alt + Down arrow on Windows) opens the list, the arrow keys move through it, typed letters jump to a matching option, Enter chooses and Escape closes without a change. On a phone, a tap opens the system picker.",
       code: source("filled"),
-      render: forced("focus", "focus", <DistrictFilled />),
+      render: <ExampleWidth id="focus" width="field" forceField="focus"><DistrictFilled /></ExampleWidth>,
     },
     {
       id: "disabled",
@@ -272,7 +252,7 @@ export default function SelectPage() {
         "Only for a choice that does not apply yet, with the reason in the hint. The box turns bg-subtle, the value and chevron fade, and the select can be neither focused nor sent. Often it is better to show the select only when it applies.",
       ],
       code: source("disabled", "banks.ts"),
-      render: half("disabled", <BankWhenMobileMoney />),
+      render: <ExampleWidth id="disabled" width="field"><BankWhenMobileMoney /></ExampleWidth>,
     },
     {
       id: "value-cannot-change",
@@ -283,7 +263,7 @@ export default function SelectPage() {
       ],
       a11y: "The read-only Input stays in the tab order, so a screen reader reaches the label, the value and the hint.",
       code: source("fixed-value", "sectors.ts"),
-      render: half("value-cannot-change", <SectorFromRegistration />),
+      render: <ExampleWidth id="value-cannot-change" width="field"><SectorFromRegistration /></ExampleWidth>,
     },
     {
       id: "states",
@@ -295,11 +275,13 @@ export default function SelectPage() {
       )),
       code: statesCode,
       render: (
-        <div className="grid w-full gap-24 sm:grid-cols-2" data-example="states">
-          {spec.states.map((s) => (
-            <StateCell key={s.name} state={s.name} />
-          ))}
-        </div>
+        <ExampleWidth id="states" width="wide">
+          <div className="grid gap-24 sm:grid-cols-2">
+            {spec.states.map((s) => (
+              <StateCell key={s.name} state={s.name} />
+            ))}
+          </div>
+        </ExampleWidth>
       ),
     },
 
@@ -309,7 +291,7 @@ export default function SelectPage() {
       title: "Leading icon",
       notes: ["An RSSB icon name in leadingIcon, drawn at 16 (sm) or 20 (md, lg) in icon-default before the value. It is decorative; the label carries the meaning. Most selects need none."],
       code: source("leading-icon"),
-      render: half("leading-icon", <NearestBranch />),
+      render: <ExampleWidth id="leading-icon" width="field"><NearestBranch /></ExampleWidth>,
     },
     {
       id: "groups",
@@ -319,7 +301,7 @@ export default function SelectPage() {
       ],
       a11y: "The group heading is part of the native list, so screen readers can announce it with the options under it; never repeat it in each option's text.",
       code: source("groups"),
-      render: half("groups", <DocumentType />),
+      render: <ExampleWidth id="groups" width="field"><DocumentType /></ExampleWidth>,
     },
     {
       id: "long-options",
@@ -330,9 +312,9 @@ export default function SelectPage() {
       a11y: "The whole option text is the select's value for screen readers, however much of it the box shows.",
       code: source("long-options"),
       render: (
-        <div className="w-full max-w-measure-narrow" data-example="long-options">
+        <ExampleWidth id="long-options" width="form">
           <BenefitClaimed />
-        </div>
+        </ExampleWidth>
       ),
     },
 
@@ -344,21 +326,21 @@ export default function SelectPage() {
         "sm is 36 tall, the height of an sm Button, with 14px text and a 16 chevron. Only for dense desktop toolbars and tables used with a pointer; 14px text makes iOS zoom in. A filter starts on a sensible value, so it needs no placeholder, and hideNecessity drops \"(Optional)\".",
       ],
       code: source("size-sm"),
-      render: full("size-sm", <StatementToolbar />),
+      render: <ExampleWidth id="size-sm" width="fit"><StatementToolbar /></ExampleWidth>,
     },
     {
       id: "size-md",
       title: "Medium, the default",
       notes: ["md is 40 tall, the height of an md Button, with 16px text and a 20 chevron: the size for forms, pages and dialogs. A select and the button beside it share one size and line up on the bottom edge."],
       code: source("size-md"),
-      render: full("size-md", <ContributionsByYear />),
+      render: <ExampleWidth id="size-md" width="fit"><ContributionsByYear /></ExampleWidth>,
     },
     {
       id: "size-lg",
       title: "Large, on a phone",
       notes: ["lg is 48 tall, the height of an lg Button: the size for mobile product forms, where it is the easiest target. A tap opens the phone's own picker."],
       code: source("size-lg"),
-      render: full("size-lg", <FindBranch />),
+      render: <ExampleWidth id="size-lg" width="fit"><FindBranch /></ExampleWidth>,
     },
 
     /* ---- Words ---- */
@@ -370,9 +352,9 @@ export default function SelectPage() {
       ],
       code: source("translated"),
       render: (
-        <div className="w-full max-w-measure-narrow" data-example="translated">
+        <ExampleWidth id="translated" width="form">
           <PensionBankInFrench />
-        </div>
+        </ExampleWidth>
       ),
     },
     {
@@ -383,7 +365,7 @@ export default function SelectPage() {
       ],
       a11y: "Errors are not live regions: each is read with its select when focus lands on it. The status line under the button announces the save.",
       code: source("validation"),
-      render: half("validation", <EmployerStep />),
+      render: <ExampleWidth id="validation" width="form"><EmployerStep /></ExampleWidth>,
     },
 
     /* ---- RSSB forms ---- */
@@ -394,7 +376,7 @@ export default function SelectPage() {
         "Registering an employer: the sector of activity is a list of 20 that employers know from their RDB certificate, in the order of the classification, with the hint saying where to find it.",
       ],
       code: source("employer-sector", "sectors.ts"),
-      render: half("employer-sector", <EmployerRegistration />),
+      render: <ExampleWidth id="employer-sector" width="form"><EmployerRegistration /></ExampleWidth>,
     },
     {
       id: "province-district",
@@ -405,7 +387,7 @@ export default function SelectPage() {
       ],
       a11y: "The district stays in the same place, so nothing moves under the person's focus; once enabled, Tab reaches it after the province.",
       code: source("province-district", "places.ts"),
-      render: full("province-district", <ProvinceAndDistrict />),
+      render: <ExampleWidth id="province-district" width="wide"><ProvinceAndDistrict /></ExampleWidth>,
     },
     {
       id: "pension-bank",
@@ -414,7 +396,7 @@ export default function SelectPage() {
         "A bank account is one question in two parts: a Fieldset with the bank as a grouped Select and the account number as an Input, side by side from the sm breakpoint. The controls inside show no mark.",
       ],
       code: source("pension-bank", "banks.ts"),
-      render: full("pension-bank", <PensionBankAccount />),
+      render: <ExampleWidth id="pension-bank" width="wide"><PensionBankAccount /></ExampleWidth>,
     },
     {
       id: "contribution-period",
@@ -423,7 +405,7 @@ export default function SelectPage() {
         "An employer declaring contributions picks the period in two selects under one legend: 12 months in calendar order, and years newest first, since most declarations are for recent months. Two short selects sit side by side even on a phone.",
       ],
       code: source("contribution-period"),
-      render: half("contribution-period", <ContributionPeriod />),
+      render: <ExampleWidth id="contribution-period" width="form"><ContributionPeriod /></ExampleWidth>,
     },
     {
       id: "dependant-relationship",
@@ -432,7 +414,7 @@ export default function SelectPage() {
         "Adding a dependant to medical cover: the relationships are listed closest first, the order people expect, not alphabetically. The hint says what proof RSSB may ask for.",
       ],
       code: source("dependant"),
-      render: half("dependant-relationship", <AddDependant />),
+      render: <ExampleWidth id="dependant-relationship" width="form"><AddDependant /></ExampleWidth>,
     },
     {
       id: "claim-document",
@@ -441,7 +423,7 @@ export default function SelectPage() {
         "Each document for an occupational hazard claim is uploaded with its type, so the claim team can find it. The list holds only the documents this claim accepts, the employer's accident report first.",
       ],
       code: source("claim-document"),
-      render: half("claim-document", <ClaimDocument />),
+      render: <ExampleWidth id="claim-document" width="form"><ClaimDocument /></ExampleWidth>,
     },
   ];
 
@@ -450,7 +432,7 @@ export default function SelectPage() {
       id="select"
       hero={{
         code: source("hero"),
-        render: half("hero", <HeroDistrict />),
+        render: <ExampleWidth id="hero" width="field"><HeroDistrict /></ExampleWidth>,
       }}
       usage={{
         path: "/app/profile/home-district.tsx",

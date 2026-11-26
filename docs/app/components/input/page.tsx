@@ -1,8 +1,8 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import type { Metadata } from "next";
-import type { ReactNode } from "react";
 import { ComponentDocPage, loadSpec, type ComponentExample } from "@/components/docs/ComponentDocPage";
+import { ExampleWidth } from "@/components/docs/ExampleWidth";
 import { Code } from "@/components/docs/Typography";
 import { BankAccountForPension } from "./_examples/bank-account";
 import { ContributionAmount } from "./_examples/contribution-amount";
@@ -79,24 +79,6 @@ export function ContactDetails({ errors }: { errors: { phone?: string } }) {
   );
 }`;
 
-/* Preview frames: half the column for one field or a short form, the full column for rows and
-   grids, and 400 wide (about a phone) for mobile forms. */
-const half = (id: string, node: ReactNode) => (
-  <div className="grid w-full sm:grid-cols-2" data-example={id}>
-    <div className="min-w-0">{node}</div>
-  </div>
-);
-const full = (id: string, node: ReactNode) => (
-  <div className="w-full" data-example={id}>
-    {node}
-  </div>
-);
-const phone = (id: string, node: ReactNode) => (
-  <div className="w-full max-w-measure-narrow" data-example={id}>
-    {node}
-  </div>
-);
-
 /** Size facts from the spec, plus the parts of the box that do not change with size. */
 function sizeNote(name: "sm" | "md" | "lg", detail: string) {
   const s = loadSpec("input").sizes.find((x) => x.name === name);
@@ -118,14 +100,14 @@ export default function InputPage() {
         'The empty field: a label above the box, 4 apart. The label is the question as a noun phrase in sentence case, with no colon and no "Enter". A required field shows no mark. There is no placeholder: it would disappear as soon as someone types.',
       ],
       code: source("empty"),
-      render: half("default", <FullName />),
+      render: <ExampleWidth id="default" width="field"><FullName /></ExampleWidth>,
     },
     {
       id: "filled",
       title: "Filled",
       notes: ["The same field with a value: the value in text-primary at full contrast, the edge unchanged. Nothing marks a value as right; only a wrong one gets a state."],
       code: source("filled"),
-      render: half("filled", <FilledFullName />),
+      render: <ExampleWidth id="filled" width="field"><FilledFullName /></ExampleWidth>,
     },
     {
       id: "with-hint",
@@ -135,7 +117,7 @@ export default function InputPage() {
       ],
       a11y: "The hint is linked with aria-describedby, so it is read after the label when the field gets focus.",
       code: source("hint"),
-      render: half("with-hint", <MemberId />),
+      render: <ExampleWidth id="with-hint" width="field"><MemberId /></ExampleWidth>,
     },
     {
       id: "required-and-optional",
@@ -145,7 +127,7 @@ export default function InputPage() {
       ],
       a11y: 'Screen readers announce "required" from the attribute; "(Optional)" is read as part of the label.',
       code: source("required-optional"),
-      render: half("required-and-optional", <NameAndEmail />),
+      render: <ExampleWidth id="required-and-optional" width="field"><NameAndEmail /></ExampleWidth>,
     },
 
     /* ---- Sizes ---- */
@@ -154,21 +136,21 @@ export default function InputPage() {
       title: "Small",
       notes: [sizeNote("sm", "The Show / Hide action in caption-medium. Every size: a 1px border-strong edge, radius-md (8), content 12 from the edge, 8 between an icon or affix and the value.")],
       code: source("size-sm"),
-      render: half("small", <MemberIdSmall />),
+      render: <ExampleWidth id="small" width="field"><MemberIdSmall /></ExampleWidth>,
     },
     {
       id: "medium",
       title: "Medium",
       notes: [sizeNote("md", "The Show / Hide action in content-accent. Leave size off for md.")],
       code: source("size-md"),
-      render: half("medium", <MemberIdMedium />),
+      render: <ExampleWidth id="medium" width="field"><MemberIdMedium /></ExampleWidth>,
     },
     {
       id: "large",
       title: "Large",
       notes: [sizeNote("lg", "The Show / Hide action in content-accent. The label, hint and error keep the same caption-medium text at every size.")],
       code: source("size-lg"),
-      render: half("large", <MemberIdLarge />),
+      render: <ExampleWidth id="large" width="field"><MemberIdLarge /></ExampleWidth>,
     },
     {
       id: "sizes-with-buttons",
@@ -177,7 +159,7 @@ export default function InputPage() {
         "Input sizes are the Button heights, 36, 40 and 48, so an Input and the Button beside it share one size prop and line up. Align the row on the bottom edge (items-end) and keep hints out of the row, so the boxes and buttons share top and bottom.",
       ],
       code: source("sizes-with-buttons"),
-      render: full("sizes-with-buttons", <FindMemberRows />),
+      render: <ExampleWidth id="sizes-with-buttons" width="form"><FindMemberRows /></ExampleWidth>,
     },
 
     /* ---- States ---- */
@@ -188,7 +170,7 @@ export default function InputPage() {
         "Hover turns the edge border-primary. Focus, from a click or the keyboard, adds the focus ring: 2px border-focus, 2px outside the box. With an error the edge stays border-error on hover and focus, and the ring still shows. Drawn statically here; in use the box follows the pointer and keyboard on its own.",
       ],
       code: source("hover-focus"),
-      render: full("hover-and-focus", <HoverAndFocus />),
+      render: <ExampleWidth id="hover-and-focus" width="wide"><HoverAndFocus /></ExampleWidth>,
     },
     {
       id: "error",
@@ -199,7 +181,7 @@ export default function InputPage() {
       ],
       a11y: 'The input gets aria-invalid, and aria-describedby names the error, so a screen reader reads "Error: Enter all 16 digits of your national ID" when the field gets focus.',
       code: source("with-error"),
-      render: half("error", <NationalIdWithError />),
+      render: <ExampleWidth id="error" width="field"><NationalIdWithError /></ExampleWidth>,
     },
     {
       id: "disabled",
@@ -208,7 +190,7 @@ export default function InputPage() {
         "Only for a field that does not apply yet, with the reason in the hint. The box turns bg-subtle and the value text-neutral-disabled; the label and hint keep their colours so people can still read them. A disabled field cannot be focused and is not sent. Often it is better to show the field only when it applies.",
       ],
       code: source("disabled"),
-      render: half("disabled", <MobileMoneyNumber />),
+      render: <ExampleWidth id="disabled" width="field"><MobileMoneyNumber /></ExampleWidth>,
     },
     {
       id: "read-only",
@@ -217,7 +199,7 @@ export default function InputPage() {
         'Shown and sent with the form, but not editable: no fill, a border-default edge, the value at full contrast, still focusable. It is not an answer the person gives, so the label shows no "(Optional)". Say in the hint how to change it. To let people check answers before sending, show a summary of labels and values instead.',
       ],
       code: source("read-only"),
-      render: half("read-only", <ReadOnlyMemberId />),
+      render: <ExampleWidth id="read-only" width="field"><ReadOnlyMemberId /></ExampleWidth>,
     },
 
     /* ---- Slots ---- */
@@ -228,14 +210,14 @@ export default function InputPage() {
         "An RSSB icon name in leadingIcon, in icon-default before the value. It is decorative and hidden from screen readers; the label carries the meaning. Most fields need none: add one only where it helps people recognise the field at a glance.",
       ],
       code: source("leading-icon"),
-      render: half("leading-icon", <MemberIdWithIcon />),
+      render: <ExampleWidth id="leading-icon" width="field"><MemberIdWithIcon /></ExampleWidth>,
     },
     {
       id: "leading-icon-sizes",
       title: "Leading icon at each size",
       notes: ["The icon is 16 at sm and 20 at md and lg, as in Button, always 8 from the value. A disabled field draws it in text-neutral-disabled."],
       code: source("leading-icon-sizes"),
-      render: half("leading-icon-sizes", <EmployerNameSizes />),
+      render: <ExampleWidth id="leading-icon-sizes" width="field"><EmployerNameSizes /></ExampleWidth>,
     },
     {
       id: "leading-text",
@@ -244,7 +226,7 @@ export default function InputPage() {
         'leadingText shows a short fixed text before the value, in text-muted. Screen readers do not read it, so the label says it too: "Gross monthly salary in RWF". Never a fixed country code on a phone number.',
       ],
       code: source("leading-text"),
-      render: half("leading-text", <GrossSalary />),
+      render: <ExampleWidth id="leading-text" width="field"><GrossSalary /></ExampleWidth>,
     },
     {
       id: "trailing-text",
@@ -253,7 +235,7 @@ export default function InputPage() {
         'trailingText shows a unit after the value: "RWF", "%". As with leadingText, the label repeats the unit. A rate takes inputMode decimal for the decimal point; whole amounts take numeric.',
       ],
       code: source("trailing-text"),
-      render: half("trailing-text", <ContributionRate />),
+      render: <ExampleWidth id="trailing-text" width="field"><ContributionRate /></ExampleWidth>,
     },
     {
       id: "show-and-hide",
@@ -263,7 +245,7 @@ export default function InputPage() {
       ],
       a11y: 'The button\'s name says the whole action ("Show password", then "Hide password"), with no aria-pressed. A polite status says "Your password is shown" or "hidden" after each press.',
       code: source("password-sizes"),
-      render: half("show-and-hide", <PasswordSizes />),
+      render: <ExampleWidth id="show-and-hide" width="field"><PasswordSizes /></ExampleWidth>,
     },
 
     /* ---- Types ---- */
@@ -274,21 +256,21 @@ export default function InputPage() {
         "The default type, for names, references and anything without a keyboard of its own. Give personal data an autoComplete value (name, organization) so the browser can fill it in. IDs and amounts stay type text with inputMode numeric.",
       ],
       code: source("type-text"),
-      render: half("type-text", <CompanyName />),
+      render: <ExampleWidth id="type-text" width="field"><CompanyName /></ExampleWidth>,
     },
     {
       id: "type-email",
       title: "Email",
       notes: ["type email brings the keyboard with @ and turns off spell check, automatic capitals and autocorrect for you. autoComplete email lets the browser fill it in."],
       code: source("type-email"),
-      render: half("type-email", <EmailAddress />),
+      render: <ExampleWidth id="type-email" width="field"><EmailAddress /></ExampleWidth>,
     },
     {
       id: "type-tel",
       title: "Phone",
       notes: ["type tel brings the phone keypad; autoComplete tel lets the browser fill it in. One field for any format, with the hint for numbers outside Rwanda."],
       code: source("type-tel"),
-      render: half("type-tel", <PhoneNumber />),
+      render: <ExampleWidth id="type-tel" width="field"><PhoneNumber /></ExampleWidth>,
     },
     {
       id: "type-password",
@@ -297,14 +279,14 @@ export default function InputPage() {
         "type password hides the value and adds Show / Hide. When people create a password, say the rules in the hint and use autoComplete new-password, so the browser can suggest a strong one; for sign-in, current-password. Spell check and automatic capitals are off.",
       ],
       code: source("type-password"),
-      render: half("type-password", <NewPassword />),
+      render: <ExampleWidth id="type-password" width="field"><NewPassword /></ExampleWidth>,
     },
     {
       id: "type-url",
       title: "Website address",
       notes: ["type url brings the keyboard with / and .com. Say in the hint that the address starts with https://. Optional here, so the label ends with \"(Optional)\"."],
       code: source("type-url"),
-      render: half("type-url", <CompanyWebsite />),
+      render: <ExampleWidth id="type-url" width="field"><CompanyWebsite /></ExampleWidth>,
     },
 
     /* ---- RSSB forms ---- */
@@ -316,7 +298,7 @@ export default function InputPage() {
         "Type 15 digits and press Tab: the format is checked when you leave a field that has a value. Add the last digit and the error clears as you type.",
       ],
       code: source("national-id"),
-      render: half("national-id", <NationalIdNumber />),
+      render: <ExampleWidth id="national-id" width="field"><NationalIdNumber /></ExampleWidth>,
     },
     {
       id: "member-lookup",
@@ -325,7 +307,7 @@ export default function InputPage() {
         "A field and its action in one row: the Input and the Button share one size and align on the bottom edge. The Button is beside the box, never inside it. Press Find member with an empty field, then type 8 digits.",
       ],
       code: source("member-lookup"),
-      render: half("member-lookup", <FindMember />),
+      render: <ExampleWidth id="member-lookup" width="field"><FindMember /></ExampleWidth>,
     },
     {
       id: "phone-formats",
@@ -334,7 +316,7 @@ export default function InputPage() {
         'People type the number the way they know it: "0788 123 456", "+250 788 123 456", or a number abroad with its country code. No fixed +250, no mask, no reformatting as they type: the service normalises the number. Members abroad and next of kin abroad need the + route.',
       ],
       code: source("phone-formats"),
-      render: half("phone-formats", <PhoneNumbers />),
+      render: <ExampleWidth id="phone-formats" width="field"><PhoneNumbers /></ExampleWidth>,
     },
     {
       id: "contribution-amount",
@@ -344,7 +326,7 @@ export default function InputPage() {
         "Type 500 and press Tab to see the error; type 25,000 and it clears.",
       ],
       code: source("contribution-amount"),
-      render: half("contribution-amount", <ContributionAmount />),
+      render: <ExampleWidth id="contribution-amount" width="field"><ContributionAmount /></ExampleWidth>,
     },
     {
       id: "statement-email",
@@ -353,7 +335,7 @@ export default function InputPage() {
         'An optional field ends its label with "(Optional)" and accepts an empty value. A value is checked for an @ when someone leaves the field. Type a name without an @ and press Tab.',
       ],
       code: source("statement-email"),
-      render: half("statement-email", <StatementEmail />),
+      render: <ExampleWidth id="statement-email" width="field"><StatementEmail /></ExampleWidth>,
     },
     {
       id: "sign-in",
@@ -362,7 +344,7 @@ export default function InputPage() {
         'Both fields are required, so neither shows a mark. The password gets Show / Hide on its own. Press Sign in with empty fields: each field shows its error and focus moves to the first one.',
       ],
       code: source("sign-in"),
-      render: half("sign-in", <SignIn />),
+      render: <ExampleWidth id="sign-in" width="form"><SignIn /></ExampleWidth>,
     },
     {
       id: "employer-tin",
@@ -371,7 +353,7 @@ export default function InputPage() {
         "A known-length reference: the hint says how many digits and where they are written. One digit is missing, so the error says the format, in the words of the label, and keeps the value.",
       ],
       code: source("employer-tin"),
-      render: half("employer-tin", <EmployerTin />),
+      render: <ExampleWidth id="employer-tin" width="field"><EmployerTin /></ExampleWidth>,
     },
     {
       id: "bank-account",
@@ -380,7 +362,7 @@ export default function InputPage() {
         "Account numbers are references, not quantities: inputMode numeric, spell check off, autoComplete off so the browser does not offer a card number. The hint says where to find the number and that spaces are fine. Group the bank name and account in a Fieldset when they answer one question (see Field).",
       ],
       code: source("bank-account"),
-      render: half("bank-account", <BankAccountForPension />),
+      render: <ExampleWidth id="bank-account" width="form"><BankAccountForPension /></ExampleWidth>,
     },
     {
       id: "validation",
@@ -391,7 +373,7 @@ export default function InputPage() {
       ],
       a11y: "Field errors are not live regions: focus moves to the first field in error, which reads its label and error. The status line under the button announces the save.",
       code: source("validation"),
-      render: full("validation", <ContactDetailsForm />),
+      render: <ExampleWidth id="validation" width="wide"><ContactDetailsForm /></ExampleWidth>,
     },
     {
       id: "error-messages",
@@ -401,7 +383,7 @@ export default function InputPage() {
         'Not: "This field is required", "Invalid member ID", "Invalid input", "Phone number is not valid", "Amount too low!", "Please enter a valid email".',
       ],
       code: source("error-messages"),
-      render: full("error-messages", <ErrorMessages />),
+      render: <ExampleWidth id="error-messages" width="wide"><ErrorMessages /></ExampleWidth>,
     },
     {
       id: "mobile-form",
@@ -410,7 +392,7 @@ export default function InputPage() {
         "Mobile product forms use lg (48): a bigger target, and 16px text so iOS does not zoom in on focus. The Button is lg too, and as wide as the fields. Drawn 400 wide, about a phone's width.",
       ],
       code: source("mobile-form"),
-      render: phone("mobile-form", <RegisterOnAPhone />),
+      render: <ExampleWidth id="mobile-form" width="form"><RegisterOnAPhone /></ExampleWidth>,
     },
     {
       id: "table-toolbar",
@@ -419,7 +401,7 @@ export default function InputPage() {
         'sm (36) only in a dense desktop toolbar used with a pointer, with sm Buttons beside it. Filters are optional; hideNecessity drops "(Optional)" in a toolbar, where every filter is. Never sm on a touch screen.',
       ],
       code: source("toolbar"),
-      render: full("table-toolbar", <ContributionsToolbar />),
+      render: <ExampleWidth id="table-toolbar" width="fit"><ContributionsToolbar /></ExampleWidth>,
     },
     {
       id: "in-a-group",
@@ -428,7 +410,7 @@ export default function InputPage() {
         'Several Inputs that answer one question sit in a Fieldset: the legend asks the question; the inputs show no mark. The group\'s hint sits under the legend and stays; its error sits under the inputs; each input draws the red edge unless it sets invalid to false (here the day and month are fine).',
       ],
       code: source("in-a-group"),
-      render: half("in-a-group", <DateOfBirth />),
+      render: <ExampleWidth id="in-a-group" width="form"><DateOfBirth /></ExampleWidth>,
     },
 
     /* ---- Words ---- */
@@ -439,7 +421,7 @@ export default function InputPage() {
         "Kinyarwanda and French labels run up to half again as long as English. Drawn 400 wide at lg: labels, hints and errors wrap, \"(Optional)\" wraps with the label, and the box keeps its height. Never fix the width of text or truncate a label.",
       ],
       code: source("long-labels"),
-      render: phone("long-labels", <LongLabelsOnAPhone />),
+      render: <ExampleWidth id="long-labels" width="form"><LongLabelsOnAPhone /></ExampleWidth>,
     },
     {
       id: "translated",
@@ -448,7 +430,7 @@ export default function InputPage() {
         '"(Optional)", the hidden "Error:", Show / Hide, their accessible names and the status come from FieldTextProvider, one per language around the app or form; labels, hints and errors are the form\'s own strings. Both come from the translation files. Set lang on the content.',
       ],
       code: source("translated"),
-      render: full("translated", <PasswordInKinyarwandaAndFrench />),
+      render: <ExampleWidth id="translated" width="wide"><PasswordInKinyarwandaAndFrench /></ExampleWidth>,
     },
 
     /* ---- Every state ---- */
@@ -461,7 +443,7 @@ export default function InputPage() {
         </>
       )),
       code: source("states"),
-      render: full("states", <InputStates />),
+      render: <ExampleWidth id="states" width="wide"><InputStates /></ExampleWidth>,
     },
   ];
 
@@ -470,7 +452,7 @@ export default function InputPage() {
       id="input"
       hero={{
         code: source("hero"),
-        render: half("hero", <MemberIdField />),
+        render: <ExampleWidth id="hero" width="field"><MemberIdField /></ExampleWidth>,
       }}
       usage={{
         path: "/app/profile/contact-details.tsx",

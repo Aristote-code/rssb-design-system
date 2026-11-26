@@ -94,7 +94,9 @@ export function ComponentPreview({ code, label, children }: { code: string; labe
           id={`${base}-panel-preview`}
           aria-labelledby={`${base}-tab-preview`}
           hidden={tab !== "preview"}
-          className={tab === "preview" ? "docs-preview-min flex flex-wrap items-center justify-center gap-16 p-40" : "hidden"}
+          // Content centred both ways (AlignUI and Untitled). 40 around it; 16 at the sides below md, as Untitled
+          // (px-4), so a phone-wide example such as a code input fits the frame at 390 (docs/_review/t15).
+          className={tab === "preview" ? "docs-preview-min flex flex-wrap items-center justify-center gap-16 px-16 py-40 md:px-40" : "hidden"}
         >
           {children}
         </div>

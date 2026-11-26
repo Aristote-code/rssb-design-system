@@ -1,9 +1,9 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import type { Metadata } from "next";
-import type { ReactNode } from "react";
 import { ComponentDocPage, loadSpec, type ComponentExample } from "@/components/docs/ComponentDocPage";
 import { CellText, Chip, DocTable } from "@/components/docs/DocTable";
+import { ExampleWidth } from "@/components/docs/ExampleWidth";
 import { PropsTable } from "@/components/docs/PropsTable";
 import { Code, P } from "@/components/docs/Typography";
 import { VariantMatrix } from "@/components/docs/VariantMatrix";
@@ -43,18 +43,6 @@ function source(file: string) {
     .replace(/@\/registry\/ui\//g, "@/components/ui/")
     .trimEnd();
 }
-
-/* Preview frames: half the column for one checkbox or a short group, the full column for wide ones. */
-const half = (id: string, node: ReactNode) => (
-  <div className="grid w-full sm:grid-cols-2" data-example={id}>
-    <div className="min-w-0">{node}</div>
-  </div>
-);
-const full = (id: string, node: ReactNode) => (
-  <div className="w-full" data-example={id}>
-    {node}
-  </div>
-);
 
 /* The colour table (the `colours` object in registry/ui/checkbox.tsx), read at build time so the
    docs show the tokens the component really uses; npm run check:contrast reads the same table. */
@@ -197,7 +185,7 @@ export default function CheckboxPage() {
         "A checkbox starts empty unless you pass checked or defaultChecked: a bg-surface box with a border-strong edge. The label says what ticking it means, in sentence case and without a full stop.",
       ],
       code: source("unchecked"),
-      render: half("unchecked", <StatementByEmail />),
+      render: <ExampleWidth id="unchecked" width="fit"><StatementByEmail /></ExampleWidth>,
     },
     {
       id: "checked",
@@ -207,7 +195,7 @@ export default function CheckboxPage() {
         "Only a preference in a settings form with a Save button may start ticked. Never pre-tick the answer to a question or a consent: the person has to choose it.",
       ],
       code: source("checked"),
-      render: half("checked", <SmsReceipts />),
+      render: <ExampleWidth id="checked" width="fit"><SmsReceipts /></ExampleWidth>,
     },
     {
       id: "indeterminate",
@@ -221,7 +209,7 @@ export default function CheckboxPage() {
       ],
       a11y: "The native indeterminate property is set, so screen readers announce the parent as mixed (partially checked).",
       code: source("indeterminate"),
-      render: half("indeterminate", <SelectStatements />),
+      render: <ExampleWidth id="indeterminate" width="fit"><SelectStatements /></ExampleWidth>,
     },
     {
       id: "with-description",
@@ -231,7 +219,7 @@ export default function CheckboxPage() {
       ],
       a11y: "The description is linked to the checkbox with aria-describedby, so it is read after the name and the state.",
       code: source("description"),
-      render: half("with-description", <VoluntaryTopUp />),
+      render: <ExampleWidth id="with-description" width="fit"><VoluntaryTopUp /></ExampleWidth>,
     },
     {
       id: "single-error",
@@ -241,7 +229,7 @@ export default function CheckboxPage() {
       ],
       a11y: 'The input gets required, aria-required and aria-invalid; aria-describedby names the error, so it is read as "Error: Confirm that the information is correct to continue".',
       code: source("single-error"),
-      render: half("single-error", <Declaration />),
+      render: <ExampleWidth id="single-error" width="fit"><Declaration /></ExampleWidth>,
     },
     {
       id: "disabled-unchecked",
@@ -251,7 +239,7 @@ export default function CheckboxPage() {
       ],
       a11y: "A disabled checkbox is skipped by Tab, so the reason must be visible text linked to it, as the description is.",
       code: source("disabled-unchecked"),
-      render: half("disabled-unchecked", <SmsUnavailable />),
+      render: <ExampleWidth id="disabled-unchecked" width="fit"><SmsUnavailable /></ExampleWidth>,
     },
     {
       id: "disabled-checked",
@@ -260,7 +248,7 @@ export default function CheckboxPage() {
         "An option someone else decides. The ticked box keeps its fill and its tick in faded colours (bg-primary-disabled, text-on-primary-disabled), so ticked and empty stay apart when disabled.",
       ],
       code: source("disabled-checked"),
-      render: half("disabled-checked", <EmployerManaged />),
+      render: <ExampleWidth id="disabled-checked" width="fit"><EmployerManaged /></ExampleWidth>,
     },
     {
       id: "states",
@@ -274,19 +262,21 @@ export default function CheckboxPage() {
       a11y: "The focus ring goes around the box: 2px border-focus, 2px away, at least 3:1 against the page in both themes. Never remove it.",
       code: statesCode,
       render: (
-        <div className="grid w-full gap-24">
-          <VariantMatrix caption="Checkbox states" rowHeader="State" rows={STATE_ROWS} columns={STATE_COLUMNS} cell={(row, state) => <StateCell row={row} state={state} />} />
-          <DocTable
-            caption="Checkbox colour tokens by part and state"
-            columns={[
-              { label: "Part · state", width: "30%" },
-              { label: "Fill", width: "24%" },
-              { label: "Edge", width: "24%" },
-              { label: "Drawn on it (mark or text)", width: "22%" },
-            ]}
-            rows={colourRows()}
-          />
-        </div>
+        <ExampleWidth id="states" width="full">
+          <div className="grid gap-24">
+            <VariantMatrix caption="Checkbox states" rowHeader="State" rows={STATE_ROWS} columns={STATE_COLUMNS} cell={(row, state) => <StateCell row={row} state={state} />} />
+            <DocTable
+              caption="Checkbox colour tokens by part and state"
+              columns={[
+                { label: "Part · state", width: "30%" },
+                { label: "Fill", width: "24%" },
+                { label: "Edge", width: "24%" },
+                { label: "Drawn on it (mark or text)", width: "22%" },
+              ]}
+              rows={colourRows()}
+            />
+          </div>
+        </ExampleWidth>
       ),
     },
 
@@ -301,7 +291,7 @@ export default function CheckboxPage() {
         </>,
       ],
       code: source("size-md"),
-      render: half("size-md", <DependantsOnCard />),
+      render: <ExampleWidth id="size-md" width="fit"><DependantsOnCard /></ExampleWidth>,
     },
     {
       id: "size-sm",
@@ -313,7 +303,7 @@ export default function CheckboxPage() {
         </>,
       ],
       code: source("size-sm"),
-      render: half("size-sm", <ContributionFilters />),
+      render: <ExampleWidth id="size-sm" width="fit"><ContributionFilters /></ExampleWidth>,
     },
     {
       id: "sizes",
@@ -344,7 +334,7 @@ export default function CheckboxPage() {
       ],
       a11y: 'A native fieldset and legend: a screen reader reads "Where does your income come from? (Optional), group" on entering it. A required group shows no mark, but its legend ends with a visually hidden "(Required)", because no checkbox in it can carry required. Each checkbox is its own tab stop.',
       code: source("group"),
-      render: half("group", <IncomeSources />),
+      render: <ExampleWidth id="group" width="fit"><IncomeSources /></ExampleWidth>,
     },
     {
       id: "group-error",
@@ -354,7 +344,7 @@ export default function CheckboxPage() {
       ],
       a11y: "aria-describedby on the fieldset names the hint, then the error, read when focus enters the group; every option gets aria-invalid.",
       code: source("group-error"),
-      render: half("group-error", <DependantsCovered />),
+      render: <ExampleWidth id="group-error" width="fit"><DependantsCovered /></ExampleWidth>,
     },
     {
       id: "exclusive",
@@ -367,7 +357,7 @@ export default function CheckboxPage() {
         "Try it: tick two schemes, then tick No, none of these.",
       ],
       code: source("exclusive"),
-      render: half("exclusive", <OtherSchemes />),
+      render: <ExampleWidth id="exclusive" width="fit"><OtherSchemes /></ExampleWidth>,
     },
     {
       id: "horizontal",
@@ -379,7 +369,7 @@ export default function CheckboxPage() {
         </>,
       ],
       code: source("horizontal"),
-      render: half("horizontal", <StatementFormats />),
+      render: <ExampleWidth id="horizontal" width="fit"><StatementFormats /></ExampleWidth>,
     },
     {
       id: "disabled-option",
@@ -388,7 +378,7 @@ export default function CheckboxPage() {
         "One option that cannot be chosen yet, with the reason as its description. The rest of the group works as usual. To disable the whole group, set disabled on the CheckboxGroup and say why in its hint.",
       ],
       code: source("disabled-option"),
-      render: half("disabled-option", <PaymentMethods />),
+      render: <ExampleWidth id="disabled-option" width="fit"><PaymentMethods /></ExampleWidth>,
     },
     {
       id: "follow-up",
@@ -399,7 +389,7 @@ export default function CheckboxPage() {
       ],
       a11y: "The checkbox sets aria-expanded and aria-controls, so a screen reader says the follow-up appeared. The follow-up comes straight after the option in the tab order.",
       code: source("conditional"),
-      render: half("follow-up", <ReasonsForLeaving />),
+      render: <ExampleWidth id="follow-up" width="fit"><ReasonsForLeaving /></ExampleWidth>,
     },
     {
       id: "controlled",
@@ -412,7 +402,7 @@ export default function CheckboxPage() {
         "Try it: the status line follows the ticked options.",
       ],
       code: source("controlled"),
-      render: half("controlled", <BenefitsSummary />),
+      render: <ExampleWidth id="controlled" width="fit"><BenefitsSummary /></ExampleWidth>,
     },
     {
       id: "long-labels",
@@ -427,9 +417,9 @@ export default function CheckboxPage() {
       ),
       code: source("long-labels"),
       render: (
-        <div className="w-full max-w-measure-narrow" data-example="long-labels">
+        <ExampleWidth id="long-labels" width="form">
           <DeclarationTranslated />
-        </div>
+        </ExampleWidth>
       ),
     },
 
@@ -442,7 +432,7 @@ export default function CheckboxPage() {
       ],
       a11y: "Focus moves to the checkbox, which reads its label, its error and its description. The result is announced in a role=\"status\" line.",
       code: source("declaration"),
-      render: half("declaration", <ClaimDeclaration />),
+      render: <ExampleWidth id="declaration" width="fit"><ClaimDeclaration /></ExampleWidth>,
     },
     {
       id: "benefits",
@@ -451,7 +441,7 @@ export default function CheckboxPage() {
         'A required group with an exclusive answer: a member who is not applying now can say so. Press Continue with nothing ticked to see the group error; focus moves to the first option.',
       ],
       code: source("benefits"),
-      render: half("benefits", <BenefitsApplication />),
+      render: <ExampleWidth id="benefits" width="fit"><BenefitsApplication /></ExampleWidth>,
     },
     {
       id: "documents",
@@ -460,7 +450,7 @@ export default function CheckboxPage() {
         "A checklist in a claim card: the person ticks each document as they upload it. The hint says which ones are needed; hideNecessity drops \"(Optional)\", because the checklist is a record, not a question.",
       ],
       code: source("documents"),
-      render: half("documents", <MaternityDocuments />),
+      render: <ExampleWidth id="documents" width="fit"><MaternityDocuments /></ExampleWidth>,
     },
     {
       id: "notification-channels",
@@ -469,7 +459,7 @@ export default function CheckboxPage() {
         "Contact preferences in a settings form with a Save button: checkboxes, because the choice applies on Save. A preference may start ticked. Each description shows where the message goes, with the phone number partly hidden.",
       ],
       code: source("channels"),
-      render: half("notification-channels", <NotificationChannels />),
+      render: <ExampleWidth id="notification-channels" width="fit"><NotificationChannels /></ExampleWidth>,
     },
     {
       id: "employer-roster",
@@ -480,7 +470,7 @@ export default function CheckboxPage() {
       ],
       a11y: 'A row checkbox has no visible label: aria-label names the row ("Select Uwase Aline"). The checkbox without a label is a 40 x 40 target.',
       code: source("employer-roster"),
-      render: full("employer-roster", <EmployerRoster />),
+      render: <ExampleWidth id="employer-roster" width="full"><EmployerRoster /></ExampleWidth>,
     },
     {
       id: "health-consent",
@@ -489,14 +479,14 @@ export default function CheckboxPage() {
         "Consent is never pre-ticked. The text above the checkbox says what is shared, with whom, for how long and how to stop; the label repeats the essentials so it can be read on its own. Press Share records without ticking to see the error.",
       ],
       code: source("health-consent"),
-      render: half("health-consent", <ShareWithHospital />),
+      render: <ExampleWidth id="health-consent" width="fit"><ShareWithHospital /></ExampleWidth>,
     },
   ];
 
   return (
     <ComponentDocPage
       id="checkbox"
-      hero={{ code: source("hero"), render: half("hero", <BenefitsQuestion />) }}
+      hero={{ code: source("hero"), render: <ExampleWidth id="hero" width="fit"><BenefitsQuestion /></ExampleWidth> }}
       usage={{
         path: "/app/claims/benefits-question.tsx",
         code: usageCode,

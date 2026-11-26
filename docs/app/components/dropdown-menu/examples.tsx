@@ -736,58 +736,61 @@ export function RowActionsExample() {
   const { choose, status } = useChoice();
   return (
     <Demo align="stretch">
-      <table className="w-full border-collapse text-left">
-        <caption className="pb-8 text-left text-caption-bold text-secondary">Your claims</caption>
-        <thead>
-          <tr className="border-b border-default bg-subtle">
-            <th scope="col" className="px-16 py-8 text-caption-bold text-secondary">
-              Claim
-            </th>
-            <th scope="col" className="px-16 py-8 text-caption-bold text-secondary">
-              Status
-            </th>
-            <th scope="col" className="px-16 py-8 text-right text-caption-bold text-secondary">
-              Amount
-            </th>
-            <th scope="col" className="px-16 py-8 text-right text-caption-bold text-secondary">
-              <span className="sr-only">Actions</span>
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          {CLAIMS.map((c) => (
-            <tr key={c.id} className="border-b border-default">
-              <td className="px-16 py-8 text-caption-regular text-primary">
-                {c.id}
-                <span className="block text-caption-regular text-muted">{c.type}</span>
-              </td>
-              <td className="px-16 py-8 text-caption-regular text-primary">{c.status}</td>
-              <td className="px-16 py-8 text-right text-caption-regular text-primary">{c.amount}</td>
-              <td className="px-16 py-8 text-right">
-                <DropdownMenu>
-                  <DropdownMenuTrigger>
-                    <Button variant="ghost" size="sm" iconOnly aria-label={`More actions for claim ${c.id}`}>
-                      <Icon name="more" />
-                    </Button>
-                  </DropdownMenuTrigger>
-                  <DropdownMenuContent align="end">
-                    <DropdownMenuItem leadingIcon="eye" asChild>
-                      <a href={`#claim-${c.id.toLowerCase()}`}>View claim</a>
-                    </DropdownMenuItem>
-                    <DropdownMenuItem leadingIcon="document-download" trailingText="PDF" onSelect={choose(`Download receipt for ${c.id}`)}>
-                      Download receipt
-                    </DropdownMenuItem>
-                    <DropdownMenuSeparator />
-                    <DropdownMenuItem variant="destructive" leadingIcon="trash" onSelect={choose(`Delete claim ${c.id} (opens the Delete claim? confirmation)`)}>
-                      Delete claim
-                    </DropdownMenuItem>
-                  </DropdownMenuContent>
-                </DropdownMenu>
-              </td>
+      {/* Scrolls sideways when the screen is narrower than the table. */}
+      <div className="overflow-x-auto">
+        <table className="w-full border-collapse text-left">
+          <caption className="pb-8 text-left text-caption-bold text-secondary">Your claims</caption>
+          <thead>
+            <tr className="border-b border-default bg-subtle">
+              <th scope="col" className="px-16 py-8 text-caption-bold text-secondary">
+                Claim
+              </th>
+              <th scope="col" className="px-16 py-8 text-caption-bold text-secondary">
+                Status
+              </th>
+              <th scope="col" className="px-16 py-8 text-right text-caption-bold text-secondary">
+                Amount
+              </th>
+              <th scope="col" className="px-16 py-8 text-right text-caption-bold text-secondary">
+                <span className="sr-only">Actions</span>
+              </th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {CLAIMS.map((c) => (
+              <tr key={c.id} className="border-b border-default">
+                <td className="px-16 py-8 text-caption-regular text-primary">
+                  {c.id}
+                  <span className="block text-caption-regular text-muted">{c.type}</span>
+                </td>
+                <td className="px-16 py-8 text-caption-regular text-primary">{c.status}</td>
+                <td className="px-16 py-8 text-right text-caption-regular text-primary">{c.amount}</td>
+                <td className="px-16 py-8 text-right">
+                  <DropdownMenu>
+                    <DropdownMenuTrigger>
+                      <Button variant="ghost" size="sm" iconOnly aria-label={`More actions for claim ${c.id}`}>
+                        <Icon name="more" />
+                      </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="end">
+                      <DropdownMenuItem leadingIcon="eye" asChild>
+                        <a href={`#claim-${c.id.toLowerCase()}`}>View claim</a>
+                      </DropdownMenuItem>
+                      <DropdownMenuItem leadingIcon="document-download" trailingText="PDF" onSelect={choose(`Download receipt for ${c.id}`)}>
+                        Download receipt
+                      </DropdownMenuItem>
+                      <DropdownMenuSeparator />
+                      <DropdownMenuItem variant="destructive" leadingIcon="trash" onSelect={choose(`Delete claim ${c.id} (opens the Delete claim? confirmation)`)}>
+                        Delete claim
+                      </DropdownMenuItem>
+                    </DropdownMenuContent>
+                  </DropdownMenu>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
       {status}
     </Demo>
   );
@@ -845,65 +848,68 @@ export function EmployerRosterExample() {
   const { choose, status } = useChoice();
   return (
     <Demo align="stretch">
-      <table className="w-full border-collapse text-left">
-        <caption className="pb-8 text-left text-caption-bold text-secondary">Employees on your roster</caption>
-        <thead>
-          <tr className="border-b border-default bg-subtle">
-            <th scope="col" className="px-16 py-8 text-caption-bold text-secondary">
-              Employee
-            </th>
-            <th scope="col" className="px-16 py-8 text-caption-bold text-secondary">
-              Contributions
-            </th>
-            <th scope="col" className="px-16 py-8 text-right text-caption-bold text-secondary">
-              <span className="sr-only">Actions</span>
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          {EMPLOYEES.map((e) => (
-            <tr key={e.id} className="border-b border-default">
-              <td className="px-16 py-8 text-caption-regular text-primary">
-                {e.name}
-                <span className="block text-caption-regular text-muted">
-                  {e.id} · {e.role}
-                </span>
-              </td>
-              <td className="px-16 py-8 text-caption-regular text-primary">{e.status}</td>
-              <td className="px-16 py-8 text-right">
-                <DropdownMenu>
-                  <DropdownMenuTrigger>
-                    <Button variant="ghost" size="sm" iconOnly aria-label={`More actions for ${e.name}`}>
-                      <Icon name="more" />
-                    </Button>
-                  </DropdownMenuTrigger>
-                  <DropdownMenuContent align="end">
-                    <DropdownMenuItem leadingIcon="eye" asChild>
-                      <a href={`#employee-${e.id.toLowerCase()}`}>View employee</a>
-                    </DropdownMenuItem>
-                    <DropdownMenuItem leadingIcon="user-edit" onSelect={choose(`Edit details of ${e.name}`)}>
-                      Edit details
-                    </DropdownMenuItem>
-                    {e.status === "Suspended" ? (
-                      <DropdownMenuItem leadingIcon="refresh" onSelect={choose(`Resume contributions for ${e.name} (opens a confirmation)`)}>
-                        Resume contributions
-                      </DropdownMenuItem>
-                    ) : (
-                      <DropdownMenuItem leadingIcon="minus-circle" onSelect={choose(`Suspend contributions for ${e.name} (opens the Suspend contributions? dialog)`)}>
-                        Suspend contributions
-                      </DropdownMenuItem>
-                    )}
-                    <DropdownMenuSeparator />
-                    <DropdownMenuItem variant="destructive" leadingIcon="trash" onSelect={choose(`Remove ${e.name} from the roster (opens a confirmation)`)}>
-                      Remove from roster
-                    </DropdownMenuItem>
-                  </DropdownMenuContent>
-                </DropdownMenu>
-              </td>
+      {/* Scrolls sideways when the screen is narrower than the table. */}
+      <div className="overflow-x-auto">
+        <table className="w-full border-collapse text-left">
+          <caption className="pb-8 text-left text-caption-bold text-secondary">Employees on your roster</caption>
+          <thead>
+            <tr className="border-b border-default bg-subtle">
+              <th scope="col" className="px-16 py-8 text-caption-bold text-secondary">
+                Employee
+              </th>
+              <th scope="col" className="px-16 py-8 text-caption-bold text-secondary">
+                Contributions
+              </th>
+              <th scope="col" className="px-16 py-8 text-right text-caption-bold text-secondary">
+                <span className="sr-only">Actions</span>
+              </th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {EMPLOYEES.map((e) => (
+              <tr key={e.id} className="border-b border-default">
+                <td className="px-16 py-8 text-caption-regular text-primary">
+                  {e.name}
+                  <span className="block text-caption-regular text-muted">
+                    {e.id} · {e.role}
+                  </span>
+                </td>
+                <td className="px-16 py-8 text-caption-regular text-primary">{e.status}</td>
+                <td className="px-16 py-8 text-right">
+                  <DropdownMenu>
+                    <DropdownMenuTrigger>
+                      <Button variant="ghost" size="sm" iconOnly aria-label={`More actions for ${e.name}`}>
+                        <Icon name="more" />
+                      </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="end">
+                      <DropdownMenuItem leadingIcon="eye" asChild>
+                        <a href={`#employee-${e.id.toLowerCase()}`}>View employee</a>
+                      </DropdownMenuItem>
+                      <DropdownMenuItem leadingIcon="user-edit" onSelect={choose(`Edit details of ${e.name}`)}>
+                        Edit details
+                      </DropdownMenuItem>
+                      {e.status === "Suspended" ? (
+                        <DropdownMenuItem leadingIcon="refresh" onSelect={choose(`Resume contributions for ${e.name} (opens a confirmation)`)}>
+                          Resume contributions
+                        </DropdownMenuItem>
+                      ) : (
+                        <DropdownMenuItem leadingIcon="minus-circle" onSelect={choose(`Suspend contributions for ${e.name} (opens the Suspend contributions? dialog)`)}>
+                          Suspend contributions
+                        </DropdownMenuItem>
+                      )}
+                      <DropdownMenuSeparator />
+                      <DropdownMenuItem variant="destructive" leadingIcon="trash" onSelect={choose(`Remove ${e.name} from the roster (opens a confirmation)`)}>
+                        Remove from roster
+                      </DropdownMenuItem>
+                    </DropdownMenuContent>
+                  </DropdownMenu>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
       {status}
     </Demo>
   );
@@ -998,29 +1004,33 @@ export function ColumnVisibilityExample() {
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
-      <table className="w-full border-collapse text-left">
-        <caption className="pb-8 text-left text-caption-bold text-secondary">Contributions</caption>
-        <thead>
-          <tr className="border-b border-default bg-subtle">
-            {shown.map((c) => (
-              <th key={c.id} scope="col" className="px-16 py-8 text-caption-bold text-secondary">
-                {c.label}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {CONTRIBUTIONS.map((row) => (
-            <tr key={row.month} className="border-b border-default">
+      {/* Scrolls sideways when the screen is narrower than the table. Nothing in it takes focus, so the
+          region itself does, and the arrow keys scroll it. */}
+      <div role="region" aria-label="Contributions table" tabIndex={0} className="overflow-x-auto rounded-sm focus-visible:focus-ring">
+        <table className="w-full border-collapse text-left">
+          <caption className="pb-8 text-left text-caption-bold text-secondary">Contributions</caption>
+          <thead>
+            <tr className="border-b border-default bg-subtle">
               {shown.map((c) => (
-                <td key={c.id} className="px-16 py-8 text-caption-regular text-primary">
-                  {row[c.id]}
-                </td>
+                <th key={c.id} scope="col" className="px-16 py-8 text-caption-bold text-secondary">
+                  {c.label}
+                </th>
               ))}
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {CONTRIBUTIONS.map((row) => (
+              <tr key={row.month} className="border-b border-default">
+                {shown.map((c) => (
+                  <td key={c.id} className="px-16 py-8 text-caption-regular text-primary">
+                    {row[c.id]}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
       <p role="status" className="text-caption-regular text-secondary">
         Showing {shown.length} of {COLUMNS.length} columns
       </p>

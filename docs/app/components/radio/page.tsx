@@ -1,9 +1,9 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import type { Metadata } from "next";
-import type { ReactNode } from "react";
 import { ComponentDocPage, type ComponentExample } from "@/components/docs/ComponentDocPage";
 import { CellText, Chip, DocTable } from "@/components/docs/DocTable";
+import { ExampleWidth } from "@/components/docs/ExampleWidth";
 import { PropsTable } from "@/components/docs/PropsTable";
 import { Code, P } from "@/components/docs/Typography";
 import { VariantMatrix } from "@/components/docs/VariantMatrix";
@@ -169,18 +169,6 @@ export function PensionPayment({ error }: { error?: string }) {
   );
 }`;
 
-/* Preview frames: half the column for a question, the full column for wide groups. */
-const half = (id: string, node: ReactNode) => (
-  <div className="grid w-full sm:grid-cols-2" data-example={id}>
-    <div className="min-w-0">{node}</div>
-  </div>
-);
-const full = (id: string, node: ReactNode) => (
-  <div className="w-full" data-example={id}>
-    {node}
-  </div>
-);
-
 /* Radio, the option: its props come from the spec's "parts" (generated from radio.tsx). */
 type PartProp = { name: string; type: string; default: unknown; required: boolean; description: string };
 function RadioPart() {
@@ -216,7 +204,7 @@ export default function RadioPage() {
         "Stacked is the default: one option per row, the circle at the start of each label, so the options are read top to bottom and the circles line up.",
       ],
       code: source("nothing-chosen"),
-      render: half("nothing-chosen", <PaymentFrequency />),
+      render: <ExampleWidth id="nothing-chosen" width="fit"><PaymentFrequency /></ExampleWidth>,
     },
     {
       id: "chosen",
@@ -226,7 +214,7 @@ export default function RadioPage() {
         "Choose a default only for a setting with a safe, likely answer, like the language of letters here, with defaultValue (or value when your code owns it).",
       ],
       code: source("chosen"),
-      render: half("chosen", <LetterLanguage />),
+      render: <ExampleWidth id="chosen" width="fit"><LetterLanguage /></ExampleWidth>,
     },
     {
       id: "hover",
@@ -236,7 +224,7 @@ export default function RadioPage() {
         "Try it: point at each option.",
       ],
       code: source("hover"),
-      render: half("hover", <ReminderTiming />),
+      render: <ExampleWidth id="hover" width="fit"><ReminderTiming /></ExampleWidth>,
     },
     {
       id: "focus-visible",
@@ -247,7 +235,7 @@ export default function RadioPage() {
       ],
       a11y: "Arrow keys wrap from the last option to the first and skip disabled options. Space chooses the focused option when none is chosen. All of it is the browser's own radio behaviour.",
       code: source("focus"),
-      render: half("focus-visible", <StatementFormat />),
+      render: <ExampleWidth id="focus-visible" width="fit"><StatementFormat /></ExampleWidth>,
     },
     {
       id: "size-md",
@@ -259,7 +247,7 @@ export default function RadioPage() {
         </>
       ),
       code: source("size-md"),
-      render: half("size-md", <TimeWithEmployer />),
+      render: <ExampleWidth id="size-md" width="fit"><TimeWithEmployer /></ExampleWidth>,
     },
     {
       id: "size-sm",
@@ -272,7 +260,7 @@ export default function RadioPage() {
         </>
       ),
       code: source("size-sm"),
-      render: half("size-sm", <ClaimStatusFilter />),
+      render: <ExampleWidth id="size-sm" width="fit"><ClaimStatusFilter /></ExampleWidth>,
     },
     {
       id: "descriptions",
@@ -283,7 +271,7 @@ export default function RadioPage() {
       ],
       a11y: "Each description is linked to its radio with aria-describedby, read after the label and the state.",
       code: source("descriptions"),
-      render: half("descriptions", <StatementDelivery />),
+      render: <ExampleWidth id="descriptions" width="fit"><StatementDelivery /></ExampleWidth>,
     },
     {
       id: "hint",
@@ -293,7 +281,7 @@ export default function RadioPage() {
       ],
       a11y: "The hint is linked to the group (aria-describedby on the fieldset) and read when focus enters it.",
       code: source("hint"),
-      render: half("hint", <WhoIsFillingIn />),
+      render: <ExampleWidth id="hint" width="fit"><WhoIsFillingIn /></ExampleWidth>,
     },
     {
       id: "required",
@@ -301,7 +289,7 @@ export default function RadioPage() {
       notes: ["required shows no mark on the legend; it sets the native required on the radios."],
       a11y: 'Each radio announces "required" from the attribute.',
       code: source("required"),
-      render: half("required", <ClaimFor />),
+      render: <ExampleWidth id="required" width="fit"><ClaimFor /></ExampleWidth>,
     },
     {
       id: "optional",
@@ -311,7 +299,7 @@ export default function RadioPage() {
       ],
       a11y: '"(Optional)" is read as part of the legend: "How did you hear about Ejo Heza? (Optional), radio group".',
       code: source("optional"),
-      render: half("optional", <HeardAbout />),
+      render: <ExampleWidth id="optional" width="fit"><HeardAbout /></ExampleWidth>,
     },
     {
       id: "with-error",
@@ -322,7 +310,7 @@ export default function RadioPage() {
       ],
       a11y: 'Every radio gets aria-invalid. aria-describedby on the group names the hint, then the error; a hidden "Error:" leads the message, read when focus enters the group: on submit, move focus to the first radio (or to the error summary in a form of more than three fields).',
       code: source("with-error"),
-      render: half("with-error", <WhoIsPaying />),
+      render: <ExampleWidth id="with-error" width="fit"><WhoIsPaying /></ExampleWidth>,
     },
     {
       id: "disabled-option",
@@ -332,7 +320,7 @@ export default function RadioPage() {
       ],
       a11y: "Tab and the arrow keys skip a disabled option, so its reason must be visible text, linked to it as the description is.",
       code: source("disabled-option"),
-      render: half("disabled-option", <RefundMethod />),
+      render: <ExampleWidth id="disabled-option" width="fit"><RefundMethod /></ExampleWidth>,
     },
     {
       id: "disabled-group",
@@ -341,7 +329,7 @@ export default function RadioPage() {
         "disabled on the RadioGroup disables every option (a native disabled fieldset): for an answer someone else sets, shown so the person can see it. The chosen option keeps its fill and dot, faded to bg-primary-disabled, so chosen and not chosen stay apart. Say who can change it in the hint.",
       ],
       code: source("disabled-group"),
-      render: half("disabled-group", <ContributionSchedule />),
+      render: <ExampleWidth id="disabled-group" width="fit"><ContributionSchedule /></ExampleWidth>,
     },
     {
       id: "side-by-side",
@@ -353,7 +341,7 @@ export default function RadioPage() {
         </>,
       ],
       code: source("side-by-side"),
-      render: half("side-by-side", <FirstClaim />),
+      render: <ExampleWidth id="side-by-side" width="fit"><FirstClaim /></ExampleWidth>,
     },
     {
       id: "follow-up-field",
@@ -365,7 +353,7 @@ export default function RadioPage() {
       ],
       a11y: "The follow-up comes right after its radio, so Tab reaches it next; focus stays on the radio when it appears. Put the follow-up's own error on its Input, not on the group.",
       code: source("reveal"),
-      render: half("follow-up-field", <RefundDestination />),
+      render: <ExampleWidth id="follow-up-field" width="fit"><RefundDestination /></ExampleWidth>,
     },
     {
       id: "controlled",
@@ -379,7 +367,7 @@ export default function RadioPage() {
       ],
       a11y: 'The result is in a role="status" line, read out without moving focus.',
       code: source("controlled"),
-      render: half("controlled", <SavingsPlan />),
+      render: <ExampleWidth id="controlled" width="fit"><SavingsPlan /></ExampleWidth>,
     },
     {
       id: "i-do-not-know",
@@ -388,7 +376,7 @@ export default function RadioPage() {
         'When people may honestly not know, give them that answer as the last option, so they do not guess. Say in its description what happens next. Use it only when the service can act on it.',
       ],
       code: source("dont-know"),
-      render: half("i-do-not-know", <EmployerRegistered />),
+      render: <ExampleWidth id="i-do-not-know" width="fit"><EmployerRegistered /></ExampleWidth>,
     },
     {
       id: "long-labels",
@@ -398,9 +386,9 @@ export default function RadioPage() {
       ],
       code: source("long-labels"),
       render: (
-        <div className="w-full max-w-measure-narrow" data-example="long-labels">
+        <ExampleWidth id="long-labels" width="form">
           <PensionPaymentTranslated />
-        </div>
+        </ExampleWidth>
       ),
     },
     {
@@ -411,10 +399,12 @@ export default function RadioPage() {
       ],
       code: statesCode,
       render: (
-        <div className="grid w-full gap-24" data-example="states-compared">
-          <VariantMatrix caption="Radio not chosen and chosen, by state" rowHeader="State" rows={STATE_ROWS} columns={STATE_COLUMNS} cell={(row, column) => <StateCell row={row} column={column} />} />
-          <ColourTable />
-        </div>
+        <ExampleWidth id="states-compared" width="full">
+          <div className="grid gap-24">
+            <VariantMatrix caption="Radio not chosen and chosen, by state" rowHeader="State" rows={STATE_ROWS} columns={STATE_COLUMNS} cell={(row, column) => <StateCell row={row} column={column} />} />
+            <ColourTable />
+          </div>
+        </ExampleWidth>
       ),
     },
 
@@ -426,7 +416,7 @@ export default function RadioPage() {
         "Three statuses that exclude each other, with a description that defines each one in the member's terms, and a hint for people with more than one kind of income.",
       ],
       code: source("employment-status"),
-      render: half("employment-status", <EmploymentStatus />),
+      render: <ExampleWidth id="employment-status" width="fit"><EmploymentStatus /></ExampleWidth>,
     },
     {
       id: "pension-payment",
@@ -436,7 +426,7 @@ export default function RadioPage() {
       ],
       a11y: "The status line announces the save. On the error, the focused radio reads the question, the hint, then the error.",
       code: source("pension-payment"),
-      render: half("pension-payment", <PensionPaymentStep />),
+      render: <ExampleWidth id="pension-payment" width="fit"><PensionPaymentStep /></ExampleWidth>,
     },
     {
       id: "contact-method",
@@ -446,7 +436,7 @@ export default function RadioPage() {
         "Try it: choose Email.",
       ],
       code: source("contact-method"),
-      render: half("contact-method", <ContactMethod />),
+      render: <ExampleWidth id="contact-method" width="fit"><ContactMethod /></ExampleWidth>,
     },
     {
       id: "claim-type",
@@ -455,7 +445,7 @@ export default function RadioPage() {
         "Five benefits, the most an RSSB question should list as radios: each description says who the benefit is for, so people choose by their situation and not by the benefit's official name. With more than seven, use a Select.",
       ],
       code: source("claim-type"),
-      render: half("claim-type", <ClaimType />),
+      render: <ExampleWidth id="claim-type" width="fit"><ClaimType /></ExampleWidth>,
     },
     {
       id: "statement-period",
@@ -465,7 +455,7 @@ export default function RadioPage() {
         "Try it: choose another period.",
       ],
       code: source("statement-period"),
-      render: half("statement-period", <StatementPeriod />),
+      render: <ExampleWidth id="statement-period" width="fit"><StatementPeriod /></ExampleWidth>,
     },
     {
       id: "dependants",
@@ -474,14 +464,14 @@ export default function RadioPage() {
         'Two short answers side by side, the one case for a horizontal group. Nothing is chosen at first: press Continue to see the error "Select yes if you have dependants": for a yes or no question the error names the yes answer.',
       ],
       code: source("dependants"),
-      render: half("dependants", <DependantsQuestion />),
+      render: <ExampleWidth id="dependants" width="fit"><DependantsQuestion /></ExampleWidth>,
     },
   ];
 
   return (
     <ComponentDocPage
       id="radio"
-      hero={{ code: source("hero"), render: half("hero", <HeroPensionPayment />) }}
+      hero={{ code: source("hero"), render: <ExampleWidth id="hero" width="fit"><HeroPensionPayment /></ExampleWidth> }}
       usage={{
         path: "/app/pension/payment-method.tsx",
         code: usageCode,

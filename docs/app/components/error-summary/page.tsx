@@ -1,9 +1,9 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import type { Metadata } from "next";
-import type { ReactNode } from "react";
 import { ComponentDocPage, type ComponentExample } from "@/components/docs/ComponentDocPage";
 import { CellText, Chip, DocTable } from "@/components/docs/DocTable";
+import { ExampleWidth } from "@/components/docs/ExampleWidth";
 import { Code } from "@/components/docs/Typography";
 import { FixUploadedRows } from "./_examples/bulk-upload";
 import { MaternityLeaveClaim } from "./_examples/claim-submission";
@@ -67,18 +67,6 @@ export function UpdateContactDetails({ validate }: { validate: (form: FormData) 
   );
 }`;
 
-/* Preview frames: half the column for a form, the full column for wide groups. */
-const half = (id: string, node: ReactNode) => (
-  <div className="grid w-full sm:grid-cols-2" data-example={id}>
-    <div className="min-w-0">{node}</div>
-  </div>
-);
-const wide = (id: string, node: ReactNode) => (
-  <div className="w-full max-w-measure-narrow" data-example={id}>
-    {node}
-  </div>
-);
-
 /* The other exports of error-summary.tsx: one row each. */
 const PARTS: { name: string; kind: string; what: string }[] = [
   {
@@ -127,7 +115,7 @@ export default function ErrorSummaryPage() {
       ],
       a11y: "Each link moves focus to its control and scrolls the control's label to the top of the view, so the question, the box and its error under it show together. The control then reads its label and its error.",
       code: source("summary-alone"),
-      render: half("summary", <MemberIdAndPhone />),
+      render: <ExampleWidth id="summary" width="form"><MemberIdAndPhone /></ExampleWidth>,
     },
     {
       id: "one-error",
@@ -136,7 +124,7 @@ export default function ErrorSummaryPage() {
         "A form with more than three fields shows the summary after a submit with mistakes, even when only one answer is wrong. A form of three fields or fewer has no summary: it moves focus straight to the first field in error.",
       ],
       code: source("one-error"),
-      render: half("one-error", <NextOfKinOneError />),
+      render: <ExampleWidth id="one-error" width="form"><NextOfKinOneError /></ExampleWidth>,
     },
     {
       id: "many-errors",
@@ -146,7 +134,7 @@ export default function ErrorSummaryPage() {
         "Write each error for its field; never sum them up (\"6 fields are wrong\") or group several fields under one link.",
       ],
       code: source("many-errors"),
-      render: half("many-errors", <ManyErrors />),
+      render: <ExampleWidth id="many-errors" width="form"><ManyErrors /></ExampleWidth>,
     },
     {
       id: "fieldset-error",
@@ -156,7 +144,7 @@ export default function ErrorSummaryPage() {
       ],
       a11y: "When the year gets focus, the page scrolls to the legend \"Date of birth\" if it fits in view with the field, so the person sees the whole question, its hint and its error.",
       code: source("fieldset-error"),
-      render: half("fieldset-error", <DateOfBirthInSummary />),
+      render: <ExampleWidth id="fieldset-error" width="form"><DateOfBirthInSummary /></ExampleWidth>,
     },
     {
       id: "heading-level",
@@ -165,7 +153,7 @@ export default function ErrorSummaryPage() {
         "headingLevel sets the heading element; the style stays feature-bold. Keep the default 2 for a summary at the top of the page, above or under the page's h1. Use 3 or 4 inside a section or dialog whose own heading is one level up, as here under the h2 \"Add a dependant\".",
       ],
       code: source("heading-level"),
-      render: half("heading-level", <AddDependant />),
+      render: <ExampleWidth id="heading-level" width="form"><AddDependant /></ExampleWidth>,
     },
     {
       id: "with-description",
@@ -174,7 +162,7 @@ export default function ErrorSummaryPage() {
         "description adds one sentence under the heading when the person needs to know what happened, such as a payment that was not sent. Most summaries need none: the heading and the list say it.",
       ],
       code: source("description"),
-      render: half("with-description", <PaymentNotSent />),
+      render: <ExampleWidth id="with-description" width="form"><PaymentNotSent /></ExampleWidth>,
     },
     {
       id: "without-links",
@@ -184,7 +172,7 @@ export default function ErrorSummaryPage() {
         "Group rows with the same mistake on one line (\"Rows 12, 13 and 27: ...\") so a file with many errors gives a short list.",
       ],
       code: source("without-links"),
-      render: wide("without-links", <RowsInTheFile />),
+      render: <ExampleWidth id="without-links" width="form"><RowsInTheFile /></ExampleWidth>,
     },
     {
       id: "focus-on-submit",
@@ -195,7 +183,7 @@ export default function ErrorSummaryPage() {
       ],
       a11y: 'Focus on the summary makes a screen reader read "There is a problem" and the list. The summary has no role alert: moving focus announces it, and a live region would read it twice. It is never a tab stop (tabIndex -1).',
       code: source("focus-on-submit"),
-      render: half("focus-on-submit", <EmployerContactPerson />),
+      render: <ExampleWidth id="focus-on-submit" width="form"><EmployerContactPerson /></ExampleWidth>,
     },
 
     /* ---- Words ---- */
@@ -206,7 +194,7 @@ export default function ErrorSummaryPage() {
         "The heading is errorSummaryTitle, one of the FieldTextProvider words that translate every form control (\"(Optional)\", the hidden \"Error:\" ...). Type the product's words as Partial<FieldText> and give them to the one provider. The messages are the form's own strings.",
       ],
       code: source("translated"),
-      render: half("translated", <SummaryInThreeLanguages />),
+      render: <ExampleWidth id="translated" width="form"><SummaryInThreeLanguages /></ExampleWidth>,
     },
     {
       id: "long-messages",
@@ -216,9 +204,9 @@ export default function ErrorSummaryPage() {
       ],
       code: source("long-text"),
       render: (
-        <div className="w-full max-w-measure-narrow" data-example="long-messages">
+        <ExampleWidth id="long-messages" width="form">
           <LongMessagesOnAPhone />
-        </div>
+        </ExampleWidth>
       ),
     },
 
@@ -230,7 +218,7 @@ export default function ErrorSummaryPage() {
         "As it looks after a first Register with mistakes. The last name is empty, the national ID is short and the date of birth has no month: the date's one error links to the month. Fix a field and its error clears as you type; press Register again and the summary updates and takes focus.",
       ],
       code: source("member-registration"),
-      render: half("member-registration", <MemberRegistration />),
+      render: <ExampleWidth id="member-registration" width="form"><MemberRegistration /></ExampleWidth>,
     },
     {
       id: "contribution-declaration",
@@ -239,7 +227,7 @@ export default function ErrorSummaryPage() {
         "An employer declares a month. The year is missing, the gross salaries have a decimal part and the contribution is empty. Amounts are whole RWF with the unit in the label; the error says the format with an example.",
       ],
       code: source("contribution-declaration"),
-      render: half("contribution-declaration", <ContributionDeclaration />),
+      render: <ExampleWidth id="contribution-declaration" width="form"><ContributionDeclaration /></ExampleWidth>,
     },
     {
       id: "claim-submission",
@@ -248,7 +236,7 @@ export default function ErrorSummaryPage() {
         "A maternity leave claim. 31 September is not a real date, so the whole date is marked and the link goes to the day; the employer TIN is empty. The member ID and mobile money number are right and show no error.",
       ],
       code: source("claim-submission"),
-      render: half("claim-submission", <MaternityLeaveClaim />),
+      render: <ExampleWidth id="claim-submission" width="form"><MaternityLeaveClaim /></ExampleWidth>,
     },
     {
       id: "employer-bank-details",
@@ -257,7 +245,7 @@ export default function ErrorSummaryPage() {
         "The bank name is missing and the account number typed again does not match. The match error sits on the second number, the one to type again, and says what to do.",
       ],
       code: source("employer-bank-details"),
-      render: half("employer-bank-details", <EmployerBankDetails />),
+      render: <ExampleWidth id="employer-bank-details" width="form"><EmployerBankDetails /></ExampleWidth>,
     },
     {
       id: "password-change",
@@ -266,7 +254,7 @@ export default function ErrorSummaryPage() {
         "Sign-in details in account settings: the current password is empty and the new one is too short. The values the person typed stay in the boxes; only what is wrong is listed.",
       ],
       code: source("password-change"),
-      render: half("password-change", <SignInDetails />),
+      render: <ExampleWidth id="password-change" width="form"><SignInDetails /></ExampleWidth>,
     },
     {
       id: "bulk-upload",
@@ -276,7 +264,7 @@ export default function ErrorSummaryPage() {
         "Name the row and the person in every message, so the list makes sense on its own.",
       ],
       code: source("bulk-upload"),
-      render: wide("bulk-upload", <FixUploadedRows />),
+      render: <ExampleWidth id="bulk-upload" width="wide"><FixUploadedRows /></ExampleWidth>,
     },
   ];
 
@@ -285,7 +273,7 @@ export default function ErrorSummaryPage() {
       id="error-summary"
       hero={{
         code: source("hero"),
-        render: half("hero", <ContactDetails />),
+        render: <ExampleWidth id="hero" width="form"><ContactDetails /></ExampleWidth>,
       }}
       usage={{
         path: "/app/profile/contact-details.tsx",

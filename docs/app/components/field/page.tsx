@@ -1,9 +1,9 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import type { Metadata } from "next";
-import type { ReactNode } from "react";
 import { ComponentDocPage, type ComponentExample } from "@/components/docs/ComponentDocPage";
 import { CellText, Chip, DocTable } from "@/components/docs/DocTable";
+import { ExampleWidth } from "@/components/docs/ExampleWidth";
 import { Code } from "@/components/docs/Typography";
 import { NewPassword } from "./_examples/action-text";
 import { FindMember } from "./_examples/action-icon";
@@ -63,18 +63,6 @@ export function BankDetails({ errors }: { errors: { account?: string } }) {
     </Fieldset>
   );
 }`;
-
-/* Preview frames: half the column for one field or a short form, the full column for wide groups. */
-const half = (id: string, node: ReactNode) => (
-  <div className="grid w-full sm:grid-cols-2" data-example={id}>
-    <div className="min-w-0">{node}</div>
-  </div>
-);
-const full = (id: string, node: ReactNode) => (
-  <div className="w-full" data-example={id}>
-    {node}
-  </div>
-);
 
 /* The exports of field.tsx: one row each. */
 const PARTS: { name: string; kind: string; what: string }[] = [
@@ -158,7 +146,7 @@ export default function FieldPage() {
         'The smallest field: a label and the box, 4 apart. The label is the question as a noun phrase in sentence case, above the box and always visible: no colon, no "Enter", and never a placeholder in its place.',
       ],
       code: source("label-only"),
-      render: half("label-only", <FullName />),
+      render: <ExampleWidth id="label-only" width="field"><FullName /></ExampleWidth>,
     },
     {
       id: "required",
@@ -168,7 +156,7 @@ export default function FieldPage() {
       ],
       a11y: 'Screen readers announce "required" from the attribute: "National ID number, required".',
       code: source("required"),
-      render: half("required", <NationalId />),
+      render: <ExampleWidth id="required" width="field"><NationalId /></ExampleWidth>,
     },
     {
       id: "optional",
@@ -178,7 +166,7 @@ export default function FieldPage() {
       ],
       a11y: '"(Optional)" has no attribute to carry it, so it is read as part of the label: "Email address (Optional)".',
       code: source("optional"),
-      render: half("optional", <Email />),
+      render: <ExampleWidth id="optional" width="field"><Email /></ExampleWidth>,
     },
     {
       id: "with-hint",
@@ -187,7 +175,7 @@ export default function FieldPage() {
         "One short sentence under the box, 4 below it: the format, or where to find the answer. Prefer a hint to a placeholder, which disappears as soon as someone types.",
       ],
       code: source("hint"),
-      render: half("with-hint", <MemberId />),
+      render: <ExampleWidth id="with-hint" width="field"><MemberId /></ExampleWidth>,
     },
     {
       id: "with-error",
@@ -198,7 +186,7 @@ export default function FieldPage() {
       ],
       a11y: 'The control gets aria-invalid, and aria-describedby names the error. A visually hidden "Error:" leads the message, so it is read as "Error: Enter a phone number, like 0788 123 456 or +250 788 123 456" when the field gets focus.',
       code: source("with-error"),
-      render: half("with-error", <PhoneNumber />),
+      render: <ExampleWidth id="with-error" width="field"><PhoneNumber /></ExampleWidth>,
     },
     {
       id: "hint-and-error",
@@ -208,7 +196,7 @@ export default function FieldPage() {
       ],
       a11y: 'aria-describedby names the message that shows: the error while there is one ("Error: Enter all 16 digits of your national ID"), else the hint.',
       code: source("hint-and-error"),
-      render: half("hint-and-error", <NationalIdWithError />),
+      render: <ExampleWidth id="hint-and-error" width="field"><NationalIdWithError /></ExampleWidth>,
     },
     {
       id: "read-only",
@@ -217,7 +205,7 @@ export default function FieldPage() {
         'Shown and sent with the form but not editable: no fill, a light edge, the value at full contrast, still focusable. A read-only value is not an answer the person gives, so the label shows no "(Optional)". Say in the hint how to change it.',
       ],
       code: source("read-only"),
-      render: half("read-only", <ReadOnlyMemberId />),
+      render: <ExampleWidth id="read-only" width="field"><ReadOnlyMemberId /></ExampleWidth>,
     },
     {
       id: "disabled",
@@ -226,7 +214,7 @@ export default function FieldPage() {
         "Only for a field that does not apply yet, with the reason in the hint. The label and hint keep their colours, so people can still read what the field is; the box turns bg-subtle and the control cannot be focused or sent. Often it is better to show the field only when it applies.",
       ],
       code: source("disabled"),
-      render: half("disabled", <MobileMoneyNumber />),
+      render: <ExampleWidth id="disabled" width="field"><MobileMoneyNumber /></ExampleWidth>,
     },
 
     /* ---- Fieldset ---- */
@@ -239,7 +227,7 @@ export default function FieldPage() {
       ],
       a11y: 'A native fieldset and legend: a screen reader reads "Date of birth, group" on entering it, then each short label (Day, Month, Year).',
       code: source("fieldset-legend"),
-      render: half("fieldset-legend", <DateOfBirthLegend />),
+      render: <ExampleWidth id="fieldset-legend" width="form"><DateOfBirthLegend /></ExampleWidth>,
     },
     {
       id: "fieldset-hint-error",
@@ -249,7 +237,7 @@ export default function FieldPage() {
       ],
       a11y: "aria-describedby on the fieldset names the hint, then the error, read when focus enters the group. The input in error gets aria-invalid; its own label stays short.",
       code: source("fieldset-hint-error"),
-      render: full("fieldset-hint-error", <NextOfKin />),
+      render: <ExampleWidth id="fieldset-hint-error" width="wide"><NextOfKin /></ExampleWidth>,
     },
     {
       id: "fieldset-disabled",
@@ -258,7 +246,7 @@ export default function FieldPage() {
         'disabled on the Fieldset disables every control inside it (the native fieldset does) and draws them disabled. Say why in the hint under the legend.',
       ],
       code: source("fieldset-disabled"),
-      render: full("fieldset-disabled", <EmployerContact />),
+      render: <ExampleWidth id="fieldset-disabled" width="wide"><EmployerContact /></ExampleWidth>,
     },
     {
       id: "legend-as-heading",
@@ -267,7 +255,7 @@ export default function FieldPage() {
         "Pass a heading element as the legend when the question heads its own part of the page: an h2 for one question in a longer form, as here, or the page's h1 when the page asks this one question. Its own classes set its size; the fieldset keeps its name, and \"(Optional)\", on an optional question, follows the heading in the caption style.",
       ],
       code: source("legend-heading"),
-      render: full("legend-as-heading", <YourEmployer />),
+      render: <ExampleWidth id="legend-as-heading" width="wide"><YourEmployer /></ExampleWidth>,
     },
 
     /* ---- Words ---- */
@@ -278,7 +266,7 @@ export default function FieldPage() {
         'Pick a language: "(Optional)", the hidden "Error:" and the password\'s Show / Hide come from FieldTextProvider; the labels, hints and errors are the form\'s own strings. Both come from the product\'s translation files. Put one provider around the app or the form per language, and set lang on the content.',
       ],
       code: source("translated"),
-      render: half("translated", <SignUpInThreeLanguages />),
+      render: <ExampleWidth id="translated" width="form"><SignUpInThreeLanguages /></ExampleWidth>,
     },
     {
       id: "long-labels",
@@ -288,9 +276,9 @@ export default function FieldPage() {
       ],
       code: source("long-labels"),
       render: (
-        <div className="w-full max-w-measure-narrow" data-example="long-labels">
+        <ExampleWidth id="long-labels" width="form">
           <EmployeeContribution />
-        </div>
+        </ExampleWidth>
       ),
     },
 
@@ -302,7 +290,7 @@ export default function FieldPage() {
         "Three Inputs, one question each. The national ID and phone number are required; email is optional and says so. IDs are text fields with a numeric keyboard, never type number; the phone field takes any format and the service normalises it.",
       ],
       code: source("member-registration"),
-      render: half("member-registration", <MemberRegistration />),
+      render: <ExampleWidth id="member-registration" width="form"><MemberRegistration /></ExampleWidth>,
     },
     {
       id: "employer-details",
@@ -311,7 +299,7 @@ export default function FieldPage() {
         "An employer's TIN, name and sector. The hints say where each answer is written (the RDB certificate) and give an example for the free-text sector. The TIN has one digit missing: the error says the format, and the value stays in the box.",
       ],
       code: source("employer-details"),
-      render: half("employer-details", <EmployerDetails />),
+      render: <ExampleWidth id="employer-details" width="form"><EmployerDetails /></ExampleWidth>,
     },
     {
       id: "bank-account",
@@ -320,7 +308,7 @@ export default function FieldPage() {
         "A bank account is one question in two parts: a Fieldset whose legend says what the account is for, the hint under it with the one condition, and two Inputs side by side from the sm breakpoint.",
       ],
       code: source("bank-account"),
-      render: full("bank-account", <BankAccount />),
+      render: <ExampleWidth id="bank-account" width="wide"><BankAccount /></ExampleWidth>,
     },
     {
       id: "date-of-birth",
@@ -330,7 +318,7 @@ export default function FieldPage() {
       ],
       a11y: "The error is not a live region: it is read with the fieldset when focus lands on the year. The status line under the button announces the save.",
       code: source("date-of-birth"),
-      render: half("date-of-birth", <DateOfBirthStep />),
+      render: <ExampleWidth id="date-of-birth" width="form"><DateOfBirthStep /></ExampleWidth>,
     },
     {
       id: "address",
@@ -339,7 +327,7 @@ export default function FieldPage() {
         "Province, district and sector in one Fieldset, three across from the sm breakpoint and stacked on a phone. The autocomplete values (address-level1 to 3) let the browser fill them in.",
       ],
       code: source("address"),
-      render: full("address", <HomeAddress />),
+      render: <ExampleWidth id="address" width="wide"><HomeAddress /></ExampleWidth>,
     },
     {
       id: "contact-details",
@@ -348,7 +336,7 @@ export default function FieldPage() {
         "A profile form mixes the three kinds of field: the member ID is shown read-only with no mark, the phone number is required and filled in, the email is optional.",
       ],
       code: source("contact-details"),
-      render: half("contact-details", <ContactDetails />),
+      render: <ExampleWidth id="contact-details" width="form"><ContactDetails /></ExampleWidth>,
     },
     {
       id: "error-summary",
@@ -359,7 +347,7 @@ export default function FieldPage() {
       ],
       a11y: 'On submit, focus moves to the summary, so a screen reader reads "There is a problem" and the list. Each link focuses its control, which then reads its label and error.',
       code: source("error-summary"),
-      render: half("error-summary", <RegistrationWithErrorSummary />),
+      render: <ExampleWidth id="error-summary" width="wide"><RegistrationWithErrorSummary /></ExampleWidth>,
     },
 
     /* ---- Building RSSB controls ---- */
@@ -371,7 +359,7 @@ export default function FieldPage() {
         "Product code never does this: it uses Input and the other RSSB controls. A raw element wrapped in Field or FieldBox to stand in for a missing control is a gap to report, not a fix.",
       ],
       code: source("text-control", "build-control"),
-      render: half("use-field-control", <BuiltMemberId />),
+      render: <ExampleWidth id="use-field-control" width="field"><BuiltMemberId /></ExampleWidth>,
     },
     {
       id: "hidden-label",
@@ -380,7 +368,7 @@ export default function FieldPage() {
         "hideLabel keeps the label for screen readers only and adds no space above the box. It exists for SearchField and OtpInput, whose purpose the magnifier, the placeholder or the cells already show; they also hide \"(Optional)\". Never on Input: its label is always visible.",
       ],
       code: source("hidden-label"),
-      render: half("hidden-label", <SearchMembers />),
+      render: <ExampleWidth id="hidden-label" width="field"><SearchMembers /></ExampleWidth>,
     },
     {
       id: "field-box-slots",
@@ -389,7 +377,7 @@ export default function FieldPage() {
         'start holds an icon or a leading text before the value, end a trailing text after it, 8 from the value. Both are decorative and aria-hidden, so the label carries the unit ("Monthly salary in RWF"). Input fills them from leadingIcon, leadingText and trailingText.',
       ],
       code: source("box-slots"),
-      render: half("field-box-slots", <BoxSlots />),
+      render: <ExampleWidth id="field-box-slots" width="field"><BoxSlots /></ExampleWidth>,
     },
     {
       id: "field-box-sizes",
@@ -398,7 +386,7 @@ export default function FieldPage() {
         "size sets the box height: sm 36, md 40 (default) and lg 48, the Button heights, so a field and a button in one row line up. sm takes 14px text, which makes iOS zoom in on focus.",
       ],
       code: source("box-sizes"),
-      render: half("field-box-sizes", <BoxSizes />),
+      render: <ExampleWidth id="field-box-sizes" width="field"><BoxSizes /></ExampleWidth>,
     },
     {
       id: "field-action-text",
@@ -408,7 +396,7 @@ export default function FieldPage() {
       ],
       a11y: 'The button\'s name is the whole action ("Show password", then "Hide password"), with no aria-pressed; a polite status says "Your password is shown" or "hidden" after each press.',
       code: source("action-text"),
-      render: half("field-action-text", <NewPassword />),
+      render: <ExampleWidth id="field-action-text" width="field"><NewPassword /></ExampleWidth>,
     },
     {
       id: "field-action-icon",
@@ -418,7 +406,7 @@ export default function FieldPage() {
       ],
       a11y: 'An icon action has no visible text, so it needs an aria-label that names the action: "Clear search".',
       code: source("action-icon"),
-      render: half("field-action-icon", <FindMember />),
+      render: <ExampleWidth id="field-action-icon" width="field"><FindMember /></ExampleWidth>,
     },
   ];
 
@@ -427,7 +415,7 @@ export default function FieldPage() {
       id="field"
       hero={{
         code: source("hero"),
-        render: half("hero", <HeroDateOfBirth />),
+        render: <ExampleWidth id="hero" width="form"><HeroDateOfBirth /></ExampleWidth>,
       }}
       usage={{
         path: "/app/pension/bank-details.tsx",

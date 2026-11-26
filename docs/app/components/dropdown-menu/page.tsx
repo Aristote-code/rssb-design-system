@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ComponentDocPage } from "@/components/docs/ComponentDocPage";
+import { ExampleWidth } from "@/components/docs/ExampleWidth";
 import { PropsTable, type PropRow } from "@/components/docs/PropsTable";
 import { Code } from "@/components/docs/Typography";
 import {
@@ -699,7 +700,7 @@ export default function DropdownMenuPage() {
   return (
     <ComponentDocPage
       id="dropdown-menu"
-      hero={{ code: heroCode, render: <HeroExample /> }}
+      hero={{ code: heroCode, render: <ExampleWidth id="hero" width="fit"><HeroExample /></ExampleWidth> }}
       api={<div className="flex flex-col gap-24">
               {parts.map((p) => (
                 <div key={p.name} className="flex flex-col gap-8">
@@ -741,7 +742,7 @@ export default function DropdownMenuPage() {
           title: "Simple",
           notes: "Text items only. Each label is a verb and the thing it acts on, in sentence case.",
           code: simpleCode,
-          render: <SimpleExample />,
+          render: <ExampleWidth id="simple" width="fit"><SimpleExample /></ExampleWidth>,
         },
         {
           id: "leading-icons",
@@ -752,14 +753,14 @@ export default function DropdownMenuPage() {
             </>
           ),
           code: leadingIconsCode,
-          render: <LeadingIconsExample />,
+          render: <ExampleWidth id="leading-icons" width="fit"><LeadingIconsExample /></ExampleWidth>,
         },
         {
           id: "descriptions",
           title: "With descriptions",
           notes: "A second line in caption-regular text-muted, for a choice the label cannot explain alone. Read after the label.",
           code: descriptionCode,
-          render: <DescriptionExample />,
+          render: <ExampleWidth id="descriptions" width="fit"><DescriptionExample /></ExampleWidth>,
         },
         {
           id: "trailing-text",
@@ -771,7 +772,7 @@ export default function DropdownMenuPage() {
             </>
           ),
           code: trailingTextCode,
-          render: <TrailingTextExample />,
+          render: <ExampleWidth id="trailing-text" width="fit"><TrailingTextExample /></ExampleWidth>,
         },
         {
           id: "groups-and-labels",
@@ -783,7 +784,7 @@ export default function DropdownMenuPage() {
             </>
           ),
           code: groupsCode,
-          render: <GroupsExample />,
+          render: <ExampleWidth id="groups-and-labels" width="fit"><GroupsExample /></ExampleWidth>,
         },
         {
           id: "separators",
@@ -794,7 +795,7 @@ export default function DropdownMenuPage() {
             </>
           ),
           code: separatorsCode,
-          render: <SeparatorsExample />,
+          render: <ExampleWidth id="separators" width="fit"><SeparatorsExample /></ExampleWidth>,
         },
         {
           id: "destructive-item",
@@ -802,7 +803,7 @@ export default function DropdownMenuPage() {
           notes: "Red text and the trash icon. One per menu, last, after a separator; it opens a confirmation and never deletes on its own.",
           a11y: "Colour is never the only cue: the label says what is deleted (Delete document, not Delete).",
           code: destructiveCode,
-          render: <DestructiveExample />,
+          render: <ExampleWidth id="destructive-item" width="fit"><DestructiveExample /></ExampleWidth>,
         },
         {
           id: "link-items",
@@ -813,7 +814,7 @@ export default function DropdownMenuPage() {
             </>
           ),
           code: linkItemsCode,
-          render: <LinkItemsExample />,
+          render: <ExampleWidth id="link-items" width="fit"><LinkItemsExample /></ExampleWidth>,
         },
         // ---- Checkbox and radio items ----
         {
@@ -821,14 +822,14 @@ export default function DropdownMenuPage() {
           title: "Checkbox items",
           notes: "A view setting turned on and off at once. The tick sits before the label; unchecked items keep the space, so the labels line up.",
           code: checkboxCode,
-          render: <CheckboxExample />,
+          render: <ExampleWidth id="checkbox-items" width="fit"><CheckboxExample /></ExampleWidth>,
         },
         {
           id: "radio-items",
           title: "Radio items",
           notes: "One choice of several, applied at once. Name the group with a DropdownMenuLabel.",
           code: radioCode,
-          render: <RadioExample />,
+          render: <ExampleWidth id="radio-items" width="form"><RadioExample /></ExampleWidth>,
         },
         // ---- States ----
         {
@@ -836,7 +837,7 @@ export default function DropdownMenuPage() {
           title: "Disabled items",
           notes: "Faded, skipped by the arrow keys and announced as unavailable. Say why next to the trigger, or leave the action out.",
           code: disabledItemsCode,
-          render: <DisabledItemsExample />,
+          render: <ExampleWidth id="disabled-items" width="fit"><DisabledItemsExample /></ExampleWidth>,
         },
         {
           id: "item-states",
@@ -846,7 +847,7 @@ export default function DropdownMenuPage() {
             "Items are at least 40 tall with a mouse and 48 on touch screens; long labels wrap and the item grows.",
           ],
           code: statesCode,
-          render: <StatesExample />,
+          render: <ExampleWidth id="item-states" width="fit"><StatesExample /></ExampleWidth>,
         },
         // ---- Triggers ----
         {
@@ -855,7 +856,7 @@ export default function DropdownMenuPage() {
           notes: "An icon-only Button with the more icon. The menu is at least menu-min-width wide.",
           a11y: "The aria-label says what the menu is for and whose it is.",
           code: iconOnlyCode,
-          render: <IconOnlyExample />,
+          render: <ExampleWidth id="icon-only-trigger" width="form"><IconOnlyExample /></ExampleWidth>,
         },
         {
           id: "trigger-variants",
@@ -866,7 +867,7 @@ export default function DropdownMenuPage() {
             </>
           ),
           code: triggerVariantsCode,
-          render: <TriggerVariantsExample />,
+          render: <ExampleWidth id="trigger-variants" width="fit"><TriggerVariantsExample /></ExampleWidth>,
         },
         {
           id: "trigger-sizes",
@@ -877,14 +878,14 @@ export default function DropdownMenuPage() {
             </>
           ),
           code: triggerSizesCode,
-          render: <TriggerSizesExample />,
+          render: <ExampleWidth id="trigger-sizes" width="fit"><TriggerSizesExample /></ExampleWidth>,
         },
         {
           id: "disabled-trigger",
           title: "Disabled trigger",
           notes: "Only when every action is unavailable for a while; say why beside it.",
           code: disabledTriggerCode,
-          render: <DisabledTriggerExample />,
+          render: <ExampleWidth id="disabled-trigger" width="fit"><DisabledTriggerExample /></ExampleWidth>,
         },
         // ---- Placement ----
         {
@@ -892,7 +893,7 @@ export default function DropdownMenuPage() {
           title: "Align start and end",
           notes: 'align="start" (the default) under a left-aligned button; align="end" at the right edge, so the menu grows inward.',
           code: placementCode,
-          render: <PlacementExample />,
+          render: <ExampleWidth id="align" width="form"><PlacementExample /></ExampleWidth>,
         },
         {
           id: "side-top",
@@ -903,14 +904,14 @@ export default function DropdownMenuPage() {
             </>
           ),
           code: sideTopCode,
-          render: <SideTopExample />,
+          render: <ExampleWidth id="side-top" width="form"><SideTopExample /></ExampleWidth>,
         },
         {
           id: "long-menus",
           title: "Long menu that scrolls",
           notes: "Past menu-max-height the menu scrolls; the arrow keys and type-ahead keep the highlighted item in view.",
           code: longCode,
-          render: <LongMenuExample />,
+          render: <ExampleWidth id="long-menus" width="fit"><LongMenuExample /></ExampleWidth>,
         },
         {
           id: "long-labels",
@@ -922,7 +923,7 @@ export default function DropdownMenuPage() {
             </>
           ),
           code: longLabelsCode,
-          render: <LongLabelsExample />,
+          render: <ExampleWidth id="long-labels" width="fit"><LongLabelsExample /></ExampleWidth>,
         },
         // ---- RSSB scenarios ----
         {
@@ -935,7 +936,7 @@ export default function DropdownMenuPage() {
             </>
           ),
           code: rowCode,
-          render: <RowActionsExample />,
+          render: <ExampleWidth id="claims-table" width="full"><RowActionsExample /></ExampleWidth>,
         },
         {
           id: "account-menu",
@@ -947,7 +948,7 @@ export default function DropdownMenuPage() {
             </>
           ),
           code: accountCode,
-          render: <AccountMenuExample />,
+          render: <ExampleWidth id="account-menu" width="fit"><AccountMenuExample /></ExampleWidth>,
         },
         {
           id: "employer-roster",
@@ -955,21 +956,21 @@ export default function DropdownMenuPage() {
           notes: "Each row shows only the action that fits the employee: Suspend or Resume, never both.",
           a11y: "Each trigger names the employee, so the triggers down the table are told apart.",
           code: rosterCode,
-          render: <EmployerRosterExample />,
+          render: <ExampleWidth id="employer-roster" width="full"><EmployerRosterExample /></ExampleWidth>,
         },
         {
           id: "statement-format",
           title: "Statement download format",
           notes: "A radio group picks the format and keeps the menu open; the last item downloads in that format.",
           code: formatCode,
-          render: <StatementFormatExample />,
+          render: <ExampleWidth id="statement-format" width="fit"><StatementFormatExample /></ExampleWidth>,
         },
         {
           id: "column-visibility",
           title: "Table column visibility",
           notes: "Checkbox items show and hide columns at once and keep the menu open. Month is always shown: checked and disabled.",
           code: columnsCode,
-          render: <ColumnVisibilityExample />,
+          render: <ExampleWidth id="column-visibility" width="full"><ColumnVisibilityExample /></ExampleWidth>,
         },
         {
           id: "card-overflow",
@@ -977,7 +978,7 @@ export default function DropdownMenuPage() {
           notes: "A ghost icon-only Button in each card's corner. An action that cannot apply is left out, not disabled.",
           a11y: "The aria-label names the account by its last four digits, as the card does.",
           code: cardCode,
-          render: <CardOverflowExample />,
+          render: <ExampleWidth id="card-overflow" width="wide"><CardOverflowExample /></ExampleWidth>,
         },
       ]}
     />

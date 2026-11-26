@@ -1,8 +1,8 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import type { Metadata } from "next";
-import type { ReactNode } from "react";
 import { ComponentDocPage, type ComponentExample } from "@/components/docs/ComponentDocPage";
+import { ExampleWidth } from "@/components/docs/ExampleWidth";
 import { SearchSectors } from "./_examples/clear-and-escape";
 import { SearchStatements } from "./_examples/disabled";
 import { EmployerRoster } from "./_examples/employer-roster";
@@ -53,26 +53,6 @@ export function MemberSearch({ onFind }: { onFind: (query: string) => void }) {
   );
 }`;
 
-/* Preview frames: half the column for one field, the full column for lists and toolbars, a
-   phone's width (400) for the mobile and long-label examples. */
-const half = (id: string, node: ReactNode, force?: string) => (
-  <div className="grid w-full sm:grid-cols-2" data-example={id}>
-    <div className="min-w-0" data-force-field={force}>
-      {node}
-    </div>
-  </div>
-);
-const full = (id: string, node: ReactNode) => (
-  <div className="w-full" data-example={id}>
-    {node}
-  </div>
-);
-const phone = (id: string, node: ReactNode) => (
-  <div className="w-full max-w-measure-narrow" data-example={id}>
-    {node}
-  </div>
-);
-
 export default function SearchFieldPage() {
   const examples: ComponentExample[] = [
     /* ---- States ---- */
@@ -84,7 +64,7 @@ export default function SearchFieldPage() {
       ],
       a11y: 'The input is named by the hidden label, and the search landmark around it takes the same name: "Search employers, search". The magnifier is decorative and hidden from screen readers.',
       code: source("empty"),
-      render: half("empty", <SearchEmployers />),
+      render: <ExampleWidth id="empty" width="field"><SearchEmployers /></ExampleWidth>,
     },
     {
       id: "filled",
@@ -94,7 +74,7 @@ export default function SearchFieldPage() {
       ],
       a11y: 'Clear is a real button named "Clear search" (the clearSearch word of FieldTextProvider; clearLabel names one search on its own). Tab reaches it after the input.',
       code: source("filled"),
-      render: half("filled", <SearchPensioners />),
+      render: <ExampleWidth id="filled" width="field"><SearchPensioners /></ExampleWidth>,
     },
     {
       id: "hover",
@@ -103,7 +83,7 @@ export default function SearchFieldPage() {
         "Pointer over the box turns its edge border-primary; nothing else changes. A press anywhere on the box, the magnifier included, puts the caret in the input. Drawn here statically.",
       ],
       code: source("hover"),
-      render: half("hover", <SearchContributions />, "hover"),
+      render: <ExampleWidth id="hover" width="field" forceField="hover"><SearchContributions /></ExampleWidth>,
     },
     {
       id: "focus",
@@ -112,7 +92,7 @@ export default function SearchFieldPage() {
         "Focus in the input draws the border-primary edge and the RSSB focus ring (2px border-focus, 2px away) around the whole box, from a click as well as from the keyboard. Keyboard focus on Clear rings only Clear's square. Drawn here statically.",
       ],
       code: source("focus"),
-      render: half("focus", <SearchPensionPayments />, "focus"),
+      render: <ExampleWidth id="focus" width="field" forceField="focus"><SearchPensionPayments /></ExampleWidth>,
     },
     {
       id: "disabled",
@@ -121,7 +101,7 @@ export default function SearchFieldPage() {
         "Only when the search does not apply yet, with the reason in the hint. The box turns bg-subtle, the magnifier and value text-neutral-disabled, there is no Clear, and the input cannot be focused. A submit Button beside it is disabled with it. Often it is better to show the search only once it applies.",
       ],
       code: source("disabled"),
-      render: half("disabled", <SearchStatements />),
+      render: <ExampleWidth id="disabled" width="field"><SearchStatements /></ExampleWidth>,
     },
     {
       id: "error",
@@ -131,7 +111,7 @@ export default function SearchFieldPage() {
       ],
       a11y: 'The input gets aria-invalid, and aria-describedby names the error, read after a hidden "Error:" when the box gets focus.',
       code: source("with-error"),
-      render: half("error", <SearchDependants />),
+      render: <ExampleWidth id="error" width="field"><SearchDependants /></ExampleWidth>,
     },
     {
       id: "hint",
@@ -141,7 +121,7 @@ export default function SearchFieldPage() {
       ],
       a11y: "aria-describedby names the hint, so it is read with the hidden label when the box gets focus.",
       code: source("hint"),
-      render: half("hint", <SearchBeneficiaries />),
+      render: <ExampleWidth id="hint" width="field"><SearchBeneficiaries /></ExampleWidth>,
     },
 
     /* ---- Sizes ---- */
@@ -152,21 +132,21 @@ export default function SearchFieldPage() {
         "36 tall, caption-regular value, 16 icons, Clear 34 square. For table toolbars on desktop screens used with a pointer, beside sm Buttons; never on touch screens, where 14px text makes iOS zoom in. The submit Button takes the field's size, here outline because the page already has its primary button.",
       ],
       code: source("size-sm"),
-      render: half("size-sm", <SearchReceipts />),
+      render: <ExampleWidth id="size-sm" width="field"><SearchReceipts /></ExampleWidth>,
     },
     {
       id: "size-md",
       title: "Medium (md)",
       notes: ["40 tall, content-regular value, 20 icons, Clear 38 square. The default, for searches on pages and panels, beside md Buttons."],
       code: source("size-md"),
-      render: half("size-md", <SearchHealthFacilities />),
+      render: <ExampleWidth id="size-md" width="field"><SearchHealthFacilities /></ExampleWidth>,
     },
     {
       id: "size-lg",
       title: "Large (lg)",
       notes: ["48 tall, content-regular value, 20 icons, Clear 46 square. For mobile screens and for a search that is the main thing on its page, beside lg Buttons."],
       code: source("size-lg"),
-      render: half("size-lg", <SearchBranches />),
+      render: <ExampleWidth id="size-lg" width="field"><SearchBranches /></ExampleWidth>,
     },
 
     /* ---- Behaviour and slots ---- */
@@ -179,7 +159,7 @@ export default function SearchFieldPage() {
       ],
       a11y: "Clear puts focus back in the input whether it was pressed with a pointer or from the keyboard; the status line under the box says the search was cleared.",
       code: source("clear-and-escape"),
-      render: half("clear-and-escape", <SearchSectors />),
+      render: <ExampleWidth id="clear-and-escape" width="field"><SearchSectors /></ExampleWidth>,
     },
     {
       id: "with-submit",
@@ -189,7 +169,7 @@ export default function SearchFieldPage() {
       ],
       a11y: "The button is a real button with its own visible label (\"Search\"); a status line announces what is being searched, and focus stays in the box.",
       code: source("with-submit"),
-      render: half("with-submit", <SearchEmployersByTin />),
+      render: <ExampleWidth id="with-submit" width="field"><SearchEmployersByTin /></ExampleWidth>,
     },
     {
       id: "visible-label",
@@ -198,7 +178,7 @@ export default function SearchFieldPage() {
         "hideLabel={false} shows the label above the box, for a search whose purpose the page around it does not already make clear. Still no \"(Optional)\": a search is never a question to answer.",
       ],
       code: source("visible-label"),
-      render: half("visible-label", <SearchMemberRegister />),
+      render: <ExampleWidth id="visible-label" width="field"><SearchMemberRegister /></ExampleWidth>,
     },
     {
       id: "translated",
@@ -207,7 +187,7 @@ export default function SearchFieldPage() {
         "Every word comes from the product's translation files: the label, the placeholder and, with a submit button, its label on the field; Clear's name (clearSearch) in the FieldTextProvider that translates every form control. Set lang on the passage in another language.",
       ],
       code: source("translated"),
-      render: half("translated", <SearchMembersTranslated />),
+      render: <ExampleWidth id="translated" width="field"><SearchMembersTranslated /></ExampleWidth>,
     },
     {
       id: "long-labels",
@@ -216,7 +196,7 @@ export default function SearchFieldPage() {
         "Drawn 400 wide, about a phone's width. A visible label wraps. The box keeps at least search-field-min-width (192, about 13 typed characters) and the submit Button its whole label: \"Shakisha\" fits beside the box, while \"Rechercher un membre\" does not and wraps under it, at the start. Keep the button to a word or two on a phone where you can. A placeholder cannot wrap: keep it short and let the label carry the full meaning.",
       ],
       code: source("long-labels"),
-      render: phone("long-labels", <FindMemberLongLabels />),
+      render: <ExampleWidth id="long-labels" width="form"><FindMemberLongLabels /></ExampleWidth>,
     },
 
     /* ---- RSSB searches ---- */
@@ -228,7 +208,7 @@ export default function SearchFieldPage() {
       ],
       a11y: "Focus stays in the box after a search; the status line (role status) announces \"2 members found\", and the list follows it in reading order.",
       code: source("find-member"),
-      render: half("find-member", <FindMember />),
+      render: <ExampleWidth id="find-member" width="form"><FindMember /></ExampleWidth>,
     },
     {
       id: "search-claims",
@@ -238,7 +218,7 @@ export default function SearchFieldPage() {
       ],
       a11y: "The count is a polite status region; focus never moves to the results.",
       code: source("search-claims"),
-      render: full("search-claims", <SearchClaims />),
+      render: <ExampleWidth id="search-claims" width="wide"><SearchClaims /></ExampleWidth>,
     },
     {
       id: "help-centre",
@@ -247,7 +227,7 @@ export default function SearchFieldPage() {
         "On the help centre the search is the main thing on the page: lg, with a Search button, and a placeholder that gives an example of what people ask (\"e.g. pension age\"). Try \"pension\" or \"maternity\".",
       ],
       code: source("help-centre"),
-      render: full("help-centre", <SearchHelp />),
+      render: <ExampleWidth id="help-centre" width="wide"><SearchHelp /></ExampleWidth>,
     },
     {
       id: "employer-roster",
@@ -257,7 +237,7 @@ export default function SearchFieldPage() {
       ],
       a11y: "Without the landmark the input is still named by its label (\"Search employees\"); the count \"Showing 2 of 6 employees\" is announced 300 ms after typing stops.",
       code: source("employer-roster"),
-      render: full("employer-roster", <EmployerRoster />),
+      render: <ExampleWidth id="employer-roster" width="full"><EmployerRoster /></ExampleWidth>,
     },
     {
       id: "no-results",
@@ -267,7 +247,7 @@ export default function SearchFieldPage() {
       ],
       a11y: "The message is in the status region, so it is announced as it appears.",
       code: source("no-results"),
-      render: half("no-results", <NoMembersFound />),
+      render: <ExampleWidth id="no-results" width="form"><NoMembersFound /></ExampleWidth>,
     },
     {
       id: "mobile",
@@ -276,7 +256,7 @@ export default function SearchFieldPage() {
         "On a phone, a Search contributions button opens the search across the full width at lg, with Cancel beside it at the same size and outside the box. Cancel closes the search, shows the whole list again and puts focus back on the button that opened it.",
       ],
       code: source("mobile"),
-      render: phone("mobile", <SearchContributionsOnMobile />),
+      render: <ExampleWidth id="mobile" width="form"><SearchContributionsOnMobile /></ExampleWidth>,
     },
   ];
 
@@ -285,7 +265,7 @@ export default function SearchFieldPage() {
       id="search-field"
       hero={{
         code: source("hero"),
-        render: half("hero", <SearchMembers />),
+        render: <ExampleWidth id="hero" width="field"><SearchMembers /></ExampleWidth>,
       }}
       usage={{
         path: "/app/staff/find-member.tsx",
