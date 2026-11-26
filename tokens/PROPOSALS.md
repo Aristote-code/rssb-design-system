@@ -383,3 +383,13 @@ Changed values (light only unless stated; dark unchanged):
 | `border-error-disabled` | disabled-red `#ad7573` (3.77:1) | error-100 `#fccfcf` (1.40:1) | The enabled edge is now the soft error-200 (2.01:1, chroma 0.110); the disabled edge must be fainter and less saturated (chroma 0.051). Dark stays error-800 (1.60 / 1.41 / 1.11, under the new error-700 edge) |
 
 Button table changes that use existing tokens: Outline label `text-secondary` (8.43:1 light, 10.58:1 dark) instead of `text-primary`, `text-primary` on hover (16.51 / 11.97:1) and press (14.67 / 8.02:1); Outline hover `bg-muted` and pressed `bg-muted-hover` as before. Ghost: label `text-secondary`, hover `bg-muted` + `text-primary`, pressed `bg-muted-hover` + `text-primary` (was a black label turning indigo, no hover fill: AlignUI's ghost). Destructive: `bg-surface` fill (was transparent) with `shadow-control`, as AlignUI and Untitled. Secondary and Tertiary are unchanged: their tints already sit in AlignUI's range. `border-strong` no longer names the Outline button; `bg-muted` and `bg-muted-hover` now name Ghost too.
+
+## 14. Brand icon colour (T13b)
+
+The RSSB file draws its standalone icons in the primary indigo in the Iconsax bulk style (filled, the back shape faded), and the user asked for that look in the system. The Icon component gains a `bulk` variant (the Iconsax bulk twin of each linear icon, its faded shapes at 0.4 opacity); controls keep the linear style. No icon token was indigo (`icon-default` and `icon-strong` are neutral), so standalone bulk icons need one.
+
+| Token | Light | Dark (proposed) | Used for | Contrast (3:1) |
+|---|---|---|---|---|
+| `icon-brand` | primary-600 `#3725c7` | primary-300 `#afa8e9` | A standalone bulk icon: feature, category and card icons, empty states, onboarding. Never inside a control, never text | The colour on the surface: light 9.33 on white, 8.87 on `bg-subtle`, 7.80 on `bg-primary-subtle`; dark 8.32 / 7.33 on page / surface, 8.44 on `bg-primary-subtle`. The full-strength mark on its own 0.4 fill: light 4.26 / 4.08 / 3.72, dark 3.53 / 3.13 / 3.64 |
+
+The faded back shape is decorative (light 2.19:1 on white, dark 2.33:1 on `bg-surface`); the mark drawn on it at full strength carries the meaning and keeps 3:1 against that fill (`npm run check:contrast`, section 1a). On `bg-raised` and `bg-muted` that mark drops to 2.68:1 in dark, so the note leaves them out: a bulk icon does not go on a menu, dialog or chip surface. Dark uses the same primary-300 as `border-focus` and `text-link` in dark, since primary-600 is under 3:1 on the dark surfaces.

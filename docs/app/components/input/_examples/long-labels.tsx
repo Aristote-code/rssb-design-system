@@ -3,8 +3,8 @@ import { Input } from "@/registry/ui/input";
 
 /* The field's own words, from the translation files. Kept outside the component so the provider
    does not re-render its fields on every render. */
-const rw: Partial<FieldText> = { required: "(birakenewe)", optional: "(si ngombwa)", errorPrefix: "Ikosa:" };
-const fr: Partial<FieldText> = { required: "(obligatoire)", optional: "(facultatif)", errorPrefix: "Erreur :" };
+const rw: Partial<FieldText> = { optional: "(Si ngombwa)", errorPrefix: "Ikosa:" };
+const fr: Partial<FieldText> = { optional: "(Facultatif)", errorPrefix: "Erreur :" };
 
 /* Labels, hints and errors wrap; the box keeps its height. Mobile forms use lg. */
 export function LongLabelsOnAPhone() {

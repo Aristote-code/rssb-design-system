@@ -13,13 +13,13 @@ export function MemberSearch() {
 ## Rules
 
 1. **Use SearchField for finding things**, never Input with a magnifier: it brings the `<search>` landmark, Clear, Escape and the search keyboard. An answer the person gives in a form (their member ID) is an Input.
-2. **The `label` says what is searched**, specific and translated: "Search members", "Search claims", never "Search" alone. It names the input and the landmark. `hideLabel` (default) keeps it for screen readers only; set `hideLabel={false}` where the page does not already make the purpose clear. No "(required)" or "(optional)": a search is never a question.
+2. **The `label` says what is searched**, specific and translated: "Search members", "Search claims", never "Search" alone. It names the input and the landmark. `hideLabel` (default) keeps it for screen readers only; set `hideLabel={false}` where the page does not already make the purpose clear. No "(Optional)": a search is never a question.
 3. **The `placeholder` says what can be typed**: "Member ID or name", "Claim number or member name", "e.g. pension age". Never "Search" or "Search anything", and keep it short: a placeholder cannot wrap.
 4. **Live or submitted.** A search that filters a list already on the page runs as people type: `value` and `onValueChange`, no button. A server lookup runs on submit: `submitLabel` ("Search", "Find member") and `onSearch`, which Enter also calls.
 5. **The submit Button sits beside the box, never inside it**, and the component draws it at the field's `size`. `submitVariant` is `primary` when finding is the view's main action, `outline` or `secondary` when the view already has a primary button. Never a magnifier button in the box, and no other action inside the box: Clear is the only one. The Button keeps its whole label; the box keeps at least `search-field-min-width` (192), and in a row too narrow for both the Button wraps under the box. Keep `submitLabel` to a word or two on phones so it stays beside the box.
 6. **One landmark per distinct search.** Keep `landmark` (default true) for a page's or a panel's search. Set `landmark={false}` for a search inside another landmark that filters what is next to it, such as a table toolbar.
 7. **Announce results, never move focus to them.** Put the count in a polite `role="status"` region ("12 members found"); for a live search, update it 300 ms after typing stops. Focus stays in the box.
-8. **No results is a status, not an error.** Say what was searched and what to try ("No members match "Mukamanaa". Check the spelling or search by member ID."), and offer Clear search. `error` is only for a rule the search needs ("Enter at least 3 letters of the name"); it sits above the box.
+8. **No results is a status, not an error.** Say what was searched and what to try ("No members match "Mukamanaa". Check the spelling or search by member ID."), and offer Clear search. `error` is only for a rule the search needs ("Enter at least 3 letters of the name"); it sits under the box.
 9. **Size by context, and match the row.** `md` (40, default) on pages and panels; `lg` (48) on mobile screens and for a page's main search (the help centre); `sm` (36) only in pointer-first desktop table toolbars. Filter, Download and Cancel Buttons beside it take the same `size`.
 10. **On a phone**, open the search full width at `lg` with a ghost Button "Cancel" beside it, same size; Cancel closes the search and puts focus back on what opened it.
 11. **Suggestions under the box are a combobox**, which the system does not have: report the gap. Never build a suggestion list on SearchField.
@@ -200,7 +200,7 @@ Clear's name comes from the `FieldTextProvider` around the app or form, with the
 import { FieldTextProvider } from "@/components/ui/field";
 import { SearchField } from "@/components/ui/search-field";
 
-const fr = { clearSearch: "Effacer la recherche", required: "(obligatoire)", optional: "(facultatif)", errorPrefix: "Erreur :" };
+const fr = { clearSearch: "Effacer la recherche", optional: "(Facultatif)", errorPrefix: "Erreur :" };
 
 export function FrenchMemberSearch({ onSearch }: { onSearch: (query: string) => void }) {
   return (

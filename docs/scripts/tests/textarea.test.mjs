@@ -5,17 +5,18 @@
 // 1. Height: rows 1 / 2 / 4 / 8 are 40 / 64 / 112 / 208 tall (24 a line, 8 padding, 1 border); a
 //    one-row Textarea is as tall as the md Input and Button beside it and shares their edges; the
 //    textarea fills the box inside its border.
-// 2. Wiring: the label click focuses the textarea; aria-describedby lists the error, the hint, then
-//    the count; the hidden "Error:" is read first; aria-invalid and aria-required; "(required)" hidden
-//    from screen readers, "(optional)" read; a read-only field shows neither; order on screen is
-//    label, hint, error, box, count; a Fieldset carries the necessity and the error.
+// 2. Wiring: the label click focuses the textarea; the error replaces the hint, and aria-describedby
+//    names it, then the count; the hidden "Error:" is read first; aria-invalid and aria-required; no
+//    mark on a required label, "(Optional)" read on an optional one; a read-only field shows none;
+//    order on screen is label, box, then one line with the message at its start and the count at its
+//    end, 4 under the box; a Fieldset carries the error.
 // 3. Focus and hover look: a 2px solid border-focus outline 2px away and a border-primary edge (an
 //    error keeps border-error); real hover turns the edge border-primary; read-only has no fill.
 // 4. Keyboard (no APG pattern: a native textarea): Tab order skips the disabled field and reaches the
 //    read-only one; Enter adds a line and never submits the form; Tab leaves (no tab character);
 //    read-only is not editable.
-// 5. Soft limit: typing and pasting past characterLimit keeps every character; the count reads
-//    "You have N characters remaining" / "too many", text-muted then text-error, the box turns
+// 5. Soft limit: typing and pasting past characterLimit keeps every character; the count shows
+//    "N/limit" and reads "You have N characters remaining" / "too many", text-muted then text-error, the box turns
 //    border-error and aria-invalid; the polite status stays quiet while typing and says the count
 //    once typing pauses (~1 s); a controlled value and a form reset update the count; countThreshold
 //    hides the count (space kept, not described, not announced) until the share is reached.
@@ -98,7 +99,7 @@ const boxOf = (page, id) => page.evaluate((i) => {
     const order = els.map((e) => (e?.dataset.rssb === "field-error" ? "error" : e?.dataset.rssb === "textarea-count" ? "count" : e ? "hint" : "missing"));
     return { order, text, invalid: ta.getAttribute("aria-invalid"), required: ta.getAttribute("aria-required"), nativeRequired: ta.required };
   });
-  check(err.order.join() === "error,hint", `aria-describedby lists the error, then the hint (${err.order.join(", ")})`);
+  check(err.order.join() === "error", `the error replaces the hint in aria-describedby (${err.order.join(", ")})`);
   check(err.text.startsWith("Error: Say what you were doing"), `the description is read as "${err.text.slice(0, 60)}…" (hidden "Error:" first)`);
   check(err.invalid === "true", "aria-invalid=true on the textarea in error");
   check(err.required === "true" && err.nativeRequired, "required textarea has required and aria-required=true");
@@ -109,11 +110,24 @@ const boxOf = (page, id) => page.evaluate((i) => {
     const ids = (ta.getAttribute("aria-describedby") ?? "").split(/\s+/);
     const kinds = ids.map((id) => document.getElementById(id)?.dataset.rssb ?? "hint");
     const top = (sel) => c.querySelector(sel).getBoundingClientRect().top;
-    return { kinds, layout: [top("label"), top("[data-rssb='field'] > div > p:not([data-rssb])"), top("[data-rssb='field-error']"), top("[data-rssb='field-box']"), top("[data-rssb='textarea-count']")], gap: top("[data-rssb='textarea-count']") - c.querySelector("[data-rssb='field-box']").getBoundingClientRect().bottom, live: c.querySelector("[data-rssb='field-error']").closest("[aria-live],[role=status],[role=alert]") !== null };
+    const rect = (sel) => c.querySelector(sel).getBoundingClientRect();
+    const box = rect("[data-rssb='field-box']");
+    const error = rect("[data-rssb='field-error']");
+    const count = rect("[data-rssb='textarea-count']");
+    return {
+      kinds,
+      hintShown: c.querySelector("[data-rssb='field-hint']") !== null,
+      layout: [top("label"), box.top, error.top],
+      gap: error.top - box.bottom,
+      countRow: Math.abs(count.top - error.top),
+      countEnd: Math.abs(count.right - box.right),
+      errorStart: Math.abs(error.left - box.left),
+      live: c.querySelector("[data-rssb='field-error']").closest("[aria-live],[role=status],[role=alert]") !== null,
+    };
   });
-  check(all.kinds.join() === "field-error,hint,textarea-count", `with a hint, an error and a limit, aria-describedby is error, hint, count (${all.kinds.join(", ")})`);
-  check(all.layout.every((v, i, a) => i === 0 || v > a[i - 1]), `order on screen: label, hint, error, box, count (tops ${all.layout.map(Math.round).join(" < ")})`);
-  check(Math.abs(all.gap - 8) < 0.5, `the count sits 8 under the box (${all.gap})`);
+  check(all.kinds.join() === "field-error,textarea-count" && !all.hintShown, `with a hint, an error and a limit, the error replaces the hint: aria-describedby is error, count (${all.kinds.join(", ")})`);
+  check(all.layout.every((v, i, a) => i === 0 || v > a[i - 1]), `order on screen: label, box, error (tops ${all.layout.map(Math.round).join(" < ")})`);
+  check(Math.abs(all.gap - 4) < 0.5 && all.countRow < 0.5 && all.countEnd < 0.5 && all.errorStart < 0.5, `one line 4 under the box: the error at its start, the count at its end (gap ${all.gap}, count row ${all.countRow}, end ${all.countEnd})`);
   check(!all.live, "the field error is not a live region (read with the field)");
 
   const name = (id) =>
@@ -124,11 +138,11 @@ const boxOf = (page, id) => page.evaluate((i) => {
       return { visible: label.textContent.replace(/\s+/g, " ").trim(), read: clone.textContent.replace(/\s+/g, " ").trim() };
     }, id);
   const req = await name("fx-reason");
-  check(req.visible === "Reason for your appeal (required)" && req.read === "Reason for your appeal", `required: shows "${req.visible}", reads "${req.read}" (aria-required says it)`);
+  check(req.visible === "Reason for your appeal" && req.read === "Reason for your appeal", `required: no mark ("${req.visible}"; aria-required says it)`);
   const opt = await name("fx-optional");
-  check(opt.visible === "Anything else we should know (optional)" && opt.read === opt.visible, `optional: shows and reads "${opt.read}"`);
+  check(opt.visible === "Anything else we should know (Optional)" && opt.read === opt.visible, `optional: shows and reads "${opt.read}"`);
   const ro = await name("fx-readonly");
-  check(ro.visible === "Decision you are appealing", `read-only: no necessity word ("${ro.visible}")`);
+  check(ro.visible === "Decision you are appealing", `read-only: no mark ("${ro.visible}")`);
   check(await page.evaluate(() => !document.getElementById("fx-optional").hasAttribute("aria-required") && !document.getElementById("fx-reason").hasAttribute("aria-invalid")), "optional textarea has no aria-required; a valid one has no aria-invalid");
 
   const fs = await page.evaluate(() => {
@@ -137,7 +151,7 @@ const boxOf = (page, id) => page.evaluate((i) => {
     const label = document.querySelector('label[for="fx-fs-directions"]').textContent.trim();
     return { legend, label, invalid: document.getElementById("fx-fs-directions").getAttribute("aria-invalid"), village: document.getElementById("fx-fs-village").getAttribute("aria-invalid") };
   });
-  check(fs.legend === "Address (required)" && fs.label === "Directions to your home", `Fieldset: the legend carries the necessity ("${fs.legend}"), the textarea does not ("${fs.label}")`);
+  check(fs.legend === "Address" && fs.label === "Directions to your home", `Fieldset: a required legend and the textarea inside show no mark ("${fs.legend}"; "${fs.label}")`);
   check(fs.invalid === "true" && fs.village === null, "Fieldset error: the textarea follows it; the input with invalid={false} does not");
   await ctx.close();
 }
@@ -232,7 +246,8 @@ const boxOf = (page, id) => page.evaluate((i) => {
       const cs = getComputedStyle(count);
       return {
         value: ta.value,
-        count: count.textContent,
+        count: count.querySelector(".sr-only").textContent,
+        digits: count.querySelector('[aria-hidden="true"]').textContent,
         colour: cs.color,
         visible: cs.visibility,
         described: (ta.getAttribute("aria-describedby") ?? "").split(/\s+/).includes(count.id),
@@ -244,7 +259,7 @@ const boxOf = (page, id) => page.evaluate((i) => {
     }, id);
 
   const s0 = await state("fx-limit");
-  check(s0.count === "You have 20 characters remaining" && s0.colour === muted && s0.described, `at rest: "${s0.count}" in text-muted, in aria-describedby`);
+  check(s0.digits === "0/20" && s0.count === "You have 20 characters remaining" && s0.colour === muted && s0.described, `at rest: "${s0.digits}" on screen in text-muted, "${s0.count}" for screen readers, in aria-describedby`);
   check(s0.role === "status" && s0.status === "", "a polite status region (role status) exists and is empty before typing");
 
   await page.focus("#fx-limit");
@@ -260,7 +275,7 @@ const boxOf = (page, id) => page.evaluate((i) => {
   await page.waitForTimeout(300);
   const s3 = await state("fx-limit");
   check(s3.value === "Pension late since October 2026", `typing past the limit keeps every character (${s3.value.length} of 20)`);
-  check(s3.count === "You have 11 characters too many" && s3.colour === errorText, `over the limit: "${s3.count}" in text-error`);
+  check(s3.digits === "31/20" && s3.count === "You have 11 characters too many" && s3.colour === errorText, `over the limit: "${s3.digits}" in text-error, read "${s3.count}"`);
   check(s3.invalid === "true" && s3.edge === errorEdge, "over the limit: aria-invalid and border-error on the box");
   check(s3.status === "You have 8 characters remaining", "the status does not change on every key");
   await page.waitForTimeout(1200);
@@ -377,13 +392,13 @@ const boxOf = (page, id) => page.evaluate((i) => {
     const box = field.querySelector("[data-rssb='field-box']").getBoundingClientRect();
     const over = [...field.querySelectorAll("*")].filter((e) => !e.classList.contains("sr-only") && e.getBoundingClientRect().right > fr.right + 0.5).map((e) => e.tagName);
     const count = field.querySelector("[data-rssb='textarea-count']");
-    return { lines: Math.round(label.getBoundingClientRect().height / lh), over, page: document.documentElement.scrollWidth, view: window.innerWidth, boxW: box.width, fieldW: fr.width, count: count.textContent, countColour: getComputedStyle(count).color };
+    return { lines: Math.round(label.getBoundingClientRect().height / lh), over, page: document.documentElement.scrollWidth, view: window.innerWidth, boxW: box.width, fieldW: fr.width, count: count.querySelector(".sr-only").textContent, digits: count.querySelector('[aria-hidden="true"]').textContent, countColour: getComputedStyle(count).color };
   });
   check(r.lines >= 2, `the long French label wraps (${r.lines} lines)`);
   check(r.over.length === 0, `nothing in the field overflows it (${r.over.join(", ") || "none"})`);
   check(r.page <= r.view, `no sideways scroll at 390 (scrollWidth ${r.page})`);
   check(Math.abs(r.boxW - r.fieldW) < 0.5, "the box fills the field width");
-  check(/^Vous avez \d+ caractères en trop$/.test(r.count), `the count uses the translated words ("${r.count}")`);
+  check(/^Vous avez \d+ caractères en trop$/.test(r.count) && /^[\d\s\u202f]+\/[\d\s\u202f]+$/.test(r.digits), `the count uses the translated words ("${r.count}", "${r.digits}")`);
   await ctx.close();
 }
 

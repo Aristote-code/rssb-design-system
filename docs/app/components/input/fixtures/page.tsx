@@ -47,7 +47,7 @@ function slotProps(slot: (typeof SLOTS)[number]): Partial<InputProps> & { label:
   }
 }
 
-const fr = { required: "(obligatoire)", optional: "(facultatif)", errorPrefix: "Erreur :", show: "Afficher", hide: "Masquer", showPassword: "Afficher le mot de passe", hidePassword: "Masquer le mot de passe", passwordShown: "Votre mot de passe est affiché", passwordHidden: "Votre mot de passe est masqué" };
+const fr = { optional: "(Facultatif)", errorPrefix: "Erreur :", show: "Afficher", hide: "Masquer", showPassword: "Afficher le mot de passe", hidePassword: "Masquer le mot de passe", passwordShown: "Votre mot de passe est affiché", passwordHidden: "Votre mot de passe est masqué" };
 
 export default function InputFixtures() {
   return (

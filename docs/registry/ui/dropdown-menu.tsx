@@ -106,26 +106,33 @@ const contentBase = [
   "[scrollbar-color:var(--rssb-border-strong)_transparent] scroll-py-4 outline-none",
 ].join(" ");
 
-/* Item (base): min height control-md-height (40) for a mouse or pen, control-lg-height (48) under a coarse
-   pointer (touch); space-12 / space-8 padding (space-12 / space-12 on touch), so a one-line item is
-   24 + 16 = 40 (24 + 24 = 48) and a wrapped label keeps its lines off the edges. radius-sm: the
-   highlight sits inside the content padding. Label content-accent (16/24/500); labels wrap, never
-   truncate. The keyboard-highlighted item also shows the focus ring INSIDE its edge (the fill alone
-   is 1.20:1 against bg-raised): focus-ring-width in border-focus, offset minus focus-ring-width. A
-   pointer highlight shows the fill only ([data-modality] on the content says which input moved it). */
+/* Item (base), measured on AlignUI and Untitled UI (14/20 label, 16 icon, 8 icon to label, text 16
+   from the menu edge): label caption-medium (14/20/500); a 16 linear icon (icon-16) 8 before it;
+   space-12 across, so with the content's space-4 the text starts 16 from the menu edge. Height: at
+   least control-md-height (40) for a mouse or pen, where both references use 36 (RSSB keeps its
+   40 minimum target), and control-lg-height (48) under a coarse pointer (touch). The row is centred
+   in that height (content-center: flex-wrap never wraps here, as the label's basis is 0), while the
+   icon stays on the label's first line, so a description or a wrapped label grows downwards; a
+   wrapped label keeps space-8 (touch space-12) off the edges. radius-sm: the highlight sits
+   inside the content padding. Labels wrap, never truncate. The keyboard-highlighted item also
+   shows the focus ring INSIDE its edge (the fill alone is 1.20:1 against bg-raised), as Untitled
+   UI does: focus-ring-width in border-focus, offset minus focus-ring-width. A pointer highlight
+   shows the fill only ([data-modality] on the content says which input moved it). */
 const base = [
-  "group/item relative flex w-full select-none items-start gap-8 rounded-sm px-12 py-8 text-left no-underline",
+  "group/item relative flex w-full select-none flex-wrap content-center items-start gap-8 rounded-sm px-12 py-8 text-left no-underline",
   "min-h-control-md-height [@media(pointer:coarse)]:min-h-control-lg-height [@media(pointer:coarse)]:py-12",
-  "cursor-pointer text-content-accent break-words outline-none",
+  "cursor-pointer text-caption-medium break-words outline-none",
   "transition-colors duration-fast ease-standard motion-reduce:transition-none",
   "data-[disabled]:cursor-not-allowed data-[disabled]:bg-transparent data-[disabled]:text-neutral-disabled",
   "group-data-[modality=keyboard]/menu:data-[highlighted]:focus-ring",
   "group-data-[modality=keyboard]/menu:data-[highlighted]:![outline-offset:calc(var(--rssb-focus-ring-width)*-1)]",
 ].join(" ");
 
-/* icon-20 beside 16/24 text: space-2 down so it centres on the first line of the label. */
-const iconBox = "mt-2 flex shrink-0";
-const trailingBox = "ml-auto flex shrink-0 pt-2 text-caption-regular";
+/* The leading slot: an icon-16 box before the label, space-2 down so it centres on the label's 20
+   line. Checkbox and radio items keep the slot empty while unchecked (as Untitled UI), so their labels
+   line up with the checked one and with icon items. */
+const iconBox = "mt-2 flex size-icon-16 shrink-0";
+const trailingBox = "ml-auto flex shrink-0 text-caption-regular";
 
 type Modality = "keyboard" | "pointer";
 type MenuState = {
@@ -165,6 +172,19 @@ function focusBeside(from: HTMLElement | null, direction: 1 | -1) {
   );
   const i = order.indexOf(from);
   (order[i + direction] ?? from).focus();
+}
+
+/** Development warnings for a menu's items: icons on all or none, one destructive item, last. */
+const checkedMenus = new WeakSet<HTMLElement>();
+function checkItems(el: HTMLElement) {
+  if (!el.isConnected || checkedMenus.has(el)) return;
+  checkedMenus.add(el);
+  const items = Array.from(el.querySelectorAll<HTMLElement>(ITEM_ROLES));
+  const withIcon = items.filter((i) => i.hasAttribute("data-leading-icon")).length;
+  if (withIcon > 0 && withIcon < items.length) console.warn("DropdownMenu: give every item in a menu a leadingIcon, or none, so the labels line up (checkbox and radio items keep a tick slot before the label, so a menu that has them gives its other items icons).");
+  const destructive = items.filter((i) => i.dataset.variant === "destructive");
+  const placed = destructive.length === 0 || (destructive.length === 1 && destructive[0] === items[items.length - 1] && afterSeparator(destructive[0], el));
+  if (!placed) console.warn("DropdownMenu: one destructive item at most, last in the menu, after a DropdownMenuSeparator.");
 }
 
 /** Is the item (or the group it opens) directly after a separator? */
@@ -279,21 +299,13 @@ export const DropdownMenuContent = React.forwardRef<HTMLDivElement, DropdownMenu
   const state = useMenuState("DropdownMenuContent");
   const local = React.useRef<HTMLDivElement | null>(null);
   const mergedRef = useMergedRef(ref, local, (node: HTMLDivElement | null) => {
+    if (!node) return;
     // Start in the mode that opened the menu; keydown and pointer moves switch it (no re-render).
-    if (node) node.dataset.modality = state.modality.current;
+    node.dataset.modality = state.modality.current;
+    // The content mounts each time the menu opens: check its items once they are in place.
+    if (process.env.NODE_ENV !== "production") requestAnimationFrame(() => checkItems(node));
   });
 
-  React.useEffect(() => {
-    if (process.env.NODE_ENV === "production") return;
-    const el = local.current;
-    if (!el) return;
-    const items = Array.from(el.querySelectorAll<HTMLElement>(ITEM_ROLES));
-    const withIcon = items.filter((i) => i.hasAttribute("data-leading-icon")).length;
-    if (withIcon > 0 && withIcon < items.length) console.warn("DropdownMenu: give every item in a menu a leadingIcon, or none, so the labels line up.");
-    const destructive = items.filter((i) => i.dataset.variant === "destructive");
-    const placed = destructive.length === 0 || (destructive.length === 1 && destructive[0] === items[items.length - 1] && afterSeparator(destructive[0], el));
-    if (!placed) console.warn("DropdownMenu: one destructive item at most, last in the menu, after a DropdownMenuSeparator.");
-  }, []);
 
   return (
     <Menu.Portal>
@@ -356,7 +368,7 @@ type ItemPartsInput = {
   children: React.ReactNode;
   /** A link item: the child element becomes the item; only a label and trailing text fit. */
   slot?: boolean;
-  /** Checkbox and radio items: the tick-circle shown while checked. */
+  /** Checkbox and radio items: the tick-circle shown in the leading slot while checked. */
   indicator?: boolean;
 };
 
@@ -365,13 +377,13 @@ type ItemPartsInput = {
 function itemParts({ variant, leadingIcon, description, trailingText, ids, children, slot, indicator }: ItemPartsInput) {
   const icon = leadingIcon ? (
     <span aria-hidden="true" className={cn(iconBox, iconColour[variant])}>
-      <Icon name={leadingIcon} size={20} />
+      <Icon name={leadingIcon} size={16} />
     </span>
   ) : null;
   const label = slot ? (
     <Slottable>{children}</Slottable>
   ) : (
-    <span className="flex min-w-0 flex-1 flex-col gap-2">
+    <span className="flex min-w-0 flex-1 flex-col">
       <span id={ids.label}>{children}</span>
       {description ? (
         <span id={ids.description} className={cn("text-caption-regular", quietColour[variant])}>
@@ -386,9 +398,12 @@ function itemParts({ variant, leadingIcon, description, trailingText, ids, child
     </span>
   ) : null;
   const tick = indicator ? (
-    <Menu.ItemIndicator className={cn(iconBox, "ml-auto")}>
-      <Icon name="tick-circle" size={20} />
-    </Menu.ItemIndicator>
+    <span aria-hidden="true" data-part="indicator" className={iconBox}>
+      <Menu.ItemIndicator className="flex">
+        {/* RSSB-GAP: a plain check mark icon; the RSSB set has only tick-circle and tick-square. */}
+        <Icon name="tick-circle" size={16} />
+      </Menu.ItemIndicator>
+    </span>
   ) : null;
   return { icon, label, trailing, tick };
 }
@@ -409,9 +424,9 @@ const textOf = (children: React.ReactNode) => (typeof children === "string" ? ch
 export type DropdownMenuItemProps = Omit<React.HTMLAttributes<HTMLDivElement>, "onSelect"> & {
   /** "default" for every action. "destructive" (red) only for an action that deletes or removes data: one per menu, last, after a DropdownMenuSeparator, naming the thing ("Delete claim"), and it opens a confirmation. Never Sign out, Cancel or Close. */
   variant?: DropdownMenuVariant;
-  /** RSSB icon name drawn before the label at 20 (icon-20). Decorative. Give every item in the menu an icon, or none. */
+  /** RSSB icon name drawn before the label at 16 (icon-16), linear. Decorative. Give every item in the menu an icon, or none. */
   leadingIcon?: IconName;
-  /** A second line under the label (caption-regular), read after the label. Not on asChild (link) items. */
+  /** A second line under the label (caption-regular, text-muted), read after the label. Not on asChild (link) items. */
   description?: string;
   /** Short text at the end of the row: a file type ("PDF") or a keyboard shortcut (then also set aria-keyshortcuts). Part of the item's name. */
   trailingText?: string;
@@ -457,7 +472,7 @@ export const DropdownMenuItem = React.forwardRef<HTMLDivElement, DropdownMenuIte
 });
 
 export type DropdownMenuCheckboxItemProps = Omit<React.HTMLAttributes<HTMLDivElement>, "onSelect"> & {
-  /** Whether the setting is on: a tick-circle shows at the end of the row and aria-checked is set. */
+  /** Whether the setting is on: a tick-circle shows before the label and aria-checked is set. */
   checked?: boolean;
   /** Called with the new value when the item is chosen. */
   onCheckedChange?: (checked: boolean) => void;
@@ -478,9 +493,9 @@ export const DropdownMenuCheckboxItem = React.forwardRef<HTMLDivElement, Dropdow
   const c = colours.default;
   const parts = itemParts({ variant: "default", description, ids, indicator: true, children });
   return (
-    <Menu.CheckboxItem ref={ref} textValue={textValue ?? textOf(children)} data-variant="default" {...nameProps(ids, description)} {...props} className={cn(base, c.bg, c.fg, c.bgHover, c.fgHover, className)}>
-      {parts.label}
+    <Menu.CheckboxItem ref={ref} textValue={textValue ?? textOf(children)} data-variant="default" data-leading-icon="" {...nameProps(ids, description)} {...props} className={cn(base, c.bg, c.fg, c.bgHover, c.fgHover, className)}>
       {parts.tick}
+      {parts.label}
     </Menu.CheckboxItem>
   );
 });
@@ -515,7 +530,7 @@ export type DropdownMenuRadioItemProps = Omit<React.HTMLAttributes<HTMLDivElemen
   textValue?: string;
 };
 
-/** One choice of a DropdownMenuRadioGroup (role="menuitemradio"); the chosen one shows a tick-circle. */
+/** One choice of a DropdownMenuRadioGroup (role="menuitemradio"); the chosen one shows a tick-circle before its label. */
 export const DropdownMenuRadioItem = React.forwardRef<HTMLDivElement, DropdownMenuRadioItemProps>(function DropdownMenuRadioItem(
   { description, textValue, className, children, ...props },
   ref,
@@ -524,9 +539,9 @@ export const DropdownMenuRadioItem = React.forwardRef<HTMLDivElement, DropdownMe
   const c = colours.default;
   const parts = itemParts({ variant: "default", description, ids, indicator: true, children });
   return (
-    <Menu.RadioItem ref={ref} textValue={textValue ?? textOf(children)} data-variant="default" {...nameProps(ids, description)} {...props} className={cn(base, c.bg, c.fg, c.bgHover, c.fgHover, className)}>
-      {parts.label}
+    <Menu.RadioItem ref={ref} textValue={textValue ?? textOf(children)} data-variant="default" data-leading-icon="" {...nameProps(ids, description)} {...props} className={cn(base, c.bg, c.fg, c.bgHover, c.fgHover, className)}>
       {parts.tick}
+      {parts.label}
     </Menu.RadioItem>
   );
 });
@@ -572,12 +587,12 @@ export type DropdownMenuLabelProps = {
   children: React.ReactNode;
 };
 
-/** A heading for the items under it (caption-bold, text-muted). Not focusable. Inside a group it names the group. */
+/** A heading for the items under it (caption-bold, text-muted), close to its first item (space-8 above, space-4 below). Not focusable. Inside a group it names the group. */
 export const DropdownMenuLabel = React.forwardRef<HTMLDivElement, DropdownMenuLabelProps>(function DropdownMenuLabel({ children }, ref) {
   const group = React.useContext(GroupLabelContext);
   React.useEffect(() => group?.register(), [group]);
   return (
-    <Menu.Label ref={ref} id={group?.id} className="px-12 py-8 text-caption-bold text-muted">
+    <Menu.Label ref={ref} id={group?.id} className="px-12 pb-4 pt-8 text-caption-bold text-muted">
       {children}
     </Menu.Label>
   );

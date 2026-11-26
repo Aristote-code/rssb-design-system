@@ -52,7 +52,7 @@
       "default": null,
       "required": false,
       "source": "own",
-      "description": "One sentence under the label: the format or where to find the answer (\"8 digits, on your RSSB membership card\")."
+      "description": "One short sentence under the control: the format or where to find the answer (\"8 digits, on your RSSB membership card\"). The error takes its place while there is one."
     },
     {
       "name": "error",
@@ -60,7 +60,7 @@
       "default": null,
       "required": false,
       "source": "own",
-      "description": "The error message: what went wrong and how to fix it (\"Enter your member ID as it appears on your card: 8 digits\"). Shown under the hint with the status-error icon; sets invalid."
+      "description": "The error message: what went wrong and how to fix it (\"Enter your member ID as it appears on your card: 8 digits\"). Shown under the control in place of the hint, with the status-error icon; sets invalid."
     },
     {
       "name": "required",
@@ -68,7 +68,7 @@
       "default": false,
       "required": false,
       "source": "own",
-      "description": "Shows \"(required)\" and marks the control required. Without it the label says \"(optional)\"."
+      "description": "Marks the control required (required and aria-required); the label shows no mark. Without it the label ends with \"(Optional)\"."
     },
     {
       "name": "hideNecessity",
@@ -76,7 +76,7 @@
       "default": false,
       "required": false,
       "source": "own",
-      "description": "Hides \"(required)\" / \"(optional)\". Sign-in forms only; controls inside a Fieldset and read-only controls hide it on their own."
+      "description": "Hides \"(Optional)\": a filter in a toolbar. Controls inside a Fieldset and read-only controls hide it on their own."
     },
     {
       "name": "hideLabel",
@@ -117,6 +117,14 @@
       "required": false,
       "source": "own",
       "description": "The control's id. Generated when left out."
+    },
+    {
+      "name": "messageEnd",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "For RSSB controls: a part at the end of the line under the control, beside the hint or error (the Textarea count)."
     },
     {
       "name": "children",
@@ -179,7 +187,7 @@
     },
     {
       "name": "FieldsetReset",
-      "description": "Ends the Fieldset around it: the fields inside are their own questions again. Each shows its own \"(required)\" or \"(optional)\" and its own error, and none turns red with the group's error. Only disabled carries through (a disabled group, or disabled on the reset), so a faded group never holds an enabled-looking field. For a follow-up question inside a group's option (Radio reveal: the mobile money number under \"Mobile money\").",
+      "description": "Ends the Fieldset around it: the fields inside are their own questions again. Each shows its own \"(Optional)\" (when optional) and its own error, and none turns red with the group's error. Only disabled carries through (a disabled group, or disabled on the reset), so a faded group never holds an enabled-looking field. For a follow-up question inside a group's option (Radio reveal: the mobile money number under \"Mobile money\").",
       "propsType": null,
       "extends": [],
       "props": [
@@ -204,7 +212,7 @@
     },
     {
       "name": "FieldLabel",
-      "description": "The label of one control: a <label> in caption-medium text-secondary, then the necessity word.",
+      "description": "The label of one control: a <label> in caption-medium text-secondary, then \"(Optional)\" when the field is optional.",
       "propsType": "FieldLabelProps",
       "extends": [
         "React.LabelHTMLAttributes<HTMLLabelElement>"
@@ -216,7 +224,7 @@
           "default": false,
           "required": false,
           "source": "own",
-          "description": "Shows \"(required)\"; otherwise \"(optional)\"."
+          "description": "The field must be answered: no mark. Without it the label ends with \"(Optional)\"."
         },
         {
           "name": "hideNecessity",
@@ -224,7 +232,7 @@
           "default": false,
           "required": false,
           "source": "own",
-          "description": "Hides the \"(required)\" / \"(optional)\" word. Sign-in forms, SearchField, OtpInput and the controls inside a Fieldset only."
+          "description": "Hides \"(Optional)\": a filter in a toolbar, SearchField, OtpInput and the controls inside a Fieldset."
         },
         {
           "name": "visuallyHidden",
@@ -243,7 +251,7 @@
     },
     {
       "name": "FieldHint",
-      "description": "The hint: caption-medium text-muted, under the label and above the error. Give it the id the control's aria-describedby names.",
+      "description": "The hint: caption-regular text-muted, under the control. Give it the id the control's aria-describedby names.",
       "propsType": null,
       "extends": [
         "React.HTMLAttributes<HTMLParagraphElement>"
@@ -257,7 +265,7 @@
     },
     {
       "name": "FieldError",
-      "description": "The error: the status-error octagon (decorative) and the message in text-error, after a visually hidden \"Error:\" (translated). Not a live region: it is read with the control (aria-describedby, error first) when the control gets focus, and the form moves focus on submit. A live message on every field would talk over the next field on each blur.",
+      "description": "The error, under the control in place of the hint: the status-error octagon (decorative) and the message in caption-regular text-error, after a visually hidden \"Error:\" (translated). Not a live region: it is read with the control (aria-describedby) when the control gets focus, and the form moves focus on submit. A live message on every field would talk over the next field on each blur.",
       "propsType": null,
       "extends": [
         "React.HTMLAttributes<HTMLParagraphElement>"
@@ -271,7 +279,7 @@
     },
     {
       "name": "Fieldset",
-      "description": "A group of controls under one question: a native fieldset and legend, the hint and error under the legend (linked with aria-describedby on the fieldset, error first), then the controls. Legend 4 above the hint, error 4 under the hint, controls 8 under the last of them.",
+      "description": "A group of controls under one question: a native fieldset and legend, the controls under the legend (16 for a group of labelled fields, 8 for a set of options, whose rows add their own 8), then the hint or the error 8 under the controls (linked with aria-describedby on the fieldset).",
       "propsType": "FieldsetProps",
       "extends": [
         "Omit<React.FieldsetHTMLAttributes<HTMLFieldSetElement>, \"children\">"
@@ -283,7 +291,7 @@
           "default": null,
           "required": true,
           "source": "own",
-          "description": "The question for the whole group (\"Date of birth\", \"How do you want to receive your pension?\"). Caption-medium text-secondary like a label; pass a heading element to make it the page heading."
+          "description": "The question for the whole group (\"Date of birth\", \"How do you want to receive your pension?\"). Pass a heading element to make it the page heading."
         },
         {
           "name": "hint",
@@ -291,7 +299,7 @@
           "default": null,
           "required": false,
           "source": "own",
-          "description": "One sentence under the legend (\"For example, 27 3 1985\")."
+          "description": "One short sentence under the controls (\"For example, 27 3 1985\"). The error takes its place while there is one."
         },
         {
           "name": "error",
@@ -299,7 +307,7 @@
           "default": null,
           "required": false,
           "source": "own",
-          "description": "The group's error, under the hint and above the controls. Controls inside draw border-error unless they set invalid={false}."
+          "description": "The group's error, under the controls in place of the hint. Controls inside draw border-error unless they set invalid={false}."
         },
         {
           "name": "required",
@@ -307,7 +315,7 @@
           "default": false,
           "required": false,
           "source": "own",
-          "description": "Shows \"(required)\" on the legend; otherwise \"(optional)\". The controls inside show neither."
+          "description": "The group must be answered: no mark. Without it the legend ends with \"(Optional)\". The controls inside never show it."
         },
         {
           "name": "hideNecessity",
@@ -315,19 +323,7 @@
           "default": false,
           "required": false,
           "source": "own",
-          "description": "Hides \"(required)\" / \"(optional)\" on the legend."
-        },
-        {
-          "name": "necessityFor",
-          "type": "\"controls\" | \"group\"",
-          "values": [
-            "controls",
-            "group"
-          ],
-          "default": "controls",
-          "required": false,
-          "source": "own",
-          "description": "Who tells screen readers that an answer is required, so they hear it once. \"controls\" (default):\nevery control inside carries required (inputs, radios), so \"(required)\" on the legend is hidden\nfrom screen readers. \"group\": no control can carry it (a group of checkboxes, where one ticked\nbox is enough), so the legend's \"(required)\" is read with the question. \"(optional)\" is always read."
+          "description": "Hides \"(Optional)\" on the legend."
         },
         {
           "name": "disabled",
@@ -336,6 +332,18 @@
           "required": false,
           "source": "own",
           "description": "Disables every control inside (native fieldset disabled), and draws them disabled."
+        },
+        {
+          "name": "legendStyle",
+          "type": "\"group\" | \"label\"",
+          "values": [
+            "group",
+            "label"
+          ],
+          "default": "group",
+          "required": false,
+          "source": "own",
+          "description": "\"group\" (default): the legend sits over fields that have labels of their own, so it is one step stronger than them (caption-bold text-primary) and the fields start 16 under it. \"label\": the legend is the only label of a set of options, drawn as a field label (caption-medium text-secondary), the options 8 under it. CheckboxGroup and RadioGroup set \"label\"; product code leaves it out."
         },
         {
           "name": "children",
@@ -486,16 +494,10 @@
     "provider": "FieldTextProvider",
     "items": [
       {
-        "name": "required",
-        "type": "string",
-        "description": "After the label of a required field.",
-        "default": "(required)"
-      },
-      {
         "name": "optional",
         "type": "string",
-        "description": "After the label of an optional field.",
-        "default": "(optional)"
+        "description": "After the label of an optional field, \"(Optional)\". A required field shows nothing.",
+        "default": "(Optional)"
       },
       {
         "name": "errorPrefix",
@@ -540,10 +542,10 @@
         "default": "Your password is hidden"
       },
       {
-        "name": "or",
+        "name": "required",
         "type": "string",
-        "description": "CheckboxGroup: the word before an exclusive option (\"or\" None of these).",
-        "default": "or"
+        "description": "CheckboxGroup: read after the legend of a required group, visually hidden, because its checkboxes cannot carry required (\"Which benefits are you applying for? (Required)\").",
+        "default": "(Required)"
       },
       {
         "name": "clearSearch",
@@ -558,15 +560,21 @@
         "default": "There is a problem"
       },
       {
+        "name": "characterCount",
+        "type": "(count: number, limit: number) => string",
+        "description": "Textarea with characterLimit: the visible count at the end of the line under the box, \"880/1,000\" (characters typed, then the limit), in the locale's number format.",
+        "default": "(n, limit) => `${n.toLocaleString(\"en\")}/${limit.toLocaleString(\"en\")}`"
+      },
+      {
         "name": "charactersRemaining",
         "type": "(count: number) => string",
-        "description": "Textarea with characterLimit: under the box while the text is within the limit, \"You have 120 characters remaining\". A function of the count, so the translation library picks the plural form.",
+        "description": "Textarea with characterLimit: what screen readers hear while the text is within the limit, \"You have 120 characters remaining\". A function of the count, so the translation library picks the plural form.",
         "default": "(n) => `You have ${characters(n)} remaining`"
       },
       {
         "name": "charactersTooMany",
         "type": "(count: number) => string",
-        "description": "Textarea with characterLimit: under the box once the text is over the limit, \"You have 12 characters too many\".",
+        "description": "Textarea with characterLimit: what screen readers hear once the text is over the limit, \"You have 12 characters too many\".",
         "default": "(n) => `You have ${characters(n)} too many`"
       },
       {
@@ -619,12 +627,12 @@
     {
       "name": "default",
       "trigger": "At rest.",
-      "behaviour": "Label caption-medium text-secondary with \"(required)\" or \"(optional)\" in text-muted; hint caption-medium text-muted; the control 8 under the last of them."
+      "behaviour": "Label caption-medium text-secondary, with \"(Optional)\" in caption-regular text-muted on an optional field; the control 4 under the label; the hint caption-regular text-muted 4 under the control."
     },
     {
       "name": "error",
       "trigger": "error prop (Field or Fieldset), or invalid.",
-      "behaviour": "The message under the hint: status-error icon, hidden \"Error:\", text-error. The control gets aria-invalid and border-error; aria-describedby lists the error, then the hint."
+      "behaviour": "The message under the control, in place of the hint: status-error icon, hidden \"Error:\", caption-regular text-error. The control gets aria-invalid and border-error; aria-describedby names the error."
     },
     {
       "name": "disabled",
@@ -635,15 +643,15 @@
   "slots": [
     {
       "name": "label",
-      "description": "The question, a noun phrase in sentence case, followed by \"(required)\" or \"(optional)\"."
+      "description": "The question, a noun phrase in sentence case. An optional field's label ends with \"(Optional)\"; a required one has no mark."
     },
     {
       "name": "hint",
-      "description": "One sentence under the label and above the error."
+      "description": "One short sentence under the control. The error takes its place while there is one."
     },
     {
       "name": "error",
-      "description": "What went wrong and how to fix it, under the hint and above the control."
+      "description": "What went wrong and how to fix it, under the control in place of the hint."
     },
     {
       "name": "children",
@@ -653,11 +661,11 @@
   "sharedTokens": [],
   "accessibility": [
     "Every control has a visible label above it; hideLabel exists only for SearchField and OtpInput, whose purpose is shown another way.",
-    "Order: label, hint, error, control. The control's aria-describedby lists the error id, then the hint id; the label's htmlFor points at the control.",
-    "\"(required)\" or \"(optional)\" in words after every label; \"(required)\" is hidden from screen readers because required and aria-required already say it; \"(optional)\" is read. Inside a Fieldset only the legend shows it.",
+    "Order: label, control, then one message (the hint, or the error in its place). The control's aria-describedby names the message that shows; the label's htmlFor points at the control.",
+    "Only optional fields are marked: \"(Optional)\" after the label, read as part of it. A required field has no mark; its control carries required and aria-required. Inside a Fieldset only the legend shows the mark.",
     "Errors: the status-error icon is decorative, a visually hidden \"Error:\" (translated) leads the message, the control gets aria-invalid and border-error. Messages are not live regions; the form moves focus on submit.",
-    "Fieldset is a native fieldset and legend: the legend names the group; the group's hint and error are linked with aria-describedby on the fieldset (error first). Disabling a Fieldset disables every control inside it.",
-    "Words come from the translation files through FieldTextProvider: \"(required)\", \"(optional)\", \"Error:\", and the password action's words.",
+    "Fieldset is a native fieldset and legend: the legend names the group (caption-bold text-primary over labelled fields, a field label over a set of options); the group's hint, or its error in the hint's place, sits under the controls and is linked with aria-describedby on the fieldset. Disabling a Fieldset disables every control inside it.",
+    "Words come from the translation files through FieldTextProvider: \"(Optional)\", \"Error:\", and the password action's words.",
     "Labels, hints and errors wrap; never fix the width of text."
   ],
   "devWarnings": [],
@@ -669,7 +677,7 @@
     },
     {
       "id": "checkbox",
-      "relation": "Checkbox groups sit in a Fieldset: the legend is the question.",
+      "relation": "CheckboxGroup is a Fieldset with a label-style legend (legendStyle=\"label\"): the legend is the question and the options' only label; a required group adds a visually hidden \"(Required)\" to it.",
       "available": true
     },
     {
@@ -701,7 +709,7 @@
     "htmlFor": "controlId",
     "labelFor": "controlId",
     "inputId": "controlId",
-    "optional": "leave required off: the label then says (optional)",
+    "optional": "leave required off: the label then ends with (Optional)",
     "legend": "Fieldset (a group under one question), not Field",
     "orientation": "nothing: lay the controls out with a className on their container"
   },

@@ -6,7 +6,7 @@ import { Input } from "@/registry/ui/input";
 
 type Errors = { memberId?: string; password?: string };
 
-/* The one form that hides "(required)": both fields are obviously needed. */
+/* Both fields are required, so neither shows a mark. */
 export function SignIn() {
   const [errors, setErrors] = React.useState<Errors>({});
   const [status, setStatus] = React.useState("");
@@ -31,7 +31,7 @@ export function SignIn() {
       <Input
         ref={memberId}
         label="Member ID"
-        hideNecessity
+        required
         name="memberId"
         inputMode="numeric"
         autoComplete="username"
@@ -42,7 +42,7 @@ export function SignIn() {
       <Input
         ref={password}
         label="Password"
-        hideNecessity
+        required
         type="password"
         name="password"
         autoComplete="current-password"

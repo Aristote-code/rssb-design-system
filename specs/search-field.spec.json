@@ -64,7 +64,7 @@
       "default": null,
       "required": false,
       "source": "own",
-      "description": "One sentence above the box: what matches, or a rule (\"Searches names, member IDs and national ID numbers\"). Rare."
+      "description": "One short sentence under the box: what matches, or a rule (\"Searches names, member IDs and national ID numbers\"). Rare. The error takes its place while there is one."
     },
     {
       "name": "error",
@@ -72,7 +72,7 @@
       "default": null,
       "required": false,
       "source": "own",
-      "description": "The error message above the box (rare: \"Enter at least 3 characters\"). Sets aria-invalid and border-error. Never for \"no results\": show that with the results."
+      "description": "The error message under the box, in place of the hint (rare: \"Enter at least 3 characters\"). Sets aria-invalid and border-error. Never for \"no results\": show that with the results."
     },
     {
       "name": "invalid",
@@ -471,7 +471,7 @@
     {
       "name": "error",
       "trigger": "error prop (or invalid). Rare: a rule the search needs (Enter at least 3 characters); never for no results.",
-      "behaviour": "border-error edge at rest, on hover and on focus; aria-invalid; the message with the status-error icon and a hidden \"Error:\" sits above the box, read first in aria-describedby. The value is kept."
+      "behaviour": "border-error edge at rest, on hover and on focus; aria-invalid; the message with the status-error icon and a hidden \"Error:\" sits under the box in place of the hint, named by aria-describedby. The value is kept."
     },
     {
       "name": "disabled",
@@ -486,11 +486,11 @@
     },
     {
       "name": "hint",
-      "description": "One sentence above the box on what matches (Searches names, member IDs and national ID numbers). Rare."
+      "description": "One short sentence under the box on what matches (Searches names, member IDs and national ID numbers). Rare."
     },
     {
       "name": "error",
-      "description": "A rule the search needs, above the box (Enter at least 3 characters). Never the no-results message."
+      "description": "A rule the search needs, under the box in place of the hint (Enter at least 3 characters). Never the no-results message."
     },
     {
       "name": "submitLabel",
@@ -500,12 +500,12 @@
   "sharedTokens": [],
   "accessibility": [
     "A native input type search inside a <search> landmark (role search) named by the label. One landmark per distinct search; set landmark={false} for a search inside another landmark that filters what is next to it (a table toolbar), so a page does not fill up with search landmarks.",
-    "The label is specific (Search members) and translated. hideLabel (default) keeps it for screen readers only, so the input is named by it; the magnifier and a specific placeholder show the purpose. No \"(required)\" or \"(optional)\".",
+    "The label is specific (Search members) and translated. hideLabel (default) keeps it for screen readers only, so the input is named by it; the magnifier and a specific placeholder show the purpose. No \"(Optional)\".",
     "The magnifier is decorative (aria-hidden). There is no search button inside the box: a submitted search gets an RSSB Button beside it (submitLabel), at the same size.",
     "Clear is a real button named by clearLabel (Clear search), shown only while there is a value. Tab reaches it after the input; it empties the box and puts focus back in it. A pointer press keeps focus in the box.",
     "Escape empties the box and keeps focus there, and stops there (it does not bubble on to a dialog or menu around it); with an empty box Escape goes on as usual. Enter runs onSearch. The browser's own clear button is hidden, so there is one Clear.",
     "Results are announced, not focused: when the search filters as people type, the product shows the count in a polite role=\"status\" region, updated 300 ms after typing stops (12 members found). Never move focus to the results.",
-    "Hint and error sit above the box and are linked with aria-describedby, error first; an error sets aria-invalid and border-error. No results is not an error: say it with the results and suggest what to try.",
+    "The hint sits under the box and the error takes its place, linked with aria-describedby; an error sets aria-invalid and border-error. No results is not an error: say it with the results and suggest what to try.",
     "Labels, placeholders, clearLabel and submitLabel come from the translation files (Kinyarwanda, English, French) and may grow by half; the box shrinks, the Button label never truncates."
   ],
   "devWarnings": [
@@ -516,7 +516,7 @@
   "related": [
     {
       "id": "input",
-      "relation": "For an answer in a form (a member ID the person gives). SearchField is for finding things; it never takes \"(required)\" or a visible-only placeholder label.",
+      "relation": "For an answer in a form (a member ID the person gives). SearchField is for finding things; it never takes \"(Optional)\" or a visible-only placeholder label.",
       "available": true
     },
     {

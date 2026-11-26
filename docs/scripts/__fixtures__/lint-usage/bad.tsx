@@ -84,6 +84,14 @@ export function BadClaimActions({ onPay }: { onPay: () => void }) {
       <Icon name="add" size={18} />
       {/* expect: icon-size */}
       <Button iconOnly aria-label="Close dialog"><Icon name="close" size={24} /></Button>
+      {/* expect: icon-bulk-in-control */}
+      <Button iconOnly variant="ghost" aria-label="Edit claim"><Icon name="edit" variant="bulk" /></Button>
+      {/* expect: icon-bulk-in-control */}
+      <DropdownMenuItem><Icon name="eye" variant="bulk" /> View claim</DropdownMenuItem>
+      {/* expect: unknown-value, icon-bulk-in-control */}
+      <Button><Icon name="add" variant="twotone" /> Add dependant</Button>
+      {/* expect: unknown-value */}
+      <Icon name="wallet-money" variant="duotone" size={24} />
       {/* expect: icon-label */}
       <a href="/notifications"><Icon name="notification" /></a>
       {/* expect: raw-svg */}

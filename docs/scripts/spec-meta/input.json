@@ -3,7 +3,7 @@
   "name": "Input",
   "title": "Input",
   "status": "approved",
-  "summary": "A labelled single-line text field for a member ID, national ID, phone number, amount, email or password. Label, hint and error sit above the box.",
+  "summary": "A labelled single-line text field for a member ID, national ID, phone number, amount, email or password. The label sits above the box, the hint or the error under it.",
   "group": "forms",
   "page": "/components/input",
   "keywords": [
@@ -61,7 +61,7 @@
     },
     "error": {
       "trigger": "error prop (or invalid, or an error on the Fieldset around it).",
-      "behaviour": "border-error edge at rest, on hover and on focus; aria-invalid; the message with the status-error icon and a hidden \"Error:\" sits under the hint, read first in aria-describedby. The value is kept."
+      "behaviour": "border-error edge at rest, on hover and on focus; aria-invalid; the message with the status-error icon and a hidden \"Error:\" sits under the box in place of the hint, named by aria-describedby. The value is kept."
     },
     "disabled": {
       "trigger": "disabled prop, or a disabled Fieldset.",
@@ -69,11 +69,11 @@
     },
     "read-only": {
       "trigger": "readOnly prop.",
-      "behaviour": "No fill (shows the surface behind it), border-default edge, value text-primary, no \"(required)\" or \"(optional)\" (it is not an answer), no hover change; focusable with the focus ring, not editable, submitted."
+      "behaviour": "No fill (shows the surface behind it), border-default edge, value text-primary, no \"(Optional)\" (it is not an answer), no hover change; focusable with the focus ring, not editable, submitted."
     }
   },
   "slots": {
-    "label": "The question, a noun phrase in sentence case (Member ID). Always visible above the box; followed by \"(required)\" or \"(optional)\". Carries the unit of an affix (Contribution amount in RWF).",
+    "label": "The question, a noun phrase in sentence case (Member ID). Always visible above the box; an optional field's label ends with \"(Optional)\". Carries the unit of an affix (Contribution amount in RWF).",
     "hint": "One sentence between the label and the error: the format or where to find the answer (8 digits, on your RSSB membership card).",
     "error": "What went wrong and how to fix it, between the hint and the box (Enter your member ID as it appears on your card: 8 digits).",
     "leadingIcon": "An RSSB icon name drawn at the start of the box (16 at sm, 20 at md and lg), icon-default. Decorative.",
@@ -136,8 +136,8 @@
   },
   "accessibility": [
     "Every Input has a visible label above the box; never a placeholder or a floating label in its place.",
-    "Mark both: required shows \"(required)\" (hidden from screen readers, since required and aria-required already say it); every other editable field shows \"(optional)\", read as part of the label. Read-only fields and inputs inside a Fieldset show neither. Words come from the translation files through FieldTextProvider.",
-    "Hint and error sit above the box (label, hint, error, box) and are linked with aria-describedby, error first, then hint.",
+    "Only optional fields are marked: \"(Optional)\" after the label, read as part of it. required shows no mark and sets required and aria-required. Read-only fields and inputs inside a Fieldset show no mark. Words come from the translation files through FieldTextProvider.",
+    "The hint sits under the box; the error takes its place (label, box, message). aria-describedby names the message that shows.",
     "An error sets aria-invalid and border-error, and its message starts with a visually hidden \"Error:\" (translated) and the decorative status-error icon; colour is never the only cue.",
     "Field messages are not live regions: on submit the form moves focus to the error summary (forms with more than three fields) or the first invalid field, which reads its error.",
     "leadingText and trailingText are hidden from screen readers: the label says the unit (Contribution amount in RWF).",
@@ -188,8 +188,8 @@
     "isInvalid": "invalid",
     "status": "error (the message) or invalid",
     "validationState": "error (the message) or invalid",
-    "optional": "leave required off: the label then says (optional)",
-    "showOptional": "leave required off: the label then says (optional)",
+    "optional": "leave required off: the label then ends with (Optional)",
+    "showOptional": "leave required off: the label then ends with (Optional)",
     "labelText": "label",
     "hideLabel": "nothing: an Input label is always visible. SearchField has a hidden label",
     "floatingLabel": "nothing: the label sits above the box",

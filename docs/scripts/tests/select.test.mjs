@@ -7,9 +7,10 @@
 //    chevron and leading icons are 16 at sm and 20 at md and lg.
 // 2. Native select: the control is a <select> with appearance none that covers the whole box, so a press on
 //    the chevron lands on the select; the chevron and icon are aria-hidden.
-// 3. Wiring: label click focuses the select; aria-describedby lists the error, then the hint; the hidden
-//    "Error:" is read first; aria-invalid, required and aria-required; "(required)" hidden from screen
-//    readers, "(optional)" read; a Fieldset carries the necessity and the error.
+// 3. Wiring: label click focuses the select; the error replaces the hint and is the one id in
+//    aria-describedby; the hidden "Error:" is read first; aria-invalid, required and aria-required;
+//    order label, box, error; no mark on a required label, "(Optional)" read on an optional one; a
+//    Fieldset carries the error under its selects.
 // 4. Placeholder and form: the placeholder is a first, disabled, empty option, selected at start and drawn
 //    text-muted; a required select on it is invalid (valueMissing); it is never sent; a chosen value is
 //    sent; reset goes back to the placeholder; a controlled select follows its value.
@@ -130,7 +131,7 @@ const tokenColour = (page, token, prop = "color") =>
     const ids = (select.getAttribute("aria-describedby") ?? "").split(/\s+/);
     const els = ids.map((id) => document.getElementById(id));
     const errEl = els.find((e) => e?.dataset.rssb === "field-error");
-    const tops = [document.querySelector('label[for="fx-error"]'), els.find((e) => e && e.dataset.rssb !== "field-error"), errEl, select.closest("[data-rssb='field-box']")].map((e) => e.getBoundingClientRect().top);
+    const tops = [document.querySelector('label[for="fx-error"]'), select.closest("[data-rssb='field-box']"), errEl].map((e) => e.getBoundingClientRect().top);
     return {
       order: els.map((e) => (e?.dataset.rssb === "field-error" ? "error" : e ? "hint" : "missing")),
       text: els.map((e) => e?.textContent?.replace(/\s+/g, " ").trim()).join(" | "),
@@ -141,11 +142,11 @@ const tokenColour = (page, token, prop = "color") =>
       tops,
     };
   });
-  check(err.order.join() === "error,hint", `aria-describedby lists the error, then the hint (${err.order.join(", ")})`);
+  check(err.order.join() === "error", `the error replaces the hint and is the one id in aria-describedby (${err.order.join(", ")})`);
   check(err.text.startsWith("Error: Select why the employee left"), `the description is read as "${err.text.slice(0, 60)}…" (hidden "Error:" first)`);
   check(err.invalid === "true" && err.required === "true" && err.nativeRequired, "the select in error has aria-invalid, required and aria-required");
   check(!err.live, "the field error is not a live region");
-  check(err.tops.every((v, i, a) => i === 0 || v > a[i - 1]), `order on screen: label, hint, error, box (tops ${err.tops.map(Math.round).join(" < ")})`);
+  check(err.tops.every((v, i, a) => i === 0 || v > a[i - 1]), `order on screen: label, box, error (tops ${err.tops.map(Math.round).join(" < ")})`);
 
   const name = (id) =>
     page.evaluate((i) => {
@@ -155,9 +156,9 @@ const tokenColour = (page, token, prop = "color") =>
       return { visible: label.textContent.replace(/\s+/g, " ").trim(), read: clone.textContent.replace(/\s+/g, " ").trim() };
     }, id);
   const req = await name("fx-district");
-  check(req.visible === "District (required)" && req.read === "District", `required: shows "${req.visible}", reads "${req.read}"`);
+  check(req.visible === "District" && req.read === "District", `required: no mark ("${req.visible}")`);
   const opt = await name("fx-optional");
-  check(opt.visible === "Highest level of education (optional)" && opt.read === opt.visible, `optional: shows and reads "${opt.read}"`);
+  check(opt.visible === "Highest level of education (Optional)" && opt.read === opt.visible, `optional: shows and reads "${opt.read}"`);
   const plain = await page.evaluate(() => !document.getElementById("fx-optional").hasAttribute("aria-required") && !document.getElementById("fx-district").hasAttribute("aria-invalid"));
   check(plain, "an optional select has no aria-required; a valid select has no aria-invalid");
 
@@ -170,8 +171,8 @@ const tokenColour = (page, token, prop = "color") =>
     const disabled = document.getElementById("fx-address-district");
     return { order: ids.map((i) => (document.getElementById(i)?.dataset.rssb === "field-error" ? "error" : "hint")), legend, labels, invalid, disabled: disabled.disabled && disabled.closest("[data-rssb='field-box']").hasAttribute("data-disabled") };
   });
-  check(fs.order.join() === "error,hint", "Fieldset: aria-describedby on the fieldset lists the error, then the hint");
-  check(fs.legend === "Contribution period (required)" && fs.labels.join() === "Month,Year", `Fieldset: the legend carries the necessity ("${fs.legend}"), the selects do not (${fs.labels.join(", ")})`);
+  check(fs.order.join() === "error", "Fieldset: the error replaces the hint; aria-describedby on the fieldset is the error");
+  check(fs.legend === "Contribution period" && fs.labels.join() === "Month,Year", `Fieldset: a required legend and the selects inside show no mark ("${fs.legend}"; ${fs.labels.join(", ")})`);
   check(fs.invalid.join() === ",true", `Fieldset error: selects follow it unless invalid={false} (aria-invalid ${JSON.stringify(fs.invalid)})`);
   check(fs.disabled, "a disabled Fieldset disables its select and draws it disabled");
   await ctx.close();

@@ -9,6 +9,8 @@
 //    border, focus, icon:    "Shown on `bg-…`, …"  -> 3:1
 //    decorative edges:       "Visible on `bg-…`, …" -> 1.15:1 light, 1.3:1 dark (border-default must
 //                            name its surfaces: a divider must never vanish into one)
+//    bulk icon mark:         icon-brand at full strength on its own 0.4 fill, over each surface
+//                            its note names -> 3:1 (section 1a)
 //    semi-transparent tokens are listed composited over each surface (informational)
 // 2. Docs chrome pairs, read from app/tokens.css (text/surface, focus/surface).
 // 3. Component pairs, read from the colour-state table (`const colours`) of EVERY component in
@@ -138,6 +140,28 @@ for (const th of ["light", "dark"]) {
   }
 }
 console.log(`\nLowest: light ${summary.light[0].toFixed(2)}:1 (${summary.light[1]}), dark ${summary.dark[0].toFixed(2)}:1 (${summary.dark[1]})`);
+
+// ---- 1a. Bulk icons: the full-strength mark on its own faded fill ----------------------------
+// A bulk (two-tone) Icon draws its back shape at opacity 0.4 of the icon colour and the mark that
+// carries the meaning (a tick, a pen) at full strength on top of it. On every surface the icon
+// token names, the mark must keep 3:1 against that faded fill (WCAG 1.4.11), in both themes.
+const BULK_FADE = 0.4;
+const fadeHex = (fg) => {
+  const [r, g, b] = hexToRgba(fg);
+  return toHex([r, g, b]) + Math.round(BULK_FADE * 255).toString(16).padStart(2, "0");
+};
+for (const icon of ["icon-brand"]) {
+  const surfaces = pairs.filter(([fg]) => fg === icon).map(([, bg]) => bg);
+  if (!surfaces.length) fail(`${icon}: no "Shown on" surfaces in its usage note`);
+  console.log(`\nBULK ICON MARK ON ITS 0.4 FILL (${icon})`);
+  for (const th of ["light", "dark"])
+    for (const bg of surfaces) {
+      const surface = resolve(bg, th);
+      const fill = composite(fadeHex(resolve(icon, th)), surface);
+      const r = ratio(resolve(icon, th), fill);
+      line(r >= 3, r, 3, `${th}: ${icon} mark on its 0.4 fill over ${bg}  (${resolve(icon, th)} on ${fill})`);
+    }
+}
 
 // ---- 1b. Decorative edges: visible on every surface they are named on -------------------------
 // A decorative edge (border-default: dividers, menu separators, card outlines) is exempt from 3:1,

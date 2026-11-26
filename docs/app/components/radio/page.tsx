@@ -278,7 +278,7 @@ export default function RadioPage() {
       id: "descriptions",
       title: "With descriptions",
       notes: [
-        "A description under a label says what sets the option apart: where the statement goes, how long a link works. caption-regular in text-secondary, 4 under the label; the circle stays level with the label's first line.",
+        "A description under a label says what sets the option apart: where the statement goes, how long a link works. caption-regular in text-muted, 2 under the label (directly under it at sm); the circle stays level with the label's first line.",
         "Keep labels short and put the detail in the description. If every option needs a paragraph, the question needs rethinking.",
       ],
       a11y: "Each description is linked to its radio with aria-describedby, read after the label and the state.",
@@ -289,7 +289,7 @@ export default function RadioPage() {
       id: "hint",
       title: "With a hint",
       notes: [
-        "One sentence under the legend, 4 below it, that helps people answer the whole question. The options start 8 under the hint. A hint for one option is that option's description.",
+        "One short sentence under the options that helps people answer the whole question. A hint for one option is that option's description.",
       ],
       a11y: "The hint is linked to the group (aria-describedby on the fieldset) and read when focus enters it.",
       code: source("hint"),
@@ -298,10 +298,8 @@ export default function RadioPage() {
     {
       id: "required",
       title: "Required",
-      notes: [
-        'required writes "(required)" after the legend in words, once for the whole question; the options never repeat it. It sets the native required on the radios.',
-      ],
-      a11y: '"(required)" is hidden from screen readers because each radio already announces "required".',
+      notes: ["required shows no mark on the legend; it sets the native required on the radios."],
+      a11y: 'Each radio announces "required" from the attribute.',
       code: source("required"),
       render: half("required", <ClaimFor />),
     },
@@ -309,9 +307,9 @@ export default function RadioPage() {
       id: "optional",
       title: "Optional",
       notes: [
-        'Leave required off and the legend says "(optional)". An optional question can be left with nothing chosen: offer no "None" option for that.',
+        'Leave required off and the legend ends with "(Optional)". An optional question can be left with nothing chosen: offer no "None" option for that.',
       ],
-      a11y: '"(optional)" is read as part of the legend: "How did you hear about Ejo Heza? (optional), radio group".',
+      a11y: '"(Optional)" is read as part of the legend: "How did you hear about Ejo Heza? (Optional), radio group".',
       code: source("optional"),
       render: half("optional", <HeardAbout />),
     },
@@ -319,7 +317,7 @@ export default function RadioPage() {
       id: "with-error",
       title: "With an error",
       notes: [
-        "The group's error sits under the legend (and hint), above the options: the status-error icon and the message in text-error. Every empty circle draws a border-error edge. Say what to do in the words of the question: \"Select who is paying this contribution\", never \"Invalid\" or \"This field is required\".",
+        "The group's error sits under the options in place of the hint: the status-error icon and the message in text-error. Every empty circle draws a border-error edge. Say what to do in the words of the question: \"Select who is paying this contribution\", never \"Invalid\" or \"This field is required\".",
         "Clear the error as soon as an option is chosen.",
       ],
       a11y: 'Every radio gets aria-invalid. A hidden "Error:" leads the message, read when focus enters the group: on submit, move focus to the first radio (or to the error summary in a form of more than three fields).',
@@ -330,7 +328,7 @@ export default function RadioPage() {
       id: "disabled-option",
       title: "Disabled option",
       notes: [
-        "An option that cannot be chosen now, with the reason in its description. The circle turns bg-subtle with a faded edge, the words text-neutral-disabled, and the pointer shows not-allowed. Often it is clearer to leave the option out.",
+        "An option that cannot be chosen now, with the reason in its description. The circle turns bg-subtle with a faded edge, the label text-neutral-disabled, and the pointer shows not-allowed; the description keeps text-muted, because it says why. Often it is clearer to leave the option out.",
       ],
       a11y: "Tab and the arrow keys skip a disabled option, so its reason must be visible text, linked to it as the description is.",
       code: source("disabled-option"),
@@ -396,7 +394,7 @@ export default function RadioPage() {
       id: "long-labels",
       title: "Long labels on a phone",
       notes: [
-        'Kinyarwanda and French run up to half again as long as English. Drawn here 400 wide, about a phone\'s width: the legend, labels and descriptions wrap, each circle stays level with the first line of its label, and the rows grow. "(required)" and the hidden "Error:" come from FieldTextProvider; set lang on the content.',
+        'Kinyarwanda and French run up to half again as long as English. Drawn here 400 wide, about a phone\'s width: the legend, labels and descriptions wrap, each circle stays level with the first line of its label, and the rows grow. "(Optional)" and the hidden "Error:" come from FieldTextProvider; set lang on the content.',
       ],
       code: source("long-labels"),
       render: (
@@ -504,8 +502,8 @@ export default function RadioPage() {
             never for a question with legal weight, such as marital status. Offer &ldquo;I do not know&rdquo; when it is a valid answer.
           </>,
           <>
-            <strong>The legend is the question</strong>, in sentence case, with a question mark when it is one. It carries &ldquo;(required)&rdquo; or
-            &ldquo;(optional)&rdquo;; the options never do. Pass a heading element as the legend when the question is the page heading.
+            <strong>The legend is the question</strong>, in sentence case, with a question mark when it is one. An optional question&apos;s legend ends with
+            &ldquo;(Optional)&rdquo;; the options never show it. Pass a heading element as the legend when the question is the page heading.
           </>,
           <>
             <strong>Stacked by default.</strong> <Code>orientation=&quot;horizontal&quot;</Code> only for exactly two short options such as Yes and No; it stacks

@@ -11,9 +11,9 @@ type Lang = "rw" | "en" | "fr";
 /* The summary's heading is one of the FieldTextProvider words of every form control, from the
    product's translation files. English needs none: it is the default. */
 const words: Record<Lang, Partial<FieldText>> = {
-  rw: { required: "(birakenewe)", optional: "(si ngombwa)", errorPrefix: "Ikosa:", errorSummaryTitle: "Hari ikibazo" },
+  rw: { optional: "(Si ngombwa)", errorPrefix: "Ikosa:", errorSummaryTitle: "Hari ikibazo" },
   en: {},
-  fr: { required: "(obligatoire)", optional: "(facultatif)", errorPrefix: "Erreur :", errorSummaryTitle: "Il y a un problème" },
+  fr: { optional: "(Facultatif)", errorPrefix: "Erreur :", errorSummaryTitle: "Il y a un problème" },
 };
 
 const formText = {

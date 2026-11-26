@@ -36,8 +36,8 @@ export default function SwitchFixtures() {
               />
             </div>
           ))}
-          <div data-case={`${size}-end`}>
-            <Switch size={size} labelPosition="end" label={`Show amounts in RWF (${size})`} />
+          <div data-case={`${size}-start`}>
+            <Switch size={size} labelPosition="start" label={`Show amounts in RWF (${size})`} />
           </div>
           <div data-case={`${size}-no-description`}>
             <Switch size={size} label={`Email statements every month (${size})`} />

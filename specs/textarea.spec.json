@@ -3,7 +3,7 @@
   "title": "Textarea",
   "id": "textarea",
   "status": "approved",
-  "summary": "A labelled multi-line text field for answers in people's own words: what happened, the reason for an appeal, a message to RSSB. Label, hint and error sit above the box; a count in words sits under it when there is a character limit.",
+  "summary": "A labelled multi-line text field for answers in people's own words: what happened, the reason for an appeal, a message to RSSB. The label sits above the box; under it, the hint or the error at the start of the line and, with a character limit, the count at its end.",
   "group": "forms",
   "page": "/components/textarea",
   "generated": {
@@ -55,7 +55,7 @@
       "default": null,
       "required": false,
       "source": "own",
-      "description": "One sentence under the label: what to write and what to leave out (\"Say what you were doing and what happened\"). Say the limit here when countThreshold hides the count."
+      "description": "One short sentence under the box, at the start of the line: what to write and what to leave out (\"Say what you were doing and what happened\"). Say the limit here when countThreshold hides the count. The error takes its place while there is one."
     },
     {
       "name": "error",
@@ -63,7 +63,7 @@
       "default": null,
       "required": false,
       "source": "own",
-      "description": "The error message, under the hint: what went wrong and how to fix it (\"Reason for your appeal must be 1,000 characters or less\"). Sets aria-invalid and border-error. The text stays in the box."
+      "description": "The error message, under the box in place of the hint: what went wrong and how to fix it (\"Reason for your appeal must be 1,000 characters or less\"). Sets aria-invalid and border-error. The text stays in the box."
     },
     {
       "name": "required",
@@ -71,7 +71,7 @@
       "default": false,
       "required": false,
       "source": "own",
-      "description": "Shows \"(required)\" after the label and sets required and aria-required. Without it the label says \"(optional)\"."
+      "description": "Sets required and aria-required; the label shows no mark. Without it the label ends with \"(Optional)\"."
     },
     {
       "name": "hideNecessity",
@@ -79,7 +79,7 @@
       "default": false,
       "required": false,
       "source": "own",
-      "description": "Hides \"(required)\" / \"(optional)\". Inside a Fieldset it is hidden for you; elsewhere leave it off."
+      "description": "Hides \"(Optional)\". Inside a Fieldset it is hidden for you; elsewhere leave it off."
     },
     {
       "name": "invalid",
@@ -127,7 +127,7 @@
       "default": null,
       "required": false,
       "source": "own",
-      "description": "A soft limit in characters: shows the count under the box in words, turns it text-error with border-error when the text is longer, and never cuts what people type or paste. Refuse an over-limit answer on submit with your own error."
+      "description": "A soft limit in characters: shows the count (\"880/1,000\") at the end of the line under the box, turns it text-error with border-error when the text is longer, and never cuts what people type or paste. Refuse an over-limit answer on submit with your own error."
     },
     {
       "name": "countThreshold",
@@ -135,7 +135,7 @@
       "default": null,
       "required": false,
       "source": "own",
-      "description": "Shows the count only once the text reaches this share of characterLimit (0 to 1, e.g. 0.75). Its space under the box is kept so nothing moves; say the limit in the hint (\"Up to 500 characters\")."
+      "description": "Shows the count only once the text reaches this share of characterLimit (0 to 1, e.g. 0.75). Its space is kept so nothing moves; say the limit in the hint (\"Up to 500 characters\")."
     },
     {
       "name": "id",
@@ -272,12 +272,12 @@
     {
       "name": "error",
       "trigger": "error prop (or invalid, or an error on the Fieldset around it).",
-      "behaviour": "border-error edge at rest, on hover and on focus; aria-invalid; the message with the status-error icon and a hidden \"Error:\" sits under the hint, read first in aria-describedby. The text is kept."
+      "behaviour": "border-error edge at rest, on hover and on focus; aria-invalid; the message with the status-error icon and a hidden \"Error:\" sits under the box in place of the hint, named by aria-describedby. The text is kept."
     },
     {
       "name": "over-limit",
       "trigger": "The text is longer than characterLimit (typed or pasted: nothing is cut).",
-      "behaviour": "The count under the box says \"You have 12 characters too many\" in text-error; the box turns border-error and the textarea gets aria-invalid. The form refuses the answer on submit with an error above the box (\"Reason for your appeal must be 1,000 characters or less\")."
+      "behaviour": "The count at the end of the line under the box (\"1,012/1,000\") turns text-error, read as \"You have 12 characters too many\"; the box turns border-error and the textarea gets aria-invalid. The form refuses the answer on submit with an error under the box (\"Reason for your appeal must be 1,000 characters or less\")."
     },
     {
       "name": "disabled",
@@ -287,13 +287,13 @@
     {
       "name": "read-only",
       "trigger": "readOnly prop.",
-      "behaviour": "No fill (shows the surface behind it), border-default edge, text-primary text, no \"(required)\" or \"(optional)\", no hover change; focusable with the focus ring and scrollable, not editable, submitted."
+      "behaviour": "No fill (shows the surface behind it), border-default edge, text-primary text, no \"(Optional)\", no hover change; focusable with the focus ring and scrollable, not editable, submitted."
     }
   ],
   "slots": [
     {
       "name": "label",
-      "description": "The question, a noun phrase in sentence case (Reason for your appeal). Always visible above the box; followed by \"(required)\" or \"(optional)\"."
+      "description": "The question, a noun phrase in sentence case (Reason for your appeal). Always visible above the box; an optional field's label ends with \"(Optional)\"."
     },
     {
       "name": "hint",
@@ -305,16 +305,16 @@
     },
     {
       "name": "characterLimit",
-      "description": "The count, under the box, 8 below it, start-aligned: caption-medium text-muted, text-error when over. In words: \"You have 120 characters remaining\", \"You have 12 characters too many\"; the words (charactersRemaining, charactersTooMany) come from FieldTextProvider."
+      "description": "The count at the end of the line under the box, 4 below it, the hint or error at the start: caption-regular text-muted, text-error when over. Characters typed, then the limit (\"880/1,000\", characterCount); screen readers hear words (\"You have 120 characters remaining\", charactersRemaining and charactersTooMany). All from FieldTextProvider."
     }
   ],
   "sharedTokens": [],
   "accessibility": [
     "Every Textarea has a visible label above the box; never a placeholder or a floating label in its place.",
-    "Mark both: required shows \"(required)\" (hidden from screen readers, since required and aria-required already say it); every other editable field shows \"(optional)\", read as part of the label. Read-only textareas and textareas inside a Fieldset show neither. Words come from the translation files through FieldTextProvider.",
-    "Hint and error sit above the box, the count below it; aria-describedby lists the error, the hint, then the count, so the error is read first.",
+    "Only optional fields are marked: \"(Optional)\" after the label, read as part of it. required shows no mark and sets required and aria-required. Read-only textareas and textareas inside a Fieldset show no mark. Words come from the translation files through FieldTextProvider.",
+    "The hint (or the error in its place) and the count share one line under the box; aria-describedby names the message that shows, then the count.",
     "An error sets aria-invalid and border-error, and its message starts with a visually hidden \"Error:\" (translated) and the decorative status-error icon; colour is never the only cue.",
-    "The character limit is soft: typing and pasting past it is allowed and nothing is cut. The count says the limit in words (\"You have 12 characters too many\"), so colour is never the only cue; over the limit the textarea gets aria-invalid.",
+    "The character limit is soft: typing and pasting past it is allowed and nothing is cut. Screen readers hear the count in words (\"You have 12 characters too many\"), and the box turns border-error, so colour is never the only cue; over the limit the textarea gets aria-invalid.",
     "A polite status (role status) repeats the count once typing pauses for a second, never on every key. With countThreshold, the count is neither shown nor announced until the text reaches the threshold; the hint says the limit.",
     "Enter adds a line and never submits the form; Tab leaves the textarea (no tab characters).",
     "Without maxRows the box has a vertical resize handle; with maxRows it grows with the text and the page does not jump under the caret. Both keep at least rows lines.",
@@ -371,7 +371,7 @@
     "isInvalid": "invalid",
     "status": "error (the message) or invalid",
     "validationState": "error (the message) or invalid",
-    "optional": "leave required off: the label then says (optional)",
+    "optional": "leave required off: the label then ends with (Optional)",
     "labelText": "label",
     "hideLabel": "nothing: a Textarea label is always visible",
     "floatingLabel": "nothing: the label sits above the box",

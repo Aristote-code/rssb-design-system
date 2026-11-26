@@ -8,8 +8,8 @@
  *   useErrorSummary   a ref for the box and focus(), which moves focus to it after the submit
  *
  * Every error in the summary is also shown next to its field (Input, Fieldset), in the same words.
- * A link moves focus to the control and scrolls its label (or the legend of its Fieldset) into view,
- * so the person sees the question and the error above the box, not only the box.
+ * A link moves focus to the control and scrolls its label (or the legend of its Fieldset) to the top
+ * of the view, so the person sees the question, the box and the error under it, not only the box.
  *
  * Needs: field.tsx (the words), icon.tsx and icon-data.ts beside this file, the RSSB tokens
  * (tokens.css) and Tailwind preset (rssb-preset.cjs), Tailwind CSS 3.4+ and the cn helper.
@@ -83,8 +83,8 @@ function labelOrLegendOf(control: HTMLElement): HTMLElement | null {
 }
 
 /**
- * Moves focus to a control by id and scrolls its label (or legend) into view, so the question and
- * its error show above it. False when no element has that id.
+ * Moves focus to a control by id and scrolls its label (or legend) to the top of the view, so the
+ * question shows above the control and its error under it. False when no element has that id.
  */
 export function focusErrorTarget(id: string): boolean {
   const control = document.getElementById(id);

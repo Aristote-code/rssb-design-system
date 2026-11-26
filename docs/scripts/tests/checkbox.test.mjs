@@ -1,9 +1,11 @@
 // Checkbox checks, run by npm run test:components (or: npm run test:components -- --only checkbox).
 // Fixtures: /components/checkbox/fixtures, one [data-case] per size x state, plus groups, long
 // labels and behaviour. Covers the native input and its name and description, keyboard (APG
-// Checkbox: Tab, Space toggles, Enter does not), pointer on the box, label and description, the
+// Checkbox: Tab, Space toggles, Enter does not), pointer on the box, label and description (2 apart
+// at md, 0 at sm), the
 // 40-tall row and the 40 x 40 bare target, indeterminate (mixed) and select all, groups (fieldset,
-// legend, hint and error wiring, aria-invalid, "(required)" read, exclusive option, controlled
+// label-style legend, hint or error under the options, aria-invalid, "(Optional)" read, the hidden
+// "(Required)" of a required group, exclusive option with no "or", controlled
 // value, disabled group), form data, sizes and size parity beside a Button, rendered colours
 // against the source's colour table in both themes, focus ring, wrapping at 390, console errors
 // and axe.
@@ -74,12 +76,12 @@ section("NATIVE INPUT, NAME AND DESCRIPTION");
     invalid: i.getAttribute("aria-invalid"),
     required: i.required,
     ariaRequired: i.getAttribute("aria-required"),
-    word: i.closest('[data-rssb="checkbox"]').querySelector('[aria-hidden="true"].text-muted')?.textContent,
-    errorAbove: i.closest('[data-rssb="checkbox"]').querySelector('[data-rssb="field-error"]').getBoundingClientRect().bottom <= i.closest("label").getBoundingClientRect().top,
+    label: i.closest("label").querySelector('[data-part="label-text"]').textContent,
+    errorUnder: i.closest('[data-rssb="checkbox"]').querySelector('[data-rssb="field-error"]').getBoundingClientRect().top >= i.closest("label").getBoundingClientRect().bottom,
   }));
   check(
-    err.ids[0] === "Error: Confirm that the information is correct to continue" && err.ids[1] === "Giving false information can stop your benefit" && err.invalid === "true" && err.required && err.ariaRequired === "true" && err.word === "(required)" && err.errorAbove,
-    'single checkbox in error: message above the row, aria-describedby error then description, aria-invalid, required + aria-required, "(required)" shown (hidden from screen readers)',
+    err.ids[0] === "Error: Confirm that the information is correct to continue" && err.ids[1] === "Giving false information can stop your benefit" && err.invalid === "true" && err.required && err.ariaRequired === "true" && !/\(required\)/i.test(err.label) && err.errorUnder,
+    "single checkbox in error: message under the row, aria-describedby error then description, aria-invalid, required + aria-required, no mark on the label",
     [JSON.stringify(err)],
   );
   await ctx.close();
@@ -176,33 +178,37 @@ section("GROUPS (fieldset, legend, hint, error, exclusive, value)");
     invalid: [...f.querySelectorAll("input")].every((i) => i.getAttribute("aria-invalid") === "true"),
     edges: [...f.querySelectorAll('[data-rssb="checkbox"]')].every((c) => c.hasAttribute("data-invalid")),
     nativeRequired: [...f.querySelectorAll("input")].some((i) => i.required),
-    errorAboveOptions: f.querySelector('[data-rssb="field-error"]').getBoundingClientRect().bottom <= f.querySelector('[data-part="options"]').getBoundingClientRect().top,
+    errorUnderOptions: f.querySelector('[data-rssb="field-error"]').getBoundingClientRect().top >= f.querySelector('[data-part="options"]').getBoundingClientRect().bottom,
+    hintShown: f.querySelector('[data-rssb="field-hint"]') !== null,
   }));
-  check(g.describedby[0]?.startsWith("Error: Select at least one benefit") && g.describedby[1] === "Select all that apply", "group: aria-describedby on the fieldset lists the error, then the hint", [JSON.stringify(g.describedby)]);
-  check(g.invalid && g.edges && !g.nativeRequired && g.errorAboveOptions, "group in error: one message above the options, every option aria-invalid and drawn in error, no option natively required", [JSON.stringify(g)]);
-  const name = await page.getByRole("group", { name: "Which benefits are you applying for? (required)", exact: true }).count();
-  check(name >= 1, 'a required group is named with "(required)" so screen readers hear it (no option carries required)');
-  const once = await page.locator('[data-case="group-error"] fieldset > legend').evaluate((l) => ({
-    word: l.querySelector('[data-part="necessity"]')?.textContent,
-    hidden: l.querySelector('[data-part="necessity"]')?.closest("[aria-hidden='true']") !== null,
-    srOnly: l.querySelectorAll(".sr-only").length,
-    ariaRequired: [...l.closest("fieldset").querySelectorAll("input")].some((i) => i.hasAttribute("aria-required")),
-  }));
-  check(once.word === "(required)" && !once.hidden && once.srOnly === 0 && !once.ariaRequired, 'the legend\'s own "(required)" is read (Fieldset necessityFor="group"), with no hidden copy and no aria-required on an option: screen readers hear it once', [JSON.stringify(once)]);
-  const optional = await page.getByRole("group", { name: "Which documents have you attached? (optional)" }).count();
-  check(optional === 1, 'an optional group is named with "(optional)"');
+  check(g.describedby.length === 1 && g.describedby[0]?.startsWith("Error: Select at least one benefit") && !g.hintShown, "group: the error replaces the hint; aria-describedby on the fieldset is the error", [JSON.stringify(g.describedby)]);
+  check(g.invalid && g.edges && !g.nativeRequired && g.errorUnderOptions, "group in error: one message under the options, every option aria-invalid and drawn in error, no option natively required", [JSON.stringify(g)]);
+  const name = await page.getByRole("group", { name: "Which benefits are you applying for? (Required)", exact: true }).count();
+  const shownLegend = await page.locator('[data-case="group-error"] legend').evaluate((l) => ({ text: (() => { const c = l.cloneNode(true); c.querySelectorAll(".sr-only").forEach((e) => e.remove()); return c.textContent.trim(); })(), hidden: l.querySelector(".sr-only")?.textContent, style: l.closest("fieldset").dataset.legendStyle }));
+  check(name >= 1 && shownLegend.text === "Which benefits are you applying for?" && shownLegend.hidden === " (Required)", 'a required group shows no mark; screen readers hear "(Required)" after the legend (visually hidden)', [JSON.stringify(shownLegend)]);
+  const legendLook = await page.locator('[data-case="group-error"] legend').evaluate((l) => {
+    const c = getComputedStyle(l);
+    return { size: c.fontSize, line: c.lineHeight, weight: c.fontWeight };
+  });
+  check(shownLegend.style === "label" && legendLook.size === "14px" && legendLook.line === "20px" && legendLook.weight === "500", "the legend is drawn as a field label (caption-medium)", [JSON.stringify(legendLook)]);
+  const optional = await page.getByRole("group", { name: "Which documents have you attached? (Optional)" }).count();
+  check(optional === 1, 'an optional group is named with "(Optional)"');
   const options = await page.locator('[data-case="group"] [data-rssb="checkbox"]').count();
   const words = await page.locator('[data-case="group"] [data-rssb="checkbox"] [aria-hidden="true"].text-muted').count();
-  check(options === 3 && words === 0, "options inside a group show no necessity word");
+  check(options === 3 && words === 0, "options inside a group show no mark");
   // Exclusive and controlled value.
   const v = page.locator('[data-case="group-controlled"] > div');
   const opt = (label) => page.locator('[data-case="group-controlled"]').getByRole("checkbox", { name: label, exact: true });
   await opt("Old-age pension").click();
   await opt("Medical scheme refund").click();
   check((await v.getAttribute("data-value")) === "pension,medical", "controlled group: onValueChange gives the ticked values", [await v.getAttribute("data-value")]);
-  const or = await page.locator('[data-case="group-controlled"] [data-exclusive] [data-part="or"]').textContent();
-  const orAbove = await page.locator('[data-case="group-controlled"] [data-exclusive]').evaluate((w) => w.querySelector('[data-part="or"]').getBoundingClientRect().bottom <= w.querySelector("label").getBoundingClientRect().top);
-  check(or === "or" && orAbove, 'the exclusive option is shown after the word "or"');
+  const excl = await page.locator('[data-case="group-controlled"] [data-part="options"]').evaluate((opts) => {
+    const rows = [...opts.querySelectorAll('[data-rssb="checkbox"]')];
+    const last = rows[rows.length - 1];
+    const gaps = rows.slice(1).map((r, i) => Math.round(r.getBoundingClientRect().top - rows[i].getBoundingClientRect().bottom));
+    return { last: last.hasAttribute("data-exclusive"), text: last.innerText.trim(), words: opts.querySelectorAll('[data-part="or"]').length, gaps };
+  });
+  check(excl.last && excl.text === "None of these" && excl.words === 0 && excl.gaps.every((g) => g === 0), 'the exclusive option is just the last option: no "or" before it, no extra space', [JSON.stringify(excl)]);
   await opt("None of these").click();
   check((await v.getAttribute("data-value")) === "none" && !(await opt("Old-age pension").isChecked()) && !(await opt("Medical scheme refund").isChecked()), "ticking the exclusive option clears the others");
   await opt("Maternity leave benefit").click();
@@ -270,6 +276,9 @@ section("SIZES, ROW AND SIZE PARITY");
       check(row.h >= 40, `${kase}: the row is at least 40 tall (${row.h})`);
     }
     const l = await box(page.locator(`[data-case="${size}-unchecked"] [data-part="label-text"]`));
+    const d = await box(page.locator(`[data-case="${size}-unchecked"] [data-part="description"]`));
+    const wantStack = size === "md" ? 2 : 0;
+    check(Math.abs(d.y - l.bottom - wantStack) < 0.51, `${size}: the description sits ${wantStack} under the label`, [`${d.y - l.bottom}`]);
     const ub = await box(page.locator(`[data-case="${size}-unchecked"] [data-part="box"]`));
     check(Math.abs(ub.y - l.y - 2) < 0.51 && Math.abs(l.x - ub.right - w.gap) < 0.51, `${size}: the box sits on the label's first line (2 below its top), ${w.gap} from the label`, [`top ${ub.y - l.y}, gap ${l.x - ub.right}`]);
   }
@@ -288,7 +297,7 @@ for (const colorScheme of ["light", "dark"]) {
     "md-unchecked": { fill: table.unchecked.bg, edge: table.unchecked.border, mark: null, label: table.label.fg, description: table.description.fg },
     "md-checked": { fill: table.checked.bg, edge: table.checkedEdge.border, mark: table.checked.fg, label: table.label.fg },
     "md-indeterminate": { fill: table.checked.bg, edge: table.checkedEdge.border, mark: table.checked.fg },
-    "md-unchecked-disabled": { fill: table.unchecked.bgDisabled, edge: table.unchecked.borderDisabled, mark: null, label: table.label.fgDisabled, description: table.description.fgDisabled },
+    "md-unchecked-disabled": { fill: table.unchecked.bgDisabled, edge: table.unchecked.borderDisabled, mark: null, label: table.label.fgDisabled, description: table.description.fg },
     "md-checked-disabled": { fill: table.checked.bgDisabled, edge: table.checkedEdge.borderDisabled, mark: table.checked.fgDisabled, label: table.label.fgDisabled },
     "md-unchecked-invalid": { fill: table.error.bg, edge: table.error.border },
     "md-checked-invalid": { fill: table.checked.bg, edge: table.error.border },

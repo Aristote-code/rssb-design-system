@@ -22,7 +22,7 @@
   ],
   "sizes": {
     "sm": {
-      "use": "Track 32 x 16, label caption-medium, 8 from the switch. Dense desktop settings tables used with a pointer. The row is still at least 40 tall."
+      "use": "Track 32 x 16, label caption-medium, 8 from the switch. Dense desktop settings used with a pointer. The row is still at least 40 tall."
     },
     "md": {
       "use": "Track 40 x 20, label content-accent, 12 from the switch. The default: settings pages, panels and every touch screen."
@@ -51,7 +51,7 @@
     },
     "disabled": {
       "trigger": "disabled prop.",
-      "behaviour": "Off: track bg-subtle, edge border-strong-disabled, thumb icon-disabled. On: track bg-primary-disabled, edge border-selection-on-disabled (transparent in light, disabled-grey in dark), thumb text-on-primary-disabled with a bg-primary-disabled tick. Label and description text-neutral-disabled. Not focusable, ignores presses, not-allowed pointer, no hover. Off and on stay apart by thumb position, fill and tick."
+      "behaviour": "Off: track bg-subtle, edge border-strong-disabled, thumb icon-disabled. On: track bg-primary-disabled, edge border-selection-on-disabled (transparent in light, disabled-grey in dark), thumb text-on-primary-disabled with a bg-primary-disabled tick. Label text-neutral-disabled; the description stays text-muted, because it says why the switch is disabled. Not focusable, ignores presses, not-allowed pointer, no hover. Off and on stay apart by thumb position, fill and tick."
     },
     "loading": {
       "trigger": "loading prop, while the change is saved.",
@@ -59,8 +59,8 @@
     }
   },
   "slots": {
-    "label": "What the switch turns on, in sentence case: \"SMS reminders before each contribution is due\". Names the setting, not the state; never \"On\", \"Enable\", \"Disable\" or a question. Same text in both states. From the translation files; wraps, never truncated.",
-    "description": "Optional supporting line (caption-regular, text-secondary) that says what changes or where: \"We text you 3 days before each contribution is due\". Linked with aria-describedby."
+    "label": "What the switch turns on, in sentence case: \"SMS reminders\". Names the setting, not the state; never \"On\", \"Enable\", \"Disable\" or a question. Same text in both states. Sits after the switch (labelPosition \"end\", the default) or before it at the start of a full-width row (\"start\"). From the translation files; wraps, never truncated.",
+    "description": "Optional line right under the label (2 below it at md, 0 at sm; caption-regular, text-muted), that says when, where or how often: \"We text you 3 days before each due date\". Linked with aria-describedby."
   },
   "inheritedProps": {
     "id": {
@@ -90,7 +90,7 @@
     "A native <button role=\"switch\"> with aria-checked=\"true\" or \"false\" (WAI-ARIA APG Switch). Space and Enter toggle; Tab moves to it.",
     "The whole row is a <label> for the button: the label, the description and the switch are one target, at least 40 tall.",
     "The button is named by the visible label (aria-labelledby) and described by the description (aria-describedby). The label names the setting and never changes with the state; the state is read from aria-checked.",
-    "The state shows in three ways: thumb position, track fill and a tick in the thumb when on. Never colour alone; no On/Off words to translate.",
+    "The state shows in three ways: thumb position, track fill and a tick in the thumb when on. Never colour alone; no On/Off words are printed beside it.",
     "Off track edge border-strong and on track fill (light) or edge (dark) are at least 3:1 against the surface; the thumb at least 4.5:1 on its track; the tick at least 4.5:1 on the thumb.",
     "The focus ring (focus-ring-width in border-focus, focus-ring-offset gap) goes around the track. Never remove it.",
     "A switch applies at once. While saving, set loading (aria-busy, focus kept, presses ignored); on failure set it back and announce the error in a role=\"status\" region.",

@@ -8,21 +8,22 @@ import { Textarea } from "@/registry/ui/textarea";
 type Lang = "rw" | "en" | "fr";
 
 /* All from the product's translation files, in one FieldTextProvider: the field's words and the
-   count's words (functions of the count, so each language picks its own plural), with the form's
-   label and hint beside them. English needs no provider: it is the default. */
+   count (its digits in the language's number format, and its words as functions of the count, so
+   each language picks its own plural), with the form's label and hint beside them. English needs no
+   provider: it is the default. */
 const words: Record<Lang, Partial<FieldText>> = {
   rw: {
-    required: "(birakenewe)",
-    optional: "(si ngombwa)",
+    optional: "(Si ngombwa)",
     errorPrefix: "Ikosa:",
+    characterCount: (n, limit) => `${n.toLocaleString("en")}/${limit.toLocaleString("en")}`,
     charactersRemaining: (n) => `Usigaje inyuguti ${n}`,
     charactersTooMany: (n) => `Warengejeho inyuguti ${n}`,
   },
   en: {},
   fr: {
-    required: "(obligatoire)",
-    optional: "(facultatif)",
+    optional: "(Facultatif)",
     errorPrefix: "Erreur :",
+    characterCount: (n, limit) => `${n.toLocaleString("fr")}/${limit.toLocaleString("fr")}`,
     charactersRemaining: (n) => `Il vous reste ${n} ${n <= 1 ? "caractère" : "caractères"}`,
     charactersTooMany: (n) => `Vous avez ${n} ${n <= 1 ? "caractère" : "caractères"} en trop`,
   },

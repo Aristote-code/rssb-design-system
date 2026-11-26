@@ -160,17 +160,17 @@ export default function TextareaPage() {
       id: "optional",
       title: "Optional",
       notes: [
-        'The smallest Textarea: a label and the box, 8 apart, 4 rows tall. The label is the question as a noun phrase in sentence case, always visible above the box. Leave required off and the label says "(optional)", so people know they can skip it.',
+        'The smallest Textarea: a label and the box, 4 apart, 4 rows tall. The label is the question as a noun phrase in sentence case, always visible above the box. Leave required off and "(Optional)" follows the label, so people know they can skip it.',
       ],
-      a11y: '"(optional)" is read as part of the label: "Anything else you want to tell us (optional)".',
+      a11y: '"(Optional)" is read as part of the label: "Anything else you want to tell us (Optional)".',
       code: source("optional"),
       render: half("optional", <AnythingElse />),
     },
     {
       id: "required",
       title: "Required",
-      notes: ['required writes "(required)" after the label, in words, and sets required and aria-required on the textarea. No asterisk, no red dot.'],
-      a11y: '"(required)" is hidden from screen readers, because aria-required already announces it: "Reason for your appeal, required".',
+      notes: ["required shows no mark and sets required and aria-required on the textarea. No asterisk, no red dot."],
+      a11y: 'Screen readers announce "required" from the attribute: "Reason for your appeal, required".',
       code: source("required"),
       render: half("required", <AppealReason />),
     },
@@ -178,7 +178,7 @@ export default function TextareaPage() {
       id: "with-hint",
       title: "With a hint",
       notes: [
-        "One sentence under the label, 4 below it: what to write and what to leave out. Free text is hard to start, so a hint that names the parts of a good answer (what, where, how) is worth more here than on a one-line field. Prefer it to a placeholder, which disappears as soon as someone types.",
+        "One short sentence under the box, 4 below it, at the start of the line: what to write and what to leave out. Free text is hard to start, so a hint that names the parts of a good answer (what, where, how) is worth more here than on a one-line field. Prefer it to a placeholder, which disappears as soon as someone types.",
       ],
       code: source("hint"),
       render: half("with-hint", <WhatHappened />),
@@ -187,10 +187,10 @@ export default function TextareaPage() {
       id: "with-error",
       title: "With an error",
       notes: [
-        "The error sits under the label and above the box, where the on-screen keyboard cannot hide it: the status-error icon, the message in text-error, and a red edge on the box. What the person wrote stays in the box.",
+        "The error sits under the box in place of the hint: the status-error icon, the message in text-error, and a red edge on the box. What the person wrote stays in the box.",
         'Say what is missing or wrong and how to fix it. An over-limit answer gets its error on submit in the words of the label: "{Label} must be {limit} characters or less", with the number written as the page writes numbers (1,000). Never "Invalid", "This field is required", "Please" or "Sorry".',
       ],
-      a11y: 'The textarea gets aria-invalid, and aria-describedby names the error first, read as "Error: Enter the reason for your appeal" when the field gets focus.',
+      a11y: 'The textarea gets aria-invalid, and aria-describedby names the error, read as "Error: Enter the reason for your appeal" when the field gets focus.',
       code: source("with-error"),
       render: (
         <div className="grid w-full gap-24" data-example="with-error">
@@ -205,11 +205,11 @@ export default function TextareaPage() {
     },
     {
       id: "hint-and-error",
-      title: "Hint and error",
+      title: "Error in place of the hint",
       notes: [
-        "Both messages in the fixed order: label, hint 4 below it, error 4 below the hint, then the box 8 below the error. The hint stays while the error shows; the error names what the answer still needs.",
+        "The error takes the hint's place under the box while it shows, so the line under the box never grows to two messages. Write the error so it names what the answer still needs.",
       ],
-      a11y: "aria-describedby lists the error id, then the hint id, so the error is read first.",
+      a11y: "aria-describedby names the error while it shows, else the hint: one message, read when the field gets focus.",
       code: source("hint-and-error"),
       render: half("hint-and-error", <WhatHappenedTooShort />),
     },
@@ -218,10 +218,10 @@ export default function TextareaPage() {
       id: "character-limit",
       title: "Character limit",
       notes: [
-        "characterLimit puts a count under the box, 8 below it, in words: \"You have 411 characters remaining\". It is the only text under a field. The count goes down as people type; there is no separate \"0 / 500\" counter to decode.",
+        "characterLimit puts the count at the end of the line under the box, the hint at its start: \"89/500\", characters typed, then the limit. It updates as people type.",
         "Use a limit only when the service truly has one (a database column, a letter template). Most free text needs none.",
       ],
-      a11y: 'The count is in aria-describedby, after the error and hint, so it is read when the field gets focus. While people type, a polite status repeats it once they pause for a second, never on every key.',
+      a11y: 'The count is in aria-describedby after the hint or error, in words for screen readers ("You have 411 characters remaining"), so it is read when the field gets focus. While people type, a polite status repeats it once they pause for a second, never on every key.',
       code: source("character-limit"),
       render: half("character-limit", <MessageToRssb />),
     },
@@ -229,8 +229,8 @@ export default function TextareaPage() {
       id: "over-the-limit",
       title: "Over the limit",
       notes: [
-        "The limit is soft: people can type or paste past it and nothing is cut. A pasted statement that runs over keeps every word, and the person chooses what to remove. The count says by how much (\"You have 75 characters too many\") in text-error, and the box turns red.",
-        "Keep the submit button enabled. On submit, refuse the answer with an error above the box, as in Reason for an appeal below.",
+        "The limit is soft: people can type or paste past it and nothing is cut. A pasted statement that runs over keeps every word, and the person chooses what to remove. The count turns text-error and the box turns red; screen readers hear by how much (\"You have 75 characters too many\").",
+        "Keep the submit button enabled. On submit, refuse the answer with an error under the box, as in Reason for an appeal below.",
       ],
       a11y: "Over the limit the textarea gets aria-invalid, and the count in its description says the overrun in words: colour is never the only cue.",
       code: source("over-limit"),
@@ -240,7 +240,7 @@ export default function TextareaPage() {
       id: "count-threshold",
       title: "Count near the limit only",
       notes: [
-        "countThreshold shows the count only once the text reaches that share of the limit: 0.75 shows it from 225 of 300 characters. Its line under the box is kept, so nothing moves when it appears. The hint says the limit (\"Up to 300 characters\") until then. Type past 225 characters to see it.",
+        "countThreshold shows the count only once the text reaches that share of the limit: 0.75 shows it from 225 of 300 characters. Its place under the box is kept, so nothing moves when it appears. The hint says the limit (\"Up to 300 characters\") until then. Type past 225 characters to see it.",
         "Use it when most answers are far shorter than the limit, so the count does not distract.",
       ],
       a11y: "Below the threshold the count is hidden from everyone and not announced; the hint carries the limit.",
@@ -284,7 +284,7 @@ export default function TextareaPage() {
       id: "read-only",
       title: "Read-only",
       notes: [
-        'Shown and sent with the form, but not editable: no fill, a light edge, the text at full contrast, still focusable and scrollable. A read-only answer is not something the person gives now, so the label shows neither "(required)" nor "(optional)". Say in the hint how to change it.',
+        'Shown and sent with the form, but not editable: no fill, a light edge, the text at full contrast, still focusable and scrollable. A read-only answer is not something the person gives now, so the label shows no "(Optional)". Say in the hint how to change it.',
       ],
       code: source("read-only"),
       render: half("read-only", <SubmittedReason />),
@@ -319,7 +319,7 @@ export default function TextareaPage() {
       id: "translated",
       title: "Words in Kinyarwanda and French",
       notes: [
-        'Pick a language. "(required)", the hidden "Error:" and the count\'s words come from one FieldTextProvider; the count\'s words are functions of the count, so each language picks its own plural. Labels and hints are the form\'s own strings. All of them come from the product\'s translation files; set lang on the content.',
+        'Pick a language. "(Optional)", the hidden "Error:", the count and its words come from one FieldTextProvider; they are functions of the count, so each language writes its own numbers and picks its own plural. Labels and hints are the form\'s own strings. All of them come from the product\'s translation files; set lang on the content.',
       ],
       code: source("translated"),
       render: half("translated", <AppealInThreeLanguages />),
@@ -343,7 +343,7 @@ export default function TextareaPage() {
       id: "accident-at-work",
       title: "Describe what happened: accident at work",
       notes: [
-        "The first step of an occupational accident claim. Press Continue with the box empty: the error appears above it and focus moves to the textarea. Paste a long account: nothing is cut, the count turns red, and Continue gives \"Description of what happened must be 1,000 characters or less\". Shorten it and the error clears as you type.",
+        "The first step of an occupational accident claim. Press Continue with the box empty: the error appears under it and focus moves to the textarea. Paste a long account: nothing is cut, the count turns red, and Continue gives \"Description of what happened must be 1,000 characters or less\". Shorten it and the error clears as you type.",
         "It grows from 5 lines up to 12, so on a phone the whole account stays in view.",
       ],
       a11y: "The error is not a live region: it is read with the field when focus lands on it. The status line beside the button announces the save.",
@@ -354,7 +354,7 @@ export default function TextareaPage() {
       id: "appeal",
       title: "Reason for an appeal",
       notes: [
-        "The appeal as it looks after Send appeal with a reason that is too long: every word is still there, the count says how many characters to remove (51), and the error above the box says the limit. The decision being appealed is shown as text above the field, not as a read-only field.",
+        "The appeal as it looks after Send appeal with a reason that is too long: every word is still there, the count is red, screen readers hear how many characters to remove (51), and the error under the box says the limit. The decision being appealed is shown as text above the field, not as a read-only field.",
       ],
       code: source("appeal-reason"),
       render: half("appeal", <AppealAgainstDecision />),
@@ -381,7 +381,7 @@ export default function TextareaPage() {
       id: "address-details",
       title: "Address details without a street address",
       notes: [
-        "Many members have no street name or house number. District, sector, cell and village say the area; a Textarea lets them say how to find the house in their own words. All of it is one question, so it sits in a Fieldset: the legend carries \"(required)\" once.",
+        "Many members have no street name or house number. District, sector, cell and village say the area; a Textarea lets them say how to find the house in their own words. All of it is one question, so it sits in a Fieldset under one legend.",
       ],
       code: source("address-details"),
       render: wide("address-details", <HomeAddress />),
@@ -416,8 +416,8 @@ export default function TextareaPage() {
         ),
         guidance: [
           'Label: a noun phrase in sentence case, no colon ("Reason for your appeal"). Hint: what to write and what to leave out, in one sentence.',
-          'Mark every field: required shows "(required)"; without it the label says "(optional)".',
-          "The hint and the error sit above the box; the count is the only text below it.",
+          'Mark only optional fields: without required the label ends with "(Optional)"; a required field shows no mark.',
+          "Order is label, box, then one line: the hint (or the error in its place) at the start, the count at the end.",
           "Set rows to the length of answer you expect: the box's height tells people how much to write.",
           "Set maxRows on forms people fill on phones: the box grows with the text and needs no resize handle.",
           "Give a characterLimit only when the service has one. It is soft: never use maxLength, which cuts pasted text without telling anyone.",

@@ -34,6 +34,11 @@
 //                           chart). It still draws, but reads wrong (hint: the status-* name)
 //   icon-size               <Icon size> not 16, 20 or 24, or any size on an Icon inside a Button
 //                           (the Button sets it)
+//   icon-bulk-in-control    <Icon variant="bulk"> (or an alias of it: twotone, two-tone, duotone,
+//                           filled) inside a control: a Button (labelled or iconOnly), a raw
+//                           <button>, a form component's slot (Input, Select, FieldBox
+//                           start/end/action ...) or a menu (DropdownMenuItem ...). Controls keep
+//                           the linear style, crisp at 16 and 20 (hint: drop variant)
 //   icon-label              a meaningful icon-only control without a name: an <Icon> that is the only
 //                           content of a link, <button> or Button with no aria-label on it or the control
 //   icon-import             icons imported from anywhere but the RSSB Icon (@/components/ui/icon): the
@@ -74,6 +79,7 @@ export const RULES = [
   "icon-unknown-name",
   "icon-alias",
   "icon-size",
+  "icon-bulk-in-control",
   "icon-label",
   "icon-import",
   "raw-svg",
@@ -168,7 +174,7 @@ export function loadContext() {
   }
   const iconSpec = specs.get("Icon");
   const icon = iconSpec
-    ? { names: new Set(iconSpec.names), list: iconSpec.names, aliases: iconSpec.nameAliases ?? {}, oldNames: new Map((iconSpec.aliases ?? []).map((a) => [a.alias, a.use])), statusNames: new Map((iconSpec.statusNames ?? []).map((x) => [x.name, x.means])), sizes: iconSpec.sizes.map((x) => x.name) }
+    ? { names: new Set(iconSpec.names), list: iconSpec.names, aliases: iconSpec.nameAliases ?? {}, oldNames: new Map((iconSpec.aliases ?? []).map((a) => [a.alias, a.use])), statusNames: new Map((iconSpec.statusNames ?? []).map((x) => [x.name, x.means])), sizes: iconSpec.sizes.map((x) => x.name), variants: iconSpec.props.find((p) => p.name === "variant")?.values ?? [], variantAliases: iconSpec.valueAliases?.variant ?? {} }
     : { names: new Set(), list: [], aliases: {}, oldNames: new Map(), statusNames: new Map(), sizes: [] };
   // Chrome colour variable -> the RSSB token it aliases (--color-text-muted -> text-muted), for hints.
   const chromeAlias = new Map();
@@ -521,6 +527,19 @@ function lintScript(ctx, text, file, add) {
         add(size.getStart(sf), "icon-size", `Icon size ${JSON.stringify(lit.value)} is not an icon size`, hint);
       }
     }
+    // Variant: one of the spec's styles (an alias such as twotone names bulk); bulk never inside a
+    // control (controls keep linear).
+    const variant = props.get("variant");
+    if (variant) {
+      const lit = literalOf(variant.initializer);
+      const values = typeof lit.value === "string" ? [[variant, lit.value]] : nameStrings(variant.initializer);
+      for (const [n, v] of values) {
+        const alias = ctx.icon.variantAliases[v];
+        if (ctx.icon.variants.length && !ctx.icon.variants.includes(v)) add(n.getStart(sf), "unknown-value", `variant="${v}" is not an Icon variant`, alias ? `use variant="${alias}"${alias === "linear" ? " (or leave variant out)" : ""}` : `allowed: ${ctx.icon.variants.join(" | ")} (default linear)`);
+      }
+      const control = values.some(([, v]) => (ctx.icon.variantAliases[v] ?? v) === "bulk") && controlAround(node);
+      if (control) add(variant.getStart(sf), "icon-bulk-in-control", `bulk (two-tone) Icon inside ${control}`, "remove variant: icons inside Button, Input, Select, menus and field actions use the linear style (the default); bulk is for standalone icons");
+    }
     // The only content of a control: the control (or the icon) needs a name.
     if (props.has("aria-label") || hasSpread) return;
     const parent = node.parent;
@@ -538,6 +557,25 @@ function lintScript(ctx, text, file, add) {
       }
     }
     add(at, "icon-label", `<${ptag}> holds only an Icon and has no accessible name`, ptag === buttonName ? 'use <Button iconOnly aria-label="Search members">' : 'add aria-label naming the action to the control, e.g. aria-label="Open notifications"');
+  }
+
+  /**
+   * The control an element sits in (its children or a slot prop such as FieldBox start={...}), as
+   * "<Button>", or null: a Button, a raw <button>, a form component (spec group forms), a Button-like
+   * action (group actions) or a menu (dropdown-menu). A link or a card is not a control here.
+   */
+  function controlAround(node) {
+    for (let p = node.parent, depth = 0; p && depth < 12; p = p.parent) {
+      if (ts.isFunctionLike(p)) return null;
+      if (!ts.isJsxElement(p) && !ts.isJsxSelfClosingElement(p)) continue;
+      depth++;
+      const tag = tagOf(p);
+      if (tag === "button" || (buttonName && tag === buttonName)) return `<${tag}>`;
+      const sp = componentTags.get(tag);
+      const group = sp && specById.get(sp.id)?.group;
+      if (sp && (group === "actions" || group === "forms" || sp.id === "dropdown-menu")) return `<${tag}>`;
+    }
+    return null;
   }
 
   /** A part as a spec checkComponent can read: its props, and the element attributes it accepts. */

@@ -415,7 +415,7 @@ export function DisabledItemsExample() {
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
-      <p className="text-caption-regular text-secondary">In review: you can edit it again if we ask for more documents. The receipt is ready once it is paid.</p>
+      <p className="text-caption-regular text-secondary">Unavailable while the claim is in review.</p>
       {status}
     </Demo>
   );
@@ -807,7 +807,7 @@ export function AccountMenuExample() {
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
-          <DropdownMenuItem asChild>
+          <DropdownMenuItem leadingIcon="profile-circle" asChild>
             <a href="#profile">Profile and settings</a>
           </DropdownMenuItem>
           <DropdownMenuSeparator />
@@ -824,7 +824,9 @@ export function AccountMenuExample() {
             </DropdownMenuRadioItem>
           </DropdownMenuRadioGroup>
           <DropdownMenuSeparator />
-          <DropdownMenuItem onSelect={choose("Sign out")}>Sign out</DropdownMenuItem>
+          <DropdownMenuItem leadingIcon="logout" onSelect={choose("Sign out")}>
+            Sign out
+          </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
       <p className="text-caption-regular text-secondary">Language: {LANGUAGES[language]}</p>
@@ -931,7 +933,7 @@ export function StatementFormatExample() {
             </DropdownMenuRadioItem>
           </DropdownMenuRadioGroup>
           <DropdownMenuSeparator />
-          <DropdownMenuItem trailingText={FORMAT_LABEL[format]} onSelect={choose(`Download statement (2026, ${FORMAT_LABEL[format]})`)}>
+          <DropdownMenuItem leadingIcon="document-download" trailingText={FORMAT_LABEL[format]} onSelect={choose(`Download statement (2026, ${FORMAT_LABEL[format]})`)}>
             Download statement
           </DropdownMenuItem>
         </DropdownMenuContent>

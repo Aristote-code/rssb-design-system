@@ -261,6 +261,11 @@
       "utility": "color"
     },
     {
+      "class": "text-icon-brand",
+      "token": "icon-brand",
+      "utility": "color"
+    },
+    {
       "class": "text-icon-disabled",
       "token": "icon-disabled",
       "utility": "color"

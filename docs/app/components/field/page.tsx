@@ -81,14 +81,14 @@ const PARTS: { name: string; kind: string; what: string }[] = [
   {
     name: "Fieldset",
     kind: "component",
-    what: "A group of controls under one question: legend, hint, error (aria-describedby on the fieldset, error first), then the controls. Props: legend, hint, error, required, hideNecessity, necessityFor, disabled, plus fieldset attributes. necessityFor \"controls\" (default): every control inside carries required, so the legend's \"(required)\" is hidden from screen readers; \"group\": no control can carry it (a group of checkboxes), so the legend's \"(required)\" is read.",
+    what: "A group of controls under one question: the legend (caption-bold text-primary, one step stronger than the field labels under it), the controls 16 under it, then the hint or the error in its place 8 under them (aria-describedby on the fieldset). Props: legend, hint, error, required, hideNecessity, disabled, legendStyle, plus fieldset attributes. legendStyle=\"label\" draws the legend as a field label, for a set of options with no labels of their own (CheckboxGroup and RadioGroup set it). Only an optional legend is marked, with \"(Optional)\".",
   },
   {
     name: "FieldsetReset",
     kind: "component",
-    what: "Ends the Fieldset around it, for a follow-up question inside a group's option (Radio reveal): the field inside shows its own \"(required)\" or \"(optional)\" and its own error, and does not turn red with the group's error. disabled (and a disabled group) still carries through.",
+    what: "Ends the Fieldset around it, for a follow-up question inside a group's option (Radio reveal): the field inside shows its own \"(Optional)\" and its own error, and does not turn red with the group's error. disabled (and a disabled group) still carries through.",
   },
-  { name: "Field", kind: "component", what: "Label, hint and error around one control, ids wired. Props in the table above. For building RSSB controls." },
+  { name: "Field", kind: "component", what: "The label above one control, the hint or the error under it, ids wired. Props in the table above. For building RSSB controls." },
   {
     name: "useFieldControl()",
     kind: "hook",
@@ -102,10 +102,10 @@ const PARTS: { name: string; kind: string; what: string }[] = [
   {
     name: "FieldLabel",
     kind: "component",
-    what: 'A label in caption-medium text-secondary with "(required)" or "(optional)": required, hideNecessity, visuallyHidden, plus label attributes.',
+    what: 'A label in caption-medium text-secondary, with "(Optional)" in caption-regular text-muted unless required: required, hideNecessity, visuallyHidden, plus label attributes.',
   },
-  { name: "FieldHint", kind: "component", what: "The hint paragraph, caption-medium text-muted. Give it the id the control's aria-describedby names." },
-  { name: "FieldError", kind: "component", what: 'The error paragraph: status-error icon, hidden "Error:" prefix, message in text-error. Not a live region.' },
+  { name: "FieldHint", kind: "component", what: "The hint paragraph under the control, caption-regular text-muted. Give it the id the control's aria-describedby names." },
+  { name: "FieldError", kind: "component", what: 'The error paragraph, in place of the hint: status-error icon, hidden "Error:" prefix, message in caption-regular text-error. Not a live region.' },
   {
     name: "FieldBox",
     kind: "component",
@@ -125,7 +125,7 @@ const PARTS: { name: string; kind: string; what: string }[] = [
   {
     name: "FieldTextProvider",
     kind: "component",
-    what: "Sets the words of every form control: required, optional, errorPrefix, show, hide, showPassword, hidePassword, passwordShown, passwordHidden; or (CheckboxGroup); clearSearch (SearchField); errorSummaryTitle (ErrorSummary); charactersRemaining(n), charactersTooMany(n) (Textarea); verifying, resendWait, resendInOneMinute, resendInThirtySeconds, resendReady, resendAction, resendSent (OtpInput). Unset words stay English (defaultFieldText). The count words are functions: set them from a client component.",
+    what: "Sets the words of every form control: optional, errorPrefix, show, hide, showPassword, hidePassword, passwordShown, passwordHidden; required (the hidden word after a required CheckboxGroup's legend); clearSearch (SearchField); errorSummaryTitle (ErrorSummary); characterCount(n, limit), charactersRemaining(n), charactersTooMany(n) (Textarea); verifying, resendWait, resendInOneMinute, resendInThirtySeconds, resendReady, resendAction, resendSent (OtpInput). Unset words stay English (defaultFieldText). The count and its words are functions: set them from a client component.",
   },
   { name: "useFieldText()", kind: "hook", what: "The words in effect here (FieldTextProvider, else English), for a control that shows or announces them." },
   { name: "ControlSize", kind: "type", what: '"sm" | "md" | "lg": the control heights 36 / 40 / 48, the Button heights.' },
@@ -155,7 +155,7 @@ export default function FieldPage() {
       id: "label-only",
       title: "Label only",
       notes: [
-        'The smallest field: a label and the box, 8 apart. The label is the question as a noun phrase in sentence case, above the box and always visible: no colon, no "Enter", and never a placeholder in its place. The label always ends with "(required)" or "(optional)".',
+        'The smallest field: a label and the box, 4 apart. The label is the question as a noun phrase in sentence case, above the box and always visible: no colon, no "Enter", and never a placeholder in its place.',
       ],
       code: source("label-only"),
       render: half("label-only", <FullName />),
@@ -164,9 +164,9 @@ export default function FieldPage() {
       id: "required",
       title: "Required",
       notes: [
-        'required writes "(required)" after the label, in words and in text-muted, and sets required and aria-required on the control. No asterisk, no red dot: a word translates and needs no legend.',
+        'A required field shows no mark: required sets required and aria-required on the control. No asterisk, no red dot. Most fields are required, so marking them all would only add noise.',
       ],
-      a11y: '"(required)" is hidden from screen readers, because required and aria-required already announce it: the field is read as "National ID number, required", not "required" twice.',
+      a11y: 'Screen readers announce "required" from the attribute: "National ID number, required".',
       code: source("required"),
       render: half("required", <NationalId />),
     },
@@ -174,9 +174,9 @@ export default function FieldPage() {
       id: "optional",
       title: "Optional",
       notes: [
-        'Leave required off and the label says "(optional)". Ask only for what the service needs, so optional fields stay rare and everyone sees which ones they can skip.',
+        'Leave required off and "(Optional)" follows the label, lighter than it. Ask only for what the service needs, so optional fields stay rare and everyone sees which ones they can skip.',
       ],
-      a11y: '"(optional)" has no attribute to carry it, so it is read as part of the label: "Email address (optional)".',
+      a11y: '"(Optional)" has no attribute to carry it, so it is read as part of the label: "Email address (Optional)".',
       code: source("optional"),
       render: half("optional", <Email />),
     },
@@ -184,7 +184,7 @@ export default function FieldPage() {
       id: "with-hint",
       title: "With a hint",
       notes: [
-        "One sentence under the label, 4 below it: the format, or where to find the answer. Prefer a hint to a placeholder, which disappears as soon as someone types.",
+        "One short sentence under the box, 4 below it: the format, or where to find the answer. Prefer a hint to a placeholder, which disappears as soon as someone types.",
       ],
       code: source("hint"),
       render: half("with-hint", <MemberId />),
@@ -193,7 +193,7 @@ export default function FieldPage() {
       id: "with-error",
       title: "With an error",
       notes: [
-        "The error sits under the label and above the box, where the on-screen keyboard cannot hide it: the status-error icon, the message in text-error, and a red edge on the box. What the person typed stays in the box.",
+        "The error sits under the box, 4 below it: the status-error icon, the message in text-error, and a red edge on the box. What the person typed stays in the box.",
         'Say what went wrong and how to fix it, in the words of the label. Never "Invalid", "This field is required", "Please" or "Sorry".',
       ],
       a11y: 'The control gets aria-invalid, and aria-describedby names the error. A visually hidden "Error:" leads the message, so it is read as "Error: Enter a phone number, like 0788 123 456 or +250 788 123 456" when the field gets focus.',
@@ -202,11 +202,11 @@ export default function FieldPage() {
     },
     {
       id: "hint-and-error",
-      title: "Hint and error",
+      title: "Error in place of the hint",
       notes: [
-        "Both messages in the fixed order: label, hint 4 below it, error 4 below the hint, then the box 8 below the error. The hint stays while the error shows: it still says what to type.",
+        "The error takes the hint's place under the box while it shows, so the field keeps one line of message and never grows two. Write the error so it still says what to type.",
       ],
-      a11y: 'aria-describedby lists the error id, then the hint id, so the error is read first: "Error: Enter all 16 digits of your national ID. The 16 digits on your national ID."',
+      a11y: 'aria-describedby names the message that shows: the error while there is one ("Error: Enter all 16 digits of your national ID"), else the hint.',
       code: source("hint-and-error"),
       render: half("hint-and-error", <NationalIdWithError />),
     },
@@ -214,7 +214,7 @@ export default function FieldPage() {
       id: "read-only",
       title: "Read-only",
       notes: [
-        'Shown and sent with the form but not editable: no fill, a light edge, the value at full contrast, still focusable. A read-only value is not an answer the person gives, so the label shows neither "(required)" nor "(optional)". Say in the hint how to change it.',
+        'Shown and sent with the form but not editable: no fill, a light edge, the value at full contrast, still focusable. A read-only value is not an answer the person gives, so the label shows no "(Optional)". Say in the hint how to change it.',
       ],
       code: source("read-only"),
       render: half("read-only", <ReadOnlyMemberId />),
@@ -234,7 +234,8 @@ export default function FieldPage() {
       id: "fieldset-legend",
       title: "Fieldset with a legend",
       notes: [
-        'Several controls that answer one question sit in a Fieldset. The legend asks the question and carries "(required)" or "(optional)" once; the inputs inside show neither word. The controls start 8 under the legend; your own grid lays them out side by side.',
+        'Several controls that answer one question sit in a Fieldset. The legend asks the question one step stronger than the labels under it (caption-bold, text-primary), so the question and its parts read in order; the fields start 16 under it. An optional group\'s legend ends with "(Optional)"; the inputs inside never show it. Your own grid lays them out side by side.',
+        "A set of options is different: CheckboxGroup and RadioGroup are Fieldsets whose legend is the options' only label, so it is drawn as a field label.",
       ],
       a11y: 'A native fieldset and legend: a screen reader reads "Date of birth, group" on entering it, then each short label (Day, Month, Year).',
       code: source("fieldset-legend"),
@@ -244,9 +245,9 @@ export default function FieldPage() {
       id: "fieldset-hint-error",
       title: "Fieldset with a hint and an error",
       notes: [
-        "The group's hint sits 4 under the legend and its one error 4 under the hint, above the controls. Every input inside draws the red edge unless it sets invalid to false: mark only the part that is wrong (here the phone number).",
+        "The group's hint, or its one error in the hint's place, sits 8 under the controls. Every input inside draws the red edge unless it sets invalid to false: mark only the part that is wrong (here the phone number).",
       ],
-      a11y: "aria-describedby on the fieldset lists the error, then the hint, read when focus enters the group. The input in error gets aria-invalid; its own label stays short.",
+      a11y: "aria-describedby on the fieldset names the message that shows (the error, else the hint), read when focus enters the group. The input in error gets aria-invalid; its own label stays short.",
       code: source("fieldset-hint-error"),
       render: full("fieldset-hint-error", <NextOfKin />),
     },
@@ -254,7 +255,7 @@ export default function FieldPage() {
       id: "fieldset-disabled",
       title: "Disabled fieldset",
       notes: [
-        'disabled on the Fieldset disables every control inside it (the native fieldset does) and draws them disabled. A group that is not the person\'s to change shows no "(required)" or "(optional)" either: say why in the hint.',
+        'disabled on the Fieldset disables every control inside it (the native fieldset does) and draws them disabled. Say why in the hint.',
       ],
       code: source("fieldset-disabled"),
       render: full("fieldset-disabled", <EmployerContact />),
@@ -263,7 +264,7 @@ export default function FieldPage() {
       id: "legend-as-heading",
       title: "Legend as a heading",
       notes: [
-        "Pass a heading element as the legend when the question heads its own part of the page: an h2 for one question in a longer form, as here, or the page's h1 when the page asks this one question. Its own classes set its size; the fieldset keeps its name, and \"(required)\" follows the heading in the caption style.",
+        "Pass a heading element as the legend when the question heads its own part of the page: an h2 for one question in a longer form, as here, or the page's h1 when the page asks this one question. Its own classes set its size; the fieldset keeps its name, and \"(Optional)\", on an optional question, follows the heading in the caption style.",
       ],
       code: source("legend-heading"),
       render: full("legend-as-heading", <YourEmployer />),
@@ -274,7 +275,7 @@ export default function FieldPage() {
       id: "translated",
       title: "Words in Kinyarwanda and French",
       notes: [
-        'Pick a language: "(required)", "(optional)", the hidden "Error:" and the password\'s Show / Hide come from FieldTextProvider; the labels, hints and errors are the form\'s own strings. Both come from the product\'s translation files. Put one provider around the app or the form per language, and set lang on the content.',
+        'Pick a language: "(Optional)", the hidden "Error:" and the password\'s Show / Hide come from FieldTextProvider; the labels, hints and errors are the form\'s own strings. Both come from the product\'s translation files. Put one provider around the app or the form per language, and set lang on the content.',
       ],
       code: source("translated"),
       render: half("translated", <SignUpInThreeLanguages />),
@@ -283,7 +284,7 @@ export default function FieldPage() {
       id: "long-labels",
       title: "Long labels on a phone",
       notes: [
-        "French and Kinyarwanda labels run up to half again as long as English. Drawn here 400 wide, about a phone's width: labels, hints and errors wrap, the necessity word wraps with the label as a separate word, and the box keeps its height. Never fix the width of text or truncate a label.",
+        "French and Kinyarwanda labels run up to half again as long as English. Drawn here 400 wide, about a phone's width: labels, hints and errors wrap, \"(Optional)\" wraps with the label as a separate word, and the box keeps its height. Never fix the width of text or truncate a label.",
       ],
       code: source("long-labels"),
       render: (
@@ -344,7 +345,7 @@ export default function FieldPage() {
       id: "contact-details",
       title: "Contact details with a read-only member ID",
       notes: [
-        "A profile form mixes the three kinds of field: the member ID is shown read-only with no necessity word, the phone number is required and filled in, the email is optional.",
+        "A profile form mixes the three kinds of field: the member ID is shown read-only with no mark, the phone number is required and filled in, the email is optional.",
       ],
       code: source("contact-details"),
       render: half("contact-details", <ContactDetails />),
@@ -366,7 +367,7 @@ export default function FieldPage() {
       id: "use-field-control",
       title: "Building a control with useFieldControl",
       notes: [
-        "For design-system builders only (Textarea, Select, SearchField, OtpInput). Field draws the label, hint and error; the control inside reads useFieldControl() and puts the id, aria-describedby, aria-invalid, required, disabled and read-only state on its native element, inside a FieldBox with fieldControlClasses(). This is Input, shortened; the five examples after it use this TextControl.",
+        "For design-system builders only (Textarea, Select, SearchField, OtpInput). Field draws the label above the control and the hint or the error under it; the control inside reads useFieldControl() and puts the id, aria-describedby, aria-invalid, required, disabled and read-only state on its native element, inside a FieldBox with fieldControlClasses(). This is Input, shortened; the five examples after it use this TextControl.",
         "Product code never does this: it uses Input and the other RSSB controls. A raw element wrapped in Field or FieldBox to stand in for a missing control is a gap to report, not a fix.",
       ],
       code: source("text-control", "build-control"),
@@ -376,7 +377,7 @@ export default function FieldPage() {
       id: "hidden-label",
       title: "Hidden label",
       notes: [
-        "hideLabel keeps the label for screen readers only and adds no space above the box. It exists for SearchField and OtpInput, whose purpose the magnifier, the placeholder or the cells already show; they also hide the necessity word. Never on Input: its label is always visible.",
+        "hideLabel keeps the label for screen readers only and adds no space above the box. It exists for SearchField and OtpInput, whose purpose the magnifier, the placeholder or the cells already show; they also hide \"(Optional)\". Never on Input: its label is always visible.",
       ],
       code: source("hidden-label"),
       render: half("hidden-label", <SearchMembers />),
@@ -433,7 +434,7 @@ export default function FieldPage() {
         code: usageCode,
         intro: (
           <>
-            field.tsx holds the parts every RSSB form control shares: the label with &quot;(required)&quot; or &quot;(optional)&quot;, the hint, the error, the
+            field.tsx holds the parts every RSSB form control shares: the label (with &quot;(Optional)&quot; on an optional field), the hint, the error, the
             field box and the field&apos;s own action. In product code you use one part directly: <Code>Fieldset</Code>, to group the controls that answer one
             question.
           </>
@@ -444,9 +445,9 @@ export default function FieldPage() {
           "Put the group's error on the Fieldset, not on every input; set invalid to false on the inputs that are fine.",
           "One Fieldset per question. Do not nest them, and do not use one just to draw a box around a form.",
           "Never wrap a raw input, select or textarea in Field or FieldBox in product code: use the RSSB control, or report the gap.",
-          "Use a Fieldset when several controls answer one question: a date in three parts, an address, a bank account, a group of checkboxes or radios. A single Input has its own label and needs none.",
-          'The legend says "(required)" once for the whole question; the controls inside do not repeat it.',
-          '"(required)" is hidden from screen readers because required and aria-required already announce it; "(optional)" is read as part of the label.',
+          "Use a Fieldset when several fields answer one question: a date in three parts, an address, a bank account. For a set of options use CheckboxGroup or RadioGroup, which are Fieldsets already. A single Input has its own label and needs none.",
+          'Order is label, control, then one message: the hint, or the error in its place.',
+          'Mark only optional questions, with "(Optional)" after the label or legend; required ones show no mark and carry required and aria-required.',
           "Errors are not live regions: an error is read with its field when the field gets focus, and on submit the form moves focus to the error summary (more than three fields) or the first field in error.",
           "A third-party control, such as a date picker, is never wrapped in Field in product code: report the missing control.",
         ],

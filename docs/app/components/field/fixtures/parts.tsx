@@ -42,6 +42,11 @@ export function FieldPartsFixtures() {
             <Control />
           </Field>
         </div>
+        <div data-case="field-optional">
+          <Field label="Email address" hint="We send your statements here" controlId="fx-field-optional">
+            <Control type="email" />
+          </Field>
+        </div>
         <div data-case="field-hidden-label">
           <Field label="Search members" hideLabel hideNecessity controlId="fx-field-hidden">
             <Control />
@@ -62,11 +67,11 @@ export function FieldPartsFixtures() {
             Phone number
           </FieldLabel>
           <FieldLabel htmlFor="fx-parts">Email address</FieldLabel>
-          <FieldHint id="fx-parts-hint">We send your statements here</FieldHint>
-          <FieldError id="fx-parts-error">Enter an email address with an @, like name@example.com</FieldError>
           <FieldBox invalid>
-            <Native id="fx-parts" aria-describedby="fx-parts-error fx-parts-hint" aria-invalid />
+            <Native id="fx-parts" aria-describedby="fx-parts-error" aria-invalid />
           </FieldBox>
+          <FieldError id="fx-parts-error">Enter an email address with an @, like name@example.com</FieldError>
+          <FieldHint id="fx-parts-hint">We send your statements here</FieldHint>
         </div>
       </section>
 

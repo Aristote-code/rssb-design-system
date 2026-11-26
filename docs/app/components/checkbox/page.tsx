@@ -227,7 +227,7 @@ export default function CheckboxPage() {
       id: "with-description",
       title: "With a description",
       notes: [
-        "One line under the label that explains the option: caption-regular in text-secondary. The box stays level with the first line of the label, and the description is part of the target.",
+        "One line under the label that explains the option: caption-regular in text-muted, 2 under the label (directly under it at sm). The box stays level with the label's first line, and the description is part of the target.",
       ],
       a11y: "The description is linked to the checkbox with aria-describedby, so it is read after the name and the state.",
       code: source("description"),
@@ -237,9 +237,9 @@ export default function CheckboxPage() {
       id: "single-error",
       title: "Single checkbox with an error",
       notes: [
-        'A declaration that must be ticked to continue: required shows "(required)" after the label. Its error sits above the row, like every RSSB error, and the box edge turns border-error. Say what to do: "Confirm that the information is correct to continue", never "This field is required".',
+        'A declaration that must be ticked to continue: required sets required and aria-required, with no mark. Its error sits under the row, like every RSSB error, and the box edge turns border-error. Say what to do: "Confirm that the information is correct to continue", never "This field is required".',
       ],
-      a11y: 'The input gets required, aria-required and aria-invalid; aria-describedby lists the error first, so it is read as "Error: Confirm that the information is correct to continue".',
+      a11y: 'The input gets required, aria-required and aria-invalid; aria-describedby names the error, so it is read as "Error: Confirm that the information is correct to continue".',
       code: source("single-error"),
       render: half("single-error", <Declaration />),
     },
@@ -247,7 +247,7 @@ export default function CheckboxPage() {
       id: "disabled-unchecked",
       title: "Disabled, unchecked",
       notes: [
-        "Disable a checkbox only when the option cannot apply here, and say why in the description. The box turns bg-subtle, the text fades to text-neutral-disabled, and it is not sent with the form. Often it is better to leave the option out.",
+        "Disable a checkbox only when the option cannot apply here, and say why in the description. The box turns bg-subtle, the label fades to text-neutral-disabled (the description, which says why, stays text-muted), and it is not sent with the form. Often it is better to leave the option out.",
       ],
       a11y: "A disabled checkbox is skipped by Tab, so the reason must be visible text linked to it, as the description is.",
       code: source("disabled-unchecked"),
@@ -339,10 +339,10 @@ export default function CheckboxPage() {
       id: "group",
       title: "Checkbox group",
       notes: [
-        'Several answers to one question sit in a CheckboxGroup. The legend asks the question, the hint says "Select all that apply", and "(required)" or "(optional)" follows the legend once. Each option has a value; the group sends name=value for every ticked one.',
-        "Options stack one per row. The space between them is the rows' own padding, so the targets touch and there is no dead gap between them.",
+        'Several answers to one question sit in a CheckboxGroup. The legend asks the question in the field label style, the hint sits under the options, and an optional group\'s legend ends with "(Optional)". Each option has a value; the group sends name=value for every ticked one.',
+        "Options stack one per row, 16 apart at md. That space is the rows' own padding, so the targets touch and there is no dead gap between them.",
       ],
-      a11y: 'A native fieldset and legend: a screen reader reads "Where does your income come from? (optional), group" on entering it. Each checkbox is its own tab stop.',
+      a11y: 'A native fieldset and legend: a screen reader reads "Where does your income come from? (Optional), group" on entering it. A required group shows no mark, but its legend ends with a visually hidden "(Required)", because no checkbox in it can carry required. Each checkbox is its own tab stop.',
       code: source("group"),
       render: half("group", <IncomeSources />),
     },
@@ -350,9 +350,9 @@ export default function CheckboxPage() {
       id: "group-error",
       title: "Group with an error",
       notes: [
-        'The group has one error, under the hint and above the options, where the on-screen keyboard cannot hide it. Every empty box draws the border-error edge. Say what to do: "Select at least one person to cover".',
+        'The group has one error, under the options in place of the hint. Every empty box draws the border-error edge. Say what to do: "Select at least one person to cover".',
       ],
-      a11y: "aria-describedby on the fieldset lists the error, then the hint, read when focus enters the group; every option gets aria-invalid.",
+      a11y: "aria-describedby on the fieldset names the error (in place of the hint), read when focus enters the group; every option gets aria-invalid.",
       code: source("group-error"),
       render: half("group-error", <DependantsCovered />),
     },
@@ -361,8 +361,8 @@ export default function CheckboxPage() {
       title: "None of these",
       notes: [
         <>
-          When &ldquo;none&rdquo; is a valid answer, offer it as the last option with <Code>exclusive</Code>. It is shown after the word &ldquo;or&rdquo;; ticking it
-          clears the other options, and ticking another option clears it. The word is <Code>or</Code> in <Code>FieldTextProvider</Code>, from the translation files.
+          When &ldquo;none&rdquo; is a valid answer, make it the last option with <Code>exclusive</Code>. It looks like the other options; ticking it clears
+          them, and ticking another option clears it.
         </>,
         "Try it: tick two schemes, then tick No, none of these.",
       ],
@@ -438,7 +438,7 @@ export default function CheckboxPage() {
       id: "declaration",
       title: "Declaration before sending a claim",
       notes: [
-        "The last step of a claim: one required checkbox, then the Send claim button, which stays enabled. Press Send claim without ticking: the error shows above the checkbox and focus moves to it. Tick it and the error clears at once.",
+        "The last step of a claim: one required checkbox, then the Send claim button, which stays enabled. Press Send claim without ticking: the error shows under the checkbox and focus moves to it. Tick it and the error clears at once.",
       ],
       a11y: "Focus moves to the checkbox, which reads its label, its error and its description. The result is announced in a role=\"status\" line.",
       code: source("declaration"),
@@ -457,7 +457,7 @@ export default function CheckboxPage() {
       id: "documents",
       title: "Documents attached checklist",
       notes: [
-        "A checklist in a claim card: the person ticks each document as they upload it. The hint says which ones are needed; hideNecessity drops the \"(optional)\" word, because the checklist is a record, not a question.",
+        "A checklist in a claim card: the person ticks each document as they upload it. The hint says which ones are needed; hideNecessity drops \"(Optional)\", because the checklist is a record, not a question.",
       ],
       code: source("documents"),
       render: half("documents", <MaternityDocuments />),
@@ -504,7 +504,7 @@ export default function CheckboxPage() {
           <>
             Use a checkbox for an answer that is sent with a form: on its own for a declaration, a consent or one preference, and in a{" "}
             <Code>CheckboxGroup</Code> when the person can pick any number of answers to one question. The group is the RSSB Fieldset: the legend asks the
-            question, the hint and the error sit above the options.
+            question, the hint or the error sits under the options.
           </>
         ),
         guidance: [
@@ -513,7 +513,7 @@ export default function CheckboxPage() {
             Any number of answers, or one yes / no that waits for the form, is a checkbox.
           </>,
           'Never pre-tick a question or a consent. A preference in a settings form with a Save button may start ticked.',
-          'Groups: the legend is the question ("Which benefits are you applying for?") and the hint is usually "Select all that apply". "(required)" or "(optional)" goes on the legend only; required means at least one ticked, checked when the form is submitted.',
+          'Groups: the legend is the question ("Which benefits are you applying for?") and the hint is usually "Select all that apply". "(Optional)" goes on the legend only, on an optional group; required means at least one ticked, checked when the form is submitted.',
           "Put a group's error on the CheckboxGroup, not on each option. A single checkbox takes its own error.",
           'When "none" is a valid answer, add it last with exclusive ("None of these", "I am not applying for a benefit").',
           "Never disable the submit button to force a tick: keep it enabled, check on submit, show the error and move focus to the checkbox.",

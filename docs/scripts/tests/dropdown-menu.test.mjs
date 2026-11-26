@@ -110,8 +110,16 @@ async function openWithKey(page, testId, key) {
 
   // Checkbox items and descriptions.
   const cb = await open(browser, `${FIXTURES}?open=checkbox`);
-  const c = await cb.page.evaluate((sel) => [...document.querySelector(sel).querySelectorAll('[role="menuitemcheckbox"]')].map((i) => ({ name: i.textContent.trim(), checked: i.getAttribute("aria-checked"), tick: Boolean(i.querySelector('svg[data-icon="tick-circle"]')) })), MENU);
-  check(c.length === 3 && c[0].checked === "true" && c[0].tick && c.slice(1).every((x) => x.checked === "false" && !x.tick), `checkbox items: aria-checked, tick-circle only on the checked one (${JSON.stringify(c)})`);
+  const c = await cb.page.evaluate((sel) =>
+    [...document.querySelector(sel).querySelectorAll('[role="menuitemcheckbox"]')].map((i) => {
+      const slot = i.querySelector('[data-part="indicator"]');
+      const label = i.querySelector("[id$='-label']");
+      const r = slot.getBoundingClientRect();
+      return { name: i.textContent.trim(), checked: i.getAttribute("aria-checked"), tick: Boolean(slot.querySelector('svg[data-icon="tick-circle"]')), first: i.firstElementChild === slot, slot: [r.width, r.height], gap: label.getBoundingClientRect().left - r.right };
+    }),
+  MENU);
+  check(c.length === 3 && c[0].checked === "true" && c[0].tick && c.slice(1).every((x) => x.checked === "false" && !x.tick), `checkbox items: aria-checked, the tick-circle only on the checked one (${JSON.stringify(c.map((x) => [x.name, x.checked, x.tick]))})`);
+  check(c.every((x) => x.first && x.slot.join() === "16,16" && x.gap === 8), `checkbox items: a 16 tick slot before the label on every item, checked or not, 8 from the label (Untitled UI), so the labels line up (${JSON.stringify(c.map((x) => [x.slot, x.gap]))})`);
   await cb.ctx.close();
   const ds = await open(browser, `${FIXTURES}?open=description`);
   const d = await ds.page.evaluate((sel) => {
@@ -345,6 +353,56 @@ for (const colorScheme of ["light", "dark"]) {
     await page.locator(MENU).waitFor();
     const hs = await page.locator(`${MENU} :is(${ITEMS})`).evaluateAll((els) => els.map((e) => e.getBoundingClientRect().height));
     check(hs.length === 5 && hs.every((h) => h === want), `${label}: one-line items are ${want} tall (${hs.join(", ")})`);
+    await ctx.close();
+  }
+  {
+    // Item anatomy (AlignUI and Untitled UI: 14/20 label, 16 icon 8 before it, text 16 from the menu edge).
+    const { ctx, page } = await open(browser, `${FIXTURES}?open=keyboard`);
+    await page.locator(MENU).waitFor();
+    const a = await page.evaluate((sel) => {
+      const m = document.querySelector(sel);
+      const mr = m.getBoundingClientRect();
+      const border = parseFloat(getComputedStyle(m).borderLeftWidth);
+      const i = [...m.querySelectorAll('[role="menuitem"]')].find((x) => x.querySelector("[id$='-trailing']"));
+      const cs = getComputedStyle(i);
+      const icon = i.querySelector("svg[data-icon]").getBoundingClientRect();
+      const label = i.querySelector("[id$='-label']").getBoundingClientRect();
+      const trailing = i.querySelector("[id$='-trailing']");
+      const tr = trailing.getBoundingClientRect();
+      const ir = i.getBoundingClientRect();
+      return {
+        font: [cs.fontSize, cs.lineHeight, cs.fontWeight].join("/"),
+        icon: [icon.width, icon.height],
+        iconToLabel: label.left - icon.right,
+        iconFromEdge: icon.left - mr.left - border,
+        iconCentred: Math.abs(icon.top + icon.height / 2 - (label.top + label.height / 2)),
+        trailing: [getComputedStyle(trailing).fontSize, getComputedStyle(trailing).lineHeight].join("/"),
+        trailingAtEnd: ir.right - tr.right,
+      };
+    }, MENU);
+    const caption = [await tokenPx(page, "type-caption-medium-size"), await tokenPx(page, "type-caption-medium-line-height")];
+    check(a.font.startsWith(`${caption[0]}px/${caption[1]}px/`) && a.font.endsWith("/500"), `item label is caption-medium (${a.font})`);
+    check(a.icon.join() === "16,16" && a.iconToLabel === 8 && a.iconFromEdge === 16 && a.iconCentred < 0.51, `leading icon 16 x 16, 16 from the menu edge, 8 before the label, centred on it (${JSON.stringify(a)})`);
+    check(a.trailing === `${caption[0]}px/${caption[1]}px` && a.trailingAtEnd === 12, `trailing text caption-regular at the end of the row, 12 from its edge (${a.trailing}, ${a.trailingAtEnd})`);
+    await ctx.close();
+  }
+  {
+    // Group heading: caption-bold text-muted, 16 from the menu edge like the icons, 4 above its first item.
+    const { ctx, page } = await open(browser, `${FIXTURES}?open=account`);
+    await page.locator(MENU).waitFor();
+    const h = await page.evaluate((sel) => {
+      const m = document.querySelector(sel);
+      const group = m.querySelector('[role="group"]');
+      const label = document.getElementById(group.getAttribute("aria-labelledby"));
+      const cs = getComputedStyle(label);
+      const text = document.createRange();
+      text.selectNodeContents(label);
+      const tr = text.getBoundingClientRect();
+      const next = group.querySelector('[role="menuitemradio"]').getBoundingClientRect();
+      return { weight: cs.fontWeight, size: cs.fontSize, colour: cs.color, fromEdge: tr.left - m.getBoundingClientRect().left - parseFloat(getComputedStyle(m).borderLeftWidth), toItem: next.top - label.getBoundingClientRect().bottom, padBottom: cs.paddingBottom };
+    }, MENU);
+    const muted = await tokenColour(page, "text-muted");
+    check(h.weight === "700" && h.colour === muted && Math.round(h.fromEdge) === 16 && h.toItem === 0 && h.padBottom === "4px", `group heading: caption-bold text-muted, 16 from the menu edge, 4 above its first item (${JSON.stringify(h)})`);
     await ctx.close();
   }
   const { ctx, page } = await open(browser, `${FIXTURES}?open=description`);

@@ -21,7 +21,7 @@ Tokens are CSS variables `--rssb-<token>` in `docs/app/tokens.css`. The RSSB Tai
 | Token | Class |
 |---|---|
 | Colour `bg-*`, `text-*`, `border-*` | the token name: `bg-surface`, `text-muted`, `border-strong` |
-| Icon colour `icon-default`, `icon-strong` | `text-icon-default`, `text-icon-strong` |
+| Icon colour `icon-default`, `icon-strong`, `icon-brand` | `text-icon-default`, `text-icon-strong`, `text-icon-brand` |
 | Spacing `space-N` | `p-N`, `gap-N`, `m-N` ...: the number is pixels (`p-16` is 16px, `p-4` is 4px) |
 | Radius `radius-*` | `rounded-sm`, `rounded-md`, `rounded-lg`, `rounded-xl`, `rounded-full` |
 | Shadow `shadow-*` | the token name: `shadow-subtle`, `shadow-float` |
@@ -70,7 +70,7 @@ Use semantic tokens only. Primitives (`primary-600`, `neutral-500`, `error-700`,
 | Avatar fallback fill; progress indicator | `bg-avatar`; `bg-progress` |
 | Input in error; callout edges | `border-error`; `border-warning`, `border-success`, `border-info` |
 | Focus ring (only); on the destructive Buttons | `border-focus`; `border-focus-error` |
-| Icon beside text; icon that is the action | `icon-default`; `icon-strong` |
+| Icon beside text; icon that is the action; standalone bulk icon | `icon-default`; `icon-strong`; `icon-brand` |
 
 - Put a text token only on the backgrounds its `usage` note in `tokens.json` names. `text-muted` on `bg-primary-subtle` is not checked: use `text-primary` there.
 - Button state tokens (`bg-secondary`, `bg-primary-hover`, `text-on-secondary`, `bg-error`, `text-on-error`, `border-soft`, `border-error-soft`, `border-focus-error`, `shadow-control`, every `*-hover`, `*-pressed` and `*-disabled` fill) belong to Button and the controls their usage notes name. Use the component; do not rebuild it from them. An edge needs 3:1 only when it is the only cue to a control: inputs, selects, checkboxes and radios use `border-strong`. A Button's label identifies it (WCAG 1.4.11 asks 3:1 only of what is needed to identify the control), so Outline and Destructive have a soft edge (`border-soft`, `border-error-soft`) that only has to stay visible. Never give a field a soft edge.
@@ -98,8 +98,8 @@ Font: `font-sans` (DM Sans) for all product text. `font-mono` is for code in dev
 | Dialog title | `highlight-medium` (18/24) |
 | Lead paragraph | `feature-standard` |
 | Body copy, input values | `content-regular` (16/24) |
-| List item title, dropdown item | `content-accent` |
-| Field label, helper text | `caption-medium` (14/20) |
+| List item title | `content-accent` |
+| Field label, helper text, dropdown item | `caption-medium` (14/20) |
 | Table cell, secondary line, caption | `caption-regular` |
 | Table header | `caption-bold` |
 | Small badge, counter | `label-xs` (10/16) |
@@ -175,21 +175,21 @@ A modal sits on a `bg-scrim` layer that covers the page. Stacking, low to high: 
 
 ## Iconography
 
-One icon set, one component: `<Icon name="…" />` from `@/components/ui/icon` ([specs/icon.md](specs/icon.md)). Names come from the `names` list in [specs/icon.spec.json](specs/icon.spec.json): 1.5 line icons on a 24 grid (Iconsax free, linear), drawn in currentColor.
+One icon set, one component: `<Icon name="…" />` from `@/components/ui/icon` ([specs/icon.md](specs/icon.md)). Names come from the `names` list in [specs/icon.spec.json](specs/icon.spec.json): 1.5 line icons on a 24 grid (Iconsax free), drawn in currentColor, in two styles of one drawing. Linear (the default) goes inside controls: Button, Input, Select, menus, field actions. Bulk (two-tone; the `bulk` variant: the drawing filled, its back shape at 0.4 of the colour) is for a standalone icon (a feature, category or card icon, an empty state, an onboarding step), in `text-icon-brand`; lint flags bulk inside a control. In a Button, pass the icon name; the button sizes it (16 at `sm`, 20 at `md` and `lg`). An `iconOnly` child is `<Icon name="…" />` without `size`.
 
 | Use | Size |
 |---|---|
-| Beside caption text, dense table rows, chips | 16 (`icon-16`) |
-| Beside body text, inputs, menu items (default) | 20 (`icon-20`) |
+| Beside caption text, dense table rows, chips, menu items | 16 (`icon-16`) |
+| Beside body text, inputs (default) | 20 (`icon-20`) |
 | Standalone action icon, empty state | 24 (`icon-24`) |
 
 - Do: `<Button leadingIcon="add">Add dependant</Button>`
   Don't: `<Button leadingIcon={<Plus size={18} />}>Add dependant</Button>`
-- In a Button, pass the icon name; the button sizes it (16 at `sm`, 20 at `md` and `lg`). An `iconOnly` child is `<Icon name="…" />` without `size`.
-- Colour comes from the text around the icon; to set it apart use `text-icon-default` or `text-icon-strong`. Never another icon library, an `.svg` file, a hand-drawn `<svg>` or a text glyph (✕, →).
+- Do: `<Icon name="empty-wallet" variant="bulk" size={24} className="text-icon-brand" />`
+  Don't: `<Button iconOnly variant="ghost" aria-label="Edit claim"><Icon name="edit" variant="bulk" /></Button>`
+- Colour comes from the text around the icon; to set it apart use `text-icon-default` or `text-icon-strong` (`text-icon-brand` for standalone bulk). Never another icon library, an `.svg` file, a hand-drawn `<svg>` or a text glyph (✕, →). Missing icon: report the gap. The icons are licensed for use inside the product only: never export them as files or a set ([ICONS-LICENSE.md](ICONS-LICENSE.md)).
 - Icons are decorative by default. An icon with meaning of its own gets `aria-label`; an icon that is the whole control is named on the control.
 - A status icon uses its status name: `status-success`, `status-warning` (triangle), `status-error` (octagon), `status-info`. Never Iconsax's `danger` or `warning`: they read backwards and lint flags them.
-- Missing icon: report the gap. The icons are licensed for use inside the product only: never export them as files or a set ([ICONS-LICENSE.md](ICONS-LICENSE.md)).
 
 ## Illustration
 
@@ -201,8 +201,8 @@ An RSSB illustration set is planned; the art is not commissioned yet ([Illustrat
 
 ## Forms
 
-- Order: label, hint, error, then the field. Hints and errors sit above the field, linked with `aria-describedby`.
-- Mark both: "(required)" and "(optional)" in words after the label, never an asterisk or colour alone.
+- Order: label, field, then one message under the field. The hint sits there; an error takes its place, in `text-error` with the `status-error` icon, while the field draws `border-error`. The message that shows is linked with `aria-describedby`.
+- Mark only optional fields: "(Optional)" after the label, lighter than it (`text-muted`). Required fields show no mark; the control carries `required` and `aria-required` (a required checkbox group, whose boxes cannot, ends its legend with a visually hidden "(Required)"). Never an asterisk. Keep words few: a noun-phrase label, a one-sentence hint; an option only its label and an optional description (no "or" before "None of these"). A group's legend is the question: over labelled fields it is `caption-bold` in `text-primary`, one step above their labels; over a set of checkboxes or radios it is their field label. A checkbox, radio or switch comes before its label; stack switches with no rule between rows.
 - Never disable a submit button to signal missing input. Keep it enabled, validate on submit and explain each error next to its field.
 
 ## Focus and accessibility

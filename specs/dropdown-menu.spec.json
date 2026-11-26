@@ -61,7 +61,7 @@
       "default": null,
       "required": false,
       "source": "own",
-      "description": "RSSB icon name drawn before the label at 20 (icon-20). Decorative. Give every item in the menu an icon, or none."
+      "description": "RSSB icon name drawn before the label at 16 (icon-16), linear. Decorative. Give every item in the menu an icon, or none."
     },
     {
       "name": "description",
@@ -69,7 +69,7 @@
       "default": null,
       "required": false,
       "source": "own",
-      "description": "A second line under the label (caption-regular), read after the label. Not on asChild (link) items."
+      "description": "A second line under the label (caption-regular, text-muted), read after the label. Not on asChild (link) items."
     },
     {
       "name": "trailingText",
@@ -274,7 +274,7 @@
           "default": null,
           "required": false,
           "source": "own",
-          "description": "Whether the setting is on: a tick-circle shows at the end of the row and aria-checked is set."
+          "description": "Whether the setting is on: a tick-circle shows before the label and aria-checked is set."
         },
         {
           "name": "onCheckedChange",
@@ -360,7 +360,7 @@
     },
     {
       "name": "DropdownMenuRadioItem",
-      "description": "One choice of a DropdownMenuRadioGroup (role=\"menuitemradio\"); the chosen one shows a tick-circle.",
+      "description": "One choice of a DropdownMenuRadioGroup (role=\"menuitemradio\"); the chosen one shows a tick-circle before its label.",
       "propsType": "DropdownMenuRadioItemProps",
       "extends": [
         "Omit<React.HTMLAttributes<HTMLDivElement>, \"onSelect\">"
@@ -431,7 +431,7 @@
     },
     {
       "name": "DropdownMenuLabel",
-      "description": "A heading for the items under it (caption-bold, text-muted). Not focusable. Inside a group it names the group.",
+      "description": "A heading for the items under it (caption-bold, text-muted), close to its first item (space-8 above, space-4 below). Not focusable. Inside a group it names the group.",
       "propsType": "DropdownMenuLabelProps",
       "extends": [],
       "props": [
@@ -644,17 +644,17 @@
     {
       "name": "checked",
       "trigger": "DropdownMenuCheckboxItem with checked, or the chosen DropdownMenuRadioItem of a DropdownMenuRadioGroup.",
-      "behaviour": "A tick-circle (icon-20) at the end of the row in the label colour; aria-checked=\"true\"."
+      "behaviour": "A tick-circle (icon-16, linear) in the leading slot before the label, in the label colour; aria-checked=\"true\". Unchecked items keep the empty slot, so the labels line up."
     }
   ],
   "slots": [
     {
       "name": "children",
-      "description": "The label: a verb and the thing it acts on, in sentence case, no full stop (Download receipt, Delete claim). Plain text, from the translation files; it wraps onto more lines, never truncates."
+      "description": "The label (caption-medium): a verb and the thing it acts on, in sentence case, no full stop (Download receipt, Delete claim). Plain text, from the translation files; it wraps onto more lines, never truncates."
     },
     {
       "name": "leadingIcon",
-      "description": "An RSSB icon name drawn before the label at 20 (icon-20), decorative (aria-hidden). All items in a menu have one, or none do."
+      "description": "An RSSB icon name drawn before the label at 16 (icon-16, linear), 8 from the label, decorative (aria-hidden). All items in a menu have one, or none do; checkbox and radio items count as having one (their tick slot)."
     },
     {
       "name": "description",
@@ -734,13 +734,13 @@
     "Choosing an item closes the menu and returns focus to the trigger. A destructive item opens a confirmation (alertdialog) whose confirm button repeats the item's words (Delete claim).",
     "Colour is never the only cue: a destructive item says what it deletes (Delete claim, not Delete), and its icon is trash.",
     "Item labels and the trigger's text come from the translation files (Kinyarwanda, English, French) and wrap; the menu grows up to menu-max-width, then labels wrap.",
-    "Items are at least 40 tall with a mouse and 48 on touch screens; the menu stays inside the viewport, flips above the trigger when there is no room below, and scrolls past menu-max-height.",
+    "Items are at least 40 tall with a mouse and 48 on touch screens (the references use 36; RSSB keeps a 40 target); the menu stays inside the viewport, flips above the trigger when there is no room below, and scrolls past menu-max-height.",
     "A language menu writes each language in its own language with lang on the item: Kinyarwanda (rw), English (en), Français (fr)."
   ],
   "devWarnings": [
-    "DropdownMenuTrigger: the trigger must be one RSSB Button (<Button> from @/components/ui/button), not another element.",
-    "DropdownMenu: give every item in a menu a leadingIcon, or none, so the labels line up.",
+    "DropdownMenu: give every item in a menu a leadingIcon, or none, so the labels line up (checkbox and radio items keep a tick slot before the label, so a menu that has them gives its other items icons).",
     "DropdownMenu: one destructive item at most, last in the menu, after a DropdownMenuSeparator.",
+    "DropdownMenuTrigger: the trigger must be one RSSB Button (<Button> from @/components/ui/button), not another element.",
     "DropdownMenuItem: description is not shown on an asChild (link) item; keep a link item to a label."
   ],
   "related": [
@@ -801,7 +801,7 @@
     "label": "the children (the visible label)",
     "checked": "DropdownMenuCheckboxItem checked, or DropdownMenuRadioItem inside a DropdownMenuRadioGroup",
     "selected": "DropdownMenuCheckboxItem checked, or DropdownMenuRadioItem inside a DropdownMenuRadioGroup",
-    "size": "nothing: menu items have one size (40 tall, 48 on touch screens)"
+    "size": "nothing: menu items have one size (at least 40 tall, 48 on touch screens)"
   },
   "valueAliases": {
     "variant": {

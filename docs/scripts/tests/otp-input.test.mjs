@@ -7,11 +7,11 @@
 //    groups, 8 between cells), 4 and 5 one group.
 // 2. One native input per field: type text, inputmode numeric, autocomplete one-time-code, pattern,
 //    maxlength = length; the cells are aria-hidden.
-// 3. Wiring: the label click focuses the input; aria-describedby lists the error, then the hint (the
-//    hintAction link is not in it); the description starts with the hidden "Error:"; aria-invalid;
-//    no "(required)" / "(optional)"; a hidden label still names the field; order on screen is label,
-//    hint, error, cells.
-// 4. Keyboard and typing (WAI-ARIA: a native textbox): Tab order link > field > next field, disabled
+// 3. Wiring: the label click focuses the input; aria-describedby names the hint, or the error in its
+//    place (the hintAction link is in neither); the description starts with the hidden "Error:";
+//    aria-invalid; no "(Optional)"; a hidden label still names the field; order on screen is label,
+//    cells, then the hint or error 4 under them, with the hintAction beside it.
+// 4. Keyboard and typing (WAI-ARIA: a native textbox): Tab order field > link > next field, disabled
 //    skipped, verifying focusable and read-only; digits fill the cells, letters are dropped, Backspace
 //    removes the last digit, an arrow key cannot put the caret mid-code, select all + type replaces;
 //    the active cell draws border-primary + the 2px border-focus ring 2px away and the caret bar; real
@@ -133,18 +133,21 @@ const valueOf = (page, id) => page.inputValue(`#${id}`);
       return { kinds: els.map((e) => (e?.dataset.rssb === "field-error" ? "error" : e ? "hint" : "missing")), text: els.map((e) => e?.textContent.replace(/\s+/g, " ").trim()).join(" | "), invalid: input.getAttribute("aria-invalid"), label: input.labels[0]?.textContent.replace(/\s+/g, " ").trim(), labelHidden: input.labels[0]?.classList.contains("sr-only") };
     };
     const root = document.getElementById("fx-error").closest("[data-rssb='otp-input']");
-    const tops = ["label", "[data-rssb='field-error']", "[data-otp='cells']"].map((s) => root.querySelector(s).getBoundingClientRect().top);
-    const hintTop = document.getElementById(document.getElementById("fx-error").getAttribute("aria-describedby").split(" ")[1]).getBoundingClientRect().top;
+    const tops = ["label", "[data-otp='cells']", "[data-rssb='field-error']"].map((s) => root.querySelector(s).getBoundingClientRect().top);
+    const gap = root.querySelector("[data-rssb='field-error']").getBoundingClientRect().top - root.querySelector("[data-otp='cells']").getBoundingClientRect().bottom;
     const link = document.getElementById("fx-change");
-    return { plain: read("fx-otp"), err: read("fx-error"), hidden: read("fx-hidden"), order: [tops[0], hintTop, tops[1], tops[2]], linkInHint: link.closest("[id$='-hint']") !== null };
+    const plainRoot = document.getElementById("fx-otp").closest("[data-rssb='otp-input']");
+    const plainCells = plainRoot.querySelector("[data-otp='cells']").getBoundingClientRect();
+    const linkUnder = link.getBoundingClientRect().top >= plainCells.bottom;
+    return { plain: read("fx-otp"), err: read("fx-error"), hidden: read("fx-hidden"), order: tops, gap, linkUnder, hintShownInError: root.querySelector("[data-rssb='field-hint']") !== null, linkInHint: link.closest("[id$='-hint']") !== null };
   });
   check(w.plain.kinds.join() === "hint" && w.plain.text === "Enter the 6-digit code we sent to the number ending 4512", `aria-describedby is the hint only: "${w.plain.text}"`);
   check(!w.linkInHint && !w.plain.text.includes("Change number"), "the hintAction link sits beside the hint, not inside its description");
-  check(w.err.kinds.join() === "error,hint" && w.err.text.startsWith("Error: The code is not correct"), `error field: describedby error then hint, read "${w.err.text.slice(0, 50)}…"`);
+  check(w.err.kinds.join() === "error" && !w.hintShownInError && w.err.text.startsWith("Error: The code is not correct"), `error field: the error replaces the hint, read "${w.err.text.slice(0, 50)}…"`);
   check(w.err.invalid === "true" && w.plain.invalid === null, "aria-invalid on the field in error only");
-  check(w.plain.label === "Verification code", `the label shows no (required) / (optional): "${w.plain.label}"`);
+  check(w.plain.label === "Verification code", `the label shows no (Optional): "${w.plain.label}"`);
   check(w.hidden.labelHidden && w.hidden.label === "Verification code", "hideLabel keeps the label for screen readers (sr-only, still the input's label)");
-  check(w.order.every((v, i, arr) => i === 0 || v > arr[i - 1]), `order on screen: label, hint, error, cells (${w.order.map(Math.round).join(" < ")})`);
+  check(w.order.every((v, i, arr) => i === 0 || v > arr[i - 1]) && Math.round(w.gap) === 4 && w.linkUnder, `order on screen: label, cells, then the message 4 under them, the hintAction under the cells too (${w.order.map(Math.round).join(" < ")}, gap ${w.gap})`);
   await ctx.close();
 }
 
@@ -152,13 +155,13 @@ const valueOf = (page, id) => page.inputValue(`#${id}`);
 {
   section("KEYBOARD AND TYPING");
   const { ctx, page } = await open(browser, FIXTURES);
-  await page.focus("#fx-change");
-  const order = [];
+  await page.focus("#fx-otp");
+  const order = ["fx-otp"];
   for (let i = 0; i < 6; i++) {
     await page.keyboard.press("Tab");
     order.push(await page.evaluate(() => document.activeElement?.id || document.activeElement?.tagName));
   }
-  check(order.slice(0, 4).join(" > ") === "fx-otp > fx-error > fx-verifying > fx-hidden", `Tab order from Change number: ${order.join(" > ")} (disabled skipped, verifying reachable)`);
+  check(order.slice(0, 5).join(" > ") === "fx-otp > fx-change > fx-error > fx-verifying > fx-hidden", `Tab order: ${order.join(" > ")} (Change number after its field, disabled skipped, verifying reachable)`);
   check(!order.includes("fx-disabled"), "the disabled field is not in the tab order");
 
   await page.focus("#fx-verifying");

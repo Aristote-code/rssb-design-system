@@ -141,6 +141,7 @@
   --rssb-border-selection-on-disabled: #00000000;
   --rssb-icon-default: var(--rssb-neutral-500);
   --rssb-icon-strong: var(--rssb-neutral-700);
+  --rssb-icon-brand: var(--rssb-primary-600);
   --rssb-icon-disabled: var(--rssb-disabled-grey);
 
   /* RSSB type */
@@ -552,6 +553,7 @@
   --rssb-border-selection-on-disabled: var(--rssb-disabled-grey);
   --rssb-icon-default: var(--rssb-neutral-400);
   --rssb-icon-strong: var(--rssb-neutral-200);
+  --rssb-icon-brand: var(--rssb-primary-300);
 
   /* RSSB shadow (dark, proposed) */
   --rssb-shadow-control: 0px 1px 2px 0px #0000004d;
@@ -644,6 +646,7 @@
     --rssb-border-selection-on-disabled: var(--rssb-disabled-grey);
     --rssb-icon-default: var(--rssb-neutral-400);
     --rssb-icon-strong: var(--rssb-neutral-200);
+    --rssb-icon-brand: var(--rssb-primary-300);
 
     /* RSSB shadow (dark, proposed) */
     --rssb-shadow-control: 0px 1px 2px 0px #0000004d;

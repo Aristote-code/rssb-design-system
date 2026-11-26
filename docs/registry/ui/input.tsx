@@ -4,8 +4,8 @@
  * RSSB Input: a labelled single-line text field (member ID, national ID, phone number, amount,
  * email, password).
  *
- * Built on the RSSB Field parts (field.tsx): label, hint and error above the box, "(required)" or
- * "(optional)" in words, the field box and its states, and for type="password" the field's own
+ * Built on the RSSB Field parts (field.tsx): the label above the box ("(Optional)" after it on an
+ * optional field), the hint or the error under it, the field box and its states, and for type="password" the field's own
  * Show / Hide action. A native <input>: every native attribute passes through (name, value, defaultValue, onChange, autoComplete, inputMode,
  * maxLength, pattern ...), and the ref is the <input>.
  *
@@ -46,17 +46,17 @@ const iconSize: Record<ControlSize, 16 | 20> = { sm: 16, md: 20, lg: 20 };
 export type InputProps = Omit<React.InputHTMLAttributes<HTMLInputElement>, "size" | "type" | "required" | "disabled" | "readOnly" | "children"> & {
   /** The question, a noun phrase in sentence case, always visible above the box ("Member ID"). Include the unit of a leadingText / trailingText ("Contribution amount in RWF"): screen readers do not read the affix. */
   label: React.ReactNode;
-  /** One sentence under the label: the format, or where to find the answer ("8 digits, on your RSSB membership card"). Prefer it to a placeholder. */
+  /** One short sentence under the box: the format, or where to find the answer ("8 digits, on your RSSB membership card"). Prefer it to a placeholder. The error takes its place while there is one. */
   hint?: React.ReactNode;
-  /** The error message, under the hint: what went wrong and how to fix it ("Enter your member ID as it appears on your card: 8 digits"). Sets aria-invalid and border-error. Never "Invalid" or "This field is required". */
+  /** The error message, under the box in place of the hint: what went wrong and how to fix it ("Enter your member ID as it appears on your card: 8 digits"). Sets aria-invalid and border-error. Never "Invalid" or "This field is required". */
   error?: React.ReactNode;
   /** sm 36, md 40 (default), lg 48: the Button heights. lg for mobile forms; sm only in pointer-first desktop tables and toolbars. */
   size?: ControlSize;
   /** text (default), email, tel, password (adds Show / Hide) or url. IDs and amounts stay text with inputMode="numeric"; never number. */
   type?: InputType;
-  /** Shows "(required)" after the label and sets required and aria-required. Without it the label says "(optional)". */
+  /** Sets required and aria-required; the label shows no mark. Without it the label ends with "(Optional)". */
   required?: boolean;
-  /** Hides "(required)" / "(optional)": sign-in forms only (member ID and password). Inside a Fieldset it is hidden for you. */
+  /** Hides "(Optional)": a filter in a toolbar, where every field is optional. Inside a Fieldset it is hidden for you. */
   hideNecessity?: boolean;
   /** Error look and aria-invalid without a message of its own, for an input inside a Fieldset whose error names it. Defaults to the Fieldset's error state. */
   invalid?: boolean;
@@ -194,8 +194,9 @@ const InputControl = React.forwardRef<HTMLInputElement, ControlProps>(function I
 });
 
 /**
- * A labelled single-line text field. Label, hint and error sit above the box; the label says
- * "(required)" or "(optional)". className is layout only (margin, grid placement, width).
+ * A labelled single-line text field: the label above the box, the hint (or the error in its place)
+ * under it; an optional field's label ends with "(Optional)". className is layout only (margin,
+ * grid placement, width).
  */
 export const Input = React.forwardRef<HTMLInputElement, InputProps>(function Input(
   {

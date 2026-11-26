@@ -4,8 +4,8 @@
  * RSSB Textarea: a labelled multi-line text field for free text: what happened at work, the reason
  * for an appeal, a message to RSSB, a note on a record, address details.
  *
- * Built on the RSSB Field parts (field.tsx): label, hint and error above the box, "(required)" or
- * "(optional)" in words, the field box and its states. A native <textarea>: every native attribute
+ * Built on the RSSB Field parts (field.tsx): the label above the box ("(Optional)" after it on an
+ * optional field), the hint or the error under it, the field box and its states. A native <textarea>: every native attribute
  * passes through (name, value, defaultValue, onChange, autoComplete, spellCheck, lang ...), and the
  * ref is the <textarea>. Enter adds a line; it never submits the form.
  *
@@ -13,11 +13,12 @@
  * (content-regular 16/24), and one row is 40 tall, the md control height. Without maxRows people
  * resize the box vertically; with maxRows it grows with the text up to that many lines, then scrolls.
  *
- * characterLimit is a soft limit: people can type and paste past it and keep every character. A
- * count in words sits under the box ("You have 120 characters remaining" / "You have 12 characters
- * too many", the charactersRemaining and charactersTooMany words of FieldTextProvider); over the
- * limit it turns text-error and the box border-error. A polite status repeats
- * the count once typing pauses (1 second), not on every key. The form refuses an over-limit answer
+ * characterLimit is a soft limit: people can type and paste past it and keep every character. The
+ * count sits at the end of the line under the box, the hint at its start (Untitled UI's layout):
+ * "880/1,000" on screen (characterCount), and in words for screen readers ("You have 120 characters
+ * remaining" / "You have 12 characters too many", charactersRemaining and charactersTooMany of
+ * FieldTextProvider). Over the limit it turns text-error and the box border-error. A polite status
+ * repeats the words once typing pauses (1 second), not on every key. The form refuses an over-limit answer
  * on submit with its own error ("Reason for your appeal must be 1,000 characters or less").
  *
  * Needs: field.tsx, icon.tsx and icon-data.ts beside this file, the RSSB tokens (tokens.css) and
@@ -68,13 +69,13 @@ export type TextareaProps = Omit<
 > & {
   /** The question, a noun phrase in sentence case, always visible above the box ("Reason for your appeal"). */
   label: React.ReactNode;
-  /** One sentence under the label: what to write and what to leave out ("Say what you were doing and what happened"). Say the limit here when countThreshold hides the count. */
+  /** One short sentence under the box, at the start of the line: what to write and what to leave out ("Say what you were doing and what happened"). Say the limit here when countThreshold hides the count. The error takes its place while there is one. */
   hint?: React.ReactNode;
-  /** The error message, under the hint: what went wrong and how to fix it ("Reason for your appeal must be 1,000 characters or less"). Sets aria-invalid and border-error. The text stays in the box. */
+  /** The error message, under the box in place of the hint: what went wrong and how to fix it ("Reason for your appeal must be 1,000 characters or less"). Sets aria-invalid and border-error. The text stays in the box. */
   error?: React.ReactNode;
-  /** Shows "(required)" after the label and sets required and aria-required. Without it the label says "(optional)". */
+  /** Sets required and aria-required; the label shows no mark. Without it the label ends with "(Optional)". */
   required?: boolean;
-  /** Hides "(required)" / "(optional)". Inside a Fieldset it is hidden for you; elsewhere leave it off. */
+  /** Hides "(Optional)". Inside a Fieldset it is hidden for you; elsewhere leave it off. */
   hideNecessity?: boolean;
   /** Error look and aria-invalid without a message of its own, for a textarea inside a Fieldset whose error names it. Defaults to the Fieldset's error state. */
   invalid?: boolean;
@@ -86,21 +87,29 @@ export type TextareaProps = Omit<
   rows?: number;
   /** Grow with the text up to this many lines, then scroll inside the box. Without it people drag the box taller (vertical resize). Prefer it on phones, where there is no resize handle. */
   maxRows?: number;
-  /** A soft limit in characters: shows the count under the box in words, turns it text-error with border-error when the text is longer, and never cuts what people type or paste. Refuse an over-limit answer on submit with your own error. */
+  /** A soft limit in characters: shows the count ("880/1,000") at the end of the line under the box, turns it text-error with border-error when the text is longer, and never cuts what people type or paste. Refuse an over-limit answer on submit with your own error. */
   characterLimit?: number;
-  /** Shows the count only once the text reaches this share of characterLimit (0 to 1, e.g. 0.75). Its space under the box is kept so nothing moves; say the limit in the hint ("Up to 500 characters"). */
+  /** Shows the count only once the text reaches this share of characterLimit (0 to 1, e.g. 0.75). Its space is kept so nothing moves; say the limit in the hint ("Up to 500 characters"). */
   countThreshold?: number;
 };
 
-type ControlProps = Omit<TextareaProps, "label" | "hint" | "error" | "required" | "hideNecessity" | "invalid" | "disabled" | "readOnly" | "className" | "style"> & {
+type ControlProps = Omit<
+  TextareaProps,
+  "label" | "hint" | "error" | "required" | "hideNecessity" | "invalid" | "disabled" | "readOnly" | "className" | "style" | "characterLimit" | "countThreshold"
+> & {
   rows: number;
+  /** The text is over the characterLimit: border-error and aria-invalid. */
+  over: boolean;
+  /** The count's id, while the count shows: read with the field. */
+  countId: string | undefined;
+  /** Tells the Textarea the length of the text in the box (typing, a restored value, a form reset). */
+  onLength: (length: number, typed: boolean) => void;
 };
 
-/** The box, the native textarea and the count, inside a Field: reads its id, aria-describedby and state from the Field. */
+/** The box and the native textarea, inside a Field: reads its id, aria-describedby and state from the Field. */
 const TextareaControl = React.forwardRef<HTMLTextAreaElement, ControlProps>(function TextareaControl(props, ref) {
-  const { rows, maxRows, characterLimit, countThreshold, value, defaultValue, onChange, "aria-describedby": describedBy, ...rest } = props;
+  const { rows, maxRows, over, countId, onLength, value, defaultValue, onChange, "aria-describedby": describedBy, ...rest } = props;
   const field = useFieldControl();
-  const text = useFieldText();
   const inner = React.useRef<HTMLTextAreaElement | null>(null);
   const setRefs = React.useCallback(
     (node: HTMLTextAreaElement | null) => {
@@ -111,12 +120,7 @@ const TextareaControl = React.forwardRef<HTMLTextAreaElement, ControlProps>(func
     [ref],
   );
 
-  // The length the count reads: the controlled value, or what is in the box (uncontrolled).
   const controlled = value !== undefined;
-  const [typedLength, setTypedLength] = React.useState(() => String(defaultValue ?? "").length);
-  const length = controlled ? String(value ?? "").length : typedLength;
-  const typed = React.useRef(false);
-
   const grow = maxRows !== undefined;
   const lines = grow ? Math.max(maxRows, rows) : rows;
 
@@ -147,10 +151,10 @@ const TextareaControl = React.forwardRef<HTMLTextAreaElement, ControlProps>(func
     const el = inner.current;
     if (!el) return;
     // A value the browser restored (back button, autofill) or a form reset: read the box again.
-    if (!controlled) setTypedLength(el.value.length);
+    if (!controlled) onLength(el.value.length, false);
     const onReset = () =>
       requestAnimationFrame(() => {
-        if (!controlled) setTypedLength(el.value.length);
+        if (!controlled) onLength(el.value.length, false);
         fit();
       });
     el.form?.addEventListener("reset", onReset);
@@ -167,91 +171,53 @@ const TextareaControl = React.forwardRef<HTMLTextAreaElement, ControlProps>(func
       el.form?.removeEventListener("reset", onReset);
       observer?.disconnect();
     };
-  }, [controlled, fit, grow]);
-
-  /* The count: shown under the box (all the time, or from countThreshold on), and repeated by a
-     polite status once typing pauses for a second. */
-  const limited = characterLimit !== undefined && characterLimit > 0;
-  const over = limited && length > characterLimit;
-  const countShown = limited && (countThreshold === undefined || length >= characterLimit * countThreshold);
-  const message = limited ? (over ? text.charactersTooMany(length - characterLimit) : text.charactersRemaining(characterLimit - length)) : "";
-  const [announcement, setAnnouncement] = React.useState("");
-  React.useEffect(() => {
-    if (!limited || !typed.current) return;
-    if (!countShown) {
-      setAnnouncement("");
-      return;
-    }
-    const timer = window.setTimeout(() => setAnnouncement(message), 1000);
-    return () => window.clearTimeout(timer);
-  }, [limited, countShown, message]);
+  }, [controlled, fit, grow, onLength]);
 
   if (!field) return null;
-  const countId = `${field.id}-count`;
   const invalid = field.invalid || over;
 
   return (
-    <>
-      {/* The box draws its height from the textarea (rows, a dragged height or the grown height), not from a control size. */}
-      <FieldBox size="md" invalid={invalid} disabled={field.disabled} readOnly={field.readOnly} style={{ height: "auto" }}>
-        <textarea
-          ref={setRefs}
-          {...rest}
-          id={field.id}
-          rows={rows}
-          value={value}
-          defaultValue={defaultValue}
-          onChange={(event) => {
-            typed.current = true;
-            if (!controlled) setTypedLength(event.target.value.length);
-            onChange?.(event);
-            if (!controlled) fit();
-          }}
-          required={field.required || undefined}
-          aria-required={field.required || undefined}
-          aria-invalid={invalid || undefined}
-          aria-describedby={[field.describedBy, countShown && countId, describedBy].filter(Boolean).join(" ") || undefined}
-          disabled={field.disabled || undefined}
-          readOnly={field.readOnly || undefined}
-          data-rssb="textarea"
-          className={cn(
-            fieldControlClasses(),
-            fill,
-            pad,
-            // Rounded like the box, so a scroll bar follows its corners.
-            "rounded-md",
-            // Vertical resize, also to read a long read-only text; none while it grows on its own or is disabled.
-            grow || field.disabled ? "resize-none" : "resize-y",
-          )}
-          style={{ minHeight: linesHeight(rows), ...(grow ? { maxHeight: linesHeight(lines) } : null) }}
-        />
-      </FieldBox>
-      {limited ? (
-        <>
-          {/* Visible count: read with the field (aria-describedby) when it gets focus. Below the
-              threshold it keeps its space but is hidden from everyone. */}
-          <p
-            id={countId}
-            data-rssb="textarea-count"
-            data-over={over ? "" : undefined}
-            aria-hidden={countShown ? undefined : true}
-            className={cn("m-0 text-caption-medium font-sans break-words", over ? colours.countOver.fg : colours.count.fg, countShown ? null : "invisible")}
-          >
-            {message}
-          </p>
-          <span role="status" data-rssb="textarea-status" className="sr-only">
-            {announcement}
-          </span>
-        </>
-      ) : null}
-    </>
+    /* The box draws its height from the textarea (rows, a dragged height or the grown height), not from a control size. */
+    <FieldBox size="md" invalid={invalid} disabled={field.disabled} readOnly={field.readOnly} style={{ height: "auto" }}>
+      <textarea
+        ref={setRefs}
+        {...rest}
+        id={field.id}
+        rows={rows}
+        value={value}
+        defaultValue={defaultValue}
+        onChange={(event) => {
+          onLength(event.target.value.length, true);
+          onChange?.(event);
+          if (!controlled) fit();
+        }}
+        required={field.required || undefined}
+        aria-required={field.required || undefined}
+        aria-invalid={invalid || undefined}
+        aria-describedby={[field.describedBy, countId, describedBy].filter(Boolean).join(" ") || undefined}
+        disabled={field.disabled || undefined}
+        readOnly={field.readOnly || undefined}
+        data-rssb="textarea"
+        className={cn(
+          fieldControlClasses(),
+          fill,
+          pad,
+          // Rounded like the box, so a scroll bar follows its corners.
+          "rounded-md",
+          // Vertical resize, also to read a long read-only text; none while it grows on its own or is disabled.
+          grow || field.disabled ? "resize-none" : "resize-y",
+        )}
+        style={{ minHeight: linesHeight(rows), ...(grow ? { maxHeight: linesHeight(lines) } : null) }}
+      />
+    </FieldBox>
   );
 });
 
 /**
- * A labelled multi-line text field. Label, hint and error sit above the box; the label says
- * "(required)" or "(optional)"; the count, when there is a characterLimit, sits under it.
- * className is layout only (margin, grid placement, width).
+ * A labelled multi-line text field: the label above the box, then one line under it with the hint
+ * (or the error in its place) at the start and, with a characterLimit, the count at the end; an
+ * optional field's label ends with "(Optional)". className is layout only (margin, grid placement,
+ * width).
  */
 export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(function Textarea(
   {
@@ -274,6 +240,11 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(fun
   },
   ref,
 ) {
+  const text = useFieldText();
+  const auto = React.useId();
+  const controlId = id ?? `${auto}-control`;
+  const countId = `${controlId}-count`;
+
   const maxLength = (props as { maxLength?: number }).maxLength;
   React.useEffect(() => {
     if (process.env.NODE_ENV === "production") return;
@@ -285,6 +256,58 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(fun
     if (countThreshold !== undefined && characterLimit !== undefined && !hint) console.warn('Textarea: with countThreshold the count is hidden at first. Say the limit in the hint ("Up to 500 characters").');
   }, [maxLength, maxRows, rows, countThreshold, characterLimit, hint]);
 
+  // The length the count reads: the controlled value, or what is in the box (uncontrolled).
+  const controlled = props.value !== undefined;
+  const [typedLength, setTypedLength] = React.useState(() => String(props.defaultValue ?? "").length);
+  const length = controlled ? String(props.value ?? "").length : typedLength;
+  const typed = React.useRef(false);
+  const onLength = React.useCallback((n: number, byTyping: boolean) => {
+    if (byTyping) typed.current = true;
+    setTypedLength(n);
+  }, []);
+
+  /* The count: at the end of the line under the box (all the time, or from countThreshold on), and
+     repeated in words by a polite status once typing pauses for a second. */
+  const limited = characterLimit !== undefined && characterLimit > 0;
+  const over = limited && length > characterLimit;
+  const countShown = limited && (countThreshold === undefined || length >= characterLimit * countThreshold);
+  const words = limited ? (over ? text.charactersTooMany(length - characterLimit) : text.charactersRemaining(characterLimit - length)) : "";
+  const [announcement, setAnnouncement] = React.useState("");
+  React.useEffect(() => {
+    if (!limited || !typed.current) return;
+    if (!countShown) {
+      setAnnouncement("");
+      return;
+    }
+    const timer = window.setTimeout(() => setAnnouncement(words), 1000);
+    return () => window.clearTimeout(timer);
+  }, [limited, countShown, words]);
+
+  const count = limited ? (
+    <>
+      {/* The count, read with the field (aria-describedby) when it gets focus: the short form on
+          screen, the words for screen readers. Below the threshold it keeps its space but is hidden
+          from everyone. */}
+      <p
+        id={countId}
+        data-rssb="textarea-count"
+        data-over={over ? "" : undefined}
+        aria-hidden={countShown ? undefined : true}
+        className={cn(
+          "m-0 whitespace-nowrap text-caption-regular font-sans tabular-nums",
+          over ? colours.countOver.fg : colours.count.fg,
+          countShown ? null : "invisible",
+        )}
+      >
+        <span aria-hidden="true">{text.characterCount(length, characterLimit)}</span>
+        <span className="sr-only">{words}</span>
+      </p>
+      <span role="status" data-rssb="textarea-status" className="sr-only">
+        {announcement}
+      </span>
+    </>
+  ) : undefined;
+
   return (
     <Field
       label={label}
@@ -295,11 +318,12 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(fun
       invalid={invalid}
       disabled={disabled}
       readOnly={readOnly}
-      controlId={id}
+      controlId={controlId}
+      messageEnd={count}
       className={className}
       style={style}
     >
-      <TextareaControl ref={ref} rows={rows} maxRows={maxRows} characterLimit={characterLimit} countThreshold={countThreshold} {...props} />
+      <TextareaControl ref={ref} rows={rows} maxRows={maxRows} over={over} countId={countShown ? countId : undefined} onLength={onLength} {...props} />
     </Field>
   );
 });

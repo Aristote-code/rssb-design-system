@@ -27,8 +27,8 @@ export function HomeDistrict() {
 3. **Every question has a `placeholder`:** "Select a" and the noun ("Select a district"), from the translation files. It is a first, disabled option with an empty value: never a valid answer, it fails `required`, and it is never sent. Never pre-select an answer to a question. Only a setting or a filter starts on a sensible value without a placeholder (`defaultValue`).
 4. **Options are `SelectItem`, text only.** `value` is never an empty string (that is the placeholder). Short text in sentence case; put the words that tell options apart first, because the box shows the start of a long one. No icons, descriptions or separators in the list. Group a long list under headings with `SelectGroup` (one level).
 5. **Order options the way people expect:** closest relationship first (Spouse, Child, Parent), months in calendar order, recent years first, long neutral lists such as districts alphabetically.
-6. **Order is label, hint, error, box.** The `hint` says what the choice means or where to find it; the `error` sits under the hint, above the box. Both are linked to the select with `aria-describedby` (error first) by the component.
-7. **Mark every select.** `required` shows "(required)" and sets `required` and `aria-required`; without it the label says "(optional)". Selects inside a Fieldset show neither word. `hideNecessity` only for a filter in a toolbar or table header.
+6. **Order is label, box, then the hint or the error.** The `hint` sits under the box and says what the choice means or where to find it, in one short sentence. The `error` takes its place while there is one, in `text-error` with the status-error icon. The component links the message that shows with `aria-describedby`.
+7. **Mark only optional selects.** Without `required` the label ends with "(Optional)", lighter than the label. `required` shows no mark and sets `required` and `aria-required`. Selects inside a Fieldset show no mark. `hideNecessity` only for a filter in a toolbar or table header.
 8. **Errors say what to choose:** "Select the district you live in", never "Invalid selection", "This field is required", "Please" or "Sorry".
 9. **Validate on submit** with noValidate on the form; focus the error summary (more than three fields) or the first field in error. A choice has no format: never flag a select on blur. Once a select shows an error, clear it in `onChange` as soon as an option is chosen. Never disable the submit button to signal a missing choice.
 10. **Dependent selects** (district after province) sit in one Fieldset. When the parent changes, set the child back to `value=""` (its placeholder) and replace its options; keep it `disabled` until the parent is chosen, with a hint that says so.
@@ -36,7 +36,7 @@ export function HomeDistrict() {
 12. **Never build a custom list** for a form value, and never use DropdownMenu to pick one: the native list works with every phone, screen reader, keyboard and switch. DropdownMenu is for actions.
 13. **Size by context, and match the row.** `md` (40, default) for forms, pages and dialogs; `lg` (48) for mobile forms; `sm` (36) only in dense desktop toolbars and tables used with a pointer. A Select and the Button beside it share one `size`.
 14. **Never restyle.** `className` is layout only, on the whole field: margin, grid placement, flex, width. Never colour, height, padding, radius or font.
-15. **Words come from the translation files:** label, hint, error, placeholder and options are your strings; "(required)", "(optional)" and "Error:" come from one FieldTextProvider per language. Set `lang` on the content; never fix the width of text.
+15. **Words come from the translation files:** label, hint, error, placeholder and options are your strings; "(Optional)" and "Error:" come from one FieldTextProvider per language. Set `lang` on the content; never fix the width of text.
 16. **`autoComplete` on personal data:** `address-level1` (province), `address-level2` (district), `bday-month`.
 
 ## Good examples
@@ -296,7 +296,7 @@ export function SectorFromRegistration({ sector }: { sector: string }) {
 import { FieldTextProvider } from "@/components/ui/field";
 import { Select, SelectItem } from "@/components/ui/select";
 
-const fr = { required: "(obligatoire)", optional: "(facultatif)", errorPrefix: "Erreur :" };
+const fr = { optional: "(Facultatif)", errorPrefix: "Erreur :" };
 
 export function FrenchBank() {
   return (

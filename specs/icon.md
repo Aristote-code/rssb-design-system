@@ -1,6 +1,6 @@
 # Icon: rules for agents
 
-Draws one RSSB icon by name. Facts (every name, sizes, props, the Figma set each name comes from) are in [icon.spec.json](icon.spec.json), generated from the code; this file says how to use them. Copy `docs/registry/ui/icon.tsx` and the generated `docs/registry/ui/icon-data.ts` to `components/ui/` unchanged, then:
+Draws one RSSB icon by name, in one of two styles of the same drawing: `linear` (the default, one tone of strokes) and `bulk` (two-tone: the drawing filled, its back shape at 0.4 of the colour). Facts (every name, sizes, props, the Figma set each name comes from) are in [icon.spec.json](icon.spec.json), generated from the code; this file says how to use them. Copy `docs/registry/ui/icon.tsx` and the generated `docs/registry/ui/icon-data.ts` to `components/ui/` unchanged, then:
 
 ```tsx
 import { Icon } from "@/components/ui/icon";
@@ -17,11 +17,13 @@ export function Example() {
 3. **A status icon has a status name.** One icon per meaning (`statusNames` in the spec): `status-success` (tick in a circle: paid, approved, done), `status-warning` (triangle: needs attention, due soon), `status-error` (octagon: failed, overdue, rejected), `status-info` (i in a circle: a neutral notice). Never `danger` or `warning`: Iconsax names read backwards (`danger` is the triangle, `warning` the octagon). They are kept only as aliases, and `npm run lint:usage` flags them (`icon-alias`). `tick-circle` and `info-circle` stay for actions and help (a Submit button, a details link).
 4. **Size by context: 16, 20 or 24.** `size` is a number: 20 (default) beside body text, inputs and list rows; 16 beside caption text and in dense rows; 24 for a standalone icon that is the action, empty states and feature lists. Never another number and never a width or height class.
 5. **In a Button, name the icon; never size it.** `leadingIcon="add"` and `trailingIcon="arrow-right"` take a name and the button draws it at 16 (`sm`) or 20 (`md`, `lg`). An `iconOnly` button takes `<Icon name="…" />` as its child, without `size`.
-6. **Colour comes from the text.** The icon draws in currentColor, so beside text it already has the right colour (a `status-error` icon in an error message is `text-error`). To set it apart, put `text-icon-default` (supports text: chevrons, field icons) or `text-icon-strong` (the icon is the action) in `className`. Never a literal colour or a primitive.
-7. **`className` is for layout and an icon colour class only.** Margin, `shrink-0`, flex alignment. Never stroke width, width, height or a transform.
-8. **Decorative by default.** The component hides an icon from screen readers, because the words beside it carry the meaning. Do not add `aria-label` to an icon that repeats its text.
-9. **Meaningful on its own: add `aria-label`.** A status icon with no word beside it gets `aria-label` ("Paid"). Better still, add the word: status is never colour or an icon alone.
-10. **The icon is the whole control: label the control.** `Button iconOnly` with `aria-label`; a link that holds only an icon gets `aria-label` on the link.
+6. **Linear inside controls, bulk (two-tone) when the icon stands alone.** Leave `variant` out (linear) for every icon in or on a control: Button (labelled or `iconOnly`), Input, Select, menu items, field actions, and icons beside text in rows, chips and messages. One crisp stroke stays legible at 16 and 20. Use `variant="bulk"` for an icon that stands on its own and illustrates: a feature or benefit, a category or service list, a card, an empty state, an onboarding step, usually at 24, on `bg-page`, `bg-surface`, `bg-subtle` or `bg-primary-subtle`. `npm run lint:usage` flags bulk inside a control (`icon-bulk-in-control`). There are only these two styles: write `bulk`, never twotone, duotone or filled (lint maps them to `bulk`).
+7. **Colour comes from the text.** The icon draws in currentColor, so beside text it already has the right colour (a `status-error` icon in an error message is `text-error`). To set it apart, put `text-icon-default` (supports text: chevrons, field icons) or `text-icon-strong` (the icon is the action) in `className`. A standalone bulk icon is `text-icon-brand`, the RSSB indigo; its faded back shape follows at 0.4. A bulk status icon keeps its status colour (`text-success`). Never `text-icon-brand` inside a control, a literal colour or a primitive.
+8. **`className` is for layout and an icon colour class only.** Margin, `shrink-0`, flex alignment. Never stroke width, width, height, opacity or a transform.
+9. **Decorative by default.** The component hides an icon from screen readers, because the words beside it carry the meaning. Do not add `aria-label` to an icon that repeats its text.
+10. **Meaningful on its own: add `aria-label`.** A status icon with no word beside it gets `aria-label` ("Paid"). Better still, add the word: status is never colour or an icon alone, and never the faded part of a bulk icon alone.
+11. **The icon is the whole control: label the control.** `Button iconOnly` with `aria-label`; a link that holds only an icon gets `aria-label` on the link.
+12. **Some names have no bulk drawing.** A few icons (the chevrons, `close`, `import`, `arrow-down`, `task-square`, `wallet-money`; `bulkFallbacks` in the spec) draw the linear icon when asked for bulk. Use them as they are; do not fake a fill.
 
 ## Good examples
 
@@ -123,7 +125,7 @@ export function HeaderTools({ unread }: { unread: boolean }) {
 
 ### Empty state
 
-A 24 icon above the title, decorative because the title says it.
+A standalone 24 icon above the title: bulk in the brand colour, decorative because the title says it.
 
 ```tsx
 import { Icon } from "@/components/ui/icon";
@@ -131,9 +133,67 @@ import { Icon } from "@/components/ui/icon";
 export function NoStatements() {
   return (
     <div className="grid justify-items-center gap-16 rounded-lg bg-subtle p-64 text-center text-secondary">
-      <Icon name="receipt-text" size={24} className="text-icon-default" />
+      <Icon name="receipt-text" variant="bulk" size={24} className="text-icon-brand" />
       <p className="text-primary">No statements yet</p>
     </div>
+  );
+}
+```
+
+### Feature cards with bulk icons
+
+Each card leads with a standalone bulk icon; the card's link keeps a linear arrow, because it sits in the control.
+
+```tsx
+import Link from "next/link";
+import { Icon, type IconName } from "@/components/ui/icon";
+
+const services: { icon: IconName; title: string; href: string }[] = [
+  { icon: "empty-wallet", title: "Pension", href: "/pension" },
+  { icon: "health", title: "Medical scheme", href: "/medical" },
+  { icon: "people", title: "Dependants", href: "/dependants" },
+];
+
+export function Services() {
+  return (
+    <ul className="grid gap-16 sm:grid-cols-3">
+      {services.map((s) => (
+        <li key={s.href} className="grid gap-12 rounded-lg bg-surface p-24">
+          <Icon name={s.icon} variant="bulk" size={24} className="text-icon-brand" />
+          <Link href={s.href} className="flex items-center gap-4 text-content-bold text-link">
+            {s.title}
+            <Icon name="arrow-right" size={16} />
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
+```
+
+### A menu and a toolbar stay linear
+
+Controls never take `variant`: the menu items name their icons, the icon-only Button holds a linear child.
+
+```tsx
+import { Button } from "@/components/ui/button";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { Icon } from "@/components/ui/icon";
+
+export function ClaimMenu({ onView }: { onView: () => void }) {
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button iconOnly variant="ghost" aria-label="More actions for claim CLM-0142">
+          <Icon name="more" />
+        </Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end">
+        <DropdownMenuItem leadingIcon="eye" onSelect={onView}>
+          View claim
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
   );
 }
 ```
@@ -259,6 +319,36 @@ export function ClaimStatus({ rejected }: { rejected: boolean }) {
       <Icon name={rejected ? "status-error" : "status-warning"} />
       {rejected ? "Rejected" : "Documents missing"}
     </p>
+  );
+}
+```
+
+### A bulk icon inside a control
+
+```tsx bad icon-bulk-in-control
+import { Button } from "@/components/ui/button";
+import { Icon } from "@/components/ui/icon";
+
+export function EditClaim({ onEdit }: { onEdit: () => void }) {
+  return (
+    <Button iconOnly variant="ghost" aria-label="Edit claim" onClick={onEdit}>
+      <Icon name="edit" variant="bulk" className="text-icon-brand" />
+    </Button>
+  );
+}
+```
+
+Fix: a control's icon is linear and takes the control's colour; at 16 and 20 a filled, faded shape turns into a blot. Bulk is for icons that stand alone.
+
+```tsx
+import { Button } from "@/components/ui/button";
+import { Icon } from "@/components/ui/icon";
+
+export function EditClaim({ onEdit }: { onEdit: () => void }) {
+  return (
+    <Button iconOnly variant="ghost" aria-label="Edit claim" onClick={onEdit}>
+      <Icon name="edit" />
+    </Button>
   );
 }
 ```

@@ -134,9 +134,9 @@ export function GrowCases() {
 }
 
 const fr: Partial<FieldText> = {
-  required: "(obligatoire)",
-  optional: "(facultatif)",
+  optional: "(Facultatif)",
   errorPrefix: "Erreur :",
+  characterCount: (n, limit) => `${n.toLocaleString("fr")}/${limit.toLocaleString("fr")}`,
   charactersRemaining: (n) => `Il vous reste ${n} ${n <= 1 ? "caractère" : "caractères"}`,
   charactersTooMany: (n) => `Vous avez ${n} ${n <= 1 ? "caractère" : "caractères"} en trop`,
 };

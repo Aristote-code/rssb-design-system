@@ -14,8 +14,8 @@ export function Example() {
 
 1. **A switch acts at once.** Use it only for a setting that is saved the moment it changes: notifications, statements by email, how amounts are shown. If the choice waits for Save, Submit or Continue, or is consent ("I confirm these details are correct"), use a checkbox. Never put a switch above a Submit button.
 2. **One setting, two states.** Two named options (Monthly or Quarterly) are radios; an action that happens once (Download statement) is a Button.
-3. **The label names the setting, not the state.** Sentence case, plain words, the thing that is on when the switch is on: "SMS reminders before each contribution is due". Never "On", "Off", "Enable SMS", "Disable statements", "Turn on…" or a question, and never change the label with the state. Details (when, where, how often) go in `description`.
-4. **Settings rows: label at the start, switch at the end** (`labelPosition="start"`, the default). Stack rows in a list with a `border-default` rule between them; the switches line up at the end. `labelPosition="end"` (switch first) is only for a single switch inline in content.
+3. **The label names the setting, not the state.** Sentence case, plain words, the thing that is on when the switch is on: "SMS reminders". Never "On", "Off", "Enable SMS", "Disable statements", "Turn on…" or a question, and never change the label with the state. Print no On/Off word beside the switch: the thumb, the fill and the tick show the state. Details (when, where, how often) go in `description`, one short line.
+4. **Switch first, label after it** (`labelPosition="end"`, the default), as a checkbox. Stack related switches in a grid with no rule and no gap between them: each row is at least 40 tall, so the labels sit 16 apart. `labelPosition="start"` (label first, switch at the end of a full-width row) only for a settings list whose switches should line up in one column.
 5. **Save, show progress, and recover.** In `onCheckedChange`, move the switch at once (`checked` = the new value) and set `loading` while the change is saved. On failure set `checked` back and announce what happened in a `role="status"` region ("Could not turn on SMS reminders. Try again."). Never a dialog, never "Are you sure?" for a change that is easy to undo.
 6. **Size:** `md` (the default) on settings pages and every touch screen; `sm` only in dense desktop settings tables used with a pointer. Both rows are at least 40 tall and the whole row is the target.
 7. **Disabled only when the setting cannot change here,** with the reason in the description or in text linked with `aria-describedby` ("Add a phone number to your account to get SMS reminders."). A disabled switch is skipped by Tab.
@@ -57,21 +57,17 @@ export function NotificationSettings({ save }: { save: (id: string, on: boolean)
       <h2 id="notifications" className="text-feature-bold text-primary">
         Notifications
       </h2>
-      <ul className="grid">
-        <li className="py-8">
-          <Switch
-            label="SMS reminders before each contribution is due"
-            description="We text you 3 days before the due date"
-            checked={sms}
-            loading={saving}
-            onCheckedChange={changeSms}
-          />
-        </li>
-        <li className="border-t border-default py-8">
-          <Switch label="Email statements every month" description="Sent to the email address on your account" />
-        </li>
-      </ul>
-      <p role="status" className="text-caption-regular text-secondary">
+      <div className="grid">
+        <Switch
+          label="SMS reminders"
+          description="We text you 3 days before each due date"
+          checked={sms}
+          loading={saving}
+          onCheckedChange={changeSms}
+        />
+        <Switch label="Email statements" description="Sent on the first day of each month" />
+      </div>
+      <p role="status" className="text-caption-regular text-muted">
         {message}
       </p>
     </section>
@@ -79,9 +75,9 @@ export function NotificationSettings({ save }: { save: (id: string, on: boolean)
 }
 ```
 
-### Display preference inline above a table
+### Display preference above a table
 
-One switch in content: the switch comes first and the label after it.
+One switch beside a heading changes the list below at once.
 
 ```tsx
 import { Switch } from "@/components/ui/switch";
@@ -90,7 +86,7 @@ export function ContributionsToolbar({ showRwf, onShowRwf }: { showRwf: boolean;
   return (
     <div className="flex flex-wrap items-center justify-between gap-16">
       <h2 className="text-heading-4 text-primary">Contributions</h2>
-      <Switch labelPosition="end" label="Show amounts in RWF" checked={showRwf} onCheckedChange={onShowRwf} />
+      <Switch label="Show amounts in RWF" checked={showRwf} onCheckedChange={onShowRwf} />
     </div>
   );
 }
@@ -103,11 +99,7 @@ import { Switch } from "@/components/ui/switch";
 
 export function SmsUnavailable() {
   return (
-    <Switch
-      label="SMS reminders before each contribution is due"
-      description="Add a phone number to your account to get SMS reminders."
-      disabled
-    />
+    <Switch label="SMS reminders" description="Add a phone number to your account to turn this on" disabled />
   );
 }
 ```
@@ -121,12 +113,7 @@ import { Switch } from "@/components/ui/switch";
 
 export function EmployerTwoStep() {
   return (
-    <Switch
-      label="Two-step verification by SMS"
-      description="Required on every employer account, so it cannot be turned off."
-      disabled
-      defaultChecked
-    />
+    <Switch label="Two-step verification by SMS" description="Required on every employer account" disabled defaultChecked />
   );
 }
 ```
@@ -144,41 +131,33 @@ export function StatementSettings() {
   const [pdf, setPdf] = React.useState(false);
 
   return (
-    <ul className="grid">
-      <li className="py-8">
-        <Switch label="Email statements every month" checked={statements} onCheckedChange={setStatements} />
-      </li>
-      <li className="border-t border-default py-8">
-        <Switch
-          label="Attach a PDF copy to each statement"
-          description={statements ? "For your records or to send to your bank" : "Email statements every month must be on first."}
-          checked={statements && pdf}
-          disabled={!statements}
-          onCheckedChange={setPdf}
-        />
-      </li>
-    </ul>
+    <div className="grid">
+      <Switch label="Email statements" checked={statements} onCheckedChange={setStatements} />
+      <Switch
+        label="Attach a PDF copy"
+        description={statements ? "Added to each statement email" : "Turn on email statements first"}
+        checked={statements && pdf}
+        disabled={!statements}
+        onCheckedChange={setPdf}
+      />
+    </div>
   );
 }
 ```
 
-### Dense desktop settings table
+### Settings list with the switches at the end
 
-`sm` switches in a pointer-first officer tool; the rows are still at least 40 tall.
+`labelPosition="start"` in a full-width settings list, so the switches line up in one column. `sm` because this is a pointer-first desktop tool; the rows are still at least 40 tall.
 
 ```tsx
 import { Switch } from "@/components/ui/switch";
 
 export function EmployerAlerts() {
   return (
-    <ul className="grid">
-      <li>
-        <Switch size="sm" label="Alert me when a declaration is late" defaultChecked />
-      </li>
-      <li className="border-t border-default">
-        <Switch size="sm" label="Alert me when a payment fails" />
-      </li>
-    </ul>
+    <div className="grid w-full">
+      <Switch size="sm" labelPosition="start" label="Late declaration alerts" defaultChecked />
+      <Switch size="sm" labelPosition="start" label="Failed payment alerts" />
+    </div>
   );
 }
 ```
@@ -191,8 +170,8 @@ import { Switch } from "@/components/ui/switch";
 export function SmsRemindersKinyarwanda() {
   return (
     <Switch
-      label={<span lang="rw">Ubutumwa bugufi bukwibutsa mbere y&apos;uko igihe cyo gutanga umusanzu kigera</span>}
-      description={<span lang="rw">Tuzakoherereza ubutumwa iminsi itatu mbere y&apos;itariki yo kwishyura</span>}
+      label={<span lang="rw">Ubutumwa bugufi bukwibutsa mbere y&apos;uko igihe cyo gutanga umusanzu wawe kigera</span>}
+      description={<span lang="rw">Tuzakoherereza ubutumwa bugufi iminsi itatu mbere y&apos;itariki yo kwishyura</span>}
     />
   );
 }
@@ -230,6 +209,23 @@ export function StatementsSetting({ on, onChange }: { on: boolean; onChange: (on
 ```
 
 Fix: name the setting once and let the switch show the state: `<Switch label="Email statements every month" checked={on} onCheckedChange={onChange} />`. A label that changes with the state contradicts the switch, and "Enable" or "Disable" reads as a button.
+
+### State words and extra text beside the switch
+
+```tsx bad
+import { Switch } from "@/components/ui/switch";
+
+export function SmsSetting({ on, onChange }: { on: boolean; onChange: (on: boolean) => void }) {
+  return (
+    <div className="flex items-center gap-8">
+      <Switch label="SMS reminders (required)" checked={on} onCheckedChange={onChange} />
+      <span className="text-caption-regular text-muted">{on ? "On" : "Off"}</span>
+    </div>
+  );
+}
+```
+
+Fix: `<Switch label="SMS reminders" checked={on} onCheckedChange={onChange} />`. The thumb, the fill and the tick already show the state, and screen readers read it from `aria-checked`; an On/Off word is one more string to translate that says nothing new. A switch is never "required": if the setting cannot change, show it disabled with the reason in `description`.
 
 ### Colour-only state, hand-drawn
 

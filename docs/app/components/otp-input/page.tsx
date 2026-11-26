@@ -174,7 +174,7 @@ export default function OtpInputPage() {
       id: "empty",
       title: "Empty",
       notes: [
-        'One cell per digit, 6 drawn 3 + 3 so the code is easy to compare with the SMS. The label says what the code is ("Verification code", not "OTP") and the hint, above the cells, says where it went. A code field never shows "(required)" or "(optional)".',
+        'One cell per digit, 6 drawn 3 + 3 so the code is easy to compare with the SMS. The label says what the code is ("Verification code", not "OTP") and the hint, under the cells, says where it went. A code field never shows "(Optional)".',
       ],
       a11y: 'The cells are drawn over one real input. A screen reader hears one field: "Verification code, edit text, Enter the 6-digit code we sent to the number ending 4512".',
       code: source("empty"),
@@ -216,9 +216,9 @@ export default function OtpInputPage() {
       id: "wrong-code",
       title: "Wrong code",
       notes: [
-        "The error sits under the hint and above the cells, where the on-screen keyboard cannot hide it. Every cell turns red-edged and the digits stay, so one wrong digit can be fixed with Backspace. Say what to do: check the SMS and try again.",
+        "The error sits under the cells, in place of the hint. Every cell turns red-edged and the digits stay, so one wrong digit can be fixed with Backspace. Say what to do: check the SMS and try again.",
       ],
-      a11y: 'The input gets aria-invalid and aria-describedby lists the error first: "Error: The code is not correct. Check the SMS and try again". An error that arrives after a check, while focus is in the field, is also announced, since a changed description is not read on its own.',
+      a11y: 'The input gets aria-invalid and aria-describedby names the error: "Error: The code is not correct. Check the SMS and try again". An error that arrives after a check, while focus is in the field, is also announced, since a changed description is not read on its own.',
       code: source("wrong-code"),
       render: half("wrong-code", <WrongCode />),
     },

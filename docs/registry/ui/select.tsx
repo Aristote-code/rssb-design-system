@@ -4,8 +4,9 @@
  * RSSB Select: a labelled field that picks one value from a known list (district, bank, month,
  * relationship of a dependant, document type).
  *
- * Built on the browser's own <select>, drawn in the RSSB field box: label, hint and error above the
- * box, "(required)" or "(optional)" in words, the box and its states (field.tsx), and a chevron-down
+ * Built on the browser's own <select>, drawn in the RSSB field box: the label above the box
+ * ("(Optional)" after it on an optional field), the hint or the error under it, the box and its
+ * states (field.tsx), and a chevron-down
  * at the end. The list itself is the operating system's: on a phone the native picker (a wheel on
  * iOS, a full-screen list on Android), on a computer the browser's list. Type-to-select, screen
  * readers, switch access and autofill work as they do on any select, with no script.
@@ -122,17 +123,17 @@ export type SelectProps = Omit<
 > & {
   /** The question, a noun phrase in sentence case, always visible above the box ("District", not "Select district"). */
   label: React.ReactNode;
-  /** One sentence under the label: what the choice is for or where to find it ("The bank your pension is paid into"). */
+  /** One short sentence under the box: what the choice is for or where to find it ("The bank your pension is paid into"). The error takes its place while there is one. */
   hint?: React.ReactNode;
-  /** The error message, under the hint: what to choose ("Select the district you live in"). Sets aria-invalid and border-error. Never "Invalid" or "This field is required". */
+  /** The error message, under the box in place of the hint: what to choose ("Select the district you live in"). Sets aria-invalid and border-error. Never "Invalid" or "This field is required". */
   error?: React.ReactNode;
   /** The first, disabled option shown while nothing is chosen: "Select a" + the noun ("Select a district"), from the translation files. Never a valid answer and never sent. Give one for every question; leave it out only for a setting with a sensible default. */
   placeholder?: string;
   /** sm 36, md 40 (default), lg 48: the Button heights. lg for mobile forms; sm only in pointer-first desktop tables and toolbars. */
   size?: ControlSize;
-  /** Shows "(required)" after the label and sets required and aria-required: the placeholder then fails validation. Without it the label says "(optional)". */
+  /** Sets required and aria-required (the placeholder then fails validation); the label shows no mark. Without it the label ends with "(Optional)". */
   required?: boolean;
-  /** Hides "(required)" / "(optional)": a filter in a toolbar or table header. Inside a Fieldset it is hidden for you. */
+  /** Hides "(Optional)": a filter in a toolbar or table header. Inside a Fieldset it is hidden for you. */
   hideNecessity?: boolean;
   /** Error look and aria-invalid without a message of its own, for a select inside a Fieldset whose error names it. Defaults to the Fieldset's error state. */
   invalid?: boolean;
@@ -251,9 +252,9 @@ const SelectControl = React.forwardRef<HTMLSelectElement, ControlProps>(function
 });
 
 /**
- * A labelled field that picks one value from a known list, on the browser's own select. Label, hint
- * and error sit above the box; the label says "(required)" or "(optional)". className is layout
- * only (margin, grid placement, width).
+ * A labelled field that picks one value from a known list, on the browser's own select: the label
+ * above the box, the hint (or the error in its place) under it; an optional field's label ends with
+ * "(Optional)". className is layout only (margin, grid placement, width).
  */
 export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(function Select(
   { label, hint, error, size = "md", required = false, hideNecessity = false, invalid, disabled = false, id, className, style, ...props },

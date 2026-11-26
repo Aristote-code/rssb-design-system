@@ -4,10 +4,11 @@
 // 0. Source: registry/ui/input.tsx (and the field.tsx it builds on) style themselves with preset classes only.
 // 1. Size parity (fixtures, one row per size): the field box and the Button beside it are both
 //    36 / 40 / 48 tall and share top and bottom; every fixture box measures its size's height.
-// 2. Wiring: the label click focuses the input; aria-describedby lists the error id, then the hint id;
-//    the described text starts with the hidden "Error:"; aria-invalid and aria-required; "(required)"
-//    hidden from screen readers, "(optional)" read; a read-only field shows neither; a Fieldset
-//    carries the necessity and the error, its inputs follow invalid.
+// 2. Wiring: the label click focuses the input; the error replaces the hint and is the one id in
+//    aria-describedby; the described text starts with the hidden "Error:"; aria-invalid and
+//    aria-required; order label, box, message; no mark on a required label, "(Optional)" read on an
+//    optional one; a read-only field shows none; a Fieldset carries the error under its inputs,
+//    which follow invalid.
 // 3. Focus look: the focused input draws a 2px solid border-focus outline 2px away around the box and
 //    a border-primary edge (an error keeps border-error); real hover turns the edge border-primary.
 // 4. Keyboard: Tab order input -> Show password -> next input; disabled skipped; read-only reached and
@@ -82,17 +83,18 @@ const tokenColour = (page, token) =>
     const order = els.map((e) => (e?.dataset.rssb === "field-error" ? "error" : e ? "hint" : "missing"));
     const errEl = els.find((e) => e?.dataset.rssb === "field-error");
     const errTop = errEl?.getBoundingClientRect().top;
-    const hintTop = els.find((e) => e && e.dataset.rssb !== "field-error")?.getBoundingClientRect().top;
+    const field = input.closest("[data-rssb='field']");
+    const hintShown = field.querySelector("[data-rssb='field-hint']") !== null;
     const boxTop = input.closest("[data-rssb='field-box']").getBoundingClientRect().top;
     const labelTop = document.querySelector('label[for="fx-error"]').getBoundingClientRect().top;
-    return { order, text, invalid: input.getAttribute("aria-invalid"), required: input.getAttribute("aria-required"), nativeRequired: input.required, live: errEl?.closest("[aria-live],[role=alert],[role=status]") !== null, layout: [labelTop, hintTop, errTop, boxTop] };
+    return { order, hintShown, text, invalid: input.getAttribute("aria-invalid"), required: input.getAttribute("aria-required"), nativeRequired: input.required, live: errEl?.closest("[aria-live],[role=alert],[role=status]") !== null, layout: [labelTop, boxTop, errTop] };
   });
-  check(err.order.join() === "error,hint", `aria-describedby lists the error, then the hint (${err.order.join(", ")})`);
+  check(err.order.join() === "error" && !err.hintShown, `the error replaces the hint and is the one id in aria-describedby (${err.order.join(", ")})`);
   check(err.text.startsWith("Error: Enter all 16 digits"), `the description is read as "${err.text.slice(0, 60)}…" (hidden "Error:" first)`);
   check(err.invalid === "true", "aria-invalid=true on the input in error");
   check(err.required === "true" && err.nativeRequired, "required input has required and aria-required=true");
   check(!err.live, "the field error is not a live region (read with the field, D-F4)");
-  check(err.layout.every((v, i, a) => i === 0 || v > a[i - 1]), `order on screen: label, hint, error, box (tops ${err.layout.map(Math.round).join(" < ")})`);
+  check(err.layout.every((v, i, a) => i === 0 || v > a[i - 1]), `order on screen: label, box, error (tops ${err.layout.map(Math.round).join(" < ")})`);
 
   const name = (id) =>
     page.evaluate((i) => {
@@ -103,11 +105,11 @@ const tokenColour = (page, token) =>
       return { visible: label.textContent.replace(/\s+/g, " ").trim(), read: clone.textContent.replace(/\s+/g, " ").trim() };
     }, id);
   const req = await name("fx-member");
-  check(req.visible === "Member ID (required)" && req.read === "Member ID", `required: shows "${req.visible}", reads "${req.read}" (aria-required says it)`);
+  check(req.visible === "Member ID" && req.read === "Member ID", `required: no mark, shows "${req.visible}" (aria-required says it)`);
   const opt = await name("fx-optional");
-  check(opt.visible === "Email address (optional)" && opt.read === "Email address (optional)", `optional: shows and reads "${opt.read}"`);
+  check(opt.visible === "Email address (Optional)" && opt.read === "Email address (Optional)", `optional: shows and reads "${opt.read}"`);
   const ro = await name("fx-readonly");
-  check(ro.visible === "Employer", `read-only: no necessity word ("${ro.visible}")`);
+  check(ro.visible === "Employer", `read-only: no mark ("${ro.visible}")`);
   const noReqAttr = await page.evaluate(() => !document.getElementById("fx-optional").hasAttribute("aria-required") && !document.getElementById("fx-member").hasAttribute("aria-invalid"));
   check(noReqAttr, "optional input has no aria-required; a valid input has no aria-invalid");
 
@@ -118,10 +120,13 @@ const tokenColour = (page, token) =>
     const labels = ["fx-dob-day", "fx-dob-month", "fx-dob-year"].map((i) => document.querySelector(`label[for="${i}"]`).textContent.trim());
     const invalid = ["fx-dob-day", "fx-dob-month", "fx-dob-year"].map((i) => document.getElementById(i).getAttribute("aria-invalid"));
     const disabled = document.getElementById("fx-address-district");
-    return { order: ids.map((i) => (document.getElementById(i)?.dataset.rssb === "field-error" ? "error" : "hint")), legend, labels, invalid, disabled: disabled.disabled && disabled.closest("[data-rssb='field-box']").hasAttribute("data-disabled") };
+    const error = f.querySelector("[data-rssb='field-error']");
+    const year = document.getElementById("fx-dob-year").closest("[data-rssb='field-box']");
+    const errorUnderInputs = error.getBoundingClientRect().top >= year.getBoundingClientRect().bottom;
+    return { errorUnderInputs, order: ids.map((i) => (document.getElementById(i)?.dataset.rssb === "field-error" ? "error" : "hint")), legend, labels, invalid, disabled: disabled.disabled && disabled.closest("[data-rssb='field-box']").hasAttribute("data-disabled") };
   });
-  check(fs.order.join() === "error,hint", "Fieldset: aria-describedby on the fieldset lists the error, then the hint");
-  check(fs.legend === "Date of birth (required)" && fs.labels.join() === "Day,Month,Year", `Fieldset: the legend carries the necessity ("${fs.legend}"), the inputs do not (${fs.labels.join(", ")})`);
+  check(fs.order.join() === "error" && fs.errorUnderInputs, "Fieldset: the error replaces the hint under the inputs; aria-describedby on the fieldset is the error");
+  check(fs.legend === "Date of birth" && fs.labels.join() === "Day,Month,Year", `Fieldset: a required legend and the inputs inside show no mark ("${fs.legend}"; ${fs.labels.join(", ")})`);
   check(fs.invalid.join() === ",,true", `Fieldset error: inputs follow it unless invalid={false} (aria-invalid ${JSON.stringify(fs.invalid)})`);
   check(fs.disabled, "a disabled Fieldset disables its inputs and draws them disabled");
   await ctx.close();

@@ -57,7 +57,7 @@
       "default": null,
       "required": false,
       "source": "own",
-      "description": "One sentence under the label: what the choice is for or where to find it (\"The bank your pension is paid into\")."
+      "description": "One short sentence under the box: what the choice is for or where to find it (\"The bank your pension is paid into\"). The error takes its place while there is one."
     },
     {
       "name": "error",
@@ -65,7 +65,7 @@
       "default": null,
       "required": false,
       "source": "own",
-      "description": "The error message, under the hint: what to choose (\"Select the district you live in\"). Sets aria-invalid and border-error. Never \"Invalid\" or \"This field is required\"."
+      "description": "The error message, under the box in place of the hint: what to choose (\"Select the district you live in\"). Sets aria-invalid and border-error. Never \"Invalid\" or \"This field is required\"."
     },
     {
       "name": "placeholder",
@@ -94,7 +94,7 @@
       "default": false,
       "required": false,
       "source": "own",
-      "description": "Shows \"(required)\" after the label and sets required and aria-required: the placeholder then fails validation. Without it the label says \"(optional)\"."
+      "description": "Sets required and aria-required (the placeholder then fails validation); the label shows no mark. Without it the label ends with \"(Optional)\"."
     },
     {
       "name": "hideNecessity",
@@ -102,7 +102,7 @@
       "default": false,
       "required": false,
       "source": "own",
-      "description": "Hides \"(required)\" / \"(optional)\": a filter in a toolbar or table header. Inside a Fieldset it is hidden for you."
+      "description": "Hides \"(Optional)\": a filter in a toolbar or table header. Inside a Fieldset it is hidden for you."
     },
     {
       "name": "invalid",
@@ -387,7 +387,7 @@
     {
       "name": "error",
       "trigger": "error prop (or invalid, or an error on the Fieldset around it).",
-      "behaviour": "border-error edge at rest, on hover and on focus; aria-invalid; the message with the status-error icon and a hidden \"Error:\" sits under the hint, read first in aria-describedby."
+      "behaviour": "border-error edge at rest, on hover and on focus; aria-invalid; the message with the status-error icon and a hidden \"Error:\" sits under the box in place of the hint, named by aria-describedby."
     },
     {
       "name": "disabled",
@@ -398,7 +398,7 @@
   "slots": [
     {
       "name": "label",
-      "description": "The thing chosen, a noun phrase in sentence case (District), never an instruction (Select district). Always visible above the box; followed by \"(required)\" or \"(optional)\"."
+      "description": "The thing chosen, a noun phrase in sentence case (District), never an instruction (Select district). Always visible above the box; an optional select's label ends with \"(Optional)\"."
     },
     {
       "name": "hint",
@@ -425,8 +425,8 @@
   "accessibility": [
     "Select is the native select element: its role, keyboard, type-to-select, screen-reader support and the phone's own picker come from the browser and the operating system. Never replace it with a custom list for a form value.",
     "Every Select has a visible label above the box, linked with for and id; never a placeholder or a floating label in its place.",
-    "Mark both: required shows \"(required)\" (hidden from screen readers, since required and aria-required already say it); every other editable select shows \"(optional)\", read as part of the label. Selects inside a Fieldset show neither.",
-    "Hint and error sit above the box (label, hint, error, box) and are linked with aria-describedby, error first, then hint.",
+    "Only optional selects are marked: \"(Optional)\" after the label, read as part of it. required shows no mark and sets required and aria-required. Selects inside a Fieldset show no mark.",
+    "The hint sits under the box; the error takes its place (label, box, message). aria-describedby names the message that shows.",
     "An error sets aria-invalid and border-error, and its message starts with a visually hidden \"Error:\" (translated) and the decorative status-error icon; colour is never the only cue.",
     "The placeholder is a disabled first option with an empty value: a required select on it fails validation, and it is never sent. Never pre-select an answer to a question.",
     "The chevron and a leading icon are decorative (aria-hidden); the whole box opens the list, the chevron included.",
@@ -494,11 +494,11 @@
     "isInvalid": "invalid",
     "status": "error (the message) or invalid",
     "validationState": "error (the message) or invalid",
-    "optional": "leave required off: the label then says (optional)",
+    "optional": "leave required off: the label then ends with (Optional)",
     "placeholderText": "placeholder",
     "emptyOption": "placeholder",
     "prompt": "placeholder",
-    "hideLabel": "nothing: a Select label is always visible (hideNecessity drops only the necessity word in a toolbar)",
+    "hideLabel": "nothing: a Select label is always visible (hideNecessity drops only \"(Optional)\" in a toolbar)",
     "floatingLabel": "nothing: the label sits above the box",
     "onValueChange": "onChange (event.target.value)",
     "onSelect": "onChange (event.target.value)",

@@ -8,7 +8,7 @@ import { SourceBlock } from "@/components/docs/SourceBlock";
 import { Code, P } from "@/components/docs/Typography";
 import { cssVar, rssb } from "@/lib/rssb";
 import { tokenExcerpt, tokenValue } from "@/lib/tokens";
-import { Icon, ICON_NAMES, type IconName } from "@/registry/ui/icon";
+import { Icon, ICON_BULK_FALLBACKS, ICON_NAMES, type IconName } from "@/registry/ui/icon";
 
 export const metadata: Metadata = { title: "Icons" };
 
@@ -28,6 +28,23 @@ const SIZE_USE: Record<string, string> = {
   "icon-24": "A standalone icon that is the action (close a dialog, a toolbar action), empty states and feature lists.",
 };
 const STROKE: Record<string, string> = { "icon-16": "1px", "icon-20": "1.25px", "icon-24": "1.5px" };
+
+/* The two styles side by side: the same drawings at every size, linear in a control's grey, bulk in the brand indigo. */
+const STYLE_SAMPLE: IconName[] = ["empty-wallet", "health", "people", "document-text", "calendar-tick", "security-safe"];
+const STYLES: { variant: "linear" | "bulk"; label: string; colour: string; use: string }[] = [
+  {
+    variant: "linear",
+    label: "Linear",
+    colour: "text-icon-strong",
+    use: "The default. Every icon inside a control (Button, Input, Select, menu items, field actions) and beside text in rows, chips and messages: one crisp stroke at 16 and 20.",
+  },
+  {
+    variant: "bulk",
+    label: "Bulk (two-tone)",
+    colour: "text-icon-brand",
+    use: "A standalone icon: feature and benefit icons, category and service lists, cards, empty states, onboarding. Usually 24, in icon-brand, on a page, surface, subtle or primary-subtle background.",
+  },
+];
 
 const installCode = `import { Icon } from "@/components/ui/icon";
 
@@ -50,7 +67,30 @@ const colourCode = `{/* Takes the colour of its text: */}
 </p>
 
 {/* Set apart from its text with an icon token: */}
-<Icon name="chevron-down" className="text-icon-default" />`;
+<Icon name="chevron-down" className="text-icon-default" />
+
+{/* A standalone bulk icon in the brand indigo: */}
+<Icon name="empty-wallet" variant="bulk" size={24} className="text-icon-brand" />`;
+
+const styleCode = `import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import { Icon } from "@/components/ui/icon";
+
+export function PensionCard() {
+  return (
+    <div className="grid gap-12 rounded-lg bg-surface p-24">
+      {/* Standalone: bulk (two-tone), brand colour */}
+      <Icon name="empty-wallet" variant="bulk" size={24} className="text-icon-brand" />
+      <Link href="/pension" className="text-content-bold text-link">
+        Pension contributions
+      </Link>
+      {/* Inside a control: linear, the default (no variant) */}
+      <Button variant="outline" leadingIcon="document-download">
+        Download statement
+      </Button>
+    </div>
+  );
+}`;
 
 const a11yCode = `{/* Decorative: the words say it all. Hidden from screen readers by default. */}
 <Button leadingIcon="add">Add dependant</Button>
@@ -72,7 +112,7 @@ export default function IconsPage() {
     <FoundationPage
       href="/foundations/icons"
       title="Icons"
-      lead={`${ICON_NAMES.length} line icons drawn on a 24 grid with a 1.5 stroke, used through one Icon component by name. They take the colour of the text around them.`}
+      lead={`${ICON_NAMES.length} line icons drawn on a 24 grid with a 1.5 stroke, in two styles: linear inside controls and bulk (two-tone) for icons that stand alone. One Icon component draws them by name, in the colour of the text around them.`}
       families={[
         {
           id: "set",
@@ -83,7 +123,7 @@ export default function IconsPage() {
               <a href="https://iconsax.io" className="prose-a">
                 Iconsax
               </a>{" "}
-              in the linear style (the vuesax set), compiled into the RSSB <Code>Icon</Code> component. Every icon has a name from a typed list, so an
+              in the linear style and its bulk (two-tone) twin (the vuesax set), compiled into the RSSB <Code>Icon</Code> component. Every icon has a name from a typed list, so an
               unknown name fails the type check and <Code>npm run lint:usage</Code>. Use only these icons: no other icon
               library, no hand-drawn SVG and no text glyphs (✕, →) as icons.
             </>
@@ -92,8 +132,9 @@ export default function IconsPage() {
             <>
               <P>
                 Install: copy <Code>docs/registry/ui/icon.tsx</Code> and the generated{" "}
-                <Code>docs/registry/ui/icon-data.ts</Code> into <Code>components/ui/</Code> unchanged. Both are part of the
-                product UI; the icons are not a separate download.
+                <Code>docs/registry/ui/icon-data.ts</Code> into <Code>components/ui/</Code> unchanged. The data file holds
+                both styles, and the <Code>icon-brand</Code> colour comes with <Code>tokens.css</Code> and the preset. Both
+                files are part of the product UI; the icons are not a separate download.
               </P>
               <SourceBlock path="/components/payment-received.tsx" code={installCode} />
             </>
@@ -142,6 +183,59 @@ export default function IconsPage() {
           ),
         },
         {
+          id: "styles",
+          title: "Linear and bulk",
+          description: (
+            <>
+              Every icon comes in two styles of the same drawing, set with <Code>variant</Code>. Linear, the default, is
+              one tone of strokes: use it inside controls, where small sizes need one crisp stroke. Bulk (
+              <Code>variant=&quot;bulk&quot;</Code>) is two-tone: the drawing filled, its back shape at 0.4 of the colour and
+              the mark on it at full strength. Use it for an icon that stands on its own and illustrates, in{" "}
+              <Code>icon-brand</Code>, the RSSB indigo. Never put a bulk icon in a Button, Input, Select, menu or field
+              action; <Code>npm run lint:usage</Code> flags it.
+            </>
+          ),
+          content: (
+            <>
+              <DocTable
+                caption="Icon styles at each size"
+                columns={[
+                  { label: "Style", width: "14%" },
+                  { label: "16", width: "17%" },
+                  { label: "20", width: "19%" },
+                  { label: "24", width: "22%" },
+                  { label: "Use", width: "28%" },
+                ]}
+                rows={STYLES.map((st) => ({
+                  key: st.variant,
+                  cells: [
+                    <CellText key="s">{st.label}</CellText>,
+                    ...([16, 20, 24] as const).map((size) => (
+                      <span key={size} data-style-sample={st.variant} data-size={size} className={`flex flex-wrap items-center gap-8 ${st.colour}`}>
+                        {STYLE_SAMPLE.map((n) => (
+                          <Icon key={n} name={n} size={size} variant={st.variant} />
+                        ))}
+                      </span>
+                    )),
+                    <CellText key="u">{st.use}</CellText>,
+                  ],
+                }))}
+              />
+              <P>
+                A few icons have no matching bulk drawing in the free set and draw the linear icon in both styles:{" "}
+                {ICON_BULK_FALLBACKS.map((n, i) => (
+                  <span key={n}>
+                    {i ? ", " : ""}
+                    <Code>{n}</Code>
+                  </span>
+                ))}
+                . Use them as they are; never fake a fill.
+              </P>
+              <SourceBlock path="/components/pension-card.tsx" code={styleCode} />
+            </>
+          ),
+        },
+        {
           id: "colour",
           title: "Colour",
           description: (
@@ -149,8 +243,8 @@ export default function IconsPage() {
               An icon is drawn in <Code>currentColor</Code>: beside text it takes the text&apos;s colour, which is almost
               always right (a <Code>status-error</Code> icon in an error message is <Code>text-error</Code>). To set an icon apart
               from its text, put an icon token on it: <Code>icon-default</Code> for icons that support text (chevrons,
-              field icons) and <Code>icon-strong</Code> for an icon that is the action. Never a literal colour or a
-              primitive.
+              field icons), <Code>icon-strong</Code> for an icon that is the action and <Code>icon-brand</Code> for a
+              standalone bulk icon. Never a literal colour or a primitive.
             </>
           ),
           content: <SourceBlock path="/components/colour.tsx" code={colourCode} />,
@@ -223,8 +317,8 @@ export default function IconsPage() {
               <li>
                 Use only icons from this set. When the one you need is missing, use the closest icon whose meaning is right, or
                 none, and report the gap (AGENTS.md). The design system team adds icons to <Code>docs/scripts/icon-list.json</Code>{" "}
-                and compiles them with <Code>npm run icons</Code>, only from the Iconsax free linear style, so the set keeps one
-                stroke and one licence.
+                and compiles them with <Code>npm run icons</Code>, only from the Iconsax free linear style and its bulk
+                twin, so the set keeps one drawing per name and one licence.
               </li>
               <li>
                 The icons ship inside the RSSB <Code>Icon</Code> component and are never handed out as SVG files: the licence
@@ -247,8 +341,8 @@ export default function IconsPage() {
           title: "All icons",
           description: (
             <>
-              Search by name, use or design set name. Copy usage copies the JSX for the icon; there is no SVG to copy or
-              download.
+              Search by name, use or design set name, and switch the style to see every icon linear or bulk. Copy usage
+              copies the JSX for the icon in that style; there is no SVG to copy or download.
             </>
           ),
           content: <IconGrid icons={icons} categories={list.categories} />,

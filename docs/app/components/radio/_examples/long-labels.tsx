@@ -1,8 +1,8 @@
 import { FieldTextProvider, type FieldText } from "@/registry/ui/field";
 import { Radio, RadioGroup } from "@/registry/ui/radio";
 
-const rw: Partial<FieldText> = { required: "(birakenewe)", optional: "(si ngombwa)", errorPrefix: "Ikosa:" };
-const fr: Partial<FieldText> = { required: "(obligatoire)", optional: "(facultatif)", errorPrefix: "Erreur :" };
+const rw: Partial<FieldText> = { optional: "(Si ngombwa)", errorPrefix: "Ikosa:" };
+const fr: Partial<FieldText> = { optional: "(Facultatif)", errorPrefix: "Erreur :" };
 
 export function PensionPaymentTranslated() {
   return (

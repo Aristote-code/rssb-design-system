@@ -176,8 +176,9 @@ export default function ColourPage() {
           </>,
           <>
             In markup, use the class of the same name from the RSSB Tailwind preset: <Code>bg-surface</Code>,{" "}
-            <Code>text-secondary</Code>, <Code>border-strong</Code>; icon colours are <Code>text-icon-default</Code> and{" "}
-            <Code>text-icon-strong</Code>. In CSS, read the custom properties.
+            <Code>text-secondary</Code>, <Code>border-strong</Code>; icon colours are <Code>text-icon-default</Code>,{" "}
+            <Code>text-icon-strong</Code> and <Code>text-icon-brand</Code> (standalone bulk icons). In CSS, read the
+            custom properties.
           </>,
           <>
             Every token lives in <Code>tokens/tokens.json</Code>. <Code>npm run tokens</Code> writes them to{" "}

@@ -4,8 +4,7 @@ import { Input } from "@/registry/ui/input";
 /* Show / Hide, their accessible names and the status come from FieldTextProvider, one per
    language, with the words from the translation files. */
 const rw: Partial<FieldText> = {
-  required: "(birakenewe)",
-  optional: "(si ngombwa)",
+  optional: "(Si ngombwa)",
   errorPrefix: "Ikosa:",
   show: "Erekana",
   hide: "Hisha",
@@ -15,8 +14,7 @@ const rw: Partial<FieldText> = {
   passwordHidden: "Ijambobanga ryawe rirahishwe",
 };
 const fr: Partial<FieldText> = {
-  required: "(obligatoire)",
-  optional: "(facultatif)",
+  optional: "(Facultatif)",
   errorPrefix: "Erreur :",
   show: "Afficher",
   hide: "Masquer",

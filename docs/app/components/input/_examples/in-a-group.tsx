@@ -1,7 +1,7 @@
 import { Fieldset } from "@/registry/ui/field";
 import { Input } from "@/registry/ui/input";
 
-/* One question, three inputs: the legend carries "(required)" and the error. Only the year is
+/* One question, three inputs: the error sits on the Fieldset, under the inputs. Only the year is
    wrong, so the day and month set invalid to false. */
 export function DateOfBirth() {
   return (

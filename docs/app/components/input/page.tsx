@@ -115,7 +115,7 @@ export default function InputPage() {
       id: "default",
       title: "Default",
       notes: [
-        'The empty field: a label above the box, 8 apart, and "(required)" in words after the label. The label is the question as a noun phrase in sentence case, with no colon and no "Enter". There is no placeholder: it would disappear as soon as someone types.',
+        'The empty field: a label above the box, 4 apart. The label is the question as a noun phrase in sentence case, with no colon and no "Enter". A required field shows no mark. There is no placeholder: it would disappear as soon as someone types.',
       ],
       code: source("empty"),
       render: half("default", <FullName />),
@@ -131,7 +131,7 @@ export default function InputPage() {
       id: "with-hint",
       title: "With a hint",
       notes: [
-        "One sentence under the label, 4 below it: the format, or where to find the answer. The hint stays while someone types and while an error shows, so it does the job people often give a placeholder.",
+        "One short sentence under the box, 4 below it: the format, or where to find the answer. It stays while someone types, so it does the job people often give a placeholder; an error takes its place.",
       ],
       a11y: "The hint is linked with aria-describedby, so it is read after the label when the field gets focus.",
       code: source("hint"),
@@ -141,9 +141,9 @@ export default function InputPage() {
       id: "required-and-optional",
       title: "Required and optional",
       notes: [
-        'required adds "(required)" and sets required and aria-required; leave it off and the label says "(optional)". Both in words, never an asterisk or colour alone. Ask only for what the service needs, so optional fields stay rare.',
+        'Only the optional field is marked: leave required off and "(Optional)" follows the label, lighter than it. required shows no mark and sets required and aria-required. Never an asterisk or colour alone. Ask only for what the service needs, so optional fields stay rare.',
       ],
-      a11y: '"(required)" is hidden from screen readers, because required and aria-required already announce it; "(optional)" is read as part of the label.',
+      a11y: 'Screen readers announce "required" from the attribute; "(Optional)" is read as part of the label.',
       code: source("required-optional"),
       render: half("required-and-optional", <NameAndEmail />),
     },
@@ -174,7 +174,7 @@ export default function InputPage() {
       id: "sizes-with-buttons",
       title: "Sizes next to buttons",
       notes: [
-        "Input sizes are the Button heights, 36, 40 and 48, so an Input and the Button beside it share one size prop and line up. Align the row on the bottom edge (items-end): the label, hint and error sit above the box, so the boxes and buttons share top and bottom.",
+        "Input sizes are the Button heights, 36, 40 and 48, so an Input and the Button beside it share one size prop and line up. Align the row on the bottom edge (items-end) and keep hints out of the row, so the boxes and buttons share top and bottom.",
       ],
       code: source("sizes-with-buttons"),
       render: full("sizes-with-buttons", <FindMemberRows />),
@@ -194,10 +194,10 @@ export default function InputPage() {
       id: "error",
       title: "Error",
       notes: [
-        "The error sits under the hint and above the box, where the on-screen keyboard cannot hide it: the status-error icon, the message in text-error and a red edge on the box. What the person typed stays in the box.",
+        "The error sits under the box in place of the hint, 4 below it: the status-error icon, the message in text-error and a red edge on the box. What the person typed stays in the box.",
         'Say what went wrong and how to fix it, in the words of the label. Never "Invalid", "This field is required", "Please" or "Sorry".',
       ],
-      a11y: 'The input gets aria-invalid, and aria-describedby lists the error first, then the hint, so a screen reader reads "Error: Enter all 16 digits of your national ID" when the field gets focus.',
+      a11y: 'The input gets aria-invalid, and aria-describedby names the error, so a screen reader reads "Error: Enter all 16 digits of your national ID" when the field gets focus.',
       code: source("with-error"),
       render: half("error", <NationalIdWithError />),
     },
@@ -214,7 +214,7 @@ export default function InputPage() {
       id: "read-only",
       title: "Read-only",
       notes: [
-        'Shown and sent with the form, but not editable: no fill, a border-default edge, the value at full contrast, still focusable. It is not an answer the person gives, so the label shows neither "(required)" nor "(optional)". Say in the hint how to change it. To let people check answers before sending, show a summary of labels and values instead.',
+        'Shown and sent with the form, but not editable: no fill, a border-default edge, the value at full contrast, still focusable. It is not an answer the person gives, so the label shows no "(Optional)". Say in the hint how to change it. To let people check answers before sending, show a summary of labels and values instead.',
       ],
       code: source("read-only"),
       render: half("read-only", <ReadOnlyMemberId />),
@@ -302,7 +302,7 @@ export default function InputPage() {
     {
       id: "type-url",
       title: "Website address",
-      notes: ["type url brings the keyboard with / and .com. Say in the hint that the address starts with https://. Optional here, so the label says \"(optional)\"."],
+      notes: ["type url brings the keyboard with / and .com. Say in the hint that the address starts with https://. Optional here, so the label ends with \"(Optional)\"."],
       code: source("type-url"),
       render: half("type-url", <CompanyWebsite />),
     },
@@ -350,7 +350,7 @@ export default function InputPage() {
       id: "statement-email",
       title: "Email for statements",
       notes: [
-        'An optional field says "(optional)" and accepts an empty value. A value is checked for an @ when someone leaves the field. Type a name without an @ and press Tab.',
+        'An optional field ends its label with "(Optional)" and accepts an empty value. A value is checked for an @ when someone leaves the field. Type a name without an @ and press Tab.',
       ],
       code: source("statement-email"),
       render: half("statement-email", <StatementEmail />),
@@ -359,7 +359,7 @@ export default function InputPage() {
       id: "sign-in",
       title: "Sign in",
       notes: [
-        'Sign-in is the one form where hideNecessity drops "(required)": both fields are obviously needed. The password gets Show / Hide on its own. Press Sign in with empty fields: each field shows its error and focus moves to the first one.',
+        'Both fields are required, so neither shows a mark. The password gets Show / Hide on its own. Press Sign in with empty fields: each field shows its error and focus moves to the first one.',
       ],
       code: source("sign-in"),
       render: half("sign-in", <SignIn />),
@@ -416,7 +416,7 @@ export default function InputPage() {
       id: "table-toolbar",
       title: "Table toolbar",
       notes: [
-        'sm (36) only in a dense desktop toolbar used with a pointer, with sm Buttons beside it. Filters are optional, so the labels say "(optional)". Never sm on a touch screen.',
+        'sm (36) only in a dense desktop toolbar used with a pointer, with sm Buttons beside it. Filters are optional; hideNecessity drops "(Optional)" in a toolbar, where every filter is. Never sm on a touch screen.',
       ],
       code: source("toolbar"),
       render: full("table-toolbar", <ContributionsToolbar />),
@@ -425,7 +425,7 @@ export default function InputPage() {
       id: "in-a-group",
       title: "In a Fieldset",
       notes: [
-        'Several Inputs that answer one question sit in a Fieldset: the legend asks the question and carries "(required)"; the inputs show neither word. The group\'s error sits under its hint; each input draws the red edge unless it sets invalid to false (here the day and month are fine).',
+        'Several Inputs that answer one question sit in a Fieldset: the legend asks the question; the inputs show no mark. The group\'s error sits under the inputs in place of its hint; each input draws the red edge unless it sets invalid to false (here the day and month are fine).',
       ],
       code: source("in-a-group"),
       render: half("in-a-group", <DateOfBirth />),
@@ -436,7 +436,7 @@ export default function InputPage() {
       id: "long-labels",
       title: "Long Kinyarwanda and French labels on a phone",
       notes: [
-        "Kinyarwanda and French labels run up to half again as long as English. Drawn 400 wide at lg: labels, hints and errors wrap, the necessity word wraps with the label, and the box keeps its height. Never fix the width of text or truncate a label.",
+        "Kinyarwanda and French labels run up to half again as long as English. Drawn 400 wide at lg: labels, hints and errors wrap, \"(Optional)\" wraps with the label, and the box keeps its height. Never fix the width of text or truncate a label.",
       ],
       code: source("long-labels"),
       render: phone("long-labels", <LongLabelsOnAPhone />),
@@ -445,7 +445,7 @@ export default function InputPage() {
       id: "translated",
       title: "Show and Hide in Kinyarwanda and French",
       notes: [
-        '"(required)", "(optional)", the hidden "Error:", Show / Hide, their accessible names and the status come from FieldTextProvider, one per language around the app or form; labels, hints and errors are the form\'s own strings. Both come from the translation files. Set lang on the content.',
+        '"(Optional)", the hidden "Error:", Show / Hide, their accessible names and the status come from FieldTextProvider, one per language around the app or form; labels, hints and errors are the form\'s own strings. Both come from the translation files. Set lang on the content.',
       ],
       code: source("translated"),
       render: full("translated", <PasswordInKinyarwandaAndFrench />),
@@ -485,19 +485,19 @@ export default function InputPage() {
         guidance: [
           "Label: a noun phrase in sentence case, no colon (\"Member ID\", not \"Enter Member ID:\").",
           "Hint: the format or where to find the answer, one sentence. Prefer it to a placeholder, which disappears on typing.",
-          "Mark every field: required shows \"(required)\"; without it the label says \"(optional)\".",
+          "Mark only optional fields: without required the label ends with \"(Optional)\"; a required field shows no mark.",
           "Turn off browser bubbles with noValidate on the form, validate on submit, and pass each message to error.",
           "Never disable the submit button to signal missing answers: keep it enabled and show the errors.",
           "Group fields that answer one question (date of birth, address) in a Fieldset.",
           "Full width by default; narrow a field for a short known-length answer with a layout class on the field or its grid.",
-          "The hint and the error sit above the box (label, hint, error, field: the GOV.UK order): on a phone the keyboard and the autofill bar cover what is under a focused field.",
-          "Write \"(required)\" or \"(optional)\" in words, never an asterisk: the word translates (\"(birakenewe)\", \"(obligatoire)\"). Only sign-in forms leave it out.",
+          "Order is label, box, then the hint or the error in its place, one line under the box.",
+          "Never an asterisk: \"(Optional)\" is a word, and it translates (\"(Si ngombwa)\", \"(Facultatif)\").",
           "Show errors on submit, for every field. When someone leaves a field that has a value, check its format only; never flag an empty field before submit. Once a field shows an error, check it on every change and clear it as soon as the value is right.",
           "Amounts and IDs are text fields with inputMode numeric, never type number: it drops leading zeros, adds arrows, changes the value on scroll and accepts e.",
           "A phone field has no fixed +250 prefix: it accepts any format, the hint covers numbers outside Rwanda, and the service normalises the number.",
           "Nothing goes inside the box except the built-in Show / Hide on a password (and Clear on the SearchField). Put any other action next to the field as a Button of the same size.",
           "Read-only shows a value people can read, focus and send but not change (no fill). Disabled is for a field that does not apply yet: grey, not focusable, not sent. To let people check their answers, show a summary instead.",
-          "Translate \"(required)\", \"Error:\" and \"Show\" by wrapping the app or form in FieldTextProvider with the words from the translation files; labels, hints and errors are your own strings from the same files.",
+          "Translate \"(Optional)\", \"Error:\" and \"Show\" by wrapping the app or form in FieldTextProvider with the words from the translation files; labels, hints and errors are your own strings from the same files.",
         ],
       }}
       examples={examples}

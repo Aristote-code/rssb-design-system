@@ -89,9 +89,9 @@ export type SearchFieldProps = Omit<
   label: string;
   /** Keeps the label for screen readers only (default true): the magnifier and the placeholder show the purpose. Set false where the page does not already say what the box searches. */
   hideLabel?: boolean;
-  /** One sentence above the box: what matches, or a rule ("Searches names, member IDs and national ID numbers"). Rare. */
+  /** One short sentence under the box: what matches, or a rule ("Searches names, member IDs and national ID numbers"). Rare. The error takes its place while there is one. */
   hint?: React.ReactNode;
-  /** The error message above the box (rare: "Enter at least 3 characters"). Sets aria-invalid and border-error. Never for "no results": show that with the results. */
+  /** The error message under the box, in place of the hint (rare: "Enter at least 3 characters"). Sets aria-invalid and border-error. Never for "no results": show that with the results. */
   error?: React.ReactNode;
   /** Error look and aria-invalid without a message of its own. */
   invalid?: boolean;

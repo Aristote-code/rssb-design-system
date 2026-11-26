@@ -272,7 +272,7 @@ const disabledItemsCode = `<DropdownMenu>
 </DropdownMenu>
 {/* Say why next to the trigger: a disabled item cannot explain itself. */}
 <p className="text-caption-regular text-secondary">
-  In review: you can edit it again if we ask for more documents. The receipt is ready once it is paid.
+  Unavailable while the claim is in review.
 </p>`;
 
 const statesCode = `<DropdownMenu>
@@ -486,7 +486,7 @@ const accountCode = `const [language, setLanguage] = React.useState("en");
     <Button variant="ghost" trailingIcon="chevron-down">Uwase Mutoni</Button>
   </DropdownMenuTrigger>
   <DropdownMenuContent align="end">
-    <DropdownMenuItem asChild><Link href="/profile">Profile and settings</Link></DropdownMenuItem>
+    <DropdownMenuItem leadingIcon="profile-circle" asChild><Link href="/profile">Profile and settings</Link></DropdownMenuItem>
     <DropdownMenuSeparator />
     <DropdownMenuRadioGroup value={language} onValueChange={setLanguage}>
       <DropdownMenuLabel>Language</DropdownMenuLabel>
@@ -496,7 +496,7 @@ const accountCode = `const [language, setLanguage] = React.useState("en");
     </DropdownMenuRadioGroup>
     <DropdownMenuSeparator />
     {/* Sign out loses nothing: a default item, last. Never red. */}
-    <DropdownMenuItem onSelect={signOut}>Sign out</DropdownMenuItem>
+    <DropdownMenuItem leadingIcon="logout" onSelect={signOut}>Sign out</DropdownMenuItem>
   </DropdownMenuContent>
 </DropdownMenu>`;
 
@@ -549,7 +549,7 @@ const formatCode = `const [format, setFormat] = React.useState("pdf");
       </DropdownMenuRadioItem>
     </DropdownMenuRadioGroup>
     <DropdownMenuSeparator />
-    <DropdownMenuItem trailingText={format.toUpperCase()} onSelect={() => downloadStatement(format)}>
+    <DropdownMenuItem leadingIcon="document-download" trailingText={format.toUpperCase()} onSelect={() => downloadStatement(format)}>
       Download statement
     </DropdownMenuItem>
   </DropdownMenuContent>
@@ -650,7 +650,7 @@ const parts: { name: string; summary: string; rows: PropRow[] }[] = [
   },
   {
     name: "DropdownMenuCheckboxItem",
-    summary: 'A setting the menu turns on and off at once (role="menuitemcheckbox"). Shows a tick-circle while checked.',
+    summary: 'A setting the menu turns on and off at once (role="menuitemcheckbox"). Shows a tick-circle before the label while checked.',
     rows: [
       { prop: "children", type: ["ReactNode"], required: true, description: "The label: the setting's name (Paid, Show archived claims)." },
       { prop: "checked", type: ["boolean"], description: "Whether the setting is on (aria-checked)." },
@@ -670,7 +670,7 @@ const parts: { name: string; summary: string; rows: PropRow[] }[] = [
   },
   {
     name: "DropdownMenuRadioItem",
-    summary: 'One choice of a radio group (role="menuitemradio"); the chosen one shows a tick-circle.',
+    summary: 'One choice of a radio group (role="menuitemradio"); the chosen one shows a tick-circle before the label.',
     rows: [
       { prop: "value", type: ["string"], required: true, description: "The value this item stands for." },
       { prop: "children", type: ["ReactNode"], required: true, description: "The label. A language name in its own language, with lang." },
@@ -714,31 +714,24 @@ export default function DropdownMenuPage() {
         path: "/app/claims/claim-row-actions.tsx",
         code: usageCode,
         intro:
-          "Use a dropdown menu for a short list of actions that do not each need a visible button: the actions of a table row or a card, the account menu under a person's name, a More actions button. Every action in it starts with a verb and names its object. It is not for picking a value in a form (use Select) and not for the main sections of a product (use SideNav).",
+          "Use a dropdown menu for a short list of actions that do not each need a visible button: the actions of a table row or a card, the account menu, a More actions button. Not for picking a form value (Select) or for the main sections of a product (SideNav).",
         guidance: [
           <>
-            The trigger is always an RSSB <Code>Button</Code> inside <Code>DropdownMenuTrigger</Code>. An icon-only trigger uses the <Code>more</Code> icon
-            and an <Code>aria-label</Code> that names the object: &quot;More actions for claim CLM-0142&quot;.
+            The trigger is an RSSB <Code>Button</Code> inside <Code>DropdownMenuTrigger</Code>. An icon-only trigger uses the <Code>more</Code> icon and an{" "}
+            <Code>aria-label</Code> that names the object: &quot;More actions for claim CLM-0142&quot;.
           </>,
           <>
-            Red (<Code>variant=&quot;destructive&quot;</Code>) only for an action that deletes or removes data: one per menu, last, after a{" "}
-            <Code>DropdownMenuSeparator</Code>, naming the thing (&quot;Delete claim&quot;), and it opens a confirmation. Sign out is a default item.
+            Red (<Code>variant=&quot;destructive&quot;</Code>) only for deleting or removing data: one per menu, last, after a separator, and it opens a
+            confirmation. Sign out, Cancel and Close are default items.
           </>,
-          <>Give every item a leading icon, or none, so the labels line up. Keep menus short: about eight items; group longer ones with labels.</>,
+          "Give every item a leading icon, or none, so the labels line up. Keep menus to about eight items.",
           <>
-            Use <Code>onSelect</Code>, not <Code>onClick</Code>. An item that goes to another page renders a link with <Code>asChild</Code>, so it can open in
-            a new tab.
+            Use <Code>onSelect</Code>, not <Code>onClick</Code>. An item that opens a page renders a link with <Code>asChild</Code>.
           </>,
           <>
-            Right-edge menus (table rows, cards, the account menu) use <Code>align=&quot;end&quot;</Code>; a menu under a left-aligned button keeps the
-            default <Code>start</Code>.
+            <Code>align=&quot;end&quot;</Code> for a trigger at the right edge; the default <Code>start</Code> under a left-aligned button.
           </>,
-          "A menu runs an action (Download receipt, Delete claim); a Select picks a value a form submits (Province, Bank). If the choice is saved with the form, it is a Select.",
-          "Sign out, Cancel and Close lose nothing, so they are default items, never red. Sign out goes last in the account menu, after a separator.",
-          "The product's main sections belong in the SideNav, not in a menu.",
-          "A destructive item's onSelect opens an alertdialog titled with the same words (Delete claim?) that says what will be lost, with an outline Keep claim and a destructive-confirm Delete claim Button. The item never deletes on its own.",
-          "No sub-menus: they are hard to use on touch screens and with the keyboard. Group items under a DropdownMenuLabel, or move a long set of choices onto the page.",
-          "A menu is one stop in the tab order: arrow keys move inside it, Tab closes it and moves on, Escape closes it and returns focus to the trigger.",
+          "No sub-menus: group items under a DropdownMenuLabel, or move a long set of choices onto the page.",
         ],
       }}
       examples={[
@@ -746,80 +739,67 @@ export default function DropdownMenuPage() {
         {
           id: "simple",
           title: "Simple",
-          notes: [
-            "Text items only: the plainest menu. Each label is a verb and the thing it acts on, in sentence case, with no full stop. With no icons on any item, the labels line up on the left edge.",
-          ],
+          notes: "Text items only. Each label is a verb and the thing it acts on, in sentence case.",
           code: simpleCode,
           render: <SimpleExample />,
         },
         {
           id: "leading-icons",
           title: "With leading icons",
-          notes: [
+          notes: (
             <>
-              <Code>leadingIcon</Code> takes an RSSB icon name and draws it at 20 before the label. Put an icon on every item or on none: one item without an
-              icon pushes its label out of line, and the component warns in development.
-            </>,
-          ],
+              <Code>leadingIcon</Code> draws a 16 linear icon 8 before the label. Put an icon on every item or on none.
+            </>
+          ),
           code: leadingIconsCode,
           render: <LeadingIconsExample />,
         },
         {
           id: "descriptions",
           title: "With descriptions",
-          notes: [
-            "A description explains a choice that is not obvious from its label. It is caption-regular, wraps at menu-max-width and is read after the label (aria-describedby). Leave it out when the label says enough.",
-          ],
+          notes: "A second line in caption-regular text-muted, for a choice the label cannot explain alone. Read after the label.",
           code: descriptionCode,
           render: <DescriptionExample />,
         },
         {
           id: "trailing-text",
           title: "With trailing text",
-          notes: [
+          notes: (
             <>
-              <Code>trailingText</Code> is a few characters at the end of the row: the file type an export makes (PDF, CSV) or a paper size. It is part of the
-              item&apos;s name, so a screen reader reads &quot;Export as a document PDF&quot;. For a keyboard shortcut, also set{" "}
-              <Code>aria-keyshortcuts</Code> and make the shortcut work on the page.
-            </>,
-          ],
+              <Code>trailingText</Code> is a few characters at the end of the row, such as a file type. For a keyboard shortcut, also set{" "}
+              <Code>aria-keyshortcuts</Code>.
+            </>
+          ),
           code: trailingTextCode,
           render: <TrailingTextExample />,
         },
         {
           id: "groups-and-labels",
           title: "With groups and labels",
-          notes: [
+          notes: (
             <>
-              Wrap related items in <Code>DropdownMenuGroup</Code> and start it with a <Code>DropdownMenuLabel</Code>: the label names the group, so a screen
-              reader says &quot;Receipt, group&quot; as focus enters it. A separator between groups.
-            </>,
-          ],
+              A <Code>DropdownMenuLabel</Code> at the start of a <Code>DropdownMenuGroup</Code> heads the items under it and names the group for screen
+              readers.
+            </>
+          ),
           code: groupsCode,
           render: <GroupsExample />,
         },
         {
           id: "separators",
           title: "With separators",
-          notes: [
+          notes: (
             <>
-              <Code>DropdownMenuSeparator</Code> splits a menu into sets of related actions when the sets do not need a name. It is a rule, not a stop: the arrow
-              keys pass over it.
-            </>,
-          ],
+              <Code>DropdownMenuSeparator</Code> splits sets of actions that need no name. The arrow keys pass over it.
+            </>
+          ),
           code: separatorsCode,
           render: <SeparatorsExample />,
         },
         {
           id: "destructive-item",
           title: "With a destructive item",
-          notes: [
-            <>
-              <Code>variant=&quot;destructive&quot;</Code> is red text with the <Code>trash</Code> icon, highlighted in bg-error-subtle. One per menu, last,
-              after a separator, naming what it deletes. Its <Code>onSelect</Code> opens a &quot;Delete document?&quot; confirmation; the item never deletes on
-              its own.
-            </>,
-          ],
+          notes: "Red text and the trash icon. One per menu, last, after a separator; it opens a confirmation and never deletes on its own.",
           a11y: "Colour is never the only cue: the label says what is deleted (Delete document, not Delete).",
           code: destructiveCode,
           render: <DestructiveExample />,
@@ -827,12 +807,11 @@ export default function DropdownMenuPage() {
         {
           id: "link-items",
           title: "Items that open a page",
-          notes: [
+          notes: (
             <>
-              An item that goes to another page renders the link itself with <Code>asChild</Code>: it keeps its href, so it can be opened in a new tab and
-              read as a link. Keep a link item to a label (a <Code>leadingIcon</Code> and <Code>trailingText</Code> fit; a description does not).
-            </>,
-          ],
+              <Code>asChild</Code> renders the link itself, so it keeps its href and can open in a new tab. Keep a link item to a label.
+            </>
+          ),
           code: linkItemsCode,
           render: <LinkItemsExample />,
         },
@@ -840,18 +819,14 @@ export default function DropdownMenuPage() {
         {
           id: "checkbox-items",
           title: "Checkbox items",
-          notes: [
-            "DropdownMenuCheckboxItem turns a view setting on and off at once and shows a tick-circle while on. For settings in a form that are saved with a button, use checkboxes in the form instead.",
-          ],
+          notes: "A view setting turned on and off at once. The tick sits before the label; unchecked items keep the space, so the labels line up.",
           code: checkboxCode,
           render: <CheckboxExample />,
         },
         {
           id: "radio-items",
           title: "Radio items",
-          notes: [
-            "DropdownMenuRadioGroup holds choices of which exactly one is on, applied the moment it is chosen: here the order of the list below. The chosen item shows a tick-circle. Name the group with a DropdownMenuLabel.",
-          ],
+          notes: "One choice of several, applied at once. Name the group with a DropdownMenuLabel.",
           code: radioCode,
           render: <RadioExample />,
         },
@@ -859,9 +834,7 @@ export default function DropdownMenuPage() {
         {
           id: "disabled-items",
           title: "Disabled items",
-          notes: [
-            "A disabled item stays in place in text-neutral-disabled, is skipped by the arrow keys and type-ahead, and is announced as unavailable. It cannot say why, so say it next to the trigger. If an action is never possible for this person, leave it out instead.",
-          ],
+          notes: "Faded, skipped by the arrow keys and announced as unavailable. Say why next to the trigger, or leave the action out.",
           code: disabledItemsCode,
           render: <DisabledItemsExample />,
         },
@@ -869,8 +842,8 @@ export default function DropdownMenuPage() {
           id: "item-states",
           title: "Item states",
           notes: [
-            "Open the menu and move through it with the pointer and the arrow keys. Highlighted (pointer or keys): bg-primary-subtle with text-link label, icon and trailing text; destructive highlighted: bg-error-subtle with text-error. With the keyboard the highlighted item also shows the focus ring inside its edge, because the tint alone is 1.20:1 against the menu.",
-            "Items are 40 tall with a mouse and 48 on touch screens (pointer: coarse); labels wrap and the item grows.",
+            "Highlighted (pointer or arrow keys): bg-primary-subtle with a text-link label; destructive: bg-error-subtle. The keyboard adds the focus ring inside the item.",
+            "Items are at least 40 tall with a mouse and 48 on touch screens; long labels wrap and the item grows.",
           ],
           code: statesCode,
           render: <StatesExample />,
@@ -879,50 +852,37 @@ export default function DropdownMenuPage() {
         {
           id: "icon-only-trigger",
           title: "Icon-only More actions trigger",
-          notes: [
-            <>
-              On a card, an outline icon-only Button at md with the <Code>more</Code> icon. The menu is at least menu-min-width wide, so it never shrinks to the
-              40px button. Remove Keza names the person, not just the action.
-            </>,
-          ],
-          a11y: "The aria-label says what the menu is for and whose it is. The Button warns in development when an iconOnly button has no aria-label.",
+          notes: "An icon-only Button with the more icon. The menu is at least menu-min-width wide.",
+          a11y: "The aria-label says what the menu is for and whose it is.",
           code: iconOnlyCode,
           render: <IconOnlyExample />,
         },
         {
           id: "trigger-variants",
           title: "Trigger variants",
-          notes: [
+          notes: (
             <>
-              Any Button variant opens a menu; pick it by the weight of the action, as for any button. Primary for the one main step of the view (Pay
-              contribution), secondary or outline beside it, ghost in a header. A <Code>chevron-down</Code> trailing icon says &quot;this opens a list&quot;;
-              a leading icon such as <Code>add</Code> can stand in for it.
-            </>,
-          ],
+              Any Button variant opens a menu; pick it by the weight of the action. A <Code>chevron-down</Code> says the button opens a list.
+            </>
+          ),
           code: triggerVariantsCode,
           render: <TriggerVariantsExample />,
         },
         {
           id: "trigger-sizes",
           title: "Trigger sizes",
-          notes: [
+          notes: (
             <>
-              The trigger takes the Button&apos;s <Code>size</Code>: <Code>sm</Code> in dense desktop tables and toolbars, <Code>md</Code> in pages and forms,{" "}
-              <Code>lg</Code> on mobile forms. The menu does not change with it: items stay 40 tall (48 on touch screens).
-            </>,
-          ],
+              The trigger takes the Button&apos;s <Code>size</Code>; the menu stays the same.
+            </>
+          ),
           code: triggerSizesCode,
           render: <TriggerSizesExample />,
         },
         {
           id: "disabled-trigger",
           title: "Disabled trigger",
-          notes: [
-            <>
-              A <Code>disabled</Code> Button never opens its menu and is out of the tab order. Use it only when every
-              action is unavailable for a while, and say why beside it. When the actions can never apply, leave the trigger out.
-            </>,
-          ],
+          notes: "Only when every action is unavailable for a while; say why beside it.",
           code: disabledTriggerCode,
           render: <DisabledTriggerExample />,
         },
@@ -930,43 +890,35 @@ export default function DropdownMenuPage() {
         {
           id: "align",
           title: "Align start and end",
-          notes: [
-            'align="start" (the default) under a left-aligned button; align="end" for a trigger at the right edge, so the menu grows inward. The menu opens 4px (space-4) below the trigger, shifts to stay 8px off the screen edge, and is at least as wide as its trigger.',
-          ],
+          notes: 'align="start" (the default) under a left-aligned button; align="end" at the right edge, so the menu grows inward.',
           code: placementCode,
           render: <PlacementExample />,
         },
         {
           id: "side-top",
           title: "Opening above (side top)",
-          notes: [
+          notes: (
             <>
-              <Code>side=&quot;top&quot;</Code> for a trigger at the bottom of the screen, such as a bar of actions on selected rows. Any menu also flips above
-              its trigger by itself when there is no room below, so set <Code>side</Code> only where above is the expected place.
-            </>,
-          ],
+              <Code>side=&quot;top&quot;</Code> for a trigger at the bottom of the screen. Any menu flips above by itself when there is no room below.
+            </>
+          ),
           code: sideTopCode,
           render: <SideTopExample />,
         },
         {
           id: "long-menus",
           title: "Long menu that scrolls",
-          notes: [
-            "Past menu-max-height the menu scrolls with the native scroll bar; arrow keys, Home, End and type-ahead (type J for January) scroll the highlighted item into view. Prefer fewer items: a list this long usually belongs on the page.",
-          ],
+          notes: "Past menu-max-height the menu scrolls; the arrow keys and type-ahead keep the highlighted item in view.",
           code: longCode,
           render: <LongMenuExample />,
         },
         {
           id: "long-labels",
           title: "Long translated labels",
-          notes: [
-            "The same Statement actions in French, where labels run about half as long again as in English. The menu grows to menu-max-width, then labels wrap onto more lines and the item grows; nothing is cut off. At 390 wide the menu also stops 8px from the screen edge and wraps sooner. Never fix the width of a menu or truncate a label.",
-          ],
+          notes: "The menu grows to menu-max-width, then labels wrap and the item grows. Never truncate a label.",
           a11y: (
             <>
-              Set <Code>lang</Code> on any item in a language other than the page&apos;s, so a screen reader pronounces it correctly. In a product the whole page
-              carries the language on <Code>&lt;html lang&gt;</Code>.
+              Set <Code>lang</Code> on an item in a language other than the page&apos;s.
             </>
           ),
           code: longLabelsCode,
@@ -976,13 +928,10 @@ export default function DropdownMenuPage() {
         {
           id: "claims-table",
           title: "Claims table row actions",
-          notes: [
-            "The claim link is the row's main action; the rest live in the menu behind an icon-only ghost Button at sm. The menu lines up with the end of the trigger. View claim is a link (asChild); Delete claim is red, last and after a separator, and opens a confirmation.",
-          ],
+          notes: "An icon-only ghost Button at sm per row, aligned to the end. Delete claim is last, after a separator.",
           a11y: (
             <>
-              Each row&apos;s trigger names its row: <Code>aria-label=&quot;More actions for claim CLM-0142&quot;</Code>. A bare &quot;More&quot; repeated down a
-              table tells a screen reader user nothing.
+              Each row&apos;s trigger names its row: <Code>aria-label=&quot;More actions for claim CLM-0142&quot;</Code>.
             </>
           ),
           code: rowCode,
@@ -991,13 +940,10 @@ export default function DropdownMenuPage() {
         {
           id: "account-menu",
           title: "Account menu",
-          notes: [
-            "Under the person's name, aligned to the end. Profile and settings is a link. The menu fits within menu-max-height without scrolling, so Sign out is always in view. The language is a radio group named by its label; it applies at once. Sign out is a default item, last, after a separator: it loses nothing, so it is never red. No icons here, so none on any item.",
-          ],
+          notes: "Under the person's name, aligned to the end. The language is a radio group; Sign out is a default item, last, after a separator.",
           a11y: (
             <>
-              Each language is written in its own language with <Code>lang</Code> on the item (<Code>rw</Code>, <Code>en</Code>, <Code>fr</Code>) so a
-              screen reader pronounces it correctly.
+              Each language is written in its own language with <Code>lang</Code> on the item.
             </>
           ),
           code: accountCode,
@@ -1006,38 +952,30 @@ export default function DropdownMenuPage() {
         {
           id: "employer-roster",
           title: "Employer roster row actions",
-          notes: [
-            "An employer's list of employees. Each row's menu shows the action that fits the employee's state: Suspend contributions for someone contributing, Resume contributions for someone suspended, never both and never a disabled one. Both open a dialog that asks from which month. Remove from roster deletes the person from this employer's list, so it is the one red item.",
-          ],
-          a11y: "Each trigger names the employee (More actions for Aline Uwimana), so the triggers down the table are told apart.",
+          notes: "Each row shows only the action that fits the employee: Suspend or Resume, never both.",
+          a11y: "Each trigger names the employee, so the triggers down the table are told apart.",
           code: rosterCode,
           render: <EmployerRosterExample />,
         },
         {
           id: "statement-format",
           title: "Statement download format",
-          notes: [
-            "A radio group picks the format and keeps the menu open (event.preventDefault() in onSelect); the last item downloads in the chosen format, which its trailing text repeats. Use this when the format is a preference; when each format is its own action, use one item per format instead (With trailing text).",
-          ],
+          notes: "A radio group picks the format and keeps the menu open; the last item downloads in that format.",
           code: formatCode,
           render: <StatementFormatExample />,
         },
         {
           id: "column-visibility",
           title: "Table column visibility",
-          notes: [
-            "Checkbox items show and hide the columns of the table at once; event.preventDefault() keeps the menu open so several can be changed in one go. Month names each row, so it is always shown: a checked, disabled item. Escape or a click outside closes the menu.",
-          ],
+          notes: "Checkbox items show and hide columns at once and keep the menu open. Month is always shown: checked and disabled.",
           code: columnsCode,
           render: <ColumnVisibilityExample />,
         },
         {
           id: "card-overflow",
           title: "Card overflow menu",
-          notes: [
-            "Bank account cards, each with a ghost icon-only Button at sm in its top corner, aligned to the end. The default account has no Make default: an action that cannot apply is left out rather than disabled. Remove bank account is red, last, after a separator.",
-          ],
-          a11y: "The aria-label names the account by its last four digits, the same words the card shows.",
+          notes: "A ghost icon-only Button in each card's corner. An action that cannot apply is left out, not disabled.",
+          a11y: "The aria-label names the account by its last four digits, as the card does.",
           code: cardCode,
           render: <CardOverflowExample />,
         },

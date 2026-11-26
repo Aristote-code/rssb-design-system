@@ -18,10 +18,10 @@ export function Example() {
 ## Rules
 
 1. **A checkbox waits for the form.** Use it for an answer sent with Submit, Save or Continue: a declaration, a consent, a preference in a settings form, or several answers to one question. A setting that applies the moment it changes is a Switch; one answer from several named options is a radio; an action is a Button. A checkbox never triggers anything by itself.
-2. **Several answers to one question go in a `CheckboxGroup`.** The `legend` is the question, in sentence case, ending with "?" when it is one. The `hint` is usually "Select all that apply". `required` (at least one ticked) or not puts "(required)" or "(optional)" after the legend; the options never show it. Give every option a `value`; the group's `name` is sent once per ticked option.
-3. **Errors:** a group's error goes on the `CheckboxGroup` (shown under the hint, above the options; every empty box turns `border-error`). A single checkbox takes its own `error`, shown above the row. Say what to do: "Select at least one benefit", "Confirm that the information is correct to continue". Never "This field is required" or "Invalid".
+2. **Several answers to one question go in a `CheckboxGroup`.** The `legend` is the question, in sentence case, ending with "?" when it is one. The `hint`, under the options, is usually "Select all that apply". `required` (at least one ticked) shows no mark, and screen readers hear a visually hidden "(Required)" after the legend (no checkbox in a group can carry `required`); without it the legend ends with "(Optional)"; the options never show it. The legend is drawn as a field label. Give every option a `value`; the group's `name` is sent once per ticked option.
+3. **Errors:** a group's error goes on the `CheckboxGroup` (shown under the options in place of the hint; every empty box turns `border-error`). A single checkbox takes its own `error`, shown under the row. Say what to do: "Select at least one benefit", "Confirm that the information is correct to continue". Never "This field is required" or "Invalid".
 4. **Never disable the submit button** to force a tick, and never pre-tick a question or consent. Keep the button enabled; on submit, show the error and move focus to the checkbox (or the first option). A preference in a settings form with a Save button may start ticked.
-5. **"None" is an answer:** when "none of these" is valid, add it as the last option with `exclusive`. It is shown after the word "or" (`or` in `FieldTextProvider`, from the translation files); ticking it clears the others, and ticking another clears it.
+5. **"None" is an answer:** when "none of these" is valid, add it as the last option with `exclusive`. It looks like every other option: no "or" before it, no divider. Ticking it clears the others, and ticking another clears it.
 6. **Indeterminate is only a "select all" over rows** whose rows are partly ticked: `checked="indeterminate"`. Never a third answer.
 7. **A checkbox without a visible label** is only a row checkbox in a table: name it with `aria-label` ("Select Uwase Aline"). Everywhere else the `label` is visible text.
 8. **Size:** `md` (the default) in forms, settings and on every touch screen; `sm` only in dense desktop tables and filters used with a pointer. Set `size` on the group, not on each option. Both rows are at least 40 tall and the whole row is the target.
@@ -245,6 +245,25 @@ export function Consent() {
 ```
 
 Fix: consent and questions start empty; the person ticks them. Drop `defaultChecked`. Review only.
+
+### Words around the options
+
+```tsx bad
+import { Checkbox, CheckboxGroup } from "@/components/ui/checkbox";
+
+export function Benefits() {
+  return (
+    <CheckboxGroup legend="Which benefits are you applying for? (required)" hint="Select all that apply" name="benefits" required>
+      <Checkbox value="pension" label="Old-age pension" />
+      <Checkbox value="maternity" label="Maternity leave benefit" />
+      <p className="m-0 text-caption-regular text-muted">or</p>
+      <Checkbox value="none" label="None of these" exclusive />
+    </CheckboxGroup>
+  );
+}
+```
+
+Fix: drop both. `required` already tells screen readers (a hidden "(Required)" after the legend) and sighted people see no mark on a required question; an `exclusive` option is simply the last one. Keep the label, an optional description and the one message under the group. Review only.
 
 ### Hand-drawn box
 

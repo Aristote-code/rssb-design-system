@@ -215,17 +215,17 @@ export default function SelectPage() {
       id: "required",
       title: "Required",
       notes: [
-        'required writes "(required)" after the label, in words, and sets required and aria-required on the select. With a placeholder, the browser and your own check both treat "nothing chosen" as missing.',
+        'required shows no mark and sets required and aria-required on the select. With a placeholder, the browser and your own check both treat "nothing chosen" as missing.',
       ],
-      a11y: '"(required)" is hidden from screen readers because required and aria-required already announce it, so "required" is not read twice.',
+      a11y: 'Screen readers announce "required" from the attribute.',
       code: source("required"),
       render: half("required", <ReasonForLeaving />),
     },
     {
       id: "optional",
       title: "Optional",
-      notes: ['Leave required off and the label says "(optional)". The person can leave the placeholder; nothing is sent for the field.'],
-      a11y: '"(optional)" is read as part of the label: "Highest level of education (optional)".',
+      notes: ['Leave required off and "(Optional)" follows the label. The person can leave the placeholder; nothing is sent for the field.'],
+      a11y: '"(Optional)" is read as part of the label: "Highest level of education (Optional)".',
       code: source("optional"),
       render: half("optional", <Education />),
     },
@@ -233,7 +233,7 @@ export default function SelectPage() {
       id: "with-hint",
       title: "With a hint",
       notes: [
-        "One sentence under the label, 4 below it: what the choice means or where to find it. Here it heads off the most common mistake, choosing the month of payment instead of the month worked.",
+        "One short sentence under the box, 4 below it: what the choice means or where to find it. Here it heads off the most common mistake, choosing the month of payment instead of the month worked.",
       ],
       code: source("hint"),
       render: half("with-hint", <ContributionMonth />),
@@ -242,9 +242,9 @@ export default function SelectPage() {
       id: "with-error",
       title: "With an error",
       notes: [
-        "The error sits under the hint and above the box: the status-error icon, the message in text-error, and a red edge on the box. A choice is never in the wrong format, so the message says what to choose: \"Select why the employee left\", never \"Invalid selection\" or \"This field is required\".",
+        "The error sits under the box in place of the hint: the status-error icon, the message in text-error, and a red edge on the box. A choice is never in the wrong format, so the message says what to choose: \"Select why the employee left\", never \"Invalid selection\" or \"This field is required\".",
       ],
-      a11y: 'The select gets aria-invalid, and aria-describedby lists the error, then the hint: "Error: Select why the employee left. As written in the termination letter."',
+      a11y: 'The select gets aria-invalid, and aria-describedby names the error: "Error: Select why the employee left"',
       code: source("with-error"),
       render: half("with-error", <ReasonForLeavingError />),
     },
@@ -341,7 +341,7 @@ export default function SelectPage() {
       id: "size-sm",
       title: "Small, in a toolbar",
       notes: [
-        "sm is 36 tall, the height of an sm Button, with 14px text and a 16 chevron. Only for dense desktop toolbars and tables used with a pointer; 14px text makes iOS zoom in. A filter starts on a sensible value, so it needs no placeholder, and hideNecessity drops the necessity word.",
+        "sm is 36 tall, the height of an sm Button, with 14px text and a 16 chevron. Only for dense desktop toolbars and tables used with a pointer; 14px text makes iOS zoom in. A filter starts on a sensible value, so it needs no placeholder, and hideNecessity drops \"(Optional)\".",
       ],
       code: source("size-sm"),
       render: full("size-sm", <StatementToolbar />),
@@ -366,7 +366,7 @@ export default function SelectPage() {
       id: "translated",
       title: "Translated, with a long label",
       notes: [
-        "Label, hint, error, placeholder and options come from the translation files; \"(required)\" and the hidden \"Error:\" come from FieldTextProvider. French and Kinyarwanda run up to half again as long as English: the label, hint and error wrap, and the box keeps its height. Set lang on the content.",
+        "Label, hint, error, placeholder and options come from the translation files; \"(Optional)\" and the hidden \"Error:\" come from FieldTextProvider. French and Kinyarwanda run up to half again as long as English: the label, hint and error wrap, and the box keeps its height. Set lang on the content.",
       ],
       code: source("translated"),
       render: (
@@ -411,7 +411,7 @@ export default function SelectPage() {
       id: "pension-bank",
       title: "Bank for pension payments",
       notes: [
-        "A bank account is one question in two parts: a Fieldset with the bank as a grouped Select and the account number as an Input, side by side from the sm breakpoint. The legend carries \"(required)\" once; the controls inside show neither word.",
+        "A bank account is one question in two parts: a Fieldset with the bank as a grouped Select and the account number as an Input, side by side from the sm breakpoint. The controls inside show no mark.",
       ],
       code: source("pension-bank", "banks.ts"),
       render: full("pension-bank", <PensionBankAccount />),
@@ -470,7 +470,7 @@ export default function SelectPage() {
           "Placeholder: \"Select a\" and the noun (\"Select a district\"), from the translation files. Every question has one; never choose an answer for the person. A setting or filter may start on a sensible value instead.",
           "Order options the way people expect: closest relationship first, months in calendar order, recent years first; long neutral lists such as districts alphabetically.",
           "Options are short text. Put the words that tell options apart first; no icons, descriptions or separators in the list. Group long lists with SelectGroup.",
-          "Mark every select: required shows \"(required)\"; without it the label says \"(optional)\".",
+          "Mark only optional selects: without required the label ends with \"(Optional)\"; a required select shows no mark.",
           "Validate on submit with noValidate on the form; the error says what to choose (\"Select the district you live in\"). Once a select shows an error, clear it as soon as an option is chosen.",
           "Never disable the submit button to signal a missing choice.",
           "A dependent select (district after province) empties when its parent changes; a hint says why it is disabled until then.",

@@ -157,7 +157,7 @@ import type { ReactNode } from "react";
 import { ErrorSummary } from "@/components/ui/error-summary";
 import { FieldTextProvider, type FieldText } from "@/components/ui/field";
 
-const fr: Partial<FieldText> = { required: "(obligatoire)", optional: "(facultatif)", errorPrefix: "Erreur :", errorSummaryTitle: "Il y a un problème" };
+const fr: Partial<FieldText> = { optional: "(Facultatif)", errorPrefix: "Erreur :", errorSummaryTitle: "Il y a un problème" };
 
 export function ClaimFormFr({ children }: { children: ReactNode }) {
   return (

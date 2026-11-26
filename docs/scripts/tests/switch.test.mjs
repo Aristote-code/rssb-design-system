@@ -187,12 +187,29 @@ section("SIZES, THUMB AND TICK");
     const marks = await page.locator(`[data-case="md-${st}"] [data-part="mark"]`).count();
     check(st.startsWith("on") ? marks === 1 : marks === 0, `md-${st}: tick ${st.startsWith("on") ? "kept" : "absent"} when disabled, so off and on stay apart`);
   }
-  // Label position: start puts the switch after the words, end before them.
-  const start = await page.locator('[data-case="md-off"] label').evaluate((l) => l.lastElementChild.getAttribute("role") === "switch" || l.children[1].getAttribute("role") === "switch");
-  const end = await page.locator('[data-case="md-end"] label').evaluate((l) => l.firstElementChild.getAttribute("role") === "switch");
+  // Label position (AlignUI and Untitled UI): the switch first and the label after it by default;
+  // "start" puts the label first and the switch at the end of a full-width row.
+  const end = await page.locator('[data-case="md-off"] label').evaluate((l) => l.firstElementChild.getAttribute("role") === "switch");
+  const start = await page.locator('[data-case="md-start"] label').evaluate((l) => l.firstElementChild.getAttribute("role") !== "switch" && l.querySelector('[role="switch"]') !== null);
   const sb = await box(sw(page, "md-off"));
   const lb = await box(page.locator('[data-case="md-off"] [data-part="label"]'));
-  check(start && end && sb.x > lb.right, 'labelPosition "start" (default): label first, switch at the end; "end": switch first');
+  const ssb = await box(sw(page, "md-start"));
+  const slb = await box(page.locator('[data-case="md-start"] [data-part="label"]'));
+  check(end && start && sb.right < lb.x && ssb.x > slb.right, 'labelPosition "end" (default): switch first, label after it; "start": label first, switch at the end');
+  // Anatomy gaps (Untitled UI, as the RSSB Checkbox and Radio): switch to label 8 (sm) and 12 (md);
+  // label to description 0 (sm) and 2 (md).
+  for (const [size, gap, under] of [["sm", 8, 0], ["md", 12, 2]]) {
+    const t = await box(sw(page, `${size}-off`));
+    const l = await box(page.locator(`[data-case="${size}-off"] [data-part="label"]`));
+    const d = await box(page.locator(`[data-case="${size}-off"] [data-part="description"]`));
+    check(Math.abs(l.x - t.right - gap) < 0.51 && Math.abs(d.y - (l.y + l.h) - under) < 0.51 && Math.abs(d.x - l.x) < 0.51, `${size}: switch ${gap} from the label, description ${under} under the label and aligned with it`, [`gap ${l.x - t.right}, label to description ${d.y - (l.y + l.h)}`]);
+  }
+  // No state words: the row shows only the label and the description (no "On", "Off" or "(required)").
+  const words = await page.locator('[data-case="md-on"] label').evaluate((l) => {
+    const visible = [...l.querySelectorAll("[data-part='label'],[data-part='description']")].map((n) => n.textContent).join("");
+    return { all: l.textContent.trim(), visible: visible.trim() };
+  });
+  check(words.all === words.visible && !/\b(On|Off)\b|\(required\)/.test(words.all), "the row prints only its label and description: no On/Off or other state words", [words.all]);
   await ctx.close();
 }
 
@@ -204,7 +221,7 @@ for (const colorScheme of ["light", "dark"]) {
   const expect = {
     "md-off": { track: table.off.bg, edge: table.off.border, thumb: table.off.fg, mark: null, label: table.label.fg, description: table.description.fg },
     "md-on": { track: table.on.bg, edge: table.onEdge.border, thumb: table.on.fg, mark: table.mark.fg, label: table.label.fg },
-    "md-off-disabled": { track: table.off.bgDisabled, edge: table.off.borderDisabled, thumb: table.off.fgDisabled, mark: null, label: table.label.fgDisabled, description: table.description.fgDisabled },
+    "md-off-disabled": { track: table.off.bgDisabled, edge: table.off.borderDisabled, thumb: table.off.fgDisabled, mark: null, label: table.label.fgDisabled, description: table.description.fgDisabled ?? table.description.fg },
     "md-on-disabled": { track: table.on.bgDisabled, edge: table.onEdge.borderDisabled, thumb: table.on.fgDisabled, mark: table.mark.fgDisabled, label: table.label.fgDisabled },
   };
   for (const [kase, e] of Object.entries(expect)) {

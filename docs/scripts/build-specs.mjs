@@ -629,11 +629,15 @@ function buildIcon({ id, source, propsType: propsTypeName, data, list: listPath 
   // Props and the size union from the source.
   let propsType = null;
   let sizeValues = null;
+  let variantValues = null;
   let defaults = new Map();
   const visit = (n) => {
     if (ts.isTypeAliasDeclaration(n) && n.name.text === propsTypeName) propsType = n.type;
     if (ts.isTypeAliasDeclaration(n) && n.name.text === "IconSize" && ts.isUnionTypeNode(n.type)) {
       sizeValues = n.type.types.map((t) => (ts.isLiteralTypeNode(t) && ts.isNumericLiteral(t.literal) ? Number(t.literal.text) : fail(`${source}: IconSize must be a union of numbers`)));
+    }
+    if (ts.isTypeAliasDeclaration(n) && n.name.text === "IconVariant" && ts.isUnionTypeNode(n.type)) {
+      variantValues = n.type.types.map((t) => (ts.isLiteralTypeNode(t) && ts.isStringLiteral(t.literal) ? t.literal.text : fail(`${source}: IconVariant must be a union of strings`)));
     }
     if (ts.isFunctionDeclaration(n) && n.name?.text === meta.name && n.parameters[0] && ts.isObjectBindingPattern(n.parameters[0].name)) {
       for (const el of n.parameters[0].name.elements) {
@@ -646,14 +650,15 @@ function buildIcon({ id, source, propsType: propsTypeName, data, list: listPath 
   visit(sf);
   if (!propsType || !ts.isTypeLiteralNode(propsType)) fail(`${source}: type ${propsTypeName} must be an object type`);
   if (!sizeValues) fail(`${source}: type IconSize not found`);
+  if (!variantValues) fail(`${source}: type IconVariant not found`);
   const props = propsType.members.filter(ts.isPropertySignature).map((m) => {
     const name = m.name.getText(sf).replace(/^"|"$/g, "");
     const typeText = m.type.getText(sf);
     const doc = ts.getJSDocCommentsAndTags(m).map((d) => (typeof d.comment === "string" ? d.comment : "")).join(" ").trim();
-    const values = typeText === "IconName" ? names : typeText === "IconSize" ? sizeValues : null;
+    const values = typeText === "IconName" ? names : typeText === "IconSize" ? sizeValues : typeText === "IconVariant" ? variantValues : null;
     return {
       name,
-      type: typeText === "IconSize" ? sizeValues.join(" | ") : typeText,
+      type: typeText === "IconSize" ? sizeValues.join(" | ") : typeText === "IconVariant" ? variantValues.map((v) => `"${v}"`).join(" | ") : typeText,
       ...(values ? { values } : {}),
       default: defaults.has(name) ? defaults.get(name) : null,
       required: !m.questionToken,
@@ -675,6 +680,14 @@ function buildIcon({ id, source, propsType: propsTypeName, data, list: listPath 
     if (parseFloat(tok.value) !== v) fail(`tokens.json: icon-${v} is ${tok.value}, not ${v}px`);
     return { name: v, default: defaults.get("size") === v, use: meta.sizes[String(v)].use, box: tok, strokeWidthPx: Number(((meta.stroke.width * v) / meta.stroke.grid).toFixed(3)) };
   });
+
+  // Styles: one per IconVariant value, each with its use; the names that draw linear in bulk.
+  same(variantValues, Object.keys(meta.variants), "variants");
+  const fallbackNames = [...(/ICON_BULK_FALLBACKS = \[([\s\S]*?)\] as const/.exec(dataText)?.[1] ?? "").matchAll(/"([^"]+)"/g)].map((m) => m[1]);
+  const listedFallbacks = list.icons.filter((i) => i.bulk?.fallback).map((i) => i.name).sort();
+  if (listedFallbacks.join() !== fallbackNames.join()) fail(`${rel(dataFile)} bulk fallbacks are out of step with ${rel(listFile)}: run npm run icons`);
+  const variants = variantValues.map((v) => ({ name: v, default: defaults.get("variant") === v, ...meta.variants[v] }));
+  const bulkFallbacks = list.icons.filter((i) => i.bulk?.fallback).sort((a, b) => a.name.localeCompare(b.name)).map((i) => ({ name: i.name, draws: "linear", reason: i.bulk.reason }));
 
   // Aliases must point at real names, and never shadow one (nor an icon-list alias).
   for (const [alias, target] of Object.entries(meta.nameAliases)) {
@@ -709,20 +722,23 @@ function buildIcon({ id, source, propsType: propsTypeName, data, list: listPath 
     element: "svg",
     props,
     sizes,
+    variants,
+    bulkFallbacks,
     stroke: meta.stroke,
-    colour: { ...meta.colour, tokens: [colourRef("icon-default"), colourRef("icon-strong")] },
+    colour: { ...meta.colour, tokens: [colourRef("icon-default"), colourRef("icon-strong"), colourRef("icon-brand")] },
     names,
     categories,
     statusNames: Object.entries(list.statusNames ?? {}).filter(([k]) => !k.startsWith("$")).map(([name, means]) => ({ name, means })),
     aliases: Object.entries(list.aliases ?? {}).filter(([k]) => !k.startsWith("$")).map(([alias, use]) => ({ alias, use, note: "Draws the same icon as its target so old code still works; npm run lint:usage flags it (icon-alias). Write the target name." })),
     nameAliases: meta.nameAliases,
+    valueAliases: meta.valueAliases ?? {},
     figma,
     states: [],
-    setsAttributes: ["viewBox", "fill", "stroke", "aria-hidden", "role", "focusable", "data-icon"],
+    setsAttributes: ["viewBox", "fill", "stroke", "aria-hidden", "role", "focusable", "data-icon", "data-variant"],
     accessibility: meta.accessibility,
     related: meta.related.map((r) => ({ ...r, available: existsSync(path.join(DOCS, "registry", "ui", `${r.id}.tsx`)) })),
     licence: {
-      source: "Iconsax free icons, linear style (https://iconsax.io)",
+      source: "Iconsax free icons, linear and bulk styles (https://iconsax.io)",
       terms: list.pack.licence,
       rule: "Integrated into the Icon component only. Never copy the icons out as SVG files, publish them as a set or offer them for download. See ICONS-LICENSE.md.",
     },

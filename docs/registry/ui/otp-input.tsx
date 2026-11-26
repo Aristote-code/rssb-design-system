@@ -11,8 +11,9 @@
  * active cell shows the focus look and a caret bar.
  *
  * Built on the RSSB Field parts (field.tsx): FieldLabel, FieldHint and FieldError in the field
- * order (label, hint, error, then the cells), with the ids wired. OtpInput lays them out itself so
- * a hintAction ("Change number") sits beside the hint without being read as part of it.
+ * order (label, the cells, then the hint or the error in its place), with the ids wired. OtpInput
+ * lays them out itself so a hintAction ("Change number") sits beside the hint without being read as
+ * part of it.
  * Native input attributes pass through (name, id, autoFocus, onChange, onBlur, required, form,
  * aria-*), and the ref is the <input>.
  *
@@ -139,11 +140,11 @@ export type OtpInputProps = Omit<
 > & {
   /** What the code is, a noun phrase in sentence case: "Verification code". Visible above the cells unless hideLabel. */
   label: React.ReactNode;
-  /** Where the code went, one sentence: "Enter the 6-digit code we sent to the number ending 4512". Read with the field. */
+  /** Where the code went, one short sentence under the cells: "We sent it to the number ending 4512". Read with the field. The error takes its place while there is one. */
   hint?: React.ReactNode;
   /** A link beside the hint that changes where the code goes ("Change number"). Not read as part of the hint. */
   hintAction?: React.ReactNode;
-  /** The error, under the hint and above the cells: "The code is not correct. Check the SMS and try again". Sets aria-invalid and red cell edges; the characters stay. */
+  /** The error, under the cells in place of the hint: "The code is not correct. Check the SMS and try again". Sets aria-invalid and red cell edges; the characters stay. The hintAction stays beside it. */
   error?: React.ReactNode;
   /** Number of characters: 4, 5, 6 (default) or 8. 6 is drawn 3 + 3, 8 is drawn 4 + 4. */
   length?: 4 | 5 | 6 | 8;
@@ -172,8 +173,9 @@ export type OtpInputProps = Omit<
 };
 
 /**
- * A one-time code field: label, hint (with an optional hintAction) and error above one input drawn
- * as cells, then the optional resend part. className and style go on the field (layout only).
+ * A one-time code field: the label above one input drawn as cells, the hint (or the error in its
+ * place) under them with an optional hintAction, then the optional resend part. className and
+ * style go on the field (layout only).
  */
 export const OtpInput = React.forwardRef<HTMLInputElement, OtpInputProps>(function OtpInput(
   {
@@ -213,9 +215,9 @@ export const OtpInput = React.forwardRef<HTMLInputElement, OtpInputProps>(functi
   const labelId = `${id}-label`;
   const hintId = `${id}-hint`;
   const errorId = `${id}-error`;
-  const hasHint = shown(hint);
-  const hasAction = shown(hintAction);
   const hasError = shown(error);
+  const hasHint = !hasError && shown(hint);
+  const hasAction = shown(hintAction);
   const invalid = hasError || (invalidProp ?? fieldset?.invalid ?? false);
   const off = disabled || Boolean(fieldset?.disabled);
   const busy = verifying && !off;
@@ -338,12 +340,6 @@ export const OtpInput = React.forwardRef<HTMLInputElement, OtpInputProps>(functi
   };
 
   const describedBy = [hasError && errorId, hasHint && hintId, describedByProp].filter(Boolean).join(" ") || undefined;
-  const header = !hideLabel || hasHint || hasAction || hasError;
-  const labelNode = (
-    <FieldLabel id={labelId} htmlFor={id} hideNecessity visuallyHidden={hideLabel}>
-      {label}
-    </FieldLabel>
-  );
 
   return (
     <OtpContext.Provider value={context}>
@@ -354,28 +350,12 @@ export const OtpInput = React.forwardRef<HTMLInputElement, OtpInputProps>(functi
         data-invalid={invalid ? "" : undefined}
         data-disabled={off ? "" : undefined}
         data-verifying={busy ? "" : undefined}
-        className={cn("grid min-w-0 gap-8", className)}
+        className={cn("grid min-w-0 gap-4", className)}
         style={style}
       >
-        {header ? (
-          <div className="flex min-w-0 flex-col gap-4">
-            {labelNode}
-            {hasHint || hasAction ? (
-              <div className="m-0 break-words font-sans text-caption-medium">
-                {hasHint ? (
-                  <FieldHint id={hintId} className="inline">
-                    {hint}
-                  </FieldHint>
-                ) : null}
-                {hasHint && hasAction ? " " : null}
-                {hasAction ? <span className="inline-block">{hintAction}</span> : null}
-              </div>
-            ) : null}
-            {hasError ? <FieldError id={errorId}>{error}</FieldError> : null}
-          </div>
-        ) : (
-          labelNode
-        )}
+        <FieldLabel id={labelId} htmlFor={id} hideNecessity visuallyHidden={hideLabel}>
+          {label}
+        </FieldLabel>
 
         {/* The input lies under the cells and spans them: a press anywhere on the code focuses it.
             Its text, caret and selection are transparent; the cells draw them. */}
@@ -456,7 +436,21 @@ export const OtpInput = React.forwardRef<HTMLInputElement, OtpInputProps>(functi
           </div>
         </div>
 
-        {resend ? <div className="pt-8">{resend}</div> : null}
+        {/* The line under the cells: the hint (or the error in its place), the hintAction beside it. */}
+        {hasHint || hasError || hasAction ? (
+          <div data-part="message" className="m-0 break-words font-sans text-caption-regular">
+            {hasError ? <FieldError id={errorId}>{error}</FieldError> : null}
+            {hasHint ? (
+              <FieldHint id={hintId} className="inline">
+                {hint}
+              </FieldHint>
+            ) : null}
+            {hasHint && hasAction ? " " : null}
+            {hasAction ? <span className="inline-block">{hintAction}</span> : null}
+          </div>
+        ) : null}
+
+        {resend ? <div className="pt-12">{resend}</div> : null}
         <span role="status" className="sr-only">
           {announcement}
         </span>

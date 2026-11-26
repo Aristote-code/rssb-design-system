@@ -66,12 +66,12 @@
     },
     "checked": {
       "trigger": "DropdownMenuCheckboxItem with checked, or the chosen DropdownMenuRadioItem of a DropdownMenuRadioGroup.",
-      "behaviour": "A tick-circle (icon-20) at the end of the row in the label colour; aria-checked=\"true\"."
+      "behaviour": "A tick-circle (icon-16, linear) in the leading slot before the label, in the label colour; aria-checked=\"true\". Unchecked items keep the empty slot, so the labels line up."
     }
   },
   "slots": {
-    "children": "The label: a verb and the thing it acts on, in sentence case, no full stop (Download receipt, Delete claim). Plain text, from the translation files; it wraps onto more lines, never truncates.",
-    "leadingIcon": "An RSSB icon name drawn before the label at 20 (icon-20), decorative (aria-hidden). All items in a menu have one, or none do.",
+    "children": "The label (caption-medium): a verb and the thing it acts on, in sentence case, no full stop (Download receipt, Delete claim). Plain text, from the translation files; it wraps onto more lines, never truncates.",
+    "leadingIcon": "An RSSB icon name drawn before the label at 16 (icon-16, linear), 8 from the label, decorative (aria-hidden). All items in a menu have one, or none do; checkbox and radio items count as having one (their tick slot).",
     "description": "A second line under the label (caption-regular, text-muted) when the choice needs explaining; read after the label (aria-describedby).",
     "trailingText": "Short text at the end of the row (caption-regular, text-muted): a file type (PDF) or a keyboard shortcut. Part of the item's name."
   },
@@ -99,7 +99,7 @@
     "Choosing an item closes the menu and returns focus to the trigger. A destructive item opens a confirmation (alertdialog) whose confirm button repeats the item's words (Delete claim).",
     "Colour is never the only cue: a destructive item says what it deletes (Delete claim, not Delete), and its icon is trash.",
     "Item labels and the trigger's text come from the translation files (Kinyarwanda, English, French) and wrap; the menu grows up to menu-max-width, then labels wrap.",
-    "Items are at least 40 tall with a mouse and 48 on touch screens; the menu stays inside the viewport, flips above the trigger when there is no room below, and scrolls past menu-max-height.",
+    "Items are at least 40 tall with a mouse and 48 on touch screens (the references use 36; RSSB keeps a 40 target); the menu stays inside the viewport, flips above the trigger when there is no room below, and scrolls past menu-max-height.",
     "A language menu writes each language in its own language with lang on the item: Kinyarwanda (rw), English (en), Français (fr)."
   ],
   "related": [
@@ -155,7 +155,7 @@
     "label": "the children (the visible label)",
     "checked": "DropdownMenuCheckboxItem checked, or DropdownMenuRadioItem inside a DropdownMenuRadioGroup",
     "selected": "DropdownMenuCheckboxItem checked, or DropdownMenuRadioItem inside a DropdownMenuRadioGroup",
-    "size": "nothing: menu items have one size (40 tall, 48 on touch screens)"
+    "size": "nothing: menu items have one size (at least 40 tall, 48 on touch screens)"
   },
   "valueAliases": {
     "variant": {

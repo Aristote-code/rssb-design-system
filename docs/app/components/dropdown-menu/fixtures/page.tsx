@@ -112,7 +112,7 @@ export default async function DropdownMenuFixtures({ searchParams }: { searchPar
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
-            <DropdownMenuItem asChild>
+            <DropdownMenuItem leadingIcon="profile-circle" asChild>
               <a href="#profile">Profile and settings</a>
             </DropdownMenuItem>
             <DropdownMenuSeparator />
@@ -129,7 +129,7 @@ export default async function DropdownMenuFixtures({ searchParams }: { searchPar
               </DropdownMenuRadioItem>
             </DropdownMenuRadioGroup>
             <DropdownMenuSeparator />
-            <DropdownMenuItem>Sign out</DropdownMenuItem>
+            <DropdownMenuItem leadingIcon="logout">Sign out</DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       </section>

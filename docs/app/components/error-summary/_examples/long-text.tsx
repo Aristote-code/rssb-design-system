@@ -2,7 +2,7 @@ import { ErrorSummary } from "@/registry/ui/error-summary";
 import { FieldTextProvider, type FieldText } from "@/registry/ui/field";
 import { Input } from "@/registry/ui/input";
 
-const fr: Partial<FieldText> = { required: "(obligatoire)", optional: "(facultatif)", errorPrefix: "Erreur :", errorSummaryTitle: "Il y a un problème" };
+const fr: Partial<FieldText> = { optional: "(Facultatif)", errorPrefix: "Erreur :", errorSummaryTitle: "Il y a un problème" };
 
 /* French runs longer than English: drawn about a phone's width, every line wraps and nothing is cut. */
 export function LongMessagesOnAPhone() {

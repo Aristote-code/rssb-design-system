@@ -6,8 +6,8 @@
 //    and share top and bottom; Clear is as tall as the box inside its border (34 / 38 / 46) and at
 //    least as wide; the magnifier is 16 at sm and 20 at md and lg.
 // 2. Semantics: a <search> landmark (role search) named by the label; landmark={false} has none;
-//    input type search, enterkeyhint search, named by its hidden label, no "(required)" or
-//    "(optional)"; aria-describedby error then hint, aria-invalid; magnifier aria-hidden; the
+//    input type search, enterkeyhint search, named by its hidden label, no "(Optional)";
+//    aria-describedby names the error (else the hint), under the box; aria-invalid; magnifier aria-hidden; the
 //    browser's own cancel button is not drawn; Clear only with a value, never when disabled.
 // 3. Focus and hover look: focus ring 2px border-focus 2px away around the box and a
 //    border-primary edge; hover border-primary; keyboard focus on Clear rings only Clear's square.
@@ -117,7 +117,7 @@ const active = (page) => page.evaluate(() => document.activeElement?.id || docum
   check(sem.landmarkName === "Search members", `the landmark is named by the label ("${sem.landmarkName}")`);
   check(sem.type === "search" && sem.enterkeyhint === "search", `input type="search" with enterkeyhint="search"`);
   check(sem.autocomplete === "off" && sem.spellcheck === false, "autocomplete off and spell check off by default");
-  check(sem.labelText === "Search members" && sem.labelSrOnly, `the label "Search members" is in the page but visually hidden, with no "(required)" or "(optional)"`);
+  check(sem.labelText === "Search members" && sem.labelSrOnly, `the label "Search members" is in the page but visually hidden, with no "(Optional)"`);
   check(!sem.required, "no required or aria-required on a search");
   check(sem.cancelHidden, "the browser's own cancel button is hidden (a ::-webkit-search-cancel-button { display: none } rule matches the input)");
   check(sem.noLandmark.tag === "div" && !sem.noLandmark.role && !sem.noLandmark.labelledby, "landmark={false}: a plain div, no search role");
@@ -130,13 +130,13 @@ const active = (page) => page.evaluate(() => document.activeElement?.id || docum
     const ids = (input.getAttribute("aria-describedby") ?? "").split(/\s+/);
     const read = ids.map((id) => document.getElementById(id)?.textContent?.replace(/\s+/g, " ").trim()).join(" | ");
     const order = ids.map((id) => (document.getElementById(id)?.dataset.rssb === "field-error" ? "error" : "hint"));
-    const boxTop = input.closest("[data-rssb='field-box']").getBoundingClientRect().top;
+    const boxBottom = input.closest("[data-rssb='field-box']").getBoundingClientRect().bottom;
     const errTop = document.getElementById(ids[0]).getBoundingClientRect().top;
     const hintIds = (hintInput.getAttribute("aria-describedby") ?? "").split(/\s+/);
-    return { order, read, invalid: input.getAttribute("aria-invalid"), above: errTop < boxTop, hint: document.getElementById(hintIds[0])?.textContent };
+    return { order, read, invalid: input.getAttribute("aria-invalid"), under: errTop >= boxBottom, hint: document.getElementById(hintIds[0])?.textContent };
   });
   check(err.order.join() === "error" && err.read.startsWith("Error: Enter at least 3 letters"), `error: aria-describedby names it, read "${err.read}"`);
-  check(err.invalid === "true" && err.above, "error: aria-invalid, message above the box");
+  check(err.invalid === "true" && err.under, "error: aria-invalid, message under the box");
   check(err.hint === "Searches names, member IDs and national ID numbers", "hint: aria-describedby names the hint");
 
   const clearShown = await page.evaluate(() => ({

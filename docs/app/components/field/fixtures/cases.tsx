@@ -9,15 +9,16 @@ import { SearchField } from "@/registry/ui/search-field";
 import { Textarea } from "@/registry/ui/textarea";
 import { FieldPartsFixtures } from "./parts";
 
-const fr = { required: "(obligatoire)", optional: "(facultatif)", errorPrefix: "Erreur :" };
+const fr = { optional: "(Facultatif)", errorPrefix: "Erreur :" };
 
 /* Every form control's words in one provider (a client component: the count words are functions). */
 const frAll: Partial<FieldText> = {
   ...fr,
   show: "Afficher",
-  or: "ou",
+  required: "(Obligatoire)",
   clearSearch: "Effacer la recherche",
   errorSummaryTitle: "Il y a un problème",
+  characterCount: (n, limit) => `${n.toLocaleString("fr")}/${limit.toLocaleString("fr")}`,
   charactersRemaining: (n) => `Il vous reste ${n} caractères`,
   charactersTooMany: (n) => `Vous avez ${n} caractères en trop`,
   resendWait: "Vous pourrez demander un nouveau code dans {time}",
@@ -56,12 +57,10 @@ export function FieldCases() {
           </Fieldset>
         </div>
         <div data-case="fieldset-necessity-group">
-          <Fieldset id="fx-fs-group" legend="Which documents have you attached?" required necessityFor="group">
-            <div className="grid">
-              <Checkbox label="National ID" name="docs" value="id" />
-              <Checkbox label="Bank statement" name="docs" value="bank" />
-            </div>
-          </Fieldset>
+          <CheckboxGroup id="fx-fs-group" legend="Which documents have you attached?" name="docs" required>
+            <Checkbox label="National ID" value="id" />
+            <Checkbox label="Bank statement" value="bank" />
+          </CheckboxGroup>
         </div>
         <div data-case="fieldset-reset">
           <Fieldset id="fx-fs-reset" legend="Employer" required error="Enter the employer's TIN">
@@ -86,7 +85,7 @@ export function FieldCases() {
             <div lang="fr" className="grid gap-16">
               <ErrorSummary errors={[{ target: "fx-one-password", message: "Saisissez votre mot de passe" }]} />
               <Input id="fx-one-password" label="Mot de passe" type="password" defaultValue="secret" />
-              <CheckboxGroup legend="Documents joints" name="fxOneDocs">
+              <CheckboxGroup legend="Documents joints" name="fxOneDocs" required>
                 <Checkbox label="Carte d'identité" value="id" />
                 <Checkbox label="Aucun de ces documents" value="none" exclusive />
               </CheckboxGroup>

@@ -3,7 +3,7 @@ import { Select, SelectGroup, SelectItem } from "@/registry/ui/select";
 import { BANK_GROUPS } from "./banks";
 
 /* From the product's translation files: the field's own words, then the form's strings. */
-const fieldWords: Partial<FieldText> = { required: "(obligatoire)", optional: "(facultatif)", errorPrefix: "Erreur :" };
+const fieldWords: Partial<FieldText> = { optional: "(Facultatif)", errorPrefix: "Erreur :" };
 const groupLabels: Record<string, string> = {
   "Commercial banks": "Banques commerciales",
   "Microfinance banks": "Banques de microfinance",

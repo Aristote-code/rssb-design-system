@@ -36,7 +36,8 @@ export type SwitchLabelPosition = "start" | "end";
  *                reports it as no edge; switch.test.mjs also checks both themes in the browser
  *   mark         the tick drawn on the on thumb (thumb = its fill)
  *   label        the label text
- *   description  the description text
+ *   description  the description text, text-muted in every state: on a disabled switch it says why,
+ *                so it does not fade (as the hint under a disabled field and the Checkbox description)
  */
 const colours = {
   off: {
@@ -79,8 +80,7 @@ const colours = {
   },
   description: {
     bg: null,
-    fg: "text-secondary",
-    fgDisabled: "text-neutral-disabled",
+    fg: "text-muted",
   },
 };
 
@@ -109,29 +109,32 @@ const classes = {
     onDisabled: "stroke-[color:var(--rssb-bg-primary-disabled)]",
   },
   label: { enabled: "text-primary", disabled: "text-neutral-disabled" },
-  description: { enabled: "text-secondary", disabled: "text-neutral-disabled" },
+  description: { enabled: "text-muted", disabled: "text-muted" },
 };
 
-/* The row: label and switch side by side. start: a block that fills its container; end: inline, as
-   wide as its content. No width class, so a layout className (w-full, w-max) applies as it is.
-   At least control-md-height tall at every size (the whole row is the target), content centred;
-   long labels wrap and the switch stays on the first line (mt-2: a 20 track in a 24 line, a 16
-   track in a 20 line). */
+/* The row: switch and label side by side, as AlignUI and Untitled UI draw it. end (the default):
+   switch first, label after it, inline and as wide as its content; start: label first and the switch
+   at the end of a block that fills its container (a settings row). No width class, so a layout
+   className (w-full, w-max) applies as it is. At least control-md-height tall at every size (the
+   whole row is the target), content centred; long labels wrap and the switch stays level with the
+   first line (mt-2: a 20 track on a 24 line, a 16 track on a 20 line). */
 const base = [
   "group/switch max-w-full items-start content-center py-8 min-h-control-md-height font-sans",
   "data-[disabled]:cursor-not-allowed data-[loading]:cursor-progress",
 ].join(" ");
 
 /* Per size: the track (switch-*-width x switch-*-height), the thumb (track height minus space-2 on
-   each side), how far the thumb travels when on (width minus height), the label style and the gap
-   between the label and the switch. */
-const sizes: Record<SwitchSize, { track: string; thumb: string; travel: string; label: string; gap: string }> = {
+   each side), how far the thumb travels when on (width minus height), the label style, the gap
+   between the switch and the label, and the gap between the label and the description (sm 0, md 2,
+   as Untitled UI and the RSSB Checkbox and Radio). */
+const sizes: Record<SwitchSize, { track: string; thumb: string; travel: string; label: string; gap: string; text: string }> = {
   sm: {
     track: "w-switch-sm-width h-switch-sm-height",
     thumb: "size-[calc(var(--rssb-switch-sm-height)_-_2*var(--rssb-space-2))]",
     travel: "translate-x-[calc(var(--rssb-switch-sm-width)_-_var(--rssb-switch-sm-height))]",
     label: "text-caption-medium",
     gap: "gap-8",
+    text: "gap-0",
   },
   md: {
     track: "w-switch-md-width h-switch-md-height",
@@ -139,6 +142,7 @@ const sizes: Record<SwitchSize, { track: string; thumb: string; travel: string; 
     travel: "translate-x-[calc(var(--rssb-switch-md-width)_-_var(--rssb-switch-md-height))]",
     label: "text-content-accent",
     gap: "gap-12",
+    text: "gap-2",
   },
 };
 
@@ -170,7 +174,7 @@ export type SwitchProps = Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "v
   description?: React.ReactNode;
   /** sm (32 x 16 track, caption-medium label) or md (40 x 20 track, content-accent label, the default). The row is at least 40 tall at both. */
   size?: SwitchSize;
-  /** "start": label at the start, switch at the end (settings rows, the default). "end": switch first, label after it (a single switch inline in content). */
+  /** "end" (the default): switch first, label after it, as a checkbox. "start": label first, switch at the end of a full-width row, for a settings list where the switches line up in one column at the end. */
   labelPosition?: SwitchLabelPosition;
   /** Controlled state. Pair with onCheckedChange. */
   checked?: boolean;
@@ -193,7 +197,7 @@ export const Switch = React.forwardRef<HTMLButtonElement, SwitchProps>(function 
     label,
     description,
     size = "md",
-    labelPosition = "start",
+    labelPosition = "end",
     checked: checkedProp,
     defaultChecked = false,
     onCheckedChange,
@@ -259,7 +263,7 @@ export const Switch = React.forwardRef<HTMLButtonElement, SwitchProps>(function 
   );
 
   const words = (
-    <span className="flex min-w-0 flex-col gap-4">
+    <span className={cn("flex min-w-0 flex-col", s.text)}>
       <span id={labelId} data-part="label" className={cn(s.label, classes.label[text])}>
         {label}
       </span>

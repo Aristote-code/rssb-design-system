@@ -11,8 +11,7 @@ type Lang = "rw" | "en" | "fr";
    form's labels, hints and errors. English needs no FieldText: it is the default. */
 const fieldWords: Record<Lang, Partial<FieldText>> = {
   rw: {
-    required: "(birakenewe)",
-    optional: "(si ngombwa)",
+    optional: "(Si ngombwa)",
     errorPrefix: "Ikosa:",
     show: "Erekana",
     hide: "Hisha",
@@ -23,8 +22,7 @@ const fieldWords: Record<Lang, Partial<FieldText>> = {
   },
   en: {},
   fr: {
-    required: "(obligatoire)",
-    optional: "(facultatif)",
+    optional: "(Facultatif)",
     errorPrefix: "Erreur :",
     show: "Afficher",
     hide: "Masquer",

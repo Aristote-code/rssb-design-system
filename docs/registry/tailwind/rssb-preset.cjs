@@ -91,6 +91,7 @@ module.exports = {
       "info": "var(--rssb-text-info)",
       "icon-default": "var(--rssb-icon-default)",
       "icon-strong": "var(--rssb-icon-strong)",
+      "icon-brand": "var(--rssb-icon-brand)",
       "icon-disabled": "var(--rssb-icon-disabled)"
     },
     "borderColor": {
@@ -249,6 +250,7 @@ module.exports = {
       "inherit": "inherit",
       "icon-default": "var(--rssb-icon-default)",
       "icon-strong": "var(--rssb-icon-strong)",
+      "icon-brand": "var(--rssb-icon-brand)",
       "icon-disabled": "var(--rssb-icon-disabled)"
     },
     "stroke": {
@@ -258,6 +260,7 @@ module.exports = {
       "inherit": "inherit",
       "icon-default": "var(--rssb-icon-default)",
       "icon-strong": "var(--rssb-icon-strong)",
+      "icon-brand": "var(--rssb-icon-brand)",
       "icon-disabled": "var(--rssb-icon-disabled)"
     },
     "spacing": {

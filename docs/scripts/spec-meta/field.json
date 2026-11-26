@@ -19,11 +19,11 @@
   "states": {
     "default": {
       "trigger": "At rest.",
-      "behaviour": "Label caption-medium text-secondary with \"(required)\" or \"(optional)\" in text-muted; hint caption-medium text-muted; the control 8 under the last of them."
+      "behaviour": "Label caption-medium text-secondary, with \"(Optional)\" in caption-regular text-muted on an optional field; the control 4 under the label; the hint caption-regular text-muted 4 under the control."
     },
     "error": {
       "trigger": "error prop (Field or Fieldset), or invalid.",
-      "behaviour": "The message under the hint: status-error icon, hidden \"Error:\", text-error. The control gets aria-invalid and border-error; aria-describedby lists the error, then the hint."
+      "behaviour": "The message under the control, in place of the hint: status-error icon, hidden \"Error:\", caption-regular text-error. The control gets aria-invalid and border-error; aria-describedby names the error."
     },
     "disabled": {
       "trigger": "disabled prop, or a disabled Fieldset around the field.",
@@ -31,9 +31,9 @@
     }
   },
   "slots": {
-    "label": "The question, a noun phrase in sentence case, followed by \"(required)\" or \"(optional)\".",
-    "hint": "One sentence under the label and above the error.",
-    "error": "What went wrong and how to fix it, under the hint and above the control.",
+    "label": "The question, a noun phrase in sentence case. An optional field's label ends with \"(Optional)\"; a required one has no mark.",
+    "hint": "One short sentence under the control. The error takes its place while there is one.",
+    "error": "What went wrong and how to fix it, under the control in place of the hint.",
     "children": "One RSSB control that reads useFieldControl() for its id, aria-describedby and state."
   },
   "inheritedProps": {
@@ -50,11 +50,11 @@
   },
   "accessibility": [
     "Every control has a visible label above it; hideLabel exists only for SearchField and OtpInput, whose purpose is shown another way.",
-    "Order: label, hint, error, control. The control's aria-describedby lists the error id, then the hint id; the label's htmlFor points at the control.",
-    "\"(required)\" or \"(optional)\" in words after every label; \"(required)\" is hidden from screen readers because required and aria-required already say it; \"(optional)\" is read. Inside a Fieldset only the legend shows it.",
+    "Order: label, control, then one message (the hint, or the error in its place). The control's aria-describedby names the message that shows; the label's htmlFor points at the control.",
+    "Only optional fields are marked: \"(Optional)\" after the label, read as part of it. A required field has no mark; its control carries required and aria-required. Inside a Fieldset only the legend shows the mark.",
     "Errors: the status-error icon is decorative, a visually hidden \"Error:\" (translated) leads the message, the control gets aria-invalid and border-error. Messages are not live regions; the form moves focus on submit.",
-    "Fieldset is a native fieldset and legend: the legend names the group; the group's hint and error are linked with aria-describedby on the fieldset (error first). Disabling a Fieldset disables every control inside it.",
-    "Words come from the translation files through FieldTextProvider: \"(required)\", \"(optional)\", \"Error:\", and the password action's words.",
+    "Fieldset is a native fieldset and legend: the legend names the group (caption-bold text-primary over labelled fields, a field label over a set of options); the group's hint, or its error in the hint's place, sits under the controls and is linked with aria-describedby on the fieldset. Disabling a Fieldset disables every control inside it.",
+    "Words come from the translation files through FieldTextProvider: \"(Optional)\", \"Error:\", and the password action's words.",
     "Labels, hints and errors wrap; never fix the width of text."
   ],
   "related": [
@@ -64,7 +64,7 @@
     },
     {
       "id": "checkbox",
-      "relation": "Checkbox groups sit in a Fieldset: the legend is the question."
+      "relation": "CheckboxGroup is a Fieldset with a label-style legend (legendStyle=\"label\"): the legend is the question and the options' only label; a required group adds a visually hidden \"(Required)\" to it."
     },
     {
       "id": "radio",
@@ -92,7 +92,7 @@
     "htmlFor": "controlId",
     "labelFor": "controlId",
     "inputId": "controlId",
-    "optional": "leave required off: the label then says (optional)",
+    "optional": "leave required off: the label then ends with (Optional)",
     "legend": "Fieldset (a group under one question), not Field",
     "orientation": "nothing: lay the controls out with a className on their container"
   },

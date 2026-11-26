@@ -2,7 +2,7 @@
   "name": "Icon",
   "id": "icon",
   "status": "approved",
-  "summary": "Draws one RSSB icon by name, in currentColor, at 16, 20 or 24. Decorative unless given an aria-label.",
+  "summary": "Draws one RSSB icon by name, in currentColor, at 16, 20 or 24, linear (default, inside controls) or bulk (two-tone, standalone). Decorative unless given an aria-label.",
   "group": "foundations",
   "page": "/foundations/icons",
   "generated": {
@@ -204,6 +204,17 @@
       "description": "16, 20 (default) or 24 px. Inside a Button the button sets it: leave it out."
     },
     {
+      "name": "variant",
+      "type": "\"linear\" | \"bulk\"",
+      "values": [
+        "linear",
+        "bulk"
+      ],
+      "default": "linear",
+      "required": false,
+      "description": "\"linear\" (default) inside controls: Button, Input, Select, menus, field actions. \"bulk\" (two-tone) for a standalone icon: feature, category and card icons, empty states, onboarding."
+    },
+    {
       "name": "aria-label",
       "type": "string",
       "default": null,
@@ -215,7 +226,7 @@
       "type": "string",
       "default": null,
       "required": false,
-      "description": "Layout only (margin, flex, shrink). Colour comes from the surrounding text; to set it, use text-icon-default or text-icon-strong."
+      "description": "Layout only (margin, flex, shrink). Colour comes from the surrounding text; to set it, use text-icon-default, text-icon-strong or (a standalone bulk icon) text-icon-brand."
     }
   ],
   "sizes": [
@@ -253,15 +264,76 @@
       "strokeWidthPx": 1.5
     }
   ],
+  "variants": [
+    {
+      "name": "linear",
+      "default": true,
+      "use": "Default. Every icon inside a control: Button leadingIcon, trailingIcon and iconOnly, Input and Select icons, menu items, field actions, chips, table rows and text beside the icon. One crisp stroke stays legible at 16 and 20.",
+      "colour": "The text colour, text-icon-default or text-icon-strong."
+    },
+    {
+      "name": "bulk",
+      "default": false,
+      "use": "Bulk (two-tone): a standalone icon that is not part of a control: feature and benefit icons, category and list icons, card icons, empty states and onboarding steps, usually at 24. The same drawing filled, its back shape at 0.4 of the colour.",
+      "colour": "text-icon-brand (the RSSB indigo); a status icon keeps its status text colour."
+    }
+  ],
+  "bulkFallbacks": [
+    {
+      "name": "arrow-down",
+      "draws": "linear",
+      "reason": "The free bulk file with this name puts the arrow in a circle, while the other bulk arrows sit in a rounded square."
+    },
+    {
+      "name": "chevron-down",
+      "draws": "linear",
+      "reason": "The free bulk file with this name is a different drawing (a filled wedge, not a chevron)."
+    },
+    {
+      "name": "chevron-left",
+      "draws": "linear",
+      "reason": "The free bulk file with this name is a different drawing (a half-filled tab, not a chevron)."
+    },
+    {
+      "name": "chevron-right",
+      "draws": "linear",
+      "reason": "The free bulk file with this name is a different drawing (an arrow in a square, not a chevron)."
+    },
+    {
+      "name": "chevron-up",
+      "draws": "linear",
+      "reason": "The free bulk file with this name is a different drawing (a filled wedge, not a chevron)."
+    },
+    {
+      "name": "close",
+      "draws": "linear",
+      "reason": "close is the add icon turned 45 degrees; the bulk add sits on a square plate, which would turn into a diamond."
+    },
+    {
+      "name": "import",
+      "draws": "linear",
+      "reason": "The free bulk file with this name is a different drawing (a diagonal arrow in a square, not the download tray)."
+    },
+    {
+      "name": "task-square",
+      "draws": "linear",
+      "reason": "The free bulk twin is a cropped export (viewBox 0 0 20 21), so it would not line up with the linear icon."
+    },
+    {
+      "name": "wallet-money",
+      "draws": "linear",
+      "reason": "The free bulk file with this name drops the coins and draws a plain wallet, so it would lose the meaning."
+    }
+  ],
   "stroke": {
     "width": 1.5,
     "grid": 24,
     "scales": true,
-    "note": "Drawn once on the 24 grid with a 1.5 stroke, round caps and joins. The stroke scales with the box: 1px at 16, 1.25px at 20, 1.5px at 24 (as a resized Figma instance). Dot marks (the dot of info-circle, the dots of more) are 2 wide on the grid, as in the source and in Figma."
+    "note": "Drawn once on the 24 grid with a 1.5 stroke, round caps and joins. The stroke scales with the box: 1px at 16, 1.25px at 20, 1.5px at 24 (as a resized Figma instance). Dot marks (the dot of info-circle, the dots of more) are 2 wide on the grid, as in the source and in Figma. A bulk icon is mostly filled shapes; its back shape is drawn at opacity 0.4 of currentColor."
   },
   "colour": {
     "default": "currentColor: the icon takes the colour of the text around it.",
-    "rule": "Leave the colour to the text in almost every case (a status-error icon in an error message is text-error). To set an icon apart from its text, put an icon colour class on it: text-icon-default for icons that support text (chevrons, field icons), text-icon-strong for an icon that is the action. Never a literal colour or a primitive.",
+    "rule": "Leave the colour to the text in almost every case (a status-error icon in an error message is text-error). To set an icon apart from its text, put an icon colour class on it: text-icon-default for icons that support text (chevrons, field icons), text-icon-strong for an icon that is the action, text-icon-brand for a standalone bulk icon (feature, category, card, empty state). Never text-icon-brand inside a control, never a literal colour or a primitive.",
     "tokens": [
       {
         "token": "icon-default",
@@ -274,6 +346,12 @@
         "var": "--rssb-icon-strong",
         "light": "#2a3442",
         "dark": "#e4e7ec"
+      },
+      {
+        "token": "icon-brand",
+        "var": "--rssb-icon-brand",
+        "light": "#3725c7",
+        "dark": "#afa8e9"
       }
     ]
   },
@@ -795,6 +873,20 @@
     "growth": "trend-up",
     "trend": "trend-up"
   },
+  "valueAliases": {
+    "variant": {
+      "twotone": "bulk",
+      "two-tone": "bulk",
+      "duotone": "bulk",
+      "filled": "bulk",
+      "fill": "bulk",
+      "solid": "bulk",
+      "outline": "linear",
+      "outlined": "linear",
+      "line": "linear",
+      "stroke": "linear"
+    }
+  },
   "figma": [
     {
       "figmaSet": "2users",
@@ -1093,7 +1185,8 @@
     "aria-hidden",
     "role",
     "focusable",
-    "data-icon"
+    "data-icon",
+    "data-variant"
   ],
   "accessibility": [
     "Decorative by default: the component sets aria-hidden=\"true\" and focusable=\"false\". Most icons repeat the words beside them.",
@@ -1102,7 +1195,8 @@
     "Never let an icon be the only sign of a status: pair it with a word (Paid, Overdue).",
     "Icons in Button leadingIcon and trailingIcon are always decorative; the label carries the meaning.",
     "Never use a text glyph (✕, →, ⌕) as an icon: it depends on the font and is read out.",
-    "A status icon uses its status-* name (status-success, status-warning, status-error, status-info): the Iconsax names read backwards (danger is the warning triangle, warning the error octagon), so they are only aliases and lint:usage flags them."
+    "A status icon uses its status-* name (status-success, status-warning, status-error, status-info): the Iconsax names read backwards (danger is the warning triangle, warning the error octagon), so they are only aliases and lint:usage flags them.",
+    "The faded part of a bulk icon is decorative; the full-strength part alone meets 3:1 on the surfaces icon-brand names. Never let the faded part be the only difference between two meanings."
   ],
   "related": [
     {
@@ -1112,7 +1206,7 @@
     }
   ],
   "licence": {
-    "source": "Iconsax free icons, linear style (https://iconsax.io)",
+    "source": "Iconsax free icons, linear and bulk styles (https://iconsax.io)",
     "terms": "https://docs.iconsax.io/license-and-terms/usage-manifesto",
     "rule": "Integrated into the Icon component only. Never copy the icons out as SVG files, publish them as a set or offer them for download. See ICONS-LICENSE.md."
   }

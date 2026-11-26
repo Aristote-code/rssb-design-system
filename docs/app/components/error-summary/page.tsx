@@ -125,7 +125,7 @@ export default function ErrorSummaryPage() {
         'A plain surface with a red edge, the status-error icon and the heading "There is a problem", then one link per error. Each error is also shown next to its field, in exactly the same words, and the link goes to that field.',
         "target is the id you gave the Input. The links are in the order of the fields on the page.",
       ],
-      a11y: "Each link moves focus to its control and scrolls the control's label into view, so the question and its error show above the box. The control then reads its label and its error.",
+      a11y: "Each link moves focus to its control and scrolls the control's label to the top of the view, so the question, the box and its error under it show together. The control then reads its label and its error.",
       code: source("summary-alone"),
       render: half("summary", <MemberIdAndPhone />),
     },
@@ -203,7 +203,7 @@ export default function ErrorSummaryPage() {
       id: "translated",
       title: "Words in Kinyarwanda and French",
       notes: [
-        "The heading is errorSummaryTitle, one of the FieldTextProvider words that translate every form control (\"(required)\", the hidden \"Error:\" ...). Type the product's words as Partial<FieldText> and give them to the one provider. The messages are the form's own strings.",
+        "The heading is errorSummaryTitle, one of the FieldTextProvider words that translate every form control (\"(Optional)\", the hidden \"Error:\" ...). Type the product's words as Partial<FieldText> and give them to the one provider. The messages are the form's own strings.",
       ],
       code: source("translated"),
       render: half("translated", <SummaryInThreeLanguages />),

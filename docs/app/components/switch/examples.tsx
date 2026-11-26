@@ -19,109 +19,69 @@ function saveSetting(id: string, on: boolean, { fail = false, ms = 1200 } = {}) 
 
 export function HeroExample() {
   return (
-    <ul className="grid w-full max-w-measure-narrow">
-      <li className="py-8">
-        <Switch label="SMS reminders before each contribution is due" description="We text you 3 days before the due date" defaultChecked />
-      </li>
-      <li className="border-t border-default py-8">
-        <Switch label="Email statements every month" />
-      </li>
-    </ul>
+    <div className="grid">
+      <Switch label="SMS reminders" description="We text you 3 days before each due date" defaultChecked />
+      <Switch label="Email statements" description="Sent on the first day of each month" />
+    </div>
   );
 }
 
 export function OffExample() {
-  return (
-    <div className="w-full max-w-measure-narrow">
-      <Switch label="Email statements every month" />
-    </div>
-  );
+  return <Switch label="Email statements" />;
 }
 
 export function OnExample() {
-  return (
-    <div className="w-full max-w-measure-narrow">
-      <Switch label="Email statements every month" defaultChecked />
-    </div>
-  );
+  return <Switch label="Email statements" defaultChecked />;
 }
 
 export function MediumExample() {
   return (
-    <ul className="grid w-full max-w-measure-narrow">
-      <li>
-        <Switch label="SMS reminders before each contribution is due" />
-      </li>
-      <li className="border-t border-default">
-        <Switch label="Email statements every month" defaultChecked />
-      </li>
-    </ul>
+    <div className="grid">
+      <Switch label="SMS reminders" />
+      <Switch label="Email statements" defaultChecked />
+    </div>
   );
 }
 
 export function SmallExample() {
   return (
-    <ul className="grid w-full max-w-measure-narrow">
-      <li>
-        <Switch size="sm" label="Alert me when a declaration is late" />
-      </li>
-      <li className="border-t border-default">
-        <Switch size="sm" label="Alert me when a payment fails" defaultChecked />
-      </li>
-    </ul>
+    <div className="grid">
+      <Switch size="sm" label="Late declaration alerts" />
+      <Switch size="sm" label="Failed payment alerts" defaultChecked />
+    </div>
   );
 }
 
 export function DescriptionExample() {
+  return <Switch label="SMS reminders" description="We text you 3 days before each due date" defaultChecked />;
+}
+
+export function GroupExample() {
   return (
-    <div className="w-full max-w-measure-narrow">
-      <Switch
-        label="SMS reminders before each contribution is due"
-        description="We text you 3 days before the due date, at the number on your account"
-        defaultChecked
-      />
+    <div className="grid">
+      <Switch label="SMS reminders" description="We text you 3 days before each due date" defaultChecked />
+      <Switch label="Email statements" description="Sent on the first day of each month" />
+      <Switch label="Payment receipts by email" />
     </div>
   );
 }
 
 export function LabelStartExample() {
   return (
-    <ul className="grid w-full max-w-measure-narrow">
-      <li className="py-8">
-        <Switch label="Show amounts in RWF" defaultChecked />
-      </li>
-      <li className="border-t border-default py-8">
-        <Switch label="Email me a copy of every payment receipt" description="Sent to the email address on your account" />
-      </li>
-    </ul>
+    <div className="grid w-full max-w-measure-narrow">
+      <Switch labelPosition="start" label="SMS reminders" description="We text you 3 days before each due date" defaultChecked />
+      <Switch labelPosition="start" label="Email statements" description="Sent on the first day of each month" />
+      <Switch labelPosition="start" label="Show amounts in RWF" defaultChecked />
+    </div>
   );
-}
-
-export function LabelEndExample() {
-  return <Switch labelPosition="end" label="Show only late contributions" />;
 }
 
 export function DisabledOffExample() {
-  return (
-    <div className="w-full max-w-measure-narrow">
-      <Switch
-        label="SMS reminders before each contribution is due"
-        description="Add a phone number to your account to get SMS reminders."
-        disabled
-      />
-    </div>
-  );
+  return <Switch label="SMS reminders" description="Add a phone number to your account to turn this on" disabled />;
 }
 
 export function DisabledOnExample() {
-  return (
-    <div className="grid w-full max-w-measure-narrow gap-4">
-      <Switch label="Email statements every month" disabled defaultChecked aria-describedby="statements-locked" />
-      <p id="statements-locked" className="text-caption-regular text-secondary">
-        Your employer sends your statements. Ask them to change this.
-      </p>
-    </div>
-  );
+  return <Switch label="Email statements" description="Your employer manages this setting" disabled defaultChecked />;
 }
 
 export function LoadingExample() {
@@ -145,9 +105,9 @@ export function LoadingExample() {
   }
 
   return (
-    <div className="grid w-full max-w-measure-narrow gap-4">
-      <Switch label="Email statements every month" checked={on} loading={saving} onCheckedChange={change} />
-      <p role="status" className="min-h-24 text-caption-regular text-secondary">
+    <div className="grid gap-4">
+      <Switch label="Email statements" checked={on} loading={saving} onCheckedChange={change} />
+      <p role="status" className="min-h-24 text-caption-regular text-muted">
         {message}
       </p>
     </div>
@@ -168,21 +128,15 @@ export function SaveFailsExample() {
       setMessage(next ? "SMS reminders are on." : "SMS reminders are off.");
     } catch {
       setOn(!next);
-      setMessage(`Could not turn ${next ? "on" : "off"} SMS reminders. Check your connection and try again.`);
+      setMessage(`Could not turn ${next ? "on" : "off"} SMS reminders. Try again.`);
     } finally {
       setSaving(false);
     }
   }
 
   return (
-    <div className="grid w-full max-w-measure-narrow gap-4">
-      <Switch
-        label="SMS reminders before each contribution is due"
-        description="We text you 3 days before the due date"
-        checked={on}
-        loading={saving}
-        onCheckedChange={change}
-      />
+    <div className="grid gap-4">
+      <Switch label="SMS reminders" checked={on} loading={saving} onCheckedChange={change} />
       <p role="status" className="min-h-24 text-caption-regular text-error">
         {message}
       </p>
@@ -194,8 +148,8 @@ export function KinyarwandaExample() {
   return (
     <div className="w-full max-w-measure-narrow">
       <Switch
-        label={<span lang="rw">Ubutumwa bugufi bukwibutsa mbere y&apos;uko igihe cyo gutanga umusanzu wawe kigera, kugira ngo utazacikwa</span>}
-        description={<span lang="rw">Tuzakoherereza ubutumwa bugufi iminsi itatu mbere y&apos;uko umusanzu wawe ugera ku gihe cyo kwishyurwa</span>}
+        label={<span lang="rw">Ubutumwa bugufi bukwibutsa mbere y&apos;uko igihe cyo gutanga umusanzu wawe kigera</span>}
+        description={<span lang="rw">Tuzakoherereza ubutumwa bugufi iminsi itatu mbere y&apos;itariki yo kwishyura</span>}
         defaultChecked
       />
     </div>
@@ -206,8 +160,8 @@ export function FrenchExample() {
   return (
     <div className="w-full max-w-measure-narrow">
       <Switch
-        label={<span lang="fr">Relevés de cotisations envoyés chaque mois par courrier électronique à l&apos;adresse enregistrée sur votre compte</span>}
-        description={<span lang="fr">Vous recevez un relevé au début de chaque mois, avec les cotisations versées par votre employeur</span>}
+        label={<span lang="fr">Relevés de cotisations envoyés chaque mois par courrier électronique</span>}
+        description={<span lang="fr">Envoyés à l&apos;adresse enregistrée sur votre compte, le premier jour du mois</span>}
       />
     </div>
   );
@@ -218,26 +172,22 @@ export function ControlledExample() {
   const [pdf, setPdf] = React.useState(false);
 
   return (
-    <ul className="grid w-full max-w-measure-narrow">
-      <li className="py-8">
-        <Switch label="Email statements every month" checked={statements} onCheckedChange={setStatements} />
-      </li>
-      <li className="border-t border-default py-8">
-        <Switch
-          label="Attach a PDF copy to each statement"
-          description={statements ? "For your records or to send to your bank" : "Email statements every month must be on first."}
-          checked={statements && pdf}
-          disabled={!statements}
-          onCheckedChange={setPdf}
-        />
-      </li>
-    </ul>
+    <div className="grid">
+      <Switch label="Email statements" checked={statements} onCheckedChange={setStatements} />
+      <Switch
+        label="Attach a PDF copy"
+        description={statements ? "Added to each statement email" : "Turn on email statements first"}
+        checked={statements && pdf}
+        disabled={!statements}
+        onCheckedChange={setPdf}
+      />
+    </div>
   );
 }
 
 export function SettingsCardExample() {
   const [settings, setSettings] = React.useState([
-    { id: "sms", label: "SMS reminders before each contribution is due", description: "We text you 3 days before the due date", on: true },
+    { id: "sms", label: "SMS reminders", description: "We text you 3 days before each due date", on: true },
     { id: "email", label: "Email statements every month", description: "Sent to the email address on your account", on: false },
     { id: "rwf", label: "Show amounts in RWF", description: undefined, on: true },
   ]);
@@ -266,14 +216,12 @@ export function SettingsCardExample() {
       <h3 id="settings-card-title" className="text-content-bold text-primary">
         Notifications and display
       </h3>
-      <ul className="grid">
-        {settings.map((s, i) => (
-          <li key={s.id} className={i > 0 ? "border-t border-default py-8" : "py-8"}>
-            <Switch label={s.label} description={s.description} checked={s.on} loading={saving === s.id} onCheckedChange={(next) => change(s.id, next)} />
-          </li>
+      <div className="grid">
+        {settings.map((s) => (
+          <Switch key={s.id} label={s.label} description={s.description} checked={s.on} loading={saving === s.id} onCheckedChange={(next) => change(s.id, next)} />
         ))}
-      </ul>
-      <p role="status" className="min-h-24 text-caption-regular text-secondary">
+      </div>
+      <p role="status" className="min-h-24 text-caption-regular text-muted">
         {message}
       </p>
     </section>
@@ -287,26 +235,18 @@ export function NotificationSettingsExample() {
         Notifications
       </h3>
       <div className="grid gap-4">
-        <h4 className="text-caption-bold text-secondary">By SMS</h4>
-        <ul className="grid">
-          <li className="py-8">
-            <Switch label="SMS reminders before each contribution is due" description="We text you 3 days before the due date" defaultChecked />
-          </li>
-          <li className="border-t border-default py-8">
-            <Switch label="SMS when your contribution is received" description="Sent when your employer's payment reaches RSSB" defaultChecked />
-          </li>
-        </ul>
+        <h4 className="text-caption-medium text-secondary">By SMS</h4>
+        <div className="grid">
+          <Switch label="SMS reminders" description="3 days before each due date" defaultChecked />
+          <Switch label="SMS when a contribution is received" defaultChecked />
+        </div>
       </div>
       <div className="grid gap-4">
-        <h4 className="text-caption-bold text-secondary">By email</h4>
-        <ul className="grid">
-          <li className="py-8">
-            <Switch label="Email statements every month" description="A statement of the contributions paid for you that month" defaultChecked />
-          </li>
-          <li className="border-t border-default py-8">
-            <Switch label="Email when your yearly pension statement is ready" />
-          </li>
-        </ul>
+        <h4 className="text-caption-medium text-secondary">By email</h4>
+        <div className="grid">
+          <Switch label="Email statements" description="On the first day of each month" defaultChecked />
+          <Switch label="Email when the yearly pension statement is ready" />
+        </div>
       </div>
     </section>
   );
@@ -320,19 +260,10 @@ export function PrivacyExample() {
       <h3 id="privacy-title" className="text-content-bold text-primary">
         Privacy
       </h3>
-      <ul className="grid">
-        <li className="py-8">
-          <Switch
-            label="Hide amounts on screen"
-            description="Useful when other people can see your screen. Amounts show as dots on every page."
-            checked={hide}
-            onCheckedChange={setHide}
-          />
-        </li>
-        <li className="border-t border-default py-8">
-          <Switch label="Leave amounts out of SMS messages" description="Messages say a payment was received, without the amount" />
-        </li>
-      </ul>
+      <div className="grid">
+        <Switch label="Hide amounts on screen" description="Amounts show as dots on every page" checked={hide} onCheckedChange={setHide} />
+        <Switch label="Leave amounts out of SMS messages" />
+      </div>
       <div className="flex flex-wrap items-baseline justify-between gap-8 rounded-md bg-subtle p-16">
         <span className="text-caption-regular text-secondary">Pension savings</span>
         <span className="text-content-bold text-primary">
@@ -364,7 +295,7 @@ export function DisplayExample() {
         <h3 id="contributions-title" className="text-content-bold text-primary">
           Contributions
         </h3>
-        <Switch labelPosition="end" label="Show amounts in RWF" checked={rwf} onCheckedChange={setRwf} />
+        <Switch label="Show amounts in RWF" checked={rwf} onCheckedChange={setRwf} />
       </div>
       <ul className="grid rounded-lg border border-default bg-surface px-16">
         {months.map((m, i) => (
@@ -384,21 +315,11 @@ export function SecurityExample() {
       <h3 id="security-title" className="text-content-bold text-primary">
         Sign-in and security
       </h3>
-      <ul className="grid">
-        <li className="py-8">
-          <Switch
-            label="Two-step verification by SMS"
-            description="When you sign in on a new device, we text a 6-digit code to your phone number ending in 4512"
-            defaultChecked
-          />
-        </li>
-        <li className="border-t border-default py-8">
-          <Switch label="Email me when someone signs in on a new device" defaultChecked />
-        </li>
-        <li className="border-t border-default py-8">
-          <Switch label="Sign me out after 10 minutes without activity" description="Recommended on shared or public computers" />
-        </li>
-      </ul>
+      <div className="grid">
+        <Switch label="Two-step verification by SMS" description="A 6-digit code goes to the phone number ending in 4512" defaultChecked />
+        <Switch label="Email me when someone signs in on a new device" defaultChecked />
+        <Switch label="Sign me out after 10 minutes without activity" description="Recommended on shared computers" />
+      </div>
     </section>
   );
 }
@@ -406,32 +327,15 @@ export function SecurityExample() {
 export function EmployerPortalExample() {
   return (
     <section aria-labelledby="employer-alerts-title" className="grid w-full max-w-measure-narrow gap-8 rounded-lg border border-default bg-surface p-24">
-      <div className="grid gap-4">
-        <h3 id="employer-alerts-title" className="text-content-bold text-primary">
-          Alerts for your company
-        </h3>
-        <p className="text-caption-regular text-secondary">Sent to the HR email address on your employer account</p>
+      <h3 id="employer-alerts-title" className="text-content-bold text-primary">
+        Alerts for your company
+      </h3>
+      <div className="grid">
+        <Switch size="sm" label="Late contribution alerts" description="The day after the due date" defaultChecked />
+        <Switch size="sm" label="Accepted declaration alerts" />
+        <Switch size="sm" label="Failed payment alerts" defaultChecked />
+        <Switch size="sm" label="Two-step verification by SMS" description="Required on every employer account" disabled defaultChecked />
       </div>
-      <ul className="grid">
-        <li>
-          <Switch size="sm" label="Notify me when an employee's contribution is late" description="The day after the due date" defaultChecked />
-        </li>
-        <li className="border-t border-default">
-          <Switch size="sm" label="Notify me when a declaration is accepted" />
-        </li>
-        <li className="border-t border-default">
-          <Switch size="sm" label="Notify me when a payment fails" defaultChecked />
-        </li>
-        <li className="border-t border-default">
-          <Switch
-            size="sm"
-            label="Two-step verification by SMS"
-            description="Required on every employer account, so it cannot be turned off."
-            disabled
-            defaultChecked
-          />
-        </li>
-      </ul>
     </section>
   );
 }
@@ -444,14 +348,10 @@ export function AccessibilityExample() {
       <h3 id="accessibility-title" className="text-content-bold text-primary">
         Accessibility
       </h3>
-      <ul className="grid">
-        <li className="py-8">
-          <Switch label="Larger text" description="Makes text on every page bigger, as in the sample below" checked={larger} onCheckedChange={setLarger} />
-        </li>
-        <li className="border-t border-default py-8">
-          <Switch label="Reduce motion" description="Stops sliding and fading on this site, whatever your device is set to" />
-        </li>
-      </ul>
+      <div className="grid">
+        <Switch label="Larger text" description="Makes text bigger on every page" checked={larger} onCheckedChange={setLarger} />
+        <Switch label="Reduce motion" description="Stops sliding and fading on this site" />
+      </div>
       <p className={larger ? "rounded-md bg-subtle p-16 text-feature-standard text-primary" : "rounded-md bg-subtle p-16 text-content-regular text-primary"}>
         Your next contribution is due on 15 December.
       </p>

@@ -14,18 +14,18 @@ export function AppealReason() {
 
 1. **Textarea is for answers that can run past one line,** written in people's own words. One line (a name, an ID, an amount, a phone number) is an Input. A choice from a known list is a Select or radios, not free text.
 2. **Every Textarea has a visible `label`** above the box: a noun phrase in sentence case, no colon ("Reason for your appeal"). Never a placeholder or a floating label in its place. A `placeholder` is at most a short example.
-3. **Order is label, hint, error, box, count.** The `hint` says what to write and what to leave out ("Do not include your PIN or password"); the `error` sits under it, above the box. The count is the only text under a field: never add your own message below the box.
-4. **Mark every field.** `required` shows "(required)" and sets `required` and `aria-required`; without it the label says "(optional)". A read-only Textarea and one inside a Fieldset show neither word.
+3. **Order is label, box, then one line under the box:** the `hint` at its start, saying what to write and what to leave out in one short sentence ("Do not include your PIN or password"), and the count at its end. The `error` takes the hint's place while there is one, in `text-error` with the status-error icon. Never add your own message below the box.
+4. **Mark only optional fields.** Without `required` the label ends with "(Optional)", lighter than the label. `required` shows no mark and sets `required` and `aria-required`. Never an asterisk. A read-only Textarea and one inside a Fieldset show no mark.
 5. **Set `rows` to the answer you expect.** The height tells people how much to write: `rows` 2 for a short reason, 4 (the default, 112 tall) for most answers, 8 for a full account. There is no `size` prop: the type is the md field type, and one row is 40 tall like an md Input.
 6. **`maxRows` on forms people fill on phones.** The box grows with the text from `rows` to `maxRows` lines, then scrolls; there is no resize handle to drag. Without `maxRows` the box resizes vertically.
-7. **A character limit is soft.** Use `characterLimit` only when the service has a limit. People can type and paste past it and keep every character; the count under the box says "You have 12 characters too many" in `text-error` and the box turns `border-error`. Never use the native `maxLength`: it cuts pasted text without telling anyone.
+7. **A character limit is soft.** Use `characterLimit` only when the service has a limit. People can type and paste past it and keep every character; the count at the end of the line under the box ("1,012/1,000", read as "You have 12 characters too many") turns `text-error` and the box turns `border-error`. Never use the native `maxLength`: it cuts pasted text without telling anyone.
 8. **Refuse an over-limit answer on submit,** with an error in the words of the label: "Reason for your appeal must be 1,000 characters or less". Count as the component counts, every character with a line break as one, and run the same check on the server.
 9. **`countThreshold` hides the count until the text is near the limit** (0.75 shows it from three quarters). Then the hint says the limit: "Up to 500 characters".
 10. **Validate on submit.** Put noValidate on the form and keep the submit button enabled. On submit, check every field and move focus to the error summary (more than three fields) or to the first field in error. Once a field shows an error, check it on every `onChange` and clear the error as soon as the text is right. Never flag an empty field on blur.
 11. **Enter adds a line.** Never submit a form on Enter in a textarea, and never add an icon, a prefix or a button inside the box.
 12. **Read-only is not disabled.** `readOnly` shows text people can focus, scroll and send but not change (no fill). `disabled` is for a field that does not apply yet, with the reason in the hint. To show what someone already sent, prefer plain text.
 13. **Never restyle.** `className` is layout only, on the whole field: margin, grid placement, width. Never colour, height, padding, radius or font: `rows` and `maxRows` set the height.
-14. **Words come from the translation files.** Label, hint and error are your strings; "(required)", "(optional)", "Error:" and the count's words (`charactersRemaining` and `charactersTooMany`, functions of the count, so each language picks its plural) come from the one FieldTextProvider per language that translates every form control.
+14. **Words come from the translation files.** Label, hint and error are your strings; "(Optional)", "Error:", the count (`characterCount`, in the language's number format) and its words for screen readers (`charactersRemaining` and `charactersTooMany`, functions of the count, so each language picks its plural) come from the one FieldTextProvider per language that translates every form control.
 
 ## Good examples
 
@@ -237,9 +237,9 @@ export function SubmittedReason({ reason }: { reason: string }) {
 }
 ```
 
-### The count's words in French
+### The count in French
 
-The count's words are functions, so the provider that sets them sits in a client component.
+The count and its words are functions, so the provider that sets them sits in a client component.
 
 ```tsx
 "use client";
@@ -247,9 +247,9 @@ import { FieldTextProvider, type FieldText } from "@/components/ui/field";
 import { Textarea } from "@/components/ui/textarea";
 
 const fr: Partial<FieldText> = {
-  required: "(obligatoire)",
-  optional: "(facultatif)",
+  optional: "(Facultatif)",
   errorPrefix: "Erreur :",
+  characterCount: (n, limit) => `${n.toLocaleString("fr")}/${limit.toLocaleString("fr")}`,
   charactersRemaining: (n) => `Il vous reste ${n} ${n <= 1 ? "caractère" : "caractères"}`,
   charactersTooMany: (n) => `Vous avez ${n} ${n <= 1 ? "caractère" : "caractères"} en trop`,
 };

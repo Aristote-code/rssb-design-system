@@ -2,7 +2,7 @@
 // Fixtures: /components/radio/fixtures, one [data-case] per size x state (default, checked, error,
 // error-checked, disabled, disabled-checked, option-disabled), plus keyboard, controlled, form,
 // horizontal, size-parity and long-label cases. Covers the radiogroup role and its name, native
-// radios with one name, labels and descriptions, legend / hint / error wiring and order, the APG
+// radios with one name, labels and descriptions, legend / options / hint-or-error wiring and order, the APG
 // keyboard (one Tab stop, arrows move and select, wrap, skip disabled), pointer on the whole row,
 // controlled value, form data and the follow-up field, circle and dot sizes, row height, rendered
 // colours against the source's colour table in both themes, hover, focus ring, horizontal layout
@@ -72,7 +72,7 @@ section("ROLE, NAME AND WIRING");
     labelFor: el.closest("label")?.htmlFor === el.id,
   }));
   check(option.labelledBy === "Bank account" && option.describedBy === "Paid on the 25th" && option.labelFor, "each radio is named by its label only, described by its description, and its row is a <label> for it", [JSON.stringify(option)]);
-  // Legend, hint, error order, and aria-describedby on the group: error id, then hint id.
+  // Legend, options, then the error in the hint's place; aria-describedby on the group names the error.
   const wiring = await group(page, "md-error").evaluate((fs) => {
     const ids = (fs.getAttribute("aria-describedby") ?? "").split(" ");
     const els = ids.map((id) => document.getElementById(id));
@@ -82,26 +82,38 @@ section("ROLE, NAME AND WIRING");
     return {
       ids: els.map((e) => e?.getAttribute("data-rssb") ?? e?.tagName),
       text: els.map((e) => e?.textContent),
-      order: y(legend) < y(els[1]) && y(els[1]) < y(els[0]) && y(els[0]) < y(first),
+      order: y(legend) < y(first) && els[0].getBoundingClientRect().top >= fs.querySelector('[data-part="options"]').getBoundingClientRect().bottom,
+      hintShown: fs.querySelector('[data-rssb="field-hint"]') !== null,
       invalid: fs.getAttribute("aria-invalid"),
       radiosInvalid: [...fs.querySelectorAll("input")].every((i) => i.getAttribute("aria-invalid") === "true"),
     };
   });
-  check(wiring.ids[0] === "field-error" && wiring.text[1] === "You can change this later" && wiring.order, "group aria-describedby lists the error, then the hint; order on screen: legend, hint, error, options", [JSON.stringify(wiring)]);
+  check(wiring.ids.join() === "field-error" && !wiring.hintShown && wiring.order, "group: the error replaces the hint and is named by aria-describedby; order on screen: legend, options, error", [JSON.stringify(wiring)]);
   check(wiring.invalid === "true" && wiring.radiosInvalid, "in error, the group and every radio have aria-invalid");
   const clean = await radios(page, "md-default").evaluateAll((els) => els.every((e) => !e.hasAttribute("aria-invalid") && e.required));
   check(clean, "without an error no aria-invalid; required sets native required on the radios");
   const necessity = await page.locator('[data-case="md-default"] legend').textContent();
   const optionText = await page.locator('[data-case="md-default"] [data-rssb="radio"]').first().textContent();
-  check(/\(required\)$/.test(necessity ?? "") && !/required|optional/.test(optionText ?? ""), '"(required)" is on the legend only, never on an option');
-  // Said once: every radio carries native required, so the legend's word is hidden from screen readers.
+  check(!/\((required|optional)\)/i.test(necessity ?? "") && !/required|optional/i.test(optionText ?? ""), "a required group shows no mark on the legend, and no option shows one", [necessity ?? ""]);
+  // The radios' native required tells screen readers; the group itself carries no aria-required.
   const once = await group(page, "md-default").evaluate((fs) => ({
-    hidden: fs.querySelector(':scope > legend [data-part="necessity"]')?.getAttribute("aria-hidden"),
+    mark: fs.querySelector(':scope > legend [data-part="optional"]') !== null,
     srOnly: fs.querySelector(":scope > legend").querySelectorAll(".sr-only").length,
     groupRequired: fs.hasAttribute("aria-required"),
   }));
   const groupName = await page.getByRole("radiogroup", { name: "Payment method (md, default)", exact: true }).count();
-  check(once.hidden === "true" && once.srOnly === 0 && !once.groupRequired && groupName === 1, 'the legend\'s "(required)" is hidden from screen readers (the radios\' required says it), so "required" is heard once', [JSON.stringify(once), `exact name matches: ${groupName}`]);
+  check(!once.mark && once.srOnly === 0 && !once.groupRequired && groupName === 1, "the required group is named by its legend alone; the radios' required says it", [JSON.stringify(once), `exact name matches: ${groupName}`]);
+  // The legend is the only label of the options: drawn as a field label (caption-medium text-secondary).
+  const legendLook = await group(page, "md-default").evaluate((fs) => {
+    const c = getComputedStyle(fs.querySelector(":scope > legend"));
+    const p = document.createElement("span");
+    p.style.color = "var(--rssb-text-secondary)";
+    document.body.append(p);
+    const secondary = getComputedStyle(p).color;
+    p.remove();
+    return { style: fs.dataset.legendStyle, size: c.fontSize, line: c.lineHeight, weight: c.fontWeight, colour: c.color === secondary };
+  });
+  check(legendLook.style === "label" && legendLook.size === "14px" && legendLook.line === "20px" && legendLook.weight === "500" && legendLook.colour, "the legend is drawn as a field label: caption-medium text-secondary", [JSON.stringify(legendLook)]);
   await ctx.close();
 }
 
@@ -193,7 +205,7 @@ section("POINTER, CONTROLLED, FORM DATA AND FOLLOW-UP");
   await page.keyboard.press("Tab");
   const next = await page.evaluate(() => document.activeElement?.getAttribute("name"));
   check(next === "contactEmail", "Tab from the chosen radio reaches the follow-up field next", [next]);
-  // The follow-up is its own question (FieldsetReset inside reveal): its own necessity word, not the group's error.
+  // The follow-up is its own question (FieldsetReset inside reveal): its own "(Optional)", not the group's error.
   const reset = await page.evaluate(() => {
     const field = (id) => {
       const input = document.getElementById(id);
@@ -208,7 +220,7 @@ section("POINTER, CONTROLLED, FORM DATA AND FOLLOW-UP");
     };
     return { momo: field("fx-reveal-momo"), bank: field("fx-reveal-bank"), locked: field("fx-reveal-locked"), groupInvalid: document.querySelector('[data-case="reveal-reset"] fieldset[role="radiogroup"]').getAttribute("aria-invalid") };
   });
-  check(reset.groupInvalid === "true" && reset.momo.label === "Mobile money number (required)" && reset.momo.required && reset.bank.label === "Account number (optional)", 'a follow-up field shows its own "(required)" / "(optional)" inside a group that has its own', [JSON.stringify(reset)]);
+  check(reset.groupInvalid === "true" && reset.momo.label === "Mobile money number" && reset.momo.required && reset.bank.label === "Account number (Optional)", 'a follow-up field shows its own "(Optional)" when optional, inside a group that has its own', [JSON.stringify(reset)]);
   check(reset.momo.invalid === null && !reset.momo.boxInvalid, "a follow-up field does not turn red with the group's error (no aria-invalid, no border-error)", [JSON.stringify(reset.momo)]);
   check(reset.locked.disabled && reset.locked.boxDisabled, "in a disabled group the follow-up field is disabled and drawn disabled", [JSON.stringify(reset.locked)]);
   await ctx.close();
@@ -228,6 +240,11 @@ section("SIZES, DOT AND ROW HEIGHT");
     check(d.w === w.dot && Math.abs(d.x - c.x - (w.circle - w.dot) / 2) < 0.01 && Math.abs(d.y - c.y - (w.circle - w.dot) / 2) < 0.01, `${size}: dot ${w.dot}, centred in the circle`, [`${d.w} at ${d.x - c.x}, ${d.y - c.y}`]);
     check(Math.abs(l.x - c.right - w.gap) < 0.01, `${size}: label ${w.gap} from the circle`, [`${l.x - c.right}`]);
     check(Math.abs(c.y - l.y - 2) < 0.51, `${size}: the circle sits on the label's first line (2 below its top)`, [`${c.y - l.y}`]);
+    const desc = page.locator(`[data-case="${size}-default"] [data-part="description"]`).first();
+    const dl = await box(desc.locator("xpath=preceding-sibling::*[1]"));
+    const dd = await box(desc);
+    const stack = size === "md" ? 2 : 0;
+    check(Math.abs(dd.y - dl.bottom - stack) < 0.51, `${size}: the description sits ${stack} under the label`, [`${dd.y - dl.bottom}`]);
     const lh = await page.locator(`[data-case="${kase}"] [data-part="label"]`).first().evaluate((el) => getComputedStyle(el).lineHeight);
     check(lh === `${w.line}px`, `${size}: label line height ${w.line} (${size === "sm" ? "caption-medium" : "content-accent"})`, [lh]);
     const rows = await page.locator(`[data-case="${size}-default"] [data-rssb="radio"] label`).evaluateAll((els) => els.map((e) => e.getBoundingClientRect().height));
@@ -252,7 +269,7 @@ for (const colorScheme of ["light", "dark"]) {
     "md-checked": [0, { fill: table.checked.bg, edge: table.checkedEdge.border, dot: table.checked.fg, label: table.label.fg }],
     "md-error": [0, { fill: table.error.bg, edge: table.error.border, dot: null }],
     "md-error-checked": [0, { fill: table.checked.bg, edge: table.checkedEdge.border, dot: table.checked.fg }],
-    "md-disabled": [0, { fill: table.unchecked.bgDisabled, edge: table.unchecked.borderDisabled, label: table.label.fgDisabled, description: table.description.fgDisabled }],
+    "md-disabled": [0, { fill: table.unchecked.bgDisabled, edge: table.unchecked.borderDisabled, label: table.label.fgDisabled, description: table.description.fg }],
     "md-disabled-checked": [0, { fill: table.checked.bgDisabled, edge: table.checkedEdge.borderDisabled, dot: table.checked.fgDisabled, label: table.label.fgDisabled }],
   };
   for (const [kase, [n, e]] of Object.entries(expect)) {

@@ -1,6 +1,6 @@
 # Radio: rules for agents
 
-One question whose answers exclude each other, all visible at once: "How do you want to receive your pension?" Bank account, MTN Mobile Money, Airtel Money. `RadioGroup` asks the question (a Fieldset with the radiogroup role: legend, hint, error, "(required)" / "(optional)") and holds the value; each `Radio` is one answer. Facts (props, values, sizes, tokens) are in [radio.spec.json](radio.spec.json), generated from the code; this file says how to choose. Copy `docs/registry/ui/radio.tsx` to `components/ui/radio.tsx` unchanged, beside `field.tsx` (it imports `Fieldset` from it; field.tsx needs `icon.tsx` and `icon-data.ts`), with `docs/lib/cn.ts`, `tokens.css` and the RSSB preset; nothing to install. Then:
+One question whose answers exclude each other, all visible at once: "How do you want to receive your pension?" Bank account, MTN Mobile Money, Airtel Money. `RadioGroup` asks the question (a Fieldset with the radiogroup role: legend, "(Optional)" when it is optional, the hint or the error under the options) and holds the value; each `Radio` is one answer. Facts (props, values, sizes, tokens) are in [radio.spec.json](radio.spec.json), generated from the code; this file says how to choose. Copy `docs/registry/ui/radio.tsx` to `components/ui/radio.tsx` unchanged, beside `field.tsx` (it imports `Fieldset` from it; field.tsx needs `icon.tsx` and `icon-data.ts`), with `docs/lib/cn.ts`, `tokens.css` and the RSSB preset; nothing to install. Then:
 
 ```tsx
 import { Radio, RadioGroup } from "@/components/ui/radio";
@@ -19,15 +19,15 @@ export function Example() {
 
 1. **Radios, a Select, checkboxes or a switch?** One answer from two options, or from three to seven that people compare: radios. Eight or more scannable options (districts, banks): a Select. Several answers, or one consent box: checkboxes. A setting that applies at once with no Save: a Switch. Yes and No that answer a question are radios, never two Buttons.
 2. **Choose nothing for the person in a question.** Leave `value` and `defaultValue` out so the question stays visibly unanswered. `defaultValue` only for a setting with a safe, likely default (the language of letters, the last 12 months of a statement), never for a question with legal weight (marital status, "Are you disabled?"). Offer "I do not know" as the last option when it is a valid answer.
-3. **The legend is the question.** Sentence case, a question mark when it is one, from the translation files. It carries "(required)" or "(optional)" (`required` on the group); the options never do. Pass a heading element as the legend when the question is the page heading.
+3. **The legend is the question,** drawn as a field label. Sentence case, a question mark when it is one, from the translation files. An optional group's legend ends with "(Optional)"; `required` on the group shows no mark (every radio carries required). The options never show it. Pass a heading element as the legend when the question is the page heading.
 4. **Labels are answers.** Short, sentence case, no full stop, parallel in form ("Every month", "Every 3 months", "Once a year"). What tells options apart goes in `description`, not in a longer label. Order them as people expect: by size or time, otherwise alphabetically; "I do not know" and "Another way" last.
 5. **Stacked by default.** `orientation="horizontal"` only for exactly two short options such as Yes and No. The component keeps any other group stacked (and any group with a `reveal`), and stacks a horizontal pair below the sm breakpoint.
 6. **Errors on the group.** Pass `error` to the RadioGroup, in the words of the question: "Select how you want to receive your pension", "Select yes if you have dependants". Never "Invalid", "Please select" or "This field is required". Validate on submit; clear the error as soon as an option is chosen. On submit, move focus to the first radio (with `ref`), or to the error summary in a form of more than three fields. Never disable the submit Button instead.
 7. **Size is set on the group.** `md` (the default) in every form and on every touch screen; `sm` only in dense desktop tools used with a pointer, beside sm controls. Both rows are at least 40 tall and the whole row (circle, label, description) is the target.
-8. **A follow-up question goes in `reveal`** on its option: one simple field (a phone number, an account number) shown while that option is chosen. It is hidden, disabled and not sent while another option is chosen. It is its own question: the field shows its own "(required)" or "(optional)" and takes its own error, never the group's. Anything longer is the next page. A radio never submits, navigates or opens a dialog by itself.
+8. **A follow-up question goes in `reveal`** on its option: one simple field (a phone number, an account number) shown while that option is chosen. It is hidden, disabled and not sent while another option is chosen. It is its own question: the field shows its own "(Optional)" when it is optional and takes its own error, never the group's. Anything longer is the next page. A radio never submits, navigates or opens a dialog by itself.
 9. **Disabled** only for an option that cannot be chosen now, with the reason in its `description`; a whole group (`disabled` on RadioGroup) only to show an answer someone else sets, with who can change it in the `hint`. Often leaving the option out is clearer.
 10. **Never restyle, never rebuild.** No colour, size or radius classes; `className` is layout only (on RadioGroup the group, on Radio its row). Never draw radios from `<input type="radio">`, buttons or divs: the component already gives the native keyboard, the 40 tall row, the focus ring, the error and disabled looks, dark theme and forced colours.
-11. **Translations:** labels, descriptions, legend, hint and error come from the translation files (Kinyarwanda, English, French) and wrap; "(required)", "(optional)" and the hidden "Error:" come from `FieldTextProvider`. Set `lang` on content in another language.
+11. **Translations:** labels, descriptions, legend, hint and error come from the translation files (Kinyarwanda, English, French) and wrap; "(Optional)" and the hidden "Error:" come from `FieldTextProvider`. Set `lang` on content in another language.
 
 ## Good examples
 
@@ -252,7 +252,7 @@ export function PaymentMethod() {
 }
 ```
 
-Fix: `RadioGroup` with a legend and one `Radio` per option. The hand-built version has no question, no "(required)", no error, rows under 40 tall, side by side for no reason and a literal colour.
+Fix: `RadioGroup` with a legend and one `Radio` per option. The hand-built version has no question, no required state, no error, rows under 40 tall, side by side for no reason and a literal colour.
 
 ### Props from another library
 
@@ -293,4 +293,4 @@ export function DependantsButtons({ answer }: { answer: (yes: boolean) => void }
 }
 ```
 
-Fix: a horizontal `RadioGroup` and one Continue Button. Buttons act, radios answer: the buttons give no selected state, no "(required)", no error and no way to change the answer before moving on (review only).
+Fix: a horizontal `RadioGroup` and one Continue Button. Buttons act, radios answer: the buttons give no selected state, no required state, no error and no way to change the answer before moving on (review only).

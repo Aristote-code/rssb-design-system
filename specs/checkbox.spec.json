@@ -52,7 +52,7 @@
       "default": null,
       "required": false,
       "source": "own",
-      "description": "One line under the label that explains the option (\"Paid each month from the age of 60\"). caption-regular text-secondary; linked with aria-describedby."
+      "description": "One line under the label that explains the option (\"Paid each month from the age of 60\"). caption-regular text-muted; linked with aria-describedby."
     },
     {
       "name": "size",
@@ -104,7 +104,7 @@
       "default": null,
       "required": false,
       "source": "own",
-      "description": "A single checkbox's error, shown above the row: what to do (\"Confirm that the information is correct to continue\"). Sets aria-invalid and border-error. In a group, put the error on the CheckboxGroup."
+      "description": "A single checkbox's error, shown under the row: what to do (\"Confirm that the information is correct to continue\"). Sets aria-invalid and border-error. In a group, put the error on the CheckboxGroup."
     },
     {
       "name": "invalid",
@@ -120,7 +120,7 @@
       "default": false,
       "required": false,
       "source": "own",
-      "description": "A single checkbox that must be ticked to continue (a declaration): shows \"(required)\" after the label and sets required and aria-required. In a group, set required on the CheckboxGroup."
+      "description": "A single checkbox that must be ticked to continue (a declaration): sets required and aria-required, with no mark on the label. In a group, set required on the CheckboxGroup."
     },
     {
       "name": "disabled",
@@ -136,7 +136,7 @@
       "default": false,
       "required": false,
       "source": "own",
-      "description": "In a CheckboxGroup: the \"None of these\" answer. Shown last, after the word \"or\"; ticking it clears the other options, and ticking another option clears it."
+      "description": "In a CheckboxGroup: the \"None of these\" answer. Put it last; it looks like the other options. Ticking it clears the other options, and ticking another option clears it."
     },
     {
       "name": "id",
@@ -250,7 +250,7 @@
           "default": null,
           "required": false,
           "source": "own",
-          "description": "One sentence under the legend: usually \"Select all that apply\"."
+          "description": "One short sentence under the options (the error takes its place while there is one)."
         },
         {
           "name": "error",
@@ -258,7 +258,7 @@
           "default": null,
           "required": false,
           "source": "own",
-          "description": "The group's error, under the hint and above the options (\"Select at least one benefit\"). Every unticked box draws border-error and every option gets aria-invalid."
+          "description": "The group's error, under the options in place of the hint (\"Select at least one benefit\"). Every unticked box draws border-error and every option gets aria-invalid."
         },
         {
           "name": "required",
@@ -266,7 +266,7 @@
           "default": false,
           "required": false,
           "source": "own",
-          "description": "At least one option must be ticked: \"(required)\" on the legend. Without it the legend says \"(optional)\". The form checks it on submit; no option carries native required."
+          "description": "At least one option must be ticked: no visible mark (screen readers hear \"(Required)\" after the legend). Without it the legend ends with \"(Optional)\". The form checks it on submit; no option carries native required."
         },
         {
           "name": "hideNecessity",
@@ -274,7 +274,7 @@
           "default": false,
           "required": false,
           "source": "own",
-          "description": "Hides \"(required)\" / \"(optional)\" on the legend."
+          "description": "Hides \"(Optional)\" on the legend."
         },
         {
           "name": "disabled",
@@ -409,7 +409,7 @@
     {
       "name": "default",
       "trigger": "At rest, unchecked (checked false).",
-      "behaviour": "Box bg-surface with a border-strong edge, no mark. Label text-primary, description text-secondary."
+      "behaviour": "Box bg-surface with a border-strong edge, no mark. Label text-primary, description text-muted."
     },
     {
       "name": "checked",
@@ -434,12 +434,12 @@
     {
       "name": "error",
       "trigger": "error on a single checkbox, error on its CheckboxGroup, or invalid.",
-      "behaviour": "Edge border-error (unchecked and checked), aria-invalid on the input. A single checkbox shows its message above the row; a group shows one message under its hint, above the options."
+      "behaviour": "Edge border-error (unchecked and checked), aria-invalid on the input. A single checkbox shows its message under the row; a group shows one message under the options, in place of its hint."
     },
     {
       "name": "disabled",
       "trigger": "disabled prop, or a disabled CheckboxGroup.",
-      "behaviour": "Unchecked: bg-subtle box, border-strong-disabled edge. Checked: bg-primary-disabled box, border-selection-on-disabled edge (transparent in light, disabled-grey in dark), text-on-primary-disabled tick. Label and description text-neutral-disabled. Not focusable, not sent with the form, ignores presses, not-allowed pointer, no hover. Checked and unchecked stay apart by the fill and the tick."
+      "behaviour": "Unchecked: bg-subtle box, border-strong-disabled edge. Checked: bg-primary-disabled box, border-selection-on-disabled edge (transparent in light, disabled-grey in dark), text-on-primary-disabled tick. Label text-neutral-disabled; the description stays text-muted, because it says why. Not focusable, not sent with the form, ignores presses, not-allowed pointer, no hover. Checked and unchecked stay apart by the fill and the tick."
     }
   ],
   "slots": [
@@ -449,7 +449,7 @@
     },
     {
       "name": "description",
-      "description": "Optional line under the label (caption-regular, text-secondary) that explains the option: \"Paid each month from the age of 60\". Linked with aria-describedby."
+      "description": "Optional line under the label (caption-regular, text-muted; 2 under the label at md, directly under it at sm) that explains the option: \"Paid each month from the age of 60\". Linked with aria-describedby."
     }
   ],
   "sharedTokens": [
@@ -478,9 +478,9 @@
     "The state shows by fill and mark, never colour alone: an empty box, a box with a tick, a box with a bar.",
     "Edges: unchecked border-strong and checked bg-primary (light) or border-selection-on (dark) are at least 3:1 against the surface; the tick and bar at least 4.5:1 on the fill.",
     "The focus ring (focus-ring-width in border-focus, focus-ring-offset gap) goes around the box. Never remove it.",
-    "CheckboxGroup is a native fieldset and legend: the legend (the question) names the group; the hint and the group's error are linked with aria-describedby on the fieldset (error first), and every option gets aria-invalid while the group is in error. \"(required)\" or \"(optional)\" is on the legend only and read with it (Fieldset necessityFor=\"group\": no checkbox in a group carries required, so the legend is the one place screen readers hear it).",
-    "A single required checkbox (a declaration) sets required and aria-required and shows \"(required)\" after its label; a required group means at least one ticked, checked by the form on submit.",
-    "An exclusive option (\"None of these\") is shown after the word \"or\"; ticking it clears the others, ticking another clears it.",
+    "CheckboxGroup is a native fieldset and legend: the legend (the question, drawn as a field label) names the group; the hint, or the group's error in its place, is linked with aria-describedby on the fieldset, and every option gets aria-invalid while the group is in error. An optional group's legend ends with \"(Optional)\", read with it. A required group shows no mark; because no checkbox in a group can carry required (any one ticked answers it), its legend ends with a visually hidden \"(Required)\" (FieldText.required), so screen readers name it \"Which benefits are you applying for? (Required)\". The form checks it on submit.",
+    "A single required checkbox (a declaration) sets required and aria-required, with no mark on its label; a required group means at least one ticked, checked by the form on submit.",
+    "An exclusive option (\"None of these\") is the last option and looks like the others, with no \"or\" before it; ticking it clears the others, ticking another clears it.",
     "A follow-up revealed under a ticked option sets aria-expanded and aria-controls on the checkbox; use it only for a follow-up question.",
     "Disabled checkboxes cannot be focused, so they cannot explain themselves: say why in the description or in text linked with aria-describedby.",
     "Labels come from the translation files (Kinyarwanda, English, French) and wrap under themselves; the box stays on the first line. Set lang on a label in another language."
@@ -504,7 +504,7 @@
     },
     {
       "id": "field",
-      "relation": "CheckboxGroup is the Fieldset: legend, hint, error, \"(required)\" or \"(optional)\". Words come from FieldTextProvider.",
+      "relation": "CheckboxGroup is the Fieldset with a label-style legend: \"(Optional)\" on an optional group, a hidden \"(Required)\" on a required one, the hint or error under the options. Words come from FieldTextProvider.",
       "available": true
     },
     {

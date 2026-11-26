@@ -13,8 +13,8 @@ export function MemberIdField() {
 ## Rules
 
 1. **Every Input has a visible `label`** above the box: a noun phrase in sentence case, no colon ("Member ID", not "Enter Member ID:"). Never a placeholder or a floating label in its place.
-2. **Order is label, hint, error, box.** The `hint` says the format or where to find the answer; the `error` sits under the hint, above the box. Both are linked to the input with `aria-describedby` (error first) by the component: never add your own message under the box.
-3. **Mark every field.** `required` shows "(required)" and sets `required` and `aria-required`; without it the label says "(optional)". `hideNecessity` only on a sign-in form (member ID and password). A read-only Input and the inputs inside a Fieldset show neither word. Ask only what the service needs.
+2. **Order is label, box, then the hint or the error.** The `hint` sits under the box and says the format or where to find the answer, in one short sentence. The `error` takes the hint's place while there is one, in `text-error` with the status-error icon, and the box turns `border-error`. The component links the message that shows with `aria-describedby`: never add your own message under the box.
+3. **Mark only optional fields.** Without `required` the label ends with "(Optional)", lighter than the label. `required` shows no mark and sets `required` and `aria-required`. Never an asterisk. A read-only Input and the inputs inside a Fieldset show no mark; `hideNecessity` hides "(Optional)" on a filter in a toolbar. Ask only what the service needs.
 4. **Errors say what went wrong and how to fix it**, in the words of the label: "Enter all 16 digits of your national ID", never "Invalid input", "This field is required", "Please" or "Sorry". Keep what the person typed.
 5. **Validate on submit.** Put noValidate on the form. On submit, check every field, then move focus to the error summary (more than three fields) or to the first field in error. When someone leaves a field that has a value, check its format only; never flag an empty field before submit. Once a field shows an error, check it on every `onChange` and clear the error as soon as the value is right. Never disable the submit button to signal missing answers.
 6. **IDs and amounts are text with a numeric keyboard:** `inputMode="numeric"`, never the number type (it drops leading zeros and changes on scroll). `spellCheck={false}` on IDs and names.
@@ -22,10 +22,10 @@ export function MemberIdField() {
 8. **Units go in the label.** `trailingText` ("RWF") and `leadingText` are hidden from screen readers, so the label says the unit too: "Contribution amount in RWF".
 9. **Passwords use `type` `password`:** the Show / Hide action is built in. Never add an icon or button inside the box: there is no slot for one. A clear action belongs to SearchField.
 10. **Size by context, and match the row.** `md` (40, default) for forms, pages and dialogs; `lg` (48) for mobile forms; `sm` (36) only in dense desktop tables and toolbars used with a pointer. An Input and the Button beside it share one `size`.
-11. **Group one question's fields in a Fieldset** (date of birth, address, bank details): the legend carries "(required)", the group's error sits on the Fieldset, and `invalid` set to false keeps the parts that are fine neutral. See [field.md](field.md).
+11. **Group one question's fields in a Fieldset** (date of birth, address, bank details): the legend carries "(Optional)" when the group is optional, the group's error sits on the Fieldset, and `invalid` set to false keeps the parts that are fine neutral. See [field.md](field.md).
 12. **Read-only is not disabled.** `readOnly` shows a value people can focus and send but not change (no fill). `disabled` is for a field that does not apply yet, with the reason in the hint; it is not focusable and not sent. To let people check answers, show a summary of labels and values instead.
 13. **Never restyle.** `className` is layout only, on the whole field: margin, grid placement, a narrower width for a known-length value (`sm:col-span-1` in a grid). Never colour, height, padding, radius or font.
-14. **Words come from the translation files:** label, hint and error are your strings; "(required)", "(optional)", "Error:", "Show" and "Hide" come from one FieldTextProvider per language. Never fix the width of text.
+14. **Words come from the translation files:** label, hint and error are your strings; "(Optional)", "Error:", "Show" and "Hide" come from one FieldTextProvider per language. Never fix the width of text.
 15. **`autoComplete` on personal data:** `name`, `email`, `tel`, `current-password`, `new-password`, `bday-day`.
 
 ## Good examples
@@ -86,7 +86,7 @@ export function ContributionAmount({ error }: { error?: string }) {
 
 ### Sign in
 
-The one form that hides "(required)": both fields are obviously needed. The password gets Show / Hide on its own.
+Both fields are required, so neither shows a mark. The password gets Show / Hide on its own.
 
 ```tsx
 import { Button } from "@/components/ui/button";
@@ -95,8 +95,8 @@ import { Input } from "@/components/ui/input";
 export function SignInForm() {
   return (
     <form noValidate className="grid gap-24">
-      <Input label="Member ID" hideNecessity name="memberId" inputMode="numeric" autoComplete="username" spellCheck={false} />
-      <Input label="Password" hideNecessity type="password" name="password" autoComplete="current-password" />
+      <Input label="Member ID" required name="memberId" inputMode="numeric" autoComplete="username" spellCheck={false} />
+      <Input label="Password" required type="password" name="password" autoComplete="current-password" />
       <div className="flex gap-8">
         <Button type="submit">Sign in</Button>
       </div>
@@ -156,7 +156,7 @@ export function FindMemberForm({ onFind }: { onFind: (memberId: string) => void 
 
 ### A field and a button in one toolbar row
 
-Same `size` on both, aligned on the bottom edge so the boxes line up. A filter is optional, so its label says "(optional)", as rule 3 asks.
+Same `size` on both, aligned on the bottom edge so the boxes line up, with no hint in the row. Every filter in a toolbar is optional, so `hideNecessity` drops "(Optional)", as rule 3 allows.
 
 ```tsx
 import { Button } from "@/components/ui/button";
@@ -165,7 +165,7 @@ import { Input } from "@/components/ui/input";
 export function StatementFilter() {
   return (
     <div className="flex items-end gap-8">
-      <Input size="sm" label="Employer TIN" name="tin" inputMode="numeric" className="min-w-0 flex-1" />
+      <Input size="sm" label="Employer TIN" hideNecessity name="tin" inputMode="numeric" className="min-w-0 flex-1" />
       <Button size="sm" variant="outline">Filter</Button>
     </div>
   );
@@ -209,14 +209,14 @@ export function MemberIdReadOnly({ memberId }: { memberId: string }) {
 import { FieldTextProvider } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 
-const fr = { required: "(obligatoire)", optional: "(facultatif)", errorPrefix: "Erreur :", show: "Afficher", hide: "Masquer", showPassword: "Afficher le mot de passe", hidePassword: "Masquer le mot de passe", passwordShown: "Votre mot de passe est affiché", passwordHidden: "Votre mot de passe est masqué" };
+const fr = { optional: "(Facultatif)", errorPrefix: "Erreur :", show: "Afficher", hide: "Masquer", showPassword: "Afficher le mot de passe", hidePassword: "Masquer le mot de passe", passwordShown: "Votre mot de passe est affiché", passwordHidden: "Votre mot de passe est masqué" };
 
 export function FrenchSignIn() {
   return (
     <FieldTextProvider text={fr}>
       <div lang="fr" className="grid gap-24">
-        <Input label="Numéro de membre" hideNecessity name="memberId" inputMode="numeric" />
-        <Input label="Mot de passe" hideNecessity type="password" name="password" autoComplete="current-password" />
+        <Input label="Numéro de membre" required name="memberId" inputMode="numeric" />
+        <Input label="Mot de passe" required type="password" name="password" autoComplete="current-password" />
       </div>
     </FieldTextProvider>
   );
@@ -263,7 +263,7 @@ export function NationalIdNumber() {
 
 ### An optional email, checked only when filled
 
-"(optional)" comes from leaving `required` off. An empty value is never an error; a value is checked when someone leaves the field.
+"(Optional)" comes from leaving `required` off. An empty value is never an error; a value is checked when someone leaves the field.
 
 ```tsx
 import * as React from "react";
@@ -431,7 +431,7 @@ export function EmailField() {
 }
 ```
 
-Fix: the word, not a symbol, and a message that says what to do.
+Fix: no symbol (a required field has no mark; `required` tells assistive tech), and a message that says what to do.
 
 ```tsx
 import { Input } from "@/components/ui/input";

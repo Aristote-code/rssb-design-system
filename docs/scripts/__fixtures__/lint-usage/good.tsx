@@ -110,6 +110,25 @@ export function PaymentStatus({ paid, statusIcon }: { paid: boolean; statusIcon:
   );
 }
 
+// Standalone icons (a card, a link that is a card, an empty state) are bulk (two-tone) in the brand colour.
+export function BenefitCards() {
+  return (
+    <div className="grid gap-16">
+      <div className="grid gap-12 rounded-lg bg-surface p-24">
+        <Icon name="empty-wallet" variant="bulk" size={24} className="text-icon-brand" />
+        <p className="text-content-bold text-primary">Pension contributions</p>
+      </div>
+      <Link href="/medical" className="flex items-center gap-12 rounded-lg bg-surface p-24 text-primary">
+        <Icon name="health" variant="bulk" size={24} className="text-icon-brand" />
+        Medical scheme
+      </Link>
+      <Button variant="outline" leadingIcon="document-download">
+        Download statement
+      </Button>
+    </div>
+  );
+}
+
 // Parts are checked against their own props; raw inputs that no component replaces are fine.
 export function ContactForm({ token, onDelete }: { token: string; onDelete: () => void }) {
   return (

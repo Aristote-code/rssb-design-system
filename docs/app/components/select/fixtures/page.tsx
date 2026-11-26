@@ -55,7 +55,7 @@ const grouped = (
   </>
 );
 
-const fr = { required: "(obligatoire)", optional: "(facultatif)", errorPrefix: "Erreur :" };
+const fr = { optional: "(Facultatif)", errorPrefix: "Erreur :" };
 
 export default function SelectFixtures() {
   return (
@@ -121,7 +121,7 @@ export default function SelectFixtures() {
           <div lang="fr" className="grid gap-16">
             <Select
               id="fx-long"
-              label="Banque sur laquelle votre pension est versée chaque mois"
+              label="Banque sur laquelle votre pension de vieillesse est versée chaque mois"
               hint="Le compte doit être à votre nom et ouvert dans une banque au Rwanda"
               required
               placeholder="Sélectionnez une banque"

@@ -67,9 +67,9 @@ export function SignInCode({ check, resend }: { check: (code: string) => Promise
 ## Rules
 
 1. **Use OtpInput for every one-time code.** Never a row of separate inputs (it breaks paste, SMS autofill, password managers and screen readers), never a number field (type number drops a leading 0). The phone number the code goes to is an Input of type tel.
-2. **Label what the code is, in words:** "Verification code", "Payment code", "Recovery code". Never "OTP". The label never shows "(required)" or "(optional)". `hideLabel` only when a heading right above already says what the code is; the hint stays visible.
-3. **The hint says where the code went, with its length:** "Enter the 6-digit code we sent to the number ending 4512". Show only the last 4 digits of a number on the account; show a number the person just typed as they typed it. Where the service supports it, give the USSD route in the hint, the code to dial in `text-caption-bold`.
-4. **Give a way out beside the hint** when the code may have gone to the wrong place: `hintAction` with a link, "Change number" (or "Use a recovery code"). It sits after the hint and is not read as part of it.
+2. **Label what the code is, in words:** "Verification code", "Payment code", "Recovery code". Never "OTP". The label never shows "(Optional)". `hideLabel` only when a heading right above already says what the code is; the hint stays visible.
+3. **The hint, under the cells, says where the code went, with its length:** "Enter the 6-digit code we sent to the number ending 4512". Show only the last 4 digits of a number on the account; show a number the person just typed as they typed it. Where the service supports it, give the USSD route in the hint, the code to dial in `text-caption-bold`.
+4. **Give a way out beside the hint** (it stays beside the error while one shows) when the code may have gone to the wrong place: `hintAction` with a link, "Change number" (or "Use a recovery code"). It sits after the hint and is not read as part of it.
 5. **Check as the last character arrives, and keep the Verify button.** Start the check in `onComplete` (it runs once, when the code is typed, pasted or filled in from the SMS). Keep a visible `type="submit"` Button at the field's size for manual entry and after an error; never disable it to wait for a full code: show "Enter all 6 digits of the code" and move focus to the field.
 6. **While checking:** `verifying` on the field (busy read-only cells, "Checking the code" announced) and `loading` on the Button. Never move focus out of the field.
 7. **On a wrong or expired code:** set `error`, keep the characters (one may be wrong), keep focus in the field, and clear the error as soon as the code changes. Say what to do: "The code is not correct. Check the SMS and try again", "The code has expired. Send a new code". Never "Invalid OTP".
@@ -137,7 +137,7 @@ export function PaymentCode({ verifying, error, onConfirm }: { verifying: boolea
 
 ### A wrong code
 
-The digits stay, the error sits above the cells and says what to do.
+The digits stay; the error sits under the cells, in place of the hint, and says what to do.
 
 ```tsx
 import { OtpInput } from "@/components/ui/otp-input";

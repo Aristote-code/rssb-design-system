@@ -3,7 +3,7 @@
   "name": "OtpInput",
   "title": "OTP input",
   "status": "approved",
-  "summary": "The field for a one-time code sent by SMS or got by dialling a USSD code: one real input drawn as one cell per digit, with the label, hint and error above it.",
+  "summary": "The field for a one-time code sent by SMS or got by dialling a USSD code: one real input drawn as one cell per digit, the label above it and the hint or the error under it.",
   "group": "forms",
   "page": "/components/otp-input",
   "keywords": [
@@ -64,7 +64,7 @@
     },
     "error": {
       "trigger": "error prop (a wrong, expired or incomplete code), or invalid.",
-      "behaviour": "Every cell gets a border-error edge, aria-invalid is set, and the message with the status-error icon and a hidden \"Error:\" sits under the hint, above the cells. The characters stay so one can be fixed. An error that arrives while the field has focus is announced."
+      "behaviour": "Every cell gets a border-error edge, aria-invalid is set, and the message with the status-error icon and a hidden \"Error:\" sits under the cells in place of the hint. The characters stay so one can be fixed. An error that arrives while the field has focus is announced."
     },
     "disabled": {
       "trigger": "disabled prop, or a disabled Fieldset (after too many tries).",
@@ -72,10 +72,10 @@
     }
   },
   "slots": {
-    "label": "What the code is, a noun phrase in sentence case: Verification code. Visible above the cells unless hideLabel. Never shows (required) or (optional).",
-    "hint": "Where the code went, under the label: Enter the 6-digit code we sent to the number ending 4512. Read with the field (aria-describedby, after the error).",
+    "label": "What the code is, a noun phrase in sentence case: Verification code. Visible above the cells unless hideLabel. Never shows (Optional).",
+    "hint": "Where the code went, under the cells: Enter the 6-digit code we sent to the number ending 4512. Read with the field (aria-describedby). The error takes its place while there is one.",
     "hintAction": "A link right after the hint that changes where the code goes: Change number. Not part of the description.",
-    "error": "What went wrong and how to fix it, under the hint and above the cells: The code is not correct. Check the SMS and try again.",
+    "error": "What went wrong and how to fix it, under the cells in place of the hint: The code is not correct. Check the SMS and try again.",
     "resend": "Under the cells: an OtpResend, the countdown text and then a tertiary Button Send a new code."
   },
   "inheritedProps": {
@@ -89,7 +89,7 @@
       "description": "Focus the field on load. Only when the code screen opens on its own right after the code was sent; never on a page with other content first."
     },
     "required": {
-      "description": "Native required. The label never shows (required): a code field is always needed."
+      "description": "Native required. The label shows no mark: a code field is always needed."
     },
     "onChange": {
       "description": "Native change event, after the value is cleaned (target.value holds only allowed characters). Prefer onValueChange."
@@ -117,8 +117,8 @@
   "accessibility": [
     "One native input, not one input per cell: paste, SMS autofill (autoComplete one-time-code), password managers and screen readers work. The cells are decorative (aria-hidden); a screen reader hears one field: its label, the error, the hint, and the characters typed.",
     "type text with inputMode numeric (the number keyboard) and pattern [0-9]*, never type number (it drops a leading zero). maxLength is the length; a pasted code with spaces, a dash or words around it is cleaned and fills the cells.",
-    "The label is visible (Verification code, not OTP) and never shows (required) or (optional). hideLabel only when a heading right above already says what the code is; the label is still read.",
-    "Hint and error sit above the cells (label, hint, error, cells), linked with aria-describedby: error first, then hint. A hintAction (Change number) sits beside the hint and is not read as part of it.",
+    "The label is visible (Verification code, not OTP) and never shows (Optional). hideLabel only when a heading right above already says what the code is; the label is still read.",
+    "The hint sits under the cells and the error takes its place (label, cells, message), linked with aria-describedby. A hintAction (Change number) sits beside the message and is not read as part of it.",
     "An error sets aria-invalid and red cell edges, and its message starts with a visually hidden \"Error:\" and the decorative status-error icon. The characters stay so one can be fixed. An error that arrives while focus is in the field (after a check) is announced in a polite status, since a changed description is not read on its own.",
     "Auto-check: onComplete runs when the last character arrives (typed or filled in from the SMS); keep a visible Verify Button for manual entry and after an error. While checking, verifying makes the cells read-only and busy and announces \"Checking the code\"; the Verify Button shows loading. Never move focus out of the field.",
     "Typing fills the cells left to right; Backspace removes the last character; the caret stays at the end (a press on any cell focuses the field there). Select all, then typing or Backspace, replaces the whole code.",
@@ -175,7 +175,7 @@
     "separator": "nothing: 6 is drawn 3 + 3 and 8 is drawn 4 + 4, with no dash",
     "groupSize": "nothing: the grouping follows the length",
     "placeholder": "nothing: the empty cells show where the code goes; say the length in the hint",
-    "hideNecessity": "nothing: OtpInput never shows (required) or (optional)",
+    "hideNecessity": "nothing: OtpInput never shows (Optional)",
     "changeNumber": "hintAction (a link beside the hint)",
     "onResend": "OtpResend in the resend slot: resend={<OtpResend onResend={...} />}",
     "resendTimer": "OtpResend wait",

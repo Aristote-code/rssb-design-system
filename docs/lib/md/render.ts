@@ -306,7 +306,7 @@ const HANDLERS = new Map<unknown, Handler>([
   [
     IconGrid,
     (p: { icons: IconEntry[]; categories: Record<string, string> }) => [
-      `${p.icons.length} icon names, by category. Use one as \`<Icon name="…" />\` (component \`Icon\` from \`@/components/ui/icon\`); every name is also in specs/icon.spec.json.`,
+      `${p.icons.length} icon names, by category. Use one as \`<Icon name="…" />\` (linear, the default, inside controls) or \`<Icon name="…" variant="bulk" />\` (bulk, two-tone: for a standalone icon, in \`text-icon-brand\`); component \`Icon\` from \`@/components/ui/icon\`. Every name is also in specs/icon.spec.json.`,
       Object.entries(p.categories)
         .map(([id, title]) => {
           const names = p.icons.filter((i) => i.category === id).map((i) => codeSpan(i.name));

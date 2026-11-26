@@ -15,12 +15,17 @@
  * is a <label> for it, at least control-md-height tall at every size. Every native attribute
  * passes through to the input (name, value, onChange, aria-*, form ...); the ref is the input.
  *
- * CheckboxGroup is the RSSB Fieldset (field.tsx): legend (the question), hint, the group's error
- * above the options, "(required)" or "(optional)" on the legend only, read by screen readers there
- * (necessityFor="group": no checkbox in a group carries required). It owns the checked values
- * (value / defaultValue / onValueChange) and gives every option its name and size. One option may
- * be exclusive ("None of these"): shown last after the word "or" (FieldText.or, translated with
- * FieldTextProvider), checking it clears the others and checking another clears it.
+ * CheckboxGroup is the RSSB Fieldset (field.tsx) with a label-style legend (the question),
+ * "(Optional)" on the legend only, the options, then the hint or the group's error under them. A
+ * required group shows no mark; its legend ends with a visually hidden "(Required)" (FieldText.required),
+ * because no checkbox in it can carry required. It owns the checked values (value / defaultValue /
+ * onValueChange) and gives every option its name and size. One option may be exclusive ("None of
+ * these"): the last option, drawn like the others; ticking it clears the others and ticking another
+ * clears it.
+ *
+ * Anatomy (Untitled UI's checkbox, measured): box, then the label 8 (sm) or 12 (md) to its side, the
+ * description under the label (0 at sm, 2 at md) in caption-regular text-muted. Each row is at least
+ * 40 tall, so options sit 16 apart at md.
  *
  * Needs: field.tsx, icon.tsx and icon-data.ts beside this file, the RSSB tokens (tokens.css) and
  * Tailwind preset (rssb-preset.cjs), Tailwind CSS 3.4+ and the cn helper. Every class is an RSSB
@@ -54,7 +59,8 @@ export type CheckboxGroupOrientation = "vertical" | "horizontal";
  *                light edge as no edge; checkbox.test.mjs checks both themes in the browser
  *   error        the edge of a box in error (its own error, or its group's), at rest and on hover
  *   label        the label text
- *   description  the description text
+ *   description  the description text, text-muted in every state: on a disabled checkbox it says why,
+ *                so it does not fade (as the hint under a disabled field)
  */
 const colours = {
   unchecked: {
@@ -90,8 +96,7 @@ const colours = {
   },
   description: {
     bg: null,
-    fg: "text-secondary",
-    fgDisabled: "text-neutral-disabled",
+    fg: "text-muted",
   },
 };
 
@@ -112,20 +117,20 @@ const classes = {
     checkedDisabled: "bg-primary-disabled border-selection-on-disabled text-on-primary-disabled",
   },
   label: { enabled: "text-primary", disabled: "text-neutral-disabled" },
-  description: { enabled: "text-secondary", disabled: "text-neutral-disabled" },
+  description: { enabled: "text-muted", disabled: "text-muted" },
 };
 
 /* Per size: the box (selection-*-size), the tick (the box minus space-2 on each side), the
    indeterminate bar (the box minus space-4 on each side), the label style, the gap between the box
-   and the label, and the "or" line before an exclusive option (the label's size, regular weight). */
-const sizes: Record<CheckboxSize, { box: string; tick: string; bar: string; label: string; gap: string; or: string }> = {
+   and the label, and the space between the label and the description (Untitled UI: 0 at sm, 2 at md). */
+const sizes: Record<CheckboxSize, { box: string; tick: string; bar: string; label: string; gap: string; stack: string }> = {
   sm: {
     box: "size-selection-sm-size",
     tick: "size-[calc(var(--rssb-selection-sm-size)_-_2*var(--rssb-space-2))]",
     bar: "w-[calc(var(--rssb-selection-sm-size)_-_2*var(--rssb-space-4))]",
     label: "text-caption-medium",
     gap: "gap-8",
-    or: "text-caption-regular",
+    stack: "",
   },
   md: {
     box: "size-selection-md-size",
@@ -133,7 +138,7 @@ const sizes: Record<CheckboxSize, { box: string; tick: string; bar: string; labe
     bar: "w-[calc(var(--rssb-selection-md-size)_-_2*var(--rssb-space-4))]",
     label: "text-content-accent",
     gap: "gap-12",
-    or: "text-content-regular",
+    stack: "gap-2",
   },
 };
 
@@ -197,7 +202,7 @@ export type CheckboxProps = Omit<
 > & {
   /** What ticking it means, in sentence case: a statement the person agrees with ("I confirm that the information I have given is correct") or an option name ("Old-age pension"). No full stop. Leave it out only for a row checkbox in a table, and name it with aria-label ("Select Uwase Aline"). */
   label?: React.ReactNode;
-  /** One line under the label that explains the option ("Paid each month from the age of 60"). caption-regular text-secondary; linked with aria-describedby. */
+  /** One line under the label that explains the option ("Paid each month from the age of 60"). caption-regular text-muted; linked with aria-describedby. */
   description?: React.ReactNode;
   /** sm (16 box, caption-medium label) or md (20 box, content-accent label, the default). Inside a CheckboxGroup the group's size applies. The row is at least 40 tall at both. */
   size?: CheckboxSize;
@@ -209,15 +214,15 @@ export type CheckboxProps = Omit<
   onCheckedChange?: (checked: boolean) => void;
   /** The value sent with name when ticked (default "on"). Required inside a CheckboxGroup: it is what the group's value holds. */
   value?: string;
-  /** A single checkbox's error, shown above the row: what to do ("Confirm that the information is correct to continue"). Sets aria-invalid and border-error. In a group, put the error on the CheckboxGroup. */
+  /** A single checkbox's error, shown under the row: what to do ("Confirm that the information is correct to continue"). Sets aria-invalid and border-error. In a group, put the error on the CheckboxGroup. */
   error?: React.ReactNode;
   /** Error look and aria-invalid without a message of its own. Defaults to the CheckboxGroup's error state; set false on an option that is fine. */
   invalid?: boolean;
-  /** A single checkbox that must be ticked to continue (a declaration): shows "(required)" after the label and sets required and aria-required. In a group, set required on the CheckboxGroup. */
+  /** A single checkbox that must be ticked to continue (a declaration): sets required and aria-required, with no mark on the label. In a group, set required on the CheckboxGroup. */
   required?: boolean;
   /** Unavailable: faded, not focusable, not sent, ignores presses. Say why in the description. */
   disabled?: boolean;
-  /** In a CheckboxGroup: the "None of these" answer. Shown last, after the word "or"; ticking it clears the other options, and ticking another option clears it. */
+  /** In a CheckboxGroup: the "None of these" answer. Put it last; it looks like the other options. Ticking it clears the other options, and ticking another option clears it. */
   exclusive?: boolean;
 };
 
@@ -247,7 +252,6 @@ export const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(functi
 ) {
   const group = React.useContext(CheckboxGroupContext);
   const fieldset = useFieldset();
-  const text = useFieldText();
   const autoId = React.useId();
   const id = idProp ?? `checkbox-${autoId.replace(/:/g, "")}`;
   const labelId = `${id}-label`;
@@ -333,21 +337,11 @@ export const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(functi
   const row = hasLabel ? (
     <label htmlFor={id} data-part="row" data-disabled={isDisabled ? "" : undefined} className={cn(base, s.gap)}>
       {control}
-      <span className="flex min-w-0 flex-col">
+      <span className={cn("flex min-w-0 flex-col", s.stack)}>
         <span data-part="label-text" className={cn("break-words", s.label, classes.label[tone])}>
           <span id={labelId} data-part="label">
             {label}
           </span>
-          {/* A single required checkbox (a declaration). Hidden from screen readers: required and
-              aria-required already say it. Groups carry the word on the legend. */}
-          {!group && required ? (
-            <>
-              {" "}
-              <span aria-hidden="true" className="text-caption-medium text-muted">
-                {text.required}
-              </span>
-            </>
-          ) : null}
         </span>
         {hasDescription ? (
           <span id={descriptionId} data-part="description" className={cn("break-words text-caption-regular", classes.description[tone])}>
@@ -373,13 +367,8 @@ export const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(functi
       className={cn("min-w-0", hasError && "flex flex-col gap-8", !hasLabel && "inline-flex", className)}
       style={style}
     >
-      {exclusive && group ? (
-        <p data-part="or" className={cn("m-0 font-sans", s.or, classes.description[tone])}>
-          {text.or}
-        </p>
-      ) : null}
-      {hasError ? <FieldError id={errorId}>{error}</FieldError> : null}
       {row}
+      {hasError ? <FieldError id={errorId}>{error}</FieldError> : null}
     </div>
   );
 });
@@ -389,13 +378,13 @@ export const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(functi
 export type CheckboxGroupProps = Omit<React.FieldsetHTMLAttributes<HTMLFieldSetElement>, "children" | "defaultValue" | "defaultChecked" | "onChange" | "name" | "disabled"> & {
   /** The question, in sentence case, ending with "?" when it is one ("Which benefits are you applying for?"). Pass a heading element when it heads the page or a section. */
   legend: React.ReactNode;
-  /** One sentence under the legend: usually "Select all that apply". */
+  /** One short sentence under the options (the error takes its place while there is one). */
   hint?: React.ReactNode;
-  /** The group's error, under the hint and above the options ("Select at least one benefit"). Every unticked box draws border-error and every option gets aria-invalid. */
+  /** The group's error, under the options in place of the hint ("Select at least one benefit"). Every unticked box draws border-error and every option gets aria-invalid. */
   error?: React.ReactNode;
-  /** At least one option must be ticked: "(required)" on the legend. Without it the legend says "(optional)". The form checks it on submit; no option carries native required. */
+  /** At least one option must be ticked: no visible mark (screen readers hear "(Required)" after the legend). Without it the legend ends with "(Optional)". The form checks it on submit; no option carries native required. */
   required?: boolean;
-  /** Hides "(required)" / "(optional)" on the legend. */
+  /** Hides "(Optional)" on the legend. */
   hideNecessity?: boolean;
   /** Disables every option (native fieldset disabled). Say why in the hint. */
   disabled?: boolean;
@@ -461,20 +450,29 @@ export const CheckboxGroup = React.forwardRef<HTMLFieldSetElement, CheckboxGroup
   );
 
   const context = React.useMemo<CheckboxGroupState>(() => ({ name, size, value, setChecked, registerExclusive }), [name, size, value, setChecked, registerExclusive]);
+  const text = useFieldText();
 
   return (
     <CheckboxGroupContext.Provider value={context}>
       <Fieldset
         ref={ref}
         {...props}
-        legend={legend}
+        legend={
+          required ? (
+            <>
+              {legend}
+              {/* No checkbox in a group carries required (any one ticked answers it), so the legend says it. */}
+              <span className="sr-only"> {text.required}</span>
+            </>
+          ) : (
+            legend
+          )
+        }
+        legendStyle="label"
         hint={hint}
         error={error}
         required={required}
         hideNecessity={hideNecessity}
-        // No checkbox in a group carries required (one ticked box is enough), so the legend's
-        // "(required)" is the one place screen readers hear it.
-        necessityFor="group"
         disabled={disabled}
         data-rssb-group="checkbox"
         data-orientation={orientation}

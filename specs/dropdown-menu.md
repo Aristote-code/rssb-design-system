@@ -51,7 +51,7 @@ There is no DropdownMenuShortcut (use `trailingText`), no sub-menu part and no `
 1. **Actions only.** A menu runs an action the moment it is chosen. Picking a value a form submits is a Select; the main sections of a product are the SideNav. An item that goes to another page (View claim, Profile and settings) renders a link with `asChild`.
 2. **The trigger is an RSSB Button** inside DropdownMenuTrigger: any variant and size (`sm` in tables and toolbars). An icon-only trigger uses `<Icon name="more" />` and an `aria-label` that names the object: "More actions for claim CLM-0142", never "More".
 3. **Red only for deleting.** `variant="destructive"` only for an action that deletes or removes data. One per menu, last, after a DropdownMenuSeparator, naming the thing ("Delete claim", "Remove Keza"), and its `onSelect` opens a confirmation (alertdialog) that repeats the words. Sign out, Cancel, Close, Archive and Hide lose nothing: they are default items. Sign out goes last in the account menu, after a separator.
-4. **Icons on every item or none.** Mixed icons push labels out of line. Use `leadingIcon` with an RSSB icon name; the item draws it at 20.
+4. **Icons on every item or none.** Mixed icons push labels out of line. Use `leadingIcon` with an RSSB icon name; the item draws it at 16, linear, 8 before the label. Checkbox and radio items keep a 16 tick slot before the label, so in a menu that has them, give the other items icons too.
 5. **`onSelect`, not onClick.** It runs on click, Enter and Space; the menu then closes and focus returns to the trigger. Call event.preventDefault() in it only to keep the menu open.
 6. **Labels:** a verb and the thing, sentence case, no full stop, from the translation files. They wrap; never truncate or fix the width. A `description` explains a choice that is not obvious; `trailingText` is a few characters at the end (PDF, a shortcut with `aria-keyshortcuts`).
 7. **Placement:** `align="end"` for a trigger at the right edge (table rows, cards, the account menu); the default start under a left-aligned button. The menu flips above the trigger and scrolls past eight items by itself: never position it by hand.
@@ -123,7 +123,7 @@ export function AccountMenu({ language, onLanguage, onSignOut }: { language: str
         <Button variant="ghost" trailingIcon="chevron-down">Uwase Mutoni</Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
-        <DropdownMenuItem asChild>
+        <DropdownMenuItem leadingIcon="profile-circle" asChild>
           <Link href="/profile">Profile and settings</Link>
         </DropdownMenuItem>
         <DropdownMenuSeparator />
@@ -134,7 +134,7 @@ export function AccountMenu({ language, onLanguage, onSignOut }: { language: str
           <DropdownMenuRadioItem value="fr" lang="fr">Français</DropdownMenuRadioItem>
         </DropdownMenuRadioGroup>
         <DropdownMenuSeparator />
-        <DropdownMenuItem onSelect={onSignOut}>Sign out</DropdownMenuItem>
+        <DropdownMenuItem leadingIcon="logout" onSelect={onSignOut}>Sign out</DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   );
@@ -410,6 +410,41 @@ export function StatementMenu() {
 ```
 
 Fix: give every item an icon (`leadingIcon="export"` on Share statement) or remove them all. The component warns in development.
+
+### Radio items beside items with no icon
+
+```tsx bad
+import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+
+export function SortMenu({ sort, onSort, onExport }: { sort: string; onSort: (v: string) => void; onExport: () => void }) {
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger>
+        <Button variant="outline" size="sm">Claims</Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent>
+        <DropdownMenuRadioGroup value={sort} onValueChange={onSort}>
+          <DropdownMenuRadioItem value="newest">Newest first</DropdownMenuRadioItem>
+          <DropdownMenuRadioItem value="oldest">Oldest first</DropdownMenuRadioItem>
+        </DropdownMenuRadioGroup>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem onSelect={onExport}>Export claims</DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
+```
+
+Fix: radio and checkbox items keep a 16 tick slot before the label, so "Export claims" sits 24 to the left of the sorted labels. Give it an icon (`leadingIcon="export"`), or move it out of the menu. The component warns in development.
 
 ### A menu as the product's navigation
 

@@ -127,7 +127,7 @@ export default function SearchFieldPage() {
       id: "error",
       title: "Error",
       notes: [
-        "Rare: only for a rule the search needs, such as a minimum length. The message sits above the box with the status-error icon, the edge turns border-error, and what was typed stays. No results is not an error: say it with the results (see No results).",
+        "Rare: only for a rule the search needs, such as a minimum length. The message sits under the box with the status-error icon, the edge turns border-error, and what was typed stays. No results is not an error: say it with the results (see No results).",
       ],
       a11y: 'The input gets aria-invalid, and aria-describedby names the error, read after a hidden "Error:" when the box gets focus.',
       code: source("with-error"),
@@ -137,7 +137,7 @@ export default function SearchFieldPage() {
       id: "hint",
       title: "With a hint",
       notes: [
-        "A hint above the box says what matches when the placeholder cannot say it all. It stays visible while people type; the placeholder does not. Most searches need none.",
+        "A hint under the box says what matches when the placeholder cannot say it all. It stays visible while people type; the placeholder does not. Most searches need none.",
       ],
       a11y: "aria-describedby names the hint, so it is read with the hidden label when the box gets focus.",
       code: source("hint"),
@@ -195,7 +195,7 @@ export default function SearchFieldPage() {
       id: "visible-label",
       title: "Visible label",
       notes: [
-        "hideLabel={false} shows the label above the box, for a search whose purpose the page around it does not already make clear. Still no \"(required)\" or \"(optional)\": a search is never a question to answer.",
+        "hideLabel={false} shows the label above the box, for a search whose purpose the page around it does not already make clear. Still no \"(Optional)\": a search is never a question to answer.",
       ],
       code: source("visible-label"),
       render: half("visible-label", <SearchMemberRegister />),

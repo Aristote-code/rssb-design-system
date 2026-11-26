@@ -5,8 +5,7 @@ import { Textarea } from "@/registry/ui/textarea";
 
 /* One FieldTextProvider: the field's words and the count's words (functions of the count). */
 const fr: Partial<FieldText> = {
-  required: "(obligatoire)",
-  optional: "(facultatif)",
+  optional: "(Facultatif)",
   errorPrefix: "Erreur :",
   charactersRemaining: (n) => `Il vous reste ${n} ${n <= 1 ? "caractère" : "caractères"}`,
   charactersTooMany: (n) => `Vous avez ${n} ${n <= 1 ? "caractère" : "caractères"} en trop`,

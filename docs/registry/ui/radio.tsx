@@ -8,10 +8,11 @@
  * people compare. Eight or more scannable options: a Select. Several answers: checkboxes. A
  * setting that applies at once: a Switch.
  *
- *   RadioGroup   the question: an RSSB Fieldset (legend, hint, error, "(required)" / "(optional)"
+ *   RadioGroup   the question: an RSSB Fieldset (a label-style legend, hint or error, "(Optional)"
  *                on the legend) with role="radiogroup", holding the options; owns the value
- *   Radio        one option: a native <input type="radio"> drawn as the circle, its label and an
- *                optional description; the whole row is one target, at least 40 tall
+ *   Radio        one option: a native <input type="radio"> drawn as the circle, its label (8 to its
+ *                side at sm, 12 at md) and an optional description under it in caption-regular
+ *                text-muted; the whole row is one target, at least 40 tall, so options sit 16 apart at md
  *
  * Built on native radios with one shared name (WAI-ARIA APG Radio Group semantics with no script):
  * one Tab stop (the chosen option, else the first), arrow keys move and select, wrapping and
@@ -48,7 +49,8 @@ export type RadioOrientation = "vertical" | "horizontal";
  *                   alone is under 3:1 against the dark surfaces; border-selection-on-disabled when
  *                   disabled (transparent in light, hueless disabled-grey in dark)
  *   label           the option label
- *   description     the option description
+ *   description     the option description, text-muted in every state: on a disabled option it says
+ *                   why, so it does not fade (as the hint under a disabled field)
  */
 const colours = {
   unchecked: {
@@ -84,8 +86,7 @@ const colours = {
   },
   description: {
     bg: null,
-    fg: "text-secondary",
-    fgDisabled: "text-neutral-disabled",
+    fg: "text-muted",
   },
 };
 
@@ -106,15 +107,16 @@ const classes = {
   },
   dot: { enabled: "text-on-primary", disabled: "text-on-primary-disabled" },
   label: { enabled: "text-primary", disabled: "text-neutral-disabled" },
-  description: { enabled: "text-secondary", disabled: "text-neutral-disabled" },
+  description: { enabled: "text-muted", disabled: "text-muted" },
 };
 
-/* Per size: the circle (selection-*-size), the label style and the gap between the circle and the
-   words. The circle sits space-2 below the top of the first line (a 20 circle in a 24 line, a 16
-   circle in a 20 line). */
+/* Per size: the circle (selection-*-size), the label style, the gap between the circle and the
+   words, and the space between the label and the description (Untitled UI's radio, measured: 0 at
+   sm, 2 at md). The circle sits space-2 below the top of the first line (a 20 circle in a 24 line, a
+   16 circle in a 20 line). */
 const sizes = {
-  sm: { circle: "size-selection-sm-size", label: "text-caption-medium", gap: "gap-8" },
-  md: { circle: "size-selection-md-size", label: "text-content-accent", gap: "gap-12" },
+  sm: { circle: "size-selection-sm-size", label: "text-caption-medium", gap: "gap-8", stack: "" },
+  md: { circle: "size-selection-md-size", label: "text-content-accent", gap: "gap-12", stack: "gap-2" },
 };
 
 /* The follow-up area under a chosen option: a border-default line under the centre of the circle,
@@ -166,13 +168,13 @@ export type RadioGroupProps = Omit<
 > & {
   /** The question, in sentence case, ending with a question mark when it is one: "How do you want to receive your pension?". Pass a heading element when the question is the page heading. */
   legend: React.ReactNode;
-  /** One sentence under the legend that helps answer: "You can change this later in your profile". */
+  /** One short sentence under the options that helps answer: "You can change this later in your profile". The error takes its place while there is one. */
   hint?: React.ReactNode;
-  /** The group's error, under the hint and above the options: "Select how you want to receive your pension". The empty circles draw border-error and every radio gets aria-invalid. */
+  /** The group's error, under the options in place of the hint: "Select how you want to receive your pension". The empty circles draw border-error and every radio gets aria-invalid. */
   error?: React.ReactNode;
-  /** Shows "(required)" on the legend and makes the browser require an answer; otherwise the legend says "(optional)". */
+  /** Makes the browser require an answer (every radio carries required); the legend shows no mark. Without it the legend ends with "(Optional)". */
   required?: boolean;
-  /** Hides "(required)" / "(optional)" on the legend. Sign-in forms only. */
+  /** Hides "(Optional)" on the legend: a filter in a toolbar. */
   hideNecessity?: boolean;
   /** Disables every option (a native disabled fieldset) and draws them faded. Say why in the hint. */
   disabled?: boolean;
@@ -195,8 +197,8 @@ export type RadioGroupProps = Omit<
 };
 
 /**
- * The question and its options: an RSSB Fieldset (legend, hint, error; "(required)" or
- * "(optional)" on the legend only) with role="radiogroup", the options under it. Holds the
+ * The question and its options: an RSSB Fieldset (legend, "(Optional)" on the legend only, the hint
+ * or the error under the options) with role="radiogroup". Holds the
  * chosen value (controlled with value + onValueChange, or uncontrolled with defaultValue).
  */
 export const RadioGroup = React.forwardRef<HTMLFieldSetElement, RadioGroupProps>(function RadioGroup(
@@ -253,13 +255,11 @@ export const RadioGroup = React.forwardRef<HTMLFieldSetElement, RadioGroupProps>
         role="radiogroup"
         aria-invalid={invalid || undefined}
         legend={legend}
+        legendStyle="label"
         hint={hint}
         error={error}
         required={required}
         hideNecessity={hideNecessity}
-        // Every radio carries required, so screen readers hear it on the radio and the legend's
-        // "(required)" stays hidden from them: said once.
-        necessityFor="controls"
         disabled={groupDisabled}
         data-size={size}
         data-orientation={horizontal ? "horizontal" : "vertical"}
@@ -283,11 +283,11 @@ export type RadioProps = Omit<
   value: string;
   /** The answer, in sentence case, short enough to scan: "Mobile money". From the translation files; wraps, never truncated. */
   label: React.ReactNode;
-  /** Optional line under the label that tells options apart: "Paid on the 25th to an account in your name". caption-regular, text-secondary; linked with aria-describedby. */
+  /** Optional line under the label that tells options apart: "Paid on the 25th to an account in your name". caption-regular, text-muted; linked with aria-describedby. */
   description?: React.ReactNode;
   /** This option cannot be chosen now. Say why in its description or the group hint. */
   disabled?: boolean;
-  /** One follow-up question shown under this option while it is chosen, such as the mobile money number. Hidden (and not sent) while another option is chosen; what was typed is kept. Keeps the group stacked. Its field is its own question (FieldsetReset): it shows its own "(required)" or "(optional)" and error, never the group's. */
+  /** One follow-up question shown under this option while it is chosen, such as the mobile money number. Hidden (and not sent) while another option is chosen; what was typed is kept. Keeps the group stacked. Its field is its own question (FieldsetReset): it shows its own "(Optional)" when optional and its own error, never the group's. */
   reveal?: React.ReactNode;
 };
 
@@ -355,7 +355,7 @@ export const Radio = React.forwardRef<HTMLInputElement, RadioProps>(function Rad
           />
           {checked ? <span aria-hidden="true" data-part="dot" className={cn(dot, classes.dot[text])} /> : null}
         </span>
-        <span className="flex min-w-0 flex-col gap-4">
+        <span className={cn("flex min-w-0 flex-col", s.stack)}>
           <span id={labelId} data-part="label" className={cn(s.label, "break-words", classes.label[text])}>
             {label}
           </span>
@@ -377,7 +377,7 @@ export const Radio = React.forwardRef<HTMLInputElement, RadioProps>(function Rad
           data-part="reveal"
           className={cn("m-0 min-w-0 border-0 border-s border-solid border-default pb-8 pe-0 pt-4", revealIndent[group.size])}
         >
-          {/* The follow-up is its own question: its field shows its own "(required)" or "(optional)"
+          {/* The follow-up is its own question: its field shows its own "(Optional)" (when optional)
               and its own error, and does not turn red with the group's error. */}
           <div className="pb-8">
             <FieldsetReset disabled={disabled}>{reveal}</FieldsetReset>

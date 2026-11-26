@@ -102,7 +102,7 @@ export function RadioCases() {
         </div>
         <Controlled />
         <FormCase />
-        {/* A follow-up is its own question (FieldsetReset): its field keeps its own necessity word
+        {/* A follow-up is its own question (FieldsetReset): its field keeps its own "(Optional)"
             and does not take the group's error; a disabled group still fades it. */}
         <div data-case="reveal-reset">
           <RadioGroup legend="Where should we send your refund?" name="fx-reveal-reset" required defaultValue="momo" error="Select where we should send your refund">
@@ -142,7 +142,7 @@ export function RadioCases() {
 
       <section aria-label="Long labels" className="grid gap-24">
         <div data-case="long-fr">
-          <FieldTextProvider text={{ required: "(obligatoire)", optional: "(facultatif)", errorPrefix: "Erreur :" }}>
+          <FieldTextProvider text={{ optional: "(Facultatif)", errorPrefix: "Erreur :" }}>
             <div lang="fr">
               <RadioGroup
                 legend="Comment souhaitez-vous recevoir votre pension de vieillesse chaque mois ?"

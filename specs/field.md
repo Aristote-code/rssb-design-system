@@ -1,6 +1,6 @@
 # Field: rules for agents
 
-`docs/registry/ui/field.tsx` holds the parts every RSSB form control shares: the label with "(required)" or "(optional)", the hint, the error, the field box and the field's own action, and Fieldset, which groups several controls under one question. Facts about the Field props are in [field.spec.json](field.spec.json). Copy `docs/registry/ui/field.tsx` to `components/ui/field.tsx` unchanged, beside the controls that import it (Input), then group a question's fields:
+`docs/registry/ui/field.tsx` holds the parts every RSSB form control shares: the label (with "(Optional)" on an optional field), the hint, the error, the field box and the field's own action, and Fieldset, which groups several controls under one question. Facts about the Field props are in [field.spec.json](field.spec.json). Copy `docs/registry/ui/field.tsx` to `components/ui/field.tsx` unchanged, beside the controls that import it (Input), then group a question's fields:
 
 ```tsx
 import { Fieldset } from "@/components/ui/field";
@@ -23,12 +23,12 @@ export function DateOfBirth() {
 
 | Part | For | What it does |
 |---|---|---|
-| Fieldset | product screens | Native fieldset and legend: legend (the question), hint, error, required, hideNecessity, necessityFor, disabled. The hint and error sit under the legend and are linked to the fieldset with aria-describedby, error first. The controls inside hide their own "(required)" / "(optional)", draw the group's error unless they set `invalid` to false, and are disabled with it. `necessityFor`: `"controls"` (default) when every control inside carries `required`, so the legend's "(required)" is hidden from screen readers; `"group"` when none can (a group of checkboxes), so the legend's "(required)" is read. |
-| FieldsetReset | building controls | Ends the Fieldset around it: a follow-up question inside a group's option (the follow-up under a Radio option) shows its own "(required)" / "(optional)" and error, and does not turn red with the group's error. Disabled still carries through. |
-| FieldTextProvider | product screens | The words of every RSSB form control, from the translation files: required, optional, errorPrefix, show, hide, showPassword, hidePassword, passwordShown, passwordHidden (field parts and Input), or (CheckboxGroup), clearSearch (SearchField), errorSummaryTitle (ErrorSummary), charactersRemaining(n) and charactersTooMany(n) (Textarea), verifying, resendWait, resendInOneMinute, resendInThirtySeconds, resendReady, resendAction, resendSent (OtpInput). One provider per language; words it leaves out stay English (defaultFieldText). The count words are functions: set them from a client component. |
-| Field | building controls | Label, hint and error around one control (props in field.spec.json), with the ids wired. |
-| useFieldControl() | building controls | Inside a Field: id, labelId, describedBy (error id, then hint id), invalid, required, disabled, readOnly. Null outside a Field. |
-| useFieldset() | building controls | Inside a Fieldset: invalid, disabled and grouped (the legend carries the necessity word), for group controls (checkboxes, radios). Null outside a Fieldset and under a FieldsetReset. |
+| Fieldset | product screens | Native fieldset and legend: legend (the question), hint, error, required, hideNecessity, disabled, legendStyle. The legend is `caption-bold` `text-primary`, one step stronger than the `caption-medium` `text-secondary` labels of the fields under it, and the fields start 16 under it; `legendStyle="label"` (set by CheckboxGroup and RadioGroup, never needed in product code) draws it as a field label over a set of options, 8 above them. The hint, or the error in its place, sits 8 under the controls and is linked to the fieldset with aria-describedby. The controls inside never show "(Optional)", draw the group's error unless they set `invalid` to false, and are disabled with it. |
+| FieldsetReset | building controls | Ends the Fieldset around it: a follow-up question inside a group's option (the follow-up under a Radio option) shows its own "(Optional)" and error, and does not turn red with the group's error. Disabled still carries through. |
+| FieldTextProvider | product screens | The words of every RSSB form control, from the translation files: optional, errorPrefix, show, hide, showPassword, hidePassword, passwordShown, passwordHidden (field parts and Input), or (CheckboxGroup), clearSearch (SearchField), errorSummaryTitle (ErrorSummary), characterCount(n, limit), charactersRemaining(n) and charactersTooMany(n) (Textarea), verifying, resendWait, resendInOneMinute, resendInThirtySeconds, resendReady, resendAction, resendSent (OtpInput). One provider per language; words it leaves out stay English (defaultFieldText). The count and its words are functions: set them from a client component. |
+| Field | building controls | The label above one control, the hint or the error under it (props in field.spec.json), with the ids wired. |
+| useFieldControl() | building controls | Inside a Field: id, labelId, describedBy (the id of the message that shows: the error, else the hint), invalid, required, disabled, readOnly. Null outside a Field. |
+| useFieldset() | building controls | Inside a Fieldset: invalid, disabled and grouped (the legend carries "(Optional)"), for group controls (checkboxes, radios). Null outside a Fieldset and under a FieldsetReset. |
 | FieldLabel, FieldHint, FieldError | building controls | The three message parts on their own, for a control that lays them out differently. FieldError draws the status-error icon and the hidden "Error:" prefix. |
 | FieldBox, fieldBoxClasses(), fieldControlClasses() | building controls | The field box: sm 36, md 40, lg 48 (control height tokens), bg-surface, 1px `border-strong`, `radius-md`; hover and focus `border-primary`, the focus ring, error `border-error`, disabled `bg-subtle` with `border-strong-disabled`, read-only no fill with `border-default`. The native control is its direct child with fieldControlClasses(). Client components only. |
 | FieldAction | building controls | The one action a field owns: a button as tall as the box inside its border, text in `text-link` (password Show / Hide) or an icon in `text-icon-strong` with an aria-label (SearchField clear). |
@@ -36,15 +36,15 @@ export function DateOfBirth() {
 ## Rules
 
 1. **Product code uses the controls and Fieldset.** Field, FieldBox and FieldAction exist so RSSB controls share one label, hint, error and box. Never wrap a raw input, select or textarea in them to stand in for a control the system does not have: report the gap (AGENTS.md).
-2. **One Fieldset per question** whose answer takes several controls: a date in three parts, an address, a bank account, a group of checkboxes or radios. A single control does not need one: it has its own label. Never nest Fieldsets or use one to draw a box around a form.
-3. **The legend is the question,** in sentence case; end it with a question mark when it is a question. It carries "(required)" or "(optional)"; the controls inside do not repeat it. When a page asks only that question, pass a heading element as the legend.
-4. **The group's error goes on the Fieldset,** under its hint and above the controls, and says what to fix ("Date of birth must include a year"). Set `invalid` to false on the parts that are fine, so only the wrong part is red.
-5. **Order is label, hint, error, control,** in every part: hint 4 under the label, error 4 under the hint, control 8 under the last line. Nothing goes under a control except a Textarea count.
-6. **Mark both, in words:** "(required)" (hidden from screen readers, as required and aria-required already say it) or "(optional)" (read). `hideNecessity` only on a sign-in form. Screen readers hear "required" once: on a Fieldset whose controls cannot carry `required` (CheckboxGroup), `necessityFor="group"` keeps the legend's "(required)" readable instead.
-7. **Errors are not live regions.** The message is read with its control, first in aria-describedby, when the control gets focus; on submit the form moves focus to the error summary or the first field in error.
+2. **One Fieldset per question** whose answer takes several fields: a date in three parts, an address, a bank account. A set of checkboxes or radios is a `CheckboxGroup` or `RadioGroup`, which are Fieldsets with a label-style legend. A single control does not need one: it has its own label. Never nest Fieldsets or use one to draw a box around a form.
+3. **The legend is the question,** in sentence case; end it with a question mark when it is a question. An optional group's legend ends with "(Optional)"; the controls inside never show it. When a page asks only that question, pass a heading element as the legend.
+4. **The group's error goes on the Fieldset,** under the controls in place of the hint, and says what to fix ("Date of birth must include a year"). Set `invalid` to false on the parts that are fine, so only the wrong part is red.
+5. **Order is label, control, then one message:** the control 4 under the label, the hint 4 under the control; an error takes the hint's place, in `text-error` with the status-error icon, while the control draws `border-error`. A Textarea count sits at the end of that line. In a Fieldset the fields sit 16 under the legend (a set of options 8, plus each row's own 8) and the message 8 under the controls.
+6. **Mark only optional fields:** "(Optional)" after the label, lighter (`caption-regular`, `text-muted`), read as part of the label. A required field has no mark: `required` sets required and aria-required on the control for assistive tech. Never an asterisk. `hideNecessity` hides "(Optional)" only where it is noise: a filter in a toolbar.
+7. **Errors are not live regions.** The message is read with its control (aria-describedby names the error while it shows, else the hint) when the control gets focus; on submit the form moves focus to the error summary or the first field in error.
 8. **Lay controls out inside the Fieldset with your own grid** (`grid gap-24 sm:grid-cols-2`); the Fieldset adds no columns.
-9. **Words come from the translation files.** Wrap the app or the form in one FieldTextProvider per language: it translates every form control (the necessity words, "Error:", Show / Hide, "or", Clear search, the Textarea count, the OtpInput words, the ErrorSummary heading). Labels, legends, hints and errors are your own strings. Never fix the width of text: labels wrap.
-10. **Building a control:** render Field with the label, hint and error; inside it, read useFieldControl() and put its id, describedBy, invalid, required, disabled and readOnly on the native element; text controls sit in a FieldBox with fieldControlClasses() on that element, and an action in FieldAction. Keep the colour table pattern so check:contrast covers the control's own parts.
+9. **Words come from the translation files.** Wrap the app or the form in one FieldTextProvider per language: it translates every form control ("(Optional)", "Error:", Show / Hide, the hidden "(Required)" of a CheckboxGroup, Clear search, the Textarea count, the OtpInput words, the ErrorSummary heading). Labels, legends, hints and errors are your own strings. Never fix the width of text: labels wrap.
+10. **Building a control:** render Field with the label, hint and error (it lays them out: label, control, message); inside it, read useFieldControl() and put its id, describedBy, invalid, required, disabled and readOnly on the native element; text controls sit in a FieldBox with fieldControlClasses() on that element, and an action in FieldAction. Keep the colour table pattern so check:contrast covers the control's own parts.
 
 ## Good examples
 
@@ -90,7 +90,7 @@ export function HomeAddress() {
 
 ### One question on the page
 
-The legend is the page heading; the field inside needs no second word.
+The legend is the page heading. Both are required, so neither shows a mark.
 
 ```tsx
 import { Fieldset } from "@/components/ui/field";
@@ -98,8 +98,8 @@ import { Input } from "@/components/ui/input";
 
 export function PhoneNumberPage() {
   return (
-    <Fieldset legend={<h1 className="text-heading-3 text-primary">What is your phone number?</h1>} hint="We send a code to this number to confirm it is yours" hideNecessity>
-      <Input label="Phone number" hideNecessity type="tel" name="phone" autoComplete="tel" />
+    <Fieldset legend={<h1 className="text-heading-3 text-primary">What is your phone number?</h1>} hint="We send a code to this number to confirm it is yours" required>
+      <Input label="Phone number" required type="tel" name="phone" autoComplete="tel" />
     </Fieldset>
   );
 }
@@ -136,7 +136,7 @@ export function FormWords({ words, children }: { words: Partial<FieldText>; chil
 
 ### Required and optional answers in one form
 
-Every label says which: `required` writes "(required)"; without it the label says "(optional)". Only a sign-in form hides the word.
+Only the optional field is marked: without `required` the label ends with "(Optional)". The required fields show no mark.
 
 ```tsx
 import { Input } from "@/components/ui/input";
@@ -220,6 +220,37 @@ export function Salary() {
 }
 ```
 
+### Checkboxes in a plain Fieldset
+
+```tsx bad
+import { Checkbox } from "@/components/ui/checkbox";
+import { Fieldset } from "@/components/ui/field";
+
+export function Documents() {
+  return (
+    <Fieldset legend="Which documents have you attached?" required>
+      <Checkbox name="docs" value="id" label="Copy of your national ID" />
+      <Checkbox name="docs" value="birth" label="Birth certificate of the child" />
+    </Fieldset>
+  );
+}
+```
+
+Fix: a set of options is a `CheckboxGroup` (or a `RadioGroup`). It draws the legend as the options' label, owns the value and the error, and a required group tells screen readers "(Required)" because no checkbox in it can carry `required`. Review only: no lint rule can tell what a Fieldset holds.
+
+```tsx
+import { Checkbox, CheckboxGroup } from "@/components/ui/checkbox";
+
+export function Documents() {
+  return (
+    <CheckboxGroup legend="Which documents have you attached?" name="docs" required>
+      <Checkbox value="id" label="Copy of your national ID" />
+      <Checkbox value="birth" label="Birth certificate of the child" />
+    </CheckboxGroup>
+  );
+}
+```
+
 ### A red asterisk on a legend
 
 ```tsx bad colour-literal
@@ -235,7 +266,7 @@ export function DateOfBirth() {
 }
 ```
 
-Fix: `required` on the Fieldset writes "(required)" in words; no colour, no symbol.
+Fix: `required` on the Fieldset marks it for assistive tech; required questions show no mark at all, only optional ones say "(Optional)".
 
 ```tsx
 import { Fieldset } from "@/components/ui/field";

@@ -2,7 +2,7 @@ import { Button } from "@/registry/ui/button";
 import { Textarea } from "@/registry/ui/textarea";
 
 /* The appeal as it looks after Send appeal with a reason that is too long: nothing was cut, the
-   count says by how much, and the error above the box says what to do. */
+   count says by how much, and the error under the box says what to do. */
 const reason =
   "I am appealing the decision to refuse my invalidity pension. The medical board met on 3 October 2026 and said my disability is 25 per cent. " +
   "My own doctor at King Faisal Hospital assessed it at 40 per cent in August, after the second operation on my spine, and the board did not see that report. " +

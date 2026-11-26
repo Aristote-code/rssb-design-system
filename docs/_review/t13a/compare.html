@@ -1,0 +1,32 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Field anatomy compared</title>
+<style>
+body{margin:0;padding:32px;background:#f4f5f7;font:14px/20px -apple-system,system-ui,sans-serif;color:#1d2433}
+h1{font-size:20px;margin:0 0 4px}p.sub{margin:0 0 24px;color:#5b6576}
+.grid{display:grid;grid-template-columns:180px repeat(3,1fr);gap:16px;align-items:start}
+.h{font-weight:600}.row{font-weight:600;padding-top:8px}
+.cell{background:#fff;border:1px solid #e3e6ea;border-radius:12px;padding:12px;display:flex;flex-direction:column;align-items:center}
+.cell img{width:100%;max-width:420px;height:auto;display:block}
+.n{color:#5b6576;font-size:12px;line-height:16px;margin-top:6px}
+</style></head><body>
+<h1>Field anatomy: AlignUI, Untitled UI and RSSB (after T13a)</h1>
+<p class="sub">Label 14/20 medium on top; control; one message under it. Measured: AlignUI label to box 4, box to hint 4, hint 12/16 regular; Untitled 6 / 6, hint 14/20 regular. RSSB: 4 / 4, hint caption-regular 14/20 text-muted, error caption-regular text-error with the status-error icon.</p>
+<div class="grid">
+<div></div><div class="h">AlignUI</div><div class="h">Untitled UI</div><div class="h">RSSB (after)</div>
+<div class="row">Label, field, hint</div>
+<div class="cell"><img src="reference/alignui-input-label-hint.png"></div>
+<div class="cell"><img src="reference/untitled-input-default.png"></div>
+<div class="cell"><img src="after/input-with-hint-light-390.png"></div>
+<div class="row">Error replaces the hint</div>
+<div class="cell"><img src="reference/alignui-hint-error.png"></div>
+<div class="cell"><img src="reference/untitled-input-invalid.png"></div>
+<div class="cell"><img src="after/input-error-light-390.png"></div>
+<div class="row">Textarea with count</div>
+<div class="cell"><img src="reference/alignui-textarea-counter.png"></div>
+<div class="cell"><img src="reference/untitled-textarea.png"></div>
+<div class="cell"><img src="after/textarea-character-limit-light-390.png"></div>
+<div class="row">Optional mark</div>
+<div class="cell"><img src="reference/alignui-input-label-hint.png"><div class="n">"(Optional)" sublabel, regular weight, sub colour</div></div>
+<div class="cell"><div class="n">Untitled marks required with an asterisk instead; RSSB follows AlignUI and marks only optional</div></div>
+<div class="cell"><img src="after/input-required-and-optional-light-390.png"></div>
+</div></body></html>

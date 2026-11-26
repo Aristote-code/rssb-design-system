@@ -33,6 +33,8 @@
     "**/*.tsx",
     ".next-build/types/**/*.ts",
     ".next-switch-review/types/**/*.ts",
+    ".next-t13b-build/types/**/*.ts",
+    ".next-t13b/types/**/*.ts",
     ".next-t7e/types/**/*.ts",
     ".next/types/**/*.ts",
     "next-env.d.ts",

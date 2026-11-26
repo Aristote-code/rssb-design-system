@@ -3,24 +3,28 @@
 /**
  * RSSB Field: the parts every RSSB form control is built from.
  *
- *   Field          label, hint and error around one control, with the ids wired (useFieldControl)
- *   Fieldset       a group of controls under one question (legend, hint, error)
- *   FieldLabel     the label with "(required)" or "(optional)" in words
- *   FieldHint      the hint under the label
- *   FieldError     the error under the hint: status-error icon, hidden "Error:" prefix, message
+ *   Field          label, control, then the hint or the error, with the ids wired (useFieldControl)
+ *   Fieldset       a group of controls under one question (legend, controls, then the hint or the error);
+ *                  the legend is one step stronger than the labels of the fields under it, or a plain
+ *                  label over a set of options (legendStyle="label": CheckboxGroup, RadioGroup)
+ *   FieldLabel     the label, with "(Optional)" after it on an optional field
+ *   FieldHint      the hint under the control
+ *   FieldError     the error under the control, in place of the hint: status-error icon, hidden "Error:" prefix, message
  *   FieldBox       the field box (border, fill, radius, height, states) a text control sits in
  *   FieldAction    the one action a field may own (password Show / Hide, SearchField clear)
  *   FieldsetReset  ends the Fieldset around it: a follow-up field inside a group's option is its own question
- *   FieldTextProvider  the translated words of every RSSB form control ("(required)", "Error:", "Show",
- *                  "or", "Clear search", the Textarea count, the OtpInput words, the ErrorSummary heading)
+ *   FieldTextProvider  the translated words of every RSSB form control ("(Optional)", "Error:", "Show",
+ *                  the hidden "(Required)" of a CheckboxGroup, "Clear search", the Textarea count, the
+ *                  OtpInput words, the ErrorSummary heading)
  *
  * Product screens use the RSSB controls (such as Input) and Fieldset. Field,
  * FieldBox and FieldAction are for building RSSB form controls; never wrap a raw element in them
  * to stand in for a control the system does not have: report the gap (AGENTS.md).
  *
- * Order: label, hint, error, then the control; hint 4 under the label,
- * error 4 under the hint, control 8 under the last of them. aria-describedby lists the error id,
- * then the hint id (error read first).
+ * Order: label, control, then one message: the hint, or the error in its place. Control 4 under the
+ * label, message 4 under the control (AlignUI's 4 / 4; Untitled UI's 6 / 6). Only an optional field
+ * is marked ("(Optional)" after the label); a required one carries required and aria-required and
+ * shows no mark. aria-describedby names the message that shows.
  *
  * Needs: the RSSB tokens (tokens.css) and Tailwind preset (rssb-preset.cjs), Tailwind CSS 3.4+,
  * the cn helper and the RSSB Icon (icon.tsx + icon-data.ts) beside this file. Every class is an
@@ -37,9 +41,7 @@ export type ControlSize = "sm" | "md" | "lg";
 
 /** Every word the field parts show or announce. English by default; pass the translations. */
 export type FieldText = {
-  /** After the label of a required field. */
-  required: string;
-  /** After the label of an optional field. */
+  /** After the label of an optional field, "(Optional)". A required field shows nothing. */
   optional: string;
   /** Read before an error message, visually hidden. */
   errorPrefix: string;
@@ -55,15 +57,17 @@ export type FieldText = {
   passwordShown: string;
   /** Announced (polite) after the password is hidden again. */
   passwordHidden: string;
-  /** CheckboxGroup: the word before an exclusive option ("or" None of these). */
-  or: string;
+  /** CheckboxGroup: read after the legend of a required group, visually hidden, because its checkboxes cannot carry required ("Which benefits are you applying for? (Required)"). */
+  required: string;
   /** SearchField: the accessible name of Clear (a SearchField's clearLabel overrides it). */
   clearSearch: string;
   /** ErrorSummary: the heading (an ErrorSummary's title overrides it). */
   errorSummaryTitle: string;
-  /** Textarea with characterLimit: under the box while the text is within the limit, "You have 120 characters remaining". A function of the count, so the translation library picks the plural form. */
+  /** Textarea with characterLimit: the visible count at the end of the line under the box, "880/1,000" (characters typed, then the limit), in the locale's number format. */
+  characterCount: (count: number, limit: number) => string;
+  /** Textarea with characterLimit: what screen readers hear while the text is within the limit, "You have 120 characters remaining". A function of the count, so the translation library picks the plural form. */
   charactersRemaining: (count: number) => string;
-  /** Textarea with characterLimit: under the box once the text is over the limit, "You have 12 characters too many". */
+  /** Textarea with characterLimit: what screen readers hear once the text is over the limit, "You have 12 characters too many". */
   charactersTooMany: (count: number) => string;
   /** OtpInput: announced (polite) when a check of the code starts. */
   verifying: string;
@@ -84,8 +88,7 @@ export type FieldText = {
 const characters = (n: number) => `${n.toLocaleString("en")} ${n === 1 ? "character" : "characters"}`;
 
 export const defaultFieldText: FieldText = {
-  required: "(required)",
-  optional: "(optional)",
+  optional: "(Optional)",
   errorPrefix: "Error:",
   show: "Show",
   hide: "Hide",
@@ -93,9 +96,10 @@ export const defaultFieldText: FieldText = {
   hidePassword: "Hide password",
   passwordShown: "Your password is shown",
   passwordHidden: "Your password is hidden",
-  or: "or",
+  required: "(Required)",
   clearSearch: "Clear search",
   errorSummaryTitle: "There is a problem",
+  characterCount: (n, limit) => `${n.toLocaleString("en")}/${limit.toLocaleString("en")}`,
   charactersRemaining: (n) => `You have ${characters(n)} remaining`,
   charactersTooMany: (n) => `You have ${characters(n)} too many`,
   verifying: "Checking the code",
@@ -144,7 +148,7 @@ export function useFieldText(): FieldText {
  *   ("Shown on ...") are checked at 3:1.
  */
 type PartColours = { bg: string; fg: string; border?: string; bgHover?: string; fgHover?: string; fgDisabled?: string };
-type FieldPart = "box" | "hover" | "focus" | "error" | "readOnly" | "placeholder" | "label" | "necessity" | "hint" | "message" | "action";
+type FieldPart = "box" | "hover" | "focus" | "error" | "readOnly" | "placeholder" | "label" | "legend" | "optional" | "hint" | "message" | "action";
 
 const colours: Record<FieldPart, PartColours> = {
   /* The field box at rest, empty or filled: value on the fill, the edge that identifies it. */
@@ -184,7 +188,14 @@ const colours: Record<FieldPart, PartColours> = {
     bg: "bg-transparent",
     fg: "text-secondary",
   },
-  necessity: {
+  /* The legend of a Fieldset over labelled fields ("Date of birth", "Next of kin"): one step stronger
+     than the labels under it. A set of options (CheckboxGroup, RadioGroup) uses the label's colour. */
+  legend: {
+    bg: "bg-transparent",
+    fg: "text-primary",
+  },
+  /* "(Optional)" after the label: the hint's quiet colour. */
+  optional: {
     bg: "bg-transparent",
     fg: "text-muted",
   },
@@ -215,7 +226,7 @@ export type FieldControlState = {
   id: string;
   /** The label's id, for controls that are named with aria-labelledby. */
   labelId: string;
-  /** Error id then hint id (only those shown), or undefined. Put it on the control. */
+  /** The id of the message under the control (the error, else the hint), or undefined. Put it on the control. */
   describedBy: string | undefined;
   /** Error shown, or invalid set (also from an invalid Fieldset): the control sets aria-invalid and draws border-error. */
   invalid: boolean;
@@ -237,7 +248,7 @@ type FieldsetState = {
   invalid: boolean;
   /** The group is disabled: the controls inside are disabled and drawn faded. */
   disabled: boolean;
-  /** The legend carries "(required)" / "(optional)", so a Field inside shows neither. False under a FieldsetReset. */
+  /** The legend carries "(Optional)", so a Field inside never shows it. False under a FieldsetReset. */
   grouped: boolean;
 };
 const FieldsetContext = React.createContext<FieldsetState | null>(null);
@@ -249,7 +260,7 @@ export function useFieldset(): FieldsetState | null {
 
 /**
  * Ends the Fieldset around it: the fields inside are their own questions again. Each shows its own
- * "(required)" or "(optional)" and its own error, and none turns red with the group's error. Only
+ * "(Optional)" (when optional) and its own error, and none turns red with the group's error. Only
  * disabled carries through (a disabled group, or disabled on the reset), so a faded group never
  * holds an enabled-looking field. For a follow-up question inside a group's option (Radio reveal:
  * the mobile money number under "Mobile money").
@@ -261,7 +272,7 @@ export function FieldsetReset({ disabled = false, children }: { disabled?: boole
   return <FieldsetContext.Provider value={value}>{children}</FieldsetContext.Provider>;
 }
 
-/** Joins ids, skipping empty ones: error first, then hint, then any the caller adds. */
+/** Joins ids, skipping empty ones: the message shown (error or hint), then any the caller adds. */
 const joinIds = (...ids: Array<string | undefined | false>) => ids.filter(Boolean).join(" ") || undefined;
 const shown = (node: React.ReactNode) => node !== undefined && node !== null && node !== false && node !== "";
 
@@ -271,36 +282,39 @@ const shown = (node: React.ReactNode) => node !== undefined && node !== null && 
    what a disabled field was). Long translated labels wrap; nothing truncates. */
 const labelClasses = cn("text-caption-medium font-sans break-words", colours.label.fg);
 
+/* The message under the control (hint or error): caption-regular, the weight both AlignUI and
+   Untitled UI give it, so the label stays the stronger line. */
+const messageClasses = "m-0 text-caption-regular font-sans break-words";
+
 /**
- * "(required)" or "(optional)", in words, text-muted, after the label. The gap is a word space
- * (about space-4 at 14px), not a margin: the word then wraps with the label and is read as a
- * separate word ("Email address (optional)", not "address(optional)").
+ * "(Optional)" after the label of an optional field: caption-regular (lighter than the label) in
+ * text-muted, on the label's line (AlignUI's Label.Sub). The gap is a word space, not a margin, so
+ * it wraps with the label and is read as its own word ("Email address (Optional)"). It is part of
+ * the label's name: no attribute says "optional". A required field has no mark at all; its control
+ * carries required and aria-required.
  */
-function Necessity({ required, readable = false }: { required: boolean; readable?: boolean }) {
+function OptionalMark() {
   const text = useFieldText();
-  // "(required)" is hidden from screen readers: the control's required / aria-required already says
-  // it, so it is not read twice. "(optional)" has no attribute, so it is read as part of the label.
-  // readable: no control carries required (a checkbox group), so the word is the only place it is said.
   return (
     <>
       {" "}
-      <span data-part="necessity" className={colours.necessity.fg} aria-hidden={(required && !readable) || undefined}>
-        {required ? text.required : text.optional}
+      <span data-part="optional" className={cn("text-caption-regular", colours.optional.fg)}>
+        {text.optional}
       </span>
     </>
   );
 }
 
 export type FieldLabelProps = React.LabelHTMLAttributes<HTMLLabelElement> & {
-  /** Shows "(required)"; otherwise "(optional)". */
+  /** The field must be answered: no mark. Without it the label ends with "(Optional)". */
   required?: boolean;
-  /** Hides the "(required)" / "(optional)" word. Sign-in forms, SearchField, OtpInput and the controls inside a Fieldset only. */
+  /** Hides "(Optional)": a filter in a toolbar, SearchField, OtpInput and the controls inside a Fieldset. */
   hideNecessity?: boolean;
   /** Keeps the label for screen readers only. Not for Input: its label is always visible. */
   visuallyHidden?: boolean;
 };
 
-/** The label of one control: a <label> in caption-medium text-secondary, then the necessity word. */
+/** The label of one control: a <label> in caption-medium text-secondary, then "(Optional)" when the field is optional. */
 export const FieldLabel = React.forwardRef<HTMLLabelElement, FieldLabelProps>(function FieldLabel(
   { required = false, hideNecessity = false, visuallyHidden = false, className, children, ...props },
   ref,
@@ -308,26 +322,26 @@ export const FieldLabel = React.forwardRef<HTMLLabelElement, FieldLabelProps>(fu
   return (
     <label ref={ref} {...props} className={cn(visuallyHidden ? "sr-only" : labelClasses, className)}>
       {children}
-      {hideNecessity ? null : <Necessity required={required} />}
+      {hideNecessity || required ? null : <OptionalMark />}
     </label>
   );
 });
 
-/** The hint: caption-medium text-muted, under the label and above the error. Give it the id the control's aria-describedby names. */
+/** The hint: caption-regular text-muted, under the control. Give it the id the control's aria-describedby names. */
 export function FieldHint({ className, ...props }: React.HTMLAttributes<HTMLParagraphElement>) {
-  return <p {...props} className={cn("m-0 text-caption-medium font-sans break-words", colours.hint.fg, className)} />;
+  return <p {...props} data-rssb="field-hint" className={cn(messageClasses, colours.hint.fg, className)} />;
 }
 
 /**
- * The error: the status-error octagon (decorative) and the message in text-error, after a
- * visually hidden "Error:" (translated). Not a live region: it is read with the control
- * (aria-describedby, error first) when the control gets focus, and the form moves focus on
- * submit. A live message on every field would talk over the next field on each blur.
+ * The error, under the control in place of the hint: the status-error octagon (decorative) and the
+ * message in caption-regular text-error, after a visually hidden "Error:" (translated). Not a live
+ * region: it is read with the control (aria-describedby) when the control gets focus, and the form
+ * moves focus on submit. A live message on every field would talk over the next field on each blur.
  */
 export function FieldError({ className, children, ...props }: React.HTMLAttributes<HTMLParagraphElement>) {
   const text = useFieldText();
   return (
-    <p {...props} data-rssb="field-error" className={cn("m-0 flex gap-4 text-caption-medium font-sans", colours.message.fg, className)}>
+    <p {...props} data-rssb="field-error" className={cn(messageClasses, "flex gap-4", colours.message.fg, className)}>
       {/* 16 icon on a 20 line: space-2 down so it sits on the first line. */}
       <Icon name="status-error" size={16} className="mt-2" />
       <span className="min-w-0 break-words">
@@ -338,18 +352,46 @@ export function FieldError({ className, children, ...props }: React.HTMLAttribut
   );
 }
 
+/**
+ * The line under a control: the error when there is one, else the hint, and an optional part at the
+ * end of the line (the Textarea count). Nothing when there is neither.
+ */
+function FieldMessage({
+  hint,
+  error,
+  hintId,
+  errorId,
+  end,
+}: {
+  hint: React.ReactNode;
+  error: React.ReactNode;
+  hintId: string;
+  errorId: string;
+  end?: React.ReactNode;
+}) {
+  const hasError = shown(error);
+  const message = hasError ? <FieldError id={errorId}>{error}</FieldError> : shown(hint) ? <FieldHint id={hintId}>{hint}</FieldHint> : null;
+  if (!shown(end)) return message;
+  return (
+    <div data-part="message" className="flex min-w-0 items-start gap-16">
+      <div className="min-w-0 flex-1">{message}</div>
+      <div className="shrink-0">{end}</div>
+    </div>
+  );
+}
+
 /* ---- Field ------------------------------------------------------------------------------------ */
 
 export type FieldProps = Omit<React.HTMLAttributes<HTMLDivElement>, "children"> & {
   /** The question, a noun phrase in sentence case ("Member ID"). Always visible, above the control. Include the unit when the control shows one ("Contribution amount in RWF"). */
   label: React.ReactNode;
-  /** One sentence under the label: the format or where to find the answer ("8 digits, on your RSSB membership card"). */
+  /** One short sentence under the control: the format or where to find the answer ("8 digits, on your RSSB membership card"). The error takes its place while there is one. */
   hint?: React.ReactNode;
-  /** The error message: what went wrong and how to fix it ("Enter your member ID as it appears on your card: 8 digits"). Shown under the hint with the status-error icon; sets invalid. */
+  /** The error message: what went wrong and how to fix it ("Enter your member ID as it appears on your card: 8 digits"). Shown under the control in place of the hint, with the status-error icon; sets invalid. */
   error?: React.ReactNode;
-  /** Shows "(required)" and marks the control required. Without it the label says "(optional)". */
+  /** Marks the control required (required and aria-required); the label shows no mark. Without it the label ends with "(Optional)". */
   required?: boolean;
-  /** Hides "(required)" / "(optional)". Sign-in forms only; controls inside a Fieldset and read-only controls hide it on their own. */
+  /** Hides "(Optional)": a filter in a toolbar. Controls inside a Fieldset and read-only controls hide it on their own. */
   hideNecessity?: boolean;
   /** Keeps the label for screen readers only. For SearchField and OtpInput; never for Input. */
   hideLabel?: boolean;
@@ -361,17 +403,19 @@ export type FieldProps = Omit<React.HTMLAttributes<HTMLDivElement>, "children"> 
   readOnly?: boolean;
   /** The control's id. Generated when left out. */
   controlId?: string;
+  /** For RSSB controls: a part at the end of the line under the control, beside the hint or error (the Textarea count). */
+  messageEnd?: React.ReactNode;
   /** The control, which reads its id and aria attributes with useFieldControl(). */
   children: React.ReactNode;
 };
 
 /**
- * Label, hint and error around one control, in that order, with the ids wired: the label
- * points at the control, and useFieldControl() gives the control its id, aria-describedby
- * (error, then hint) and state. Layout only in className (margin, grid placement, width).
+ * Label, control, then the hint or the error, with the ids wired: the label points at the control,
+ * and useFieldControl() gives the control its id, aria-describedby (the message that shows) and
+ * state. Layout only in className (margin, grid placement, width).
  */
 export const Field = React.forwardRef<HTMLDivElement, FieldProps>(function Field(
-  { label, hint, error, required = false, hideNecessity = false, hideLabel = false, invalid, disabled = false, readOnly = false, controlId, className, children, ...props },
+  { label, hint, error, required = false, hideNecessity = false, hideLabel = false, invalid, disabled = false, readOnly = false, controlId, messageEnd, className, children, ...props },
   ref,
 ) {
   const fieldset = useFieldset();
@@ -380,8 +424,8 @@ export const Field = React.forwardRef<HTMLDivElement, FieldProps>(function Field
   const labelId = `${id}-label`;
   const hintId = `${id}-hint`;
   const errorId = `${id}-error`;
-  const hasHint = shown(hint);
   const hasError = shown(error);
+  const hasHint = !hasError && shown(hint);
   const state: FieldControlState = {
     id,
     labelId,
@@ -391,29 +435,18 @@ export const Field = React.forwardRef<HTMLDivElement, FieldProps>(function Field
     disabled: disabled || Boolean(fieldset?.disabled),
     readOnly,
   };
-  // Inside a Fieldset the legend carries "(required)" / "(optional)" (not under a FieldsetReset). A read-only value is not
-  // an answer the person gives, so "(optional)" would mislead: no word there either.
+  // Inside a Fieldset the legend carries "(Optional)" (not under a FieldsetReset). A read-only value is not
+  // an answer the person gives, so "(Optional)" would mislead: no mark there either.
   const necessityHidden = hideNecessity || Boolean(fieldset?.grouped) || readOnly;
-  const labelNode = (
-    <FieldLabel id={labelId} htmlFor={id} required={required} hideNecessity={necessityHidden} visuallyHidden={hideLabel}>
-      {label}
-    </FieldLabel>
-  );
-  const header = !hideLabel || hasHint || hasError;
 
   return (
     <FieldControlContext.Provider value={state}>
-      <div ref={ref} {...props} data-rssb="field" className={cn("flex min-w-0 flex-col gap-8", className)}>
-        {header ? (
-          <div className="flex min-w-0 flex-col gap-4">
-            {labelNode}
-            {hasHint ? <FieldHint id={hintId}>{hint}</FieldHint> : null}
-            {hasError ? <FieldError id={errorId}>{error}</FieldError> : null}
-          </div>
-        ) : (
-          labelNode
-        )}
+      <div ref={ref} {...props} data-rssb="field" className={cn("flex min-w-0 flex-col gap-4", className)}>
+        <FieldLabel id={labelId} htmlFor={id} required={required} hideNecessity={necessityHidden} visuallyHidden={hideLabel}>
+          {label}
+        </FieldLabel>
         {children}
+        <FieldMessage hint={hint} error={error} hintId={hintId} errorId={errorId} end={messageEnd} />
       </div>
     </FieldControlContext.Provider>
   );
@@ -421,45 +454,53 @@ export const Field = React.forwardRef<HTMLDivElement, FieldProps>(function Field
 
 /* ---- Fieldset --------------------------------------------------------------------------------- */
 
+/** "group" (default): the legend heads several labelled fields (Date of birth, Next of kin). "label": the legend is the only label of a set of options (CheckboxGroup, RadioGroup). */
+export type FieldsetLegendStyle = "group" | "label";
+
 export type FieldsetProps = Omit<React.FieldsetHTMLAttributes<HTMLFieldSetElement>, "children"> & {
-  /** The question for the whole group ("Date of birth", "How do you want to receive your pension?"). Caption-medium text-secondary like a label; pass a heading element to make it the page heading. */
+  /** The question for the whole group ("Date of birth", "How do you want to receive your pension?"). Pass a heading element to make it the page heading. */
   legend: React.ReactNode;
-  /** One sentence under the legend ("For example, 27 3 1985"). */
+  /** One short sentence under the controls ("For example, 27 3 1985"). The error takes its place while there is one. */
   hint?: React.ReactNode;
-  /** The group's error, under the hint and above the controls. Controls inside draw border-error unless they set invalid={false}. */
+  /** The group's error, under the controls in place of the hint. Controls inside draw border-error unless they set invalid={false}. */
   error?: React.ReactNode;
-  /** Shows "(required)" on the legend; otherwise "(optional)". The controls inside show neither. */
+  /** The group must be answered: no mark. Without it the legend ends with "(Optional)". The controls inside never show it. */
   required?: boolean;
-  /** Hides "(required)" / "(optional)" on the legend. */
+  /** Hides "(Optional)" on the legend. */
   hideNecessity?: boolean;
-  /**
-   * Who tells screen readers that an answer is required, so they hear it once. "controls" (default):
-   * every control inside carries required (inputs, radios), so "(required)" on the legend is hidden
-   * from screen readers. "group": no control can carry it (a group of checkboxes, where one ticked
-   * box is enough), so the legend's "(required)" is read with the question. "(optional)" is always read.
-   */
-  necessityFor?: "controls" | "group";
   /** Disables every control inside (native fieldset disabled), and draws them disabled. */
   disabled?: boolean;
+  /** "group" (default): the legend sits over fields that have labels of their own, so it is one step stronger than them (caption-bold text-primary) and the fields start 16 under it. "label": the legend is the only label of a set of options, drawn as a field label (caption-medium text-secondary), the options 8 under it. CheckboxGroup and RadioGroup set "label"; product code leaves it out. */
+  legendStyle?: FieldsetLegendStyle;
   children: React.ReactNode;
 };
 
+/* Legend per style, and the space between the legend and the controls. "group" follows the section
+   heading over a group of labelled options in Untitled UI (14/20 semibold, text-primary, content 16
+   under it): RSSB caption-bold (DM Sans has no 600) in text-primary over caption-medium text-secondary
+   labels, so the question reads above its parts without a larger size. "label" is the FieldLabel. */
+const legendStyles: Record<FieldsetLegendStyle, { legend: string; content: string }> = {
+  group: { legend: cn("text-caption-bold font-sans break-words", colours.legend.fg), content: "pt-16" },
+  label: { legend: labelClasses, content: "pt-8" },
+};
+
 /**
- * A group of controls under one question: a native fieldset and legend, the hint and error under
- * the legend (linked with aria-describedby on the fieldset, error first), then the controls.
- * Legend 4 above the hint, error 4 under the hint, controls 8 under the last of them.
+ * A group of controls under one question: a native fieldset and legend, the controls under the
+ * legend (16 for a group of labelled fields, 8 for a set of options, whose rows add their own 8),
+ * then the hint or the error 8 under the controls (linked with aria-describedby on the fieldset).
  */
 export const Fieldset = React.forwardRef<HTMLFieldSetElement, FieldsetProps>(function Fieldset(
-  { legend, hint, error, required = false, hideNecessity = false, necessityFor = "controls", disabled = false, className, children, id, "aria-describedby": describedBy, ...props },
+  { legend, hint, error, required = false, hideNecessity = false, disabled = false, legendStyle = "group", className, children, id, "aria-describedby": describedBy, ...props },
   ref,
 ) {
   const auto = React.useId();
   const base = id ?? `${auto}-fieldset`;
   const hintId = `${base}-hint`;
   const errorId = `${base}-error`;
-  const hasHint = shown(hint);
   const hasError = shown(error);
+  const hasHint = !hasError && shown(hint);
   const value = React.useMemo(() => ({ invalid: hasError, disabled, grouped: true }), [hasError, disabled]);
+  const style = legendStyles[legendStyle];
   return (
     <FieldsetContext.Provider value={value}>
       <fieldset
@@ -469,20 +510,16 @@ export const Fieldset = React.forwardRef<HTMLFieldSetElement, FieldsetProps>(fun
         disabled={disabled}
         aria-describedby={joinIds(hasError && errorId, hasHint && hintId, describedBy)}
         data-rssb="fieldset"
+        data-legend-style={legendStyle}
         className={cn("m-0 min-w-0 border-0 p-0", className)}
       >
-        <legend className={cn("p-0", labelClasses)}>
+        <legend data-part="legend" className={cn("p-0", style.legend)}>
           {legend}
-          {hideNecessity ? null : <Necessity required={required} readable={necessityFor === "group"} />}
+          {hideNecessity || required ? null : <OptionalMark />}
         </legend>
-        <div className={cn("flex min-w-0 flex-col gap-8", hasHint || hasError ? "pt-4" : "pt-8")}>
-          {hasHint || hasError ? (
-            <div className="flex min-w-0 flex-col gap-4">
-              {hasHint ? <FieldHint id={hintId}>{hint}</FieldHint> : null}
-              {hasError ? <FieldError id={errorId}>{error}</FieldError> : null}
-            </div>
-          ) : null}
+        <div className={cn("flex min-w-0 flex-col gap-8", style.content)}>
           <div className="min-w-0">{children}</div>
+          <FieldMessage hint={hint} error={error} hintId={hintId} errorId={errorId} />
         </div>
       </fieldset>
     </FieldsetContext.Provider>
