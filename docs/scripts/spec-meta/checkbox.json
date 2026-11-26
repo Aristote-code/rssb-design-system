@@ -1,0 +1,200 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/checkbox.spec.json. Only judgement lives here; props, values, defaults, tokens and sizes are read from registry/ui/checkbox.tsx (Checkbox, and CheckboxGroup as a part) and tokens/tokens.json. The colour tokens per part and state are the `colours` table in the source (checked by npm run check:contrast); they are also written out in the states below. Set status to \"approved\" when the component is reviewed.",
+  "name": "Checkbox",
+  "title": "Checkbox",
+  "status": "draft",
+  "summary": "A box the person ticks: on its own for a declaration or consent sent with a form, or in a CheckboxGroup to pick any number of answers to one question. A setting that applies at once is a Switch; one answer from several is a radio.",
+  "group": "forms",
+  "page": "/components/checkbox",
+  "keywords": [
+    "checkbox",
+    "check box",
+    "tick box",
+    "checkbox group",
+    "multi-select",
+    "select all",
+    "indeterminate",
+    "declaration",
+    "consent",
+    "agree",
+    "none of these"
+  ],
+  "element": "input",
+  "importPath": "@/components/ui/checkbox",
+  "dependencies": [
+    "@/lib/cn (docs/lib/cn.ts)",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)",
+    "RSSB Field: field.tsx (docs/registry/ui/), beside checkbox.tsx, with icon.tsx and icon-data.ts (the error icon)"
+  ],
+  "replacesElements": [],
+  "sizes": {
+    "sm": {
+      "use": "Box 16 (selection-sm-size), label caption-medium, 8 from the box. Dense desktop tables and filters used with a pointer. The row is still at least 40 tall."
+    },
+    "md": {
+      "use": "Box 20 (selection-md-size), label content-accent, 12 from the box. The default: forms, settings and every touch screen. The row is at least 40 tall: control-md-height, the height of an md Button."
+    }
+  },
+  "states": {
+    "default": {
+      "trigger": "At rest, unchecked (checked false).",
+      "behaviour": "Box bg-surface with a border-strong edge, no mark. Label text-primary, description text-secondary."
+    },
+    "checked": {
+      "trigger": "checked (or defaultChecked) true, or the option's value is in the CheckboxGroup's value.",
+      "behaviour": "Box bg-primary with a white tick (text-on-primary, selection-mark-width stroke) and a border-selection-on edge, shared with the radio and the switch: transparent in light, so the fill shows edge to edge with no rim (also on hover), a lighter primary in dark, where bg-primary alone is under 3:1 against the surface."
+    },
+    "indeterminate": {
+      "trigger": "checked or defaultChecked \"indeterminate\": a \"select all\" over rows when only some are ticked.",
+      "behaviour": "Box as checked, with a white bar instead of the tick. The native input's indeterminate property is set, so it is announced as mixed. Ticking it makes it true."
+    },
+    "hover": {
+      "trigger": "Pointer over the row (box, label or description).",
+      "behaviour": "Unchecked: edge border-primary, no fill change. Checked and indeterminate: fill bg-primary-hover. None while disabled; an unchecked box in error keeps border-error."
+    },
+    "focus-visible": {
+      "trigger": "Keyboard focus.",
+      "behaviour": "Keeps the state's colours and adds a focus-ring-width outline in border-focus, focus-ring-offset from the box (around the box, not the label). Never remove it."
+    },
+    "error": {
+      "trigger": "error on a single checkbox, error on its CheckboxGroup, or invalid.",
+      "behaviour": "Edge border-error (unchecked and checked), aria-invalid on the input. A single checkbox shows its message above the row; a group shows one message under its hint, above the options."
+    },
+    "disabled": {
+      "trigger": "disabled prop, or a disabled CheckboxGroup.",
+      "behaviour": "Unchecked: bg-subtle box, border-strong-disabled edge. Checked: bg-primary-disabled box, border-selection-on-disabled edge (transparent in light, disabled-grey in dark), text-on-primary-disabled tick. Label and description text-neutral-disabled. Not focusable, not sent with the form, ignores presses, not-allowed pointer, no hover. Checked and unchecked stay apart by the fill and the tick."
+    }
+  },
+  "slots": {
+    "label": "What ticking it means, in sentence case and without a full stop: a statement the person agrees with (\"I confirm that the information I have given is correct\") or an option name (\"Old-age pension\"). From the translation files; wraps under itself, never under the box, never truncated.",
+    "description": "Optional line under the label (caption-regular, text-secondary) that explains the option: \"Paid each month from the age of 60\". Linked with aria-describedby."
+  },
+  "inheritedProps": {
+    "id": {
+      "description": "Id of the input. Generated when left out; the label, description and error ids are derived from it."
+    },
+    "name": {
+      "description": "Form field name of a single checkbox; a ticked box sends name=value. Inside a CheckboxGroup the group's name applies."
+    },
+    "aria-label": {
+      "description": "The name of a checkbox with no visible label: a row checkbox in a table (\"Select Uwase Aline\"). Never instead of a visible label in a form."
+    },
+    "aria-describedby": {
+      "description": "More text that explains the checkbox (such as why it is unavailable); added after the error and description ids."
+    },
+    "aria-controls": {
+      "description": "For a conditional follow-up question revealed under the option: the id of what it reveals. Pair with aria-expanded."
+    },
+    "aria-expanded": {
+      "description": "For a conditional follow-up question: true while the follow-up shows (the option is ticked), so screen readers announce it."
+    },
+    "onChange": {
+      "type": "ChangeEventHandler<HTMLInputElement>",
+      "description": "The native change event, before the checkbox changes. Call event.preventDefault() to keep the state. Prefer onCheckedChange."
+    },
+    "form": {
+      "description": "The id of the form the value belongs to, when the checkbox sits outside it."
+    },
+    "className": {
+      "description": "Layout of the checkbox (margin, grid placement): goes on its wrapper. Never colour, height, padding or radius."
+    },
+    "style": {
+      "description": "Inline styles on the wrapper. Do not restyle a checkbox: colours and sizes come from the state and size."
+    },
+    "ref": {
+      "type": "Ref<HTMLInputElement>",
+      "description": "Forwarded to the native input (the checkbox itself)."
+    }
+  },
+  "accessibility": [
+    "A native <input type=\"checkbox\"> (WAI-ARIA APG Checkbox): Tab moves to each checkbox, Space toggles it; Enter does not. Each checkbox in a group is its own tab stop.",
+    "The input has no look of its own and lies exactly over the drawn box; the whole row (box, label, description) is a <label> for it, at least 40 tall at both sizes. A checkbox without a visible label (a table row) is a 40 x 40 target.",
+    "The input is named by the visible label (aria-labelledby) and described by the description (aria-describedby); a single checkbox's error is read first. Without a label, aria-label names it (\"Select Uwase Aline\").",
+    "Indeterminate uses the native indeterminate property, announced as mixed. Use it only on a \"select all\" whose rows are partly ticked.",
+    "The state shows by fill and mark, never colour alone: an empty box, a box with a tick, a box with a bar.",
+    "Edges: unchecked border-strong and checked bg-primary (light) or border-selection-on (dark) are at least 3:1 against the surface; the tick and bar at least 4.5:1 on the fill.",
+    "The focus ring (focus-ring-width in border-focus, focus-ring-offset gap) goes around the box. Never remove it.",
+    "CheckboxGroup is a native fieldset and legend: the legend (the question) names the group; the hint and the group's error are linked with aria-describedby on the fieldset (error first), and every option gets aria-invalid while the group is in error. \"(required)\" or \"(optional)\" is on the legend only and read with it (Fieldset necessityFor=\"group\": no checkbox in a group carries required, so the legend is the one place screen readers hear it).",
+    "A single required checkbox (a declaration) sets required and aria-required and shows \"(required)\" after its label; a required group means at least one ticked, checked by the form on submit.",
+    "An exclusive option (\"None of these\") is shown after the word \"or\"; ticking it clears the others, ticking another clears it.",
+    "A follow-up revealed under a ticked option sets aria-expanded and aria-controls on the checkbox; use it only for a follow-up question.",
+    "Disabled checkboxes cannot be focused, so they cannot explain themselves: say why in the description or in text linked with aria-describedby.",
+    "Labels come from the translation files (Kinyarwanda, English, French) and wrap under themselves; the box stays on the first line. Set lang on a label in another language."
+  ],
+  "related": [
+    {
+      "id": "switch",
+      "relation": "A setting that applies at once, with no Save or Submit button: use a switch. A checkbox waits for the form."
+    },
+    {
+      "id": "radio",
+      "relation": "One answer from two to seven named options: use radios. Checkboxes allow any number."
+    },
+    {
+      "id": "field",
+      "relation": "CheckboxGroup is the Fieldset: legend, hint, error, \"(required)\" or \"(optional)\". Words come from FieldTextProvider."
+    },
+    {
+      "id": "select",
+      "relation": "Eight or more options where one is picked: use a select. There is no multi-select dropdown; use a checkbox group."
+    },
+    {
+      "id": "button",
+      "relation": "An action that happens once (Download statement) is a button, never a checkbox."
+    }
+  ],
+  "propAliases": {
+    "isChecked": "checked",
+    "selected": "checked",
+    "isSelected": "checked",
+    "indeterminate": "checked=\"indeterminate\"",
+    "isIndeterminate": "checked=\"indeterminate\"",
+    "mixed": "checked=\"indeterminate\"",
+    "onCheckedChanged": "onCheckedChange",
+    "onToggle": "onCheckedChange",
+    "onValueChange": "onCheckedChange (receives the new boolean); onValueChange is on CheckboxGroup",
+    "isDisabled": "disabled",
+    "isRequired": "required",
+    "isInvalid": "invalid",
+    "hasError": "invalid",
+    "errorMessage": "error",
+    "children": "label",
+    "text": "label",
+    "title": "label",
+    "helperText": "description",
+    "hint": "description (hint is on CheckboxGroup)",
+    "supportingText": "description",
+    "subLabel": "description",
+    "noneOption": "exclusive",
+    "isExclusive": "exclusive",
+    "color": "nothing: the colours come from the state",
+    "variant": "nothing: the Checkbox has one look",
+    "label (on CheckboxGroup)": "legend",
+    "title (on CheckboxGroup)": "legend",
+    "description (on CheckboxGroup)": "hint",
+    "helperText (on CheckboxGroup)": "hint",
+    "selected (on CheckboxGroup)": "value",
+    "onChange (on CheckboxGroup)": "onValueChange (receives the list of ticked values)",
+    "direction (on CheckboxGroup)": "orientation",
+    "layout (on CheckboxGroup)": "orientation"
+  },
+  "valueAliases": {
+    "size": {
+      "small": "sm",
+      "medium": "md",
+      "default": "md",
+      "lg": "md (the checkbox has sm and md; the row is already at least 40 tall)",
+      "large": "md"
+    },
+    "checked": {
+      "mixed": "\"indeterminate\"",
+      "partial": "\"indeterminate\""
+    },
+    "orientation": {
+      "row": "horizontal",
+      "inline": "horizontal",
+      "column": "vertical",
+      "stacked": "vertical"
+    }
+  }
+}

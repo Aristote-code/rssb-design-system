@@ -1,0 +1,173 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/dropdown-menu.spec.json. Only judgement lives here; props, values, defaults, tokens and sizes are read from registry/ui/dropdown-menu.tsx and tokens/tokens.json. The spec's top-level props describe DropdownMenuItem (name and propsType below), the part agents get wrong most (variant, leadingIcon, onSelect); every other exported part (DropdownMenu, DropdownMenuTrigger, DropdownMenuContent ...) is generated into the spec's \"parts\" from its props type, and lint:usage checks the props and values of all of them. Set status to \"approved\" when the component is reviewed.",
+  "name": "DropdownMenuItem",
+  "title": "Dropdown menu",
+  "propsType": "DropdownMenuItemProps",
+  "status": "approved",
+  "summary": "A short list of actions that opens from an RSSB Button: the actions of a table row, the account menu under a person's name, a More actions button. Built on the WAI-ARIA menu button pattern. Not a value picker in a form (Select) and not app navigation (SideNav).",
+  "group": "overlay",
+  "page": "/components/dropdown-menu",
+  "keywords": [
+    "menu",
+    "dropdown",
+    "menu button",
+    "actions menu",
+    "row actions",
+    "more actions",
+    "overflow menu",
+    "kebab menu",
+    "account menu",
+    "user menu",
+    "context menu",
+    "MenuItem",
+    "DropdownMenuItem",
+    "popover menu"
+  ],
+  "element": "div",
+  "importPath": "@/components/ui/dropdown-menu",
+  "dependencies": [
+    "@radix-ui/react-dropdown-menu",
+    "@radix-ui/react-slot",
+    "@/lib/cn (docs/lib/cn.ts)",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)",
+    "RSSB Icon: icon.tsx and icon-data.ts (docs/registry/ui/), beside dropdown-menu.tsx",
+    "RSSB Button (docs/registry/ui/button.tsx) as the trigger",
+    "Exports: DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuCheckboxItem, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuGroup, DropdownMenuLabel, DropdownMenuSeparator"
+  ],
+  "variants": {
+    "default": {
+      "intent": "Every menu action: view, download, edit, share, settings, sign out.",
+      "use": "View claim, Download receipt, Edit dependant, Profile, Settings, Sign out.",
+      "avoid": "Choosing a value for a form (use Select). Going to the main sections of the product (use SideNav)."
+    },
+    "destructive": {
+      "intent": "An action that deletes or removes data. Red label (text-error) and red icon; red tint when highlighted. One per menu, last, after a DropdownMenuSeparator; the label names the thing; choosing it opens a confirmation (alertdialog) and never acts at once.",
+      "use": "Delete claim, Remove dependant, Remove Uwase, Cancel payment instruction.",
+      "avoid": "Sign out, Cancel, Close, Archive, Hide: they lose nothing, so they are default items. Emphasis. More than one per menu. Anywhere but last."
+    }
+  },
+  "sizes": {},
+  "states": {
+    "default": {
+      "trigger": "At rest.",
+      "behaviour": "No fill (the menu's bg-raised shows); label text-primary (destructive text-error); icon icon-default (destructive text-error); description and trailing text text-muted."
+    },
+    "highlighted": {
+      "trigger": "The pointer over the item, or the arrow keys, Home, End or a typed letter moved to it ([data-highlighted]). One look for both: APG has one active item.",
+      "behaviour": "Fill bg-primary-subtle; label, icon, description and trailing text text-link. Destructive: fill bg-error-subtle, everything text-error. In the spec's tokens this is the hover state."
+    },
+    "focus-visible": {
+      "trigger": "The item was highlighted with the keyboard.",
+      "behaviour": "The highlighted look plus the focus ring inside the item's edge: focus-ring-width in border-focus, inset by focus-ring-width (the tint alone is 1.20:1 against bg-raised). A pointer highlight shows the fill only."
+    },
+    "disabled": {
+      "trigger": "disabled prop, on any item variant.",
+      "behaviour": "Label, icon, description and trailing text text-neutral-disabled, no fill, not-allowed pointer. Skipped by the arrow keys and type-ahead, announced as unavailable (aria-disabled), cannot be chosen. Prefer leaving an action out over showing it disabled with no reason."
+    },
+    "checked": {
+      "trigger": "DropdownMenuCheckboxItem with checked, or the chosen DropdownMenuRadioItem of a DropdownMenuRadioGroup.",
+      "behaviour": "A tick-circle (icon-20) at the end of the row in the label colour; aria-checked=\"true\"."
+    }
+  },
+  "slots": {
+    "children": "The label: a verb and the thing it acts on, in sentence case, no full stop (Download receipt, Delete claim). Plain text, from the translation files; it wraps onto more lines, never truncates.",
+    "leadingIcon": "An RSSB icon name drawn before the label at 20 (icon-20), decorative (aria-hidden). All items in a menu have one, or none do.",
+    "description": "A second line under the label (caption-regular, text-muted) when the choice needs explaining; read after the label (aria-describedby).",
+    "trailingText": "Short text at the end of the row (caption-regular, text-muted): a file type (PDF) or a keyboard shortcut. Part of the item's name."
+  },
+  "inheritedProps": {
+    "children": {
+      "required": true,
+      "type": "ReactNode",
+      "description": "The label. With asChild, a single link element whose text is the label."
+    },
+    "className": {
+      "description": "Layout only. Never colour, height, padding, radius or font: the item sets them."
+    },
+    "lang": {
+      "description": "Language of the label when it differs from the page, such as the language names in a language menu (rw, en, fr)."
+    },
+    "aria-keyshortcuts": {
+      "description": "The real keyboard shortcut of an item whose trailingText shows one."
+    }
+  },
+  "accessibility": [
+    "The trigger is an RSSB Button inside DropdownMenuTrigger; it gets aria-haspopup=\"menu\", aria-expanded and aria-controls. An icon-only trigger needs an aria-label that names the menu and its object: \"More actions for claim CLM-0142\", not \"More\".",
+    "The menu is role=\"menu\", named by its trigger; items are menuitem, menuitemcheckbox or menuitemradio. Never put links, buttons, fields or other controls inside a menu except as items.",
+    "Keyboard (APG menu button): Enter, Space or ArrowDown open the menu on the first item, ArrowUp on the last; ArrowDown and ArrowUp move and wrap; Home and End jump; a typed letter jumps to the next item starting with it; Enter or Space choose; Escape closes and returns focus to the trigger; Tab closes and moves on to the next control.",
+    "Disabled items stay in the menu, are skipped by the arrows and are announced as unavailable. If an action is never possible for this person, leave it out.",
+    "Choosing an item closes the menu and returns focus to the trigger. A destructive item opens a confirmation (alertdialog) whose confirm button repeats the item's words (Delete claim).",
+    "Colour is never the only cue: a destructive item says what it deletes (Delete claim, not Delete), and its icon is trash.",
+    "Item labels and the trigger's text come from the translation files (Kinyarwanda, English, French) and wrap; the menu grows up to menu-max-width, then labels wrap.",
+    "Items are at least 40 tall with a mouse and 48 on touch screens; the menu stays inside the viewport, flips above the trigger when there is no room below, and scrolls past menu-max-height.",
+    "A language menu writes each language in its own language with lang on the item: Kinyarwanda (rw), English (en), Français (fr)."
+  ],
+  "related": [
+    {
+      "id": "button",
+      "relation": "The trigger: any variant and size (sm in tables and toolbars), or iconOnly with the more icon and an aria-label. A destructive Button inside a confirmation dialog finishes a destructive menu action."
+    },
+    {
+      "id": "select",
+      "relation": "Choosing a value for a form field (a native select). A menu is for actions, not form values."
+    },
+    {
+      "id": "side-navigation",
+      "relation": "The main sections of a product. Never a dropdown menu of pages."
+    },
+    {
+      "id": "dialog",
+      "relation": "A destructive item opens an alertdialog that confirms it (Delete claim? with Keep claim and Delete claim)."
+    },
+    {
+      "id": "table",
+      "relation": "Row actions: at most one visible ghost Button, then an iconOnly ghost sm Button with the more icon opening this menu, align end."
+    }
+  ],
+  "propAliases": {
+    "onClick": "onSelect (runs on click, Enter and Space; then the menu closes)",
+    "onPress": "onSelect",
+    "onAction": "onSelect",
+    "icon": "leadingIcon=\"<icon name>\"",
+    "startIcon": "leadingIcon=\"<icon name>\"",
+    "leftIcon": "leadingIcon=\"<icon name>\"",
+    "leadingVisual": "leadingIcon=\"<icon name>\"",
+    "prefix": "leadingIcon=\"<icon name>\"",
+    "danger": "variant=\"destructive\" (only for an action that deletes or removes data)",
+    "destructive": "variant=\"destructive\"",
+    "isDestructive": "variant=\"destructive\"",
+    "isDanger": "variant=\"destructive\"",
+    "intent": "variant",
+    "tone": "variant",
+    "color": "variant",
+    "kind": "variant",
+    "shortcut": "trailingText (and aria-keyshortcuts for a real shortcut)",
+    "hint": "trailingText for short text at the end, or description for a second line",
+    "kbd": "trailingText",
+    "suffix": "trailingText",
+    "trailingVisual": "trailingText",
+    "subtitle": "description",
+    "helperText": "description",
+    "supportingText": "description",
+    "secondaryText": "description",
+    "isDisabled": "disabled",
+    "href": "asChild with a link inside: <DropdownMenuItem asChild><a href=\"...\">...</a></DropdownMenuItem>",
+    "label": "the children (the visible label)",
+    "checked": "DropdownMenuCheckboxItem checked, or DropdownMenuRadioItem inside a DropdownMenuRadioGroup",
+    "selected": "DropdownMenuCheckboxItem checked, or DropdownMenuRadioItem inside a DropdownMenuRadioGroup",
+    "size": "nothing: menu items have one size (40 tall, 48 on touch screens)"
+  },
+  "valueAliases": {
+    "variant": {
+      "danger": "destructive",
+      "error": "destructive",
+      "delete": "destructive",
+      "red": "destructive",
+      "negative": "destructive",
+      "critical": "destructive",
+      "normal": "default (or leave variant out)",
+      "neutral": "default (or leave variant out)",
+      "primary": "default (or leave variant out)"
+    }
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/field.spec.json (scaffolded by npm run new:component). Only judgement lives here; props, values and defaults are read from registry/ui/field.tsx (the Field props) and tokens/tokens.json. The other components in field.tsx (Fieldset, FieldLabel, FieldHint, FieldError, FieldBox, FieldAction, FieldTextProvider) are generated into the spec's \"parts\" from their props types, and lint:usage checks them; the hooks (useFieldControl, useFieldset) are described in specs/field.md. Set status to \"approved\" when the component is reviewed.",
+  "name": "Field",
+  "title": "Field",
+  "status": "approved",
+  "summary": "The label, hint and error parts every RSSB form control is built from, and Fieldset, which groups several controls under one question.",
+  "group": "forms",
+  "page": "/components/field",
+  "keywords": ["fieldset", "legend", "label", "hint", "helper text", "error message", "form group", "required", "optional", "form field"],
+  "element": "div",
+  "importPath": "@/components/ui/field",
+  "dependencies": [
+    "@/lib/cn (docs/lib/cn.ts)",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)",
+    "RSSB Icon: icon.tsx and icon-data.ts (docs/registry/ui/), beside field.tsx"
+  ],
+  "variants": {},
+  "sizes": {},
+  "states": {
+    "default": {
+      "trigger": "At rest.",
+      "behaviour": "Label caption-medium text-secondary with \"(required)\" or \"(optional)\" in text-muted; hint caption-medium text-muted; the control 8 under the last of them."
+    },
+    "error": {
+      "trigger": "error prop (Field or Fieldset), or invalid.",
+      "behaviour": "The message under the hint: status-error icon, hidden \"Error:\", text-error. The control gets aria-invalid and border-error; aria-describedby lists the error, then the hint."
+    },
+    "disabled": {
+      "trigger": "disabled prop, or a disabled Fieldset around the field.",
+      "behaviour": "The control is disabled and draws its disabled look; label and hint keep their colours so people can still read what the field was."
+    }
+  },
+  "slots": {
+    "label": "The question, a noun phrase in sentence case, followed by \"(required)\" or \"(optional)\".",
+    "hint": "One sentence under the label and above the error.",
+    "error": "What went wrong and how to fix it, under the hint and above the control.",
+    "children": "One RSSB control that reads useFieldControl() for its id, aria-describedby and state."
+  },
+  "inheritedProps": {
+    "id": {
+      "description": "The id of the field's wrapper. For the control's id use controlId."
+    },
+    "className": {
+      "description": "Layout only (margin, grid placement, width). Never colour, height, padding or radius."
+    },
+    "ref": {
+      "type": "Ref<HTMLDivElement>",
+      "description": "Forwarded to the field's wrapper."
+    }
+  },
+  "accessibility": [
+    "Every control has a visible label above it; hideLabel exists only for SearchField and OtpInput, whose purpose is shown another way.",
+    "Order: label, hint, error, control. The control's aria-describedby lists the error id, then the hint id; the label's htmlFor points at the control.",
+    "\"(required)\" or \"(optional)\" in words after every label; \"(required)\" is hidden from screen readers because required and aria-required already say it; \"(optional)\" is read. Inside a Fieldset only the legend shows it.",
+    "Errors: the status-error icon is decorative, a visually hidden \"Error:\" (translated) leads the message, the control gets aria-invalid and border-error. Messages are not live regions; the form moves focus on submit.",
+    "Fieldset is a native fieldset and legend: the legend names the group; the group's hint and error are linked with aria-describedby on the fieldset (error first). Disabling a Fieldset disables every control inside it.",
+    "Words come from the translation files through FieldTextProvider: \"(required)\", \"(optional)\", \"Error:\", and the password action's words.",
+    "Labels, hints and errors wrap; never fix the width of text."
+  ],
+  "related": [
+    {
+      "id": "input",
+      "relation": "A single-line text field built on Field. Use it; never wrap a raw input in Field."
+    },
+    {
+      "id": "checkbox",
+      "relation": "Checkbox groups sit in a Fieldset: the legend is the question."
+    },
+    {
+      "id": "radio",
+      "relation": "A RadioGroup is a Fieldset with one name."
+    },
+    {
+      "id": "select",
+      "relation": "Built on Field and FieldBox."
+    },
+    {
+      "id": "textarea",
+      "relation": "Built on Field; its count is the only text under the box."
+    }
+  ],
+  "propAliases": {
+    "helperText": "hint",
+    "description": "hint",
+    "caption": "hint",
+    "errorMessage": "error",
+    "errorText": "error",
+    "isRequired": "required",
+    "isDisabled": "disabled",
+    "isReadOnly": "readOnly",
+    "isInvalid": "invalid",
+    "htmlFor": "controlId",
+    "labelFor": "controlId",
+    "inputId": "controlId",
+    "optional": "leave required off: the label then says (optional)",
+    "legend": "Fieldset (a group under one question), not Field",
+    "orientation": "nothing: lay the controls out with a className on their container"
+  },
+  "valueAliases": {}
+}

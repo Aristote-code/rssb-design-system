@@ -1,0 +1,95 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/error-summary.spec.json (scaffolded by npm run new:component). Only judgement lives here; props, values, defaults and tokens are read from registry/ui/error-summary.tsx and tokens/tokens.json. useErrorSummary and focusErrorTarget are described in specs/error-summary.md. Set status to \"approved\" when the component is reviewed.",
+  "name": "ErrorSummary",
+  "title": "Error summary",
+  "status": "approved",
+  "summary": "A list at the top of a form of every answer to fix after a submit, each a link that takes the person to its field.",
+  "group": "forms",
+  "page": "/components/error-summary",
+  "keywords": ["error summary", "validation summary", "form errors", "error list", "there is a problem", "error banner", "form validation", "errors at the top"],
+  "element": "div",
+  "importPath": "@/components/ui/error-summary",
+  "dependencies": [
+    "@/lib/cn (docs/lib/cn.ts)",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)",
+    "RSSB Field: field.tsx (the words), beside error-summary.tsx",
+    "RSSB Icon: icon.tsx and icon-data.ts (docs/registry/ui/), beside error-summary.tsx"
+  ],
+  "variants": {},
+  "sizes": {},
+  "states": {
+    "default": {
+      "trigger": "errors has at least one item, after a submit.",
+      "behaviour": "bg-surface box with a 1px border-error edge and radius-lg; the status-error icon and the heading (feature-bold, text-primary); an optional sentence; one underlined text-error link per error. With no errors nothing is drawn."
+    },
+    "focus": {
+      "trigger": "focus() from useErrorSummary() on submit (tabIndex -1: never a tab stop).",
+      "behaviour": "The page scrolls to the summary and a screen reader reads the heading and the list. With keyboard focus the focus-ring outline is drawn 2px outside the edge."
+    },
+    "link-focus": {
+      "trigger": "Tab onto an error link.",
+      "behaviour": "The focus ring around the link. Enter or a click moves focus to the control and scrolls its label (or its Fieldset's legend) into view."
+    }
+  },
+  "slots": {
+    "title": "The heading, \"There is a problem\" from FieldTextProvider (errorSummaryTitle). Change it only to translate it.",
+    "description": "One sentence under the heading when the list needs context, such as a file whose rows were not imported.",
+    "errors": "{ message, target } per error, in page order. message is word for word the error next to the field; target is the control's id."
+  },
+  "inheritedProps": {
+    "id": {
+      "description": "The summary's id."
+    },
+    "className": {
+      "description": "Layout only (margin, width, grid placement). Never colour, padding, border or radius."
+    },
+    "ref": {
+      "type": "Ref<HTMLDivElement>",
+      "description": "The summary box. Pass the ref from useErrorSummary() so focus() can reach it."
+    }
+  },
+  "accessibility": [
+    "On submit with errors, focus moves to the summary (tabIndex -1, useErrorSummary().focus()), so a screen reader reads the heading and the list and the page scrolls to it. It is never a tab stop and has no role alert: moving focus is what announces it, and a live region would read it twice.",
+    "The heading is a real heading element (headingLevel 2 by default), so it shows in the page outline.",
+    "Each error is a link to the control's id. A click or Enter moves focus to the control and scrolls its label, or its Fieldset's legend, into view; the control then reads its label and its own error.",
+    "The words of each link match the error next to its field, word for word.",
+    "Add the translated \"Error: \" (errorPrefix from FieldTextProvider) to the start of the page title while the summary shows: it is the first thing a screen reader reads on a new page.",
+    "The red edge and the status-error icon are not the only signal: the heading says \"There is a problem\". The icon is decorative.",
+    "Words, including the heading, come from the translation files; the heading through FieldTextProvider (errorSummaryTitle)."
+  ],
+  "related": [
+    {
+      "id": "field",
+      "relation": "Each error in the summary is also shown next to its field (Field, Fieldset) in the same words."
+    },
+    {
+      "id": "input",
+      "relation": "Link an error to the Input's id."
+    },
+    {
+      "id": "button",
+      "relation": "The submit Button stays enabled; on submit the form validates, shows the summary and focuses it."
+    }
+  ],
+  "propAliases": {
+    "items": "errors",
+    "errorList": "errors",
+    "list": "errors",
+    "messages": "errors",
+    "heading": "title",
+    "titleText": "title",
+    "header": "title",
+    "level": "headingLevel",
+    "as": "headingLevel",
+    "headingAs": "headingLevel",
+    "descriptionText": "description",
+    "body": "description",
+    "autoFocus": "useErrorSummary(): pass its ref and call focus() in the submit handler",
+    "disableAutoFocus": "leave focus() out of the submit handler",
+    "variant": "nothing: there is one error summary",
+    "severity": "nothing: the error summary is for errors only",
+    "onDismiss": "nothing: it goes when the errors are fixed and the form is sent again",
+    "dismissible": "nothing: it goes when the errors are fixed and the form is sent again"
+  },
+  "valueAliases": {}
+}

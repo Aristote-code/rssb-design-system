@@ -1,0 +1,486 @@
+# Dropdown menu: rules for agents
+
+A short list of actions that opens from an RSSB Button: the actions of a table row or a card, the account menu under a person's name, a More actions button. Facts (props, values, tokens) of the item are in [dropdown-menu.spec.json](dropdown-menu.spec.json), generated from the code; this file says how to choose and lists every part. Copy `docs/registry/ui/dropdown-menu.tsx` to `components/ui/dropdown-menu.tsx` unchanged (it needs `@radix-ui/react-dropdown-menu`, `@radix-ui/react-slot`, the Button and the Icon), then:
+
+```tsx
+import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+
+export function ClaimActions() {
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger>
+        <Button variant="outline" trailingIcon="chevron-down">Claim actions</Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent>
+        <DropdownMenuItem leadingIcon="eye">View claim</DropdownMenuItem>
+        <DropdownMenuItem leadingIcon="document-download" trailingText="PDF">Download receipt</DropdownMenuItem>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem variant="destructive" leadingIcon="trash">Delete claim</DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
+```
+
+## Parts
+
+| Part | What it is | Props |
+|---|---|---|
+| DropdownMenu | The root; holds the open state | open, defaultOpen, onOpenChange, modal (default true) |
+| DropdownMenuTrigger | Wraps one RSSB Button; adds aria-haspopup, aria-expanded, aria-controls; adds no element | children: one Button |
+| DropdownMenuContent | The menu panel, in a portal at `z-popover` | align: "start" (default) or "end"; side: "bottom" (default) or "top" |
+| DropdownMenuItem | One action (menuitem) | `variant`, `leadingIcon`, `description`, `trailingText`, `disabled`, `onSelect`, `textValue`, `asChild` (spec) |
+| DropdownMenuCheckboxItem | A view setting turned on and off at once (menuitemcheckbox) | checked, onCheckedChange, description, disabled, onSelect |
+| DropdownMenuRadioGroup | One choice of several, applied at once (the language) | value, onValueChange |
+| DropdownMenuRadioItem | One option of a radio group (menuitemradio) | value, description, disabled, lang |
+| DropdownMenuGroup | Related items (group) | children |
+| DropdownMenuLabel | A heading for the items under it; names its group | children |
+| DropdownMenuSeparator | A rule between groups; always before a destructive item | none |
+
+There is no DropdownMenuShortcut (use `trailingText`), no sub-menu part and no `size`: items are 40 tall with a mouse and 48 on touch screens.
+
+## Rules
+
+1. **Actions only.** A menu runs an action the moment it is chosen. Picking a value a form submits is a Select; the main sections of a product are the SideNav. An item that goes to another page (View claim, Profile and settings) renders a link with `asChild`.
+2. **The trigger is an RSSB Button** inside DropdownMenuTrigger: any variant and size (`sm` in tables and toolbars). An icon-only trigger uses `<Icon name="more" />` and an `aria-label` that names the object: "More actions for claim CLM-0142", never "More".
+3. **Red only for deleting.** `variant="destructive"` only for an action that deletes or removes data. One per menu, last, after a DropdownMenuSeparator, naming the thing ("Delete claim", "Remove Keza"), and its `onSelect` opens a confirmation (alertdialog) that repeats the words. Sign out, Cancel, Close, Archive and Hide lose nothing: they are default items. Sign out goes last in the account menu, after a separator.
+4. **Icons on every item or none.** Mixed icons push labels out of line. Use `leadingIcon` with an RSSB icon name; the item draws it at 20.
+5. **`onSelect`, not onClick.** It runs on click, Enter and Space; the menu then closes and focus returns to the trigger. Call event.preventDefault() in it only to keep the menu open.
+6. **Labels:** a verb and the thing, sentence case, no full stop, from the translation files. They wrap; never truncate or fix the width. A `description` explains a choice that is not obvious; `trailingText` is a few characters at the end (PDF, a shortcut with `aria-keyshortcuts`).
+7. **Placement:** `align="end"` for a trigger at the right edge (table rows, cards, the account menu); the default start under a left-aligned button. The menu flips above the trigger and scrolls past eight items by itself: never position it by hand.
+8. **Short menus.** About eight items; group related ones under a DropdownMenuLabel. No sub-menus. A menu taller than `menu-max-height` (352) scrolls, so keep the account menu within it: Sign out must stay in view without scrolling.
+9. **Language menus** write each language in its own language with `lang` on the item: Kinyarwanda (rw), English (en), Français (fr).
+10. **Never restyle.** `className` on an item is for layout only; colours, height, padding, radius and type come from the component.
+
+## Good examples
+
+### Row actions in a table
+
+```tsx
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { Icon } from "@/components/ui/icon";
+
+export function ClaimRowActions({ onDownload, onDelete }: { onDownload: () => void; onDelete: () => void }) {
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger>
+        <Button variant="ghost" size="sm" iconOnly aria-label="More actions for claim CLM-0142">
+          <Icon name="more" />
+        </Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end">
+        <DropdownMenuItem leadingIcon="eye" asChild>
+          <Link href="/claims/CLM-0142">View claim</Link>
+        </DropdownMenuItem>
+        <DropdownMenuItem leadingIcon="document-download" trailingText="PDF" onSelect={onDownload}>
+          Download receipt
+        </DropdownMenuItem>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem variant="destructive" leadingIcon="trash" onSelect={onDelete}>
+          Delete claim
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
+```
+
+### Account menu with the language
+
+```tsx
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+
+export function AccountMenu({ language, onLanguage, onSignOut }: { language: string; onLanguage: (v: string) => void; onSignOut: () => void }) {
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger>
+        <Button variant="ghost" trailingIcon="chevron-down">Uwase Mutoni</Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end">
+        <DropdownMenuItem asChild>
+          <Link href="/profile">Profile and settings</Link>
+        </DropdownMenuItem>
+        <DropdownMenuSeparator />
+        <DropdownMenuRadioGroup value={language} onValueChange={onLanguage}>
+          <DropdownMenuLabel>Language</DropdownMenuLabel>
+          <DropdownMenuRadioItem value="rw" lang="rw">Kinyarwanda</DropdownMenuRadioItem>
+          <DropdownMenuRadioItem value="en" lang="en">English</DropdownMenuRadioItem>
+          <DropdownMenuRadioItem value="fr" lang="fr">Français</DropdownMenuRadioItem>
+        </DropdownMenuRadioGroup>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem onSelect={onSignOut}>Sign out</DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
+```
+
+### More actions on a card, no icons
+
+```tsx
+import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { Icon } from "@/components/ui/icon";
+
+export function DependantActions({ onEdit, onRemove }: { onEdit: () => void; onRemove: () => void }) {
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger>
+        <Button variant="outline" iconOnly aria-label="More actions for Keza Uwase">
+          <Icon name="more" />
+        </Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end">
+        <DropdownMenuItem onSelect={onEdit}>Edit dependant</DropdownMenuItem>
+        <DropdownMenuItem>View cover</DropdownMenuItem>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem variant="destructive" onSelect={onRemove}>Remove Keza</DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
+```
+
+### Choices that need explaining
+
+```tsx
+import { Button } from "@/components/ui/button";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+
+export function AddMenu() {
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger>
+        <Button variant="secondary" leadingIcon="add">Add</Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent>
+        <DropdownMenuItem leadingIcon="user-add" description="A child, spouse or parent you support">Add dependant</DropdownMenuItem>
+        <DropdownMenuItem leadingIcon="building" description="If you changed jobs, so your contributions are counted">Add employer</DropdownMenuItem>
+        <DropdownMenuItem leadingIcon="card-add" description="For refunds and benefits">Add bank account</DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
+```
+
+### View settings in a toolbar
+
+```tsx
+import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuCheckboxItem,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuLabel,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+
+export function ShowMenu({ paid, overdue, onPaid, onOverdue }: { paid: boolean; overdue: boolean; onPaid: (v: boolean) => void; onOverdue: (v: boolean) => void }) {
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger>
+        <Button variant="outline" size="sm" leadingIcon="filter">Show</Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent>
+        <DropdownMenuGroup>
+          <DropdownMenuLabel>Contributions</DropdownMenuLabel>
+          <DropdownMenuCheckboxItem checked={paid} onCheckedChange={onPaid}>Paid</DropdownMenuCheckboxItem>
+          <DropdownMenuCheckboxItem checked={overdue} onCheckedChange={onOverdue}>Overdue</DropdownMenuCheckboxItem>
+        </DropdownMenuGroup>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
+```
+
+### Table column visibility: keep the menu open
+
+```tsx
+import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuCheckboxItem,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuLabel,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+
+type Columns = { employer: boolean; amount: boolean };
+
+export function ColumnsMenu({ visible, onChange }: { visible: Columns; onChange: (next: Columns) => void }) {
+  // Several columns are usually changed in one go: preventDefault keeps the menu open after each.
+  const keepOpen = (event: Event) => event.preventDefault();
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger>
+        <Button variant="outline" size="sm" leadingIcon="setting-4">Columns</Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end">
+        <DropdownMenuGroup>
+          <DropdownMenuLabel>Show columns</DropdownMenuLabel>
+          <DropdownMenuCheckboxItem checked disabled>Month</DropdownMenuCheckboxItem>
+          <DropdownMenuCheckboxItem checked={visible.employer} onCheckedChange={(employer) => onChange({ ...visible, employer })} onSelect={keepOpen}>
+            Employer
+          </DropdownMenuCheckboxItem>
+          <DropdownMenuCheckboxItem checked={visible.amount} onCheckedChange={(amount) => onChange({ ...visible, amount })} onSelect={keepOpen}>
+            Contribution
+          </DropdownMenuCheckboxItem>
+        </DropdownMenuGroup>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
+```
+
+The column that names each row (Month) is a checked, disabled item: it shows that it is on and cannot be hidden.
+
+### Row actions that follow the row's state
+
+```tsx
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { Icon } from "@/components/ui/icon";
+
+type Employee = { id: string; name: string; suspended: boolean };
+
+export function EmployeeRowActions({ employee, onSuspend, onResume, onRemove }: { employee: Employee; onSuspend: () => void; onResume: () => void; onRemove: () => void }) {
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger>
+        <Button variant="ghost" size="sm" iconOnly aria-label={`More actions for ${employee.name}`}>
+          <Icon name="more" />
+        </Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end">
+        <DropdownMenuItem leadingIcon="eye" asChild>
+          <Link href={`/employees/${employee.id}`}>View employee</Link>
+        </DropdownMenuItem>
+        {employee.suspended ? (
+          <DropdownMenuItem leadingIcon="refresh" onSelect={onResume}>Resume contributions</DropdownMenuItem>
+        ) : (
+          <DropdownMenuItem leadingIcon="minus-circle" onSelect={onSuspend}>Suspend contributions</DropdownMenuItem>
+        )}
+        <DropdownMenuSeparator />
+        <DropdownMenuItem variant="destructive" leadingIcon="trash" onSelect={onRemove}>Remove from roster</DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
+```
+
+Show the one action that fits the row (Suspend or Resume), never both and never a disabled one. The trigger's `aria-label` names the person, so the triggers down the table are told apart.
+
+### An action that is unavailable for now, with the reason
+
+```tsx
+import { Button } from "@/components/ui/button";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+
+export function InReviewClaimActions({ onView }: { onView: () => void }) {
+  return (
+    <div className="flex flex-col items-start gap-8">
+      <DropdownMenu>
+        <DropdownMenuTrigger>
+          <Button variant="outline" trailingIcon="chevron-down">Claim actions</Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent>
+          <DropdownMenuItem leadingIcon="eye" onSelect={onView}>View claim</DropdownMenuItem>
+          <DropdownMenuItem leadingIcon="document-download" disabled>Download receipt</DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+      <p className="text-caption-regular text-secondary">The receipt is ready once the claim is paid.</p>
+    </div>
+  );
+}
+```
+
+A disabled item cannot explain itself: say why next to the trigger. Disable an item only when it will become possible (the receipt once the claim is paid); leave out an action this person can never take.
+
+### Actions bar at the bottom of the screen
+
+```tsx
+import { Button } from "@/components/ui/button";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+
+export function SelectedClaimsBar({ count, onDownload, onPrint }: { count: number; onDownload: () => void; onPrint: () => void }) {
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-16 rounded-lg border border-default bg-subtle px-16 py-12">
+      <p className="text-caption-regular text-secondary">{count} claims selected</p>
+      <DropdownMenu>
+        <DropdownMenuTrigger>
+          <Button variant="outline" size="sm" trailingIcon="chevron-up">Selected claims</Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent side="top" align="end">
+          <DropdownMenuItem leadingIcon="document-download" onSelect={onDownload}>Download receipts</DropdownMenuItem>
+          <DropdownMenuItem leadingIcon="printer" onSelect={onPrint}>Print claims</DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </div>
+  );
+}
+```
+
+`side="top"` only where above is the expected place; every menu already flips above its trigger by itself when there is no room below.
+
+## Bad examples, with the fix
+
+### Red for an action that deletes nothing
+
+```tsx bad
+import { Button } from "@/components/ui/button";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+
+export function AccountMenu() {
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger>
+        <Button variant="ghost">Uwase Mutoni</Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end">
+        <DropdownMenuItem>Profile</DropdownMenuItem>
+        <DropdownMenuItem variant="destructive">Sign out</DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
+```
+
+Fix: Sign out is a default item, last, after a DropdownMenuSeparator. Red means "this deletes something"; spend it only there.
+
+### Icons on some items only
+
+```tsx bad
+import { Button } from "@/components/ui/button";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+
+export function StatementMenu() {
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger>
+        <Button variant="outline">Statement</Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent>
+        <DropdownMenuItem leadingIcon="document-download">Download statement</DropdownMenuItem>
+        <DropdownMenuItem>Share statement</DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
+```
+
+Fix: give every item an icon (`leadingIcon="export"` on Share statement) or remove them all. The component warns in development.
+
+### A menu as the product's navigation
+
+```tsx bad
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+
+export function MainNav() {
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger>
+        <Button variant="ghost" trailingIcon="chevron-down">Menu</Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent>
+        <DropdownMenuItem asChild><Link href="/contributions">Contributions</Link></DropdownMenuItem>
+        <DropdownMenuItem asChild><Link href="/claims">Claims</Link></DropdownMenuItem>
+        <DropdownMenuItem asChild><Link href="/dependants">Dependants</Link></DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
+```
+
+Fix: the main sections are the SideNav (a drawer with a labelled Menu button on small screens). A menu holds actions on one thing.
+
+### Icon-only trigger without a name
+
+```tsx bad button-icon-only-label
+import { Button } from "@/components/ui/button";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { Icon } from "@/components/ui/icon";
+
+export function RowMenu() {
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger>
+        <Button variant="ghost" size="sm" iconOnly>
+          <Icon name="more" />
+        </Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end">
+        <DropdownMenuItem>View claim</DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
+```
+
+Fix: `aria-label="More actions for claim CLM-0142"`: the action and its object.
+
+### Guessed names: a danger variant and onClick
+
+```tsx bad unknown-value unknown-prop
+import { Button } from "@/components/ui/button";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+
+export function DependantMenu({ remove }: { remove: () => void }) {
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger>
+        <Button variant="outline">Dependant</Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent>
+        <DropdownMenuItem>Edit dependant</DropdownMenuItem>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem variant="danger" onClick={remove}>Remove dependant</DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
+```
+
+Fix: `variant="destructive"` and `onSelect` (it also runs on Enter and Space).

@@ -1,0 +1,1119 @@
+{
+  "name": "Icon",
+  "id": "icon",
+  "status": "approved",
+  "summary": "Draws one RSSB icon by name, in currentColor, at 16, 20 or 24. Decorative unless given an aria-label.",
+  "group": "foundations",
+  "page": "/foundations/icons",
+  "generated": {
+    "by": "docs/scripts/build-specs.mjs",
+    "from": [
+      "docs/registry/ui/icon.tsx",
+      "docs/registry/ui/icon-data.ts",
+      "docs/scripts/icon-list.json",
+      "tokens/tokens.json",
+      "docs/scripts/spec-meta/icon.json"
+    ],
+    "regenerate": "cd docs && npm run icons && npm run specs",
+    "note": "Generated file. Do not edit by hand; change the sources and regenerate."
+  },
+  "import": {
+    "statement": "import { Icon } from \"@/components/ui/icon\";",
+    "path": "@/components/ui/icon",
+    "registry": [
+      "docs/registry/ui/icon.tsx",
+      "docs/registry/ui/icon-data.ts"
+    ],
+    "howToInstall": "Copy docs/registry/ui/icon.tsx and docs/registry/ui/icon-data.ts to components/ui/ unchanged.",
+    "dependencies": [
+      "icon-data.ts (docs/registry/ui/icon-data.ts, generated; copy it beside icon.tsx unchanged)",
+      "@/lib/cn (docs/lib/cn.ts)",
+      "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)"
+    ]
+  },
+  "element": "svg",
+  "props": [
+    {
+      "name": "name",
+      "type": "IconName",
+      "values": [
+        "add",
+        "add-circle",
+        "add-square",
+        "arrange-square",
+        "arrange-square-2",
+        "arrow-down",
+        "arrow-left",
+        "arrow-right",
+        "arrow-square-down",
+        "arrow-square-left",
+        "arrow-square-right",
+        "arrow-square-up",
+        "arrow-up",
+        "bank",
+        "briefcase",
+        "building",
+        "buildings",
+        "cake",
+        "calculator",
+        "calendar",
+        "calendar-add",
+        "calendar-edit",
+        "calendar-tick",
+        "call",
+        "camera",
+        "card",
+        "card-add",
+        "card-receive",
+        "card-send",
+        "card-tick",
+        "category",
+        "chart",
+        "chevron-down",
+        "chevron-left",
+        "chevron-right",
+        "chevron-up",
+        "clipboard-text",
+        "clipboard-tick",
+        "clock",
+        "close",
+        "close-circle",
+        "close-square",
+        "copy",
+        "directbox-send",
+        "dislike",
+        "document",
+        "document-copy",
+        "document-download",
+        "document-normal",
+        "document-text",
+        "document-upload",
+        "edit",
+        "empty-wallet",
+        "export",
+        "eye",
+        "eye-slash",
+        "filter",
+        "filter-search",
+        "finger-scan",
+        "flag",
+        "folder",
+        "folder-add",
+        "folder-open",
+        "gallery",
+        "global",
+        "graph",
+        "health",
+        "heart",
+        "home",
+        "home-3",
+        "hospital",
+        "import",
+        "info-circle",
+        "key",
+        "language-square",
+        "like",
+        "link",
+        "location",
+        "location-slash",
+        "lock",
+        "login",
+        "logout",
+        "map",
+        "medal",
+        "medal-star",
+        "menu",
+        "message-question",
+        "message-text",
+        "messages-3",
+        "minus",
+        "minus-circle",
+        "minus-square",
+        "money",
+        "money-tick",
+        "more",
+        "more-circle",
+        "more-square",
+        "notification",
+        "password-check",
+        "people",
+        "percentage-square",
+        "personalcard",
+        "play-circle",
+        "printer",
+        "profile",
+        "profile-2user",
+        "profile-circle",
+        "receipt",
+        "receipt-add",
+        "receipt-edit",
+        "receipt-text",
+        "receive-square",
+        "refresh",
+        "refresh-right-square",
+        "refresh-square-2",
+        "save-2",
+        "scan-barcode",
+        "search-normal",
+        "security-safe",
+        "setting-2",
+        "setting-4",
+        "shield-tick",
+        "sms",
+        "sms-notification",
+        "sort",
+        "star",
+        "status-error",
+        "status-info",
+        "status-success",
+        "status-warning",
+        "tag-cross",
+        "task-square",
+        "tick-circle",
+        "tick-square",
+        "timer",
+        "translate",
+        "trash",
+        "trend-up",
+        "unlock",
+        "user",
+        "user-add",
+        "user-edit",
+        "user-remove",
+        "user-square",
+        "user-tick",
+        "verify",
+        "wallet",
+        "wallet-add",
+        "wallet-money"
+      ],
+      "default": null,
+      "required": true,
+      "description": "Which icon. One of ICON_NAMES (the names list in specs/icon.spec.json)."
+    },
+    {
+      "name": "size",
+      "type": "16 | 20 | 24",
+      "values": [
+        16,
+        20,
+        24
+      ],
+      "default": 20,
+      "required": false,
+      "description": "16, 20 (default) or 24 px. Inside a Button the button sets it: leave it out."
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Names an icon that carries meaning on its own. Without it the icon is decorative and hidden from screen readers."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Layout only (margin, flex, shrink). Colour comes from the surrounding text; to set it, use text-icon-default or text-icon-strong."
+    }
+  ],
+  "sizes": [
+    {
+      "name": 16,
+      "default": false,
+      "use": "Beside caption-size text (14/20), in dense table cells, chips and badges. A sm Button draws its icons at 16.",
+      "box": {
+        "token": "icon-16",
+        "var": "--rssb-icon-16",
+        "value": "16px"
+      },
+      "strokeWidthPx": 1
+    },
+    {
+      "name": 20,
+      "default": true,
+      "use": "Default. Beside body text (16/24), in inputs, menu items and list rows. A md or lg Button draws its icons at 20.",
+      "box": {
+        "token": "icon-20",
+        "var": "--rssb-icon-20",
+        "value": "20px"
+      },
+      "strokeWidthPx": 1.25
+    },
+    {
+      "name": 24,
+      "default": false,
+      "use": "A standalone icon that is the action (dialog close, toolbar), empty states, feature lists.",
+      "box": {
+        "token": "icon-24",
+        "var": "--rssb-icon-24",
+        "value": "24px"
+      },
+      "strokeWidthPx": 1.5
+    }
+  ],
+  "stroke": {
+    "width": 1.5,
+    "grid": 24,
+    "scales": true,
+    "note": "Drawn once on the 24 grid with a 1.5 stroke, round caps and joins. The stroke scales with the box: 1px at 16, 1.25px at 20, 1.5px at 24 (as a resized Figma instance). Dot marks (the dot of info-circle, the dots of more) are 2 wide on the grid, as in the source and in Figma."
+  },
+  "colour": {
+    "default": "currentColor: the icon takes the colour of the text around it.",
+    "rule": "Leave the colour to the text in almost every case (a status-error icon in an error message is text-error). To set an icon apart from its text, put an icon colour class on it: text-icon-default for icons that support text (chevrons, field icons), text-icon-strong for an icon that is the action. Never a literal colour or a primitive.",
+    "tokens": [
+      {
+        "token": "icon-default",
+        "var": "--rssb-icon-default",
+        "light": "#637083",
+        "dark": "#97a1af"
+      },
+      {
+        "token": "icon-strong",
+        "var": "--rssb-icon-strong",
+        "light": "#2a3442",
+        "dark": "#e4e7ec"
+      }
+    ]
+  },
+  "names": [
+    "add",
+    "add-circle",
+    "add-square",
+    "arrange-square",
+    "arrange-square-2",
+    "arrow-down",
+    "arrow-left",
+    "arrow-right",
+    "arrow-square-down",
+    "arrow-square-left",
+    "arrow-square-right",
+    "arrow-square-up",
+    "arrow-up",
+    "bank",
+    "briefcase",
+    "building",
+    "buildings",
+    "cake",
+    "calculator",
+    "calendar",
+    "calendar-add",
+    "calendar-edit",
+    "calendar-tick",
+    "call",
+    "camera",
+    "card",
+    "card-add",
+    "card-receive",
+    "card-send",
+    "card-tick",
+    "category",
+    "chart",
+    "chevron-down",
+    "chevron-left",
+    "chevron-right",
+    "chevron-up",
+    "clipboard-text",
+    "clipboard-tick",
+    "clock",
+    "close",
+    "close-circle",
+    "close-square",
+    "copy",
+    "directbox-send",
+    "dislike",
+    "document",
+    "document-copy",
+    "document-download",
+    "document-normal",
+    "document-text",
+    "document-upload",
+    "edit",
+    "empty-wallet",
+    "export",
+    "eye",
+    "eye-slash",
+    "filter",
+    "filter-search",
+    "finger-scan",
+    "flag",
+    "folder",
+    "folder-add",
+    "folder-open",
+    "gallery",
+    "global",
+    "graph",
+    "health",
+    "heart",
+    "home",
+    "home-3",
+    "hospital",
+    "import",
+    "info-circle",
+    "key",
+    "language-square",
+    "like",
+    "link",
+    "location",
+    "location-slash",
+    "lock",
+    "login",
+    "logout",
+    "map",
+    "medal",
+    "medal-star",
+    "menu",
+    "message-question",
+    "message-text",
+    "messages-3",
+    "minus",
+    "minus-circle",
+    "minus-square",
+    "money",
+    "money-tick",
+    "more",
+    "more-circle",
+    "more-square",
+    "notification",
+    "password-check",
+    "people",
+    "percentage-square",
+    "personalcard",
+    "play-circle",
+    "printer",
+    "profile",
+    "profile-2user",
+    "profile-circle",
+    "receipt",
+    "receipt-add",
+    "receipt-edit",
+    "receipt-text",
+    "receive-square",
+    "refresh",
+    "refresh-right-square",
+    "refresh-square-2",
+    "save-2",
+    "scan-barcode",
+    "search-normal",
+    "security-safe",
+    "setting-2",
+    "setting-4",
+    "shield-tick",
+    "sms",
+    "sms-notification",
+    "sort",
+    "star",
+    "status-error",
+    "status-info",
+    "status-success",
+    "status-warning",
+    "tag-cross",
+    "task-square",
+    "tick-circle",
+    "tick-square",
+    "timer",
+    "translate",
+    "trash",
+    "trend-up",
+    "unlock",
+    "user",
+    "user-add",
+    "user-edit",
+    "user-remove",
+    "user-square",
+    "user-tick",
+    "verify",
+    "wallet",
+    "wallet-add",
+    "wallet-money"
+  ],
+  "categories": [
+    {
+      "id": "action",
+      "title": "Actions",
+      "names": [
+        "add",
+        "add-circle",
+        "add-square",
+        "close",
+        "close-circle",
+        "close-square",
+        "copy",
+        "document-copy",
+        "document-normal",
+        "edit",
+        "export",
+        "filter",
+        "filter-search",
+        "import",
+        "link",
+        "login",
+        "logout",
+        "minus",
+        "minus-circle",
+        "minus-square",
+        "printer",
+        "refresh",
+        "refresh-right-square",
+        "refresh-square-2",
+        "save-2",
+        "search-normal",
+        "setting-4",
+        "sort",
+        "trash"
+      ]
+    },
+    {
+      "id": "arrow",
+      "title": "Arrows",
+      "names": [
+        "arrange-square",
+        "arrange-square-2",
+        "arrow-down",
+        "arrow-left",
+        "arrow-right",
+        "arrow-square-down",
+        "arrow-square-left",
+        "arrow-square-right",
+        "arrow-square-up",
+        "arrow-up",
+        "chevron-down",
+        "chevron-left",
+        "chevron-right",
+        "chevron-up",
+        "receive-square"
+      ]
+    },
+    {
+      "id": "status",
+      "title": "Status",
+      "names": [
+        "info-circle",
+        "shield-tick",
+        "status-error",
+        "status-info",
+        "status-success",
+        "status-warning",
+        "tick-circle",
+        "tick-square",
+        "verify"
+      ]
+    },
+    {
+      "id": "interface",
+      "title": "Interface",
+      "names": [
+        "cake",
+        "category",
+        "dislike",
+        "flag",
+        "heart",
+        "home",
+        "home-3",
+        "like",
+        "medal",
+        "medal-star",
+        "menu",
+        "more",
+        "more-circle",
+        "more-square",
+        "notification",
+        "setting-2",
+        "star",
+        "tag-cross"
+      ]
+    },
+    {
+      "id": "security",
+      "title": "Security",
+      "names": [
+        "eye",
+        "eye-slash",
+        "finger-scan",
+        "key",
+        "lock",
+        "password-check",
+        "scan-barcode",
+        "security-safe",
+        "unlock"
+      ]
+    },
+    {
+      "id": "people",
+      "title": "People",
+      "names": [
+        "people",
+        "personalcard",
+        "profile",
+        "profile-2user",
+        "profile-circle",
+        "user",
+        "user-add",
+        "user-edit",
+        "user-remove",
+        "user-square",
+        "user-tick"
+      ]
+    },
+    {
+      "id": "money",
+      "title": "Money and payments",
+      "names": [
+        "bank",
+        "calculator",
+        "card",
+        "card-add",
+        "card-receive",
+        "card-send",
+        "card-tick",
+        "chart",
+        "empty-wallet",
+        "graph",
+        "money",
+        "money-tick",
+        "percentage-square",
+        "receipt",
+        "receipt-add",
+        "receipt-edit",
+        "receipt-text",
+        "trend-up",
+        "wallet",
+        "wallet-add",
+        "wallet-money"
+      ]
+    },
+    {
+      "id": "document",
+      "title": "Documents and media",
+      "names": [
+        "camera",
+        "clipboard-text",
+        "clipboard-tick",
+        "document",
+        "document-download",
+        "document-text",
+        "document-upload",
+        "folder",
+        "folder-add",
+        "folder-open",
+        "gallery",
+        "play-circle",
+        "task-square"
+      ]
+    },
+    {
+      "id": "time",
+      "title": "Date and time",
+      "names": [
+        "calendar",
+        "calendar-add",
+        "calendar-edit",
+        "calendar-tick",
+        "clock",
+        "timer"
+      ]
+    },
+    {
+      "id": "communication",
+      "title": "Communication",
+      "names": [
+        "call",
+        "directbox-send",
+        "language-square",
+        "message-question",
+        "message-text",
+        "messages-3",
+        "sms",
+        "sms-notification",
+        "translate"
+      ]
+    },
+    {
+      "id": "location",
+      "title": "Location",
+      "names": [
+        "global",
+        "location",
+        "location-slash",
+        "map"
+      ]
+    },
+    {
+      "id": "organisation",
+      "title": "Organisations",
+      "names": [
+        "briefcase",
+        "building",
+        "buildings",
+        "health",
+        "hospital"
+      ]
+    }
+  ],
+  "statusNames": [
+    {
+      "name": "status-success",
+      "means": "Success, paid, approved, done (tick in a circle)."
+    },
+    {
+      "name": "status-warning",
+      "means": "Warning, needs attention soon, due (triangle)."
+    },
+    {
+      "name": "status-error",
+      "means": "Error, failed, overdue, rejected (octagon)."
+    },
+    {
+      "name": "status-info",
+      "means": "Information, a neutral notice (i in a circle)."
+    }
+  ],
+  "aliases": [
+    {
+      "alias": "danger",
+      "use": "status-warning",
+      "note": "Draws the same icon as its target so old code still works; npm run lint:usage flags it (icon-alias). Write the target name."
+    },
+    {
+      "alias": "warning",
+      "use": "status-error",
+      "note": "Draws the same icon as its target so old code still works; npm run lint:usage flags it (icon-alias). Write the target name."
+    },
+    {
+      "alias": "status-up",
+      "use": "trend-up",
+      "note": "Draws the same icon as its target so old code still works; npm run lint:usage flags it (icon-alias). Write the target name."
+    }
+  ],
+  "nameAliases": {
+    "plus": "add",
+    "new": "add",
+    "x": "close",
+    "cross": "close",
+    "times": "close",
+    "check": "tick-circle",
+    "checkmark": "tick-circle",
+    "tick": "tick-circle",
+    "success": "status-success",
+    "info": "info-circle",
+    "information": "info-circle",
+    "alert": "status-warning",
+    "error": "status-error",
+    "warning-triangle": "status-warning",
+    "search": "search-normal",
+    "magnifier": "search-normal",
+    "delete": "trash",
+    "remove": "trash",
+    "bin": "trash",
+    "pencil": "edit",
+    "pen": "edit",
+    "settings": "setting-2",
+    "setting": "setting-2",
+    "gear": "setting-2",
+    "cog": "setting-2",
+    "bell": "notification",
+    "notifications": "notification",
+    "download": "import",
+    "upload": "export",
+    "back": "arrow-left",
+    "next": "arrow-right",
+    "caret-down": "chevron-down",
+    "caret-up": "chevron-up",
+    "caret-left": "chevron-left",
+    "caret-right": "chevron-right",
+    "arrow-down-1": "chevron-down",
+    "arrow-up-1": "chevron-up",
+    "arrow-left-2": "chevron-left",
+    "arrow-right-3": "chevron-right",
+    "hamburger": "menu",
+    "dots": "more",
+    "ellipsis": "more",
+    "more-horizontal": "more",
+    "kebab": "more",
+    "user-circle": "profile-circle",
+    "users": "profile-2user",
+    "group": "people",
+    "mail": "sms",
+    "email": "sms",
+    "envelope": "sms",
+    "message": "message-text",
+    "chat": "messages-3",
+    "phone": "call",
+    "date": "calendar",
+    "time": "clock",
+    "hourglass": "timer",
+    "bookmark": "save-2",
+    "save": "save-2",
+    "visible": "eye",
+    "hidden": "eye-slash",
+    "eye-off": "eye-slash",
+    "sign-out": "logout",
+    "sign-in": "login",
+    "payment": "card-send",
+    "pay": "card-send",
+    "refund": "card-receive",
+    "invoice": "receipt-text",
+    "statement": "receipt-text",
+    "file": "document",
+    "file-text": "document-text",
+    "image": "gallery",
+    "photo": "gallery",
+    "globe": "global",
+    "world": "global",
+    "pin": "location",
+    "map-pin": "location",
+    "employer": "building",
+    "company": "building",
+    "medical": "hospital",
+    "id-card": "personalcard",
+    "dependants": "profile-2user",
+    "family": "profile-2user",
+    "shield": "security-safe",
+    "verified": "verify",
+    "refresh-cw": "refresh",
+    "reload": "refresh",
+    "sliders": "setting-4",
+    "funnel": "filter",
+    "grid": "category",
+    "dashboard": "category",
+    "house": "home",
+    "printer-icon": "printer",
+    "attach": "link",
+    "external-link": "export",
+    "play": "play-circle",
+    "language": "translate",
+    "help": "message-question",
+    "question": "message-question",
+    "money-send": "card-send",
+    "money-recive": "card-receive",
+    "money-receive": "card-receive",
+    "failed": "status-error",
+    "overdue": "status-error",
+    "paid": "status-success",
+    "notice": "status-info",
+    "growth": "trend-up",
+    "trend": "trend-up"
+  },
+  "figma": [
+    {
+      "figmaSet": "2users",
+      "name": "profile-2user"
+    },
+    {
+      "figmaSet": "Add",
+      "name": "add-square"
+    },
+    {
+      "figmaSet": "Arrange",
+      "name": "arrange-square-2"
+    },
+    {
+      "figmaSet": "Arrange02",
+      "name": "arrange-square"
+    },
+    {
+      "figmaSet": "Arrow_Down",
+      "name": "arrow-down"
+    },
+    {
+      "figmaSet": "arrow_Left",
+      "name": "arrow-left"
+    },
+    {
+      "figmaSet": "arrow_right",
+      "name": "arrow-right"
+    },
+    {
+      "figmaSet": "Arrow_Square_Down",
+      "name": "arrow-square-down"
+    },
+    {
+      "figmaSet": "Arrow_Square_Left",
+      "name": "arrow-square-left"
+    },
+    {
+      "figmaSet": "Arrow_Square_Right",
+      "name": "arrow-square-right"
+    },
+    {
+      "figmaSet": "Arrow_Square_Up",
+      "name": "arrow-square-up"
+    },
+    {
+      "figmaSet": "arrow_up",
+      "name": "arrow-up"
+    },
+    {
+      "figmaSet": "Cake",
+      "name": "cake"
+    },
+    {
+      "figmaSet": "Calendar",
+      "name": "calendar"
+    },
+    {
+      "figmaSet": "Calendar_Tick",
+      "name": "calendar-tick"
+    },
+    {
+      "figmaSet": "Category",
+      "name": "category"
+    },
+    {
+      "figmaSet": "Close",
+      "name": "close-square"
+    },
+    {
+      "figmaSet": "Copy",
+      "name": "document-copy"
+    },
+    {
+      "figmaSet": "Danger",
+      "name": "status-warning"
+    },
+    {
+      "figmaSet": "Delete",
+      "name": "trash"
+    },
+    {
+      "figmaSet": "Dislike",
+      "name": "dislike"
+    },
+    {
+      "figmaSet": "Document",
+      "name": "document"
+    },
+    {
+      "figmaSet": "Document_Text",
+      "name": "document-text"
+    },
+    {
+      "figmaSet": "Download",
+      "name": "receive-square"
+    },
+    {
+      "figmaSet": "Edit",
+      "name": "edit"
+    },
+    {
+      "figmaSet": "Eye",
+      "name": "eye"
+    },
+    {
+      "figmaSet": "Eye_Slash",
+      "name": "eye-slash"
+    },
+    {
+      "figmaSet": "Flag",
+      "name": "flag"
+    },
+    {
+      "figmaSet": "Folder",
+      "name": "folder"
+    },
+    {
+      "figmaSet": "Globe",
+      "name": "global"
+    },
+    {
+      "figmaSet": "Heart",
+      "name": "heart"
+    },
+    {
+      "figmaSet": "Home",
+      "name": "home"
+    },
+    {
+      "figmaSet": "Home",
+      "name": "home-3"
+    },
+    {
+      "figmaSet": "Info_Circle",
+      "name": "info-circle"
+    },
+    {
+      "figmaSet": "Key",
+      "name": "key"
+    },
+    {
+      "figmaSet": "Like",
+      "name": "like"
+    },
+    {
+      "figmaSet": "Location",
+      "name": "location"
+    },
+    {
+      "figmaSet": "Location_Slash",
+      "name": "location-slash"
+    },
+    {
+      "figmaSet": "Lock",
+      "name": "lock"
+    },
+    {
+      "figmaSet": "Mail",
+      "name": "sms"
+    },
+    {
+      "figmaSet": "Mail_Notification",
+      "name": "sms-notification"
+    },
+    {
+      "figmaSet": "Map",
+      "name": "map"
+    },
+    {
+      "figmaSet": "Medal",
+      "name": "medal"
+    },
+    {
+      "figmaSet": "Medal_Star",
+      "name": "medal-star"
+    },
+    {
+      "figmaSet": "Menu",
+      "name": "menu"
+    },
+    {
+      "figmaSet": "Message",
+      "name": "messages-3"
+    },
+    {
+      "figmaSet": "Minus",
+      "name": "minus-square"
+    },
+    {
+      "figmaSet": "More",
+      "name": "more-square"
+    },
+    {
+      "figmaSet": "Notification",
+      "name": "notification"
+    },
+    {
+      "figmaSet": "Password",
+      "name": "password-check"
+    },
+    {
+      "figmaSet": "Paste",
+      "name": "document-normal"
+    },
+    {
+      "figmaSet": "People",
+      "name": "people"
+    },
+    {
+      "figmaSet": "Percentage",
+      "name": "percentage-square"
+    },
+    {
+      "figmaSet": "Play circle",
+      "name": "play-circle"
+    },
+    {
+      "figmaSet": "Profile",
+      "name": "profile"
+    },
+    {
+      "figmaSet": "Receipt",
+      "name": "receipt-edit"
+    },
+    {
+      "figmaSet": "Refresh_Right",
+      "name": "refresh-right-square"
+    },
+    {
+      "figmaSet": "Reload",
+      "name": "refresh-square-2"
+    },
+    {
+      "figmaSet": "Save/Bookmark",
+      "name": "save-2"
+    },
+    {
+      "figmaSet": "search icon",
+      "name": "search-normal"
+    },
+    {
+      "figmaSet": "Search_Filter",
+      "name": "filter"
+    },
+    {
+      "figmaSet": "Security/Safe",
+      "name": "security-safe"
+    },
+    {
+      "figmaSet": "Send",
+      "name": "directbox-send"
+    },
+    {
+      "figmaSet": "Settings",
+      "name": "setting-2"
+    },
+    {
+      "figmaSet": "Star",
+      "name": "star"
+    },
+    {
+      "figmaSet": "Tag_Cross",
+      "name": "tag-cross"
+    },
+    {
+      "figmaSet": "Tick",
+      "name": "tick-square"
+    },
+    {
+      "figmaSet": "Timer",
+      "name": "timer"
+    },
+    {
+      "figmaSet": "User",
+      "name": "user-square"
+    },
+    {
+      "figmaSet": "User_Edit",
+      "name": "user-edit"
+    },
+    {
+      "figmaSet": "Wallet",
+      "name": "empty-wallet"
+    },
+    {
+      "figmaSet": "Wallet Add",
+      "name": "wallet-add"
+    }
+  ],
+  "states": [],
+  "setsAttributes": [
+    "viewBox",
+    "fill",
+    "stroke",
+    "aria-hidden",
+    "role",
+    "focusable",
+    "data-icon"
+  ],
+  "accessibility": [
+    "Decorative by default: the component sets aria-hidden=\"true\" and focusable=\"false\". Most icons repeat the words beside them.",
+    "An icon that carries meaning on its own (a status with no word next to it) gets aria-label; it is then role=\"img\" with that name.",
+    "An icon that is the whole control: label the control, not the icon. Use Button iconOnly with aria-label; a link that holds only an icon gets aria-label on the link.",
+    "Never let an icon be the only sign of a status: pair it with a word (Paid, Overdue).",
+    "Icons in Button leadingIcon and trailingIcon are always decorative; the label carries the meaning.",
+    "Never use a text glyph (✕, →, ⌕) as an icon: it depends on the font and is read out.",
+    "A status icon uses its status-* name (status-success, status-warning, status-error, status-info): the Iconsax names read backwards (danger is the warning triangle, warning the error octagon), so they are only aliases and lint:usage flags them."
+  ],
+  "related": [
+    {
+      "id": "button",
+      "relation": "leadingIcon and trailingIcon take an icon name and size it; iconOnly takes one <Icon> child without a size.",
+      "available": true
+    }
+  ],
+  "licence": {
+    "source": "Iconsax free icons, linear style (https://iconsax.io)",
+    "terms": "https://docs.iconsax.io/license-and-terms/usage-manifesto",
+    "rule": "Integrated into the Icon component only. Never copy the icons out as SVG files, publish them as a set or offer them for download. See ICONS-LICENSE.md."
+  }
+}

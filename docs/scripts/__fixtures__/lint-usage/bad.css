@@ -1,0 +1,17 @@
+/* lint:usage fixture: CSS findings. A comment `expect: rule[, rule]` names the findings on the NEXT line. */
+.claim-card {
+  /* expect: colour-literal */
+  background: #ffffff;
+  /* expect: colour-literal */
+  color: rgb(16, 22, 29);
+  /* expect: colour-literal */
+  border-color: navy;
+  /* expect: arbitrary-length */
+  padding: 12px 16px;
+  /* expect: unknown-css-var */
+  gap: var(--rssb-space-10);
+  /* expect: unknown-css-var */
+  outline-color: var(--focus);
+  /* expect: primitive-colour */
+  border: var(--rssb-border-width) solid var(--rssb-neutral-200);
+}

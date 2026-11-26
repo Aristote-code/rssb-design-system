@@ -1,0 +1,1700 @@
+{
+  "name": "Button",
+  "id": "button",
+  "status": "approved",
+  "summary": "Starts an action, such as submitting a form, saving changes or opening a dialog. For navigation, render a link through asChild.",
+  "group": "actions",
+  "page": "/components/button",
+  "generated": {
+    "by": "docs/scripts/build-specs.mjs",
+    "from": [
+      "docs/registry/ui/button.tsx",
+      "tokens/tokens.json",
+      "docs/scripts/spec-meta/button.json",
+      "docs/node_modules/@types/react/index.d.ts"
+    ],
+    "regenerate": "cd docs && npm run specs",
+    "note": "Generated file. Do not edit by hand; change the sources and regenerate."
+  },
+  "themes": {
+    "light": "Values from the RSSB Figma file (exceptions in tokens/PROPOSALS.md).",
+    "dark": "PROPOSAL, not yet in Figma (tokens/PROPOSALS.md section 1). Use the semantic tokens; never hard-code a dark value."
+  },
+  "import": {
+    "statement": "import { Button } from \"@/components/ui/button\";",
+    "path": "@/components/ui/button",
+    "registry": "docs/registry/ui/button.tsx",
+    "howToInstall": "Copy docs/registry/ui/button.tsx to components/ui/button.tsx unchanged.",
+    "dependencies": [
+      "@radix-ui/react-slot",
+      "@/lib/cn (docs/lib/cn.ts)",
+      "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)",
+      "RSSB Icon: icon.tsx and icon-data.ts (docs/registry/ui/), beside button.tsx"
+    ]
+  },
+  "element": "button",
+  "replacesElements": [
+    "button"
+  ],
+  "extends": [
+    "React.ButtonHTMLAttributes<HTMLButtonElement>"
+  ],
+  "props": [
+    {
+      "name": "variant",
+      "type": "\"primary\" | \"secondary\" | \"tertiary\" | \"outline\" | \"ghost\" | \"destructive\" | \"destructive-confirm\"",
+      "values": [
+        "primary",
+        "secondary",
+        "tertiary",
+        "outline",
+        "ghost",
+        "destructive",
+        "destructive-confirm"
+      ],
+      "default": "primary",
+      "required": false,
+      "source": "own",
+      "description": "Visual emphasis. Default \"primary\". \"destructive-confirm\" (solid red) only confirms a destructive action, as the last step of a confirmation; \"destructive\" (outlined red) everywhere else."
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "values": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "default": "md",
+      "required": false,
+      "source": "own",
+      "description": "sm 36, md 40 (default), lg 48."
+    },
+    {
+      "name": "leadingIcon",
+      "type": "IconName",
+      "valuesFrom": "icon.spec.json#/names",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "RSSB icon name drawn before the label, sized by the button. Decorative: hidden from screen readers."
+    },
+    {
+      "name": "trailingIcon",
+      "type": "IconName",
+      "valuesFrom": "icon.spec.json#/names",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "RSSB icon name drawn after the label, sized by the button. Decorative: hidden from screen readers."
+    },
+    {
+      "name": "iconOnly",
+      "type": "boolean",
+      "default": false,
+      "required": false,
+      "source": "own",
+      "description": "Square button holding one <Icon> as its child (no size: the button sets it). Needs aria-label."
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "default": false,
+      "required": false,
+      "source": "own",
+      "description": "Shows a spinner before the label (in place of leadingIcon), keeps focus, ignores clicks."
+    },
+    {
+      "name": "asChild",
+      "type": "boolean",
+      "default": false,
+      "required": false,
+      "source": "own",
+      "description": "Renders the single child (for example a link) with the button's styles. No loading state. With disabled, the link is inert: aria-disabled, out of the tab order, clicks do nothing."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "default": null,
+      "required": true,
+      "source": "inherited",
+      "description": "The label. For an icon-only button, the icon."
+    },
+    {
+      "name": "type",
+      "type": "\"submit\" | \"reset\" | \"button\"",
+      "values": [
+        "submit",
+        "reset",
+        "button"
+      ],
+      "default": "button",
+      "required": false,
+      "source": "inherited",
+      "description": "Defaults to \"button\" so it never submits a form by accident. Set \"submit\" on the button that submits."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": null,
+      "required": false,
+      "source": "inherited",
+      "description": "Blocks the action, removes the button from the tab order, shows a faded variant. With asChild the link is made inert the same way (aria-disabled, tabindex -1, clicks and navigation blocked). Prefer an enabled button that explains what is missing."
+    },
+    {
+      "name": "onClick",
+      "type": "MouseEventHandler<HTMLButtonElement>",
+      "default": null,
+      "required": false,
+      "source": "inherited",
+      "description": "Runs on click, Enter or Space. Not called while loading."
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "source": "inherited",
+      "description": "Accessible name when there is no visible text. Required with iconOnly."
+    },
+    {
+      "name": "aria-labelledby",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "source": "inherited",
+      "description": "Alternative to aria-label: the id of visible text that names the button."
+    },
+    {
+      "name": "aria-describedby",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "source": "inherited",
+      "description": "Points at text that explains the action, such as why it is unavailable."
+    },
+    {
+      "name": "form",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "source": "inherited",
+      "description": "The id of the form to submit, when the button sits outside it."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "source": "inherited",
+      "description": "Layout only (margin, width, flex). Never colour, height, padding or radius."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "default": null,
+      "required": false,
+      "source": "inherited",
+      "description": "Inline styles. Do not restyle a button in product UI: colours, height, padding and radius come from the variant and size."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLButtonElement>",
+      "default": null,
+      "required": false,
+      "source": "inherited",
+      "description": "Forwarded to the button element."
+    }
+  ],
+  "parts": [],
+  "variants": [
+    {
+      "name": "primary",
+      "default": true,
+      "intent": "The one action that moves the person forward on this view.",
+      "use": "Submit claim, Continue, Pay contribution, Confirm payment.",
+      "avoid": "More than one per view. Destructive actions.",
+      "tokens": {
+        "default": {
+          "background": {
+            "token": "bg-primary",
+            "var": "--rssb-bg-primary",
+            "light": "#3725c7",
+            "dark": "#3725c7"
+          },
+          "label": {
+            "token": "text-on-primary",
+            "var": "--rssb-text-on-primary",
+            "light": "#ffffff",
+            "dark": "#ffffff"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          }
+        },
+        "hover": {
+          "background": {
+            "token": "bg-primary-hover",
+            "var": "--rssb-bg-primary-hover",
+            "light": "#2c1e9f",
+            "dark": "#4c3bcd"
+          },
+          "label": {
+            "token": "text-on-primary",
+            "var": "--rssb-text-on-primary",
+            "light": "#ffffff",
+            "dark": "#ffffff"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          }
+        },
+        "pressed": {
+          "background": {
+            "token": "bg-primary-pressed",
+            "var": "--rssb-bg-primary-pressed",
+            "light": "#1c1364",
+            "dark": "#2c1e9f"
+          },
+          "label": {
+            "token": "text-on-primary",
+            "var": "--rssb-text-on-primary",
+            "light": "#ffffff",
+            "dark": "#ffffff"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          }
+        },
+        "disabled": {
+          "background": {
+            "token": "bg-primary-disabled",
+            "var": "--rssb-bg-primary-disabled",
+            "light": "#877cdd",
+            "dark": "#1c1364"
+          },
+          "label": {
+            "token": "text-on-primary-disabled",
+            "var": "--rssb-text-on-primary-disabled",
+            "light": "#ffffff",
+            "dark": "#868686"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          }
+        },
+        "focus-visible": {
+          "background": {
+            "token": "bg-primary",
+            "var": "--rssb-bg-primary",
+            "light": "#3725c7",
+            "dark": "#3725c7"
+          },
+          "label": {
+            "token": "text-on-primary",
+            "var": "--rssb-text-on-primary",
+            "light": "#ffffff",
+            "dark": "#ffffff"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          },
+          "outline": {
+            "token": "border-focus",
+            "var": "--rssb-border-focus",
+            "light": "#3725c7",
+            "dark": "#afa8e9"
+          }
+        },
+        "loading": {
+          "background": {
+            "token": "bg-primary",
+            "var": "--rssb-bg-primary",
+            "light": "#3725c7",
+            "dark": "#3725c7"
+          },
+          "label": {
+            "token": "text-on-primary",
+            "var": "--rssb-text-on-primary",
+            "light": "#ffffff",
+            "dark": "#ffffff"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          }
+        }
+      }
+    },
+    {
+      "name": "secondary",
+      "default": false,
+      "intent": "A useful second action beside the primary one. Filled, so it reads as a button without competing.",
+      "use": "Save draft, Download statement next to Continue.",
+      "avoid": "As the main action. As a second primary.",
+      "tokens": {
+        "default": {
+          "background": {
+            "token": "bg-secondary",
+            "var": "--rssb-bg-secondary",
+            "light": "#f2f4f7",
+            "dark": "#414e62"
+          },
+          "label": {
+            "token": "text-on-secondary",
+            "var": "--rssb-text-on-secondary",
+            "light": "#3725c7",
+            "dark": "#d7d3f4"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          }
+        },
+        "hover": {
+          "background": {
+            "token": "bg-secondary-hover",
+            "var": "--rssb-bg-secondary-hover",
+            "light": "#e4e7ec",
+            "dark": "#2a3442"
+          },
+          "label": {
+            "token": "text-on-secondary-hover",
+            "var": "--rssb-text-on-secondary-hover",
+            "light": "#2c1e9f",
+            "dark": "#d7d3f4"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          }
+        },
+        "pressed": {
+          "background": {
+            "token": "bg-primary-subtle",
+            "var": "--rssb-bg-primary-subtle",
+            "light": "#ebe9f9",
+            "dark": "#110b3c"
+          },
+          "label": {
+            "token": "text-on-secondary-hover",
+            "var": "--rssb-text-on-secondary-hover",
+            "light": "#2c1e9f",
+            "dark": "#d7d3f4"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          }
+        },
+        "disabled": {
+          "background": {
+            "token": "bg-secondary-disabled",
+            "var": "--rssb-bg-secondary-disabled",
+            "light": "#f9f9fb",
+            "dark": "#2a3442"
+          },
+          "label": {
+            "token": "text-link-disabled",
+            "var": "--rssb-text-link-disabled",
+            "light": "#877cdd",
+            "dark": "#84839e"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          }
+        },
+        "focus-visible": {
+          "background": {
+            "token": "bg-secondary",
+            "var": "--rssb-bg-secondary",
+            "light": "#f2f4f7",
+            "dark": "#414e62"
+          },
+          "label": {
+            "token": "text-on-secondary",
+            "var": "--rssb-text-on-secondary",
+            "light": "#3725c7",
+            "dark": "#d7d3f4"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          },
+          "outline": {
+            "token": "border-focus",
+            "var": "--rssb-border-focus",
+            "light": "#3725c7",
+            "dark": "#afa8e9"
+          }
+        },
+        "loading": {
+          "background": {
+            "token": "bg-secondary",
+            "var": "--rssb-bg-secondary",
+            "light": "#f2f4f7",
+            "dark": "#414e62"
+          },
+          "label": {
+            "token": "text-on-secondary",
+            "var": "--rssb-text-on-secondary",
+            "light": "#3725c7",
+            "dark": "#d7d3f4"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          }
+        }
+      }
+    },
+    {
+      "name": "tertiary",
+      "default": false,
+      "intent": "A lighter brand action that adds to the task: indigo label, no fill, tinted on hover.",
+      "use": "Add another dependant, Show more contributions.",
+      "avoid": "Repeated actions in table rows or cards (use ghost).",
+      "tokens": {
+        "default": {
+          "background": {
+            "token": null,
+            "value": "transparent"
+          },
+          "label": {
+            "token": "text-on-secondary",
+            "var": "--rssb-text-on-secondary",
+            "light": "#3725c7",
+            "dark": "#d7d3f4"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          }
+        },
+        "hover": {
+          "background": {
+            "token": "bg-primary-subtle",
+            "var": "--rssb-bg-primary-subtle",
+            "light": "#ebe9f9",
+            "dark": "#110b3c"
+          },
+          "label": {
+            "token": "text-on-secondary-hover",
+            "var": "--rssb-text-on-secondary-hover",
+            "light": "#2c1e9f",
+            "dark": "#d7d3f4"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          }
+        },
+        "pressed": {
+          "background": {
+            "token": "bg-primary-subtle-pressed",
+            "var": "--rssb-bg-primary-subtle-pressed",
+            "light": "#d7d3f4",
+            "dark": "#1c1364"
+          },
+          "label": {
+            "token": "text-on-secondary-hover",
+            "var": "--rssb-text-on-secondary-hover",
+            "light": "#2c1e9f",
+            "dark": "#d7d3f4"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          }
+        },
+        "disabled": {
+          "background": {
+            "token": null,
+            "value": "transparent"
+          },
+          "label": {
+            "token": "text-link-disabled",
+            "var": "--rssb-text-link-disabled",
+            "light": "#877cdd",
+            "dark": "#84839e"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          }
+        },
+        "focus-visible": {
+          "background": {
+            "token": null,
+            "value": "transparent"
+          },
+          "label": {
+            "token": "text-on-secondary",
+            "var": "--rssb-text-on-secondary",
+            "light": "#3725c7",
+            "dark": "#d7d3f4"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          },
+          "outline": {
+            "token": "border-focus",
+            "var": "--rssb-border-focus",
+            "light": "#3725c7",
+            "dark": "#afa8e9"
+          }
+        },
+        "loading": {
+          "background": {
+            "token": null,
+            "value": "transparent"
+          },
+          "label": {
+            "token": "text-on-secondary",
+            "var": "--rssb-text-on-secondary",
+            "light": "#3725c7",
+            "dark": "#d7d3f4"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          }
+        }
+      }
+    },
+    {
+      "name": "outline",
+      "default": false,
+      "intent": "Neutral actions, actions of equal weight in a group, and the safe choice beside a destructive button.",
+      "use": "Back, Cancel, Keep dependant.",
+      "avoid": "The main action of a form.",
+      "tokens": {
+        "default": {
+          "background": {
+            "token": "bg-surface",
+            "var": "--rssb-bg-surface",
+            "light": "#ffffff",
+            "dark": "#1a222c"
+          },
+          "label": {
+            "token": "text-primary",
+            "var": "--rssb-text-primary",
+            "light": "#10161d",
+            "dark": "#f9f9fb"
+          },
+          "border": {
+            "token": "border-strong",
+            "var": "--rssb-border-strong",
+            "light": "#637083",
+            "dark": "#97a1af"
+          }
+        },
+        "hover": {
+          "background": {
+            "token": "bg-muted",
+            "var": "--rssb-bg-muted",
+            "light": "#f2f4f7",
+            "dark": "#2a3442"
+          },
+          "label": {
+            "token": "text-primary",
+            "var": "--rssb-text-primary",
+            "light": "#10161d",
+            "dark": "#f9f9fb"
+          },
+          "border": {
+            "token": "border-strong",
+            "var": "--rssb-border-strong",
+            "light": "#637083",
+            "dark": "#97a1af"
+          }
+        },
+        "pressed": {
+          "background": {
+            "token": "bg-muted-hover",
+            "var": "--rssb-bg-muted-hover",
+            "light": "#e4e7ec",
+            "dark": "#414e62"
+          },
+          "label": {
+            "token": "text-primary",
+            "var": "--rssb-text-primary",
+            "light": "#10161d",
+            "dark": "#f9f9fb"
+          },
+          "border": {
+            "token": "border-strong",
+            "var": "--rssb-border-strong",
+            "light": "#637083",
+            "dark": "#97a1af"
+          }
+        },
+        "disabled": {
+          "background": {
+            "token": "bg-surface",
+            "var": "--rssb-bg-surface",
+            "light": "#ffffff",
+            "dark": "#1a222c"
+          },
+          "label": {
+            "token": "text-neutral-disabled",
+            "var": "--rssb-text-neutral-disabled",
+            "light": "#637083",
+            "dark": "#868686"
+          },
+          "border": {
+            "token": "border-strong-disabled",
+            "var": "--rssb-border-strong-disabled",
+            "light": "#e4e7ec",
+            "dark": "#868686"
+          }
+        },
+        "focus-visible": {
+          "background": {
+            "token": "bg-surface",
+            "var": "--rssb-bg-surface",
+            "light": "#ffffff",
+            "dark": "#1a222c"
+          },
+          "label": {
+            "token": "text-primary",
+            "var": "--rssb-text-primary",
+            "light": "#10161d",
+            "dark": "#f9f9fb"
+          },
+          "border": {
+            "token": "border-strong",
+            "var": "--rssb-border-strong",
+            "light": "#637083",
+            "dark": "#97a1af"
+          },
+          "outline": {
+            "token": "border-focus",
+            "var": "--rssb-border-focus",
+            "light": "#3725c7",
+            "dark": "#afa8e9"
+          }
+        },
+        "loading": {
+          "background": {
+            "token": "bg-surface",
+            "var": "--rssb-bg-surface",
+            "light": "#ffffff",
+            "dark": "#1a222c"
+          },
+          "label": {
+            "token": "text-primary",
+            "var": "--rssb-text-primary",
+            "light": "#10161d",
+            "dark": "#f9f9fb"
+          },
+          "border": {
+            "token": "border-strong",
+            "var": "--rssb-border-strong",
+            "light": "#637083",
+            "dark": "#97a1af"
+          }
+        }
+      }
+    },
+    {
+      "name": "ghost",
+      "default": false,
+      "intent": "The quietest button: neutral label, no fill or edge until pressed. For actions that repeat in tables, cards and toolbars.",
+      "use": "Edit, View details in a table row.",
+      "avoid": "Standalone actions that must be found; anything destructive.",
+      "tokens": {
+        "default": {
+          "background": {
+            "token": null,
+            "value": "transparent"
+          },
+          "label": {
+            "token": "text-primary",
+            "var": "--rssb-text-primary",
+            "light": "#10161d",
+            "dark": "#f9f9fb"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          }
+        },
+        "hover": {
+          "background": {
+            "token": null,
+            "value": "transparent"
+          },
+          "label": {
+            "token": "text-link",
+            "var": "--rssb-text-link",
+            "light": "#3725c7",
+            "dark": "#afa8e9"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          }
+        },
+        "pressed": {
+          "background": {
+            "token": "bg-muted",
+            "var": "--rssb-bg-muted",
+            "light": "#f2f4f7",
+            "dark": "#2a3442"
+          },
+          "label": {
+            "token": "text-link",
+            "var": "--rssb-text-link",
+            "light": "#3725c7",
+            "dark": "#afa8e9"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          }
+        },
+        "disabled": {
+          "background": {
+            "token": null,
+            "value": "transparent"
+          },
+          "label": {
+            "token": "text-neutral-disabled",
+            "var": "--rssb-text-neutral-disabled",
+            "light": "#637083",
+            "dark": "#868686"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          }
+        },
+        "focus-visible": {
+          "background": {
+            "token": null,
+            "value": "transparent"
+          },
+          "label": {
+            "token": "text-primary",
+            "var": "--rssb-text-primary",
+            "light": "#10161d",
+            "dark": "#f9f9fb"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          },
+          "outline": {
+            "token": "border-focus",
+            "var": "--rssb-border-focus",
+            "light": "#3725c7",
+            "dark": "#afa8e9"
+          }
+        },
+        "loading": {
+          "background": {
+            "token": null,
+            "value": "transparent"
+          },
+          "label": {
+            "token": "text-primary",
+            "var": "--rssb-text-primary",
+            "light": "#10161d",
+            "dark": "#f9f9fb"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          }
+        }
+      }
+    },
+    {
+      "name": "destructive",
+      "default": false,
+      "intent": "Deletes data or cannot easily be undone. Outlined red: the ordinary destructive action on a page, a card or a menu, which opens a confirmation.",
+      "use": "Remove dependant, Cancel payment, Delete draft, as the button that starts a destructive action.",
+      "avoid": "As the confirm button inside a confirmation dialog (use destructive-confirm). Without a confirmation step. Labels like OK or Yes.",
+      "tokens": {
+        "default": {
+          "background": {
+            "token": null,
+            "value": "transparent"
+          },
+          "label": {
+            "token": "text-error",
+            "var": "--rssb-text-error",
+            "light": "#c20a0a",
+            "dark": "#f98686"
+          },
+          "border": {
+            "token": "border-error",
+            "var": "--rssb-border-error",
+            "light": "#f20d0d",
+            "dark": "#f76e6e"
+          }
+        },
+        "hover": {
+          "background": {
+            "token": "bg-error-subtle",
+            "var": "--rssb-bg-error-subtle",
+            "light": "#fcf1f1",
+            "dark": "#490404"
+          },
+          "label": {
+            "token": "text-error",
+            "var": "--rssb-text-error",
+            "light": "#c20a0a",
+            "dark": "#f98686"
+          },
+          "border": {
+            "token": "border-error",
+            "var": "--rssb-border-error",
+            "light": "#f20d0d",
+            "dark": "#f76e6e"
+          }
+        },
+        "pressed": {
+          "background": {
+            "token": "bg-error-subtle-pressed",
+            "var": "--rssb-bg-error-subtle-pressed",
+            "light": "#fccfcf",
+            "dark": "#790707"
+          },
+          "label": {
+            "token": "text-error-pressed",
+            "var": "--rssb-text-error-pressed",
+            "light": "#790707",
+            "dark": "#f98686"
+          },
+          "border": {
+            "token": "border-error",
+            "var": "--rssb-border-error",
+            "light": "#f20d0d",
+            "dark": "#f76e6e"
+          }
+        },
+        "disabled": {
+          "background": {
+            "token": null,
+            "value": "transparent"
+          },
+          "label": {
+            "token": "text-error-disabled",
+            "var": "--rssb-text-error-disabled",
+            "light": "#ad7573",
+            "dark": "#ad7573"
+          },
+          "border": {
+            "token": "border-error-disabled",
+            "var": "--rssb-border-error-disabled",
+            "light": "#ad7573",
+            "dark": "#790707"
+          }
+        },
+        "focus-visible": {
+          "background": {
+            "token": null,
+            "value": "transparent"
+          },
+          "label": {
+            "token": "text-error",
+            "var": "--rssb-text-error",
+            "light": "#c20a0a",
+            "dark": "#f98686"
+          },
+          "border": {
+            "token": "border-error",
+            "var": "--rssb-border-error",
+            "light": "#f20d0d",
+            "dark": "#f76e6e"
+          },
+          "outline": {
+            "token": "border-focus",
+            "var": "--rssb-border-focus",
+            "light": "#3725c7",
+            "dark": "#afa8e9"
+          }
+        },
+        "loading": {
+          "background": {
+            "token": null,
+            "value": "transparent"
+          },
+          "label": {
+            "token": "text-error",
+            "var": "--rssb-text-error",
+            "light": "#c20a0a",
+            "dark": "#f98686"
+          },
+          "border": {
+            "token": "border-error",
+            "var": "--rssb-border-error",
+            "light": "#f20d0d",
+            "dark": "#f76e6e"
+          }
+        }
+      }
+    },
+    {
+      "name": "destructive-confirm",
+      "default": false,
+      "intent": "The final step that confirms a destructive action: solid red fill, white label. Only inside a confirmation (an alertdialog, or a confirm page) that names what will be lost.",
+      "use": "Delete claim in the Delete claim? dialog; Remove dependant in the Remove dependant? dialog. Beside an outline safe choice (Keep claim).",
+      "avoid": "Anywhere that is not the last step of a confirmation: page toolbars, table rows, cards, menus (use destructive). More than one per view. Non-destructive actions. Labels like OK, Yes or Confirm.",
+      "tokens": {
+        "default": {
+          "background": {
+            "token": "bg-error",
+            "var": "--rssb-bg-error",
+            "light": "#c20a0a",
+            "dark": "#790707"
+          },
+          "label": {
+            "token": "text-on-error",
+            "var": "--rssb-text-on-error",
+            "light": "#ffffff",
+            "dark": "#ffffff"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          }
+        },
+        "hover": {
+          "background": {
+            "token": "bg-error-hover",
+            "var": "--rssb-bg-error-hover",
+            "light": "#790707",
+            "dark": "#490404"
+          },
+          "label": {
+            "token": "text-on-error",
+            "var": "--rssb-text-on-error",
+            "light": "#ffffff",
+            "dark": "#ffffff"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          }
+        },
+        "pressed": {
+          "background": {
+            "token": "bg-error-pressed",
+            "var": "--rssb-bg-error-pressed",
+            "light": "#490404",
+            "dark": "#490404"
+          },
+          "label": {
+            "token": "text-on-error",
+            "var": "--rssb-text-on-error",
+            "light": "#ffffff",
+            "dark": "#ffffff"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          }
+        },
+        "disabled": {
+          "background": {
+            "token": "bg-error-disabled",
+            "var": "--rssb-bg-error-disabled",
+            "light": "#ad7573",
+            "dark": "#502827"
+          },
+          "label": {
+            "token": "text-on-error-disabled",
+            "var": "--rssb-text-on-error-disabled",
+            "light": "#ffffff",
+            "dark": "#868686"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          }
+        },
+        "focus-visible": {
+          "background": {
+            "token": "bg-error",
+            "var": "--rssb-bg-error",
+            "light": "#c20a0a",
+            "dark": "#790707"
+          },
+          "label": {
+            "token": "text-on-error",
+            "var": "--rssb-text-on-error",
+            "light": "#ffffff",
+            "dark": "#ffffff"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          },
+          "outline": {
+            "token": "border-focus",
+            "var": "--rssb-border-focus",
+            "light": "#3725c7",
+            "dark": "#afa8e9"
+          }
+        },
+        "loading": {
+          "background": {
+            "token": "bg-error",
+            "var": "--rssb-bg-error",
+            "light": "#c20a0a",
+            "dark": "#790707"
+          },
+          "label": {
+            "token": "text-on-error",
+            "var": "--rssb-text-on-error",
+            "light": "#ffffff",
+            "dark": "#ffffff"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          }
+        }
+      }
+    }
+  ],
+  "sizes": [
+    {
+      "name": "sm",
+      "default": false,
+      "use": "Dense tables, toolbars, table row actions. Pairs with sm inputs and selects.",
+      "height": {
+        "token": "button-sm-height",
+        "var": "--rssb-button-sm-height",
+        "value": "36px",
+        "alias": "control-sm-height"
+      },
+      "paddingX": {
+        "token": "button-sm-padding-x",
+        "var": "--rssb-button-sm-padding-x",
+        "value": "16px",
+        "scaleStep": "space-16"
+      },
+      "paddingY": {
+        "token": "button-sm-padding-y",
+        "var": "--rssb-button-sm-padding-y",
+        "value": "0px",
+        "scaleStep": "space-0"
+      },
+      "gap": {
+        "token": "button-sm-gap",
+        "var": "--rssb-button-sm-gap",
+        "value": "8px",
+        "scaleStep": "space-8"
+      },
+      "icon": {
+        "token": "button-sm-icon",
+        "var": "--rssb-button-sm-icon",
+        "value": "16px",
+        "scaleStep": "icon-16"
+      },
+      "label": {
+        "style": "button-sm-label",
+        "fontSize": "14px",
+        "lineHeight": "20px",
+        "fontWeight": 700
+      },
+      "iconOnlyWidth": "36px",
+      "tokens": [
+        "button-sm-gap",
+        "button-sm-height",
+        "button-sm-icon",
+        "button-sm-padding-x",
+        "button-sm-padding-y"
+      ]
+    },
+    {
+      "name": "md",
+      "default": true,
+      "use": "Default for forms, pages and dialogs. Pairs with md inputs and selects.",
+      "height": {
+        "token": "button-md-height",
+        "var": "--rssb-button-md-height",
+        "value": "40px",
+        "alias": "control-md-height",
+        "scaleStep": "space-40"
+      },
+      "paddingX": {
+        "token": "button-md-padding-x",
+        "var": "--rssb-button-md-padding-x",
+        "value": "16px",
+        "scaleStep": "space-16"
+      },
+      "paddingY": {
+        "token": "button-md-padding-y",
+        "var": "--rssb-button-md-padding-y",
+        "value": "0px",
+        "scaleStep": "space-0"
+      },
+      "gap": {
+        "token": "button-md-gap",
+        "var": "--rssb-button-md-gap",
+        "value": "8px",
+        "scaleStep": "space-8"
+      },
+      "icon": {
+        "token": "button-md-icon",
+        "var": "--rssb-button-md-icon",
+        "value": "20px",
+        "scaleStep": "icon-20"
+      },
+      "label": {
+        "style": "button-md-label",
+        "fontSize": "14px",
+        "lineHeight": "20px",
+        "fontWeight": 700
+      },
+      "iconOnlyWidth": "40px",
+      "tokens": [
+        "button-md-gap",
+        "button-md-height",
+        "button-md-icon",
+        "button-md-padding-x",
+        "button-md-padding-y"
+      ]
+    },
+    {
+      "name": "lg",
+      "default": false,
+      "use": "A single main action on a mobile screen. Pairs with lg inputs.",
+      "height": {
+        "token": "button-lg-height",
+        "var": "--rssb-button-lg-height",
+        "value": "48px",
+        "alias": "control-lg-height",
+        "scaleStep": "space-48"
+      },
+      "paddingX": {
+        "token": "button-lg-padding-x",
+        "var": "--rssb-button-lg-padding-x",
+        "value": "16px",
+        "scaleStep": "space-16"
+      },
+      "paddingY": {
+        "token": "button-lg-padding-y",
+        "var": "--rssb-button-lg-padding-y",
+        "value": "0px",
+        "scaleStep": "space-0"
+      },
+      "gap": {
+        "token": "button-lg-gap",
+        "var": "--rssb-button-lg-gap",
+        "value": "8px",
+        "scaleStep": "space-8"
+      },
+      "icon": {
+        "token": "button-lg-icon",
+        "var": "--rssb-button-lg-icon",
+        "value": "20px",
+        "scaleStep": "icon-20"
+      },
+      "label": {
+        "style": "button-lg-label",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "fontWeight": 700
+      },
+      "iconOnlyWidth": "48px",
+      "tokens": [
+        "button-lg-gap",
+        "button-lg-height",
+        "button-lg-icon",
+        "button-lg-padding-x",
+        "button-lg-padding-y"
+      ]
+    }
+  ],
+  "states": [
+    {
+      "name": "default",
+      "trigger": "At rest.",
+      "behaviour": "Variant colours."
+    },
+    {
+      "name": "hover",
+      "trigger": "Pointer over the button.",
+      "behaviour": "Hover fill and label. No prop: CSS :hover."
+    },
+    {
+      "name": "focus-visible",
+      "trigger": "Keyboard focus.",
+      "behaviour": "Keeps the state's colours and adds a focus-ring-width outline in border-focus, focus-ring-offset away. Never remove it."
+    },
+    {
+      "name": "pressed",
+      "trigger": "Pointer or key down.",
+      "behaviour": "Pressed fill and label. No prop: CSS :active."
+    },
+    {
+      "name": "disabled",
+      "trigger": "disabled prop.",
+      "behaviour": "Faded variant colours, not-allowed pointer, no hover or pressed change, removed from the tab order. Say why next to it and link it with aria-describedby."
+    },
+    {
+      "name": "loading",
+      "trigger": "loading prop.",
+      "behaviour": "Spinner before the label (in place of leadingIcon; icon-only swaps the icon), aria-busy, stays focusable, ignores clicks, hover and pressed keep the default colours. Not available with asChild."
+    }
+  ],
+  "slots": [
+    {
+      "name": "children",
+      "description": "The label: a verb and a noun in sentence case (Submit claim). For iconOnly, a single <Icon name=\"...\" /> with no size."
+    },
+    {
+      "name": "leadingIcon",
+      "description": "An RSSB icon name (names in icon.spec.json), drawn before the label. Decorative (aria-hidden). The button sizes it: 16 at sm, 20 at md and lg. Replaced by the spinner while loading."
+    },
+    {
+      "name": "trailingIcon",
+      "description": "An RSSB icon name drawn after the label, sized like leadingIcon. Decorative (aria-hidden). Keep for forward movement (arrow-right on Continue)."
+    }
+  ],
+  "sharedTokens": [
+    {
+      "token": "button-radius",
+      "var": "--rssb-button-radius",
+      "value": "8px",
+      "scaleStep": "radius-md"
+    },
+    {
+      "token": "font-sans",
+      "var": "--rssb-font-sans",
+      "value": "\"DM Sans\", system-ui, sans-serif"
+    },
+    {
+      "token": "border-width",
+      "var": "--rssb-border-width",
+      "value": "1px"
+    },
+    {
+      "token": "focus-ring-width",
+      "var": "--rssb-focus-ring-width",
+      "value": "2px"
+    },
+    {
+      "token": "focus-ring-offset",
+      "var": "--rssb-focus-ring-offset",
+      "value": "2px"
+    },
+    {
+      "token": "border-focus",
+      "var": "--rssb-border-focus",
+      "light": "#3725c7",
+      "dark": "#afa8e9"
+    },
+    {
+      "token": "duration-fast",
+      "var": "--rssb-duration-fast",
+      "value": "150ms"
+    },
+    {
+      "token": "ease-standard",
+      "var": "--rssb-ease-standard",
+      "value": "cubic-bezier(0.4, 0, 0.2, 1)"
+    }
+  ],
+  "accessibility": [
+    "An iconOnly button must have aria-label (or aria-labelledby) that names the action, such as \"Search members\".",
+    "Slot icons (leadingIcon, trailingIcon) are hidden from screen readers. Never put meaning only in an icon.",
+    "Never remove or restyle the focus outline (focus-ring-width in border-focus, focus-ring-offset gap).",
+    "A disabled button cannot be focused, so it cannot explain itself: show the reason as visible text and point aria-describedby at it.",
+    "While loading the button stays focusable and sets aria-busy. Announce the result in a role=\"status\" region; the spinner is not read out.",
+    "Navigation is a link: use asChild with an <a> or next/link inside, never onClick that changes the location.",
+    "Only the button that submits a form gets type=\"submit\"; every other button keeps the default type=\"button\".",
+    "Labels come from the translation files (Kinyarwanda, English, French). Never fix the width: leave room for longer text.",
+    "A destructive-confirm button sits only in a confirmation that names what will be lost; its label repeats the verb of the title (Delete claim? → Delete claim), so the colour is never the only cue."
+  ],
+  "devWarnings": [
+    "Button: an iconOnly button needs an aria-label (or aria-labelledby) that says what it does.",
+    "Button: loading is not supported with asChild; render a <Button> instead."
+  ],
+  "related": [
+    {
+      "id": "dialog",
+      "relation": "Destructive actions confirm in a dialog (alertdialog): the footer holds an outline safe choice and the destructive-confirm button, last.",
+      "available": false
+    },
+    {
+      "id": "link",
+      "relation": "Inline navigation in text. A link that must look like a button uses Button asChild.",
+      "available": false
+    },
+    {
+      "id": "input",
+      "relation": "Size parity: an md input sits next to an md button (both 40).",
+      "available": true
+    },
+    {
+      "id": "select",
+      "relation": "Size parity: same heights as Button per size.",
+      "available": true
+    },
+    {
+      "id": "table",
+      "relation": "Row actions use ghost (or iconOnly ghost) at sm.",
+      "available": false
+    },
+    {
+      "id": "empty-state",
+      "relation": "One primary call to action.",
+      "available": false
+    }
+  ],
+  "propAliases": {
+    "isLoading": "loading",
+    "isDisabled": "disabled",
+    "icon": "leadingIcon=\"<icon name>\" (or iconOnly with <Icon name=\"...\" /> as the child)",
+    "startIcon": "leadingIcon=\"<icon name>\"",
+    "leftIcon": "leadingIcon=\"<icon name>\"",
+    "endIcon": "trailingIcon=\"<icon name>\"",
+    "rightIcon": "trailingIcon=\"<icon name>\"",
+    "intent": "variant",
+    "kind": "variant",
+    "appearance": "variant",
+    "color": "variant",
+    "danger": "variant=\"destructive\"",
+    "fullWidth": "className=\"w-full\" (layout only)",
+    "block": "className=\"w-full\" (layout only)",
+    "href": "asChild with a link inside: <Button asChild><a href=\"...\">...</a></Button>",
+    "label": "the children (visible text) or aria-label for iconOnly",
+    "rounded": "nothing: radius is fixed by button-radius",
+    "shape": "iconOnly for a square button",
+    "emphasis": "variant (a solid red confirm button is variant=\"destructive-confirm\")",
+    "tone": "variant"
+  },
+  "valueAliases": {
+    "variant": {
+      "default": "primary (or omit variant); Figma's Type=Default is ghost",
+      "danger": "destructive",
+      "error": "destructive",
+      "delete": "destructive",
+      "outlined": "outline",
+      "bordered": "outline",
+      "link": "ghost, or asChild with a link inside",
+      "text": "ghost or tertiary",
+      "subtle": "ghost",
+      "plain": "ghost",
+      "solid": "primary",
+      "destructive-solid": "destructive-confirm",
+      "danger-solid": "destructive-confirm",
+      "solid-destructive": "destructive-confirm",
+      "confirm-destructive": "destructive-confirm",
+      "danger-confirm": "destructive-confirm"
+    },
+    "size": {
+      "xs": "sm",
+      "small": "sm",
+      "medium": "md",
+      "default": "md",
+      "large": "lg",
+      "xl": "lg"
+    }
+  },
+  "htmlAttributes": [
+    "about",
+    "accessKey",
+    "aria-activedescendant",
+    "aria-atomic",
+    "aria-autocomplete",
+    "aria-braillelabel",
+    "aria-brailleroledescription",
+    "aria-busy",
+    "aria-checked",
+    "aria-colcount",
+    "aria-colindex",
+    "aria-colindextext",
+    "aria-colspan",
+    "aria-controls",
+    "aria-current",
+    "aria-describedby",
+    "aria-description",
+    "aria-details",
+    "aria-disabled",
+    "aria-dropeffect",
+    "aria-errormessage",
+    "aria-expanded",
+    "aria-flowto",
+    "aria-grabbed",
+    "aria-haspopup",
+    "aria-hidden",
+    "aria-invalid",
+    "aria-keyshortcuts",
+    "aria-label",
+    "aria-labelledby",
+    "aria-level",
+    "aria-live",
+    "aria-modal",
+    "aria-multiline",
+    "aria-multiselectable",
+    "aria-orientation",
+    "aria-owns",
+    "aria-placeholder",
+    "aria-posinset",
+    "aria-pressed",
+    "aria-readonly",
+    "aria-relevant",
+    "aria-required",
+    "aria-roledescription",
+    "aria-rowcount",
+    "aria-rowindex",
+    "aria-rowindextext",
+    "aria-rowspan",
+    "aria-selected",
+    "aria-setsize",
+    "aria-sort",
+    "aria-valuemax",
+    "aria-valuemin",
+    "aria-valuenow",
+    "aria-valuetext",
+    "autoCapitalize",
+    "autoCorrect",
+    "autoFocus",
+    "autoSave",
+    "children",
+    "className",
+    "color",
+    "content",
+    "contentEditable",
+    "contextMenu",
+    "dangerouslySetInnerHTML",
+    "datatype",
+    "defaultChecked",
+    "defaultValue",
+    "dir",
+    "disabled",
+    "draggable",
+    "enterKeyHint",
+    "exportparts",
+    "form",
+    "formAction",
+    "formEncType",
+    "formMethod",
+    "formNoValidate",
+    "formTarget",
+    "hidden",
+    "id",
+    "inert",
+    "inlist",
+    "inputMode",
+    "is",
+    "itemID",
+    "itemProp",
+    "itemRef",
+    "itemScope",
+    "itemType",
+    "lang",
+    "name",
+    "nonce",
+    "onAbort",
+    "onAbortCapture",
+    "onAnimationEnd",
+    "onAnimationEndCapture",
+    "onAnimationIteration",
+    "onAnimationIterationCapture",
+    "onAnimationStart",
+    "onAnimationStartCapture",
+    "onAuxClick",
+    "onAuxClickCapture",
+    "onBeforeInput",
+    "onBeforeInputCapture",
+    "onBeforeToggle",
+    "onBlur",
+    "onBlurCapture",
+    "onCanPlay",
+    "onCanPlayCapture",
+    "onCanPlayThrough",
+    "onCanPlayThroughCapture",
+    "onChange",
+    "onChangeCapture",
+    "onClick",
+    "onClickCapture",
+    "onCompositionEnd",
+    "onCompositionEndCapture",
+    "onCompositionStart",
+    "onCompositionStartCapture",
+    "onCompositionUpdate",
+    "onCompositionUpdateCapture",
+    "onContextMenu",
+    "onContextMenuCapture",
+    "onCopy",
+    "onCopyCapture",
+    "onCut",
+    "onCutCapture",
+    "onDoubleClick",
+    "onDoubleClickCapture",
+    "onDrag",
+    "onDragCapture",
+    "onDragEnd",
+    "onDragEndCapture",
+    "onDragEnter",
+    "onDragEnterCapture",
+    "onDragExit",
+    "onDragExitCapture",
+    "onDragLeave",
+    "onDragLeaveCapture",
+    "onDragOver",
+    "onDragOverCapture",
+    "onDragStart",
+    "onDragStartCapture",
+    "onDrop",
+    "onDropCapture",
+    "onDurationChange",
+    "onDurationChangeCapture",
+    "onEmptied",
+    "onEmptiedCapture",
+    "onEncrypted",
+    "onEncryptedCapture",
+    "onEnded",
+    "onEndedCapture",
+    "onError",
+    "onErrorCapture",
+    "onFocus",
+    "onFocusCapture",
+    "onGotPointerCapture",
+    "onGotPointerCaptureCapture",
+    "onInput",
+    "onInputCapture",
+    "onInvalid",
+    "onInvalidCapture",
+    "onKeyDown",
+    "onKeyDownCapture",
+    "onKeyPress",
+    "onKeyPressCapture",
+    "onKeyUp",
+    "onKeyUpCapture",
+    "onLoad",
+    "onLoadCapture",
+    "onLoadStart",
+    "onLoadStartCapture",
+    "onLoadedData",
+    "onLoadedDataCapture",
+    "onLoadedMetadata",
+    "onLoadedMetadataCapture",
+    "onLostPointerCapture",
+    "onLostPointerCaptureCapture",
+    "onMouseDown",
+    "onMouseDownCapture",
+    "onMouseEnter",
+    "onMouseLeave",
+    "onMouseMove",
+    "onMouseMoveCapture",
+    "onMouseOut",
+    "onMouseOutCapture",
+    "onMouseOver",
+    "onMouseOverCapture",
+    "onMouseUp",
+    "onMouseUpCapture",
+    "onPaste",
+    "onPasteCapture",
+    "onPause",
+    "onPauseCapture",
+    "onPlay",
+    "onPlayCapture",
+    "onPlaying",
+    "onPlayingCapture",
+    "onPointerCancel",
+    "onPointerCancelCapture",
+    "onPointerDown",
+    "onPointerDownCapture",
+    "onPointerEnter",
+    "onPointerLeave",
+    "onPointerMove",
+    "onPointerMoveCapture",
+    "onPointerOut",
+    "onPointerOutCapture",
+    "onPointerOver",
+    "onPointerOverCapture",
+    "onPointerUp",
+    "onPointerUpCapture",
+    "onProgress",
+    "onProgressCapture",
+    "onRateChange",
+    "onRateChangeCapture",
+    "onReset",
+    "onResetCapture",
+    "onScroll",
+    "onScrollCapture",
+    "onScrollEnd",
+    "onScrollEndCapture",
+    "onSeeked",
+    "onSeekedCapture",
+    "onSeeking",
+    "onSeekingCapture",
+    "onSelect",
+    "onSelectCapture",
+    "onStalled",
+    "onStalledCapture",
+    "onSubmit",
+    "onSubmitCapture",
+    "onSuspend",
+    "onSuspendCapture",
+    "onTimeUpdate",
+    "onTimeUpdateCapture",
+    "onToggle",
+    "onTouchCancel",
+    "onTouchCancelCapture",
+    "onTouchEnd",
+    "onTouchEndCapture",
+    "onTouchMove",
+    "onTouchMoveCapture",
+    "onTouchStart",
+    "onTouchStartCapture",
+    "onTransitionCancel",
+    "onTransitionCancelCapture",
+    "onTransitionEnd",
+    "onTransitionEndCapture",
+    "onTransitionRun",
+    "onTransitionRunCapture",
+    "onTransitionStart",
+    "onTransitionStartCapture",
+    "onVolumeChange",
+    "onVolumeChangeCapture",
+    "onWaiting",
+    "onWaitingCapture",
+    "onWheel",
+    "onWheelCapture",
+    "part",
+    "popover",
+    "popoverTarget",
+    "popoverTargetAction",
+    "prefix",
+    "property",
+    "radioGroup",
+    "rel",
+    "resource",
+    "results",
+    "rev",
+    "role",
+    "security",
+    "slot",
+    "spellCheck",
+    "style",
+    "suppressContentEditableWarning",
+    "suppressHydrationWarning",
+    "tabIndex",
+    "title",
+    "translate",
+    "type",
+    "typeof",
+    "unselectable",
+    "value",
+    "vocab"
+  ],
+  "htmlAttributeSets": {}
+}

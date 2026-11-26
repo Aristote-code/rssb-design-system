@@ -1,0 +1,1674 @@
+{
+  "$comment": "Curated RSSB icon set. Each entry maps an RSSB icon name to one Iconsax free 'linear' SVG. Read by docs/scripts/build-icons.mjs (npm run icons), which compiles the geometry into docs/registry/ui/icon-data.ts. Licence: see ICONS-LICENSE.md at the project root. Do not add the whole pack; add only icons RSSB screens use. Status icons have semantic names (statusNames); the old Iconsax names danger and warning are aliases (aliases), flagged by lint:usage.",
+  "pack": {
+    "name": "Iconsax (free tier)",
+    "style": "linear",
+    "licence": "https://docs.iconsax.io/license-and-terms/usage-manifesto",
+    "defaultDir": "~/Downloads/iconsax-free"
+  },
+  "transforms": {
+    "flip-x": "Mirrored left to right (the free set has no left stem arrow).",
+    "rotate-45": "Rotated 45 degrees about the centre (the free set has no plain close mark)."
+  },
+  "categories": {
+    "action": "Actions",
+    "arrow": "Arrows",
+    "status": "Status",
+    "interface": "Interface",
+    "security": "Security",
+    "people": "People",
+    "money": "Money and payments",
+    "document": "Documents and media",
+    "time": "Date and time",
+    "communication": "Communication",
+    "location": "Location",
+    "organisation": "Organisations"
+  },
+  "statusNames": {
+    "$comment": "Status icons, one per meaning (audit/benchmarks/DECISIONS-display.md D-C1). Use these names wherever an icon shows a status: messages, badges, empty states, progress. status-success and status-info draw the same shapes as tick-circle and info-circle, which stay for actions and help.",
+    "status-success": "Success, paid, approved, done (tick in a circle).",
+    "status-warning": "Warning, needs attention soon, due (triangle).",
+    "status-error": "Error, failed, overdue, rejected (octagon).",
+    "status-info": "Information, a neutral notice (i in a circle)."
+  },
+  "aliases": {
+    "$comment": "Old Iconsax names kept so existing code still draws, but npm run lint:usage flags them (rule icon-alias): Iconsax names read backwards for status (danger is the triangle, warning the octagon), and status-up is a growth chart, not a status. Each alias draws its target.",
+    "danger": "status-warning",
+    "warning": "status-error",
+    "status-up": "trend-up"
+  },
+  "icons": [
+    {
+      "name": "add",
+      "source": "svg/rounded/essential/linear/add--74e1eef6e9ea.svg",
+      "sha256": "2bd699d24cdac25a",
+      "category": "action",
+      "keywords": [
+        "plus",
+        "new",
+        "create"
+      ]
+    },
+    {
+      "name": "add-square",
+      "source": "svg/rounded/essential/linear/add-square--42728dea1754.svg",
+      "sha256": "2dc465c97fa18c08",
+      "category": "action",
+      "figma": "Add",
+      "keywords": [
+        "plus",
+        "new"
+      ]
+    },
+    {
+      "name": "add-circle",
+      "source": "svg/rounded/essential/linear/add-circle--949fc2b30841.svg",
+      "sha256": "d4656ab4eddf8906",
+      "category": "action",
+      "keywords": [
+        "plus",
+        "new"
+      ]
+    },
+    {
+      "name": "minus",
+      "source": "svg/rounded/essential/linear/minus--f8f89a213666.svg",
+      "sha256": "b855ed6cd1abff64",
+      "category": "action",
+      "keywords": [
+        "remove",
+        "subtract"
+      ]
+    },
+    {
+      "name": "minus-square",
+      "source": "svg/rounded/essential/linear/minus-square--d27aa13fc380.svg",
+      "sha256": "c5dcb0c9334fbf93",
+      "category": "action",
+      "figma": "Minus",
+      "keywords": [
+        "remove"
+      ]
+    },
+    {
+      "name": "minus-circle",
+      "source": "svg/rounded/essential/linear/minus-circle--5d1ab5548e64.svg",
+      "sha256": "b5c3028bc5555ec6",
+      "category": "action",
+      "keywords": [
+        "remove"
+      ]
+    },
+    {
+      "name": "close",
+      "source": "svg/rounded/essential/linear/add--74e1eef6e9ea.svg",
+      "sha256": "2bd699d24cdac25a",
+      "category": "action",
+      "transform": "rotate-45",
+      "keywords": [
+        "x",
+        "dismiss",
+        "cancel",
+        "clear"
+      ]
+    },
+    {
+      "name": "close-square",
+      "source": "svg/rounded/essential/linear/close-square--2401be277f60.svg",
+      "sha256": "cc7e21ebc233971e",
+      "category": "action",
+      "figma": "Close",
+      "keywords": [
+        "x",
+        "dismiss"
+      ]
+    },
+    {
+      "name": "close-circle",
+      "source": "svg/rounded/essential/linear/close-circle--61b962f76ca4.svg",
+      "sha256": "bee2a0424d76315d",
+      "category": "action",
+      "keywords": [
+        "x",
+        "dismiss",
+        "clear"
+      ]
+    },
+    {
+      "name": "edit",
+      "source": "svg/rounded/content-edit/linear/edit-2--f368f2ea8ac7.svg",
+      "sha256": "9188a3e7a0da6006",
+      "category": "action",
+      "figma": "Edit",
+      "keywords": [
+        "pencil",
+        "change",
+        "update"
+      ]
+    },
+    {
+      "name": "trash",
+      "source": "svg/rounded/essential/linear/trash--0d73d8c05c3f.svg",
+      "sha256": "a86cd6ac975c5409",
+      "category": "action",
+      "figma": "Delete",
+      "keywords": [
+        "delete",
+        "remove",
+        "bin"
+      ]
+    },
+    {
+      "name": "search-normal",
+      "source": "svg/rounded/search/linear/search--81aa50cc524a.svg",
+      "sha256": "dcfe91939bf6aa9f",
+      "category": "action",
+      "figma": "search icon",
+      "keywords": [
+        "find",
+        "look up",
+        "magnifier"
+      ]
+    },
+    {
+      "name": "filter",
+      "source": "svg/rounded/essential/linear/filter--cfb849b5676a.svg",
+      "sha256": "792a3cccb6256ad9",
+      "category": "action",
+      "figma": "Search_Filter",
+      "keywords": [
+        "funnel",
+        "refine"
+      ]
+    },
+    {
+      "name": "filter-search",
+      "source": "svg/rounded/essential/linear/filter-search--108a08b91be1.svg",
+      "sha256": "aea670e3c0037bb5",
+      "category": "action",
+      "keywords": [
+        "funnel",
+        "refine",
+        "find"
+      ]
+    },
+    {
+      "name": "setting-4",
+      "source": "svg/rounded/settings/linear/setting-4--fe0619de6bb8.svg",
+      "sha256": "4f5d0ae50e4ba394",
+      "category": "action",
+      "keywords": [
+        "sliders",
+        "adjust",
+        "filters"
+      ]
+    },
+    {
+      "name": "sort",
+      "source": "svg/rounded/essential/linear/sort--029592b72c4a.svg",
+      "sha256": "fe796d23127bb765",
+      "category": "action",
+      "keywords": [
+        "order",
+        "arrange"
+      ]
+    },
+    {
+      "name": "copy",
+      "source": "svg/rounded/design-tools/linear/copy--b33ebb9cf5a8.svg",
+      "sha256": "11c93bde9997157f",
+      "category": "action",
+      "keywords": [
+        "duplicate"
+      ]
+    },
+    {
+      "name": "document-copy",
+      "source": "svg/rounded/content-edit/linear/document-copy--f49812e99df5.svg",
+      "sha256": "35de6306f87d410a",
+      "category": "action",
+      "figma": "Copy",
+      "keywords": [
+        "duplicate"
+      ]
+    },
+    {
+      "name": "document-normal",
+      "source": "svg/rounded/content-edit/linear/document-normal--54d469c563a5.svg",
+      "sha256": "3e20e8d42890f367",
+      "category": "action",
+      "figma": "Paste",
+      "keywords": [
+        "paste",
+        "clipboard"
+      ]
+    },
+    {
+      "name": "save-2",
+      "source": "svg/rounded/archive/linear/save--9d2ee6bc52e8.svg",
+      "sha256": "84a5b8dc3b2b0ec3",
+      "category": "action",
+      "figma": "Save/Bookmark",
+      "keywords": [
+        "bookmark",
+        "keep"
+      ]
+    },
+    {
+      "name": "import",
+      "source": "svg/rounded/arrow/linear/import-arrow--ce19097dc5c9.svg",
+      "sha256": "5d1a46a40c0f9540",
+      "category": "action",
+      "keywords": [
+        "download",
+        "save to device"
+      ]
+    },
+    {
+      "name": "export",
+      "source": "svg/rounded/arrow/linear/export-arrow--c945087ec3db.svg",
+      "sha256": "178f88f51490e2ee",
+      "category": "action",
+      "keywords": [
+        "upload",
+        "share out"
+      ]
+    },
+    {
+      "name": "printer",
+      "source": "svg/rounded/computers-devices-electronics/linear/printer--7a7584f1cc8f.svg",
+      "sha256": "f4119d87c37ac3ef",
+      "category": "action",
+      "keywords": [
+        "print"
+      ]
+    },
+    {
+      "name": "link",
+      "source": "svg/rounded/type-paragraph-character/linear/link--0be4016ce16e.svg",
+      "sha256": "d2b1ab0325b30cfb",
+      "category": "action",
+      "keywords": [
+        "url",
+        "hyperlink"
+      ]
+    },
+    {
+      "name": "refresh",
+      "source": "svg/rounded/arrow/linear/refresh-arrow2--ea2104e9922b.svg",
+      "sha256": "b189643c94cc86c0",
+      "category": "action",
+      "keywords": [
+        "reload",
+        "sync",
+        "update"
+      ]
+    },
+    {
+      "name": "refresh-square-2",
+      "source": "svg/rounded/arrow/linear/refresh-square--2459fbbffa12.svg",
+      "sha256": "ae856883d16b5b47",
+      "category": "action",
+      "figma": "Reload",
+      "keywords": [
+        "reload"
+      ]
+    },
+    {
+      "name": "refresh-right-square",
+      "source": "svg/rounded/arrow/linear/refresh-right--3beb89ed8340.svg",
+      "sha256": "d3936c1683d27734",
+      "category": "action",
+      "figma": "Refresh_Right",
+      "keywords": [
+        "reload",
+        "redo"
+      ]
+    },
+    {
+      "name": "login",
+      "source": "svg/rounded/arrow/linear/login--33a4a900453d.svg",
+      "sha256": "7a057df17b979429",
+      "category": "action",
+      "keywords": [
+        "sign in",
+        "log in"
+      ]
+    },
+    {
+      "name": "logout",
+      "source": "svg/rounded/arrow/linear/logout--b6645a05249a.svg",
+      "sha256": "cd2bacc641409ff9",
+      "category": "action",
+      "keywords": [
+        "sign out",
+        "log out",
+        "exit"
+      ]
+    },
+    {
+      "name": "arrow-right",
+      "source": "svg/rounded/arrow/linear/arrow-right3--223086db558f.svg",
+      "sha256": "04c18ae3665099d4",
+      "category": "arrow",
+      "figma": "arrow_right",
+      "keywords": [
+        "next",
+        "forward",
+        "continue"
+      ]
+    },
+    {
+      "name": "arrow-left",
+      "source": "svg/rounded/arrow/linear/arrow-right3--223086db558f.svg",
+      "sha256": "04c18ae3665099d4",
+      "category": "arrow",
+      "figma": "arrow_Left",
+      "transform": "flip-x",
+      "keywords": [
+        "back",
+        "previous"
+      ]
+    },
+    {
+      "name": "arrow-up",
+      "source": "svg/rounded/arrow/linear/arrow-up2--124f5431f158.svg",
+      "sha256": "0ff1b22115844210",
+      "category": "arrow",
+      "figma": "arrow_up",
+      "keywords": [
+        "up"
+      ]
+    },
+    {
+      "name": "arrow-down",
+      "source": "svg/rounded/arrow/linear/arrow-down--9ec09d4bb816.svg",
+      "sha256": "e347abfa06f3b4f3",
+      "category": "arrow",
+      "figma": "Arrow_Down",
+      "keywords": [
+        "down"
+      ]
+    },
+    {
+      "name": "chevron-right",
+      "source": "svg/rounded/arrow/linear/arrow-right4--936c10a60949.svg",
+      "sha256": "66a254d2abae45c3",
+      "category": "arrow",
+      "keywords": [
+        "caret",
+        "next",
+        "open",
+        "expand"
+      ]
+    },
+    {
+      "name": "chevron-left",
+      "source": "svg/rounded/arrow/linear/arrow-left3--5544330a6ecd.svg",
+      "sha256": "415a07804e6dcb5a",
+      "category": "arrow",
+      "keywords": [
+        "caret",
+        "back",
+        "previous"
+      ]
+    },
+    {
+      "name": "chevron-down",
+      "source": "svg/rounded/arrow/linear/arrow-down4--2ae7ccb38fac.svg",
+      "sha256": "c5838e917f84d20e",
+      "category": "arrow",
+      "keywords": [
+        "caret",
+        "dropdown",
+        "expand"
+      ]
+    },
+    {
+      "name": "chevron-up",
+      "source": "svg/rounded/arrow/linear/arrow-up3--fe34c82a0975.svg",
+      "sha256": "b2793ca934f52865",
+      "category": "arrow",
+      "keywords": [
+        "caret",
+        "collapse"
+      ]
+    },
+    {
+      "name": "arrow-square-right",
+      "source": "svg/rounded/arrow/linear/arrow-square-right--bf248a7606b2.svg",
+      "sha256": "971b6f7425812f34",
+      "category": "arrow",
+      "figma": "Arrow_Square_Right",
+      "keywords": [
+        "next"
+      ]
+    },
+    {
+      "name": "arrow-square-left",
+      "source": "svg/rounded/arrow/linear/arrow-square-left--fdcc85f7b1a4.svg",
+      "sha256": "431eb9b1c33c5b40",
+      "category": "arrow",
+      "figma": "Arrow_Square_Left",
+      "keywords": [
+        "back"
+      ]
+    },
+    {
+      "name": "arrow-square-up",
+      "source": "svg/rounded/arrow/linear/arrow-square-up--11a7a8fc5d47.svg",
+      "sha256": "34c8b910be1201a0",
+      "category": "arrow",
+      "figma": "Arrow_Square_Up",
+      "keywords": [
+        "up",
+        "collapse"
+      ]
+    },
+    {
+      "name": "arrow-square-down",
+      "source": "svg/rounded/arrow/linear/arrow-square-down--0f945b7acee6.svg",
+      "sha256": "2cc2ecbc61d7f801",
+      "category": "arrow",
+      "figma": "Arrow_Square_Down",
+      "keywords": [
+        "down",
+        "expand"
+      ]
+    },
+    {
+      "name": "arrange-square",
+      "source": "svg/rounded/arrow/linear/swap-horizontal2--04a4791b234e.svg",
+      "sha256": "1418609344312308",
+      "category": "arrow",
+      "figma": "Arrange02",
+      "keywords": [
+        "swap",
+        "sort",
+        "transfer"
+      ]
+    },
+    {
+      "name": "arrange-square-2",
+      "source": "svg/rounded/arrow/linear/arrow-swap3--52a866457123.svg",
+      "sha256": "cbf004079915d1a0",
+      "category": "arrow",
+      "figma": "Arrange",
+      "keywords": [
+        "swap",
+        "sort",
+        "transfer"
+      ]
+    },
+    {
+      "name": "receive-square",
+      "source": "svg/rounded/arrow/linear/receive-square2--a864f361ac2d.svg",
+      "sha256": "07ef7a9a909e59a7",
+      "category": "arrow",
+      "figma": "Download",
+      "keywords": [
+        "download",
+        "receive"
+      ]
+    },
+    {
+      "name": "tick-circle",
+      "source": "svg/rounded/essential/linear/tick-circle--1cdfea8a2abb.svg",
+      "sha256": "aec95ca022238afb",
+      "category": "status",
+      "keywords": [
+        "check",
+        "done",
+        "confirm",
+        "submit",
+        "approved"
+      ]
+    },
+    {
+      "name": "status-success",
+      "source": "svg/rounded/essential/linear/tick-circle--1cdfea8a2abb.svg",
+      "sha256": "aec95ca022238afb",
+      "category": "status",
+      "keywords": [
+        "success",
+        "paid",
+        "approved",
+        "done",
+        "complete"
+      ]
+    },
+    {
+      "name": "tick-square",
+      "source": "svg/rounded/essential/linear/tick-square--80a69404d3ab.svg",
+      "sha256": "ee3d035ce95d6703",
+      "category": "status",
+      "figma": "Tick",
+      "keywords": [
+        "check",
+        "checkbox",
+        "done"
+      ]
+    },
+    {
+      "name": "info-circle",
+      "source": "svg/rounded/essential/linear/info-circle--396e9bf668e9.svg",
+      "sha256": "494028d8034a6952",
+      "category": "status",
+      "figma": "Info_Circle",
+      "keywords": [
+        "information",
+        "help",
+        "note",
+        "details"
+      ]
+    },
+    {
+      "name": "status-info",
+      "source": "svg/rounded/essential/linear/info-circle--396e9bf668e9.svg",
+      "sha256": "494028d8034a6952",
+      "category": "status",
+      "keywords": [
+        "information",
+        "notice",
+        "info"
+      ]
+    },
+    {
+      "name": "status-warning",
+      "source": "svg/rounded/essential/linear/danger--9621aac884fe.svg",
+      "sha256": "a462d0d6933b694b",
+      "category": "status",
+      "figma": "Danger",
+      "keywords": [
+        "warning",
+        "attention",
+        "due soon",
+        "triangle",
+        "danger"
+      ]
+    },
+    {
+      "name": "status-error",
+      "source": "svg/rounded/essential/linear/warning--9e1ba1836569.svg",
+      "sha256": "b76fa5e255bb2a23",
+      "category": "status",
+      "keywords": [
+        "error",
+        "failed",
+        "overdue",
+        "octagon",
+        "stop"
+      ]
+    },
+    {
+      "name": "verify",
+      "source": "svg/rounded/essential/linear/verify--619b2de95f15.svg",
+      "sha256": "970e0e2a8b012597",
+      "category": "status",
+      "keywords": [
+        "verified",
+        "approved",
+        "badge"
+      ]
+    },
+    {
+      "name": "shield-tick",
+      "source": "svg/rounded/security/linear/shield-tick--d90a4728503d.svg",
+      "sha256": "af77f8ef62119957",
+      "category": "status",
+      "keywords": [
+        "secure",
+        "protected",
+        "approved"
+      ]
+    },
+    {
+      "name": "home",
+      "source": "svg/rounded/essential/linear/home--e2d58b2a5469.svg",
+      "sha256": "e53abcef45df2cc0",
+      "category": "interface",
+      "figma": "Home",
+      "keywords": [
+        "dashboard",
+        "start"
+      ]
+    },
+    {
+      "name": "home-3",
+      "source": "svg/rounded/essential/linear/home-3--07ff664e049d.svg",
+      "sha256": "a6a1e1692fd3b5c2",
+      "category": "interface",
+      "figma": "Home",
+      "keywords": [
+        "dashboard",
+        "start"
+      ]
+    },
+    {
+      "name": "menu",
+      "source": "svg/rounded/essential/linear/menu--8075c86eed79.svg",
+      "sha256": "e219d260cde9b489",
+      "category": "interface",
+      "figma": "Menu",
+      "keywords": [
+        "hamburger",
+        "navigation"
+      ]
+    },
+    {
+      "name": "more",
+      "source": "svg/rounded/settings/linear/3-dots-more--edabbc5c5e31.svg",
+      "sha256": "0dcfe488a678ad70",
+      "category": "interface",
+      "keywords": [
+        "options",
+        "ellipsis",
+        "actions"
+      ]
+    },
+    {
+      "name": "more-circle",
+      "source": "svg/rounded/essential/linear/more-circle--d9f3003a9198.svg",
+      "sha256": "038edd212d2474f1",
+      "category": "interface",
+      "keywords": [
+        "options",
+        "ellipsis",
+        "actions"
+      ]
+    },
+    {
+      "name": "more-square",
+      "source": "svg/rounded/essential/linear/more-square--1dc96cc224d1.svg",
+      "sha256": "ea5f143e1d2bbdd1",
+      "category": "interface",
+      "figma": "More",
+      "keywords": [
+        "options",
+        "ellipsis",
+        "actions"
+      ]
+    },
+    {
+      "name": "category",
+      "source": "svg/rounded/settings/linear/category--6d4d7a4652f8.svg",
+      "sha256": "5165031d318b6124",
+      "category": "interface",
+      "figma": "Category",
+      "keywords": [
+        "grid",
+        "apps",
+        "dashboard"
+      ]
+    },
+    {
+      "name": "setting-2",
+      "source": "svg/rounded/settings/linear/setting--986d899e641e.svg",
+      "sha256": "4fe2642fc3b70438",
+      "category": "interface",
+      "figma": "Settings",
+      "keywords": [
+        "settings",
+        "preferences",
+        "gear",
+        "cog"
+      ]
+    },
+    {
+      "name": "notification",
+      "source": "svg/rounded/notifications/linear/notification-2--89e028b6c259.svg",
+      "sha256": "2ead55a9ec9e021e",
+      "category": "interface",
+      "figma": "Notification",
+      "keywords": [
+        "bell",
+        "alerts"
+      ]
+    },
+    {
+      "name": "flag",
+      "source": "svg/rounded/essential/linear/flag--97480b17c639.svg",
+      "sha256": "8731fe02677238d7",
+      "category": "interface",
+      "figma": "Flag",
+      "keywords": [
+        "report",
+        "mark"
+      ]
+    },
+    {
+      "name": "star",
+      "source": "svg/rounded/support-like-question/linear/star--4d8bec0edf86.svg",
+      "sha256": "21f6bb92a320974a",
+      "category": "interface",
+      "figma": "Star",
+      "keywords": [
+        "favourite",
+        "rate"
+      ]
+    },
+    {
+      "name": "heart",
+      "source": "svg/rounded/support-like-question/linear/heart--0c1e9c079299.svg",
+      "sha256": "b48a367926230e63",
+      "category": "interface",
+      "figma": "Heart",
+      "keywords": [
+        "favourite",
+        "like"
+      ]
+    },
+    {
+      "name": "like",
+      "source": "svg/rounded/support-like-question/linear/like--d1da7d97e896.svg",
+      "sha256": "6532ccb8f4cf17b4",
+      "category": "interface",
+      "figma": "Like",
+      "keywords": [
+        "thumbs up",
+        "helpful"
+      ]
+    },
+    {
+      "name": "dislike",
+      "source": "svg/rounded/support-like-question/linear/dislike--61483f30a8d1.svg",
+      "sha256": "01b2184f712b7821",
+      "category": "interface",
+      "figma": "Dislike",
+      "keywords": [
+        "thumbs down",
+        "not helpful"
+      ]
+    },
+    {
+      "name": "medal",
+      "source": "svg/rounded/support-like-question/linear/medal--c0ba0262befb.svg",
+      "sha256": "56104087f61ee695",
+      "category": "interface",
+      "figma": "Medal",
+      "keywords": [
+        "award"
+      ]
+    },
+    {
+      "name": "medal-star",
+      "source": "svg/rounded/support-like-question/linear/medal-star--9bacdbe727ca.svg",
+      "sha256": "86ba57fa72d7eebd",
+      "category": "interface",
+      "figma": "Medal_Star",
+      "keywords": [
+        "award",
+        "achievement"
+      ]
+    },
+    {
+      "name": "cake",
+      "source": "svg/rounded/essential/linear/cake--469f2dde0adb.svg",
+      "sha256": "c42067a7bfbe6861",
+      "category": "interface",
+      "figma": "Cake",
+      "keywords": [
+        "birthday",
+        "date of birth"
+      ]
+    },
+    {
+      "name": "eye",
+      "source": "svg/rounded/security/linear/eye--74dec7268e8e.svg",
+      "sha256": "9c1b13f5dd32b395",
+      "category": "security",
+      "figma": "Eye",
+      "keywords": [
+        "show",
+        "view",
+        "visible"
+      ]
+    },
+    {
+      "name": "eye-slash",
+      "source": "svg/rounded/security/linear/eye-slash--bcde9ca6529e.svg",
+      "sha256": "9e3383c3585507c0",
+      "category": "security",
+      "figma": "Eye_Slash",
+      "keywords": [
+        "hide",
+        "hidden"
+      ]
+    },
+    {
+      "name": "lock",
+      "source": "svg/rounded/security/linear/lock--dfd7f3e22210.svg",
+      "sha256": "091b34059e04afbc",
+      "category": "security",
+      "figma": "Lock",
+      "keywords": [
+        "locked",
+        "secure",
+        "private"
+      ]
+    },
+    {
+      "name": "unlock",
+      "source": "svg/rounded/security/linear/unlock--21034518716d.svg",
+      "sha256": "0549e2e6d34bf4b7",
+      "category": "security",
+      "keywords": [
+        "unlocked",
+        "open"
+      ]
+    },
+    {
+      "name": "key",
+      "source": "svg/rounded/security/linear/key--9f9fc97eeb1c.svg",
+      "sha256": "aa610b257d15aae1",
+      "category": "security",
+      "figma": "Key",
+      "keywords": [
+        "password",
+        "access"
+      ]
+    },
+    {
+      "name": "password-check",
+      "source": "svg/rounded/security/linear/password-check--7dde86eb4496.svg",
+      "sha256": "ab92516f5c836899",
+      "category": "security",
+      "figma": "Password",
+      "keywords": [
+        "password",
+        "PIN"
+      ]
+    },
+    {
+      "name": "security-safe",
+      "source": "svg/rounded/security/linear/security-safe--10a1d803e679.svg",
+      "sha256": "b1d7e5c97bde8301",
+      "category": "security",
+      "figma": "Security/Safe",
+      "keywords": [
+        "shield",
+        "protection"
+      ]
+    },
+    {
+      "name": "finger-scan",
+      "source": "svg/rounded/security/linear/finger-scan--3d1a60ef7e08.svg",
+      "sha256": "8157baae8765fb9c",
+      "category": "security",
+      "keywords": [
+        "fingerprint",
+        "biometric"
+      ]
+    },
+    {
+      "name": "scan-barcode",
+      "source": "svg/rounded/security/linear/scan-barcode--d0bccbb694f1.svg",
+      "sha256": "e4d2bd3ff1d1c779",
+      "category": "security",
+      "keywords": [
+        "scan",
+        "QR code"
+      ]
+    },
+    {
+      "name": "profile",
+      "source": "svg/rounded/users/linear/profile--cf394c2c284b.svg",
+      "sha256": "fca1987f5b5e7b2f",
+      "category": "people",
+      "figma": "Profile",
+      "keywords": [
+        "user",
+        "person",
+        "account",
+        "member"
+      ]
+    },
+    {
+      "name": "user",
+      "source": "svg/rounded/users/linear/user--43aeb955d20c.svg",
+      "sha256": "126fdd57a6e3a88d",
+      "category": "people",
+      "keywords": [
+        "person",
+        "account",
+        "member"
+      ]
+    },
+    {
+      "name": "user-square",
+      "source": "svg/rounded/users/linear/user-square--881b58ef1a8a.svg",
+      "sha256": "a389881e7d3568ab",
+      "category": "people",
+      "figma": "User",
+      "keywords": [
+        "person",
+        "account",
+        "avatar"
+      ]
+    },
+    {
+      "name": "profile-circle",
+      "source": "svg/rounded/users/linear/profile-circle--254a21a5b7e4.svg",
+      "sha256": "5835d98118a3f243",
+      "category": "people",
+      "keywords": [
+        "person",
+        "account",
+        "avatar"
+      ]
+    },
+    {
+      "name": "user-add",
+      "source": "svg/rounded/users/linear/user-add--4c86d2e5f90c.svg",
+      "sha256": "2b7004ea8ce0c749",
+      "category": "people",
+      "keywords": [
+        "add member",
+        "add dependant"
+      ]
+    },
+    {
+      "name": "user-edit",
+      "source": "svg/rounded/users/linear/user-edit--d2e61b265df7.svg",
+      "sha256": "d4a8d0ea41547156",
+      "category": "people",
+      "figma": "User_Edit",
+      "keywords": [
+        "edit profile"
+      ]
+    },
+    {
+      "name": "user-tick",
+      "source": "svg/rounded/users/linear/user-tick--73b933ef6164.svg",
+      "sha256": "b0bd92f577e5f060",
+      "category": "people",
+      "keywords": [
+        "verified member",
+        "approved"
+      ]
+    },
+    {
+      "name": "user-remove",
+      "source": "svg/rounded/users/linear/user-remove--13df2547aba6.svg",
+      "sha256": "74ff5c5185181a4f",
+      "category": "people",
+      "keywords": [
+        "remove member",
+        "remove dependant"
+      ]
+    },
+    {
+      "name": "profile-2user",
+      "source": "svg/rounded/users/linear/profile-2user--b3a4b2213bc4.svg",
+      "sha256": "5d6fe815b730dc8b",
+      "category": "people",
+      "figma": "2users",
+      "keywords": [
+        "dependants",
+        "family",
+        "two people"
+      ]
+    },
+    {
+      "name": "people",
+      "source": "svg/rounded/users/linear/people--6562d3c2a912.svg",
+      "sha256": "ad26e0f33ea7e227",
+      "category": "people",
+      "figma": "People",
+      "keywords": [
+        "members",
+        "group",
+        "team"
+      ]
+    },
+    {
+      "name": "personalcard",
+      "source": "svg/rounded/business/linear/personalcard--baf826dc4b4e.svg",
+      "sha256": "d961c86055f28eaf",
+      "category": "people",
+      "keywords": [
+        "ID card",
+        "identity",
+        "national ID"
+      ]
+    },
+    {
+      "name": "money",
+      "source": "svg/rounded/money/linear/money--c92296279255.svg",
+      "sha256": "7902ad0ffefc3e8a",
+      "category": "money",
+      "keywords": [
+        "cash",
+        "amount",
+        "contribution"
+      ]
+    },
+    {
+      "name": "card-send",
+      "source": "svg/rounded/money/linear/card-send--03957aefb53a.svg",
+      "sha256": "4829d5807c635804",
+      "category": "money",
+      "keywords": [
+        "pay",
+        "payment",
+        "contribution",
+        "send money",
+        "transfer out"
+      ]
+    },
+    {
+      "name": "card-receive",
+      "source": "svg/rounded/money/linear/card-receive--02b2de52e890.svg",
+      "sha256": "0b0083213518533d",
+      "category": "money",
+      "keywords": [
+        "receive",
+        "benefit",
+        "refund",
+        "payout",
+        "money in"
+      ]
+    },
+    {
+      "name": "money-tick",
+      "source": "svg/rounded/money/linear/money-tick--e95c0c74586e.svg",
+      "sha256": "5e75be54fcffca0b",
+      "category": "money",
+      "keywords": [
+        "paid",
+        "payment received"
+      ]
+    },
+    {
+      "name": "wallet",
+      "source": "svg/rounded/money/linear/wallet--ec2745a0a52f.svg",
+      "sha256": "1358256fe7a13c86",
+      "category": "money",
+      "keywords": [
+        "balance",
+        "funds"
+      ]
+    },
+    {
+      "name": "wallet-add",
+      "source": "svg/rounded/money/linear/wallet-add--103a4a6fb82a.svg",
+      "sha256": "145af4b34b45b958",
+      "category": "money",
+      "figma": "Wallet Add",
+      "keywords": [
+        "top up",
+        "add funds"
+      ]
+    },
+    {
+      "name": "wallet-money",
+      "source": "svg/rounded/money/linear/wallet-money--b847a47a0bed.svg",
+      "sha256": "453dcea96ccaf22a",
+      "category": "money",
+      "keywords": [
+        "balance",
+        "savings"
+      ]
+    },
+    {
+      "name": "empty-wallet",
+      "source": "svg/rounded/money/linear/empty-wallet--023098123ba7.svg",
+      "sha256": "97ae2f32c465d45d",
+      "category": "money",
+      "figma": "Wallet",
+      "keywords": [
+        "wallet",
+        "balance"
+      ]
+    },
+    {
+      "name": "card",
+      "source": "svg/rounded/money/linear/card--16fa46402b75.svg",
+      "sha256": "2001a89ec71449be",
+      "category": "money",
+      "keywords": [
+        "payment card",
+        "bank card"
+      ]
+    },
+    {
+      "name": "card-add",
+      "source": "svg/rounded/money/linear/card-add--c736898498bd.svg",
+      "sha256": "0a5830408d5095a6",
+      "category": "money",
+      "keywords": [
+        "add card"
+      ]
+    },
+    {
+      "name": "card-tick",
+      "source": "svg/rounded/money/linear/card-tick--2be98945a1a2.svg",
+      "sha256": "a7bafe98e7c5c0c9",
+      "category": "money",
+      "keywords": [
+        "card verified",
+        "payment done"
+      ]
+    },
+    {
+      "name": "bank",
+      "source": "svg/rounded/building/linear/bank--c468e111f094.svg",
+      "sha256": "7c60880a155638c3",
+      "category": "money",
+      "keywords": [
+        "bank",
+        "institution"
+      ]
+    },
+    {
+      "name": "percentage-square",
+      "source": "svg/rounded/money/linear/percentage-square--87aeba6aa32d.svg",
+      "sha256": "0e1cc216044c653b",
+      "category": "money",
+      "figma": "Percentage",
+      "keywords": [
+        "rate",
+        "percent",
+        "contribution rate"
+      ]
+    },
+    {
+      "name": "calculator",
+      "source": "svg/rounded/school-learning/linear/calculator--2ca4aa57291c.svg",
+      "sha256": "a13359076ff0666f",
+      "category": "money",
+      "keywords": [
+        "calculate",
+        "estimate"
+      ]
+    },
+    {
+      "name": "receipt",
+      "source": "svg/rounded/money/linear/receipt--dcacdeebdb6b.svg",
+      "sha256": "98cc39e81a03489d",
+      "category": "money",
+      "keywords": [
+        "statement",
+        "invoice",
+        "payment slip"
+      ]
+    },
+    {
+      "name": "receipt-text",
+      "source": "svg/rounded/money/linear/receipt-text--1b9d4610d6af.svg",
+      "sha256": "76ee42e417fc7857",
+      "category": "money",
+      "keywords": [
+        "statement",
+        "invoice"
+      ]
+    },
+    {
+      "name": "receipt-add",
+      "source": "svg/rounded/money/linear/receipt-add--f96fdb347244.svg",
+      "sha256": "d13c3a46611abc39",
+      "category": "money",
+      "keywords": [
+        "new invoice",
+        "add receipt"
+      ]
+    },
+    {
+      "name": "receipt-edit",
+      "source": "svg/rounded/money/linear/receipt-edit--18fe8a40e5ed.svg",
+      "sha256": "d502ea5ff262ae09",
+      "category": "money",
+      "figma": "Receipt",
+      "keywords": [
+        "edit invoice"
+      ]
+    },
+    {
+      "name": "chart",
+      "source": "svg/rounded/business/linear/chart--1a5fe9f75388.svg",
+      "sha256": "332fe4035e7ead31",
+      "category": "money",
+      "keywords": [
+        "bars",
+        "statistics",
+        "report"
+      ]
+    },
+    {
+      "name": "graph",
+      "source": "svg/rounded/business/linear/graph--584d66277f6a.svg",
+      "sha256": "aca088c5e2744c77",
+      "category": "money",
+      "keywords": [
+        "pie chart",
+        "statistics",
+        "report"
+      ]
+    },
+    {
+      "name": "trend-up",
+      "source": "svg/rounded/business/linear/status-up--b78176fdc92b.svg",
+      "sha256": "8b68d33f0864f3e2",
+      "category": "money",
+      "keywords": [
+        "growth",
+        "trend",
+        "increase",
+        "chart",
+        "status-up"
+      ]
+    },
+    {
+      "name": "document",
+      "source": "svg/rounded/content-edit/linear/document--cb40bca77224.svg",
+      "sha256": "d820ed881954e55e",
+      "category": "document",
+      "figma": "Document",
+      "keywords": [
+        "file",
+        "page"
+      ]
+    },
+    {
+      "name": "document-text",
+      "source": "svg/rounded/content-edit/linear/document-text--56b751d308a9.svg",
+      "sha256": "7f304f4ab90203fd",
+      "category": "document",
+      "figma": "Document_Text",
+      "keywords": [
+        "file",
+        "statement",
+        "form",
+        "letter"
+      ]
+    },
+    {
+      "name": "document-download",
+      "source": "svg/rounded/content-edit/linear/document-download--6ad9b1ddde4b.svg",
+      "sha256": "72555e98c92f0a54",
+      "category": "document",
+      "keywords": [
+        "download file",
+        "statement"
+      ]
+    },
+    {
+      "name": "document-upload",
+      "source": "svg/rounded/content-edit/linear/document-upload--9750833a057e.svg",
+      "sha256": "d806d0e29f9d1c7a",
+      "category": "document",
+      "keywords": [
+        "upload file",
+        "attach"
+      ]
+    },
+    {
+      "name": "clipboard-text",
+      "source": "svg/rounded/content-edit/linear/clipboard-text--570341bae153.svg",
+      "sha256": "e61f38cc68689ed1",
+      "category": "document",
+      "keywords": [
+        "form",
+        "list",
+        "application"
+      ]
+    },
+    {
+      "name": "clipboard-tick",
+      "source": "svg/rounded/content-edit/linear/clipboard-tick--2bf30afe3cab.svg",
+      "sha256": "687bf26a1a757f25",
+      "category": "document",
+      "keywords": [
+        "approved form",
+        "checklist"
+      ]
+    },
+    {
+      "name": "task-square",
+      "source": "svg/rounded/content-edit/linear/task-square--50a50d21924d.svg",
+      "sha256": "f02f4fe78e4f424f",
+      "category": "document",
+      "keywords": [
+        "tasks",
+        "checklist",
+        "to do"
+      ]
+    },
+    {
+      "name": "folder",
+      "source": "svg/rounded/files/linear/folder--8732d38d80f9.svg",
+      "sha256": "e8a30662da6daf94",
+      "category": "document",
+      "figma": "Folder",
+      "keywords": [
+        "files",
+        "directory"
+      ]
+    },
+    {
+      "name": "folder-open",
+      "source": "svg/rounded/files/linear/folder-open--fae6d17fd215.svg",
+      "sha256": "c762b856ad178fe1",
+      "category": "document",
+      "keywords": [
+        "files",
+        "open folder"
+      ]
+    },
+    {
+      "name": "folder-add",
+      "source": "svg/rounded/files/linear/folder-add--7011b0a4a9e7.svg",
+      "sha256": "14b07bf1f98076f3",
+      "category": "document",
+      "keywords": [
+        "new folder"
+      ]
+    },
+    {
+      "name": "gallery",
+      "source": "svg/rounded/video-audio-image/linear/gallery--d155f509fdc4.svg",
+      "sha256": "dab720d7c13e6143",
+      "category": "document",
+      "keywords": [
+        "image",
+        "photo",
+        "picture"
+      ]
+    },
+    {
+      "name": "camera",
+      "source": "svg/rounded/video-audio-image/linear/camera--2fad678a78e0.svg",
+      "sha256": "9347876d6c5079fc",
+      "category": "document",
+      "keywords": [
+        "photo",
+        "take picture"
+      ]
+    },
+    {
+      "name": "play-circle",
+      "source": "svg/rounded/video-audio-image/linear/play-circle--6303b8d79197.svg",
+      "sha256": "e87a3e6f6817ddf2",
+      "category": "document",
+      "figma": "Play circle",
+      "keywords": [
+        "video",
+        "play",
+        "watch"
+      ]
+    },
+    {
+      "name": "calendar",
+      "source": "svg/rounded/time/linear/calendar-2--06f0db5d8df3.svg",
+      "sha256": "744380eca8c2dc66",
+      "category": "time",
+      "figma": "Calendar",
+      "keywords": [
+        "date",
+        "schedule"
+      ]
+    },
+    {
+      "name": "calendar-tick",
+      "source": "svg/rounded/time/linear/calendar-tick--de17e52a99e8.svg",
+      "sha256": "26012a0783eb6003",
+      "category": "time",
+      "figma": "Calendar_Tick",
+      "keywords": [
+        "date confirmed",
+        "appointment"
+      ]
+    },
+    {
+      "name": "calendar-add",
+      "source": "svg/rounded/time/linear/calendar-add--c7b3dab989b2.svg",
+      "sha256": "c5c86b43f69c0fe2",
+      "category": "time",
+      "keywords": [
+        "add date",
+        "book"
+      ]
+    },
+    {
+      "name": "calendar-edit",
+      "source": "svg/rounded/time/linear/calendar-edit--be7b97091c5b.svg",
+      "sha256": "e99ccf595a196fb9",
+      "category": "time",
+      "keywords": [
+        "change date",
+        "reschedule"
+      ]
+    },
+    {
+      "name": "clock",
+      "source": "svg/rounded/time/linear/clock--a36fba08b60c.svg",
+      "sha256": "32fb1c8d0704629c",
+      "category": "time",
+      "keywords": [
+        "time",
+        "hours"
+      ]
+    },
+    {
+      "name": "timer",
+      "source": "svg/rounded/time/linear/hourglass--3892859b9f94.svg",
+      "sha256": "1199d4cee384c9ba",
+      "category": "time",
+      "figma": "Timer",
+      "keywords": [
+        "hourglass",
+        "waiting",
+        "pending"
+      ]
+    },
+    {
+      "name": "sms",
+      "source": "svg/rounded/emails-messages/linear/sms--4367839757e5.svg",
+      "sha256": "251c43e9de22797f",
+      "category": "communication",
+      "figma": "Mail",
+      "keywords": [
+        "email",
+        "mail",
+        "message",
+        "envelope"
+      ]
+    },
+    {
+      "name": "sms-notification",
+      "source": "svg/rounded/emails-messages/linear/sms-notification--c181331ddae0.svg",
+      "sha256": "cd8bd0763453b07e",
+      "category": "communication",
+      "figma": "Mail_Notification",
+      "keywords": [
+        "new email",
+        "unread"
+      ]
+    },
+    {
+      "name": "directbox-send",
+      "source": "svg/rounded/emails-messages/linear/directbox-send--47d5489a1bee.svg",
+      "sha256": "c17beb3a4a3fa17d",
+      "category": "communication",
+      "figma": "Send",
+      "keywords": [
+        "send",
+        "outbox"
+      ]
+    },
+    {
+      "name": "messages-3",
+      "source": "svg/rounded/emails-messages/linear/messages-2--d772095d6dac.svg",
+      "sha256": "6ea6c8c120467076",
+      "category": "communication",
+      "figma": "Message",
+      "keywords": [
+        "chat",
+        "conversation"
+      ]
+    },
+    {
+      "name": "message-text",
+      "source": "svg/rounded/emails-messages/linear/message-text--9bcf13062cd7.svg",
+      "sha256": "c242073ff2c5b717",
+      "category": "communication",
+      "keywords": [
+        "message",
+        "comment",
+        "note"
+      ]
+    },
+    {
+      "name": "message-question",
+      "source": "svg/rounded/support-like-question/linear/message-question--4d136bd556ef.svg",
+      "sha256": "d912926c2e99aa65",
+      "category": "communication",
+      "keywords": [
+        "help",
+        "support",
+        "FAQ"
+      ]
+    },
+    {
+      "name": "call",
+      "source": "svg/rounded/call/linear/call--126d17f2f8fa.svg",
+      "sha256": "5d59a2a7b0e258fb",
+      "category": "communication",
+      "keywords": [
+        "phone",
+        "telephone",
+        "contact"
+      ]
+    },
+    {
+      "name": "translate",
+      "source": "svg/rounded/type-paragraph-character/linear/translate--56a886d8cc78.svg",
+      "sha256": "19e24801e45a9ad6",
+      "category": "communication",
+      "keywords": [
+        "language",
+        "translation"
+      ]
+    },
+    {
+      "name": "language-square",
+      "source": "svg/rounded/type-paragraph-character/linear/language-square--003a8dd5383e.svg",
+      "sha256": "50bb5e01d48a3d15",
+      "category": "communication",
+      "keywords": [
+        "language"
+      ]
+    },
+    {
+      "name": "global",
+      "source": "svg/rounded/location/linear/global--b704efed5310.svg",
+      "sha256": "ad561e3e123d645e",
+      "category": "location",
+      "figma": "Globe",
+      "keywords": [
+        "website",
+        "internet",
+        "world"
+      ]
+    },
+    {
+      "name": "location",
+      "source": "svg/rounded/location/linear/location--c3d9f7333533.svg",
+      "sha256": "dc5a32a9162b1b56",
+      "category": "location",
+      "figma": "Location",
+      "keywords": [
+        "place",
+        "address",
+        "pin"
+      ]
+    },
+    {
+      "name": "location-slash",
+      "source": "svg/rounded/location/linear/location-slash--b57076c3b7bd.svg",
+      "sha256": "0ff33c5a75d1eb49",
+      "category": "location",
+      "figma": "Location_Slash",
+      "keywords": [
+        "location off"
+      ]
+    },
+    {
+      "name": "map",
+      "source": "svg/rounded/location/linear/map--636e578ea95d.svg",
+      "sha256": "b87b81bdd5d2b9a2",
+      "category": "location",
+      "figma": "Map",
+      "keywords": [
+        "directions",
+        "place"
+      ]
+    },
+    {
+      "name": "building",
+      "source": "svg/rounded/building/linear/building--9e924831d06e.svg",
+      "sha256": "555759069a0cf48a",
+      "category": "organisation",
+      "keywords": [
+        "employer",
+        "company",
+        "office"
+      ]
+    },
+    {
+      "name": "buildings",
+      "source": "svg/rounded/building/linear/buildings--2af56dd73c76.svg",
+      "sha256": "b29084a1b122176c",
+      "category": "organisation",
+      "keywords": [
+        "employer",
+        "offices",
+        "branches"
+      ]
+    },
+    {
+      "name": "hospital",
+      "source": "svg/rounded/building/linear/hospital--5ea8402083cc.svg",
+      "sha256": "d433f1b37d6cea4e",
+      "category": "organisation",
+      "keywords": [
+        "medical",
+        "health facility",
+        "clinic"
+      ]
+    },
+    {
+      "name": "health",
+      "source": "svg/rounded/business/linear/health--2d92e0c4dab0.svg",
+      "sha256": "c425f51730a04e91",
+      "category": "organisation",
+      "keywords": [
+        "medical",
+        "health insurance"
+      ]
+    },
+    {
+      "name": "briefcase",
+      "source": "svg/rounded/school-learning/linear/briefcase--7f2c22cfd0ce.svg",
+      "sha256": "239cf09145bd30bb",
+      "category": "organisation",
+      "keywords": [
+        "employer",
+        "job",
+        "work",
+        "employment"
+      ]
+    },
+    {
+      "name": "tag-cross",
+      "source": "svg/rounded/essential/linear/tag-cross--d1aea9f5555d.svg",
+      "sha256": "629e21e37c4cd858",
+      "category": "interface",
+      "figma": "Tag_Cross",
+      "keywords": [
+        "remove tag",
+        "discount removed"
+      ]
+    }
+  ]
+}

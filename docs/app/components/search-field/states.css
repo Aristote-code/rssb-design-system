@@ -1,0 +1,27 @@
+/* Docs only: SearchField hover and focus drawn statically in the Hover and Focus examples of the
+   Search field page and in its fixtures. The same tokens the field box uses
+   (registry/ui/field.tsx): hover and focus turn the edge border-primary (an error keeps
+   border-error), focus adds the focus ring (focus-ring-width in border-focus, focus-ring-offset
+   away); a hovered Clear fills its square bg-muted. Product code never needs this: the component
+   draws these states itself from :hover, :focus and :focus-visible. */
+[data-force-field="hover"] [data-rssb="field-box"]:not([data-invalid]) {
+  border-color: var(--rssb-border-primary);
+}
+
+[data-force-field="focus"] [data-rssb="field-box"]:not([data-invalid]) > [data-field-focus] {
+  border-color: var(--rssb-border-primary);
+}
+
+[data-force-field="focus"] [data-field-focus] {
+  outline: var(--rssb-focus-ring-width) solid var(--rssb-border-focus);
+  outline-offset: var(--rssb-focus-ring-offset);
+}
+
+[data-force-field="clear-hover"] [data-rssb="field-action"] > span[aria-hidden="true"] {
+  background-color: var(--rssb-bg-muted);
+}
+
+[data-force-field="clear-focus"] [data-rssb="field-action"] > span[aria-hidden="true"] {
+  outline: var(--rssb-focus-ring-width) solid var(--rssb-border-focus);
+  outline-offset: var(--rssb-focus-ring-offset);
+}

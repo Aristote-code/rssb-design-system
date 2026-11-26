@@ -1,0 +1,391 @@
+/* Global styles. Every value comes from app/tokens.css. */
+@import "./tokens.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    /* The scrollbar's room is always kept, so a short page and a long page put the
+       sidebar, content and rail in the same place (no shift on navigation). */
+    scrollbar-gutter: stable;
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    background: var(--color-bg);
+    min-height: 100vh;
+  }
+  /* Visible focus ring: solid, 2px, offset, token colour (>= 3:1 on every surface). */
+  :focus-visible {
+    outline: var(--focus-ring-width) solid var(--color-focus);
+    outline-offset: var(--focus-ring-offset);
+  }
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+  ::selection {
+    background: var(--color-accent-subtle);
+    color: var(--color-text-strong);
+  }
+  [id] {
+    scroll-margin-top: var(--space-24);
+  }
+  dialog {
+    color: inherit;
+  }
+  dialog::backdrop {
+    background: transparent;
+  }
+}
+
+@layer components {
+  /* Dashed 1px divider (reference: dashed gray-200 h-px line). */
+  .divider-dashed {
+    height: var(--border-width);
+    background-image: linear-gradient(to right, var(--color-border-strong) 50%, transparent 50%);
+    background-size: var(--space-8) var(--border-width);
+    background-repeat: repeat-x;
+  }
+
+  /* Theme toggle icon: moon in light, sun in dark (CSS, so no flash). */
+  .theme-icon-sun {
+    display: none;
+  }
+  [data-theme="dark"] .theme-icon-sun {
+    display: block;
+  }
+  [data-theme="dark"] .theme-icon-moon {
+    display: none;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .theme-icon-sun {
+      display: block;
+    }
+    :root:not([data-theme="light"]) .theme-icon-moon {
+      display: none;
+    }
+  }
+
+  /* Spacing spec figure: hatched fill marks padding and gap areas. */
+  .spec-hatch {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      var(--color-accent-border) 0 var(--border-width),
+      transparent var(--border-width) var(--space-6)
+    );
+  }
+
+  /* ---------------------------------------------------------------------------
+     Shell: sidebar pinned to the left edge, "On this page" rail pinned to the right
+     edge, and only the content column centred in the space between them.
+     Evidence (docs/_review/t9/untitled-measure.json, untitled-*.png): Untitled UI at 1280 / 1440 / 1920 / 2560
+     pins its sidebar (fixed, top 0 to bottom 0, left 0, own scroll), pads the frame by
+     the sidebar width, runs the top bar across everything right of the sidebar, pins
+     the rail to the right edge (sticky) and centres only <main> (mx-auto, max-width)
+     between them. Sidebar and rail widths and breakpoints stay AlignUI's (docs-patterns.md 2, 5, 8):
+     sidebar 280 from 1024, rail 288 from 1280. The content column takes Untitled's rule:
+     up to 1216 wide, centred, gutters 32 -> 56; prose inside it capped at 720.
+     --------------------------------------------------------------------------- */
+  .docs-sidebar {
+    display: none;
+  }
+  .docs-content {
+    flex: 1 1 0%;
+    min-width: 0;
+    padding-inline: var(--space-16);
+  }
+  /* Content column: up to Untitled's main column (max-w-304 = 1216, measured at 1920 and 2560),
+     shrinking with the space below that. Running prose inside it keeps a readable measure
+     (720, about 75 characters of 16px body text), left-aligned with the headings. */
+  .docs-article {
+    width: 100%;
+    margin-inline: auto;
+    max-width: var(--size-docs-column);
+  }
+  .docs-article[data-measure-page="prose"] {
+    max-width: var(--size-docs-measure);
+  }
+  .docs-article :where(.prose-p, .prose-ul, .step-title, [data-measure]) {
+    max-width: var(--size-docs-measure);
+  }
+  .docs-rail {
+    display: none;
+  }
+  :root {
+    --size-docs-column: 1216px;
+    --size-docs-measure: 720px;
+    /* Preview frame: Untitled's 320 minimum (128 + 64 + 128), content centred. */
+    --size-docs-preview-min: 320px;
+  }
+  .docs-preview-min {
+    min-height: var(--size-docs-preview-min);
+  }
+  @media (min-width: 1024px) {
+    .docs-sidebar {
+      display: block;
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 30;
+      width: var(--size-sidebar);
+      border-right: var(--border-width) solid var(--color-border);
+      background: var(--color-bg);
+    }
+    .docs-frame {
+      padding-left: var(--size-sidebar);
+    }
+    .docs-page {
+      display: flex;
+      align-items: stretch;
+    }
+    /* Gutter on each side of the column: 32 at 1024 (Untitled px-8), growing with the
+       viewport to AlignUI's 56 gap from about 1870. */
+    .docs-content {
+      padding-inline: clamp(var(--space-32), 3vw, var(--size-shell-gap));
+    }
+  }
+  @media (min-width: 1280px) {
+    .docs-rail {
+      display: block;
+      flex: 0 0 var(--size-rail);
+      width: var(--size-rail);
+      border-left: var(--border-width) solid var(--color-border);
+    }
+    .docs-rail-inner {
+      position: sticky;
+      top: 0;
+      max-height: 100vh;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: var(--space-40) var(--space-24);
+    }
+  }
+
+  /* Scroll box holding focusable controls: room for the whole focus ring (width + offset) on
+     every side, also when focus scrolls a control into view (components/docs/ScrollRoom.tsx). */
+  .scroll-ring-room {
+    padding: calc(var(--focus-ring-width) + var(--focus-ring-offset));
+    scroll-padding: calc(var(--focus-ring-width) + var(--focus-ring-offset));
+  }
+
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Body prose */
+  .prose-p {
+    margin-top: var(--space-16);
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+    letter-spacing: var(--tracking-label);
+    color: var(--color-text);
+  }
+  .prose-ul {
+    margin-top: var(--space-16);
+    margin-left: var(--space-24);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-12);
+    list-style: disc;
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+    letter-spacing: var(--tracking-label);
+    color: var(--color-text);
+  }
+  .prose-ul li::marker {
+    color: var(--color-text-muted);
+  }
+  .prose-a {
+    color: var(--color-accent-text);
+    text-decoration: underline;
+    text-underline-offset: var(--space-3);
+    border-radius: var(--radius-2xs);
+  }
+  .prose-a:hover {
+    color: var(--color-accent-text-hover);
+  }
+  @media (min-width: 768px) {
+    .prose-p,
+    .prose-ul {
+      font-size: var(--text-md);
+      line-height: var(--leading-md);
+      letter-spacing: var(--tracking-body);
+    }
+  }
+
+  .inline-code {
+    margin-inline: var(--space-4);
+    padding: var(--space-2) var(--space-6);
+    border-radius: var(--radius-xs);
+    background: var(--color-bg-muted);
+    box-shadow: inset 0 0 0 var(--border-width) var(--color-border);
+    font-family: var(--font-mono);
+    font-size: var(--text-code-sm);
+    line-height: var(--leading-xs);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-strong);
+    white-space: nowrap;
+  }
+  @media (min-width: 768px) {
+    .inline-code {
+      font-size: var(--text-code);
+      line-height: var(--leading-sm);
+    }
+  }
+
+  /* Numbered steps (reference: 28px circle centred on a 1px left rule) */
+  .steps {
+    counter-reset: step;
+    margin-left: var(--space-14);
+    margin-top: var(--space-34);
+    margin-bottom: var(--space-40);
+    padding-left: var(--space-24);
+    border-left: var(--border-width) solid var(--color-border);
+  }
+  .step-title {
+    position: relative;
+    counter-increment: step;
+    margin-top: var(--space-32);
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: var(--tracking-body);
+    color: var(--color-text-strong);
+  }
+  .steps > li:first-child .step-title {
+    margin-top: 0;
+  }
+  .step-title::before {
+    content: counter(step);
+    position: absolute;
+    top: calc((var(--leading-sm) - var(--space-28)) / 2);
+    left: calc(-1 * (var(--space-24) + var(--space-14)) - var(--border-width) / 2);
+    width: var(--space-28);
+    height: var(--space-28);
+    display: grid;
+    place-items: center;
+    border-radius: var(--radius-full);
+    background: var(--color-bg);
+    box-shadow: inset 0 0 0 var(--border-width) var(--color-border-strong);
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text);
+  }
+  @media (min-width: 768px) {
+    .steps {
+      padding-left: var(--space-32);
+    }
+    .step-title {
+      margin-top: var(--space-42);
+      font-size: var(--text-md);
+      line-height: var(--leading-md);
+    }
+    .step-title::before {
+      top: calc((var(--leading-md) - var(--space-28)) / 2);
+      left: calc(-1 * (var(--space-32) + var(--space-14)) - var(--border-width) / 2);
+      font-size: var(--text-md);
+      line-height: var(--leading-md);
+    }
+  }
+}
+
+/* -----------------------------------------------------------------------------
+   Motion (durations and easings from docs-patterns.md section 9)
+   --------------------------------------------------------------------------- */
+@keyframes overlay-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes overlay-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes panel-in {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes panel-out {
+  from { opacity: 1; transform: scale(1); }
+  to { opacity: 0; transform: scale(0.95); }
+}
+@keyframes drawer-in {
+  from { opacity: 0; transform: translateX(-100%); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes drawer-out {
+  from { opacity: 1; transform: translateX(0); }
+  to { opacity: 0; transform: translateX(-100%); }
+}
+@keyframes popover-in {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+dialog.anim-overlay[data-state="open"] { animation: overlay-in var(--duration-fast) ease both; }
+dialog.anim-overlay[data-state="closed"] { animation: overlay-out var(--duration-fast) ease both; }
+dialog[data-state="open"] > .anim-panel { animation: panel-in var(--duration-fast) ease both; }
+dialog[data-state="closed"] > .anim-panel { animation: panel-out var(--duration-fast) ease both; }
+dialog[data-state="open"] > .anim-drawer { animation: drawer-in var(--duration-drawer) var(--ease-drawer) both; }
+dialog[data-state="closed"] > .anim-drawer { animation: drawer-out var(--duration-drawer) var(--ease-drawer) both; }
+.anim-popover { animation: popover-in var(--duration-fast) ease both; }
+
+/* Accordion: animate grid rows 0fr <-> 1fr (600ms, ease-out-expo). */
+.accordion-body {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows var(--duration-accordion) var(--ease-out-expo);
+}
+.accordion-body[data-state="closed"] {
+  grid-template-rows: 0fr;
+}
+/* Sidebar: the stored open/closed state lands right after hydration without animating. */
+[data-instant] .accordion-body {
+  transition: none;
+}
+/* The clip box is widened by 6px on each side (and padded back) so focus
+   rings on the rows are not cut off. */
+.accordion-body > * {
+  overflow: hidden;
+  min-height: 0;
+  margin: 0 calc(-1 * var(--space-6)) calc(-1 * var(--space-6));
+  padding: 0 var(--space-6) var(--space-6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* -----------------------------------------------------------------------------
+   Docs only: focus drawn statically in state tables (data-force-state="focus").
+   Unlayered so it sits above the utilities; the same focus tokens as the
+   focus-ring class. The Button page draws its Focus-visible cells with the
+   focus-ring class itself (!focus-ring), so they are the component's own ring;
+   hover and pressed use inline colours from the Button's colour table
+   (app/components/button/page.tsx, forcedColours).
+   --------------------------------------------------------------------------- */
+/* Listed with :focus and :focus:not(:focus-visible) so a click on the static cell (which focuses it
+   without :focus-visible) never wins over it and wipes the drawn ring. */
+[data-force-state="focus"],
+[data-force-state="focus"]:focus,
+[data-force-state="focus"]:focus:not(:focus-visible) {
+  outline: var(--rssb-focus-ring-width) solid var(--rssb-border-focus);
+  outline-offset: var(--rssb-focus-ring-offset);
+}

@@ -1,0 +1,283 @@
+<canvas id="20:18" name="~ INPUT ✅" x="0" y="0" width="0" height="0">
+  <frame id="374:5076" name="Input fields" x="764" y="-192" width="1081" height="1256">
+    <instance id="374:5077" name="Title Header/Design System" x="82" y="80" width="917" height="134" />
+    <frame id="374:5078" name="Body" x="82" y="291" width="839" height="885">
+      <frame id="374:5079" name="Main Colors" x="0" y="0" width="839" height="885">
+        <frame id="374:4251" name="Component 4" x="64" y="64" width="711" height="757">
+          <symbol id="374:4252" name="State=Disabled, Type=Input fields" x="20" y="90" width="320" height="44" />
+          <symbol id="374:4277" name="State=Hover, Type=Input fields" x="371" y="90" width="320" height="44" />
+          <symbol id="374:4303" name="State=Focused, Type=Input fields" x="371" y="20" width="320" height="44" />
+          <symbol id="374:4330" name="State=Destructive, Type=Input fields" x="20" y="160" width="320" height="44" />
+          <symbol id="374:4356" name="State=Default, Type=Input fields" x="20" y="20" width="320" height="44" />
+          <symbol id="374:4389" name="State=Default, Type=Text area" x="20" y="241" width="320" height="154" />
+          <symbol id="374:4400" name="State=Disabled, Type=Text area" x="362" y="241" width="320" height="154" />
+          <symbol id="374:4411" name="State=Hover, Type=Text area" x="20" y="412" width="320" height="154" />
+          <symbol id="374:4422" name="State=Focused, Type=Text area" x="20" y="583" width="320" height="154" />
+          <symbol id="374:4433" name="State=Destructive, Type=Text area" x="362" y="412" width="320" height="154" />
+        </frame>
+      </frame>
+    </frame>
+  </frame>
+  <frame id="815:17250" name="Frame 7243" x="1999" y="-192" width="1595" height="3040">
+    <frame id="815:17701" name="Frame 7244" x="40" y="40" width="1515" height="294">
+      <frame id="826:1289" name="Group 10" x="60" y="48" width="1311" height="198">
+        <text id="815:17702" name="Documentation" x="60" y="48" width="1311" height="70" />
+        <text id="815:17703" name="This is the button component, and it is my favorite thing to do , it has layers and beautiful This is the button component has layers and beautiful This is the button component, and it is my favorite thing to do , it has layers and beautiful rite thing to do , it has layers and beautiful" x="60" y="150" width="1311" height="96" />
+      </frame>
+    </frame>
+    <frame id="826:1299" name="Frame 7246" x="40" y="358" width="1515" height="347">
+      <frame id="826:1337" name="Frame 11" x="32" y="59" width="520" height="184">
+        <frame id="826:1374" name="Frame 7248" x="0" y="0" width="520" height="56">
+          <text id="826:1306" name="Typography Styles. L" x="0" y="0" width="156" height="56" />
+          <instance id="826:1368" name="Badge" x="176" y="44" width="149" height="32" />
+        </frame>
+        <text id="826:1307" name="Text input fields allow users to enter text and can be used to collect user feedback or enter information in data entry forms." x="0" y="88" width="520" height="96" />
+      </frame>
+      <frame id="826:1300" name="Frame 7247" x="761" y="59" width="722" height="229">
+        <frame id="826:1309" name="Component 3/Default" x="201" y="93" width="320" height="44">
+          <instance id="826:1310" name="Base Avatar" x="14" y="10" width="24" height="24" hidden="true" />
+          <instance id="826:1311" name="Profile" x="14" y="14" width="16" height="16" hidden="true" />
+          <instance id="826:1312" name="Payment method icon" x="38" y="10" width="34" height="24" hidden="true" />
+          <frame id="826:1313" name="Dropdown" x="14" y="10" width="71" height="24" hidden="true">
+            <text id="826:1314" name="Dropdown text" x="14" y="0" width="22" height="24" />
+            <instance id="826:1315" name="chevron-down" x="40" y="2.5" width="19" height="19" />
+          </frame>
+          <text id="826:1316" name="Leading text" x="38" y="10" width="25" height="24" hidden="true" />
+          <instance id="826:1317" name="Payment method icon" x="14" y="10" width="34" height="24" hidden="true" />
+          <text id="826:1318" name="Leading text" x="14" y="10" width="25" height="24" hidden="true" />
+          <frame id="826:1319" name="Dropdown" x="14" y="10" width="71" height="24" hidden="true">
+            <text id="826:1320" name="Dropdown text" x="4" y="0" width="22" height="24" />
+            <instance id="826:1321" name="chevron-down" x="30" y="2.5" width="19" height="19" />
+          </frame>
+          <frame id="826:1322" name="Content" x="14" y="10" width="161" height="24">
+            <text id="826:1323" name="Text" x="0" y="0" width="161" height="24" />
+          </frame>
+          <instance id="826:1324" name="Tick" x="292" y="15" width="14" height="14" hidden="true" />
+          <instance id="826:1325" name="Arrow_Square_Down" x="183" y="12" width="20" height="20" hidden="true" />
+          <frame id="826:1326" name="vuesax/bulk/info-circle" x="292" y="15" width="14" height="14" hidden="true" />
+          <instance id="826:1332" name="Tick" x="292" y="15" width="14" height="14" hidden="true" />
+          <instance id="826:1333" name="Badge" x="183" y="34" width="69" height="24" hidden="true" />
+        </frame>
+        <frame id="813:16922" name="Group 5" x="175" y="25" width="65" height="12">
+          <text id="813:16923" name="Text Element" x="175" y="25" width="65" height="12" />
+        </frame>
+        <frame id="813:17300" name="Group 6" x="45" y="109" width="65" height="12">
+          <text id="813:17301" name="Text Element" x="45" y="109" width="65" height="12" />
+        </frame>
+        <vector id="813:16925" name="Content --&gt; Group 5" x="240" y="31" width="31" height="73.5" />
+        <vector id="813:17329" name="Component 3/Default --&gt; Group 6" x="110" y="113.5" width="66.5" height="3" />
+      </frame>
+    </frame>
+    <frame id="826:1520" name="Frame 7248" x="40" y="729" width="1515" height="786">
+      <frame id="826:1521" name="Frame 11" x="32" y="59" width="520" height="184">
+        <frame id="826:1522" name="Frame 7248" x="0" y="0" width="520" height="56">
+          <text id="826:1523" name="Typography Styles. L" x="0" y="0" width="264" height="56" />
+        </frame>
+        <text id="826:1524" name="Text input fields allow users to enter text and can be used to collect user feedback or enter information in data entry forms." x="0" y="88" width="520" height="96" />
+      </frame>
+      <frame id="826:1525" name="Frame 7247" x="761" y="59" width="722" height="668">
+        <instance id="826:1601" name="Component 4" x="251" y="115" width="320" height="154" />
+        <instance id="826:1948" name="Component 6" x="251" y="314" width="320" height="324" />
+        <instance id="826:1528" name="Component 4" x="251" y="30" width="320" height="44" />
+        <text id="826:1529" name="Default" x="46" y="42" width="89" height="32" />
+        <text id="826:1530" name="Text Area" x="46" y="111" width="89" height="32" />
+        <text id="826:1941" name="Dropdown" x="46" y="310" width="95" height="32" />
+        <frame id="813:17716" name="Group 6" x="619" y="330" width="22" height="12">
+          <text id="813:17717" name="Icon" x="619" y="330" width="22" height="12" />
+        </frame>
+        <vector id="813:20727" name="Arrow_Square_Down --&gt; Group 6" x="553" y="335" width="62" height="2" />
+      </frame>
+    </frame>
+    <frame id="826:1609" name="Frame 7249" x="40" y="1539" width="1515" height="529">
+      <frame id="826:1610" name="Frame 11" x="32" y="59" width="520" height="184">
+        <frame id="826:1611" name="Frame 7248" x="0" y="0" width="520" height="56">
+          <text id="826:1612" name="Typography Styles. L" x="0" y="0" width="268" height="56" />
+        </frame>
+        <text id="826:1613" name="Text input fields allow users to enter text and can be used to collect user feedback or enter information in data entry forms." x="0" y="88" width="520" height="96" />
+      </frame>
+      <frame id="826:1614" name="Frame 7247" x="761" y="59" width="722" height="411">
+        <instance id="826:1649" name="Component 4" x="212" y="251" width="320" height="44" />
+        <instance id="826:1650" name="Component 4" x="212" y="181" width="320" height="44" />
+        <instance id="826:1651" name="Component 4" x="212" y="111" width="320" height="44" />
+        <instance id="826:1652" name="Component 4" x="212" y="321" width="320" height="44" />
+        <instance id="826:1653" name="Component 4" x="212" y="35" width="320" height="44" />
+        <text id="826:1617" name="Default" x="46" y="42" width="89" height="32" />
+        <text id="826:1618" name="Focused" x="46" y="111" width="89" height="32" />
+        <text id="826:1755" name="Filled" x="46" y="183" width="89" height="32" />
+        <text id="826:1756" name="Disabled" x="46" y="255" width="89" height="32" />
+        <text id="826:1757" name="Destructive" x="46" y="327" width="107" height="32" />
+      </frame>
+    </frame>
+    <frame id="826:1758" name="Frame 7250" x="40" y="2092" width="1515" height="551">
+      <frame id="826:1874" name="Frame 7248" x="32" y="59" width="520" height="184">
+        <frame id="826:1875" name="Frame 7248" x="0" y="0" width="520" height="56">
+          <text id="826:1876" name="Typography Styles. L" x="0" y="0" width="156" height="56" />
+          <instance id="826:1877" name="Badge" x="176" y="44" width="94" height="32" />
+        </frame>
+        <text id="826:1878" name="Text input fields allow users to enter text and can be used to collect user feedback or enter information in data entry forms." x="0" y="88" width="520" height="96" />
+      </frame>
+      <frame id="831:96534" name="Frame 7247" x="761" y="59" width="722" height="433">
+        <instance id="831:96535" name="Component 4" x="60" y="33" width="243" height="72" />
+        <instance id="831:96536" name="Component 5" x="60" y="245" width="290" height="44" />
+        <text id="831:96538" name="Avatar" x="60" y="159" width="47" height="32" />
+        <text id="831:97148" name="Country" x="50" y="327" width="60" height="32" />
+        <text id="831:103200" name="Validation Icon" x="282" y="327" width="108" height="32" />
+        <text id="831:96539" name="Text" x="219" y="159" width="31" height="32" />
+        <text id="831:96540" name="Trailing icon" x="347" y="53" width="91" height="32" />
+        <text id="831:96541" name="Label" x="252" y="17" width="40" height="32" />
+        <rounded-rectangle id="831:226674" name="Screenshot 2024-10-04 at 13.11.05 1" x="482" y="24" width="219" height="385.8127746582031" />
+        <vector id="831:98379" name="Dropdown --&gt; Country" x="80" y="277.5" width="5" height="49.5" />
+        <vector id="831:109467" name="Tick --&gt; Validation Icon" x="311" y="273" width="27.5" height="61.5" />
+        <vector id="831:180168" name="Text --&gt; Text" x="159" y="93.5" width="75.5" height="65.5" />
+        <vector id="831:205670" name="Base Avatar --&gt; Avatar" x="70.5" y="81.5" width="9.5" height="77.5" />
+        <vector id="831:214671" name="vuesax/bulk/info-circle --&gt; Trailing icon" x="261.5" y="69" width="85.5" height="15.5" />
+        <vector id="831:220672" name="Label --&gt; Label" x="144.5" y="33" width="107.5" height="11.5" />
+      </frame>
+    </frame>
+    <frame id="831:226676" name="Frame 7251" x="40" y="2667" width="1515" height="333">
+      <frame id="831:226677" name="Frame 7248" x="32" y="59" width="520" height="184">
+        <frame id="831:226678" name="Frame 7248" x="0" y="0" width="520" height="56">
+          <text id="831:226679" name="Typography Styles. L" x="0" y="0" width="156" height="56" />
+          <instance id="831:226680" name="Badge" x="176" y="44" width="91" height="32" />
+        </frame>
+        <text id="831:226681" name="Text input fields allow users to enter text and can be used to collect user feedback or enter information in data entry forms." x="0" y="88" width="520" height="96" />
+      </frame>
+      <frame id="831:226682" name="Frame 7247" x="761" y="59" width="722" height="215">
+        <frame id="831:280608" name="Frame" x="200" y="32" width="323" height="152">
+          <instance id="831:280609" name="Component 4" x="40" y="40" width="243" height="72" />
+          <frame id="831:280610" name="MEASURE-TOP" x="40" y="68" width="243" height="44">
+            <rounded-rectangle id="831:280611" name="Rectangle" x="0" y="0" width="243" height="44" />
+            <frame id="831:280612" name="line" x="0" y="-10" width="243" height="6">
+              <vector id="831:280613" name="Vector" x="0" y="3" width="243" height="0" />
+              <vector id="831:280614" name="Vector" x="0" y="0" width="0" height="6" />
+              <vector id="831:280615" name="Vector" x="243" y="0" width="0" height="6" />
+              <frame id="831:280616" name="bubble" x="107.5" y="-24" width="28" height="20">
+                <text id="831:280617" name="243" x="3" y="2" width="22" height="16" />
+              </frame>
+            </frame>
+          </frame>
+          <frame id="831:280618" name="MEASURE-LEFT" x="40" y="68" width="243" height="44">
+            <rounded-rectangle id="831:280619" name="Rectangle" x="0" y="0" width="243" height="44" />
+            <frame id="831:280620" name="line" x="-10" y="0" width="6" height="44">
+              <vector id="831:280621" name="Vector" x="3" y="0" width="0" height="44" />
+              <vector id="831:280622" name="Vector" x="0" y="0" width="6" height="0" />
+              <vector id="831:280623" name="Vector" x="0" y="44" width="6" height="0" />
+              <frame id="831:280624" name="bubble" x="-25" y="12" width="21" height="20">
+                <text id="831:280625" name="44" x="3" y="2" width="15" height="16" />
+              </frame>
+            </frame>
+          </frame>
+          <frame id="831:280626" name="INNER_PADDING-TOP" x="40" y="68" width="243" height="10">
+            <frame id="831:280627" name="space" x="0" y="0" width="243" height="10" />
+            <frame id="831:280630" name="line" x="247" y="0" width="6" height="10">
+              <vector id="831:280631" name="Vector" x="3" y="0" width="0" height="10" />
+              <vector id="831:280632" name="Vector" x="0" y="0" width="6" height="0" />
+              <vector id="831:280633" name="Vector" x="0" y="10" width="6" height="0" />
+              <frame id="831:280634" name="bubble" x="10" y="-5" width="19" height="20">
+                <text id="831:280635" name="10" x="3" y="2" width="13" height="16" />
+              </frame>
+            </frame>
+          </frame>
+          <frame id="831:280636" name="INNER_PADDING-RIGHT" x="269" y="68" width="14" height="44">
+            <frame id="831:280637" name="space" x="0" y="0" width="14" height="44" />
+            <frame id="831:280640" name="line" x="0" y="48" width="14" height="6">
+              <vector id="831:280641" name="Vector" x="0" y="3" width="14" height="0" />
+              <vector id="831:280642" name="Vector" x="0" y="0" width="0" height="6" />
+              <vector id="831:280643" name="Vector" x="14" y="0" width="0" height="6" />
+              <frame id="831:280644" name="bubble" x="-2.5" y="10" width="19" height="20">
+                <text id="831:280645" name="14" x="3" y="2" width="13" height="16" />
+              </frame>
+            </frame>
+          </frame>
+          <frame id="831:280646" name="INNER_PADDING-BOTTOM" x="40" y="102" width="243" height="10">
+            <frame id="831:280647" name="space" x="0" y="0" width="243" height="10" />
+            <frame id="831:280650" name="line" x="247" y="0" width="6" height="10">
+              <vector id="831:280651" name="Vector" x="3" y="0" width="0" height="10" />
+              <vector id="831:280652" name="Vector" x="0" y="0" width="6" height="0" />
+              <vector id="831:280653" name="Vector" x="0" y="10" width="6" height="0" />
+              <frame id="831:280654" name="bubble" x="10" y="-5" width="19" height="20">
+                <text id="831:280655" name="10" x="3" y="2" width="13" height="16" />
+              </frame>
+            </frame>
+          </frame>
+          <frame id="831:280656" name="INNER_PADDING-LEFT" x="40" y="68" width="14" height="44">
+            <frame id="831:280657" name="space" x="0" y="0" width="14" height="44" />
+            <frame id="831:280660" name="line" x="0" y="48" width="14" height="6">
+              <vector id="831:280661" name="Vector" x="0" y="3" width="14" height="0" />
+              <vector id="831:280662" name="Vector" x="0" y="0" width="0" height="6" />
+              <vector id="831:280663" name="Vector" x="14" y="0" width="0" height="6" />
+              <frame id="831:280664" name="bubble" x="-2.5" y="10" width="19" height="20">
+                <text id="831:280665" name="14" x="3" y="2" width="13" height="16" />
+              </frame>
+            </frame>
+          </frame>
+          <frame id="831:280666" name="INNER_SPACING-TOP" x="40" y="68" width="243" height="44">
+            <frame id="831:280667" name="space" x="38" y="0" width="8" height="44" />
+            <frame id="831:280670" name="space" x="207" y="0" width="8" height="44" />
+            <frame id="831:280673" name="line" x="38" y="48" width="8" height="6">
+              <vector id="831:280674" name="Vector" x="0" y="3" width="8" height="0" />
+              <vector id="831:280675" name="Vector" x="0" y="0" width="0" height="6" />
+              <vector id="831:280676" name="Vector" x="8" y="0" width="0" height="6" />
+              <frame id="831:280677" name="bubble" x="-2.5" y="10" width="13" height="20">
+                <text id="831:280678" name="8" x="3" y="2" width="7" height="16" />
+              </frame>
+            </frame>
+            <frame id="831:280679" name="line" x="207" y="48" width="8" height="6">
+              <vector id="831:280680" name="Vector" x="0" y="3" width="8" height="0" />
+              <vector id="831:280681" name="Vector" x="0" y="0" width="0" height="6" />
+              <vector id="831:280682" name="Vector" x="8" y="0" width="0" height="6" />
+              <frame id="831:280683" name="bubble" x="-2.5" y="10" width="13" height="20">
+                <text id="831:280684" name="8" x="3" y="2" width="7" height="16" />
+              </frame>
+            </frame>
+          </frame>
+          <frame id="831:280685" name="CHILDREN_MEASURE-RIGHT" x="40" y="68" width="243" height="44">
+            <rounded-rectangle id="831:280686" name="Rectangle" x="14" y="10" width="24" height="24" />
+            <rounded-rectangle id="831:280687" name="Rectangle" x="46" y="10" width="161" height="24" />
+            <rounded-rectangle id="831:280688" name="Rectangle" x="215" y="15" width="14" height="14" />
+            <frame id="831:280689" name="line" x="247" y="10" width="6" height="24">
+              <vector id="831:280690" name="Vector" x="3" y="0" width="0" height="24" />
+              <vector id="831:280691" name="Vector" x="0" y="0" width="6" height="0" />
+              <vector id="831:280692" name="Vector" x="0" y="24" width="6" height="0" />
+              <frame id="831:280693" name="bubble" x="10" y="2" width="20" height="20">
+                <text id="831:280694" name="24" x="3" y="2" width="14" height="16" />
+              </frame>
+            </frame>
+          </frame>
+          <frame id="831:280695" name="CHILDREN_MEASURE-BOTTOM" x="40" y="68" width="243" height="44">
+            <rounded-rectangle id="831:280696" name="Rectangle" x="14" y="10" width="24" height="24" />
+            <rounded-rectangle id="831:280697" name="Rectangle" x="46" y="10" width="161" height="24" />
+            <rounded-rectangle id="831:280698" name="Rectangle" x="215" y="15" width="14" height="14" />
+            <frame id="831:280699" name="line" x="14" y="48" width="24" height="6">
+              <vector id="831:280700" name="Vector" x="0" y="3" width="24" height="0" />
+              <vector id="831:280701" name="Vector" x="0" y="0" width="0" height="6" />
+              <vector id="831:280702" name="Vector" x="24" y="0" width="0" height="6" />
+              <frame id="831:280703" name="bubble" x="2" y="10" width="20" height="20">
+                <text id="831:280704" name="24" x="3" y="2" width="14" height="16" />
+              </frame>
+            </frame>
+            <frame id="831:280705" name="line" x="46" y="48" width="161" height="6">
+              <vector id="831:280706" name="Vector" x="0" y="3" width="161" height="0" />
+              <vector id="831:280707" name="Vector" x="0" y="0" width="0" height="6" />
+              <vector id="831:280708" name="Vector" x="161" y="0" width="0" height="6" />
+              <frame id="831:280709" name="bubble" x="68.5" y="10" width="24" height="20">
+                <text id="831:280710" name="161" x="3" y="2" width="18" height="16" />
+              </frame>
+            </frame>
+            <frame id="831:280711" name="line" x="215" y="48" width="14" height="6">
+              <vector id="831:280712" name="Vector" x="0" y="3" width="14" height="0" />
+              <vector id="831:280713" name="Vector" x="0" y="0" width="0" height="6" />
+              <vector id="831:280714" name="Vector" x="14" y="0" width="0" height="6" />
+              <frame id="831:280715" name="bubble" x="-2.5" y="10" width="19" height="20">
+                <text id="831:280716" name="14" x="3" y="2" width="13" height="16" />
+              </frame>
+            </frame>
+          </frame>
+        </frame>
+      </frame>
+    </frame>
+  </frame>
+  <instance id="831:96629" name="Component 4" x="172" y="672" width="320" height="44" />
+</canvas>
+IMPORTANT: After you call this tool, you MUST call get_design_context if trying to implement the design, since this tool only returns metadata. If you do not call get_design_context, the agent will not be able to implement the design.
+IMPORTANT: Inform the user that Figma recommends using the remote MCP server for workflows between design and code: https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/

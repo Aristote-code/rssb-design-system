@@ -1,0 +1,204 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/otp-input.spec.json (scaffolded by npm run new:component). Only judgement lives here; props, values, defaults, tokens and sizes are read from registry/ui/otp-input.tsx and tokens/tokens.json. Set status to \"approved\" when the component is reviewed. No variants (one look). Sizes md / lg are the size prop's values (OtpInputSize); their tokens (control-md/lg-height) come from the size-keyed cell classes. The other export (OtpResend) is generated into the spec's parts; its words are FieldText words (field.spec.json words).",
+  "name": "OtpInput",
+  "title": "OTP input",
+  "status": "approved",
+  "summary": "The field for a one-time code sent by SMS or got by dialling a USSD code: one real input drawn as one cell per digit, with the label, hint and error above it.",
+  "group": "forms",
+  "page": "/components/otp-input",
+  "keywords": [
+    "one-time code",
+    "one-time password",
+    "OTP",
+    "verification code",
+    "security code",
+    "SMS code",
+    "PIN code",
+    "two-step verification",
+    "two-factor authentication",
+    "2FA",
+    "MFA",
+    "code input",
+    "pin input",
+    "segmented input",
+    "resend code"
+  ],
+  "element": "input",
+  "importPath": "@/components/ui/otp-input",
+  "dependencies": [
+    "@/lib/cn (docs/lib/cn.ts)",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)",
+    "RSSB Field: field.tsx (docs/registry/ui/), beside otp-input.tsx",
+    "RSSB Button: button.tsx (docs/registry/ui/), beside otp-input.tsx (OtpResend)",
+    "RSSB Icon: icon.tsx and icon-data.ts (docs/registry/ui/), beside otp-input.tsx (the error icon, through field.tsx)"
+  ],
+  "variants": {},
+  "sizes": {
+    "md": {
+      "use": "40 cells (control-md-height), highlight-medium characters. Desktop screens, beside md Buttons: the employer admin's two-step check."
+    },
+    "lg": {
+      "use": "48 cells (control-lg-height), feature-bold characters. The default: codes are mostly typed on phones, beside the lg Verify Button. 6 digits take 336 wide; on a narrower screen the cells shrink evenly to 40, and the row never wraps."
+    }
+  },
+  "states": {
+    "default": {
+      "trigger": "At rest, empty.",
+      "behaviour": "One bg-surface cell per character with a 1px border-strong edge and radius-md; 6 cells drawn 3 + 3, 8 drawn 4 + 4, 16 between the groups and 8 between cells."
+    },
+    "hover": {
+      "trigger": "Pointer over the code (enabled, not verifying, no error).",
+      "behaviour": "Every cell's edge turns border-primary. No prop: CSS :hover."
+    },
+    "focus": {
+      "trigger": "The input has focus, from the keyboard, a press on any cell or a label click.",
+      "behaviour": "The cell that takes the next character gets a border-primary edge, the focus ring (2px border-focus, 2px away) and a caret bar; when every cell is full, the last cell keeps the ring. With an error the edges stay border-error."
+    },
+    "filled": {
+      "trigger": "Characters typed, pasted or filled in from the SMS.",
+      "behaviour": "Each character in its own cell in text-primary. When the last one arrives, onComplete runs once: start the check there."
+    },
+    "verifying": {
+      "trigger": "verifying prop, while the product checks the code.",
+      "behaviour": "Cells bg-subtle with faded characters (text-neutral-disabled), read-only so the code cannot be typed over; focus stays; \"Checking the code\" is announced. Pair with loading on the Verify Button."
+    },
+    "error": {
+      "trigger": "error prop (a wrong, expired or incomplete code), or invalid.",
+      "behaviour": "Every cell gets a border-error edge, aria-invalid is set, and the message with the status-error icon and a hidden \"Error:\" sits under the hint, above the cells. The characters stay so one can be fixed. An error that arrives while the field has focus is announced."
+    },
+    "disabled": {
+      "trigger": "disabled prop, or a disabled Fieldset (after too many tries).",
+      "behaviour": "Cells bg-subtle with a border-strong-disabled edge and text-neutral-disabled characters; not focusable, not submitted. The label and hint keep their colours: say in the hint why and when to try again."
+    }
+  },
+  "slots": {
+    "label": "What the code is, a noun phrase in sentence case: Verification code. Visible above the cells unless hideLabel. Never shows (required) or (optional).",
+    "hint": "Where the code went, under the label: Enter the 6-digit code we sent to the number ending 4512. Read with the field (aria-describedby, after the error).",
+    "hintAction": "A link right after the hint that changes where the code goes: Change number. Not part of the description.",
+    "error": "What went wrong and how to fix it, under the hint and above the cells: The code is not correct. Check the SMS and try again.",
+    "resend": "Under the cells: an OtpResend, the countdown text and then a tertiary Button Send a new code."
+  },
+  "inheritedProps": {
+    "id": {
+      "description": "The input's id; the label points at it. Generated when left out."
+    },
+    "name": {
+      "description": "Field name in the submitted form data: the code."
+    },
+    "autoFocus": {
+      "description": "Focus the field on load. Only when the code screen opens on its own right after the code was sent; never on a page with other content first."
+    },
+    "required": {
+      "description": "Native required. The label never shows (required): a code field is always needed."
+    },
+    "onChange": {
+      "description": "Native change event, after the value is cleaned (target.value holds only allowed characters). Prefer onValueChange."
+    },
+    "onBlur": {
+      "description": "Runs when focus leaves. Never flag an incomplete code on blur, only when Verify is pressed."
+    },
+    "form": {
+      "description": "The id of the form the code belongs to, when the field sits outside it."
+    },
+    "aria-describedby": {
+      "description": "Extra ids to describe the input. Added after the field's own error and hint ids."
+    },
+    "className": {
+      "description": "Layout only, on the field (label, hint, error, cells and resend): margin, grid placement. Never colour, height, padding, radius or font."
+    },
+    "style": {
+      "description": "Inline styles on the field. Do not restyle it: colours and cell sizes come from the size and state."
+    },
+    "ref": {
+      "type": "Ref<HTMLInputElement>",
+      "description": "Forwarded to the one native input element (focus it after a failed check, read its value)."
+    }
+  },
+  "accessibility": [
+    "One native input, not one input per cell: paste, SMS autofill (autoComplete one-time-code), password managers and screen readers work. The cells are decorative (aria-hidden); a screen reader hears one field: its label, the error, the hint, and the characters typed.",
+    "type text with inputMode numeric (the number keyboard) and pattern [0-9]*, never type number (it drops a leading zero). maxLength is the length; a pasted code with spaces, a dash or words around it is cleaned and fills the cells.",
+    "The label is visible (Verification code, not OTP) and never shows (required) or (optional). hideLabel only when a heading right above already says what the code is; the label is still read.",
+    "Hint and error sit above the cells (label, hint, error, cells), linked with aria-describedby: error first, then hint. A hintAction (Change number) sits beside the hint and is not read as part of it.",
+    "An error sets aria-invalid and red cell edges, and its message starts with a visually hidden \"Error:\" and the decorative status-error icon. The characters stay so one can be fixed. An error that arrives while focus is in the field (after a check) is announced in a polite status, since a changed description is not read on its own.",
+    "Auto-check: onComplete runs when the last character arrives (typed or filled in from the SMS); keep a visible Verify Button for manual entry and after an error. While checking, verifying makes the cells read-only and busy and announces \"Checking the code\"; the Verify Button shows loading. Never move focus out of the field.",
+    "Typing fills the cells left to right; Backspace removes the last character; the caret stays at the end (a press on any cell focuses the field there). Select all, then typing or Backspace, replaces the whole code.",
+    "The focused field draws the focus ring and a caret bar on the cell that takes the next character; the ring is 2px border-focus, 2px away, on every theme.",
+    "OtpResend shows the countdown every second but announces it only at 1 minute, 30 seconds and the end, never every second. During the wait there is no disabled button: the text says when a new code can be asked for. After a new code is sent, the field is emptied and focused and \"We sent you a new code\" is announced.",
+    "Disabled cells are not focusable and are not submitted: say in the hint why (too many tries) and when to try again.",
+    "Words come from the translation files: the label, hint and errors are your strings; \"Error:\" and the countdown, resend and checking words come from the one FieldTextProvider that translates every form control. Long hints wrap; the cell row never wraps."
+  ],
+  "related": [
+    {
+      "id": "input",
+      "relation": "For any other text: a phone number (type tel), a member ID or a password. The phone number a code goes to is an Input."
+    },
+    {
+      "id": "field",
+      "relation": "OtpInput is built on the Field parts (label, hint, error) and FieldTextProvider."
+    },
+    {
+      "id": "button",
+      "relation": "The Verify Button beside or under the field, at the same size (lg on phones), with loading while the code is checked; OtpResend uses a tertiary Button."
+    }
+  ],
+  "propAliases": {
+    "helperText": "hint",
+    "helper": "hint",
+    "description": "hint",
+    "caption": "hint",
+    "supportingText": "hint",
+    "errorMessage": "error",
+    "errorText": "error",
+    "isInvalid": "invalid",
+    "isDisabled": "disabled",
+    "status": "error (the message) or invalid",
+    "numInputs": "length",
+    "numberOfDigits": "length",
+    "digits": "length",
+    "fields": "length",
+    "cells": "length",
+    "maxLength": "length",
+    "type": "charset (\"numeric\" or \"alphanumeric\")",
+    "mode": "charset (\"numeric\" or \"alphanumeric\")",
+    "inputMode": "charset (\"numeric\" sets the number keyboard)",
+    "pattern": "charset",
+    "onCodeChange": "onValueChange",
+    "onFilled": "onComplete",
+    "onDone": "onComplete",
+    "autoSubmit": "onComplete: start the check there, and keep the Verify Button",
+    "loading": "verifying (and loading on the Verify Button)",
+    "isLoading": "verifying",
+    "busy": "verifying",
+    "readOnly": "verifying",
+    "mask": "nothing: codes are short-lived and must be checked against the SMS",
+    "secure": "nothing: codes are shown, never masked",
+    "separator": "nothing: 6 is drawn 3 + 3 and 8 is drawn 4 + 4, with no dash",
+    "groupSize": "nothing: the grouping follows the length",
+    "placeholder": "nothing: the empty cells show where the code goes; say the length in the hint",
+    "hideNecessity": "nothing: OtpInput never shows (required) or (optional)",
+    "changeNumber": "hintAction (a link beside the hint)",
+    "onResend": "OtpResend in the resend slot: resend={<OtpResend onResend={...} />}",
+    "resendTimer": "OtpResend wait",
+    "timer": "OtpResend wait",
+    "countdown": "OtpResend wait",
+    "variant": "nothing: there is one look"
+  },
+  "valueAliases": {
+    "size": {
+      "sm": "md (no sm: a code is never typed in a dense table)",
+      "small": "md",
+      "medium": "md",
+      "default": "lg",
+      "large": "lg",
+      "xl": "lg"
+    },
+    "charset": {
+      "number": "numeric",
+      "numbers": "numeric",
+      "digits": "numeric",
+      "text": "alphanumeric",
+      "alphabetic": "alphanumeric",
+      "letters": "alphanumeric"
+    }
+  }
+}

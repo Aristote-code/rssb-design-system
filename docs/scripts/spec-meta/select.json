@@ -1,0 +1,211 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/select.spec.json (scaffolded by npm run new:component). Only judgement lives here; props, values, defaults, tokens and sizes are read from registry/ui/select.tsx and tokens/tokens.json. No variants (one field look). Sizes sm / md / lg are the size prop's values; build-specs reads their tokens (control-sm/md/lg-height, the Button heights) from the FieldBox classes in field.tsx. SelectItem and SelectGroup are generated into the spec's \"parts\". Set status to \"approved\" when the component is reviewed.",
+  "name": "Select",
+  "title": "Select",
+  "status": "approved",
+  "summary": "A labelled field that picks one value from a known list of 8 or more: district, month, year, bank, document type. The browser's own select in the RSSB field box, so phones open their own picker.",
+  "group": "forms",
+  "page": "/components/select",
+  "keywords": [
+    "select",
+    "dropdown",
+    "drop-down list",
+    "picker",
+    "combo box",
+    "option list",
+    "choose one",
+    "native select",
+    "optgroup",
+    "district",
+    "province"
+  ],
+  "element": "select",
+  "replacesElements": [
+    "select",
+    "option",
+    "optgroup"
+  ],
+  "importPath": "@/components/ui/select",
+  "dependencies": [
+    "@/lib/cn (docs/lib/cn.ts)",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)",
+    "RSSB Field: field.tsx (docs/registry/ui/), beside select.tsx",
+    "RSSB Icon: icon.tsx and icon-data.ts (docs/registry/ui/), beside select.tsx"
+  ],
+  "variants": {},
+  "sizes": {
+    "sm": {
+      "use": "36 tall (control-sm-height), caption-regular value, 16 chevron. Dense desktop toolbars and tables used with a pointer, beside sm Buttons; never on touch screens (14px text makes iOS zoom in)."
+    },
+    "md": {
+      "use": "40 tall (control-md-height), content-regular value, 20 chevron. The default: forms, pages and dialogs, beside md Buttons."
+    },
+    "lg": {
+      "use": "48 tall (control-lg-height), content-regular value, 20 chevron. Mobile product forms, beside lg Buttons."
+    }
+  },
+  "states": {
+    "default": {
+      "trigger": "At rest with nothing chosen.",
+      "behaviour": "bg-surface fill, 1px border-strong edge, the placeholder (\"Select a district\") in text-muted, chevron-down in icon-default at the end."
+    },
+    "filled": {
+      "trigger": "An option is chosen (defaultValue, value, or the person's choice).",
+      "behaviour": "The option's text in text-primary; one line, ending in an ellipsis when it is longer than the box."
+    },
+    "hover": {
+      "trigger": "Pointer over the box (enabled, no error).",
+      "behaviour": "Edge turns border-primary; nothing else changes. No prop: CSS :hover."
+    },
+    "focus": {
+      "trigger": "The select has focus, from the keyboard or a click.",
+      "behaviour": "Edge border-primary plus the focus-ring outline (2px border-focus, 2px away). With an error the edge stays border-error. The open list is the browser's or the phone's own."
+    },
+    "error": {
+      "trigger": "error prop (or invalid, or an error on the Fieldset around it).",
+      "behaviour": "border-error edge at rest, on hover and on focus; aria-invalid; the message with the status-error icon and a hidden \"Error:\" sits under the hint, read first in aria-describedby."
+    },
+    "disabled": {
+      "trigger": "disabled prop, or a disabled Fieldset.",
+      "behaviour": "bg-subtle fill, border-strong-disabled edge, value, placeholder, chevron and icon text-neutral-disabled; not focusable, not submitted. The label stays text-secondary."
+    }
+  },
+  "slots": {
+    "label": "The thing chosen, a noun phrase in sentence case (District), never an instruction (Select district). Always visible above the box; followed by \"(required)\" or \"(optional)\".",
+    "hint": "One sentence between the label and the error: what the choice means or where to find it (The main activity on your RDB registration certificate).",
+    "error": "What to choose, between the hint and the box (Select the district you live in).",
+    "placeholder": "The first, disabled option with an empty value, shown in text-muted while nothing is chosen: \"Select a\" + the noun (Select a district). Never a valid answer, fails required, never sent.",
+    "leadingIcon": "An RSSB icon name drawn at the start of the box (16 at sm, 20 at md and lg), icon-default. Decorative.",
+    "children": "SelectItem (an option: value and text) and SelectGroup (an optgroup with a label). Text only."
+  },
+  "inheritedProps": {
+    "id": {
+      "description": "The select's id; the label points at it. Generated when left out."
+    },
+    "name": {
+      "description": "Field name in the submitted form data. Nothing is sent while the placeholder shows or when disabled."
+    },
+    "onChange": {
+      "description": "Runs when the person chooses an option; event.target.value is the option's value. Once the select shows an error, clear it here."
+    },
+    "onBlur": {
+      "description": "Runs when focus leaves. A choice has no format to check: never flag an empty required select on blur, only on submit."
+    },
+    "autoComplete": {
+      "description": "What the browser may fill: address-level1 (province), address-level2 (district), country-name, bday-month, sex. Required by WCAG 1.3.5 for personal data."
+    },
+    "form": {
+      "description": "The id of the form the select belongs to, when it sits outside it."
+    },
+    "aria-describedby": {
+      "description": "Extra ids to describe the select. Added after the field's own error and hint ids."
+    },
+    "className": {
+      "description": "Layout only, on the field (label, hint, error and box): margin, grid placement, flex, width. Never colour, height, padding, radius or font."
+    },
+    "style": {
+      "description": "Inline styles on the field. Do not restyle the field: colours, height, padding and radius come from the size and state."
+    },
+    "ref": {
+      "type": "Ref<HTMLSelectElement>",
+      "description": "Forwarded to the native select element."
+    }
+  },
+  "accessibility": [
+    "Select is the native select element: its role, keyboard, type-to-select, screen-reader support and the phone's own picker come from the browser and the operating system. Never replace it with a custom list for a form value.",
+    "Every Select has a visible label above the box, linked with for and id; never a placeholder or a floating label in its place.",
+    "Mark both: required shows \"(required)\" (hidden from screen readers, since required and aria-required already say it); every other editable select shows \"(optional)\", read as part of the label. Selects inside a Fieldset show neither.",
+    "Hint and error sit above the box (label, hint, error, box) and are linked with aria-describedby, error first, then hint.",
+    "An error sets aria-invalid and border-error, and its message starts with a visually hidden \"Error:\" (translated) and the decorative status-error icon; colour is never the only cue.",
+    "The placeholder is a disabled first option with an empty value: a required select on it fails validation, and it is never sent. Never pre-select an answer to a question.",
+    "The chevron and a leading icon are decorative (aria-hidden); the whole box opens the list, the chevron included.",
+    "Disabled selects are not focusable and are not submitted. There is no read-only Select (a native select cannot be read-only): show a value that cannot be changed as text, or in a read-only Input with the chosen option's label.",
+    "Group options with SelectGroup (optgroup): its label belongs to the native list, so assistive technology can announce it with the options; never repeat the group name in each option.",
+    "Use autoComplete for personal data (WCAG 1.3.5): address-level1, address-level2, bday-month.",
+    "Labels, hints, errors, placeholders and options come from the translation files (Kinyarwanda, English, French); set lang on the content. Labels wrap; a long option ends in an ellipsis in the box and shows in full in the list."
+  ],
+  "related": [
+    {
+      "id": "radio",
+      "relation": "For 2 options, or 3 to 7 options people compare: every choice shows at once."
+    },
+    {
+      "id": "checkbox",
+      "relation": "For several choices from a list."
+    },
+    {
+      "id": "combobox",
+      "relation": "For hundreds of options or options people search for (administrative sectors, health facilities, member names). Not in the system yet: report the gap."
+    },
+    {
+      "id": "field",
+      "relation": "Select is built on the Field parts; group several selects under one question (province and district, month and year) with Fieldset."
+    },
+    {
+      "id": "input",
+      "relation": "For an answer people type. Same box, sizes and states."
+    },
+    {
+      "id": "dropdown-menu",
+      "relation": "For a menu of actions on a button. Never for choosing a form value."
+    },
+    {
+      "id": "button",
+      "relation": "Size parity: an md select sits next to an md button (both 40), sm next to sm, lg next to lg."
+    }
+  ],
+  "propAliases": {
+    "options": "SelectItem children (one per option)",
+    "items": "SelectItem children (one per option)",
+    "data": "SelectItem children (one per option)",
+    "helperText": "hint",
+    "helper": "hint",
+    "description": "hint",
+    "caption": "hint",
+    "errorMessage": "error",
+    "errorText": "error",
+    "isRequired": "required",
+    "isDisabled": "disabled",
+    "readOnly": "nothing: a select cannot be read-only. Use a read-only Input with the chosen option's label, or show the value as text",
+    "isReadOnly": "nothing: a select cannot be read-only. Use a read-only Input with the chosen option's label, or show the value as text",
+    "isInvalid": "invalid",
+    "status": "error (the message) or invalid",
+    "validationState": "error (the message) or invalid",
+    "optional": "leave required off: the label then says (optional)",
+    "placeholderText": "placeholder",
+    "emptyOption": "placeholder",
+    "prompt": "placeholder",
+    "hideLabel": "nothing: a Select label is always visible (hideNecessity drops only the necessity word in a toolbar)",
+    "floatingLabel": "nothing: the label sits above the box",
+    "onValueChange": "onChange (event.target.value)",
+    "onSelect": "onChange (event.target.value)",
+    "selected": "value or defaultValue on Select, never selected on an option",
+    "selectedKey": "value",
+    "defaultSelectedKey": "defaultValue",
+    "icon": "leadingIcon=\"<icon name>\"",
+    "startIcon": "leadingIcon=\"<icon name>\"",
+    "leftIcon": "leadingIcon=\"<icon name>\"",
+    "trailingIcon": "nothing: the end of the box is the chevron",
+    "multiple": "nothing: one value only. Use a checkbox group for several choices",
+    "isMulti": "nothing: one value only. Use a checkbox group for several choices",
+    "searchable": "nothing: a list people search is a Combobox, not in the system yet (report the gap)",
+    "isSearchable": "nothing: a list people search is a Combobox, not in the system yet (report the gap)",
+    "clearable": "nothing: choose the placeholder state with value=\"\" from your own reset",
+    "native": "nothing: Select is always the native select",
+    "variant": "nothing: there is one field look",
+    "fullWidth": "nothing: the field fills its container by default",
+    "width": "className with a layout width class",
+    "loading": "nothing: load the options before showing the select",
+    "maxHeight": "nothing: the browser draws the list"
+  },
+  "valueAliases": {
+    "size": {
+      "xs": "sm",
+      "small": "sm",
+      "medium": "md",
+      "default": "md",
+      "large": "lg",
+      "xl": "lg"
+    }
+  }
+}

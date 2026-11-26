@@ -1,0 +1,651 @@
+// =============================================================================
+// RSSB Tailwind preset. GENERATED FILE, DO NOT EDIT BY HAND.
+// Source: tokens/tokens.json, written by docs/scripts/build-preset.mjs (npm run tokens).
+// Every value is a var(--rssb-*) from tokens.css: load tokens.css before Tailwind.
+//
+// Setup (Tailwind CSS 3.4): copy this file and tokens.css into the product, then
+//   // tailwind.config.ts
+//   import rssb from "./rssb-preset.cjs";
+//   export default { presets: [rssb], content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}"] };
+//
+// Classes are the token names: bg-surface, text-muted, border-strong, p-16 (16px),
+// gap-24, rounded-lg, shadow-float, text-content-regular (size + line height + weight),
+// text-icon-default, size-icon-20, duration-fast, ease-standard, focus-visible:focus-ring.
+// The full list with the token each class reads: rssb-classes.json.
+// Tailwind's palette, spacing, radius, shadow and type scales are replaced, so p-6,
+// bg-blue-600, rounded-2xl or font-bold do not exist. Primitives have no classes.
+// =============================================================================
+/** @type {import("tailwindcss").Config} */
+module.exports = {
+  // Default ring colour is a var(): use it as it is (no 50% opacity fallback literal).
+  future: { respectDefaultRingColorOpacity: true },
+  theme: {
+    "screens": {
+      "sm": "640px",
+      "md": "768px",
+      "lg": "1024px"
+    },
+    "colors": {
+      "transparent": "transparent",
+      "current": "currentColor",
+      "inherit": "inherit",
+      "gray": {
+        "400": "var(--rssb-text-muted)"
+      }
+    },
+    "backgroundColor": {
+      "transparent": "transparent",
+      "current": "currentColor",
+      "inherit": "inherit",
+      "page": "var(--rssb-bg-page)",
+      "surface": "var(--rssb-bg-surface)",
+      "raised": "var(--rssb-bg-raised)",
+      "subtle": "var(--rssb-bg-subtle)",
+      "muted": "var(--rssb-bg-muted)",
+      "muted-hover": "var(--rssb-bg-muted-hover)",
+      "secondary": "var(--rssb-bg-secondary)",
+      "secondary-hover": "var(--rssb-bg-secondary-hover)",
+      "secondary-disabled": "var(--rssb-bg-secondary-disabled)",
+      "primary": "var(--rssb-bg-primary)",
+      "primary-hover": "var(--rssb-bg-primary-hover)",
+      "primary-pressed": "var(--rssb-bg-primary-pressed)",
+      "primary-disabled": "var(--rssb-bg-primary-disabled)",
+      "primary-subtle": "var(--rssb-bg-primary-subtle)",
+      "primary-subtle-pressed": "var(--rssb-bg-primary-subtle-pressed)",
+      "error": "var(--rssb-bg-error)",
+      "error-hover": "var(--rssb-bg-error-hover)",
+      "error-pressed": "var(--rssb-bg-error-pressed)",
+      "error-disabled": "var(--rssb-bg-error-disabled)",
+      "error-subtle": "var(--rssb-bg-error-subtle)",
+      "error-subtle-pressed": "var(--rssb-bg-error-subtle-pressed)",
+      "warning-subtle": "var(--rssb-bg-warning-subtle)",
+      "success-subtle": "var(--rssb-bg-success-subtle)",
+      "info-subtle": "var(--rssb-bg-info-subtle)",
+      "scrim": "var(--rssb-bg-scrim)",
+      "avatar": "var(--rssb-bg-avatar)",
+      "progress": "var(--rssb-bg-progress)"
+    },
+    "textColor": {
+      "transparent": "transparent",
+      "current": "currentColor",
+      "inherit": "inherit",
+      "primary": "var(--rssb-text-primary)",
+      "secondary": "var(--rssb-text-secondary)",
+      "muted": "var(--rssb-text-muted)",
+      "disabled": "var(--rssb-text-disabled)",
+      "on-primary": "var(--rssb-text-on-primary)",
+      "on-primary-disabled": "var(--rssb-text-on-primary-disabled)",
+      "on-error": "var(--rssb-text-on-error)",
+      "on-error-disabled": "var(--rssb-text-on-error-disabled)",
+      "on-secondary": "var(--rssb-text-on-secondary)",
+      "on-secondary-hover": "var(--rssb-text-on-secondary-hover)",
+      "link": "var(--rssb-text-link)",
+      "link-hover": "var(--rssb-text-link-hover)",
+      "link-disabled": "var(--rssb-text-link-disabled)",
+      "neutral-disabled": "var(--rssb-text-neutral-disabled)",
+      "error": "var(--rssb-text-error)",
+      "error-pressed": "var(--rssb-text-error-pressed)",
+      "error-disabled": "var(--rssb-text-error-disabled)",
+      "warning": "var(--rssb-text-warning)",
+      "success": "var(--rssb-text-success)",
+      "info": "var(--rssb-text-info)",
+      "icon-default": "var(--rssb-icon-default)",
+      "icon-strong": "var(--rssb-icon-strong)",
+      "icon-disabled": "var(--rssb-icon-disabled)"
+    },
+    "borderColor": {
+      "DEFAULT": "var(--rssb-border-default)",
+      "transparent": "transparent",
+      "current": "currentColor",
+      "inherit": "inherit",
+      "default": "var(--rssb-border-default)",
+      "strong": "var(--rssb-border-strong)",
+      "focus": "var(--rssb-border-focus)",
+      "primary": "var(--rssb-border-primary)",
+      "selected": "var(--rssb-border-selected)",
+      "error": "var(--rssb-border-error)",
+      "warning": "var(--rssb-border-warning)",
+      "success": "var(--rssb-border-success)",
+      "info": "var(--rssb-border-info)",
+      "error-disabled": "var(--rssb-border-error-disabled)",
+      "strong-disabled": "var(--rssb-border-strong-disabled)",
+      "selection-on": "var(--rssb-border-selection-on)",
+      "selection-on-disabled": "var(--rssb-border-selection-on-disabled)"
+    },
+    "divideColor": {
+      "DEFAULT": "var(--rssb-border-default)",
+      "transparent": "transparent",
+      "current": "currentColor",
+      "inherit": "inherit",
+      "default": "var(--rssb-border-default)",
+      "strong": "var(--rssb-border-strong)",
+      "focus": "var(--rssb-border-focus)",
+      "primary": "var(--rssb-border-primary)",
+      "selected": "var(--rssb-border-selected)",
+      "error": "var(--rssb-border-error)",
+      "warning": "var(--rssb-border-warning)",
+      "success": "var(--rssb-border-success)",
+      "info": "var(--rssb-border-info)",
+      "error-disabled": "var(--rssb-border-error-disabled)",
+      "strong-disabled": "var(--rssb-border-strong-disabled)",
+      "selection-on": "var(--rssb-border-selection-on)",
+      "selection-on-disabled": "var(--rssb-border-selection-on-disabled)"
+    },
+    "outlineColor": {
+      "transparent": "transparent",
+      "current": "currentColor",
+      "inherit": "inherit",
+      "default": "var(--rssb-border-default)",
+      "strong": "var(--rssb-border-strong)",
+      "focus": "var(--rssb-border-focus)",
+      "primary": "var(--rssb-border-primary)",
+      "selected": "var(--rssb-border-selected)",
+      "error": "var(--rssb-border-error)",
+      "warning": "var(--rssb-border-warning)",
+      "success": "var(--rssb-border-success)",
+      "info": "var(--rssb-border-info)",
+      "error-disabled": "var(--rssb-border-error-disabled)",
+      "strong-disabled": "var(--rssb-border-strong-disabled)",
+      "selection-on": "var(--rssb-border-selection-on)",
+      "selection-on-disabled": "var(--rssb-border-selection-on-disabled)"
+    },
+    "ringColor": {
+      "DEFAULT": "var(--rssb-border-focus)",
+      "transparent": "transparent",
+      "current": "currentColor",
+      "inherit": "inherit",
+      "default": "var(--rssb-border-default)",
+      "strong": "var(--rssb-border-strong)",
+      "focus": "var(--rssb-border-focus)",
+      "primary": "var(--rssb-border-primary)",
+      "selected": "var(--rssb-border-selected)",
+      "error": "var(--rssb-border-error)",
+      "warning": "var(--rssb-border-warning)",
+      "success": "var(--rssb-border-success)",
+      "info": "var(--rssb-border-info)",
+      "error-disabled": "var(--rssb-border-error-disabled)",
+      "strong-disabled": "var(--rssb-border-strong-disabled)",
+      "selection-on": "var(--rssb-border-selection-on)",
+      "selection-on-disabled": "var(--rssb-border-selection-on-disabled)"
+    },
+    "ringOffsetColor": {
+      "DEFAULT": "var(--rssb-bg-page)",
+      "transparent": "transparent",
+      "current": "currentColor",
+      "inherit": "inherit",
+      "page": "var(--rssb-bg-page)",
+      "surface": "var(--rssb-bg-surface)",
+      "raised": "var(--rssb-bg-raised)",
+      "subtle": "var(--rssb-bg-subtle)",
+      "muted": "var(--rssb-bg-muted)",
+      "muted-hover": "var(--rssb-bg-muted-hover)",
+      "secondary": "var(--rssb-bg-secondary)",
+      "secondary-hover": "var(--rssb-bg-secondary-hover)",
+      "secondary-disabled": "var(--rssb-bg-secondary-disabled)",
+      "primary": "var(--rssb-bg-primary)",
+      "primary-hover": "var(--rssb-bg-primary-hover)",
+      "primary-pressed": "var(--rssb-bg-primary-pressed)",
+      "primary-disabled": "var(--rssb-bg-primary-disabled)",
+      "primary-subtle": "var(--rssb-bg-primary-subtle)",
+      "primary-subtle-pressed": "var(--rssb-bg-primary-subtle-pressed)",
+      "error": "var(--rssb-bg-error)",
+      "error-hover": "var(--rssb-bg-error-hover)",
+      "error-pressed": "var(--rssb-bg-error-pressed)",
+      "error-disabled": "var(--rssb-bg-error-disabled)",
+      "error-subtle": "var(--rssb-bg-error-subtle)",
+      "error-subtle-pressed": "var(--rssb-bg-error-subtle-pressed)",
+      "warning-subtle": "var(--rssb-bg-warning-subtle)",
+      "success-subtle": "var(--rssb-bg-success-subtle)",
+      "info-subtle": "var(--rssb-bg-info-subtle)",
+      "scrim": "var(--rssb-bg-scrim)",
+      "avatar": "var(--rssb-bg-avatar)",
+      "progress": "var(--rssb-bg-progress)"
+    },
+    "placeholderColor": {
+      "transparent": "transparent",
+      "current": "currentColor",
+      "inherit": "inherit",
+      "primary": "var(--rssb-text-primary)",
+      "secondary": "var(--rssb-text-secondary)",
+      "muted": "var(--rssb-text-muted)",
+      "disabled": "var(--rssb-text-disabled)",
+      "on-primary": "var(--rssb-text-on-primary)",
+      "on-primary-disabled": "var(--rssb-text-on-primary-disabled)",
+      "on-error": "var(--rssb-text-on-error)",
+      "on-error-disabled": "var(--rssb-text-on-error-disabled)",
+      "on-secondary": "var(--rssb-text-on-secondary)",
+      "on-secondary-hover": "var(--rssb-text-on-secondary-hover)",
+      "link": "var(--rssb-text-link)",
+      "link-hover": "var(--rssb-text-link-hover)",
+      "link-disabled": "var(--rssb-text-link-disabled)",
+      "neutral-disabled": "var(--rssb-text-neutral-disabled)",
+      "error": "var(--rssb-text-error)",
+      "error-pressed": "var(--rssb-text-error-pressed)",
+      "error-disabled": "var(--rssb-text-error-disabled)",
+      "warning": "var(--rssb-text-warning)",
+      "success": "var(--rssb-text-success)",
+      "info": "var(--rssb-text-info)"
+    },
+    "fill": {
+      "none": "none",
+      "transparent": "transparent",
+      "current": "currentColor",
+      "inherit": "inherit",
+      "icon-default": "var(--rssb-icon-default)",
+      "icon-strong": "var(--rssb-icon-strong)",
+      "icon-disabled": "var(--rssb-icon-disabled)"
+    },
+    "stroke": {
+      "none": "none",
+      "transparent": "transparent",
+      "current": "currentColor",
+      "inherit": "inherit",
+      "icon-default": "var(--rssb-icon-default)",
+      "icon-strong": "var(--rssb-icon-strong)",
+      "icon-disabled": "var(--rssb-icon-disabled)"
+    },
+    "spacing": {
+      "0": "var(--rssb-space-0)",
+      "2": "var(--rssb-space-2)",
+      "4": "var(--rssb-space-4)",
+      "8": "var(--rssb-space-8)",
+      "12": "var(--rssb-space-12)",
+      "16": "var(--rssb-space-16)",
+      "24": "var(--rssb-space-24)",
+      "32": "var(--rssb-space-32)",
+      "40": "var(--rssb-space-40)",
+      "48": "var(--rssb-space-48)",
+      "64": "var(--rssb-space-64)"
+    },
+    "borderRadius": {
+      "none": "0",
+      "sm": "var(--rssb-radius-sm)",
+      "md": "var(--rssb-radius-md)",
+      "lg": "var(--rssb-radius-lg)",
+      "xl": "var(--rssb-radius-xl)",
+      "full": "var(--rssb-radius-full)",
+      "button-radius": "var(--rssb-button-radius)"
+    },
+    "boxShadow": {
+      "none": "none",
+      "subtle": "var(--rssb-shadow-subtle)",
+      "float": "var(--rssb-shadow-float)",
+      "focus-ring": "var(--rssb-shadow-focus-ring)"
+    },
+    "fontFamily": {
+      "sans": "var(--rssb-font-sans)",
+      "mono": "var(--rssb-font-mono)"
+    },
+    "fontSize": {
+      "display-1": [
+        "var(--rssb-type-display-1-size)",
+        {
+          "lineHeight": "var(--rssb-type-display-1-line-height)",
+          "fontWeight": "var(--rssb-type-display-1-weight)"
+        }
+      ],
+      "display-2": [
+        "var(--rssb-type-display-2-size)",
+        {
+          "lineHeight": "var(--rssb-type-display-2-line-height)",
+          "fontWeight": "var(--rssb-type-display-2-weight)"
+        }
+      ],
+      "heading-1": [
+        "var(--rssb-type-heading-1-size)",
+        {
+          "lineHeight": "var(--rssb-type-heading-1-line-height)",
+          "fontWeight": "var(--rssb-type-heading-1-weight)"
+        }
+      ],
+      "heading-2": [
+        "var(--rssb-type-heading-2-size)",
+        {
+          "lineHeight": "var(--rssb-type-heading-2-line-height)",
+          "fontWeight": "var(--rssb-type-heading-2-weight)"
+        }
+      ],
+      "heading-3": [
+        "var(--rssb-type-heading-3-size)",
+        {
+          "lineHeight": "var(--rssb-type-heading-3-line-height)",
+          "fontWeight": "var(--rssb-type-heading-3-weight)"
+        }
+      ],
+      "heading-4": [
+        "var(--rssb-type-heading-4-size)",
+        {
+          "lineHeight": "var(--rssb-type-heading-4-line-height)",
+          "fontWeight": "var(--rssb-type-heading-4-weight)"
+        }
+      ],
+      "hero-bold": [
+        "var(--rssb-type-hero-bold-size)",
+        {
+          "lineHeight": "var(--rssb-type-hero-bold-line-height)",
+          "fontWeight": "var(--rssb-type-hero-bold-weight)"
+        }
+      ],
+      "hero-standard": [
+        "var(--rssb-type-hero-standard-size)",
+        {
+          "lineHeight": "var(--rssb-type-hero-standard-line-height)",
+          "fontWeight": "var(--rssb-type-hero-standard-weight)"
+        }
+      ],
+      "feature-bold": [
+        "var(--rssb-type-feature-bold-size)",
+        {
+          "lineHeight": "var(--rssb-type-feature-bold-line-height)",
+          "fontWeight": "var(--rssb-type-feature-bold-weight)"
+        }
+      ],
+      "feature-standard": [
+        "var(--rssb-type-feature-standard-size)",
+        {
+          "lineHeight": "var(--rssb-type-feature-standard-line-height)",
+          "fontWeight": "var(--rssb-type-feature-standard-weight)"
+        }
+      ],
+      "highlight-medium": [
+        "var(--rssb-type-highlight-medium-size)",
+        {
+          "lineHeight": "var(--rssb-type-highlight-medium-line-height)",
+          "fontWeight": "var(--rssb-type-highlight-medium-weight)"
+        }
+      ],
+      "content-bold": [
+        "var(--rssb-type-content-bold-size)",
+        {
+          "lineHeight": "var(--rssb-type-content-bold-line-height)",
+          "fontWeight": "var(--rssb-type-content-bold-weight)"
+        }
+      ],
+      "content-accent": [
+        "var(--rssb-type-content-accent-size)",
+        {
+          "lineHeight": "var(--rssb-type-content-accent-line-height)",
+          "fontWeight": "var(--rssb-type-content-accent-weight)"
+        }
+      ],
+      "content-regular": [
+        "var(--rssb-type-content-regular-size)",
+        {
+          "lineHeight": "var(--rssb-type-content-regular-line-height)",
+          "fontWeight": "var(--rssb-type-content-regular-weight)"
+        }
+      ],
+      "caption-bold": [
+        "var(--rssb-type-caption-bold-size)",
+        {
+          "lineHeight": "var(--rssb-type-caption-bold-line-height)",
+          "fontWeight": "var(--rssb-type-caption-bold-weight)"
+        }
+      ],
+      "caption-medium": [
+        "var(--rssb-type-caption-medium-size)",
+        {
+          "lineHeight": "var(--rssb-type-caption-medium-line-height)",
+          "fontWeight": "var(--rssb-type-caption-medium-weight)"
+        }
+      ],
+      "caption-regular": [
+        "var(--rssb-type-caption-regular-size)",
+        {
+          "lineHeight": "var(--rssb-type-caption-regular-line-height)",
+          "fontWeight": "var(--rssb-type-caption-regular-weight)"
+        }
+      ],
+      "label-xs": [
+        "var(--rssb-type-label-xs-size)",
+        {
+          "lineHeight": "var(--rssb-type-label-xs-line-height)",
+          "fontWeight": "var(--rssb-type-label-xs-weight)"
+        }
+      ],
+      "button-sm-label": [
+        "var(--rssb-type-button-sm-label-size)",
+        {
+          "lineHeight": "var(--rssb-type-button-sm-label-line-height)",
+          "fontWeight": "var(--rssb-type-button-sm-label-weight)"
+        }
+      ],
+      "button-md-label": [
+        "var(--rssb-type-button-md-label-size)",
+        {
+          "lineHeight": "var(--rssb-type-button-md-label-line-height)",
+          "fontWeight": "var(--rssb-type-button-md-label-weight)"
+        }
+      ],
+      "button-lg-label": [
+        "var(--rssb-type-button-lg-label-size)",
+        {
+          "lineHeight": "var(--rssb-type-button-lg-label-line-height)",
+          "fontWeight": "var(--rssb-type-button-lg-label-weight)"
+        }
+      ]
+    },
+    "fontWeight": {},
+    "lineHeight": {},
+    "letterSpacing": {},
+    "borderWidth": {
+      "0": "0",
+      "DEFAULT": "var(--rssb-border-width)"
+    },
+    "ringWidth": {
+      "0": "0",
+      "DEFAULT": "var(--rssb-border-width)"
+    },
+    "ringOffsetWidth": {
+      "0": "0"
+    },
+    "outlineWidth": {
+      "0": "0"
+    },
+    "outlineOffset": {
+      "0": "0"
+    },
+    "transitionDuration": {
+      "fast": "var(--rssb-duration-fast)"
+    },
+    "transitionTimingFunction": {
+      "linear": "linear",
+      "standard": "var(--rssb-ease-standard)"
+    },
+    "zIndex": {
+      "0": "0",
+      "auto": "auto",
+      "sticky": "var(--rssb-z-sticky)",
+      "overlay": "var(--rssb-z-overlay)",
+      "popover": "var(--rssb-z-popover)",
+      "toast": "var(--rssb-z-toast)"
+    },
+    "extend": {
+      "height": {
+        "control-sm-height": "var(--rssb-control-sm-height)",
+        "control-md-height": "var(--rssb-control-md-height)",
+        "control-lg-height": "var(--rssb-control-lg-height)",
+        "button-sm-height": "var(--rssb-button-sm-height)",
+        "button-md-height": "var(--rssb-button-md-height)",
+        "button-lg-height": "var(--rssb-button-lg-height)",
+        "button-sm-icon": "var(--rssb-button-sm-icon)",
+        "button-md-icon": "var(--rssb-button-md-icon)",
+        "button-lg-icon": "var(--rssb-button-lg-icon)",
+        "icon-16": "var(--rssb-icon-16)",
+        "icon-20": "var(--rssb-icon-20)",
+        "icon-24": "var(--rssb-icon-24)",
+        "selection-sm-size": "var(--rssb-selection-sm-size)",
+        "selection-md-size": "var(--rssb-selection-md-size)",
+        "switch-sm-height": "var(--rssb-switch-sm-height)",
+        "switch-md-height": "var(--rssb-switch-md-height)",
+        "avatar-16": "var(--rssb-avatar-16)",
+        "avatar-24": "var(--rssb-avatar-24)",
+        "avatar-32": "var(--rssb-avatar-32)",
+        "avatar-40": "var(--rssb-avatar-40)",
+        "avatar-48": "var(--rssb-avatar-48)",
+        "avatar-64": "var(--rssb-avatar-64)",
+        "empty-state-media": "var(--rssb-empty-state-media)",
+        "empty-state-media-sm": "var(--rssb-empty-state-media-sm)",
+        "table-row-comfortable-height": "var(--rssb-table-row-comfortable-height)",
+        "table-row-compact-height": "var(--rssb-table-row-compact-height)",
+        "progress-sm-height": "var(--rssb-progress-sm-height)",
+        "progress-md-height": "var(--rssb-progress-md-height)",
+        "logo-height": "var(--rssb-logo-height)"
+      },
+      "minHeight": {
+        "control-sm-height": "var(--rssb-control-sm-height)",
+        "control-md-height": "var(--rssb-control-md-height)",
+        "control-lg-height": "var(--rssb-control-lg-height)",
+        "button-sm-height": "var(--rssb-button-sm-height)",
+        "button-md-height": "var(--rssb-button-md-height)",
+        "button-lg-height": "var(--rssb-button-lg-height)",
+        "switch-sm-height": "var(--rssb-switch-sm-height)",
+        "switch-md-height": "var(--rssb-switch-md-height)",
+        "table-row-comfortable-height": "var(--rssb-table-row-comfortable-height)",
+        "table-row-compact-height": "var(--rssb-table-row-compact-height)",
+        "progress-sm-height": "var(--rssb-progress-sm-height)",
+        "progress-md-height": "var(--rssb-progress-md-height)",
+        "logo-height": "var(--rssb-logo-height)"
+      },
+      "maxHeight": {
+        "menu-max-height": "var(--rssb-menu-max-height)"
+      },
+      "width": {
+        "control-sm-height": "var(--rssb-control-sm-height)",
+        "control-md-height": "var(--rssb-control-md-height)",
+        "control-lg-height": "var(--rssb-control-lg-height)",
+        "button-sm-height": "var(--rssb-button-sm-height)",
+        "button-md-height": "var(--rssb-button-md-height)",
+        "button-lg-height": "var(--rssb-button-lg-height)",
+        "button-sm-icon": "var(--rssb-button-sm-icon)",
+        "button-md-icon": "var(--rssb-button-md-icon)",
+        "button-lg-icon": "var(--rssb-button-lg-icon)",
+        "icon-16": "var(--rssb-icon-16)",
+        "icon-20": "var(--rssb-icon-20)",
+        "icon-24": "var(--rssb-icon-24)",
+        "selection-sm-size": "var(--rssb-selection-sm-size)",
+        "selection-md-size": "var(--rssb-selection-md-size)",
+        "switch-sm-width": "var(--rssb-switch-sm-width)",
+        "switch-sm-height": "var(--rssb-switch-sm-height)",
+        "switch-md-width": "var(--rssb-switch-md-width)",
+        "switch-md-height": "var(--rssb-switch-md-height)",
+        "avatar-16": "var(--rssb-avatar-16)",
+        "avatar-24": "var(--rssb-avatar-24)",
+        "avatar-32": "var(--rssb-avatar-32)",
+        "avatar-40": "var(--rssb-avatar-40)",
+        "avatar-48": "var(--rssb-avatar-48)",
+        "avatar-64": "var(--rssb-avatar-64)",
+        "empty-state-media": "var(--rssb-empty-state-media)",
+        "empty-state-media-sm": "var(--rssb-empty-state-media-sm)",
+        "dialog-sm-width": "var(--rssb-dialog-sm-width)",
+        "dialog-md-width": "var(--rssb-dialog-md-width)",
+        "dialog-lg-width": "var(--rssb-dialog-lg-width)",
+        "table-row-comfortable-height": "var(--rssb-table-row-comfortable-height)",
+        "table-row-compact-height": "var(--rssb-table-row-compact-height)",
+        "sidenav-width": "var(--rssb-sidenav-width)",
+        "sidenav-collapsed-width": "var(--rssb-sidenav-collapsed-width)",
+        "progress-sm-height": "var(--rssb-progress-sm-height)",
+        "progress-md-height": "var(--rssb-progress-md-height)",
+        "logo-height": "var(--rssb-logo-height)"
+      },
+      "minWidth": {
+        "control-sm-height": "var(--rssb-control-sm-height)",
+        "control-md-height": "var(--rssb-control-md-height)",
+        "control-lg-height": "var(--rssb-control-lg-height)",
+        "button-sm-height": "var(--rssb-button-sm-height)",
+        "button-md-height": "var(--rssb-button-md-height)",
+        "button-lg-height": "var(--rssb-button-lg-height)",
+        "switch-sm-width": "var(--rssb-switch-sm-width)",
+        "switch-sm-height": "var(--rssb-switch-sm-height)",
+        "switch-md-width": "var(--rssb-switch-md-width)",
+        "switch-md-height": "var(--rssb-switch-md-height)",
+        "menu-min-width": "var(--rssb-menu-min-width)",
+        "search-field-min-width": "var(--rssb-search-field-min-width)",
+        "dialog-sm-width": "var(--rssb-dialog-sm-width)",
+        "dialog-md-width": "var(--rssb-dialog-md-width)",
+        "dialog-lg-width": "var(--rssb-dialog-lg-width)",
+        "table-row-comfortable-height": "var(--rssb-table-row-comfortable-height)",
+        "table-row-compact-height": "var(--rssb-table-row-compact-height)",
+        "sidenav-width": "var(--rssb-sidenav-width)",
+        "sidenav-collapsed-width": "var(--rssb-sidenav-collapsed-width)",
+        "progress-sm-height": "var(--rssb-progress-sm-height)",
+        "progress-md-height": "var(--rssb-progress-md-height)",
+        "logo-height": "var(--rssb-logo-height)"
+      },
+      "maxWidth": {
+        "switch-sm-width": "var(--rssb-switch-sm-width)",
+        "switch-md-width": "var(--rssb-switch-md-width)",
+        "menu-max-width": "var(--rssb-menu-max-width)",
+        "measure-narrow": "var(--rssb-measure-narrow)",
+        "dialog-sm-width": "var(--rssb-dialog-sm-width)",
+        "dialog-md-width": "var(--rssb-dialog-md-width)",
+        "dialog-lg-width": "var(--rssb-dialog-lg-width)",
+        "sidenav-width": "var(--rssb-sidenav-width)",
+        "sidenav-collapsed-width": "var(--rssb-sidenav-collapsed-width)"
+      },
+      "size": {
+        "control-sm-height": "var(--rssb-control-sm-height)",
+        "control-md-height": "var(--rssb-control-md-height)",
+        "control-lg-height": "var(--rssb-control-lg-height)",
+        "button-sm-height": "var(--rssb-button-sm-height)",
+        "button-md-height": "var(--rssb-button-md-height)",
+        "button-lg-height": "var(--rssb-button-lg-height)",
+        "button-sm-icon": "var(--rssb-button-sm-icon)",
+        "button-md-icon": "var(--rssb-button-md-icon)",
+        "button-lg-icon": "var(--rssb-button-lg-icon)",
+        "icon-16": "var(--rssb-icon-16)",
+        "icon-20": "var(--rssb-icon-20)",
+        "icon-24": "var(--rssb-icon-24)",
+        "selection-sm-size": "var(--rssb-selection-sm-size)",
+        "selection-md-size": "var(--rssb-selection-md-size)",
+        "switch-sm-height": "var(--rssb-switch-sm-height)",
+        "switch-md-height": "var(--rssb-switch-md-height)",
+        "avatar-16": "var(--rssb-avatar-16)",
+        "avatar-24": "var(--rssb-avatar-24)",
+        "avatar-32": "var(--rssb-avatar-32)",
+        "avatar-40": "var(--rssb-avatar-40)",
+        "avatar-48": "var(--rssb-avatar-48)",
+        "avatar-64": "var(--rssb-avatar-64)",
+        "empty-state-media": "var(--rssb-empty-state-media)",
+        "empty-state-media-sm": "var(--rssb-empty-state-media-sm)",
+        "table-row-comfortable-height": "var(--rssb-table-row-comfortable-height)",
+        "table-row-compact-height": "var(--rssb-table-row-compact-height)",
+        "progress-sm-height": "var(--rssb-progress-sm-height)",
+        "progress-md-height": "var(--rssb-progress-md-height)",
+        "logo-height": "var(--rssb-logo-height)"
+      },
+      "padding": {
+        "button-sm-padding-x": "var(--rssb-button-sm-padding-x)",
+        "button-md-padding-x": "var(--rssb-button-md-padding-x)",
+        "button-lg-padding-x": "var(--rssb-button-lg-padding-x)",
+        "button-sm-padding-y": "var(--rssb-button-sm-padding-y)",
+        "button-md-padding-y": "var(--rssb-button-md-padding-y)",
+        "button-lg-padding-y": "var(--rssb-button-lg-padding-y)"
+      },
+      "gap": {
+        "button-sm-gap": "var(--rssb-button-sm-gap)",
+        "button-md-gap": "var(--rssb-button-md-gap)",
+        "button-lg-gap": "var(--rssb-button-lg-gap)"
+      },
+      "strokeWidth": {
+        "selection-mark-width": "var(--rssb-selection-mark-width)"
+      },
+      "borderWidth": {
+        "selection-mark-width": "var(--rssb-selection-mark-width)"
+      }
+    }
+  },
+  plugins: [
+    // focus-ring: the RSSB focus outline in one class (use as focus-visible:focus-ring).
+    function rssbFocusRing({ addUtilities }) {
+      addUtilities({
+        ".focus-ring": {
+          "outline-style": "solid",
+          "outline-width": "var(--rssb-focus-ring-width)",
+          "outline-offset": "var(--rssb-focus-ring-offset)",
+          "outline-color": "var(--rssb-border-focus)",
+        },
+      });
+    },
+  ],
+};

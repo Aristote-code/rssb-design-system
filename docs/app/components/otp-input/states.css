@@ -1,0 +1,22 @@
+/* Docs only: the OtpInput focus and hover looks drawn statically, in the Typing example of the OTP
+   input page and in the OTP input fixtures. The same tokens the cells use (registry/ui/otp-input.tsx):
+   focus turns the active cell's edge border-primary (an error keeps border-error), adds the focus
+   ring (focus-ring-width in border-focus, focus-ring-offset away) and shows the caret bar; hover
+   turns every cell's edge border-primary. Product code never needs this: the component draws these
+   states itself from :focus-within and :hover. */
+[data-force-otp="focus"] [data-rssb="otp-input"]:not([data-invalid]) [data-otp="cell"][data-active] {
+  border-color: var(--rssb-border-primary);
+}
+
+[data-force-otp="focus"] [data-otp="cell"][data-active] {
+  outline: var(--rssb-focus-ring-width) solid var(--rssb-border-focus);
+  outline-offset: var(--rssb-focus-ring-offset);
+}
+
+[data-force-otp="focus"] [data-otp="caret"] {
+  display: block;
+}
+
+[data-force-otp="hover"] [data-rssb="otp-input"]:not([data-invalid]):not([data-disabled]):not([data-verifying]) [data-otp="cell"] {
+  border-color: var(--rssb-border-primary);
+}

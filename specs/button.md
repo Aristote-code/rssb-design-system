@@ -1,0 +1,415 @@
+# Button: rules for agents
+
+Starts an action: submit a form, save, pay, open a dialog. Facts (props, values, tokens) are in [button.spec.json](button.spec.json), generated from the code; this file says how to choose. Copy `docs/registry/ui/button.tsx` to `components/ui/button.tsx` unchanged, then:
+
+```tsx
+import { Button } from "@/components/ui/button";
+
+export function Example() {
+  return <Button>Submit claim</Button>;
+}
+```
+
+## Rules
+
+1. **One `primary` per view.** It is the action that moves the person forward. Everything else is `secondary`, `tertiary`, `outline` or `ghost`. (A confirmation dialog's `destructive-confirm` takes the primary's place there.)
+2. **Pick the variant by job, not by looks.**
+   - `secondary`: a useful second action beside the primary (Save draft).
+   - `outline`: neutral actions (Back, Cancel) and the safe choice beside a destructive button.
+   - `tertiary`: a lighter brand action that adds to the task (Add another dependant). Indigo label.
+   - `ghost`: actions that repeat in table rows, cards and toolbars (Edit, View details). Neutral label.
+   - Tertiary or ghost? If it appears once and moves the task on, `tertiary`. If it repeats per row or card, `ghost`.
+3. **Red only for deleting or irreversible actions, and solid red only to confirm.**
+   - `destructive` (outlined red) starts a destructive action on a page, card or menu ("Delete claim"). It opens a confirmation that names what will be lost; it never deletes on the first press.
+   - `destructive-confirm` (solid red, white label) is only the last step of that confirmation: the button inside the "Delete claim?" dialog. It repeats the verb of the title ("Delete claim", never "OK", "Yes" or "Confirm"), comes last in the footer, and an `outline` safe choice ("Keep claim") sits before it. One per view.
+   - Never solid red as a first step, in a toolbar, table row, card or menu, or for anything that is not destructive (Sign out, Cancel editing and Close are not destructive: use `outline` or `ghost`).
+4. **Size by context, and match neighbours.** `md` (40, default) for forms, pages, dialogs; `lg` (48) for one main action on a mobile screen and for the stacked footer of a bottom sheet. `sm` (36) only in dense desktop tables and toolbars used with a pointer: on touch screens use `md` or larger. Every control in a row uses the same size.
+5. **Loading, not disabled, while an action runs.** Set `loading` after the press: it keeps focus, ignores more presses (no double payment) and sets `aria-busy`. Announce the result in a `role="status"` region. Give a button that loads a `leadingIcon` if its width must not change.
+6. **Disable only when the action is truly unavailable,** and show why in visible text linked with `aria-describedby`. Never disable Submit until a form is valid: keep it enabled and show errors on submit.
+7. **`iconOnly` needs `aria-label`** naming the action ("Search members"). Icons in `leadingIcon` and `trailingIcon` are decorative; the label carries the meaning.
+8. **Icons are RSSB icon names.** `leadingIcon="add"`, `trailingIcon="arrow-right"`: the button draws them at its size (16 at `sm`, 20 at `md` and `lg`). For `iconOnly`, the child is `<Icon name="search-normal" />` from `@/components/ui/icon`, with no `size`. Never pass an element or an icon from another library ([icon.md](icon.md)).
+9. **Navigation is a link.** Use `asChild` with an `<a>` or `next/link` inside. `loading` does not work with `asChild`. With `disabled`, the link is made inert: `aria-disabled`, out of the tab order, clicks do nothing.
+10. **`type="submit"` only on the button that submits the form.** The default is `type="button"`.
+11. **Never restyle.** No colour, height, padding, radius or font classes and no `style` colours. `className` is for layout only (margin, `w-full`, flex). If no variant fits, report it.
+12. **Labels:** verb + noun, sentence case, one to three words, no full stop, from the translation files.
+
+## Good examples
+
+### Claim form actions
+
+Back, save, submit: one primary, the others quieter, submit shows progress.
+
+```tsx
+import { Button } from "@/components/ui/button";
+
+export function ClaimFormActions({ submitting, onBack, onSaveDraft }: { submitting: boolean; onBack: () => void; onSaveDraft: () => void }) {
+  return (
+    <div className="flex flex-wrap justify-between gap-8 border-t border-default pt-24">
+      <Button variant="outline" leadingIcon="arrow-left" onClick={onBack}>
+        Back
+      </Button>
+      <div className="flex gap-8">
+        <Button variant="secondary" onClick={onSaveDraft}>
+          Save draft
+        </Button>
+        <Button type="submit" form="claim-form" loading={submitting} leadingIcon="tick-circle">
+          Submit claim
+        </Button>
+      </div>
+    </div>
+  );
+}
+```
+
+### Contribution payment confirmation
+
+The pay button loads while the payment runs and the result is announced.
+
+```tsx
+import * as React from "react";
+import { Button } from "@/components/ui/button";
+
+export function ConfirmContributionPayment({ amount, pay, onCancel }: { amount: string; pay: () => Promise<void>; onCancel: () => void }) {
+  const [paying, setPaying] = React.useState(false);
+  const [message, setMessage] = React.useState("");
+
+  async function confirm() {
+    setPaying(true);
+    try {
+      await pay();
+      setMessage("Payment received.");
+    } catch {
+      setMessage("The payment did not go through. Check your balance and try again.");
+    } finally {
+      setPaying(false);
+    }
+  }
+
+  return (
+    <section className="grid gap-16 rounded-lg bg-surface p-24">
+      <p className="text-primary">You are paying {amount} for November 2026.</p>
+      <div className="flex justify-end gap-8">
+        <Button variant="outline" onClick={onCancel}>
+          Change amount
+        </Button>
+        <Button loading={paying} onClick={confirm}>
+          Pay contribution
+        </Button>
+      </div>
+      <p role="status" className="text-primary">
+        {message}
+      </p>
+    </section>
+  );
+}
+```
+
+### Starting a destructive action
+
+On the claim page the button is outlined red and only opens the confirmation; nothing is deleted yet.
+
+```tsx
+import { Button } from "@/components/ui/button";
+
+export function ClaimDangerZone({ onAskDelete }: { onAskDelete: () => void }) {
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-16 border-t border-default pt-24">
+      <p className="text-secondary">Deleting a draft claim removes its answers and attachments.</p>
+      <Button variant="destructive" leadingIcon="trash" onClick={onAskDelete}>
+        Delete claim
+      </Button>
+    </div>
+  );
+}
+```
+
+### Dialog footer: the last step of a confirmation
+
+The dialog title asks "Delete claim?" and its body names what will be lost. The confirm button is solid red (`destructive-confirm`), repeats the verb, comes last and loads while the claim is deleted; the safe choice is outline. (This is the footer only: RSSB has no Dialog component, so report the gap rather than building one.)
+
+```tsx
+import { Button } from "@/components/ui/button";
+
+export function DeleteClaimFooter({ deleting, onKeep, onDelete }: { deleting: boolean; onKeep: () => void; onDelete: () => void }) {
+  return (
+    <div className="flex justify-end gap-8 pt-24">
+      <Button variant="outline" onClick={onKeep}>
+        Keep claim
+      </Button>
+      <Button variant="destructive-confirm" loading={deleting} onClick={onDelete}>
+        Delete claim
+      </Button>
+    </div>
+  );
+}
+```
+
+### Table row actions
+
+Repeated actions are ghost and sm; each one is tied to its row for screen readers.
+
+```tsx
+import { Button } from "@/components/ui/button";
+
+export function DependantRow({ id, name, relation, onEdit, onView }: { id: string; name: string; relation: string; onEdit: () => void; onView: () => void }) {
+  return (
+    <tr className="hover:bg-subtle">
+      <td id={`dependant-${id}`} className="px-12 text-primary">
+        {name}
+      </td>
+      <td className="px-12 text-secondary">{relation}</td>
+      <td className="px-12">
+        <div className="flex justify-end gap-4">
+          <Button variant="ghost" size="sm" onClick={onEdit} aria-describedby={`dependant-${id}`}>
+            Edit
+          </Button>
+          <Button variant="ghost" size="sm" onClick={onView} aria-describedby={`dependant-${id}`}>
+            View details
+          </Button>
+        </div>
+      </td>
+    </tr>
+  );
+}
+```
+
+### Empty state call to action
+
+One primary action, rendered as a link because it opens another page.
+
+```tsx
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
+
+export function NoClaimsYet() {
+  return (
+    <div className="grid justify-items-center gap-16 rounded-lg bg-subtle p-64 text-center">
+      <h2 className="text-feature-bold text-primary">
+        No claims yet
+      </h2>
+      <p className="text-secondary">When you claim a medical or pension benefit, it appears here.</p>
+      <Button asChild leadingIcon="add">
+        <Link href="/claims/new">Start a claim</Link>
+      </Button>
+    </div>
+  );
+}
+```
+
+### Labels in Kinyarwanda and French
+
+Labels grow by half or more in translation. No button has a fixed width: the row wraps, and below `sm` the buttons stack at full width in the same order.
+
+```tsx
+import { Button } from "@/components/ui/button";
+
+export function ClaimFooter({ lang, labels }: { lang: "rw" | "en" | "fr"; labels: { back: string; save: string; submit: string } }) {
+  return (
+    <div lang={lang} className="flex flex-col gap-8 sm:flex-row sm:flex-wrap">
+      <Button variant="outline" className="w-full sm:w-auto">
+        {labels.back}
+      </Button>
+      <Button variant="secondary" className="w-full sm:w-auto">
+        {labels.save}
+      </Button>
+      <Button type="submit" className="w-full sm:w-auto">
+        {labels.submit}
+      </Button>
+    </div>
+  );
+}
+```
+
+### Sign in with national ID
+
+A full-width primary under the field it submits; the field and the button share one size. Submit stays enabled: an empty or short ID shows an error on submit.
+
+```tsx
+import * as React from "react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+
+export function NationalIdSignIn({ error, checking, onSubmit }: { error?: string; checking: boolean; onSubmit: (event: React.FormEvent<HTMLFormElement>) => void }) {
+  return (
+    <form noValidate onSubmit={onSubmit} className="flex w-full max-w-measure-narrow flex-col gap-24">
+      <Input label="National ID" hint="16 digits, on the front of your ID card" hideNecessity name="nationalId" inputMode="numeric" autoComplete="username" spellCheck={false} error={error} />
+      <Button type="submit" leadingIcon="personalcard" loading={checking} className="w-full">
+        Continue with national ID
+      </Button>
+    </form>
+  );
+}
+```
+
+### Toolbar search and an unavailable action
+
+Icon-only buttons carry an `aria-label`; a disabled button says why.
+
+```tsx
+import { Button } from "@/components/ui/button";
+import { Icon } from "@/components/ui/icon";
+
+export function StatementToolbar({ onSearch, periodOpen }: { onSearch: () => void; periodOpen: boolean }) {
+  return (
+    <div className="flex items-center gap-8">
+      <Button iconOnly variant="outline" size="sm" aria-label="Search statements" onClick={onSearch}>
+        <Icon name="search-normal" />
+      </Button>
+      <Button size="sm" disabled={!periodOpen} aria-describedby="payment-period">
+        Pay contribution
+      </Button>
+      <p id="payment-period" className="text-muted">
+        {periodOpen ? "Payments are open until 15 December." : "Payments open on 1 December."}
+      </p>
+    </div>
+  );
+}
+```
+
+## Bad examples, with the fix
+
+### Two primaries and labels that say nothing
+
+The linter cannot catch this; review does.
+
+```tsx bad
+import { Button } from "@/components/ui/button";
+
+export function RemoveDependantFooter() {
+  return (
+    <div className="flex gap-8">
+      <Button>Yes</Button>
+      <Button>OK</Button>
+    </div>
+  );
+}
+```
+
+Fix: one confirm button that repeats the verb, solid red because it is the last step of a destructive confirmation, and a safe outline choice before it.
+
+```tsx
+import { Button } from "@/components/ui/button";
+
+export function RemoveDependantFooter() {
+  return (
+    <div className="flex gap-8">
+      <Button variant="outline">Keep dependant</Button>
+      <Button variant="destructive-confirm">Remove dependant</Button>
+    </div>
+  );
+}
+```
+
+### Solid red as the first step
+
+The linter cannot catch this; review does. Solid red in a table row deletes on one press and shouts on every row.
+
+```tsx bad
+import { Button } from "@/components/ui/button";
+
+export function ClaimRow({ onDelete }: { onDelete: () => void }) {
+  return (
+    <div className="flex justify-end gap-4">
+      <Button variant="destructive-confirm" size="sm" onClick={onDelete}>
+        Delete
+      </Button>
+    </div>
+  );
+}
+```
+
+Fix: the row offers a quiet action that opens the confirmation; the solid red button lives only in that dialog (see "Dialog footer: the last step of a confirmation"). Table rows keep delete in their actions menu when there is one.
+
+```tsx
+import { Button } from "@/components/ui/button";
+
+export function ClaimRow({ claimId, onAskDelete }: { claimId: string; onAskDelete: () => void }) {
+  return (
+    <div className="flex justify-end gap-4">
+      <Button variant="destructive" size="sm" onClick={onAskDelete} aria-describedby={`claim-${claimId}`}>
+        Delete claim
+      </Button>
+    </div>
+  );
+}
+```
+
+### A hand-styled button
+
+```tsx bad raw-element colour-literal arbitrary-length
+export function SubmitClaim() {
+  return <button className="h-[40px] rounded-[8px] bg-[#3725c7] px-[16px] text-white">Submit Claim</button>;
+}
+```
+
+Fix: the component carries the colours, height, radius and focus ring; the label is sentence case.
+
+```tsx
+import { Button } from "@/components/ui/button";
+
+export function SubmitClaim() {
+  return <Button type="submit">Submit claim</Button>;
+}
+```
+
+### Props from another library
+
+```tsx bad unknown-value unknown-prop icon-import
+import { Button } from "@/components/ui/button";
+import { X } from "lucide-react";
+
+export function CancelPayment({ busy }: { busy: boolean }) {
+  return (
+    <Button variant="danger" size="large" isLoading={busy} icon={<X />}>
+      Cancel payment
+    </Button>
+  );
+}
+```
+
+Fix: names from [button.spec.json](button.spec.json): `destructive`, `lg`, `loading`, `leadingIcon`, and an RSSB icon name instead of an icon from another library.
+
+```tsx
+import { Button } from "@/components/ui/button";
+
+export function CancelPayment({ busy }: { busy: boolean }) {
+  return (
+    <Button variant="destructive" size="lg" loading={busy} leadingIcon="close">
+      Cancel payment
+    </Button>
+  );
+}
+```
+
+### An unlabelled icon button that navigates
+
+```tsx bad button-icon-only-label
+import { Button } from "@/components/ui/button";
+import { Icon } from "@/components/ui/icon";
+
+export function SearchMembers({ go }: { go: (href: string) => void }) {
+  return (
+    <Button iconOnly variant="ghost" onClick={() => go("/members/search")}>
+      <Icon name="search-normal" />
+    </Button>
+  );
+}
+```
+
+Fix: navigation is a link (`asChild`), and the icon-only button has an `aria-label`.
+
+```tsx
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import { Icon } from "@/components/ui/icon";
+
+export function SearchMembers() {
+  return (
+    <Button asChild iconOnly variant="ghost" aria-label="Search members">
+      <Link href="/members/search">
+        <Icon name="search-normal" />
+      </Link>
+    </Button>
+  );
+}
+```

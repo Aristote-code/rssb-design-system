@@ -1,0 +1,86 @@
+"use client";
+
+import * as React from "react";
+import { Button } from "@/registry/ui/button";
+import { Icon } from "@/registry/ui/icon";
+import { OtpInput, OtpResend } from "@/registry/ui/otp-input";
+
+/* Stand in for the RSSB service: in this example the right code is 246810. */
+const checkCode = (code: string) => new Promise<boolean>((resolve) => setTimeout(() => resolve(code === "246810"), 1200));
+const sendCode = () => new Promise<void>((resolve) => setTimeout(resolve, 800));
+
+export function SignInWithPhone() {
+  const field = React.useRef<HTMLInputElement>(null);
+  const [code, setCode] = React.useState("");
+  const [error, setError] = React.useState<string>();
+  const [verifying, setVerifying] = React.useState(false);
+  const [signedIn, setSignedIn] = React.useState(false);
+
+  async function verify(value: string) {
+    if (verifying) return;
+    if (value.length < 6) {
+      setError("Enter all 6 digits of the code");
+      field.current?.focus();
+      return;
+    }
+    setError(undefined);
+    setVerifying(true);
+    const ok = await checkCode(value);
+    setVerifying(false);
+    if (ok) {
+      setSignedIn(true);
+    } else {
+      setError("The code is not correct. Check the SMS and try again");
+      field.current?.focus();
+    }
+  }
+
+  return (
+    <form
+      noValidate
+      className="grid gap-24"
+      onSubmit={(event) => {
+        event.preventDefault();
+        verify(code);
+      }}
+    >
+      <div className="grid gap-8">
+        <h4 className="text-feature-bold text-primary">Sign in</h4>
+        <p className="text-content-regular text-secondary">To check it is you, we sent a code by SMS to the phone number on your RSSB account.</p>
+      </div>
+      <OtpInput
+        ref={field}
+        label="Verification code"
+        hint="Enter the 6-digit code we sent to the number ending 4512"
+        hintAction={
+          <a href="#sign-in" className="rounded-sm text-link underline hover:text-link-hover focus-visible:focus-ring">
+            Change number
+          </a>
+        }
+        name="code"
+        value={code}
+        onValueChange={(value) => {
+          setCode(value);
+          setError(undefined);
+        }}
+        onComplete={verify}
+        verifying={verifying}
+        error={error}
+        resend={<OtpResend wait={45} onResend={sendCode} />}
+      />
+      <div className="flex">
+        <Button type="submit" size="lg" loading={verifying}>
+          Sign in
+        </Button>
+      </div>
+      <p role="status" className="flex gap-4 text-caption-medium text-success">
+        {signedIn ? (
+          <>
+            <Icon name="status-success" size={16} className="mt-2" />
+            You are signed in
+          </>
+        ) : null}
+      </p>
+    </form>
+  );
+}

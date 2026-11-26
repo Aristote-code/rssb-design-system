@@ -1,0 +1,523 @@
+// Button checks in a real browser, plus a static check of its source. Run by npm run test:components
+// (or alone: npm run test:button, or node scripts/tests/button.test.mjs [baseUrl]).
+//
+// 0. Source: registry/ui/button.tsx styles itself with RSSB preset classes only.
+// 1. Keyboard (Button page): Tab reaches every enabled Button with a visible 2px border-focus
+//    outline, never a disabled one (a disabled asChild link, aria-disabled="true", counts as
+//    disabled), and no overflow container cuts the ring; loading buttons stay in the tab order.
+// 2. Clicks (Loading example): Space and Enter activate it; while loading, Enter, Space, a pointer
+//    click and element.click() do not call onClick, focus stays, the width does not change.
+// 3. Sizes (Button page): every Button measures 36 / 40 / 48 tall by size, in every variant and state
+//    (forced, real hover, real press, loading); disabled shows not-allowed and does not change.
+// 4. Fixtures (/components/button/fixtures: every variant x size x prop state): heights, icon boxes
+//    16/20/20 (the icon-16/20 tokens), and asChild + disabled: the link is inert (aria-disabled,
+//    out of the tab order, a click and Enter do not navigate or call onClick) and looks exactly like
+//    the disabled button.
+// 4b. Rendered contrast (md fixtures, light and dark): every variant's label on the painted fill at rest,
+//    hover and press (4.5:1) and disabled (3:1); the destructive-confirm focus ring 3:1 (ring or gap).
+// 4c. Focus ring (fixtures, light and dark): every variant x size as button, icon-only and link,
+//    focused by a real Tab: 2px solid border-focus outline, offset 2px, own border unchanged, and on
+//    screen the ring sits 4px outside the box on all sides, 2px thick, with a 2px gap; a mouse click
+//    draws no ring. The Button page's static Focus-visible cells render exactly the Tab-focus ring.
+// 5. No console errors on the Button page and fixtures; axe on the Button page (AXE_PATH).
+import { axe, base, check, done, loadPlaywright, noConsoleErrors, open, registryUsesPreset, section } from "./_lib.mjs";
+
+const PAGE = "/components/button";
+const FIXTURES = "/components/button/fixtures";
+const HEIGHT = { sm: 36, md: 40, lg: 48 };
+const ICON = { sm: 16, md: 20, lg: 20 };
+const BUTTONS = 'main [data-rssb="button"]';
+
+section("SOURCE");
+await registryUsesPreset("button");
+
+const { chromium } = await loadPlaywright();
+const browser = await chromium.launch();
+
+// ---- 1. Keyboard ----------------------------------------------------------------------
+{
+  console.log("\nKEYBOARD");
+  const { ctx, page } = await open(browser, PAGE);
+  const all = await page.$$eval(BUTTONS, (els) =>
+    els
+      .filter((e) => e.offsetParent !== null)
+      .map((e, i) => {
+        e.dataset.testId = String(i);
+        // A disabled asChild link is inert through aria-disabled="true" (it has no :disabled state):
+        // count it with the disabled Buttons, which Tab must skip. A loading <button> also sets
+        // aria-disabled but stays in the tab order, so only elements that are not buttons count.
+        const inertLink = e.tagName !== "BUTTON" && e.getAttribute("aria-disabled") === "true";
+        return { id: String(i), disabled: e.matches(":disabled") || inertLink, loading: e.hasAttribute("data-loading") };
+      }),
+  );
+  const focusRing = await page.evaluate(() => {
+    const probe = document.createElement("div");
+    probe.style.color = "var(--rssb-border-focus)";
+    document.body.append(probe);
+    const c = getComputedStyle(probe).color;
+    probe.remove();
+    return c;
+  });
+  const seen = new Map();
+  await page.locator("body").press("Home");
+  for (let i = 0; i < 700; i++) {
+    await page.keyboard.press("Tab");
+    const info = await page.evaluate(() => {
+      const a = document.activeElement;
+      if (!a || !a.dataset.testId) return a === document.body ? "body" : null;
+      const cs = getComputedStyle(a);
+      // The ring (border box + outline width + offset) must not be cut by an overflow ancestor.
+      const ext = parseFloat(cs.outlineWidth) + parseFloat(cs.outlineOffset);
+      const b = a.getBoundingClientRect();
+      let clippedBy = null;
+      for (let n = a.parentElement; n && n !== document.documentElement && !clippedBy; n = n.parentElement) {
+        const c = getComputedStyle(n);
+        if (c.overflowX === "visible" && c.overflowY === "visible") continue;
+        const p = n.getBoundingClientRect();
+        const [l, t] = [p.left + n.clientLeft, p.top + n.clientTop];
+        const x = c.overflowX !== "visible" && (b.left - ext < l - 0.01 || b.right + ext > l + n.clientWidth + 0.01);
+        const y = c.overflowY !== "visible" && (b.top - ext < t - 0.01 || b.bottom + ext > t + n.clientHeight + 0.01);
+        if (x || y) clippedBy = `${n.tagName.toLowerCase()}.${String(n.className).split(" ").slice(0, 3).join(".")}`;
+      }
+      return { id: a.dataset.testId, label: a.getAttribute("aria-label") ?? a.textContent.trim(), visible: a.matches(":focus-visible"), style: cs.outlineStyle, width: cs.outlineWidth, offset: cs.outlineOffset, color: cs.outlineColor, clippedBy };
+    });
+    if (info === "body" && i > 10) break;
+    if (info && info !== "body" && !seen.has(info.id)) seen.set(info.id, info);
+  }
+  const enabled = all.filter((b) => !b.disabled);
+  const disabled = all.filter((b) => b.disabled);
+  check(enabled.every((b) => seen.has(b.id)), `Tab reaches all ${enabled.length} enabled Buttons (reached ${[...seen.keys()].length})`);
+  check(disabled.every((b) => !seen.has(b.id)), `Tab skips all ${disabled.length} disabled Buttons (aria-disabled links included)`);
+  check(all.filter((b) => b.loading).every((b) => seen.has(b.id)), `loading Buttons stay in the tab order (${all.filter((b) => b.loading).length})`);
+  const rings = [...seen.values()];
+  check(
+    rings.every((r) => r.visible && r.style === "solid" && r.width === "2px" && r.offset === "2px" && r.color === focusRing),
+    `every focused Button shows a 2px solid outline, offset 2px, in border-focus (${focusRing})`,
+  );
+  const cut = rings.filter((r) => r.clippedBy);
+  check(cut.length === 0, `no focused Button's ring is cut off by an overflow container (${rings.length} rings, 1440 wide)`, cut.slice(0, 4).map((r) => `${r.label}: ${r.clippedBy}`));
+  await ctx.close();
+}
+
+// ---- 2. Clicks while loading ------------------------------------------------------------
+{
+  console.log("\nCLICKS (Loading example)");
+  const { ctx, page } = await open(browser, PAGE);
+  const wrap = page.locator("[data-saves]");
+  const btn = wrap.locator("button");
+  const saves = async () => Number(await wrap.getAttribute("data-saves"));
+  const width = async () => (await btn.boundingBox()).width;
+  const w0 = await width();
+  await btn.focus();
+  await page.keyboard.press("Space");
+  check((await saves()) === 1, `Space calls onClick (saves = ${await saves()})`);
+  check((await btn.getAttribute("aria-busy")) === "true", "button is aria-busy while loading");
+  const wLoading = await width();
+  await page.keyboard.press("Enter");
+  await page.keyboard.press("Space");
+  await btn.click({ force: true });
+  await btn.evaluate((b) => b.click());
+  check((await saves()) === 1, `while loading, Enter + Space + pointer click + element.click() call onClick 0 times (saves = ${await saves()})`);
+  check(await btn.evaluate((b) => document.activeElement === b), "focus stays on the loading button");
+  check(Math.abs(wLoading - w0) < 0.01, `width unchanged by loading (${w0} -> ${wLoading})`);
+  await page.waitForFunction(() => !document.querySelector("[data-saves] button")?.hasAttribute("aria-busy"), null, { timeout: 5000 });
+  await page.keyboard.press("Enter");
+  check((await saves()) === 2, `after loading ends, Enter calls onClick again (saves = ${await saves()})`);
+  await ctx.close();
+}
+
+// ---- 3. Heights and widths -----------------------------------------------------------------
+{
+  console.log("\nSIZES");
+  const { ctx, page } = await open(browser, PAGE);
+  const rows = await page.$$eval(BUTTONS, (els) =>
+    els
+      .filter((e) => e.offsetParent !== null)
+      .map((e) => {
+        const size = /button-(sm|md|lg)-height/.exec(e.className)?.[1];
+        const r = e.getBoundingClientRect();
+        return { size, h: r.height, w: r.width, state: e.dataset.forceState ?? (e.disabled ? "disabled" : e.hasAttribute("data-loading") ? "loading" : "default"), label: e.getAttribute("aria-label") ?? e.textContent.trim() };
+      }),
+  );
+  const bad = rows.filter((r) => r.h !== HEIGHT[r.size]);
+  check(bad.length === 0, `${rows.length} Buttons on the page measure 36/40/48 by size${bad.length ? `: ${JSON.stringify(bad.slice(0, 5))}` : ""}`);
+  const table = {};
+  for (const r of rows) {
+    const k = `${r.size} ${r.state}`;
+    table[k] = [...new Set([...(table[k] ?? []), r.h])];
+  }
+  console.log("      measured heights (size state: px):", JSON.stringify(table));
+
+  // States matrix (md, no leading icon): every state keeps the default width,
+  // except loading, which grows by exactly the spinner (md icon box) and the gap.
+  const matrix = await page.$$eval("table", (ts) => {
+    const t = ts.find((x) => x.querySelector("caption")?.textContent === "Button variants by state");
+    const probe = getComputedStyle(document.documentElement);
+    const icon = parseFloat(probe.getPropertyValue("--rssb-button-md-icon"));
+    const gap = parseFloat(probe.getPropertyValue("--rssb-space-8"));
+    return {
+      grow: icon + gap,
+      rows: [...t.querySelectorAll("tbody tr")].map((tr) =>
+        [...tr.querySelectorAll("button")].map((b) => ({ w: b.getBoundingClientRect().width, loading: b.hasAttribute("data-loading") })),
+      ),
+    };
+  });
+  check(
+    matrix.rows.every((r) => r.filter((x) => !x.loading).every((x) => Math.abs(x.w - r[0].w) < 0.01)),
+    `States matrix: default, hover, focus, pressed and disabled share one width in all ${matrix.rows.length} variants`,
+  );
+  check(
+    matrix.rows.every((r) => r.filter((x) => x.loading).every((x) => Math.abs(x.w - r[0].w - matrix.grow) < 0.01)),
+    `States matrix: loading without a leading icon grows by spinner + gap (${matrix.grow}px) in all ${matrix.rows.length} variants`,
+  );
+
+  // Disabled: not-allowed pointer, and hovering or pressing changes nothing.
+  const disabledButtons = page.locator('table:has(caption:text-is("Button variants by state")) tbody button:disabled');
+  const nd = await disabledButtons.count();
+  const unchanged = [];
+  for (let i = 0; i < nd; i++) {
+    const b = disabledButtons.nth(i);
+    await b.scrollIntoViewIfNeeded();
+    const look = () => b.evaluate((el) => {
+      const cs = getComputedStyle(el);
+      return [cs.backgroundColor, cs.color, cs.borderColor, cs.cursor].join("|");
+    });
+    const before = await look();
+    const box = await b.boundingBox();
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+    await page.waitForTimeout(200);
+    const hovered = await look();
+    await page.mouse.down();
+    await page.waitForTimeout(200);
+    const pressed = await look();
+    await page.mouse.up();
+    unchanged.push(before === hovered && before === pressed && before.endsWith("not-allowed"));
+  }
+  check(unchanged.every(Boolean), `${nd} disabled Buttons: cursor not-allowed, no change on hover or press`);
+
+  // Real hover and press (not forced), md, each variant in the sizes matrix.
+  const sizeButtons = page.locator('table:has(caption:text-is("Button variants by size")) tbody button');
+  const n = await sizeButtons.count();
+  const real = [];
+  for (let i = 0; i < n; i++) {
+    const b = sizeButtons.nth(i);
+    await b.scrollIntoViewIfNeeded();
+    const size = /button-(sm|md|lg)-height/.exec(await b.getAttribute("class"))[1];
+    await b.hover();
+    const hover = (await b.boundingBox()).height;
+    await page.mouse.down();
+    const pressed = (await b.boundingBox()).height;
+    await page.mouse.up();
+    real.push({ size, hover, pressed });
+  }
+  check(real.every((r) => r.hover === HEIGHT[r.size] && r.pressed === HEIGHT[r.size]), `${n} Buttons keep 36/40/48 under real hover and press`);
+  await ctx.close();
+}
+
+// ---- 4. Fixtures -----------------------------------------------------------------------------------
+{
+  console.log("\nFIXTURES");
+  const { ctx, page } = await open(browser, FIXTURES, { reducedMotion: "reduce" });
+  const cells = await page.$$eval("[data-case]", (els) =>
+    els
+      .filter((e) => e.dataset.case !== "icons")
+      .map((cell) => {
+        const el = cell.firstElementChild;
+        // variant-size-case; a variant may hold a hyphen (destructive-confirm).
+        const [, variant, size, kind] = /^(.+)-(sm|md|lg)-(.+)$/.exec(cell.dataset.case);
+        const svgs = [...el.querySelectorAll("svg")].map((s) => s.getBoundingClientRect().width);
+        return { id: cell.dataset.case, variant, size, kind, h: el.getBoundingClientRect().height, svgs };
+      }),
+  );
+  const wrong = cells.filter((c) => c.h !== HEIGHT[c.size]);
+  const nVariants = new Set(cells.map((c) => c.variant)).size;
+  check(nVariants === 7 && cells.length === 7 * 3 * 8 && wrong.length === 0, `${cells.length} fixture Buttons (${nVariants} variants x 3 sizes x 8 cases) measure 36/40/48 by size`, wrong.slice(0, 5).map((c) => `${c.id}: ${c.h}`));
+  const dc = cells.filter((c) => c.variant === "destructive-confirm");
+  check(dc.length === 24 && dc.every((c) => c.h === HEIGHT[c.size]), `destructive-confirm: ${dc.length} fixture cases (default, disabled, loading, icons, links) measure 36/40/48`);
+  const dcLoading = cells.filter((c) => c.variant === "destructive-confirm" && c.kind === "loading");
+  check(dcLoading.length === 3 && dcLoading.every((c) => c.svgs.length === 1 && c.svgs[0] === ICON[c.size]), "destructive-confirm loading: spinner + label at 16 (sm) / 20 (md, lg)");
+  const icons = cells.filter((c) => ["leading", "trailing", "icon-only", "loading"].includes(c.kind));
+  const badIcon = icons.filter((c) => !c.svgs.length || c.svgs.some((w) => w !== ICON[c.size]));
+  check(badIcon.length === 0, `icons and spinners in ${icons.length} Buttons draw at 16 (sm) / 20 (md, lg): the button-*-icon tokens = icon-16 / icon-20`, badIcon.slice(0, 5).map((c) => `${c.id}: ${c.svgs}`));
+
+  // asChild + disabled: inert link that looks like the disabled button.
+  const look = (sel) => page.$eval(sel, (el) => { const cs = getComputedStyle(el); return [cs.backgroundColor, cs.color, cs.borderTopColor, cs.cursor].join(" | "); });
+  const links = cells.filter((c) => c.kind === "link-disabled");
+  const mismatched = [];
+  const notInert = [];
+  for (const c of links) {
+    const a = `[data-case="${c.id}"] > a`;
+    const b = `[data-case="${c.variant}-${c.size}-disabled"] > button`;
+    const [la, lb] = [await look(a), await look(b)];
+    if (la !== lb) mismatched.push(`${c.id}: ${la} vs ${lb}`);
+    const attrs = await page.$eval(a, (el) => ({ aria: el.getAttribute("aria-disabled"), tab: el.tabIndex, data: el.hasAttribute("data-disabled"), href: el.getAttribute("href") }));
+    if (attrs.aria !== "true" || attrs.tab !== -1 || !attrs.data) notInert.push(`${c.id}: ${JSON.stringify(attrs)}`);
+  }
+  check(mismatched.length === 0, `${links.length} disabled asChild links look exactly like the disabled button (fill, label, border, not-allowed pointer)`, mismatched.slice(0, 4));
+  check(notInert.length === 0, `${links.length} disabled asChild links have aria-disabled="true", tabindex -1 and data-disabled`, notInert.slice(0, 4));
+  // Hover and press change nothing on a disabled link.
+  const first = page.locator('[data-case="primary-md-link-disabled"] > a');
+  const before = await look('[data-case="primary-md-link-disabled"] > a');
+  await first.hover();
+  const hovered = await look('[data-case="primary-md-link-disabled"] > a');
+  check(before === hovered, `hovering a disabled link changes nothing (${hovered})`);
+  // Clicks and Enter do not navigate; the enabled link does.
+  const hash = () => page.evaluate(() => location.hash);
+  await page.evaluate(() => history.replaceState(null, "", location.pathname));
+  const popups = [];
+  ctx.on("page", (p) => popups.push(p.url()));
+  await first.click({ force: true });
+  await first.click({ force: true, button: "middle" });
+  await first.focus();
+  await page.keyboard.press("Enter");
+  await page.waitForTimeout(300);
+  check((await hash()) === "" && page.url().endsWith(FIXTURES) && popups.length === 0, `a click, a middle click and Enter on a disabled link do not navigate or open a tab (url ${page.url().replace(base, "")}, ${popups.length} new tabs)`);
+  await page.locator('[data-case="primary-md-link"] > a').click();
+  check((await hash()) === "#fixture-target", `the enabled link still navigates (hash ${await hash()})`);
+  // Tab order skips every disabled link.
+  await page.evaluate(() => { history.replaceState(null, "", location.pathname); document.activeElement?.blur(); });
+  const reached = new Set();
+  await page.locator("body").press("Home");
+  for (let i = 0; i < 400; i++) {
+    await page.keyboard.press("Tab");
+    const id = await page.evaluate(() => document.activeElement?.parentElement?.dataset?.case ?? null);
+    if (id) reached.add(id);
+  }
+  const reachedDisabledLinks = [...reached].filter((id) => id.endsWith("link-disabled"));
+  check(reachedDisabledLinks.length === 0 && [...reached].some((id) => id.endsWith("-link")), `Tab skips all ${links.length} disabled links and still reaches the enabled ones (${[...reached].length} reached)`, reachedDisabledLinks.slice(0, 4));
+  await ctx.close();
+}
+
+// ---- 4b. Rendered contrast, both themes ------------------------------------------------------------
+// md fixtures of every variant: label on the fill the browser paints (a transparent fill shows the
+// page), at rest, under a real hover and press (4.5:1), and disabled (3:1). The focus ring of the
+// solid variants: 3:1 against the fill, or the page gap between ring and fill is 3:1 (WCAG 1.4.11).
+{
+  console.log("\nRENDERED CONTRAST (md, light and dark)");
+  for (const theme of ["light", "dark"]) {
+    const { ctx, page } = await open(browser, FIXTURES, { reducedMotion: "reduce", colorScheme: theme });
+    await page.evaluate((t) => document.documentElement.setAttribute("data-theme", t), theme);
+    const look = (sel) =>
+      page.$eval(sel, (el) => {
+        const rgb = (c) => (c.match(/[\d.]+/g) ?? []).map(Number);
+        const paint = (e) => {
+          for (let n = e; n; n = n.parentElement) {
+            const c = rgb(getComputedStyle(n).backgroundColor);
+            if (c.length < 4 || c[3] > 0) return c.slice(0, 3);
+          }
+          return [255, 255, 255];
+        };
+        const lum = ([r, g, b]) => {
+          const f = (v) => ((v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+          return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+        };
+        const ratio = (a, b) => {
+          const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p);
+          return (x + 0.05) / (y + 0.05);
+        };
+        const fill = paint(el);
+        const pageBg = paint(el.parentElement);
+        // The ring colour is border-focus (the keyboard test checks the outline uses it).
+        const probe = document.createElement("span");
+        probe.style.color = "var(--rssb-border-focus)";
+        document.body.append(probe);
+        const ring = rgb(getComputedStyle(probe).color).slice(0, 3);
+        probe.remove();
+        return { label: ratio(rgb(getComputedStyle(el).color).slice(0, 3), fill), ring: ratio(ring, fill), gap: ratio(pageBg, fill) };
+      });
+    const variants = await page.$$eval('[data-case$="-md-default"]', (els) => els.map((e) => e.dataset.case.replace(/-md-default$/, "")));
+    const low = [];
+    for (const v of variants) {
+      const sel = `[data-case="${v}-md-default"] > button`;
+      const b = page.locator(sel);
+      await b.scrollIntoViewIfNeeded();
+      await page.mouse.move(0, 0);
+      const rest = await look(sel);
+      const box = await b.boundingBox();
+      await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+      await page.waitForTimeout(50);
+      const hover = await look(sel);
+      await page.mouse.down();
+      await page.waitForTimeout(50);
+      const pressed = await look(sel);
+      await page.mouse.up();
+      await page.mouse.move(0, 0);
+      const disabled = await look(`[data-case="${v}-md-disabled"] > button`);
+      for (const [state, r, min] of [["rest", rest.label, 4.5], ["hover", hover.label, 4.5], ["pressed", pressed.label, 4.5], ["disabled", disabled.label, 3]]) if (r < min) low.push(`${v} ${state} ${r.toFixed(2)}:1`);
+      if (v === "destructive-confirm") {
+        console.log(`      ${theme} destructive-confirm label: rest ${rest.label.toFixed(2)}, hover ${hover.label.toFixed(2)}, pressed ${pressed.label.toFixed(2)}, disabled ${disabled.label.toFixed(2)}; focus ring ${rest.ring.toFixed(2)} on fill, page gap ${rest.gap.toFixed(2)}`);
+        for (const [state, x] of [["rest", rest], ["hover", hover], ["pressed", pressed]]) if (Math.max(x.ring, x.gap) < 3) low.push(`${v} ${state} focus ring ${x.ring.toFixed(2)}:1, gap ${x.gap.toFixed(2)}:1`);
+        if (!(hover.label > rest.label && pressed.label >= hover.label)) low.push(`${v}: hover and press did not darken the fill (label ${rest.label.toFixed(2)} / ${hover.label.toFixed(2)} / ${pressed.label.toFixed(2)})`);
+      }
+    }
+    check(variants.length === 7 && low.length === 0, `${theme}: ${variants.length} variants, label 4.5:1 at rest, hover and press, disabled 3:1; destructive-confirm focus ring 3:1`, low);
+    await ctx.close();
+  }
+}
+
+// ---- 4c. Focus ring geometry, both themes -------------------------------------------------------
+// Fixtures: every variant x size as a button, an icon-only button and an asChild link, focused by a
+// real Tab. Computed: :focus-visible, solid 2px outline, offset 2px, colour = border-focus, the
+// variant's own border unchanged. Rendered (2x screenshot, scanned from outside in along the middle of
+// each side): the ring's outer edge is 4px outside the button box, the ring is 2px thick and the page
+// shows through a gap of at least 2px (exactly 2 where the button has a fill or border). A mouse click
+// focuses without :focus-visible and draws nothing outside the button. Button page: each static
+// Focus-visible cell computes the same ring as a Tab-focused button, renders pixel for pixel what Tab
+// focus renders on it, and keeps its ring after a mouse click.
+{
+  console.log("\nFOCUS RING (every variant x size, light and dark)");
+  const DSF = 2;
+  const PAD = 6; // px around the button in each screenshot: the 4px ring and a little page (cells are 8 apart)
+  // Focus the element before `el` in the tab order, then press Tab: the browser's own keyboard focus.
+  const tabTo = async (page, el) => {
+    await el.evaluate((target) => {
+      const order = [...document.querySelectorAll('a[href], button:not(:disabled), [tabindex]:not([tabindex="-1"])')].filter((e) => e.tabIndex >= 0 && e.offsetParent !== null);
+      const i = order.indexOf(target);
+      if (i > 0) order[i - 1].focus();
+      else document.activeElement?.blur();
+    });
+    await el.page().keyboard.press("Tab");
+  };
+  const computed = (el) =>
+    el.evaluate((e) => {
+      const cs = getComputedStyle(e);
+      return { focused: document.activeElement === e, visible: e.matches(":focus-visible"), style: cs.outlineStyle, width: cs.outlineWidth, offset: cs.outlineOffset, color: cs.outlineColor, border: `${cs.borderTopWidth} ${cs.borderTopStyle} ${cs.borderTopColor}` };
+    });
+  for (const theme of ["light", "dark"]) {
+    const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, colorScheme: theme, deviceScaleFactor: DSF, reducedMotion: "reduce" });
+    const page = await ctx.newPage();
+    const decoder = await ctx.newPage(); // decodes screenshots on a canvas (no image library needed)
+    const setTheme = () => page.evaluate((t) => document.documentElement.setAttribute("data-theme", t), theme);
+    const ringRgb = async () =>
+      page.evaluate(() => {
+        const p = document.createElement("span");
+        p.style.color = "var(--rssb-border-focus)";
+        document.body.append(p);
+        const c = getComputedStyle(p).color;
+        p.remove();
+        return c;
+      });
+    // Scan a screenshot of the button plus PAD from each side's midpoint inwards: [outer edge, ring, gap] in CSS px.
+    const scan = async (el, ring) => {
+      const box = await el.boundingBox();
+      const png = await page.screenshot({ clip: { x: box.x - PAD, y: box.y - PAD, width: box.width + 2 * PAD, height: box.height + 2 * PAD } });
+      const sides = await decoder.evaluate(
+        async ({ b64, ring, dsf, pad }) => {
+          const img = new Image();
+          img.src = `data:image/png;base64,${b64}`;
+          await img.decode();
+          const c = document.createElement("canvas");
+          [c.width, c.height] = [img.width, img.height];
+          const g = c.getContext("2d");
+          g.drawImage(img, 0, 0);
+          const d = g.getImageData(0, 0, c.width, c.height).data;
+          const px = ([x, y]) => [d[(y * c.width + x) * 4], d[(y * c.width + x) * 4 + 1], d[(y * c.width + x) * 4 + 2]];
+          const near = (a, b, t) => Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) + Math.abs(a[2] - b[2]) <= t;
+          const [W, H] = [c.width, c.height];
+          const [mx, my] = [Math.floor(W / 2), Math.floor(H / 2)];
+          const lines = {
+            left: (k) => [k, my],
+            right: (k) => [W - 1 - k, my],
+            top: (k) => [mx, k],
+            bottom: (k) => [mx, H - 1 - k],
+          };
+          const out = {};
+          for (const [side, at] of Object.entries(lines)) {
+            const n = (side === "left" || side === "right" ? W : H) >> 1;
+            const page = px(at(0));
+            let i = 0;
+            while (i < n && !near(px(at(i)), ring, 60)) i++;
+            const edge = i;
+            while (i < n && near(px(at(i)), ring, 60)) i++;
+            const ringW = i - edge;
+            const g0 = i;
+            while (i < n && near(px(at(i)), page, 24)) i++;
+            out[side] = { outside: +(pad - edge / dsf).toFixed(2), ring: ringW / dsf, gap: (i - g0) / dsf };
+          }
+          return out;
+        },
+        { b64: png.toString("base64"), ring, dsf: DSF, pad: PAD },
+      );
+      return { png, sides };
+    };
+
+    // Fixtures: every variant x size x (button, icon-only, link), real Tab.
+    await page.goto(base + FIXTURES, { waitUntil: "networkidle" });
+    await setTheme();
+    const focusRing = await ringRgb();
+    const ring = focusRing.match(/\d+/g).slice(0, 3).map(Number);
+    const ids = await page.$$eval('[data-case$="-default"], [data-case$="-icon-only"], [data-case$="-link"]', (els) => els.map((e) => e.dataset.case));
+    const badComputed = [];
+    const badGeometry = [];
+    const clickRing = [];
+    for (const id of ids) {
+      const el = page.locator(`[data-case="${id}"] > :first-child`);
+      await el.evaluate((e) => e.scrollIntoView({ block: "center" })); // ring and margin fully in the viewport
+      await page.mouse.move(0, 0);
+      const rest = await computed(el);
+      await tabTo(page, el);
+      const f = await computed(el);
+      if (!(f.focused && f.visible && f.style === "solid" && f.width === "2px" && f.offset === "2px" && f.color === focusRing && f.border === rest.border)) badComputed.push(`${id}: ${JSON.stringify(f)} (border at rest ${rest.border})`);
+      const { sides } = await scan(el, ring);
+      const filled = !/^(tertiary|ghost)-/.test(id); // tertiary and ghost: no fill, no border, the page runs on inside
+      for (const [side, s] of Object.entries(sides)) {
+        const ok = Math.abs(s.outside - 4) <= 0.5 && Math.abs(s.ring - 2) <= 0.5 && s.gap >= 1.5 && (!filled || s.gap <= 2.5);
+        if (!ok) badGeometry.push(`${id} ${side}: outer edge ${s.outside}px outside, ring ${s.ring}px, gap ${s.gap}px`);
+      }
+      // Mouse click: focus without the ring.
+      // Mouse click from scratch (blur first: a click on the already focused button keeps its Tab focus).
+      await page.evaluate(() => document.activeElement?.blur());
+      await el.evaluate((e) => e.addEventListener("click", (ev) => ev.preventDefault(), { once: true }));
+      await el.click();
+      const m = await computed(el);
+      const { sides: ms } = await scan(el, ring);
+      const drawn = Object.entries(ms).filter(([, s]) => s.outside > 0.5).map(([side, s]) => `${side} ${s.outside}px`);
+      if (!m.focused || m.visible || m.style !== "none" || drawn.length) clickRing.push(`${id}: focused ${m.focused}, focus-visible ${m.visible}, outline ${m.style}; ring pixels outside the button: ${drawn.join(", ") || "none"}`);
+      await page.evaluate(() => document.activeElement?.blur());
+    }
+    check(ids.length === 63 && badComputed.length === 0, `${theme}: Tab on ${ids.length} fixtures (7 variants x 3 sizes x button, icon-only, link): focus-visible, solid 2px, offset 2px, ${focusRing}, own border unchanged`, badComputed.slice(0, 4));
+    check(badGeometry.length === 0, `${theme}: on screen every ring sits 4px outside the button box on all four sides, 2px thick, with a 2px gap showing the page`, badGeometry.slice(0, 6));
+    check(clickRing.length === 0, `${theme}: a mouse click on each of the ${ids.length} fixtures focuses without :focus-visible and draws no ring`, clickRing.slice(0, 4));
+
+    // Button page: static Focus-visible cells = the real ring.
+    await page.goto(base + PAGE, { waitUntil: "networkidle" });
+    await setTheme();
+    const STATES_TABLE = 'table:has(caption:text-is("Button variants by state"))';
+    const variants = await page.$$eval(`${STATES_TABLE} [data-force-state="focus"]`, (els) => els.map((e) => e.getAttribute("aria-label").split(", ")[1]));
+    const mismatch = [];
+    for (const v of variants) {
+      const forced = page.locator(`${STATES_TABLE} [aria-label="Save, ${v}, focus-visible"]`);
+      const plain = page.locator(`${STATES_TABLE} [aria-label="Save, ${v}, default"]`);
+      await forced.evaluate((e) => e.scrollIntoView({ block: "center" }));
+      await page.mouse.move(0, 0);
+      await page.evaluate(() => document.activeElement?.blur());
+      const still = await computed(forced);
+      const shot = await scan(forced, ring);
+      await tabTo(page, plain);
+      const real = await computed(plain);
+      await tabTo(page, forced);
+      const tabbed = await scan(forced, ring);
+      const key = (c) => [c.style, c.width, c.offset, c.color].join(" ");
+      if (!real.visible || key(still) !== key(real)) mismatch.push(`${v}: static ${key(still)} vs Tab ${key(real)}`);
+      if (still.border !== real.border) mismatch.push(`${v}: static border ${still.border} vs ${real.border}`);
+      if (!shot.png.equals(tabbed.png)) mismatch.push(`${v}: the static cell's pixels change when Tab focuses it`);
+      for (const [side, s] of Object.entries(shot.sides)) if (Math.abs(s.outside - 4) > 0.5 || Math.abs(s.ring - 2) > 0.5 || s.gap < 1.5) mismatch.push(`${v} ${side}: static ring ${s.outside}px out, ${s.ring}px, gap ${s.gap}px`);
+      await page.evaluate(() => document.activeElement?.blur());
+      await forced.click();
+      const clicked = await computed(forced);
+      if (key(clicked) !== key(real)) mismatch.push(`${v}: after a mouse click the static cell shows ${key(clicked)}`);
+    }
+    check(variants.length === 7 && mismatch.length === 0, `${theme}: the ${variants.length} static Focus-visible cells compute and render exactly the Tab-focus ring, also after a click`, mismatch.slice(0, 6));
+    await ctx.close();
+  }
+}
+
+// ---- 5. Console and axe ---------------------------------------------------------------------------
+section("CONSOLE");
+await noConsoleErrors(browser, PAGE);
+await noConsoleErrors(browser, FIXTURES);
+section("AXE");
+await axe(browser, PAGE);
+
+await browser.close();
+done("Button");

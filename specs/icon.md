@@ -1,0 +1,291 @@
+# Icon: rules for agents
+
+Draws one RSSB icon by name. Facts (every name, sizes, props, the Figma set each name comes from) are in [icon.spec.json](icon.spec.json), generated from the code; this file says how to use them. Copy `docs/registry/ui/icon.tsx` and the generated `docs/registry/ui/icon-data.ts` to `components/ui/` unchanged, then:
+
+```tsx
+import { Icon } from "@/components/ui/icon";
+
+export function Example() {
+  return <Icon name="search-normal" />;
+}
+```
+
+## Rules
+
+1. **One component, one name.** Every icon is `<Icon name="…" />` with a name from the `names` list in [icon.spec.json](icon.spec.json). No other icon library (lucide, react-icons, heroicons, iconsax packages), no `.svg` imports, no hand-drawn `<svg>`, no text glyphs (✕, →, ⌕) and never the docs site's own icons.
+2. **Find the name, do not guess it.** Look it up in the spec (`names`, `categories`, `nameAliases`) or on the Icons docs page. Common guesses map to: check → `tick-circle`, x → `close`, settings → `setting-2`, download → `import`, upload → `export`, dropdown caret → `chevron-down`, back → `arrow-left`. If nothing fits, report the gap; never draw an icon.
+3. **A status icon has a status name.** One icon per meaning (`statusNames` in the spec): `status-success` (tick in a circle: paid, approved, done), `status-warning` (triangle: needs attention, due soon), `status-error` (octagon: failed, overdue, rejected), `status-info` (i in a circle: a neutral notice). Never `danger` or `warning`: Iconsax names read backwards (`danger` is the triangle, `warning` the octagon). They are kept only as aliases, and `npm run lint:usage` flags them (`icon-alias`). `tick-circle` and `info-circle` stay for actions and help (a Submit button, a details link).
+4. **Size by context: 16, 20 or 24.** `size` is a number: 20 (default) beside body text, inputs and list rows; 16 beside caption text and in dense rows; 24 for a standalone icon that is the action, empty states and feature lists. Never another number and never a width or height class.
+5. **In a Button, name the icon; never size it.** `leadingIcon="add"` and `trailingIcon="arrow-right"` take a name and the button draws it at 16 (`sm`) or 20 (`md`, `lg`). An `iconOnly` button takes `<Icon name="…" />` as its child, without `size`.
+6. **Colour comes from the text.** The icon draws in currentColor, so beside text it already has the right colour (a `status-error` icon in an error message is `text-error`). To set it apart, put `text-icon-default` (supports text: chevrons, field icons) or `text-icon-strong` (the icon is the action) in `className`. Never a literal colour or a primitive.
+7. **`className` is for layout and an icon colour class only.** Margin, `shrink-0`, flex alignment. Never stroke width, width, height or a transform.
+8. **Decorative by default.** The component hides an icon from screen readers, because the words beside it carry the meaning. Do not add `aria-label` to an icon that repeats its text.
+9. **Meaningful on its own: add `aria-label`.** A status icon with no word beside it gets `aria-label` ("Paid"). Better still, add the word: status is never colour or an icon alone.
+10. **The icon is the whole control: label the control.** `Button iconOnly` with `aria-label`; a link that holds only an icon gets `aria-label` on the link.
+
+## Good examples
+
+### Status beside its word
+
+The icon repeats the word, so it stays decorative and takes the text colour. Overdue is an error (the octagon), not a warning.
+
+```tsx
+import { Icon } from "@/components/ui/icon";
+
+export function PaymentStatus({ paid }: { paid: boolean }) {
+  return (
+    <p className={`flex items-center gap-8 ${paid ? "text-success" : "text-error"}`}>
+      <Icon name={paid ? "status-success" : "status-error"} />
+      {paid ? "Paid" : "Overdue"}
+    </p>
+  );
+}
+```
+
+### A warning that needs attention soon
+
+The triangle is `status-warning`; the word carries the meaning.
+
+```tsx
+import { Icon } from "@/components/ui/icon";
+
+export function DueSoon({ date }: { date: string }) {
+  return (
+    <p className="flex items-center gap-4 text-caption-medium text-warning">
+      <Icon name="status-warning" size={16} />
+      Due {date}
+    </p>
+  );
+}
+```
+
+### Buttons with icons
+
+Names in the slots; the button sizes them. The icon-only button is labelled.
+
+```tsx
+import { Button } from "@/components/ui/button";
+import { Icon } from "@/components/ui/icon";
+
+export function DependantActions({ onAdd, onClose }: { onAdd: () => void; onClose: () => void }) {
+  return (
+    <div className="flex items-center gap-8">
+      <Button variant="tertiary" leadingIcon="add" onClick={onAdd}>
+        Add dependant
+      </Button>
+      <Button trailingIcon="arrow-right" type="submit" form="dependant-form">
+        Continue
+      </Button>
+      <Button iconOnly variant="ghost" aria-label="Close dialog" onClick={onClose}>
+        <Icon name="close" />
+      </Button>
+    </div>
+  );
+}
+```
+
+### Meta line in a dense row
+
+Caption text gets a 16 icon in the supporting icon colour.
+
+```tsx
+import { Icon } from "@/components/ui/icon";
+
+export function DueDate({ date }: { date: string }) {
+  return (
+    <span className="flex items-center gap-4 text-caption-regular text-secondary">
+      <Icon name="calendar" size={16} className="text-icon-default" />
+      Due {date}
+    </span>
+  );
+}
+```
+
+### An icon link and an icon that stands alone
+
+The link carries the name; the stand-alone status icon carries its own.
+
+```tsx
+import Link from "next/link";
+import { Icon } from "@/components/ui/icon";
+
+export function HeaderTools({ unread }: { unread: boolean }) {
+  return (
+    <div className="flex items-center gap-16 text-icon-strong">
+      <Link href="/notifications" aria-label={unread ? "Notifications, new messages" : "Notifications"}>
+        <Icon name="notification" size={24} />
+      </Link>
+      <Icon name="shield-tick" aria-label="Verified member" />
+    </div>
+  );
+}
+```
+
+### Empty state
+
+A 24 icon above the title, decorative because the title says it.
+
+```tsx
+import { Icon } from "@/components/ui/icon";
+
+export function NoStatements() {
+  return (
+    <div className="grid justify-items-center gap-16 rounded-lg bg-subtle p-64 text-center text-secondary">
+      <Icon name="receipt-text" size={24} className="text-icon-default" />
+      <p className="text-primary">No statements yet</p>
+    </div>
+  );
+}
+```
+
+## Bad examples, with the fix
+
+### Icons from another library and the docs site
+
+```tsx bad icon-import
+import { Check } from "lucide-react";
+import { SearchIcon } from "@/components/icons";
+
+export function Toolbar() {
+  return (
+    <div className="flex gap-8">
+      <Check />
+      <SearchIcon />
+    </div>
+  );
+}
+```
+
+Fix: the RSSB Icon with the RSSB names.
+
+```tsx
+import { Icon } from "@/components/ui/icon";
+
+export function Toolbar() {
+  return (
+    <div className="flex gap-8">
+      <Icon name="tick-circle" />
+      <Icon name="search-normal" />
+    </div>
+  );
+}
+```
+
+### Guessed names and sizes
+
+```tsx bad icon-unknown-name icon-size
+import { Icon } from "@/components/ui/icon";
+
+export function Settings() {
+  return <Icon name="settings" size={18} />;
+}
+```
+
+Fix: the name from the spec (`setting-2`) and an allowed size.
+
+```tsx
+import { Icon } from "@/components/ui/icon";
+
+export function Settings() {
+  return <Icon name="setting-2" size={20} />;
+}
+```
+
+### An icon-only link with no name, and a sized icon in a Button
+
+```tsx bad icon-label icon-size
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import { Icon } from "@/components/ui/icon";
+
+export function RowTools() {
+  return (
+    <div className="flex gap-8">
+      <Link href="/claims/new">
+        <Icon name="add" />
+      </Link>
+      <Button iconOnly variant="ghost" size="sm" aria-label="Edit claim">
+        <Icon name="edit" size={24} />
+      </Button>
+    </div>
+  );
+}
+```
+
+Fix: name the link; let the button size its icon.
+
+```tsx
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import { Icon } from "@/components/ui/icon";
+
+export function RowTools() {
+  return (
+    <div className="flex gap-8">
+      <Link href="/claims/new" aria-label="Start a claim">
+        <Icon name="add" />
+      </Link>
+      <Button iconOnly variant="ghost" size="sm" aria-label="Edit claim">
+        <Icon name="edit" />
+      </Button>
+    </div>
+  );
+}
+```
+
+### Iconsax names for a status
+
+```tsx bad icon-alias
+import { Icon } from "@/components/ui/icon";
+
+export function ClaimStatus({ rejected }: { rejected: boolean }) {
+  return (
+    <p className={`flex items-center gap-8 ${rejected ? "text-error" : "text-warning"}`}>
+      <Icon name={rejected ? "danger" : "warning"} />
+      {rejected ? "Rejected" : "Documents missing"}
+    </p>
+  );
+}
+```
+
+Fix: `danger` draws the triangle and `warning` the octagon, so this shows the warning shape for the error and the error shape for the warning. Use the status names.
+
+```tsx
+import { Icon } from "@/components/ui/icon";
+
+export function ClaimStatus({ rejected }: { rejected: boolean }) {
+  return (
+    <p className={`flex items-center gap-8 ${rejected ? "text-error" : "text-warning"}`}>
+      <Icon name={rejected ? "status-error" : "status-warning"} />
+      {rejected ? "Rejected" : "Documents missing"}
+    </p>
+  );
+}
+```
+
+### A hand-drawn icon
+
+```tsx bad raw-svg colour-literal
+export function Paid() {
+  return (
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#15a65e">
+      <path d="M5 12l4 4 10-10" />
+    </svg>
+  );
+}
+```
+
+Fix: an RSSB icon, coloured by its text, with the word beside it.
+
+```tsx
+import { Icon } from "@/components/ui/icon";
+
+export function Paid() {
+  return (
+    <span className="flex items-center gap-4 text-success">
+      <Icon name="status-success" />
+      Paid
+    </span>
+  );
+}
+```

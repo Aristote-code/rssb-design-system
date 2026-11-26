@@ -1,0 +1,458 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import type { Metadata } from "next";
+import type { ReactNode } from "react";
+import { ComponentDocPage, type ComponentExample } from "@/components/docs/ComponentDocPage";
+import { CellText, Chip, DocTable } from "@/components/docs/DocTable";
+import { Code } from "@/components/docs/Typography";
+import { NewPassword } from "./_examples/action-text";
+import { FindMember } from "./_examples/action-icon";
+import { HomeAddress } from "./_examples/address";
+import { BankAccount } from "./_examples/bank-account";
+import { BoxSizes } from "./_examples/box-sizes";
+import { BoxSlots } from "./_examples/box-slots";
+import { MemberId as BuiltMemberId } from "./_examples/build-control";
+import { ContactDetails } from "./_examples/contact-details";
+import { DateOfBirthStep } from "./_examples/date-of-birth";
+import { MobileMoneyNumber } from "./_examples/disabled";
+import { EmployerDetails } from "./_examples/employer-details";
+import { PhoneNumber } from "./_examples/with-error";
+import { RegistrationWithErrorSummary } from "./_examples/error-summary";
+import { EmployerContact } from "./_examples/fieldset-disabled";
+import { NextOfKin } from "./_examples/fieldset-hint-error";
+import { DateOfBirth as DateOfBirthLegend } from "./_examples/fieldset-legend";
+import { DateOfBirth as HeroDateOfBirth } from "./_examples/hero";
+import { SearchMembers } from "./_examples/hidden-label";
+import { MemberId } from "./_examples/hint";
+import { NationalId as NationalIdWithError } from "./_examples/hint-and-error";
+import { FullName } from "./_examples/label-only";
+import { YourEmployer } from "./_examples/legend-heading";
+import { EmployeeContribution } from "./_examples/long-labels";
+import { MemberRegistration } from "./_examples/member-registration";
+import { Email } from "./_examples/optional";
+import { MemberId as ReadOnlyMemberId } from "./_examples/read-only";
+import { NationalId } from "./_examples/required";
+import { SignUpInThreeLanguages } from "./_examples/translated";
+
+export const metadata: Metadata = { title: "Field" };
+
+/* Every example is its own file in _examples: the preview renders it and the Code tab prints that
+   same file, with the registry imports written as a product imports them (@/components/ui/...). */
+const EXAMPLES = path.join(process.cwd(), "app", "components", "field", "_examples");
+function source(...files: string[]) {
+  return files
+    .map((file) => {
+      const code = readFileSync(path.join(EXAMPLES, `${file}.tsx`), "utf8")
+        .replace(/@\/registry\/ui\//g, "@/components/ui/")
+        .trimEnd();
+      return files.length > 1 ? `// ${file}.tsx\n${code}` : code;
+    })
+    .join("\n\n");
+}
+
+const usageCode = `import { Fieldset } from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
+
+export function BankDetails({ errors }: { errors: { account?: string } }) {
+  return (
+    <Fieldset legend="Bank account for your pension" hint="The account must be in your name" required error={errors.account}>
+      <div className="grid gap-24 sm:grid-cols-2">
+        <Input label="Bank name" name="bankName" autoComplete="off" />
+        <Input label="Account number" name="accountNumber" inputMode="numeric" spellCheck={false} autoComplete="off" />
+      </div>
+    </Fieldset>
+  );
+}`;
+
+/* Preview frames: half the column for one field or a short form, the full column for wide groups. */
+const half = (id: string, node: ReactNode) => (
+  <div className="grid w-full sm:grid-cols-2" data-example={id}>
+    <div className="min-w-0">{node}</div>
+  </div>
+);
+const full = (id: string, node: ReactNode) => (
+  <div className="w-full" data-example={id}>
+    {node}
+  </div>
+);
+
+/* The exports of field.tsx: one row each. */
+const PARTS: { name: string; kind: string; what: string }[] = [
+  {
+    name: "Fieldset",
+    kind: "component",
+    what: "A group of controls under one question: legend, hint, error (aria-describedby on the fieldset, error first), then the controls. Props: legend, hint, error, required, hideNecessity, necessityFor, disabled, plus fieldset attributes. necessityFor \"controls\" (default): every control inside carries required, so the legend's \"(required)\" is hidden from screen readers; \"group\": no control can carry it (a group of checkboxes), so the legend's \"(required)\" is read.",
+  },
+  {
+    name: "FieldsetReset",
+    kind: "component",
+    what: "Ends the Fieldset around it, for a follow-up question inside a group's option (Radio reveal): the field inside shows its own \"(required)\" or \"(optional)\" and its own error, and does not turn red with the group's error. disabled (and a disabled group) still carries through.",
+  },
+  { name: "Field", kind: "component", what: "Label, hint and error around one control, ids wired. Props in the table above. For building RSSB controls." },
+  {
+    name: "useFieldControl()",
+    kind: "hook",
+    what: "Inside a Field: { id, labelId, describedBy, invalid, required, disabled, readOnly }. Null outside a Field.",
+  },
+  {
+    name: "useFieldset()",
+    kind: "hook",
+    what: "Inside a Fieldset: { invalid, disabled, grouped }. Group controls (checkboxes, radios) draw border-error and disabled from it. Null outside a Fieldset and under a FieldsetReset.",
+  },
+  {
+    name: "FieldLabel",
+    kind: "component",
+    what: 'A label in caption-medium text-secondary with "(required)" or "(optional)": required, hideNecessity, visuallyHidden, plus label attributes.',
+  },
+  { name: "FieldHint", kind: "component", what: "The hint paragraph, caption-medium text-muted. Give it the id the control's aria-describedby names." },
+  { name: "FieldError", kind: "component", what: 'The error paragraph: status-error icon, hidden "Error:" prefix, message in text-error. Not a live region.' },
+  {
+    name: "FieldBox",
+    kind: "component",
+    what: "The field box: size (sm 36, md 40, lg 48), invalid, disabled, readOnly, start, end, action; the control is its direct child with fieldControlClasses().",
+  },
+  { name: "fieldBoxClasses(state)", kind: "function", what: "The box classes by size and state, for a control that draws the box on its own element." },
+  {
+    name: "fieldControlClasses()",
+    kind: "function",
+    what: "Classes for the native control inside a FieldBox: fills the box, value and placeholder colours, the peer the focus layer follows.",
+  },
+  {
+    name: "FieldAction",
+    kind: "component",
+    what: "The field's one action, as tall as the box inside its border: text (link colour) or icon (icon-strong, needs aria-label); size, icon, plus button attributes.",
+  },
+  {
+    name: "FieldTextProvider",
+    kind: "component",
+    what: "Sets the words of every form control: required, optional, errorPrefix, show, hide, showPassword, hidePassword, passwordShown, passwordHidden; or (CheckboxGroup); clearSearch (SearchField); errorSummaryTitle (ErrorSummary); charactersRemaining(n), charactersTooMany(n) (Textarea); verifying, resendWait, resendInOneMinute, resendInThirtySeconds, resendReady, resendAction, resendSent (OtpInput). Unset words stay English (defaultFieldText). The count words are functions: set them from a client component.",
+  },
+  { name: "useFieldText()", kind: "hook", what: "The words in effect here (FieldTextProvider, else English), for a control that shows or announces them." },
+  { name: "ControlSize", kind: "type", what: '"sm" | "md" | "lg": the control heights 36 / 40 / 48, the Button heights.' },
+];
+
+function Parts() {
+  return (
+    <DocTable
+      caption="Exports of field.tsx"
+      columns={[
+        { label: "Part", width: "24%" },
+        { label: "Kind", width: "14%" },
+        { label: "What it does", width: "62%" },
+      ]}
+      rows={PARTS.map((p) => ({
+        key: p.name,
+        cells: [<Chip key="n">{p.name}</Chip>, <CellText key="k">{p.kind}</CellText>, <CellText key="w">{p.what}</CellText>],
+      }))}
+    />
+  );
+}
+
+export default function FieldPage() {
+  const examples: ComponentExample[] = [
+    /* ---- One field ---- */
+    {
+      id: "label-only",
+      title: "Label only",
+      notes: [
+        'The smallest field: a label and the box, 8 apart. The label is the question as a noun phrase in sentence case, above the box and always visible: no colon, no "Enter", and never a placeholder in its place. The label always ends with "(required)" or "(optional)".',
+      ],
+      code: source("label-only"),
+      render: half("label-only", <FullName />),
+    },
+    {
+      id: "required",
+      title: "Required",
+      notes: [
+        'required writes "(required)" after the label, in words and in text-muted, and sets required and aria-required on the control. No asterisk, no red dot: a word translates and needs no legend.',
+      ],
+      a11y: '"(required)" is hidden from screen readers, because required and aria-required already announce it: the field is read as "National ID number, required", not "required" twice.',
+      code: source("required"),
+      render: half("required", <NationalId />),
+    },
+    {
+      id: "optional",
+      title: "Optional",
+      notes: [
+        'Leave required off and the label says "(optional)". Ask only for what the service needs, so optional fields stay rare and everyone sees which ones they can skip.',
+      ],
+      a11y: '"(optional)" has no attribute to carry it, so it is read as part of the label: "Email address (optional)".',
+      code: source("optional"),
+      render: half("optional", <Email />),
+    },
+    {
+      id: "with-hint",
+      title: "With a hint",
+      notes: [
+        "One sentence under the label, 4 below it: the format, or where to find the answer. Prefer a hint to a placeholder, which disappears as soon as someone types.",
+      ],
+      code: source("hint"),
+      render: half("with-hint", <MemberId />),
+    },
+    {
+      id: "with-error",
+      title: "With an error",
+      notes: [
+        "The error sits under the label and above the box, where the on-screen keyboard cannot hide it: the status-error icon, the message in text-error, and a red edge on the box. What the person typed stays in the box.",
+        'Say what went wrong and how to fix it, in the words of the label. Never "Invalid", "This field is required", "Please" or "Sorry".',
+      ],
+      a11y: 'The control gets aria-invalid, and aria-describedby names the error. A visually hidden "Error:" leads the message, so it is read as "Error: Enter a phone number, like 0788 123 456 or +250 788 123 456" when the field gets focus.',
+      code: source("with-error"),
+      render: half("with-error", <PhoneNumber />),
+    },
+    {
+      id: "hint-and-error",
+      title: "Hint and error",
+      notes: [
+        "Both messages in the fixed order: label, hint 4 below it, error 4 below the hint, then the box 8 below the error. The hint stays while the error shows: it still says what to type.",
+      ],
+      a11y: 'aria-describedby lists the error id, then the hint id, so the error is read first: "Error: Enter all 16 digits of your national ID. The 16 digits on your national ID."',
+      code: source("hint-and-error"),
+      render: half("hint-and-error", <NationalIdWithError />),
+    },
+    {
+      id: "read-only",
+      title: "Read-only",
+      notes: [
+        'Shown and sent with the form but not editable: no fill, a light edge, the value at full contrast, still focusable. A read-only value is not an answer the person gives, so the label shows neither "(required)" nor "(optional)". Say in the hint how to change it.',
+      ],
+      code: source("read-only"),
+      render: half("read-only", <ReadOnlyMemberId />),
+    },
+    {
+      id: "disabled",
+      title: "Disabled",
+      notes: [
+        "Only for a field that does not apply yet, with the reason in the hint. The label and hint keep their colours, so people can still read what the field is; the box turns bg-subtle and the control cannot be focused or sent. Often it is better to show the field only when it applies.",
+      ],
+      code: source("disabled"),
+      render: half("disabled", <MobileMoneyNumber />),
+    },
+
+    /* ---- Fieldset ---- */
+    {
+      id: "fieldset-legend",
+      title: "Fieldset with a legend",
+      notes: [
+        'Several controls that answer one question sit in a Fieldset. The legend asks the question and carries "(required)" or "(optional)" once; the inputs inside show neither word. The controls start 8 under the legend; your own grid lays them out side by side.',
+      ],
+      a11y: 'A native fieldset and legend: a screen reader reads "Date of birth, group" on entering it, then each short label (Day, Month, Year).',
+      code: source("fieldset-legend"),
+      render: half("fieldset-legend", <DateOfBirthLegend />),
+    },
+    {
+      id: "fieldset-hint-error",
+      title: "Fieldset with a hint and an error",
+      notes: [
+        "The group's hint sits 4 under the legend and its one error 4 under the hint, above the controls. Every input inside draws the red edge unless it sets invalid to false: mark only the part that is wrong (here the phone number).",
+      ],
+      a11y: "aria-describedby on the fieldset lists the error, then the hint, read when focus enters the group. The input in error gets aria-invalid; its own label stays short.",
+      code: source("fieldset-hint-error"),
+      render: full("fieldset-hint-error", <NextOfKin />),
+    },
+    {
+      id: "fieldset-disabled",
+      title: "Disabled fieldset",
+      notes: [
+        'disabled on the Fieldset disables every control inside it (the native fieldset does) and draws them disabled. A group that is not the person\'s to change shows no "(required)" or "(optional)" either: say why in the hint.',
+      ],
+      code: source("fieldset-disabled"),
+      render: full("fieldset-disabled", <EmployerContact />),
+    },
+    {
+      id: "legend-as-heading",
+      title: "Legend as a heading",
+      notes: [
+        "Pass a heading element as the legend when the question heads its own part of the page: an h2 for one question in a longer form, as here, or the page's h1 when the page asks this one question. Its own classes set its size; the fieldset keeps its name, and \"(required)\" follows the heading in the caption style.",
+      ],
+      code: source("legend-heading"),
+      render: full("legend-as-heading", <YourEmployer />),
+    },
+
+    /* ---- Words ---- */
+    {
+      id: "translated",
+      title: "Words in Kinyarwanda and French",
+      notes: [
+        'Pick a language: "(required)", "(optional)", the hidden "Error:" and the password\'s Show / Hide come from FieldTextProvider; the labels, hints and errors are the form\'s own strings. Both come from the product\'s translation files. Put one provider around the app or the form per language, and set lang on the content.',
+      ],
+      code: source("translated"),
+      render: half("translated", <SignUpInThreeLanguages />),
+    },
+    {
+      id: "long-labels",
+      title: "Long labels on a phone",
+      notes: [
+        "French and Kinyarwanda labels run up to half again as long as English. Drawn here 400 wide, about a phone's width: labels, hints and errors wrap, the necessity word wraps with the label as a separate word, and the box keeps its height. Never fix the width of text or truncate a label.",
+      ],
+      code: source("long-labels"),
+      render: (
+        <div className="w-full max-w-measure-narrow" data-example="long-labels">
+          <EmployeeContribution />
+        </div>
+      ),
+    },
+
+    /* ---- RSSB forms ---- */
+    {
+      id: "member-registration",
+      title: "Member registration",
+      notes: [
+        "Three Inputs, one question each. The national ID and phone number are required; email is optional and says so. IDs are text fields with a numeric keyboard, never type number; the phone field takes any format and the service normalises it.",
+      ],
+      code: source("member-registration"),
+      render: half("member-registration", <MemberRegistration />),
+    },
+    {
+      id: "employer-details",
+      title: "Employer details",
+      notes: [
+        "An employer's TIN, name and sector. The hints say where each answer is written (the RDB certificate) and give an example for the free-text sector. The TIN has one digit missing: the error says the format, and the value stays in the box.",
+      ],
+      code: source("employer-details"),
+      render: half("employer-details", <EmployerDetails />),
+    },
+    {
+      id: "bank-account",
+      title: "Bank account",
+      notes: [
+        "A bank account is one question in two parts: a Fieldset whose legend says what the account is for, a hint with the one condition, and two Inputs side by side from the sm breakpoint.",
+      ],
+      code: source("bank-account"),
+      render: full("bank-account", <BankAccount />),
+    },
+    {
+      id: "date-of-birth",
+      title: "Date of birth, checked on submit",
+      notes: [
+        'Press Continue: the year is missing, so the group shows one error, "Date of birth must include a year", only the year turns red and focus moves to it. Try a 31 in the month: the whole date is marked, "Date of birth must be a real date". Fill all three to save.',
+      ],
+      a11y: "The error is not a live region: it is read with the fieldset when focus lands on the year. The status line under the button announces the save.",
+      code: source("date-of-birth"),
+      render: half("date-of-birth", <DateOfBirthStep />),
+    },
+    {
+      id: "address",
+      title: "Address",
+      notes: [
+        "Province, district and sector in one Fieldset, three across from the sm breakpoint and stacked on a phone. The autocomplete values (address-level1 to 3) let the browser fill them in.",
+      ],
+      code: source("address"),
+      render: full("address", <HomeAddress />),
+    },
+    {
+      id: "contact-details",
+      title: "Contact details with a read-only member ID",
+      notes: [
+        "A profile form mixes the three kinds of field: the member ID is shown read-only with no necessity word, the phone number is required and filled in, the email is optional.",
+      ],
+      code: source("contact-details"),
+      render: half("contact-details", <ContactDetails />),
+    },
+    {
+      id: "error-summary",
+      title: "Error summary after submit",
+      notes: [
+        "The form as it looks after a first Register with mistakes. More than three fields, so the errors are also listed at the top: each link moves focus to its field. Every field keeps its own error, and the bank account's one error sits on its Fieldset with only the empty account number in red.",
+        "Fix a field and its error clears as you type. Press Register again: the summary updates and takes focus; with no errors left, the status line says so.",
+      ],
+      a11y: 'On submit, focus moves to the summary, so a screen reader reads "There is a problem" and the list. Each link focuses its control, which then reads its label and error.',
+      code: source("error-summary"),
+      render: half("error-summary", <RegistrationWithErrorSummary />),
+    },
+
+    /* ---- Building RSSB controls ---- */
+    {
+      id: "use-field-control",
+      title: "Building a control with useFieldControl",
+      notes: [
+        "For design-system builders only (Textarea, Select, SearchField, OtpInput). Field draws the label, hint and error; the control inside reads useFieldControl() and puts the id, aria-describedby, aria-invalid, required, disabled and read-only state on its native element, inside a FieldBox with fieldControlClasses(). This is Input, shortened; the five examples after it use this TextControl.",
+        "Product code never does this: it uses Input and the other RSSB controls. A raw element wrapped in Field or FieldBox to stand in for a missing control is a gap to report, not a fix.",
+      ],
+      code: source("text-control", "build-control"),
+      render: half("use-field-control", <BuiltMemberId />),
+    },
+    {
+      id: "hidden-label",
+      title: "Hidden label",
+      notes: [
+        "hideLabel keeps the label for screen readers only and adds no space above the box. It exists for SearchField and OtpInput, whose purpose the magnifier, the placeholder or the cells already show; they also hide the necessity word. Never on Input: its label is always visible.",
+      ],
+      code: source("hidden-label"),
+      render: half("hidden-label", <SearchMembers />),
+    },
+    {
+      id: "field-box-slots",
+      title: "FieldBox start and end",
+      notes: [
+        'start holds an icon or a leading text before the value, end a trailing text after it, 8 from the value. Both are decorative and aria-hidden, so the label carries the unit ("Monthly salary in RWF"). Input fills them from leadingIcon, leadingText and trailingText.',
+      ],
+      code: source("box-slots"),
+      render: half("field-box-slots", <BoxSlots />),
+    },
+    {
+      id: "field-box-sizes",
+      title: "FieldBox sizes",
+      notes: [
+        "size sets the box height: sm 36, md 40 (default) and lg 48, the Button heights, so a field and a button in one row line up. sm takes 14px text, which makes iOS zoom in on focus.",
+      ],
+      code: source("box-sizes"),
+      render: half("field-box-sizes", <BoxSizes />),
+    },
+    {
+      id: "field-action-text",
+      title: "FieldAction: Show and Hide",
+      notes: [
+        'A text action in text-link, inside the box at its end, as tall as the box inside its border. The visible word says what a press does ("Show", then "Hide"); the words come from FieldTextProvider. This is how Input draws its password toggle: product code writes type password on Input.',
+      ],
+      a11y: 'The button\'s name is the whole action ("Show password", then "Hide password"), with no aria-pressed; a polite status says "Your password is shown" or "hidden" after each press.',
+      code: source("action-text"),
+      render: half("field-action-text", <NewPassword />),
+    },
+    {
+      id: "field-action-icon",
+      title: "FieldAction: icon",
+      notes: [
+        "An icon action (icon-strong, 16 at sm and 20 at md and lg) in a square as tall as the box. It is SearchField's Clear: shown only while there is a value, it empties the box and puts focus back in it. A field owns at most one action; any other action is a Button beside the field.",
+      ],
+      a11y: 'An icon action has no visible text, so it needs an aria-label that names the action: "Clear search".',
+      code: source("action-icon"),
+      render: half("field-action-icon", <FindMember />),
+    },
+  ];
+
+  return (
+    <ComponentDocPage
+      id="field"
+      hero={{
+        code: source("hero"),
+        render: half("hero", <HeroDateOfBirth />),
+      }}
+      usage={{
+        path: "/app/pension/bank-details.tsx",
+        code: usageCode,
+        intro: (
+          <>
+            field.tsx holds the parts every RSSB form control shares: the label with &quot;(required)&quot; or &quot;(optional)&quot;, the hint, the error, the
+            field box and the field&apos;s own action. In product code you use one part directly: <Code>Fieldset</Code>, to group the controls that answer one
+            question.
+          </>
+        ),
+        guidance: [
+          "Copy field.tsx beside input.tsx (and the other form controls): they import it.",
+          "A Fieldset's legend is the question, in sentence case; end it with a question mark when it is one.",
+          "Put the group's error on the Fieldset, not on every input; set invalid to false on the inputs that are fine.",
+          "One Fieldset per question. Do not nest them, and do not use one just to draw a box around a form.",
+          "Never wrap a raw input, select or textarea in Field or FieldBox in product code: use the RSSB control, or report the gap.",
+          "Use a Fieldset when several controls answer one question: a date in three parts, an address, a bank account, a group of checkboxes or radios. A single Input has its own label and needs none.",
+          'The legend says "(required)" once for the whole question; the controls inside do not repeat it.',
+          '"(required)" is hidden from screen readers because required and aria-required already announce it; "(optional)" is read as part of the label.',
+          "Errors are not live regions: an error is read with its field when the field gets focus, and on submit the form moves focus to the error summary (more than three fields) or the first field in error.",
+          "A third-party control, such as a date picker, is never wrapped in Field in product code: report the missing control.",
+        ],
+      }}
+      examples={examples}
+      api={<Parts />}
+    />
+  );
+}

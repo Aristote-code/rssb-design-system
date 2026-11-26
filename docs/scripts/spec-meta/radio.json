@@ -1,0 +1,155 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/radio.spec.json. Only judgement lives here; props, values, defaults, tokens and sizes are read from registry/ui/radio.tsx and tokens/tokens.json. The spec's top-level props describe RadioGroup (name and propsType below), which holds the question, the value, the size and the orientation; Radio, one option, is generated into the spec's \"parts\" from its props type, and lint:usage checks both. The colour tokens per part and state are the `colours` table in the source (checked by npm run check:contrast); they are also written out in the states below. Set status to \"approved\" when the component is reviewed.",
+  "name": "RadioGroup",
+  "title": "Radio",
+  "propsType": "RadioGroupProps",
+  "status": "draft",
+  "summary": "One question with two to seven answers that exclude each other, all visible at once, such as how to receive a pension. RadioGroup asks the question; each Radio is one answer.",
+  "group": "forms",
+  "page": "/components/radio",
+  "keywords": [
+    "radio",
+    "radio button",
+    "radio group",
+    "option button",
+    "single choice",
+    "choose one",
+    "yes no",
+    "options"
+  ],
+  "element": "fieldset",
+  "importPath": "@/components/ui/radio",
+  "dependencies": [
+    "@/lib/cn (docs/lib/cn.ts)",
+    "field.tsx beside it (docs/registry/ui/field.tsx: Fieldset), which imports icon.tsx and icon-data.ts",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)"
+  ],
+  "replacesElements": [
+    "input[type=radio]"
+  ],
+  "sizes": {
+    "sm": {
+      "use": "Circle 16 (selection-sm-size), dot 6, label caption-medium, 8 from the circle. Dense desktop tools used with a pointer, such as filters in an employer or officer screen. The row is still at least 40 tall."
+    },
+    "md": {
+      "use": "Circle 20 (selection-md-size), dot 10, label content-accent, 12 from the circle. The default: every form, page and dialog, and every touch screen."
+    }
+  },
+  "states": {
+    "default": {
+      "trigger": "At rest, not chosen.",
+      "behaviour": "Empty circle: bg-surface fill with a border-strong edge. Label text-primary, description text-secondary."
+    },
+    "checked": {
+      "trigger": "The option is the group's value (chosen by click, label click, arrow keys or Space, or by value / defaultValue).",
+      "behaviour": "Solid circle: bg-primary fill with a text-on-primary centre dot (6 at sm, 10 at md) and a border-selection-on edge, shared with the checkbox and the switch: transparent in light, so the fill shows edge to edge with no rim (also on hover), and a lighter primary in dark, where bg-primary alone is under 3:1. Fill and dot show the state, not colour alone."
+    },
+    "hover": {
+      "trigger": "Pointer over the row (circle, label or description).",
+      "behaviour": "Not chosen: the edge turns border-primary, no fill change. Chosen: the fill turns bg-primary-hover, edge unchanged. None while disabled, and none on the empty circles of a group in error."
+    },
+    "focus-visible": {
+      "trigger": "Keyboard focus (Tab into the group, or arrow keys inside it).",
+      "behaviour": "Keeps the state's colours and adds a focus-ring-width outline in border-focus, focus-ring-offset from the circle. Never remove it."
+    },
+    "error": {
+      "trigger": "error on the RadioGroup.",
+      "behaviour": "The message sits under the legend and hint, above the options, with the status-error icon. Every empty circle draws a border-error edge (also on hover); a chosen circle keeps its look. Every radio gets aria-invalid."
+    },
+    "disabled": {
+      "trigger": "disabled on a Radio (one option) or on the RadioGroup (every option).",
+      "behaviour": "Not chosen: bg-subtle fill, border-strong-disabled edge. Chosen: bg-primary-disabled fill, border-selection-on-disabled edge (transparent in light, disabled-grey in dark), text-on-primary-disabled dot. Label and description text-neutral-disabled. Skipped by Tab and arrow keys, ignores presses, not-allowed pointer, no hover."
+    }
+  },
+  "slots": {
+    "legend": "The question, in sentence case, with a question mark when it is one: \"How do you want to receive your pension?\". Carries \"(required)\" or \"(optional)\"; the options never do. Pass a heading element when the question is the page heading.",
+    "hint": "One sentence under the legend that helps answer: \"You can change this later in your profile\". Linked to the group with aria-describedby.",
+    "error": "What to do, in the words of the question: \"Select how you want to receive your pension\", \"Select yes if you have dependants\". Never \"Invalid\" or \"This field is required\"."
+  },
+  "inheritedProps": {
+    "id": {
+      "description": "Id of the fieldset. Generated when left out; the hint and error ids are derived from it."
+    },
+    "aria-describedby": {
+      "description": "More text about the whole question; added after the error and hint ids."
+    },
+    "className": {
+      "description": "Layout of the group only (margin, width, grid placement). Never colour, size, padding or radius."
+    },
+    "ref": {
+      "type": "Ref<HTMLFieldSetElement>",
+      "description": "Forwarded to the fieldset."
+    }
+  },
+  "accessibility": [
+    "Native radios with one shared name inside a fieldset with role=\"radiogroup\", named by its legend (WAI-ARIA APG Radio Group). The browser gives the keyboard: Tab enters the group on the chosen option (the first when none is chosen) and leaves it in one stop; arrow keys move to and choose the next or previous option, wrapping and skipping disabled ones; Space chooses the focused option when none is chosen.",
+    "Each radio is named by its label (aria-labelledby) and described by its description (aria-describedby). The group's hint and error are linked to the fieldset (aria-describedby, error first) and read when focus enters the group.",
+    "The whole row is a <label> for its radio: circle, label and description are one target, at least 40 tall (control-md-height), so a press on the words chooses the option.",
+    "The chosen state shows as a filled circle with a white dot, not colour alone. The empty circle edge (border-strong), the chosen fill (light) and its edge (dark) are at least 3:1 against the surfaces; the dot at least 4.5:1 on the fill.",
+    "Focus shows a focus-ring-width outline in border-focus, focus-ring-offset from the circle. Never remove it.",
+    "required sets the native required on the radios, so screen readers say \"required\"; \"(required)\" on the legend is hidden from them so it is not read twice. \"(optional)\" is read with the legend.",
+    "In error, every radio gets aria-invalid, the empty circles draw border-error, and the message (with a hidden \"Error:\" prefix) is read when focus enters the group. The error is not a live region: on submit, move focus to the first radio, or to the error summary in forms of more than three fields.",
+    "Nothing is chosen for the person in a question: an unanswered question must stay visibly unanswered. Offer \"I do not know\" when it is a valid answer.",
+    "A follow-up field (reveal) sits directly under its option, so it is reached next with Tab; focus stays on the radio when it appears. While its option is not chosen it is hidden and disabled: nothing in it is focusable or sent. It is its own question (FieldsetReset): its field shows its own \"(required)\" or \"(optional)\" and its own error, and does not turn red with the group's error.",
+    "Under forced colours (Windows contrast themes) the system radio is drawn, so the chosen state never depends on a background colour.",
+    "Disabled options are skipped by the keyboard, so they cannot explain themselves: say why in the description or the group hint.",
+    "Labels come from the translation files (Kinyarwanda, English, French) and wrap; the circle stays on the first line. Set lang on a label in another language."
+  ],
+  "related": [
+    {
+      "id": "checkbox",
+      "relation": "Several answers may be chosen, or one on/off answer such as consent: checkboxes."
+    },
+    {
+      "id": "select",
+      "relation": "Eight or more scannable options (districts, banks): a Select. Two to seven options that people compare: radios."
+    },
+    {
+      "id": "switch",
+      "relation": "A setting that applies at once, with no Save or Submit: a Switch."
+    },
+    {
+      "id": "field",
+      "relation": "RadioGroup is a Fieldset: the same legend, hint, error and \"(required)\" / \"(optional)\" words, order and spacing."
+    },
+    {
+      "id": "button",
+      "relation": "Yes and No that answer a question are radios, not two buttons: buttons act, radios answer."
+    }
+  ],
+  "propAliases": {
+    "label": "legend (on RadioGroup); label stays the option text on Radio",
+    "question": "legend",
+    "helperText": "hint",
+    "description": "hint (on RadioGroup); description is the option's supporting line on Radio",
+    "errorMessage": "error",
+    "isRequired": "required",
+    "isDisabled": "disabled",
+    "selectedValue": "value",
+    "checkedValue": "value",
+    "onChange": "onValueChange (receives the chosen value)",
+    "onSelect": "onValueChange",
+    "direction": "orientation",
+    "layout": "orientation",
+    "inline": "orientation=\"horizontal\" (exactly two short options only)",
+    "options": "nothing: write one Radio child per option",
+    "items": "nothing: write one Radio child per option",
+    "variant": "nothing: the radio has one look",
+    "color": "nothing: the colours come from the state"
+  },
+  "valueAliases": {
+    "size": {
+      "small": "sm",
+      "medium": "md",
+      "default": "md",
+      "lg": "md (the radio has sm and md; the row is already at least 40 tall)",
+      "large": "md"
+    },
+    "orientation": {
+      "row": "horizontal",
+      "column": "vertical",
+      "inline": "horizontal",
+      "stacked": "vertical"
+    }
+  }
+}

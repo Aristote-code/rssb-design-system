@@ -1,0 +1,21 @@
+# dependencies and builds
+node_modules/
+.next/
+.next-*/
+docs/.next*/
+.netlify/
+*.tsbuildinfo
+.DS_Store
+*.log
+
+# captured third-party reference pages (fonts, images): local only
+reference/
+
+# review screenshots are large; keep the notes (DIFF.md, benchmark.md), not the images
+docs/_review/**/*.png
+docs/_review/**/*.jpg
+docs/_review/**/*.webp
+
+# local env files
+.env
+.env.*

@@ -1,0 +1,1380 @@
+{
+  "name": "DropdownMenuItem",
+  "title": "Dropdown menu",
+  "id": "dropdown-menu",
+  "status": "approved",
+  "summary": "A short list of actions that opens from an RSSB Button: the actions of a table row, the account menu under a person's name, a More actions button. Built on the WAI-ARIA menu button pattern. Not a value picker in a form (Select) and not app navigation (SideNav).",
+  "group": "overlay",
+  "page": "/components/dropdown-menu",
+  "generated": {
+    "by": "docs/scripts/build-specs.mjs",
+    "from": [
+      "docs/registry/ui/dropdown-menu.tsx",
+      "tokens/tokens.json",
+      "docs/scripts/spec-meta/dropdown-menu.json",
+      "docs/node_modules/@types/react/index.d.ts"
+    ],
+    "regenerate": "cd docs && npm run specs",
+    "note": "Generated file. Do not edit by hand; change the sources and regenerate."
+  },
+  "themes": {
+    "light": "Values from the RSSB Figma file (exceptions in tokens/PROPOSALS.md).",
+    "dark": "PROPOSAL, not yet in Figma (tokens/PROPOSALS.md section 1). Use the semantic tokens; never hard-code a dark value."
+  },
+  "import": {
+    "statement": "import { DropdownMenuItem } from \"@/components/ui/dropdown-menu\";",
+    "path": "@/components/ui/dropdown-menu",
+    "registry": "docs/registry/ui/dropdown-menu.tsx",
+    "howToInstall": "Copy docs/registry/ui/dropdown-menu.tsx to components/ui/dropdown-menu.tsx unchanged.",
+    "dependencies": [
+      "@radix-ui/react-dropdown-menu",
+      "@radix-ui/react-slot",
+      "@/lib/cn (docs/lib/cn.ts)",
+      "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)",
+      "RSSB Icon: icon.tsx and icon-data.ts (docs/registry/ui/), beside dropdown-menu.tsx",
+      "RSSB Button (docs/registry/ui/button.tsx) as the trigger",
+      "Exports: DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuCheckboxItem, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuGroup, DropdownMenuLabel, DropdownMenuSeparator"
+    ]
+  },
+  "element": "div",
+  "replacesElements": [],
+  "extends": [
+    "Omit<React.HTMLAttributes<HTMLDivElement>, \"onSelect\">"
+  ],
+  "props": [
+    {
+      "name": "variant",
+      "type": "\"default\" | \"destructive\"",
+      "values": [
+        "default",
+        "destructive"
+      ],
+      "default": "default",
+      "required": false,
+      "source": "own",
+      "description": "\"default\" for every action. \"destructive\" (red) only for an action that deletes or removes data: one per menu, last, after a DropdownMenuSeparator, naming the thing (\"Delete claim\"), and it opens a confirmation. Never Sign out, Cancel or Close."
+    },
+    {
+      "name": "leadingIcon",
+      "type": "IconName",
+      "valuesFrom": "icon.spec.json#/names",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "RSSB icon name drawn before the label at 20 (icon-20). Decorative. Give every item in the menu an icon, or none."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "A second line under the label (caption-regular), read after the label. Not on asChild (link) items."
+    },
+    {
+      "name": "trailingText",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "Short text at the end of the row: a file type (\"PDF\") or a keyboard shortcut (then also set aria-keyshortcuts). Part of the item's name."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": false,
+      "required": false,
+      "source": "own",
+      "description": "Skipped by the arrow keys, announced as unavailable, cannot be chosen. Say why elsewhere, or leave the item out."
+    },
+    {
+      "name": "onSelect",
+      "type": "(event: Event) => void",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "Runs when the item is chosen (click, Enter or Space); the menu then closes and focus returns to the trigger. Call event.preventDefault() to keep the menu open. Use onSelect, not onClick."
+    },
+    {
+      "name": "textValue",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "The text type-ahead matches when the label is not plain text. Defaults to the label."
+    },
+    {
+      "name": "asChild",
+      "type": "boolean",
+      "default": false,
+      "required": false,
+      "source": "own",
+      "description": "Renders the single child (a link: <a> or next/link) as the item, for an item that goes to another page (\"View claim\"). Keep it to a label."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "default": null,
+      "required": true,
+      "source": "inherited",
+      "description": "The label. With asChild, a single link element whose text is the label."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "source": "inherited",
+      "description": "Layout only. Never colour, height, padding, radius or font: the item sets them."
+    },
+    {
+      "name": "lang",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "source": "inherited",
+      "description": "Language of the label when it differs from the page, such as the language names in a language menu (rw, en, fr)."
+    },
+    {
+      "name": "aria-keyshortcuts",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "source": "inherited",
+      "description": "The real keyboard shortcut of an item whose trailingText shows one."
+    }
+  ],
+  "parts": [
+    {
+      "name": "DropdownMenu",
+      "description": "The menu root: holds the open state. One DropdownMenuTrigger and one DropdownMenuContent inside.",
+      "propsType": "DropdownMenuProps",
+      "extends": [],
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "default": null,
+          "required": true,
+          "source": "own",
+          "description": "DropdownMenuTrigger, then DropdownMenuContent."
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "default": null,
+          "required": false,
+          "source": "own",
+          "description": "Controlled open state. Leave out to let the menu manage it."
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "default": false,
+          "required": false,
+          "source": "own",
+          "description": "Open on first render (uncontrolled)."
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "default": null,
+          "required": false,
+          "source": "own",
+          "description": "Called with true when the menu opens and false when it closes."
+        },
+        {
+          "name": "modal",
+          "type": "boolean",
+          "default": true,
+          "required": false,
+          "source": "own",
+          "description": "true (default): while open, the rest of the page is inert to the pointer and hidden from screen readers."
+        }
+      ],
+      "htmlAttributes": null
+    },
+    {
+      "name": "DropdownMenuTrigger",
+      "description": "Wraps the RSSB Button that opens the menu and gives it aria-haspopup, aria-expanded and aria-controls.",
+      "propsType": "DropdownMenuTriggerProps",
+      "extends": [],
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactElement",
+          "default": null,
+          "required": true,
+          "source": "own",
+          "description": "One RSSB Button: any variant and size, or iconOnly with an aria-label that names the menu (\"More actions for claim CLM-0142\")."
+        },
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "default": null,
+          "required": false,
+          "source": "own",
+          "description": "Accepted for familiarity; the trigger always renders its child Button (it never adds an element)."
+        }
+      ],
+      "htmlAttributes": null
+    },
+    {
+      "name": "DropdownMenuContent",
+      "description": "The menu panel, in a portal above the page (z-popover). Kept on screen: it flips, shifts and scrolls.",
+      "propsType": "DropdownMenuContentProps",
+      "extends": [],
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "default": null,
+          "required": true,
+          "source": "own",
+          "description": "Items, separators, groups and labels."
+        },
+        {
+          "name": "align",
+          "type": "\"start\" | \"end\"",
+          "values": [
+            "start",
+            "end"
+          ],
+          "default": "start",
+          "required": false,
+          "source": "own",
+          "description": "Edge of the trigger the menu lines up with. \"end\" for table row menus and account menus at the right edge; \"start\" under a left-aligned button."
+        },
+        {
+          "name": "side",
+          "type": "\"bottom\" | \"top\"",
+          "values": [
+            "bottom",
+            "top"
+          ],
+          "default": "bottom",
+          "required": false,
+          "source": "own",
+          "description": "Preferred side; the menu flips to the other side when there is no room."
+        }
+      ],
+      "htmlAttributes": null
+    },
+    {
+      "name": "DropdownMenuCheckboxItem",
+      "description": "A setting the menu turns on and off at once (role=\"menuitemcheckbox\"), such as \"Show paid contributions\".",
+      "propsType": "DropdownMenuCheckboxItemProps",
+      "extends": [
+        "Omit<React.HTMLAttributes<HTMLDivElement>, \"onSelect\">"
+      ],
+      "props": [
+        {
+          "name": "checked",
+          "type": "boolean",
+          "default": null,
+          "required": false,
+          "source": "own",
+          "description": "Whether the setting is on: a tick-circle shows at the end of the row and aria-checked is set."
+        },
+        {
+          "name": "onCheckedChange",
+          "type": "(checked: boolean) => void",
+          "default": null,
+          "required": false,
+          "source": "own",
+          "description": "Called with the new value when the item is chosen."
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "default": null,
+          "required": false,
+          "source": "own",
+          "description": "A second line under the label."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": null,
+          "required": false,
+          "source": "own",
+          "description": ""
+        },
+        {
+          "name": "onSelect",
+          "type": "(event: Event) => void",
+          "default": null,
+          "required": false,
+          "source": "own",
+          "description": "Runs when the item is chosen; call event.preventDefault() to keep the menu open."
+        },
+        {
+          "name": "textValue",
+          "type": "string",
+          "default": null,
+          "required": false,
+          "source": "own",
+          "description": ""
+        }
+      ],
+      "htmlAttributes": {
+        "element": "div",
+        "from": "HTMLAttributes",
+        "omit": [
+          "onSelect"
+        ]
+      }
+    },
+    {
+      "name": "DropdownMenuRadioGroup",
+      "description": "A set of DropdownMenuRadioItem of which one is chosen, such as the display language. Put a DropdownMenuLabel first.",
+      "propsType": "DropdownMenuRadioGroupProps",
+      "extends": [
+        "Omit<React.HTMLAttributes<HTMLDivElement>, \"onChange\">"
+      ],
+      "props": [
+        {
+          "name": "value",
+          "type": "string",
+          "default": null,
+          "required": false,
+          "source": "own",
+          "description": "The value of the chosen DropdownMenuRadioItem."
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string) => void",
+          "default": null,
+          "required": false,
+          "source": "own",
+          "description": "Called with the value of the item chosen."
+        }
+      ],
+      "htmlAttributes": {
+        "element": "div",
+        "from": "HTMLAttributes",
+        "omit": [
+          "onChange"
+        ]
+      }
+    },
+    {
+      "name": "DropdownMenuRadioItem",
+      "description": "One choice of a DropdownMenuRadioGroup (role=\"menuitemradio\"); the chosen one shows a tick-circle.",
+      "propsType": "DropdownMenuRadioItemProps",
+      "extends": [
+        "Omit<React.HTMLAttributes<HTMLDivElement>, \"onSelect\">"
+      ],
+      "props": [
+        {
+          "name": "value",
+          "type": "string",
+          "default": null,
+          "required": true,
+          "source": "own",
+          "description": "The value this item stands for."
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "default": null,
+          "required": false,
+          "source": "own",
+          "description": "A second line under the label."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": null,
+          "required": false,
+          "source": "own",
+          "description": ""
+        },
+        {
+          "name": "onSelect",
+          "type": "(event: Event) => void",
+          "default": null,
+          "required": false,
+          "source": "own",
+          "description": "Runs when the item is chosen; call event.preventDefault() to keep the menu open."
+        },
+        {
+          "name": "textValue",
+          "type": "string",
+          "default": null,
+          "required": false,
+          "source": "own",
+          "description": ""
+        }
+      ],
+      "htmlAttributes": {
+        "element": "div",
+        "from": "HTMLAttributes",
+        "omit": [
+          "onSelect"
+        ]
+      }
+    },
+    {
+      "name": "DropdownMenuGroup",
+      "description": "Groups related items (role=\"group\"). A DropdownMenuLabel as its first child names the group.",
+      "propsType": "DropdownMenuGroupProps",
+      "extends": [
+        "React.HTMLAttributes<HTMLDivElement>"
+      ],
+      "props": [],
+      "htmlAttributes": {
+        "element": "div",
+        "from": "HTMLAttributes",
+        "omit": []
+      }
+    },
+    {
+      "name": "DropdownMenuLabel",
+      "description": "A heading for the items under it (caption-bold, text-muted). Not focusable. Inside a group it names the group.",
+      "propsType": "DropdownMenuLabelProps",
+      "extends": [],
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "default": null,
+          "required": true,
+          "source": "own",
+          "description": "A noun for the group, in sentence case (\"Language\", \"Statement\")."
+        }
+      ],
+      "htmlAttributes": null
+    },
+    {
+      "name": "DropdownMenuSeparator",
+      "description": "A 1px border-default rule across the menu between groups; always before a destructive item.",
+      "propsType": null,
+      "extends": [],
+      "props": [],
+      "htmlAttributes": null
+    }
+  ],
+  "variants": [
+    {
+      "name": "default",
+      "default": true,
+      "intent": "Every menu action: view, download, edit, share, settings, sign out.",
+      "use": "View claim, Download receipt, Edit dependant, Profile, Settings, Sign out.",
+      "avoid": "Choosing a value for a form (use Select). Going to the main sections of the product (use SideNav).",
+      "tokens": {
+        "default": {
+          "background": {
+            "token": null,
+            "value": "transparent"
+          },
+          "label": {
+            "token": "text-primary",
+            "var": "--rssb-text-primary",
+            "light": "#10161d",
+            "dark": "#f9f9fb"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          }
+        },
+        "hover": {
+          "background": {
+            "token": "bg-primary-subtle",
+            "var": "--rssb-bg-primary-subtle",
+            "light": "#ebe9f9",
+            "dark": "#110b3c"
+          },
+          "label": {
+            "token": "text-link",
+            "var": "--rssb-text-link",
+            "light": "#3725c7",
+            "dark": "#afa8e9"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          }
+        },
+        "disabled": {
+          "background": {
+            "token": null,
+            "value": "transparent"
+          },
+          "label": {
+            "token": "text-neutral-disabled",
+            "var": "--rssb-text-neutral-disabled",
+            "light": "#637083",
+            "dark": "#868686"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          }
+        },
+        "focus-visible": {
+          "background": {
+            "token": null,
+            "value": "transparent"
+          },
+          "label": {
+            "token": "text-primary",
+            "var": "--rssb-text-primary",
+            "light": "#10161d",
+            "dark": "#f9f9fb"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          },
+          "outline": {
+            "token": "border-focus",
+            "var": "--rssb-border-focus",
+            "light": "#3725c7",
+            "dark": "#afa8e9"
+          }
+        }
+      }
+    },
+    {
+      "name": "destructive",
+      "default": false,
+      "intent": "An action that deletes or removes data. Red label (text-error) and red icon; red tint when highlighted. One per menu, last, after a DropdownMenuSeparator; the label names the thing; choosing it opens a confirmation (alertdialog) and never acts at once.",
+      "use": "Delete claim, Remove dependant, Remove Uwase, Cancel payment instruction.",
+      "avoid": "Sign out, Cancel, Close, Archive, Hide: they lose nothing, so they are default items. Emphasis. More than one per menu. Anywhere but last.",
+      "tokens": {
+        "default": {
+          "background": {
+            "token": null,
+            "value": "transparent"
+          },
+          "label": {
+            "token": "text-error",
+            "var": "--rssb-text-error",
+            "light": "#c20a0a",
+            "dark": "#f98686"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          }
+        },
+        "hover": {
+          "background": {
+            "token": "bg-error-subtle",
+            "var": "--rssb-bg-error-subtle",
+            "light": "#fcf1f1",
+            "dark": "#490404"
+          },
+          "label": {
+            "token": "text-error",
+            "var": "--rssb-text-error",
+            "light": "#c20a0a",
+            "dark": "#f98686"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          }
+        },
+        "disabled": {
+          "background": {
+            "token": null,
+            "value": "transparent"
+          },
+          "label": {
+            "token": "text-neutral-disabled",
+            "var": "--rssb-text-neutral-disabled",
+            "light": "#637083",
+            "dark": "#868686"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          }
+        },
+        "focus-visible": {
+          "background": {
+            "token": null,
+            "value": "transparent"
+          },
+          "label": {
+            "token": "text-error",
+            "var": "--rssb-text-error",
+            "light": "#c20a0a",
+            "dark": "#f98686"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          },
+          "outline": {
+            "token": "border-focus",
+            "var": "--rssb-border-focus",
+            "light": "#3725c7",
+            "dark": "#afa8e9"
+          }
+        }
+      }
+    }
+  ],
+  "sizes": [],
+  "states": [
+    {
+      "name": "default",
+      "trigger": "At rest.",
+      "behaviour": "No fill (the menu's bg-raised shows); label text-primary (destructive text-error); icon icon-default (destructive text-error); description and trailing text text-muted."
+    },
+    {
+      "name": "highlighted",
+      "trigger": "The pointer over the item, or the arrow keys, Home, End or a typed letter moved to it ([data-highlighted]). One look for both: APG has one active item.",
+      "behaviour": "Fill bg-primary-subtle; label, icon, description and trailing text text-link. Destructive: fill bg-error-subtle, everything text-error. In the spec's tokens this is the hover state."
+    },
+    {
+      "name": "focus-visible",
+      "trigger": "The item was highlighted with the keyboard.",
+      "behaviour": "The highlighted look plus the focus ring inside the item's edge: focus-ring-width in border-focus, inset by focus-ring-width (the tint alone is 1.20:1 against bg-raised). A pointer highlight shows the fill only."
+    },
+    {
+      "name": "disabled",
+      "trigger": "disabled prop, on any item variant.",
+      "behaviour": "Label, icon, description and trailing text text-neutral-disabled, no fill, not-allowed pointer. Skipped by the arrow keys and type-ahead, announced as unavailable (aria-disabled), cannot be chosen. Prefer leaving an action out over showing it disabled with no reason."
+    },
+    {
+      "name": "checked",
+      "trigger": "DropdownMenuCheckboxItem with checked, or the chosen DropdownMenuRadioItem of a DropdownMenuRadioGroup.",
+      "behaviour": "A tick-circle (icon-20) at the end of the row in the label colour; aria-checked=\"true\"."
+    }
+  ],
+  "slots": [
+    {
+      "name": "children",
+      "description": "The label: a verb and the thing it acts on, in sentence case, no full stop (Download receipt, Delete claim). Plain text, from the translation files; it wraps onto more lines, never truncates."
+    },
+    {
+      "name": "leadingIcon",
+      "description": "An RSSB icon name drawn before the label at 20 (icon-20), decorative (aria-hidden). All items in a menu have one, or none do."
+    },
+    {
+      "name": "description",
+      "description": "A second line under the label (caption-regular, text-muted) when the choice needs explaining; read after the label (aria-describedby)."
+    },
+    {
+      "name": "trailingText",
+      "description": "Short text at the end of the row (caption-regular, text-muted): a file type (PDF) or a keyboard shortcut. Part of the item's name."
+    }
+  ],
+  "sharedTokens": [
+    {
+      "token": "focus-ring-width",
+      "var": "--rssb-focus-ring-width",
+      "value": "2px"
+    },
+    {
+      "token": "space-8",
+      "var": "--rssb-space-8",
+      "value": "8px"
+    },
+    {
+      "token": "radius-sm",
+      "var": "--rssb-radius-sm",
+      "value": "4px"
+    },
+    {
+      "token": "space-12",
+      "var": "--rssb-space-12",
+      "value": "12px"
+    },
+    {
+      "token": "control-md-height",
+      "var": "--rssb-control-md-height",
+      "value": "40px",
+      "scaleStep": "space-40"
+    },
+    {
+      "token": "control-lg-height",
+      "var": "--rssb-control-lg-height",
+      "value": "48px",
+      "scaleStep": "space-48"
+    },
+    {
+      "token": "duration-fast",
+      "var": "--rssb-duration-fast",
+      "value": "150ms"
+    },
+    {
+      "token": "ease-standard",
+      "var": "--rssb-ease-standard",
+      "value": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "token": "text-neutral-disabled",
+      "var": "--rssb-text-neutral-disabled",
+      "light": "#637083",
+      "dark": "#868686"
+    },
+    {
+      "token": "focus-ring-offset",
+      "var": "--rssb-focus-ring-offset",
+      "value": "2px"
+    },
+    {
+      "token": "border-focus",
+      "var": "--rssb-border-focus",
+      "light": "#3725c7",
+      "dark": "#afa8e9"
+    }
+  ],
+  "accessibility": [
+    "The trigger is an RSSB Button inside DropdownMenuTrigger; it gets aria-haspopup=\"menu\", aria-expanded and aria-controls. An icon-only trigger needs an aria-label that names the menu and its object: \"More actions for claim CLM-0142\", not \"More\".",
+    "The menu is role=\"menu\", named by its trigger; items are menuitem, menuitemcheckbox or menuitemradio. Never put links, buttons, fields or other controls inside a menu except as items.",
+    "Keyboard (APG menu button): Enter, Space or ArrowDown open the menu on the first item, ArrowUp on the last; ArrowDown and ArrowUp move and wrap; Home and End jump; a typed letter jumps to the next item starting with it; Enter or Space choose; Escape closes and returns focus to the trigger; Tab closes and moves on to the next control.",
+    "Disabled items stay in the menu, are skipped by the arrows and are announced as unavailable. If an action is never possible for this person, leave it out.",
+    "Choosing an item closes the menu and returns focus to the trigger. A destructive item opens a confirmation (alertdialog) whose confirm button repeats the item's words (Delete claim).",
+    "Colour is never the only cue: a destructive item says what it deletes (Delete claim, not Delete), and its icon is trash.",
+    "Item labels and the trigger's text come from the translation files (Kinyarwanda, English, French) and wrap; the menu grows up to menu-max-width, then labels wrap.",
+    "Items are at least 40 tall with a mouse and 48 on touch screens; the menu stays inside the viewport, flips above the trigger when there is no room below, and scrolls past menu-max-height.",
+    "A language menu writes each language in its own language with lang on the item: Kinyarwanda (rw), English (en), Français (fr)."
+  ],
+  "devWarnings": [
+    "DropdownMenuTrigger: the trigger must be one RSSB Button (<Button> from @/components/ui/button), not another element.",
+    "DropdownMenu: give every item in a menu a leadingIcon, or none, so the labels line up.",
+    "DropdownMenu: one destructive item at most, last in the menu, after a DropdownMenuSeparator.",
+    "DropdownMenuItem: description is not shown on an asChild (link) item; keep a link item to a label."
+  ],
+  "related": [
+    {
+      "id": "button",
+      "relation": "The trigger: any variant and size (sm in tables and toolbars), or iconOnly with the more icon and an aria-label. A destructive Button inside a confirmation dialog finishes a destructive menu action.",
+      "available": true
+    },
+    {
+      "id": "select",
+      "relation": "Choosing a value for a form field (a native select). A menu is for actions, not form values.",
+      "available": true
+    },
+    {
+      "id": "side-navigation",
+      "relation": "The main sections of a product. Never a dropdown menu of pages.",
+      "available": false
+    },
+    {
+      "id": "dialog",
+      "relation": "A destructive item opens an alertdialog that confirms it (Delete claim? with Keep claim and Delete claim).",
+      "available": false
+    },
+    {
+      "id": "table",
+      "relation": "Row actions: at most one visible ghost Button, then an iconOnly ghost sm Button with the more icon opening this menu, align end.",
+      "available": false
+    }
+  ],
+  "propAliases": {
+    "onClick": "onSelect (runs on click, Enter and Space; then the menu closes)",
+    "onPress": "onSelect",
+    "onAction": "onSelect",
+    "icon": "leadingIcon=\"<icon name>\"",
+    "startIcon": "leadingIcon=\"<icon name>\"",
+    "leftIcon": "leadingIcon=\"<icon name>\"",
+    "leadingVisual": "leadingIcon=\"<icon name>\"",
+    "prefix": "leadingIcon=\"<icon name>\"",
+    "danger": "variant=\"destructive\" (only for an action that deletes or removes data)",
+    "destructive": "variant=\"destructive\"",
+    "isDestructive": "variant=\"destructive\"",
+    "isDanger": "variant=\"destructive\"",
+    "intent": "variant",
+    "tone": "variant",
+    "color": "variant",
+    "kind": "variant",
+    "shortcut": "trailingText (and aria-keyshortcuts for a real shortcut)",
+    "hint": "trailingText for short text at the end, or description for a second line",
+    "kbd": "trailingText",
+    "suffix": "trailingText",
+    "trailingVisual": "trailingText",
+    "subtitle": "description",
+    "helperText": "description",
+    "supportingText": "description",
+    "secondaryText": "description",
+    "isDisabled": "disabled",
+    "href": "asChild with a link inside: <DropdownMenuItem asChild><a href=\"...\">...</a></DropdownMenuItem>",
+    "label": "the children (the visible label)",
+    "checked": "DropdownMenuCheckboxItem checked, or DropdownMenuRadioItem inside a DropdownMenuRadioGroup",
+    "selected": "DropdownMenuCheckboxItem checked, or DropdownMenuRadioItem inside a DropdownMenuRadioGroup",
+    "size": "nothing: menu items have one size (40 tall, 48 on touch screens)"
+  },
+  "valueAliases": {
+    "variant": {
+      "danger": "destructive",
+      "error": "destructive",
+      "delete": "destructive",
+      "red": "destructive",
+      "negative": "destructive",
+      "critical": "destructive",
+      "normal": "default (or leave variant out)",
+      "neutral": "default (or leave variant out)",
+      "primary": "default (or leave variant out)"
+    }
+  },
+  "htmlAttributes": [
+    "about",
+    "accessKey",
+    "aria-activedescendant",
+    "aria-atomic",
+    "aria-autocomplete",
+    "aria-braillelabel",
+    "aria-brailleroledescription",
+    "aria-busy",
+    "aria-checked",
+    "aria-colcount",
+    "aria-colindex",
+    "aria-colindextext",
+    "aria-colspan",
+    "aria-controls",
+    "aria-current",
+    "aria-describedby",
+    "aria-description",
+    "aria-details",
+    "aria-disabled",
+    "aria-dropeffect",
+    "aria-errormessage",
+    "aria-expanded",
+    "aria-flowto",
+    "aria-grabbed",
+    "aria-haspopup",
+    "aria-hidden",
+    "aria-invalid",
+    "aria-keyshortcuts",
+    "aria-label",
+    "aria-labelledby",
+    "aria-level",
+    "aria-live",
+    "aria-modal",
+    "aria-multiline",
+    "aria-multiselectable",
+    "aria-orientation",
+    "aria-owns",
+    "aria-placeholder",
+    "aria-posinset",
+    "aria-pressed",
+    "aria-readonly",
+    "aria-relevant",
+    "aria-required",
+    "aria-roledescription",
+    "aria-rowcount",
+    "aria-rowindex",
+    "aria-rowindextext",
+    "aria-rowspan",
+    "aria-selected",
+    "aria-setsize",
+    "aria-sort",
+    "aria-valuemax",
+    "aria-valuemin",
+    "aria-valuenow",
+    "aria-valuetext",
+    "autoCapitalize",
+    "autoCorrect",
+    "autoFocus",
+    "autoSave",
+    "children",
+    "className",
+    "color",
+    "content",
+    "contentEditable",
+    "contextMenu",
+    "dangerouslySetInnerHTML",
+    "datatype",
+    "defaultChecked",
+    "defaultValue",
+    "dir",
+    "draggable",
+    "enterKeyHint",
+    "exportparts",
+    "hidden",
+    "id",
+    "inert",
+    "inlist",
+    "inputMode",
+    "is",
+    "itemID",
+    "itemProp",
+    "itemRef",
+    "itemScope",
+    "itemType",
+    "lang",
+    "nonce",
+    "onAbort",
+    "onAbortCapture",
+    "onAnimationEnd",
+    "onAnimationEndCapture",
+    "onAnimationIteration",
+    "onAnimationIterationCapture",
+    "onAnimationStart",
+    "onAnimationStartCapture",
+    "onAuxClick",
+    "onAuxClickCapture",
+    "onBeforeInput",
+    "onBeforeInputCapture",
+    "onBeforeToggle",
+    "onBlur",
+    "onBlurCapture",
+    "onCanPlay",
+    "onCanPlayCapture",
+    "onCanPlayThrough",
+    "onCanPlayThroughCapture",
+    "onChange",
+    "onChangeCapture",
+    "onClick",
+    "onClickCapture",
+    "onCompositionEnd",
+    "onCompositionEndCapture",
+    "onCompositionStart",
+    "onCompositionStartCapture",
+    "onCompositionUpdate",
+    "onCompositionUpdateCapture",
+    "onContextMenu",
+    "onContextMenuCapture",
+    "onCopy",
+    "onCopyCapture",
+    "onCut",
+    "onCutCapture",
+    "onDoubleClick",
+    "onDoubleClickCapture",
+    "onDrag",
+    "onDragCapture",
+    "onDragEnd",
+    "onDragEndCapture",
+    "onDragEnter",
+    "onDragEnterCapture",
+    "onDragExit",
+    "onDragExitCapture",
+    "onDragLeave",
+    "onDragLeaveCapture",
+    "onDragOver",
+    "onDragOverCapture",
+    "onDragStart",
+    "onDragStartCapture",
+    "onDrop",
+    "onDropCapture",
+    "onDurationChange",
+    "onDurationChangeCapture",
+    "onEmptied",
+    "onEmptiedCapture",
+    "onEncrypted",
+    "onEncryptedCapture",
+    "onEnded",
+    "onEndedCapture",
+    "onError",
+    "onErrorCapture",
+    "onFocus",
+    "onFocusCapture",
+    "onGotPointerCapture",
+    "onGotPointerCaptureCapture",
+    "onInput",
+    "onInputCapture",
+    "onInvalid",
+    "onInvalidCapture",
+    "onKeyDown",
+    "onKeyDownCapture",
+    "onKeyPress",
+    "onKeyPressCapture",
+    "onKeyUp",
+    "onKeyUpCapture",
+    "onLoad",
+    "onLoadCapture",
+    "onLoadStart",
+    "onLoadStartCapture",
+    "onLoadedData",
+    "onLoadedDataCapture",
+    "onLoadedMetadata",
+    "onLoadedMetadataCapture",
+    "onLostPointerCapture",
+    "onLostPointerCaptureCapture",
+    "onMouseDown",
+    "onMouseDownCapture",
+    "onMouseEnter",
+    "onMouseLeave",
+    "onMouseMove",
+    "onMouseMoveCapture",
+    "onMouseOut",
+    "onMouseOutCapture",
+    "onMouseOver",
+    "onMouseOverCapture",
+    "onMouseUp",
+    "onMouseUpCapture",
+    "onPaste",
+    "onPasteCapture",
+    "onPause",
+    "onPauseCapture",
+    "onPlay",
+    "onPlayCapture",
+    "onPlaying",
+    "onPlayingCapture",
+    "onPointerCancel",
+    "onPointerCancelCapture",
+    "onPointerDown",
+    "onPointerDownCapture",
+    "onPointerEnter",
+    "onPointerLeave",
+    "onPointerMove",
+    "onPointerMoveCapture",
+    "onPointerOut",
+    "onPointerOutCapture",
+    "onPointerOver",
+    "onPointerOverCapture",
+    "onPointerUp",
+    "onPointerUpCapture",
+    "onProgress",
+    "onProgressCapture",
+    "onRateChange",
+    "onRateChangeCapture",
+    "onReset",
+    "onResetCapture",
+    "onScroll",
+    "onScrollCapture",
+    "onScrollEnd",
+    "onScrollEndCapture",
+    "onSeeked",
+    "onSeekedCapture",
+    "onSeeking",
+    "onSeekingCapture",
+    "onSelectCapture",
+    "onStalled",
+    "onStalledCapture",
+    "onSubmit",
+    "onSubmitCapture",
+    "onSuspend",
+    "onSuspendCapture",
+    "onTimeUpdate",
+    "onTimeUpdateCapture",
+    "onToggle",
+    "onTouchCancel",
+    "onTouchCancelCapture",
+    "onTouchEnd",
+    "onTouchEndCapture",
+    "onTouchMove",
+    "onTouchMoveCapture",
+    "onTouchStart",
+    "onTouchStartCapture",
+    "onTransitionCancel",
+    "onTransitionCancelCapture",
+    "onTransitionEnd",
+    "onTransitionEndCapture",
+    "onTransitionRun",
+    "onTransitionRunCapture",
+    "onTransitionStart",
+    "onTransitionStartCapture",
+    "onVolumeChange",
+    "onVolumeChangeCapture",
+    "onWaiting",
+    "onWaitingCapture",
+    "onWheel",
+    "onWheelCapture",
+    "part",
+    "popover",
+    "popoverTarget",
+    "popoverTargetAction",
+    "prefix",
+    "property",
+    "radioGroup",
+    "rel",
+    "resource",
+    "results",
+    "rev",
+    "role",
+    "security",
+    "slot",
+    "spellCheck",
+    "style",
+    "suppressContentEditableWarning",
+    "suppressHydrationWarning",
+    "tabIndex",
+    "title",
+    "translate",
+    "typeof",
+    "unselectable",
+    "vocab"
+  ],
+  "htmlAttributeSets": {
+    "HTMLAttributes": [
+      "about",
+      "accessKey",
+      "aria-activedescendant",
+      "aria-atomic",
+      "aria-autocomplete",
+      "aria-braillelabel",
+      "aria-brailleroledescription",
+      "aria-busy",
+      "aria-checked",
+      "aria-colcount",
+      "aria-colindex",
+      "aria-colindextext",
+      "aria-colspan",
+      "aria-controls",
+      "aria-current",
+      "aria-describedby",
+      "aria-description",
+      "aria-details",
+      "aria-disabled",
+      "aria-dropeffect",
+      "aria-errormessage",
+      "aria-expanded",
+      "aria-flowto",
+      "aria-grabbed",
+      "aria-haspopup",
+      "aria-hidden",
+      "aria-invalid",
+      "aria-keyshortcuts",
+      "aria-label",
+      "aria-labelledby",
+      "aria-level",
+      "aria-live",
+      "aria-modal",
+      "aria-multiline",
+      "aria-multiselectable",
+      "aria-orientation",
+      "aria-owns",
+      "aria-placeholder",
+      "aria-posinset",
+      "aria-pressed",
+      "aria-readonly",
+      "aria-relevant",
+      "aria-required",
+      "aria-roledescription",
+      "aria-rowcount",
+      "aria-rowindex",
+      "aria-rowindextext",
+      "aria-rowspan",
+      "aria-selected",
+      "aria-setsize",
+      "aria-sort",
+      "aria-valuemax",
+      "aria-valuemin",
+      "aria-valuenow",
+      "aria-valuetext",
+      "autoCapitalize",
+      "autoCorrect",
+      "autoFocus",
+      "autoSave",
+      "children",
+      "className",
+      "color",
+      "content",
+      "contentEditable",
+      "contextMenu",
+      "dangerouslySetInnerHTML",
+      "datatype",
+      "defaultChecked",
+      "defaultValue",
+      "dir",
+      "draggable",
+      "enterKeyHint",
+      "exportparts",
+      "hidden",
+      "id",
+      "inert",
+      "inlist",
+      "inputMode",
+      "is",
+      "itemID",
+      "itemProp",
+      "itemRef",
+      "itemScope",
+      "itemType",
+      "lang",
+      "nonce",
+      "onAbort",
+      "onAbortCapture",
+      "onAnimationEnd",
+      "onAnimationEndCapture",
+      "onAnimationIteration",
+      "onAnimationIterationCapture",
+      "onAnimationStart",
+      "onAnimationStartCapture",
+      "onAuxClick",
+      "onAuxClickCapture",
+      "onBeforeInput",
+      "onBeforeInputCapture",
+      "onBeforeToggle",
+      "onBlur",
+      "onBlurCapture",
+      "onCanPlay",
+      "onCanPlayCapture",
+      "onCanPlayThrough",
+      "onCanPlayThroughCapture",
+      "onChange",
+      "onChangeCapture",
+      "onClick",
+      "onClickCapture",
+      "onCompositionEnd",
+      "onCompositionEndCapture",
+      "onCompositionStart",
+      "onCompositionStartCapture",
+      "onCompositionUpdate",
+      "onCompositionUpdateCapture",
+      "onContextMenu",
+      "onContextMenuCapture",
+      "onCopy",
+      "onCopyCapture",
+      "onCut",
+      "onCutCapture",
+      "onDoubleClick",
+      "onDoubleClickCapture",
+      "onDrag",
+      "onDragCapture",
+      "onDragEnd",
+      "onDragEndCapture",
+      "onDragEnter",
+      "onDragEnterCapture",
+      "onDragExit",
+      "onDragExitCapture",
+      "onDragLeave",
+      "onDragLeaveCapture",
+      "onDragOver",
+      "onDragOverCapture",
+      "onDragStart",
+      "onDragStartCapture",
+      "onDrop",
+      "onDropCapture",
+      "onDurationChange",
+      "onDurationChangeCapture",
+      "onEmptied",
+      "onEmptiedCapture",
+      "onEncrypted",
+      "onEncryptedCapture",
+      "onEnded",
+      "onEndedCapture",
+      "onError",
+      "onErrorCapture",
+      "onFocus",
+      "onFocusCapture",
+      "onGotPointerCapture",
+      "onGotPointerCaptureCapture",
+      "onInput",
+      "onInputCapture",
+      "onInvalid",
+      "onInvalidCapture",
+      "onKeyDown",
+      "onKeyDownCapture",
+      "onKeyPress",
+      "onKeyPressCapture",
+      "onKeyUp",
+      "onKeyUpCapture",
+      "onLoad",
+      "onLoadCapture",
+      "onLoadStart",
+      "onLoadStartCapture",
+      "onLoadedData",
+      "onLoadedDataCapture",
+      "onLoadedMetadata",
+      "onLoadedMetadataCapture",
+      "onLostPointerCapture",
+      "onLostPointerCaptureCapture",
+      "onMouseDown",
+      "onMouseDownCapture",
+      "onMouseEnter",
+      "onMouseLeave",
+      "onMouseMove",
+      "onMouseMoveCapture",
+      "onMouseOut",
+      "onMouseOutCapture",
+      "onMouseOver",
+      "onMouseOverCapture",
+      "onMouseUp",
+      "onMouseUpCapture",
+      "onPaste",
+      "onPasteCapture",
+      "onPause",
+      "onPauseCapture",
+      "onPlay",
+      "onPlayCapture",
+      "onPlaying",
+      "onPlayingCapture",
+      "onPointerCancel",
+      "onPointerCancelCapture",
+      "onPointerDown",
+      "onPointerDownCapture",
+      "onPointerEnter",
+      "onPointerLeave",
+      "onPointerMove",
+      "onPointerMoveCapture",
+      "onPointerOut",
+      "onPointerOutCapture",
+      "onPointerOver",
+      "onPointerOverCapture",
+      "onPointerUp",
+      "onPointerUpCapture",
+      "onProgress",
+      "onProgressCapture",
+      "onRateChange",
+      "onRateChangeCapture",
+      "onReset",
+      "onResetCapture",
+      "onScroll",
+      "onScrollCapture",
+      "onScrollEnd",
+      "onScrollEndCapture",
+      "onSeeked",
+      "onSeekedCapture",
+      "onSeeking",
+      "onSeekingCapture",
+      "onSelect",
+      "onSelectCapture",
+      "onStalled",
+      "onStalledCapture",
+      "onSubmit",
+      "onSubmitCapture",
+      "onSuspend",
+      "onSuspendCapture",
+      "onTimeUpdate",
+      "onTimeUpdateCapture",
+      "onToggle",
+      "onTouchCancel",
+      "onTouchCancelCapture",
+      "onTouchEnd",
+      "onTouchEndCapture",
+      "onTouchMove",
+      "onTouchMoveCapture",
+      "onTouchStart",
+      "onTouchStartCapture",
+      "onTransitionCancel",
+      "onTransitionCancelCapture",
+      "onTransitionEnd",
+      "onTransitionEndCapture",
+      "onTransitionRun",
+      "onTransitionRunCapture",
+      "onTransitionStart",
+      "onTransitionStartCapture",
+      "onVolumeChange",
+      "onVolumeChangeCapture",
+      "onWaiting",
+      "onWaitingCapture",
+      "onWheel",
+      "onWheelCapture",
+      "part",
+      "popover",
+      "popoverTarget",
+      "popoverTargetAction",
+      "prefix",
+      "property",
+      "radioGroup",
+      "rel",
+      "resource",
+      "results",
+      "rev",
+      "role",
+      "security",
+      "slot",
+      "spellCheck",
+      "style",
+      "suppressContentEditableWarning",
+      "suppressHydrationWarning",
+      "tabIndex",
+      "title",
+      "translate",
+      "typeof",
+      "unselectable",
+      "vocab"
+    ]
+  }
+}

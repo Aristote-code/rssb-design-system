@@ -1,0 +1,22 @@
+ok   /foundations/colour light 1440: 0 violations
+ok   /foundations/colour light 390: 0 violations
+ok   /foundations/colour dark 1440: 0 violations
+ok   /foundations/colour dark 390: 0 violations
+ok   /foundations/spacing light 1440: 0 violations
+ok   /foundations/spacing light 390: 0 violations
+ok   /foundations/spacing dark 1440: 0 violations
+ok   /foundations/spacing dark 390: 0 violations
+ok   /components/button light 1440: 0 violations
+ok   /components/button light 390: 0 violations
+ok   /components/button dark 1440: 0 violations
+ok   /components/button dark 390: 0 violations
+ok   /foundations/icons light 1440: 0 violations
+ok   /foundations/icons light 390: 0 violations
+ok   /foundations/icons dark 1440: 0 violations
+ok   /foundations/icons dark 390: 0 violations
+ok   /foundations/illustration light 1440: 0 violations
+ok   /foundations/illustration light 390: 0 violations
+ok   /foundations/illustration dark 1440: 0 violations
+ok   /foundations/illustration dark 390: 0 violations
+
+0 violations in total

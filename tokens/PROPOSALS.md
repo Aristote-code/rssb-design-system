@@ -1,0 +1,354 @@
+# RSSB tokens: proposals to review
+
+Every value in `tokens.json` that is **not** an exact value from the RSSB Figma file, with the reason and the audit row it comes from. Everything not listed here is copied exactly from Figma (`audit/audit.md` section 2 and 3, corrected by `audit/recheck.md` Part 1). `docs/scripts/validate-tokens.mjs` fails if a light primitive differs from Figma, or a token has its own dark value, without being named in this file.
+
+Audit references: "8 #n" = `audit.md` section 8 row n; "8.1 #n" = the contrast table; "C", "B", "I", "F-" ids = `recheck.md`.
+
+Decisions D1 to D4 and the T4 defaults are already locked; they are cited, not re-proposed.
+
+This file is the only place that records where a value came from. The `usage` notes in `tokens.json` and the docs pages say only where and how a token is used.
+
+## 1. Dark theme (all proposed; nothing dark exists in Figma)
+
+Figma has one mode only (recheck Part 4). Every dark value below is a proposal (decision D2). Primitives keep the same value in both themes; only semantic tokens and shadows switch. Each text pair is at least 4.5:1 and each border, focus ring and icon at least 3:1 on every surface its usage note names (`npm run check:contrast`, lowest dark text pair 4.81:1, lowest dark mark 4.44:1).
+
+| Token | Light (Figma primitive) | Dark (proposed) |
+|---|---|---|
+| `text-primary` | neutral-900 `#10161d` | neutral-50 `#f9f9fb` |
+| `text-secondary` | neutral-600 `#414e62` | neutral-300 `#ced2da` |
+| `text-muted` | neutral-500 `#637083` | neutral-400 `#97a1af` |
+| `text-disabled` | neutral-500 `#637083` (was neutral-400, 2.61:1; see section 11) | disabled-grey `#868686` (was neutral-500) |
+| `text-link` | primary-600 `#3725c7` | primary-300 `#afa8e9` |
+| `text-link-hover` | primary-700 `#2c1e9f` | primary-200 `#c3beee` |
+| `text-error` | error-700 `#c20a0a` | error-300 `#f98686` |
+| `text-warning` | warning-800 `#805102` | warning-300 `#ffdd99` |
+| `text-success` | success-800 `#0d703f` | success-300 `#a3f2cb` |
+| `bg-page` | white `#ffffff` | neutral-900 `#10161d` |
+| `bg-surface` | white `#ffffff` | neutral-800 `#1a222c` |
+| `bg-raised` | white `#ffffff` | neutral-700 `#2a3442` |
+| `bg-subtle` | neutral-50 `#f9f9fb` | neutral-800 `#1a222c` |
+| `bg-muted` | neutral-100 `#f2f4f7` | neutral-700 `#2a3442` |
+| `bg-primary-hover` | primary-700 `#2c1e9f` | primary-500 `#4c3bcd` |
+| `bg-primary-pressed` | primary-800 `#1c1364` | primary-700 `#2c1e9f` |
+| `bg-primary-subtle` | primary-50 `#ebe9f9` | primary-900 `#110b3c` |
+| `bg-error-subtle` | error-50 `#fcf1f1` | error-900 `#490404` |
+| `bg-warning-subtle` | warning-50 `#fff6e6` | warning-900 `#4d3101` |
+| `bg-success-subtle` | success-50 `#e8fcf2` | success-900 `#084326` |
+| `border-default` | neutral-200 `#e4e7ec` | neutral-600 `#414e62` (was neutral-700, the same as `bg-raised`; see 12.8) |
+| `border-strong` | neutral-500 `#637083` | neutral-400 `#97a1af` |
+| `border-focus` | primary-600 `#3725c7` | primary-300 `#afa8e9` |
+| `border-error` | error-600 `#f20d0d` | error-400 `#f76e6e` |
+| `icon-default` | neutral-500 `#637083` | neutral-400 `#97a1af` |
+| `icon-strong` | neutral-700 `#2a3442` | neutral-200 `#e4e7ec` |
+| `shadow-subtle` | `4px 4px 30px -10px #10161d0d` | `4px 4px 30px -10px #00000066` (black 40%: a near-black shadow does not read on dark surfaces) |
+| `shadow-float` | `4px 4px 26px 0px #3725c71a` | `4px 4px 26px 0px #00000080` (black 50%: an indigo tint does not read on dark surfaces) |
+| `shadow-focus-ring` | 2px `#ffffff` gap + 2px `#3725c7` ring | 2px `#10161d` gap + 2px `#afa8e9` ring (page colour + `border-focus`, dark) |
+
+`bg-primary` (primary-600) and `text-on-primary` (white) are the same in both themes: white on `#3725c7` is 9.33:1.
+
+The Button state fills and the pressed Destructive label added with the Button component are listed with their light and dark values in section 9.
+
+## 2. The semantic layer itself (new structure, Figma values)
+
+Figma has no semantic tokens (audit 8 #9 proposes adding `text/*`, `bg/*`, `border/*`). All 28 semantic tokens (`text-*`, `bg-*`, `border-*`, `icon-*`) are new names. Their **light** values are aliases of Figma primitives, chosen as follows:
+
+- Text on light surfaces uses the 700/800 steps so it passes 4.5:1 (audit 8 #35): `text-error` = error-700 instead of Error/Error (4.34:1, 8.1 #1, #19); `text-muted` = neutral-500 as the minimum grey (Neutrals400 text is 2.61:1, 8.1 #21).
+- `border-strong` = neutral-500 for borders that identify a control (audit 8 #36; Neutrals200/300 are 1.24 and 1.52:1). `border-default` = neutral-200 stays for decorative dividers (audit 8 #30).
+- `border-focus` = primary-600, 9.33:1 on white (audit 8 #21).
+- `bg-primary-hover` = primary-700 (Figma hover hard-codes the same value, `#2C1E9F`).
+- `text-link-hover` = primary-700 (light) / primary-200 (dark): link text on hover, kept separate from `bg-primary-hover` because one value cannot be both a fill under white text and readable text on dark surfaces (review round 2). At least 7.15:1 on every surface it is read on, in both themes.
+- `bg-primary-pressed` = primary-800 (Figma has no Pressed state, audit 8 #19).
+- Subtle status fills use the 50 steps.
+- `icon-default`, `icon-strong`: new roles so icons meet 3:1 (8.1 #52).
+
+## 3. Primitive values that are not exact Figma values
+
+| Token | Value | Figma | Reason | Audit row |
+|---|---|---|---|---|
+| `warning-300` | `#ffdd99` | `#FFE3B4` (Warning/Warning300, 257:52207) | Figma 300 is an exact duplicate of 200; the swatch label documents `#FFDD99`. | 8 #3, recheck Part 3 #23 |
+| `neutral-600` | `#414e62` | none (no Neutrals600) | Fills the gap in the neutral scale. Value taken from the remote Figma paint style `Neutral Gray/600` (181:430). Used as `text-secondary` (8.43:1 on white). | 8 #8 |
+| `neutral-700` | `#2a3442` | `#10161D` (Neutrals/Neutrals700, 90:3660) | Figma 700 duplicates Base Black. That value moves to `neutral-900` (below) and 700 becomes a real step between 600 and 800. | recheck C3, Part 3 #15; 8 #1, #8 |
+| `neutral-800` | `#1a222c` | none | New step for dark surfaces (`bg-surface` dark). | 8 #8 (complete scales); D2 |
+| `primary-800` | `#1c1364` | none | primary-600 at 50% brightness. `bg-primary-pressed` (light). | 8 #8, #19 |
+| `primary-900` | `#110b3c` | none | primary-600 at 30% brightness. `bg-primary-subtle` (dark). | 8 #8; D2 |
+| `error-800` | `#790707` | none | error-600 at 50% brightness; completes the scale. Not referenced by a semantic token yet. | 8 #8 |
+| `error-900` | `#490404` | none | error-600 at 30% brightness. `bg-error-subtle` (dark). | D2 |
+| `warning-800` | `#805102` | none | The Warning800 the audit asks for: text at least 4.5:1 on warning tints (6.32:1 on warning-50, 5.86:1 on warning-100). warning-600 at 50% brightness. | 8 #35 |
+| `warning-900` | `#4d3101` | none | warning-600 at 30% brightness. `bg-warning-subtle` (dark). | D2 |
+| `success-800` | `#0d703f` | none | The Success800 the audit asks for: 5.76:1 on success-50, 5.03:1 on success-200. success-600 at 50% brightness. | 8 #35 |
+| `success-900` | `#084326` | none | success-600 at 30% brightness. `bg-success-subtle` (dark). | D2 |
+
+New tokens that carry an exact Figma value under a new name (not proposals of value, listed so the renames can be reviewed):
+
+- `neutral-900` = `#10161d`: Figma `Base/Base Black` (90:3459). Also absorbs `Neutrals/Neutrals700` (90:3660) and the stray `#0A0A0B` variable (339:6765). T4 default; recheck C3.
+- `white` = `#ffffff`: Figma `Base/Base White`; the remote `White` and `white` styles merge into it. T4 default; 8 #2.
+- `brand-navy` = `#213672`: hard-coded on the RSSB Logo (no Figma variable). Decision D1; 8 #40.
+
+Left out on purpose (not tokens): `Primary/Primary00` and `Primary10` (near-white draft tints, 8 #8), the Secondary purple palette (not in the T5 list; Badge Secondary-Purple uses it, see open questions), the Orange row and remote `Gray/*`, `Neutral Gray/*`, `Indigo`, `Text/Body` styles (T4 defaults, 8 #5, #7), Kwivuza, EjoHeza, Ishema and Imisanzu palettes (D3), and `brand-gold` `#F1AE1D` (audit 8 #40 proposes it; not in the T5 list).
+
+## 4. Type
+
+| Token | Value | Figma | Reason | Audit row |
+|---|---|---|---|---|
+| `highlight-medium` | 18 / **24px** / 500 | 18 / 120% (21.6px) / 500 | The only style with a % line height; px line heights only. 24 rather than 22 keeps it on the 4px grid. | recheck C10, Part 3 #19; 8 #27 |
+| `label-xs` | 10 / 16 / 700 | no style (59 layers use 10/16 Bold unstyled) | New style for button tags, small badges, counters. T4 default. | 8 #23; audit 4 |
+| `button-sm-label`, `button-md-label` | 14 / 20 / 700 | canonical Button labels 14/20 700 (no style applied) | Component styles; values equal `caption-bold`. Weight 700 follows the canonical Button `354:1501`; Sandra's published draft uses 500. | 8 #15, #23; D4 |
+| `button-lg-label` | 16 / 24 / 700 | 16/20 on Primary Large, 14/20 on other Large types | One label size per button size. Equals `content-bold`. | 8 #15; recheck B4; D4 |
+
+Not carried over: the 13 `Mobile/*` styles (T4 default "one type ramp, mobile ramp later"; their 20.52 and 15.96 line heights would round to 20 and 16, 8 #26), and the badge-only weight 600 (8 #24). Figma line heights that are off the 4px grid are kept as they are, because they are exact Figma values: `display-2` 100, `heading-1` 70, `heading-4` 38.
+
+## 5. Spacing and radius
+
+| Token | Value | Figma | Reason | Audit row |
+|---|---|---|---|---|
+| `space-0` | 0px | none | Needed for fixed-height controls (button padding-y). | 8 #10 scale; T4 default |
+| `space-12` | 12px | none (12px hard-coded 37 times) | The missing step. | 8 #10 |
+| `radius-md` | 8px | no radius variable has 8 (102 hard-coded 8px radii; `Spacing/s` bound as radius) | Control radius. | D4; 8 #13 |
+| `radius-lg` | 12px | `Radius/m` = 10 (Card, Modal buttons, Empty State) | 10 is off the 4px grid; 12 is the T4 radius scale step. | 8 #13; T4 default; open question 7 |
+| `radius-full` | 9999px | `Radius/Round` 999, remote `rounded-full` 9999, hard-coded 100 | One "fully round" token. | 8 #14; recheck C5 |
+
+Renamed only (exact Figma values): `space-2` (Spacing/xxs), `space-4` (xs), `space-8` (s), `space-16` (sm and base merged), `space-24` (m), `space-32` (ml), `space-40` (l), `space-48` (xl), `space-64` (xxl), numeric names per 8 #10; `radius-sm` 4 (Radius/s), `radius-xl` 16 (Radius/ml). Dropped: `Radius/sm` 6 (the Input default radius moves to 8, recheck I1), the unnamed `339:7101` (10) and `339:7095` (6) variables (recheck C6; off grid, 8 #11).
+
+## 6. Shadows
+
+| Token | Value (light) | Figma | Reason | Audit row |
+|---|---|---|---|---|
+| `shadow-subtle` | `4px 4px 30px -10px #10161d0d` | Shadows/Shadow - Subtle: x **5** y **5**, blur 30, spread -10, `#10161D` 5% | Offsets snapped to the 4px grid; blur, spread and colour unchanged. | recheck F-S3; 8 #29 |
+| `shadow-float` | `4px 4px 26px 0px #3725c71a` | Shadows/Shadow - Float: x **2** y **2**, blur 26, `#3725C7` 10% | Offsets snapped to the 4px grid (2 rounds up to keep the diagonal light direction); blur and colour unchanged. | recheck F-S3; 8 #29 |
+| `shadow-focus-ring` | 2px `#ffffff` + 2px `#3725c7` | none (Selected rings are 3px `#D7D3F4`, `#EBEEF5`, `#FEE7E7`) | New focus-ring style, 2px ring in Primary with a 2px offset. | 8 #21, #29 |
+
+Dark shadow values: section 1. The remote `Shadow/xs`, `Shadow/xl` and `Drop Shadow/xs` styles are not tokenised (the T5 list names only the two local styles plus a focus ring); audit 8 #29 proposes a 3-step elevation set if they are wanted.
+
+## 7. Button component tokens
+
+| Token | Value | Figma today | Audit row |
+|---|---|---|---|
+| `button-sm-height` / `button-md-height` / `button-lg-height` | 36 / 40 / 48px | S 36, M 40, L 44, 52 or 56 by type and state | D4; 8 #15; recheck B1 |
+| `button-sm-padding-x`, `button-md-padding-x`, `button-lg-padding-x` | 16px | 16 on most variants, 14 on 8 Hover variants | recheck B2, B3. 12 for Small is not supported by the audit (Figma Small uses `Spacing/sm` 16), so all sizes use 16. |
+| `button-sm-padding-y`, `button-md-padding-y`, `button-lg-padding-y` | 0px | 8 or 16 depending on construction | recheck B3 (fixed height, padding 0/16, label centred) |
+| `button-sm-gap`, `button-md-gap`, `button-lg-gap` | 8px | 8, and 10 on Primary S Default and Disabled | 8 #15; recheck B5 |
+| `button-radius` | 8px | 8px hard-coded | D4 |
+| `button-sm-icon` / `button-md-icon` / `button-lg-icon` | 16 / 20 / 20px, written as aliases of `icon-16` / `icon-20` / `icon-20` (T7e; they were aliased to the spacing steps) | spinner frame 24, arrow icon varies | T5 spec; recheck B7 (16px spinner) |
+| `button-*-label` | see section 4 | | |
+
+## 8. Docs-only (not RSSB tokens)
+
+`docs/scripts/chrome-map.mjs` maps the docs site's own variables onto the RSSB tokens. A few chrome-only roles point at primitives instead of semantic tokens (inverse button, code syntax colours, the callout accent border, a stronger decorative border), the chrome keeps its AlignUI-measured spacing, radius and type sizes where they are off the RSSB scale, and its shadows and dialog scrim use neutral-900 or black with alpha. None of these are proposed as RSSB tokens.
+
+## 9. Added with the Button component (T6)
+
+The Button needs a hover, pressed and disabled step for every variant (audit 8 #19: Figma has no Pressed state, Disabled exists on Primary only, and Hover exists only as hard-coded fills). These tokens did not exist after T5. Every pair below is checked by `npm run check:contrast` (section "BUTTON PAIRS", read from `docs/registry/ui/button.tsx`): labels at least 4.5:1 on their fill in every enabled state, disabled labels at least 3:1.
+
+### 9.1 Hover, pressed, focus, motion (round 1)
+
+| Token | Light | Dark (proposed) | Used for | Reason |
+|---|---|---|---|---|
+| `bg-muted-hover` | neutral-200 `#e4e7ec` | neutral-600 `#414e62` | Outline Pressed fill | One step stronger than `bg-muted` (the Outline Hover fill). |
+| `bg-error-subtle-pressed` | error-100 `#fccfcf` | error-800 `#790707` | Destructive Pressed fill | No Figma Pressed state; the next tint after the Hover fill (`bg-error-subtle`). |
+| `text-error-pressed` | error-800 `#790707` | error-300 `#f98686` | Destructive label while pressed | `text-error` (error-700) on error-100 is 4.48:1, just under 4.5:1, so the pressed label goes one step darker (8.10:1). Dark keeps `text-error`'s value (4.76:1 on error-800). |
+| `border-width` | 1px | same | Outline and Destructive button border | Figma strokes are 1px (inside); this names the value. |
+| `focus-ring-width` | 2px | same | Focus outline width | Audit 8 #21 (2px ring, 2px offset); the same values `shadow-focus-ring` encodes. |
+| `focus-ring-offset` | 2px | same | Gap between control and focus outline | As above. |
+| `duration-fast` | 150ms | same | Button colour transitions | Figma has no motion values. 150ms is the docs site's existing hover duration. Off under prefers-reduced-motion. |
+| `ease-standard` | `cubic-bezier(0.4, 0, 0.2, 1)` | same | Button colour transitions | Figma has no motion values; the common "standard" curve, also used by the docs chrome. |
+
+### 9.2 Secondary, Tertiary and Disabled (round 2, after the user's review)
+
+The user asked for: Tertiary as its own variant; Disabled tinted per variant (a faded version of each variant's colours, Figma's Primary500 disabled tint as the model), label at least 3:1; and a dark Secondary that does not look disabled.
+
+| Token | Light | Dark (proposed) | Used for | Reason |
+|---|---|---|---|---|
+| `bg-secondary` | neutral-100 `#f2f4f7` | neutral-600 `#414e62` | Secondary fill | Light is the Figma Secondary fill (`Neutrals/Neutrals100`). Dark was `bg-muted` (neutral-700), which read as disabled; one step lighter. Its own token so chips and other `bg-muted` users keep their value. |
+| `bg-secondary-hover` | neutral-200 `#e4e7ec` | neutral-700 `#2a3442` | Secondary Hover fill | Light is the Figma Secondary Hover fill (`Neutrals/Neutrals200`). Both themes darken on hover; in dark a lighter hover (neutral-500) would leave the focus ring at 2.30:1 on the fill. |
+| `text-on-secondary` | primary-600 `#3725c7` | primary-100 `#d7d3f4` | Secondary and Tertiary label | Light is the Figma Secondary label (`Primary/Primary`, 8.46:1). Dark was primary-300 on neutral-700; now brighter, 5.83:1 on neutral-600. Tertiary uses it too, so its enabled label (primary-100 in dark) stands clearly apart from the disabled one (primary-400); `text-link` (primary-300) was too close. |
+| `text-on-secondary-hover` | primary-700 `#2c1e9f` | primary-100 `#d7d3f4` | Secondary and Tertiary label on hover and press | 9.45:1 / 8.70:1 on the Secondary hover fill; 9.79:1 / 12.77:1 on `bg-primary-subtle`; 8.09:1 / 10.94:1 on `bg-primary-subtle-pressed`. |
+| `bg-secondary-disabled` | neutral-50 `#f9f9fb` | neutral-700 `#2a3442` | Disabled Secondary fill | A faded Secondary fill. In dark it is the old (dull) Secondary fill, clearly different from the enabled neutral-600. |
+| `bg-primary-disabled` | primary-400 `#877cdd` | primary-800 `#1c1364` | Disabled Primary fill | Figma's Primary disabled is Primary500, too close to the enabled Primary600 to read as inactive; primary-400 is the next faded step. Dark: a dim indigo below the page's contrast, so it recedes. |
+| `text-on-primary-disabled` | white `#ffffff` | disabled-grey `#868686` | Disabled Primary label | 3.53:1 light, 4.35:1 dark. Dark was primary-400 (round 2), more saturated than the enabled white label; see 9.3. |
+| `text-link-disabled` | primary-400 `#877cdd` | disabled-indigo `#84839e` | Disabled Secondary and Tertiary label | Faded indigo: 3.35:1 on neutral-50, 3.53:1 on white; dark 3.43:1 on neutral-700, 4.37:1 on neutral-800, 4.96:1 on neutral-900. Dark was primary-400 (round 2); see 9.3. |
+| `text-error-disabled` | disabled-red `#ad7573` (was error-500 until T8 round 3, see 12.6) | disabled-red `#ad7573` | Disabled Destructive label | Faded red: 3.77:1 on white; dark 3.34:1 on neutral-700, 4.25:1 on neutral-800, 4.82:1 on neutral-900. Dark was error-500 (round 2); see 9.3. |
+| `border-error-disabled` | disabled-red `#ad7573` (was error-200 until T8 round 3, see 12.6) | error-800 `#790707` | Disabled Destructive border | Decorative; a disabled control is exempt from 3:1. |
+| `bg-primary-subtle-pressed` | primary-100 `#d7d3f4` | primary-800 `#1c1364` | Tertiary Pressed fill | Hover uses `bg-primary-subtle`; pressed is one step stronger (label 8.09:1 light, 10.94:1 dark). |
+
+Disabled Outline and Ghost use `text-neutral-disabled` (label) and `border-strong-disabled` (Outline border), added in 9.3. Their light values equal `text-muted` and `border-default`, which round 2 used directly. `text-disabled` stays as it was for other components; on the Button it is replaced because it is under 3:1 on white (2.61:1).
+
+`bg-muted-hover` no longer carries the Secondary Hover fill (now `bg-secondary-hover`); it is the Outline Pressed fill only. The Secondary Pressed fill is `bg-primary-subtle` (no new token).
+
+### 9.3 Dark disabled tones (round 3, after the user's review)
+
+In dark, several disabled labels were more saturated than their enabled labels (primary-400 against primary-100, error-500 against error-300, primary-400 against white), so disabled read as emphasised. Rule, dark theme only, enforced by `npm run check:contrast` ("BUTTON DISABLED FADE"): every disabled label, border and fill has OKLCH chroma no higher than the enabled one and less contrast on what it sits on, while the label stays at least 3:1. No existing primitive met both for every variant, so three muted primitives are proposed. Light values are unchanged.
+
+New primitives (same value in both themes; only dark semantic tokens point at them):
+
+| Token | Value | OKLCH (L / C / h) | Reason |
+|---|---|---|---|
+| `disabled-grey` | `#868686` | 0.62 / 0 / – | A grey with no hue. The enabled labels it fades (white, neutral-50) have chroma 0 and 0.003, so any RSSB neutral (chroma 0.02–0.04) would be more saturated. |
+| `disabled-indigo` | `#84839e` | 0.62 / 0.040 / 287 | Primary hue at lower chroma than primary-100 (0.045), the enabled Secondary/Tertiary label in dark. |
+| `disabled-red` | `#ad7573` | 0.62 / 0.071 / 22 | Error hue at half the chroma of error-300 (0.140), the enabled Destructive label in dark. |
+
+New semantic tokens:
+
+| Token | Light | Dark (proposed) | Used for |
+|---|---|---|---|
+| `text-neutral-disabled` | neutral-500 `#637083` | disabled-grey `#868686` | Disabled Outline and Ghost label (light value as before, was `text-muted`) |
+| `border-strong-disabled` | neutral-200 `#e4e7ec` | disabled-grey `#868686` | Disabled Outline border (light value as before, was `border-default`; `border-default` dark neutral-700 has more chroma than the enabled neutral-400 border) |
+
+Dark before → after, with OKLCH chroma and contrast on the disabled fill (lowest surface for transparent buttons):
+
+| Variant | Part | Enabled (C) | Disabled before (C, contrast) | Disabled after (C, contrast) |
+|---|---|---|---|---|
+| Primary | label | white (0) 9.33:1 | primary-400 (0.142) 4.49:1 | disabled-grey (0) 4.35:1 |
+| Primary | fill | primary-600 (0.231) | primary-800 (0.133) | unchanged |
+| Secondary | label | primary-100 (0.045) 5.83:1 | primary-400 (0.142) 3.57:1 | disabled-indigo (0.040) 3.43:1 |
+| Secondary | fill | neutral-600 (0.037) | neutral-700 (0.029) | unchanged |
+| Tertiary | label | primary-100 (0.045) 8.70:1 on raised | primary-400 (0.142) 3.57:1 | disabled-indigo (0.040) 3.43:1 |
+| Outline | label | neutral-50 (0.003) 15.26:1 | neutral-400 (0.023) 6.14:1 | disabled-grey (0) 4.41:1 |
+| Outline | border | neutral-400 (0.023) 4.81:1 on raised | neutral-700 (0.029) 1.00:1 | disabled-grey (0) 3.46:1 |
+| Ghost | label | neutral-50 (0.003) 11.97:1 on raised | neutral-400 (0.023) 4.81:1 | disabled-grey (0) 3.46:1 |
+| Destructive | label | error-300 (0.140) 5.26:1 on raised | error-500 (0.207) 3.63:1 | disabled-red (0.071) 3.34:1 |
+| Destructive | border | error-400 (0.169) 4.44:1 on raised | error-800 (0.144) 1.11:1 | unchanged |
+
+## 10. Icon sizes (T7f)
+
+Figma has no icon size variable: every one of the 74 icon sets on ICONS is a 24x24 frame, and components scale instances by hand (16 Profile, 15 Tick, 14 info, 20 arrow; recheck I10, D4). The Icon component needs three fixed boxes so agents never pick a size by eye.
+
+| Token | Value | Figma today | Reason | Audit row |
+|---|---|---|---|---|
+| `icon-16` | 16px | Profile 16x16 in Input, Tick 15x15 in dropdown items, Button Small spinner proposal 16 | Small box for caption-size text and dense rows; equals `button-sm-icon`. The 1.5 stroke on the 24 grid draws at 1px. | recheck I10, D4, B7 |
+| `icon-20` | 20px | arrow 20 in Input; ink extent of 45 of the 151 ICONS variants is 20x20 | Default box beside body text; equals `button-md-icon` and `button-lg-icon`. Stroke draws at 1.25px. | recheck I10 ("one 20px icon size for leading/trailing slots"), F-IC1 |
+| `icon-24` | 24px | every ICONS frame (24x24, 1.5px stroke) | The drawing grid, for standalone action icons. Stroke draws at 1.5px, the recheck proposal for 24px icons. | recheck F-IC1, §8 #31, #39 |
+
+Strokes scale with the box (the geometry is drawn once on the 24 grid, as in Figma when an instance is resized). Dot marks (the dot of `info-circle`, the dots of `more`) are 2 wide on the 24 grid, as in the source icons and in Figma (the "2.0px vectors" of recheck §7 are these dots).
+
+## 11. Status, info, scrim and disabled text (T7e)
+
+New semantic tokens from existing primitives, so callouts, inputs and modals do not need invented colours. Every text pair is at least 4.5:1 and every border at least 3:1 on each surface its usage note names (`npm run check:contrast`).
+
+| Token | Light | Dark (proposed) | Used for | Contrast (lowest) |
+|---|---|---|---|---|
+| `text-info` | primary-700 `#2c1e9f` | primary-200 `#c3beee` | Info messages, info callout and badge text | 9.79:1 on primary-50 light; 7.15:1 on neutral-700 dark |
+| `bg-info-subtle` | primary-50 `#ebe9f9` | primary-900 `#110b3c` | Info callouts, banners, badges | fill |
+| `border-info` | primary-600 `#3725c7` | primary-300 `#afa8e9` | Edge of an info callout | 7.80:1 on primary-50; 5.75:1 on neutral-700 |
+| `border-warning` | warning-800 `#805102` | warning-400 `#ffc768` | Edge of a warning callout, warning input | 6.32:1 on warning-50; 7.76:1 on warning-900. warning-700 (2.90:1 on warning-50) is too light |
+| `border-success` | success-800 `#0d703f` | success-400 `#76ecb1` | Edge of a success callout, success input | 5.76:1 on success-50; 7.82:1 on success-900. success-700 (2.95:1 on success-50) is too light |
+| `bg-scrim` | `#10161d80` (neutral-900 at 50%) | `#000000b3` (black at 70%; was neutral-900 at 80%, changed in section 12) | The layer behind a modal or drawer | decorative; dark needs more opacity to read over a near-black page |
+
+Info has no hue of its own in Figma (there is no blue scale); it uses the primary indigo, so an info callout reads as RSSB-branded guidance. `border-error` (existing) now also names `bg-error-subtle` for error callouts (3.92:1 light, 5.69:1 dark).
+
+`text-disabled` was neutral-400 (2.61:1 on white), below the 3:1 floor the Button keeps for its disabled labels. It now follows the Button's faded-disabled rule (`text-neutral-disabled`): neutral-500 in light (4.56:1 on neutral-100, 5.03:1 on white) and the hueless `disabled-grey` in dark (3.46:1 on neutral-700, 5.00:1 on neutral-900). In light it equals `text-muted`; a disabled control also shows its faded border or fill and the not-allowed pointer.
+
+## 12. Tokens for the component waves (T8)
+
+One batch for the form, display and overlay/navigation waves, so component workers never edit `tokens.json`. Each value comes from a benchmark decision, which overrides the Figma briefs (`audit/briefs/README-forms.md`, `audit/briefs/README-display-overlay.md` §6) where they differ. Reason files: **F** = `audit/benchmarks/DECISIONS-forms.md`, **D** = `audit/benchmarks/DECISIONS-display.md`, **O** = `audit/benchmarks/DECISIONS-overlay-nav.md`; **B** = the user decision of 2026-11-25 (solid red confirm Button) with Button flag B2 in F. None of these exists in Figma. Every colour pair below is checked by `npm run check:contrast` (from the usage notes and the Button colour table).
+
+### 12.1 Colour
+
+| Token | Light | Dark (proposed) | Used for | Reason | Contrast (lowest) |
+|---|---|---|---|---|---|
+| `border-primary` | primary-600 `#3725c7` | primary-300 `#afa8e9` | Field edge on hover and focus, open Select; unchecked control edge on hover; in dark the edge of a checked checkbox, radio and on switch | F D-F7, D-F12, D-W1 (README-forms proposal). `border-focus` has the same values but is the focus ring only | 8.87:1 on neutral-50; 5.75:1 on neutral-700 |
+| `border-selected` | primary-600 `#3725c7` | primary-300 `#afa8e9` | 1px edge of a selected selectable Card | D D-CA7. Same values as `border-focus`, which stays the focus ring only | 7.80:1 on primary-50; 5.75:1 on neutral-700 |
+| `bg-avatar` | neutral-200 `#e4e7ec` | neutral-600 `#414e62` | Avatar fallback fill (initials, icon) | D D-AV3: one neutral fill, distinct from the `bg-muted` UserChip | initials `text-secondary` 6.80:1 / 5.56:1 |
+| `bg-progress` | primary-600 `#3725c7` | primary-300 `#afa8e9` | ProgressBar indicator, brand Spinner arc | D D-L3: 3:1 against the `bg-muted` track; `bg-primary` is 1.35:1 on the dark track | 8.46:1 on neutral-100; 5.75:1 on neutral-700 |
+| `bg-error` | error-700 `#c20a0a` | error-800 `#790707` | destructive-confirm Button fill | B. Light: error-600 (Figma Error) gives white 4.34:1, so the next step. Dark: error-700 leaves the focus ring at 2.87:1 on the fill and the page gap at 2.89:1, so one step darker (ring 5.20:1) | white 6.28:1 / 11.37:1 |
+| `bg-error-hover` | error-800 `#790707` | error-900 `#490404` | its Hover fill | B. Darker on hover in both themes: no lighter red keeps white at 4.5:1 and the dark focus ring at 3:1 | white 11.37:1 / 16.12:1 |
+| `bg-error-pressed` | error-900 `#490404` | error-900 `#490404` | its Pressed fill | B. In dark it equals Hover: the red scale has no darker step that still reads as red | white 16.12:1 |
+| `bg-error-disabled` | disabled-red `#ad7573` (was error-500 `#f64c4c` in round 1) | disabled-red-dark `#502827` | its Disabled fill | B, the faded-disabled rule in both themes (section 9.3, extended to light in T8 round 2). Light: error-500 was as saturated as the enabled error-700 (OKLCH chroma 0.207) and read brighter than the enabled button; the existing muted `disabled-red` (chroma 0.071) keeps white at 3.77:1 (< 6.28:1 enabled). Dark: the faded-disabled rule (section 9.3) needs a fill with less chroma than error-800 and no more contrast against `bg-page`, `bg-surface` and `bg-raised` than error-800 has (1.60, 1.41, 1.11:1); no red primitive meets it (error-900 is 1.28:1 on neutral-700), so a new muted primitive | label 3.77:1 / 3.45:1 |
+| `text-on-error` | white `#ffffff` | white `#ffffff` | destructive-confirm label and spinner | B | 6.28:1 light, 11.37:1 dark |
+| `text-on-error-disabled` | white `#ffffff` | disabled-grey `#868686` | its disabled label | B, the faded-disabled rule (section 9.3): hueless, below the enabled contrast, at least 3:1 | 3.77:1 / 3.45:1 |
+
+New primitive (same value in both themes; only the dark `bg-error-disabled` points at it), like the three in section 9.3:
+
+| Token | Value | OKLCH (L / C / h) | Reason |
+|---|---|---|---|
+| `disabled-red-dark` | `#502827` | 0.33 / 0.060 / 22 | Error hue at well under half the chroma of error-800 (0.144); 1.45 / 1.28 / 1.00:1 on neutral-900 / 800 / 700, so it recedes like the dark disabled Primary fill, and `disabled-grey` reads 3.45:1 on it. |
+| `bg-scrim` (changed) | `#10161d80` (unchanged) | `#000000b3` (was `#10161dcc`) | Dialog, sheet and drawer scrim | O D-X3 (README-display-overlay §3): black at 70% in dark | decorative |
+
+### 12.2 Sizes (spacing family)
+
+| Token | Value | Used for | Reason |
+|---|---|---|---|
+| `control-sm-height` / `control-md-height` / `control-lg-height` | 36 / 40 / 48px | Every single-line control: Button, Input, Select, SearchField, OTP cells, field action squares, selection rows and menu items (minimum) | F D-F9, D-F11, D-M1. One source: `button-sm-height`, `button-md-height` and `button-lg-height` now alias them (`"alias"` in tokens.json, `var(--rssb-control-*-height)` in tokens.css); the values did not change |
+| `selection-sm-size` / `selection-md-size` | 16 / 20px | Checkbox and radio box | F D-C3 (README-forms §8) |
+| `switch-sm-width`, `switch-sm-height`, `switch-md-width`, `switch-md-height` | 32 / 16 / 40 / 20px | Switch track | F D-W1, D-W2 (README-forms) |
+| `menu-min-width`, `menu-max-width`, `menu-max-height` | 192 / 320 / 352px | DropdownMenu content only (a native Select draws its own list) | F D-S5, D-M6; max height 288 → 336 → 352 in 12.8 |
+| `avatar-16`, `avatar-24`, `avatar-32`, `avatar-40`, `avatar-48`, `avatar-64` | 16 … 64px | Avatar sizes 2xs … xl | D D-AV1 (six sizes; 56 dropped) |
+| `empty-state-media`, `empty-state-media-sm` | 64 / 48px | EmptyState icon holder and illustration slot | D D-E3 |
+| `measure-narrow` | 400px | Text width in an EmptyState | D D-E3 |
+| `dialog-sm-width`, `dialog-md-width`, `dialog-lg-width` | 440 / 576 / 640px | Dialog widths at `breakpoint-sm` and up | O D-D1 |
+| `table-row-comfortable-height`, `table-row-compact-height` | 56 / 44px | Table row minimum heights | O D-T1 |
+| `sidenav-width`, `sidenav-collapsed-width` | 272 / 80px | SideNav panel and drawer; collapsed rail | O D-S1, D-S3 |
+| `progress-sm-height`, `progress-md-height` | 4 / 8px | ProgressBar track | D D-L3 |
+| `logo-height` | 40px | RSSB logo in the SideNav header and top bar | O E2 |
+
+### 12.3 Stroke, breakpoints, stacking
+
+| Token | Value | Used for | Reason |
+|---|---|---|---|
+| `selection-mark-width` | 2px | Checkbox tick and indeterminate bar, switch-thumb tick (border family: class `stroke-selection-mark-width`) | F D-C1, tokens table (README-forms) |
+| `breakpoint-sm` / `breakpoint-md` / `breakpoint-lg` | 640 / 768 / 1024px | The preset's only screens (`sm:`, `md:`, `lg:`); Tailwind's `xl` and `2xl` are gone from the preset | O D-X2, D D-CA3, D-E3 |
+| `z-sticky` / `z-overlay` / `z-popover` / `z-toast` | 10 / 40 / 50 / 60 | Stacking order (classes `z-sticky` …); Tailwind's `z-10` … `z-50` are gone from the preset | O D-X1 (popover above overlay, so a menu opened in a Dialog shows) |
+
+### 12.4 Usage notes widened (no new value)
+
+`bg-primary`, `bg-primary-hover`, `bg-primary-disabled`, `text-on-primary`, `text-on-primary-disabled`: primary-filled controls (checked checkbox and radio, on switch; F D-F12, D-W4). `bg-primary-subtle`: highlighted menu item, current nav item and page, selected card; not a checked box (F). `bg-subtle`: disabled fields, verifying OTP cells, never read-only (F D-F8, D-O4). `border-default`: read-only field edge (F D-F8). `text-neutral-disabled`, `border-strong-disabled`, `border-error`: fields and selection controls (F). `icon-default`: off switch thumb (F D-W2). `text-link`, `text-error`, `text-warning`, `text-success`: also icons beside their text; `text-link` no longer names eyebrow labels (D D-C4, README-display-overlay §6.3). `bg-muted`: Skeleton and ProgressBar track (D D-L3, D-L4). `bg-muted-hover`: UserChip hover (D D-AV5), with `text-primary`, `text-secondary`, `icon-default` and `icon-strong` now checked on it. `icon-strong`: also on `bg-primary-subtle` (open Accordion row, O D-A1, D-A2). `text-secondary`: avatar initials on `bg-avatar`. `icon-24`: no longer names the dialog close (O D-X5). `label-xs` and `caption-bold`: no longer Badge labels (D D-B2). `shadow-subtle`: the Card default is an edge, not this shadow (D D-CA2).
+
+### 12.5 Proposed by the briefs and dropped by the benchmarks
+
+| Token | Dropped because | Reason |
+|---|---|---|
+| `badge-sm-height`, `badge-md-height` | Badge height comes from its line height and `space-2` / `space-4` padding | D D-B2 |
+| `bg-accent-subtle`, `text-accent` | No Secondary-Purple badge | D D-B1 |
+| `avatar-56` | Six avatar sizes | D D-AV1 |
+| `status-dot` | No card eyebrow dot, no avatar status dot | D D-CA4, D-AV4 |
+| `scrollbar-thumb` | Native, unstyled scrollbars | D D-SA1 |
+| `bg-skeleton` | Skeleton uses `bg-muted` | D D-L4 |
+| `accordion-indicator` | Chevron, no disc | O D-X4 |
+| `button-xs-*`, a dark read-only fill | No xs Button; read-only has no fill | F tokens table, D-F8, D-F10 |
+
+### 12.6 Disabled fade in light (T8 rounds 2 and 3)
+
+`npm run check:contrast` applies the faded-disabled rule (section 9.3) to both themes: every disabled label, border and fill has OKLCH chroma no higher than the enabled one and less contrast. Neutral rule: when the enabled and the disabled colour both have chroma under 0.04 (greys), a chroma difference is not perceptible and only the contrast condition applies. There is no exception list.
+
+| Token | Light before | Light after | Reason |
+|---|---|---|---|
+| `text-error-disabled` | error-500 `#f64c4c` (chroma 0.2067, 3.47:1 on white) | disabled-red `#ad7573` (0.0711, 3.77:1) | error-500 was as saturated as the enabled `text-error` (error-700, 0.2067, 6.28:1), so the disabled Destructive label read as emphasised. Dark keeps disabled-red |
+| `border-error-disabled` | error-200 `#fa9e9e` (0.1102, 2.01:1) | disabled-red `#ad7573` (0.0711, 3.77:1) | Matches the faded label, as the enabled border matches the enabled label; lower chroma and contrast than the enabled `border-error` (error-600, 0.2448, 4.34:1). Decorative, exempt from 3:1. Dark keeps error-800 |
+
+Outline and Ghost (light): `text-neutral-disabled` neutral-500 (chroma 0.034, 5.03:1) against `text-primary` neutral-900 (0.017, 18.19:1) pass under the neutral rule; their values are unchanged.
+
+### 12.7 Switch edge and disabled icon (Switch round 2)
+
+| Token | Light | Dark (proposed) | Used for | Reason | Contrast |
+|---|---|---|---|---|---|
+| `border-switch-on` (now `border-selection-on`, 12.9) | transparent `#00000000` | primary-300 `#afa8e9` | Edge of an on switch track, at rest, on hover and pressed | F D-F12, D-W1: the edge exists only for dark, where `bg-primary` is 1.35 to 1.95:1 against the surfaces. `border-primary` (primary-600 in light) drew a lighter 1px rim around the hover fill `bg-primary-hover`; transparent lets the fill show edge to edge | light: the `bg-primary` fill, 9.33:1 on white; dark: the edge, 8.32 / 7.33 / 5.75:1 on neutral-900 / 800 / 700 |
+| `border-switch-on-disabled` (now `border-selection-on-disabled`, 12.9) | transparent `#00000000` | disabled-grey `#868686` | Edge of a disabled on switch track | `border-strong-disabled` (neutral-200 in light) drew a grey rim around the `bg-primary-disabled` fill. Dark keeps a hueless faded edge so the track stays visible (`bg-primary-disabled` is 1.01:1 on neutral-800); less chroma and contrast than the on edge | decorative; dark 5.00 / 4.41 / 3.46:1 |
+| `icon-disabled` | disabled-grey `#868686` | disabled-grey `#868686` | Thumb of a disabled off switch (a non-text mark of a disabled control) | The faded-disabled rule (section 9.3): `text-neutral-disabled` is neutral-500 in light, the same grey as the enabled `icon-default` thumb, so the disabled thumb did not fade. Hueless, fainter than `icon-default`, at least 3:1. neutral-400 (2.45:1 on neutral-50) was too faint to keep the 3:1 legibility floor | 3.46:1 on neutral-50 (enabled 5.03:1); dark 4.41:1 on neutral-800 (enabled 6.14:1) |
+
+The disabled on tick keeps `bg-primary-disabled` (3.53:1 light, 4.35:1 dark on the disabled thumb): `icon-disabled` on the dark disabled thumb (`text-on-primary-disabled`, also disabled-grey) would be 1:1.
+
+Fade rule, fills (`npm run check:contrast`): a disabled fill passes when it has no more contrast against the surfaces than the enabled fill, or when both fills are neutral (chroma under 0.04) and the disabled fill stays under 1.1:1 against every surface. A neutral tint that faint cannot read as emphasis; it lets a disabled control sit on `bg-subtle` (1.05:1 on white) while its enabled state is `bg-surface`, as disabled fields do.
+
+### 12.8 Divider in dark and menu height (T10)
+
+| Token | Before | After | Reason | Contrast |
+|---|---|---|---|---|
+| `border-default` (dark) | neutral-700 `#2a3442` | neutral-600 `#414e62` | neutral-700 is also `bg-raised` (and `bg-muted`) in dark, so a menu separator, a divider in a dialog or the outline of a raised card drew nothing (1.00:1), and on `bg-surface` it was faint (1.27:1). neutral-600 is the next step up and stays well below `border-strong` (neutral-400), so a decorative edge still reads quieter than an edge that identifies a control, and a read-only field (`border-default`) still differs from an editable one (`border-strong`). Light is unchanged | dark, before → after: `bg-page` 1.45 → 2.16, `bg-surface` 1.27 → 1.90, `bg-raised` 1.00 → 1.49, `bg-subtle` 1.27 → 1.90, `bg-muted` 1.00 → 1.49. Light: 1.24 on white, 1.18 on `bg-subtle`. `npm run check:contrast` now requires 1.15:1 (light) and 1.3:1 (dark) on every surface the note names ("Visible on") |
+| `menu-max-height` | 288px | 336px | 288 (seven 40 rows) cut the account menu (two items, a labelled group of three, a separator, Sign out: 304 tall measured in the browser), so Sign out scrolled out of view. 336 = eight 40 rows plus 16 for padding, edge and a separator. Under a coarse pointer (48 rows) the same menu is 352 tall, so the value was raised again to 352 (boss, 2026-11-26) to fit it whole on touch | n/a |
+
+`border-default` dark now equals `bg-secondary`, `bg-muted-hover` and `bg-avatar` (neutral-600): never draw a `border-default` edge around those fills (no component does).
+
+### 12.9 Shared form fixes (T12)
+
+The Switch edge tokens of 12.7 become the edge of every "on" selection control. Checkbox and Radio drew their checked edge with `border-primary` and their disabled checked edge with `border-strong-disabled`; in light that showed a lighter primary-600 rim around the `bg-primary-hover` fill on hover and a neutral-200 grey rim around the `bg-primary-disabled` fill, the two faults the Switch fixed in its round 2. One pair now serves all three controls, so the checked checkbox, the chosen radio and the on switch look the same in every state. `border-switch-on` and `border-switch-on-disabled` are removed (renamed; nothing else read them).
+
+| Token | Light | Dark (proposed) | Used for | Reason | Contrast |
+|---|---|---|---|---|---|
+| `border-selection-on` | transparent `#00000000` (was `border-primary` primary-600 on Checkbox and Radio) | primary-300 `#afa8e9` (unchanged) | Edge of a checked checkbox, a chosen radio and an on switch track, at rest, on hover and pressed | F D-F12, D-W1: the edge exists only for dark, where `bg-primary` is 1.35 to 1.95:1 against the surfaces. In light the fill is the boundary, so a transparent edge removes the hover rim | light: the `bg-primary` fill, 9.33:1 on white; dark: the edge, 8.32 / 7.33 / 5.75:1 on neutral-900 / 800 / 700 |
+| `border-selection-on-disabled` | transparent `#00000000` (was `border-strong-disabled` neutral-200 on Checkbox and Radio) | disabled-grey `#868686` (unchanged) | Edge of a disabled checked checkbox, chosen radio or on switch track | Light: no grey rim around the faded fill. Dark: the faded-disabled rule (9.3): chroma 0, less contrast than `border-selection-on` on every surface, so the faded fill (`bg-primary-disabled`, 1.01:1 on neutral-800) keeps a visible edge | decorative; dark 5.00 / 4.41 / 3.46:1 (enabled edge 8.32 / 7.33 / 5.75:1) |
+
+`npm run check:contrast` reads the edges from each component's colour table (Checkbox and Radio `checkedEdge`, Switch `onEdge`): the transparent light edge is reported as no edge, and the dark edge is checked at 3:1 against `bg-page`, `bg-surface` and `bg-raised`. `checkbox.test.mjs`, `radio.test.mjs` and `switch.test.mjs` check the painted edge in both themes in the browser, at rest, on hover and disabled.
+
+| Token | Value | Used for | Reason |
+|---|---|---|---|
+| `search-field-min-width` | 192px | The smallest width of the SearchField box when a submit Button sits beside it | The box used to shrink without limit (`min-w-0`), so in a narrow row (a phone, a side panel) the Button squeezed the box until a query no longer showed. 192 (the `menu-min-width` value) leaves about 13 characters between the magnifier and Clear at md: a member ID or a short name. On a 360 phone (328 inside the 16 gutters) the box and a md "Search" Button still share the row; a longer translated label ("Rechercher un membre") wraps the Button under the box, at the start, `space-8` below |
+

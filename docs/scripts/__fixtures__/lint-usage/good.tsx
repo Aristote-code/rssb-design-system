@@ -1,0 +1,139 @@
+// lint:usage fixture: correct RSSB usage. `npm run test:lint-usage` expects 0 findings.
+// It also holds the near-misses the linter must NOT flag (anchors that look like hex,
+// dynamic values, spreads, unitless style numbers, layout-only arbitrary values, icons
+// named by a variable, icons labelled on their control).
+import * as React from "react";
+import Link from "next/link";
+import { Button, type ButtonVariant } from "@/components/ui/button";
+import { Icon, type IconName } from "@/components/ui/icon";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { Fieldset } from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
+
+export function ClaimFormActions({ saving }: { saving: boolean }) {
+  return (
+    <div className="flex flex-wrap justify-end gap-8 border-t border-default pt-24">
+      <Button variant="outline">Back</Button>
+      <Button variant="secondary">Save draft</Button>
+      <Button type="submit" form="claim-form" loading={saving} trailingIcon="arrow-right">
+        Submit claim
+      </Button>
+    </div>
+  );
+}
+
+export function MemberCard({ name, variant }: { name: string; variant: ButtonVariant }) {
+  const headingId = React.useId();
+  return (
+    <section
+      aria-labelledby={headingId}
+      className="rounded-lg bg-surface p-24 text-primary shadow-subtle"
+      style={{ opacity: 1, zIndex: 1, margin: 0, flexGrow: 1 }}
+    >
+      <h2
+        id={headingId}
+        className="text-feature-bold"
+      >
+        {name}
+      </h2>
+      <p className="text-secondary">Member since 2019. Contributions up to date.</p>
+      <a href="#add-dependant" className="text-link">
+        Add a dependant
+      </a>
+      <a href="#feed">Latest updates</a>
+      <div className="grid grid-cols-[1fr_auto] items-center gap-12">
+        <Button variant={variant} size="sm">
+          View details
+        </Button>
+        <Button iconOnly variant="ghost" size="sm" aria-labelledby={headingId}>
+          <Icon name="search-normal" />
+        </Button>
+      </div>
+    </section>
+  );
+}
+
+const rowActionProps = { "aria-label": "Edit dependant" };
+
+export function DependantRow({ onEdit }: { onEdit: () => void }) {
+  return (
+    <tr className="hover:bg-subtle">
+      <td className="px-12 text-primary">Uwase Aline</td>
+      <td className="w-button-sm-height">
+        <Button iconOnly variant="ghost" size="sm" onClick={onEdit} {...rowActionProps}>
+          <Icon name="edit" />
+        </Button>
+      </td>
+      <td>
+        <Button asChild variant="tertiary" size="sm" data-testid="claims-link">
+          <Link href="/claims">View claims</Link>
+        </Button>
+      </td>
+    </tr>
+  );
+}
+
+export function StatusNote({ tone }: { tone: "success" | "warning" | "error" }) {
+  const colour = `var(--rssb-text-${tone})`;
+  return (
+    <p role="status" style={{ color: colour, "--note-gap": "var(--rssb-space-4)" } as React.CSSProperties}>
+      <span style={{ marginInlineEnd: "var(--note-gap)" }}>Contribution received.</span>
+    </p>
+  );
+}
+
+export function PaymentStatus({ paid, statusIcon }: { paid: boolean; statusIcon: IconName }) {
+  return (
+    <div className="flex items-center gap-8">
+      <Icon name={statusIcon} size={16} />
+      <Icon name="tick-circle" aria-label={paid ? "Paid" : "Not paid"} />
+      <Icon name={paid ? "status-success" : "status-error"} />
+      <Icon name="status-warning" size={16} aria-label="Due soon" />
+      <Icon name="status-info" />
+      <Icon name="chevron-down" size={24} className="text-icon-default" />
+      <span className="flex items-center gap-4 text-secondary">
+        <Icon name="calendar" size={16} />
+        Due 15 December
+      </span>
+      <Link href="/notifications" aria-label="Open notifications">
+        <Icon name="notification" />
+      </Link>
+      <Button asChild iconOnly variant="ghost" aria-label="Back to claims">
+        <Link href="/claims">
+          <Icon name="arrow-left" />
+        </Link>
+      </Button>
+      <Button variant="tertiary" leadingIcon="add">
+        Add dependant
+      </Button>
+    </div>
+  );
+}
+
+// Parts are checked against their own props; raw inputs that no component replaces are fine.
+export function ContactForm({ token, onDelete }: { token: string; onDelete: () => void }) {
+  return (
+    <form className="grid gap-24" noValidate>
+      <input type="hidden" name="csrf" value={token} />
+      <Input label="Phone number" type="tel" name="phone" autoComplete="tel" />
+      <Fieldset legend="Date of birth" hint="For example, 27 3 1985" required>
+        <Input label="Year" inputMode="numeric" name="year" />
+      </Fieldset>
+      <input type="file" name="receipt" accept="application/pdf" />
+      <DropdownMenu>
+        <DropdownMenuTrigger>
+          <Button variant="ghost" size="sm" iconOnly aria-label="More actions for claim CLM-0142">
+            <Icon name="more" />
+          </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end">
+          <DropdownMenuItem leadingIcon="eye">View claim</DropdownMenuItem>
+          <DropdownMenuSeparator />
+          <DropdownMenuItem variant="destructive" leadingIcon="trash" onSelect={onDelete}>
+            Delete claim
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </form>
+  );
+}

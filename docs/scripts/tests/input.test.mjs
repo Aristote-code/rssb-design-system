@@ -1,0 +1,279 @@
+// Input checks in a real browser, plus a static check of its source. Run by npm run test:components
+// (or alone: npm run test:components -- --only input, or node scripts/tests/input.test.mjs [baseUrl]).
+//
+// 0. Source: registry/ui/input.tsx (and the field.tsx it builds on) style themselves with preset classes only.
+// 1. Size parity (fixtures, one row per size): the field box and the Button beside it are both
+//    36 / 40 / 48 tall and share top and bottom; every fixture box measures its size's height.
+// 2. Wiring: the label click focuses the input; aria-describedby lists the error id, then the hint id;
+//    the described text starts with the hidden "Error:"; aria-invalid and aria-required; "(required)"
+//    hidden from screen readers, "(optional)" read; a read-only field shows neither; a Fieldset
+//    carries the necessity and the error, its inputs follow invalid.
+// 3. Focus look: the focused input draws a 2px solid border-focus outline 2px away around the box and
+//    a border-primary edge (an error keeps border-error); real hover turns the edge border-primary.
+// 4. Keyboard: Tab order input -> Show password -> next input; disabled skipped; read-only reached and
+//    not editable; the action is named "Show password" and toggles type, name and the polite status,
+//    keeps focus; a pointer press keeps focus and the caret in the input.
+// 5. Layout: a long translated label, hint and error wrap at 390 wide with no sideways overflow.
+// 6. No console errors on the page and fixtures; axe on the Input page (AXE_PATH), light and dark,
+//    1440 and 390.
+import { axe, check, done, loadPlaywright, noConsoleErrors, open, registryUsesPreset, section } from "./_lib.mjs";
+
+const PAGE = "/components/input";
+const FIXTURES = "/components/input/fixtures";
+const HEIGHT = { sm: 36, md: 40, lg: 48 };
+
+section("SOURCE");
+await registryUsesPreset("input");
+
+const { chromium } = await loadPlaywright();
+const browser = await chromium.launch();
+
+/** The computed colour of a token, for comparing with computed styles. */
+const tokenColour = (page, token) =>
+  page.evaluate((t) => {
+    const probe = document.createElement("div");
+    probe.style.color = `var(--rssb-${t})`;
+    document.body.append(probe);
+    const c = getComputedStyle(probe).color;
+    probe.remove();
+    return c;
+  }, token);
+
+// ---- 1. Sizes --------------------------------------------------------------------------------
+{
+  section("SIZE PARITY");
+  const { ctx, page } = await open(browser, FIXTURES);
+  for (const s of ["sm", "md", "lg"]) {
+    const row = page.locator(`[data-case="parity-${s}"]`);
+    const box = await row.locator('[data-rssb="field-box"]').boundingBox();
+    const btn = await row.locator('[data-rssb="button"]').boundingBox();
+    check(box.height === HEIGHT[s] && btn.height === HEIGHT[s], `${s}: field box ${box.height} and Button ${btn.height} are both ${HEIGHT[s]} tall`);
+    check(Math.abs(box.y - btn.y) < 0.5 && Math.abs(box.y + box.height - (btn.y + btn.height)) < 0.5, `${s}: box and Button share top and bottom (box ${box.y}, button ${btn.y})`);
+  }
+  const boxes = await page.$$eval("[data-case] [data-rssb='field-box']", (els) =>
+    els.map((e) => ({ size: e.dataset.size, h: e.getBoundingClientRect().height, c: e.closest("[data-case]").dataset.case })),
+  );
+  const bad = boxes.filter((b) => b.h !== HEIGHT[b.size]);
+  check(bad.length === 0, `${boxes.length} fixture boxes measure 36 / 40 / 48 by size`, bad.slice(0, 5).map((b) => JSON.stringify(b)));
+  const actions = await page.$$eval("[data-case] [data-rssb='field-action']", (els) =>
+    els.map((e) => ({ size: e.closest("[data-rssb='field-box']").dataset.size, h: e.getBoundingClientRect().height, w: e.getBoundingClientRect().width })),
+  );
+  const badA = actions.filter((a) => a.h !== HEIGHT[a.size] - 2 || a.w < HEIGHT[a.size] - 2);
+  check(actions.length > 0 && badA.length === 0, `${actions.length} Show / Hide actions are as tall as the box inside its border (34 / 38 / 46) and at least as wide`, badA.slice(0, 3).map((a) => JSON.stringify(a)));
+  const icons = await page.$$eval("[data-case] [data-rssb='field-box'] svg[data-icon]", (els) =>
+    els.map((e) => ({ size: e.closest("[data-rssb='field-box']").dataset.size, w: e.getBoundingClientRect().width })),
+  );
+  check(icons.length > 0 && icons.every((i) => i.w === (i.size === "sm" ? 16 : 20)), `${icons.length} leading icons are 16 at sm and 20 at md and lg`);
+  await ctx.close();
+}
+
+// ---- 2. Wiring --------------------------------------------------------------------------------
+{
+  section("WIRING");
+  const { ctx, page } = await open(browser, FIXTURES);
+  await page.click('label[for="fx-member"]');
+  check(await page.evaluate(() => document.activeElement?.id === "fx-member"), "a click on the label focuses the input");
+
+  const err = await page.evaluate(() => {
+    const input = document.getElementById("fx-error");
+    const ids = (input.getAttribute("aria-describedby") ?? "").split(/\s+/);
+    const els = ids.map((id) => document.getElementById(id));
+    const text = els.map((e) => e?.textContent?.replace(/\s+/g, " ").trim()).join(" | ");
+    const order = els.map((e) => (e?.dataset.rssb === "field-error" ? "error" : e ? "hint" : "missing"));
+    const errEl = els.find((e) => e?.dataset.rssb === "field-error");
+    const errTop = errEl?.getBoundingClientRect().top;
+    const hintTop = els.find((e) => e && e.dataset.rssb !== "field-error")?.getBoundingClientRect().top;
+    const boxTop = input.closest("[data-rssb='field-box']").getBoundingClientRect().top;
+    const labelTop = document.querySelector('label[for="fx-error"]').getBoundingClientRect().top;
+    return { order, text, invalid: input.getAttribute("aria-invalid"), required: input.getAttribute("aria-required"), nativeRequired: input.required, live: errEl?.closest("[aria-live],[role=alert],[role=status]") !== null, layout: [labelTop, hintTop, errTop, boxTop] };
+  });
+  check(err.order.join() === "error,hint", `aria-describedby lists the error, then the hint (${err.order.join(", ")})`);
+  check(err.text.startsWith("Error: Enter all 16 digits"), `the description is read as "${err.text.slice(0, 60)}…" (hidden "Error:" first)`);
+  check(err.invalid === "true", "aria-invalid=true on the input in error");
+  check(err.required === "true" && err.nativeRequired, "required input has required and aria-required=true");
+  check(!err.live, "the field error is not a live region (read with the field, D-F4)");
+  check(err.layout.every((v, i, a) => i === 0 || v > a[i - 1]), `order on screen: label, hint, error, box (tops ${err.layout.map(Math.round).join(" < ")})`);
+
+  const name = (id) =>
+    page.evaluate((i) => {
+      const label = document.querySelector(`label[for="${i}"]`);
+      // Accessible name of the label: its text without aria-hidden parts.
+      const clone = label.cloneNode(true);
+      clone.querySelectorAll('[aria-hidden="true"]').forEach((n) => n.remove());
+      return { visible: label.textContent.replace(/\s+/g, " ").trim(), read: clone.textContent.replace(/\s+/g, " ").trim() };
+    }, id);
+  const req = await name("fx-member");
+  check(req.visible === "Member ID (required)" && req.read === "Member ID", `required: shows "${req.visible}", reads "${req.read}" (aria-required says it)`);
+  const opt = await name("fx-optional");
+  check(opt.visible === "Email address (optional)" && opt.read === "Email address (optional)", `optional: shows and reads "${opt.read}"`);
+  const ro = await name("fx-readonly");
+  check(ro.visible === "Employer", `read-only: no necessity word ("${ro.visible}")`);
+  const noReqAttr = await page.evaluate(() => !document.getElementById("fx-optional").hasAttribute("aria-required") && !document.getElementById("fx-member").hasAttribute("aria-invalid"));
+  check(noReqAttr, "optional input has no aria-required; a valid input has no aria-invalid");
+
+  const fs = await page.evaluate(() => {
+    const f = document.getElementById("fx-dob");
+    const ids = (f.getAttribute("aria-describedby") ?? "").split(/\s+/);
+    const legend = f.querySelector("legend").textContent.replace(/\s+/g, " ").trim();
+    const labels = ["fx-dob-day", "fx-dob-month", "fx-dob-year"].map((i) => document.querySelector(`label[for="${i}"]`).textContent.trim());
+    const invalid = ["fx-dob-day", "fx-dob-month", "fx-dob-year"].map((i) => document.getElementById(i).getAttribute("aria-invalid"));
+    const disabled = document.getElementById("fx-address-district");
+    return { order: ids.map((i) => (document.getElementById(i)?.dataset.rssb === "field-error" ? "error" : "hint")), legend, labels, invalid, disabled: disabled.disabled && disabled.closest("[data-rssb='field-box']").hasAttribute("data-disabled") };
+  });
+  check(fs.order.join() === "error,hint", "Fieldset: aria-describedby on the fieldset lists the error, then the hint");
+  check(fs.legend === "Date of birth (required)" && fs.labels.join() === "Day,Month,Year", `Fieldset: the legend carries the necessity ("${fs.legend}"), the inputs do not (${fs.labels.join(", ")})`);
+  check(fs.invalid.join() === ",,true", `Fieldset error: inputs follow it unless invalid={false} (aria-invalid ${JSON.stringify(fs.invalid)})`);
+  check(fs.disabled, "a disabled Fieldset disables its inputs and draws them disabled");
+  await ctx.close();
+}
+
+// ---- 3. Focus and hover look --------------------------------------------------------------
+{
+  section("FOCUS AND HOVER");
+  const { ctx, page } = await open(browser, FIXTURES);
+  const focusColour = await tokenColour(page, "border-focus");
+  const primary = await tokenColour(page, "border-primary");
+  const errorColour = await tokenColour(page, "border-error");
+  const strong = await tokenColour(page, "border-strong");
+  const look = (id) =>
+    page.evaluate((i) => {
+      const box = document.getElementById(i).closest("[data-rssb='field-box']");
+      const layer = box.querySelector("[data-field-focus]");
+      const l = getComputedStyle(layer);
+      const lr = layer.getBoundingClientRect();
+      const br = box.getBoundingClientRect();
+      return { style: l.outlineStyle, width: l.outlineWidth, offset: l.outlineOffset, colour: l.outlineColor, edge: l.borderTopColor === "rgba(0, 0, 0, 0)" ? getComputedStyle(box).borderTopColor : l.borderTopColor, cover: Math.abs(lr.width - br.width) < 0.5 && Math.abs(lr.height - br.height) < 0.5 };
+    }, id);
+  await page.focus("#fx-member");
+  const f = await look("fx-member");
+  check(f.style === "solid" && f.width === "2px" && f.offset === "2px" && f.colour === focusColour && f.cover, `focused input: 2px solid border-focus outline, 2px away, around the whole box (${f.style} ${f.width} ${f.offset} ${f.colour})`);
+  check(f.edge === primary, `focused input: the edge is border-primary (${f.edge})`);
+  await page.focus("#fx-error");
+  const fe = await look("fx-error");
+  check(fe.style === "solid" && fe.edge === errorColour, `focused input in error: focus ring and border-error edge (${fe.edge})`);
+  await page.focus("#fx-readonly");
+  const fr = await look("fx-readonly");
+  check(fr.style === "solid" && fr.width === "2px", "focused read-only input shows the focus ring");
+  await page.evaluate(() => document.activeElement.blur());
+  const rest = await page.evaluate(() => getComputedStyle(document.getElementById("fx-optional").closest("[data-rssb='field-box']")).borderTopColor);
+  await page.hover("#fx-optional");
+  await page.waitForTimeout(250);
+  const hovered = await page.evaluate(() => getComputedStyle(document.getElementById("fx-optional").closest("[data-rssb='field-box']")).borderTopColor);
+  check(rest === strong && hovered === primary, `hover turns the edge from border-strong (${rest}) to border-primary (${hovered})`);
+  await page.hover("#fx-error");
+  await page.waitForTimeout(250);
+  const errHover = await page.evaluate(() => getComputedStyle(document.getElementById("fx-error").closest("[data-rssb='field-box']")).borderTopColor);
+  check(errHover === errorColour, "hover keeps border-error on a field in error");
+  await page.hover("#fx-readonly");
+  await page.waitForTimeout(250);
+  const roHover = await page.evaluate(() => getComputedStyle(document.getElementById("fx-readonly").closest("[data-rssb='field-box']")));
+  const roBg = await page.evaluate(() => getComputedStyle(document.getElementById("fx-readonly").closest("[data-rssb='field-box']")).backgroundColor);
+  check(roHover.borderTopColor !== primary && roBg === "rgba(0, 0, 0, 0)", "read-only: no fill and no hover edge");
+  await ctx.close();
+}
+
+// ---- 4. Keyboard and the password action -----------------------------------------------------
+{
+  section("KEYBOARD");
+  const { ctx, page } = await open(browser, FIXTURES);
+  await page.focus("#fx-member");
+  const order = ["fx-member"];
+  for (let i = 0; i < 6; i++) {
+    await page.keyboard.press("Tab");
+    order.push(await page.evaluate(() => (document.activeElement?.id || document.activeElement?.getAttribute("aria-label") || document.activeElement?.tagName)));
+  }
+  check(order.slice(0, 4).join(" > ") === "fx-member > fx-password > Show password > fx-readonly", `Tab order: ${order.join(" > ")} (Show password after its input; disabled skipped)`);
+  check(!order.includes("fx-disabled"), "the disabled input is not in the tab order");
+  await page.focus("#fx-disabled").catch(() => {});
+  check(await page.evaluate(() => document.activeElement?.id !== "fx-disabled"), "the disabled input cannot be focused");
+
+  // Read-only: focusable, not editable.
+  await page.focus("#fx-readonly");
+  await page.keyboard.type("x");
+  check((await page.inputValue("#fx-readonly")) === "Bank of Kigali", "read-only input is focusable and typing does not change it");
+
+  // The password action.
+  const action = page.locator('[data-case="tab-order"] [data-rssb="field-action"]');
+  const state = () =>
+    page.evaluate(() => {
+      const input = document.getElementById("fx-password");
+      const btn = input.closest("[data-rssb='field-box']").querySelector("[data-rssb='field-action']");
+      const status = input.closest("[data-rssb='field']").querySelector('[role="status"]');
+      return { type: input.type, name: btn.getAttribute("aria-label"), text: btn.textContent.trim(), pressed: btn.hasAttribute("aria-pressed"), controls: btn.getAttribute("aria-controls"), status: status?.textContent ?? null, focus: document.activeElement === btn ? "button" : document.activeElement === input ? "input" : document.activeElement?.tagName, spell: input.spellcheck, caps: input.getAttribute("autocapitalize") };
+    });
+  const s0 = await state();
+  check(s0.type === "password" && s0.name === "Show password" && s0.text === "Show" && !s0.pressed && s0.controls === "fx-password", `at rest: type password, button "Show", named "Show password", no aria-pressed, controls the input`);
+  check(s0.spell === false && s0.caps === "off", "password: spell check and capitals off");
+  check(s0.status === "", "the polite status region exists and is empty before any toggle");
+  await action.focus();
+  await page.keyboard.press("Enter");
+  const s1 = await state();
+  check(s1.type === "text" && s1.name === "Hide password" && s1.text === "Hide", `Enter shows the password: type text, button "Hide", named "Hide password"`);
+  check(s1.status === "Your password is shown" && s1.focus === "button", `status says "${s1.status}", focus stays on the button`);
+  await page.keyboard.press("Space");
+  const s2 = await state();
+  check(s2.type === "password" && s2.name === "Show password" && s2.status === "Your password is hidden", `Space hides it again; status says "${s2.status}"`);
+
+  // Pointer: focus and caret stay in the input.
+  await page.focus("#fx-password");
+  await page.evaluate(() => document.getElementById("fx-password").setSelectionRange(4, 4));
+  await action.click();
+  await page.waitForTimeout(100);
+  const s3 = await state();
+  const caret = await page.evaluate(() => [document.getElementById("fx-password").selectionStart, document.getElementById("fx-password").selectionEnd]);
+  check(s3.type === "text" && s3.focus === "input" && caret.join() === "4,4", `a pointer press shows the password and keeps focus and the caret in the input (focus ${s3.focus}, caret ${caret.join(",")})`);
+  await page.keyboard.type("X");
+  check((await page.inputValue("#fx-password")) === "KigaXli2026", "typing goes on at the caret after the toggle");
+
+  // Keyboard focus on the action rings only the action, not the box.
+  await action.focus();
+  await page.keyboard.press("Shift+Tab");
+  await page.keyboard.press("Tab");
+  const ring = await page.evaluate(() => {
+    const btn = document.querySelector('[data-case="tab-order"] [data-rssb="field-action"]');
+    const square = getComputedStyle(btn.querySelector("span"));
+    const layer = getComputedStyle(btn.closest("[data-rssb='field-box']").querySelector("[data-field-focus]"));
+    return { focused: document.activeElement === btn, square: square.outlineStyle, layer: layer.outlineStyle };
+  });
+  check(ring.focused && ring.square === "solid" && ring.layer === "none", `keyboard focus on Show / Hide rings the action square (${ring.square}), not the box (${ring.layer})`);
+
+  // A press on the box padding or an affix focuses the input.
+  const box = page.locator('[data-case="md-filled-trailing-text"] [data-rssb="field-box"]');
+  await box.scrollIntoViewIfNeeded();
+  const bb = await box.boundingBox();
+  await page.mouse.click(bb.x + bb.width - 4, bb.y + bb.height / 2);
+  check(await page.evaluate(() => document.activeElement?.closest("[data-case]")?.dataset.case === "md-filled-trailing-text" && document.activeElement.tagName === "INPUT"), "a press on the trailing text focuses the input");
+  await ctx.close();
+}
+
+// ---- 5. Long translated text at 390 ----------------------------------------------------------
+{
+  section("WRAPPING AT 390");
+  const { ctx, page } = await open(browser, FIXTURES, { width: 390 });
+  const r = await page.evaluate(() => {
+    const field = document.getElementById("fx-long").closest("[data-rssb='field']");
+    const label = field.querySelector("label");
+    const lh = parseFloat(getComputedStyle(label).lineHeight);
+    const fr = field.getBoundingClientRect();
+    const box = field.querySelector("[data-rssb='field-box']").getBoundingClientRect();
+    const over = [...field.querySelectorAll("*")].filter((e) => e.getBoundingClientRect().right > fr.right + 0.5).map((e) => e.tagName);
+    const btn = document.getElementById("fx-long-password").closest("[data-rssb='field-box']").querySelector("[data-rssb='field-action']");
+    return { lines: Math.round(label.getBoundingClientRect().height / lh), over, page: document.documentElement.scrollWidth, view: window.innerWidth, boxW: box.width, fieldW: fr.width, action: btn.textContent.trim(), actionInside: btn.getBoundingClientRect().right <= box.right + 0.5 };
+  });
+  check(r.lines >= 2, `the long French label wraps (${r.lines} lines)`);
+  check(r.over.length === 0, `nothing in the field overflows it (${r.over.join(", ") || "none"})`);
+  check(r.page <= r.view, `no sideways scroll at 390 (scrollWidth ${r.page})`);
+  check(Math.abs(r.boxW - r.fieldW) < 0.5, "the box fills the field width");
+  check(r.action === "Afficher" && r.actionInside, `the translated action ("${r.action}") fits inside the box`);
+  await ctx.close();
+}
+
+// ---- 6. Console and axe ----------------------------------------------------------------------
+section("CONSOLE");
+await noConsoleErrors(browser, PAGE);
+await noConsoleErrors(browser, FIXTURES);
+section("AXE");
+await axe(browser, PAGE);
+
+await browser.close();
+done("Input");

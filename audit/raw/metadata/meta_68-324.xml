@@ -1,0 +1,1414 @@
+<canvas id="68:324" name="DRAFT - DANIEL" x="0" y="0" width="0" height="0">
+  <frame id="263:6944" name="Containers" x="-5505" y="1329" width="1963" height="2252">
+    <frame id="263:6951" name="desktop" x="205" y="409" width="1440" height="1700">
+      <frame id="263:6962" name="Desktop - Container" x="80" y="16" width="1280" height="1668">
+        <symbol id="263:6958" name="Property 1=Default" x="20" y="20" width="1240" height="804" />
+        <symbol id="263:6963" name="Property 1=Phone - Container" x="20" y="844" width="355" height="804" />
+      </frame>
+    </frame>
+    <frame id="263:6964" name="Frame" x="169" y="102" width="1544" height="195">
+      <text id="263:6965" name="Containers" x="46" y="46" width="365" height="80" />
+    </frame>
+  </frame>
+  <frame id="423:14472" name="Avatars" x="8549" y="-562" width="1166" height="952">
+    <instance id="423:14473" name="Title Header/Design System" x="82" y="80" width="978" height="134" />
+    <frame id="423:14474" name="Body" x="82" y="291" width="978" height="548">
+      <frame id="423:14475" name="Main Colors" x="0" y="0" width="978" height="548">
+        <frame id="423:14613" name="Base Avatar" x="96" y="64" width="302" height="420">
+          <symbol id="423:14614" name="Type=Icon, Size=Huge" x="223" y="20" width="64" height="64" />
+          <symbol id="423:14616" name="Type=Icon, Size=Extra Large" x="227" y="100" width="56" height="56" />
+          <symbol id="423:14618" name="Type=Icon, Size=Large" x="231" y="172" width="48" height="48" />
+          <symbol id="423:14620" name="Type=Icon, Size=Medium" x="235" y="236" width="40" height="40" />
+          <symbol id="423:14622" name="Type=Icon, Size=Small" x="239" y="292" width="32" height="32" />
+          <symbol id="423:14624" name="Type=Icon, Size=Extra Small" x="243" y="340" width="24" height="24" />
+          <symbol id="423:14626" name="Type=Icon, Size=Tiny" x="247" y="380" width="16" height="16" />
+          <symbol id="423:14628" name="Type=Letter, Size=Huge" x="124" y="20" width="64" height="64" />
+          <symbol id="423:14630" name="Type=Letter, Size=Extra Large" x="128" y="100" width="56" height="56" />
+          <symbol id="423:14632" name="Type=Letter, Size=Large" x="132" y="172" width="48" height="48" />
+          <symbol id="423:14634" name="Type=Letter, Size=Medium" x="136" y="236" width="40" height="40" />
+          <symbol id="423:14636" name="Type=Letter, Size=Small" x="136" y="292" width="32" height="32" />
+          <symbol id="423:14638" name="Type=Letter, Size=Extra Small" x="140" y="340" width="24" height="24" />
+          <symbol id="423:14640" name="Type=Letter, Size=Tiny" x="144" y="380" width="16" height="16" />
+          <symbol id="423:14642" name="Type=Images, Size=Huge" x="20" y="20" width="64" height="64" />
+          <symbol id="423:14644" name="Type=Images, Size=Extra Large" x="24" y="100" width="56" height="56" />
+          <symbol id="423:14646" name="Type=Images, Size=Large" x="28" y="172" width="48" height="48" />
+          <symbol id="423:14648" name="Type=Images, Size=Medium" x="32" y="236" width="40" height="40" />
+          <symbol id="423:14650" name="Type=Images, Size=Medium" x="42" y="246" width="40" height="40" />
+          <symbol id="423:14652" name="Type=Images, Size=Small" x="36" y="292" width="32" height="32" />
+          <symbol id="423:14654" name="Type=Images, Size=Extra Small" x="40" y="340" width="24" height="24" />
+          <symbol id="423:14656" name="Type=Images, Size=Tiny" x="44" y="380" width="16" height="16" />
+        </frame>
+        <frame id="423:14658" name="Full_length_Avatar" x="462" y="64" width="424" height="217">
+          <symbol id="423:14659" name="Size=Large - Default" x="20" y="20" width="370" height="84" />
+          <symbol id="423:14665" name="Size=Medium" x="20" y="124" width="292" height="60" />
+        </frame>
+      </frame>
+    </frame>
+  </frame>
+  <frame id="423:16689" name="Icons" x="9878" y="-562" width="1600" height="1941.884765625">
+    <instance id="423:16690" name="Title Header/Design System" x="82" y="80" width="1436" height="134" />
+    <frame id="423:16691" name="Body" x="82" y="291" width="1436" height="1570.884765625">
+      <frame id="423:16692" name="Main Colors" x="0" y="0" width="1436" height="1570.884765625">
+        <frame id="423:16788" name="Group 5" x="96" y="64" width="287" height="173">
+          <frame id="423:16789" name="Frame 2" x="96" y="64" width="119" height="50">
+            <text id="423:16790" name="Tittle" x="0" y="0" width="103" height="50" />
+            <line id="423:16791" name="Line 1" x="119" y="14.5" width="9.179384505841881e-7" height="21" />
+          </frame>
+          <frame id="423:16792" name="Wallet Add" x="97" y="144" width="64" height="93">
+            <symbol id="423:16793" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+            <symbol id="423:16804" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+          </frame>
+          <frame id="423:16812" name="Wallet" x="171" y="144" width="64" height="93">
+            <symbol id="423:16813" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+            <symbol id="423:16821" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+          </frame>
+          <frame id="423:16830" name="Receipt" x="245" y="144" width="64" height="93">
+            <symbol id="423:16831" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+            <symbol id="423:16840" name="Property 1=cc" x="20" y="20" width="24" height="24" />
+          </frame>
+          <frame id="423:16847" name="Percentage" x="319" y="144" width="64" height="93">
+            <symbol id="423:16848" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+            <symbol id="423:16855" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+          </frame>
+        </frame>
+        <frame id="423:16864" name="Group 4" x="447" y="64" width="360" height="173">
+          <frame id="423:16865" name="Frame 4" x="447" y="64" width="85" height="50">
+            <text id="423:16866" name="Tittle" x="0" y="0" width="69" height="50" />
+            <line id="423:16867" name="Line 1" x="85" y="14.5" width="9.179384505841881e-7" height="21" />
+          </frame>
+          <frame id="423:16868" name="Profile" x="447" y="144" width="64" height="93">
+            <symbol id="423:16869" name="Property 1=linear" x="20" y="20" width="24" height="24" />
+            <symbol id="423:16871" name="Property 1=bulk" x="20" y="49" width="24" height="24" />
+          </frame>
+          <frame id="423:16873" name="2users" x="521" y="144" width="64" height="93">
+            <symbol id="423:16874" name="Property 1=linear" x="20" y="20" width="24" height="24" />
+            <symbol id="423:16876" name="Property 1=bulk" x="20" y="49" width="24" height="24" />
+          </frame>
+          <frame id="423:16878" name="User_Edit" x="595" y="144" width="64" height="93">
+            <symbol id="423:16879" name="Property 1=linear" x="20" y="20" width="24" height="24" />
+            <symbol id="423:16881" name="Property 1=bulk" x="20" y="49" width="24" height="24" />
+          </frame>
+          <frame id="423:16883" name="People" x="669" y="144" width="64" height="93">
+            <symbol id="423:16884" name="Property 1=linear" x="20" y="20" width="24" height="24" />
+            <symbol id="423:16886" name="Property 1=bulk" x="20" y="49" width="24" height="24" />
+          </frame>
+          <frame id="423:16888" name="User" x="743" y="144" width="64" height="93">
+            <symbol id="423:16889" name="Property 1=linear" x="20" y="20" width="24" height="24" />
+            <symbol id="423:16891" name="Property 1=bulk" x="20" y="49" width="24" height="24" />
+          </frame>
+        </frame>
+        <frame id="423:16893" name="Group 6" x="96" y="301" width="1248" height="385">
+          <frame id="423:16894" name="Frame 3" x="96" y="301" width="151" height="50">
+            <text id="423:16895" name="Tittle" x="0" y="0" width="135" height="50" />
+            <line id="423:16896" name="Line 1" x="151" y="14.5" width="9.179384505841881e-7" height="21" />
+          </frame>
+          <frame id="423:16897" name="Info_Circle" x="96" y="381" width="64" height="93">
+            <symbol id="423:16898" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+            <symbol id="423:16905" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+          </frame>
+          <frame id="423:16912" name="Danger" x="170" y="381" width="64" height="93">
+            <symbol id="423:16913" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+            <symbol id="423:16920" name="Property 1=Linear" x="20" y="49" width="24" height="24" />
+          </frame>
+          <frame id="423:16927" name="Cake" x="244" y="381" width="64" height="93">
+            <symbol id="423:16928" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+            <symbol id="423:16938" name="Property 1=Linear" x="20" y="49" width="24" height="24" />
+          </frame>
+          <frame id="423:16949" name="Search_Filter" x="318" y="381" width="64" height="93">
+            <symbol id="423:16950" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+            <symbol id="423:16956" name="Property 1=Linear" x="20" y="49" width="24" height="24" />
+          </frame>
+          <frame id="423:16962" name="Home" x="392" y="381" width="64" height="93">
+            <symbol id="423:16963" name="Property 1=Bulk" x="20" y="20" width="24" height="24" />
+            <symbol id="423:16969" name="Property 1=Linear" x="20" y="49" width="24" height="24" />
+          </frame>
+          <frame id="423:16975" name="Tag_Cross" x="466" y="381" width="64" height="93">
+            <symbol id="423:16976" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+            <symbol id="423:16982" name="Property 1=Linear" x="20" y="49" width="24" height="24" />
+          </frame>
+          <frame id="423:16989" name="Menu" x="540" y="381" width="64" height="93">
+            <symbol id="423:16990" name="Property 1=Bulk" x="20" y="20" width="24" height="24" />
+            <symbol id="423:16998" name="Property 1=Linear" x="20" y="49" width="24" height="24" />
+          </frame>
+          <frame id="423:17005" name="Add" x="614" y="381" width="64" height="93">
+            <symbol id="423:17006" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+            <symbol id="423:17012" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+          </frame>
+          <frame id="423:17019" name="Tick" x="688" y="381" width="64" height="93">
+            <symbol id="423:17020" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+            <symbol id="423:17026" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+          </frame>
+          <frame id="423:17032" name="Minus" x="762" y="381" width="64" height="93">
+            <symbol id="423:17033" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+            <symbol id="423:17039" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+          </frame>
+          <frame id="423:17045" name="Close" x="836" y="381" width="64" height="93">
+            <symbol id="423:17046" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+            <symbol id="423:17052" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+          </frame>
+          <frame id="423:17059" name="More" x="910" y="381" width="64" height="93">
+            <symbol id="423:17060" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+            <symbol id="423:17068" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+          </frame>
+          <frame id="423:17076" name="Home" x="984" y="381" width="64" height="93">
+            <symbol id="423:17077" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+            <symbol id="423:17083" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+          </frame>
+          <frame id="423:17089" name="Flag" x="1058" y="381" width="64" height="93">
+            <symbol id="423:17090" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+            <symbol id="423:17097" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+          </frame>
+          <frame id="423:17103" name="Delete" x="1132" y="381" width="64" height="93">
+            <symbol id="423:17104" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+            <symbol id="423:17112" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+          </frame>
+          <frame id="423:17121" name="Star" x="1206" y="381" width="64" height="93">
+            <symbol id="423:17122" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+            <symbol id="423:17127" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+          </frame>
+          <frame id="423:17133" name="Folder" x="1280" y="381" width="64" height="93">
+            <symbol id="423:17134" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+            <symbol id="423:17140" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+          </frame>
+          <frame id="423:17145" name="Medal" x="96" y="479" width="64" height="122">
+            <symbol id="423:17146" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+            <symbol id="423:17152" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+            <symbol id="423:17158" name="Property 1=Color/Accent" x="20" y="78" width="24" height="24" />
+          </frame>
+          <frame id="423:17164" name="Heart" x="170" y="479" width="64" height="93">
+            <symbol id="423:17165" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+            <symbol id="423:17170" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+          </frame>
+          <frame id="423:17176" name="Like" x="244" y="479" width="64" height="93">
+            <symbol id="423:17177" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+            <symbol id="423:17183" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+          </frame>
+          <frame id="423:17189" name="Dislike" x="318" y="479" width="64" height="93">
+            <symbol id="423:17190" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+            <symbol id="423:17196" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+          </frame>
+          <frame id="423:17202" name="Medal_Star" x="392" y="479" width="64" height="93">
+            <symbol id="423:17203" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+            <symbol id="423:17210" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+          </frame>
+          <frame id="423:17217" name="Timer" x="466" y="479" width="64" height="93">
+            <symbol id="423:17218" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+            <symbol id="423:17225" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+          </frame>
+          <frame id="423:17230" name="Calendar" x="540" y="479" width="64" height="93">
+            <symbol id="423:17231" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+            <symbol id="423:17249" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+          </frame>
+          <frame id="423:17263" name="Calendar_Tick" x="614" y="479" width="64" height="93">
+            <symbol id="423:17264" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+            <symbol id="423:17274" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+          </frame>
+          <frame id="423:17288" name="Document" x="688" y="479" width="64" height="93">
+            <symbol id="423:17289" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+            <symbol id="423:17295" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+          </frame>
+          <frame id="423:17301" name="Document_Text" x="762" y="479" width="64" height="93">
+            <symbol id="423:17302" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+            <symbol id="423:17310" name="Property 1=Linear" x="20" y="49" width="24" height="24" />
+          </frame>
+          <frame id="423:17318" name="Category" x="836" y="479" width="64" height="93">
+            <symbol id="423:17319" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+            <symbol id="423:17327" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+          </frame>
+          <frame id="423:17335" name="Notification" x="910" y="479" width="64" height="93">
+            <symbol id="423:17336" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+            <symbol id="423:17343" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+          </frame>
+          <frame id="423:17350" name="Save/Bookmark" x="984" y="479" width="64" height="93">
+            <symbol id="423:17351" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+            <symbol id="423:17357" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+          </frame>
+          <frame id="423:17364" name="Settings" x="1058" y="479" width="64" height="93">
+            <symbol id="423:17365" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+            <symbol id="423:17371" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+          </frame>
+          <frame id="423:17377" name="Edit" x="1132" y="479" width="64" height="93">
+            <symbol id="423:17378" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+            <symbol id="423:17385" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+          </frame>
+          <frame id="423:17392" name="Copy" x="1206" y="479" width="64" height="93">
+            <symbol id="423:17393" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+            <symbol id="423:17400" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+          </frame>
+          <frame id="423:17409" name="Paste" x="1280" y="479" width="64" height="93">
+            <symbol id="423:17410" name="Property 1=Bulk" x="20" y="20" width="24" height="24" />
+            <symbol id="423:17416" name="Property 1=Linear" x="20" y="49" width="24" height="24" />
+          </frame>
+          <frame id="1292:2133" name="Briefcase" x="1280" y="583" width="64" height="103">
+            <symbol id="1292:2132" name="Type=Linear" x="20" y="59" width="24" height="24" />
+            <symbol id="1292:2131" name="Type=Bulk" x="20" y="20" width="24" height="24" />
+          </frame>
+        </frame>
+        <frame id="423:17422" name="Group 7" x="96" y="750" width="952" height="202">
+          <frame id="423:17423" name="Frame 7" x="102" y="750" width="122" height="50">
+            <text id="423:17424" name="Tittle" x="0" y="0" width="106" height="50" />
+            <line id="423:17425" name="Line 1" x="122" y="14.5" width="9.179384505841881e-7" height="21" />
+          </frame>
+          <frame id="423:17426" name="Arrange02" x="96" y="830" width="64" height="93">
+            <symbol id="423:17427" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+            <symbol id="423:17429" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+          </frame>
+          <frame id="423:17431" name="Arrange" x="170" y="830" width="64" height="93">
+            <symbol id="423:17432" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+            <symbol id="423:17434" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+          </frame>
+          <frame id="423:17436" name="Reload" x="244" y="830" width="64" height="93">
+            <symbol id="423:17437" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+            <symbol id="423:17439" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+          </frame>
+          <frame id="423:17441" name="Refresh_Right" x="318" y="830" width="64" height="93">
+            <symbol id="423:17442" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+            <symbol id="423:17444" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+          </frame>
+          <frame id="423:17446" name="Download" x="392" y="830" width="64" height="93">
+            <symbol id="423:17447" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+            <symbol id="423:17449" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+          </frame>
+          <frame id="423:17451" name="Arrow_Square_Up" x="466" y="830" width="64" height="122">
+            <symbol id="423:17452" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+            <symbol id="423:17454" name="Property 1=Linear/NoSquare" x="20" y="78" width="24" height="24" />
+            <symbol id="423:17456" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+          </frame>
+          <frame id="423:17458" name="Arrow_Square_Down" x="540" y="830" width="64" height="122">
+            <symbol id="423:17459" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+            <symbol id="423:17461" name="Property 1=Linear/NoSquare" x="20" y="78" width="24" height="24" />
+            <symbol id="423:17463" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+          </frame>
+          <frame id="423:17465" name="Arrow_Square_Left" x="614" y="830" width="64" height="93">
+            <symbol id="423:17466" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+            <symbol id="423:17468" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+          </frame>
+          <frame id="423:17470" name="Arrow_Square_Right" x="688" y="830" width="64" height="93">
+            <symbol id="423:17471" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+            <symbol id="423:17473" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+          </frame>
+          <frame id="423:17475" name="arrow_right" x="762" y="830" width="64" height="93">
+            <symbol id="423:17476" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+            <symbol id="423:17478" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+          </frame>
+          <frame id="423:17480" name="arrow_Left" x="836" y="830" width="64" height="93">
+            <symbol id="423:17481" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+            <symbol id="423:17483" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+          </frame>
+          <frame id="423:17485" name="arrow_up" x="910" y="830" width="64" height="93">
+            <symbol id="423:17486" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+            <symbol id="423:17488" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+          </frame>
+          <frame id="423:17490" name="Arrow_Down" x="984" y="830" width="64" height="93">
+            <symbol id="423:17491" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+            <symbol id="423:17493" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+          </frame>
+        </frame>
+        <frame id="423:17495" name="Group 2" x="96" y="1016" width="286" height="173">
+          <frame id="423:17496" name="Frame 8" x="96" y="1016" width="175" height="50">
+            <text id="423:17497" name="Tittle" x="0" y="0" width="159" height="50" />
+            <line id="423:17498" name="Line 1" x="175" y="14.5" width="9.179384505841881e-7" height="21" />
+          </frame>
+          <frame id="423:17499" name="Send" x="96" y="1096" width="64" height="93">
+            <symbol id="423:17500" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+            <symbol id="423:17509" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+          </frame>
+          <frame id="423:17517" name="Message" x="170" y="1096" width="64" height="93">
+            <symbol id="423:17518" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+            <symbol id="423:17524" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+          </frame>
+          <frame id="423:17530" name="Mail" x="244" y="1096" width="64" height="93">
+            <symbol id="423:17531" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+            <symbol id="423:17537" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+          </frame>
+          <frame id="423:17544" name="Mail_Notification" x="318" y="1096" width="64" height="93">
+            <symbol id="423:17545" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+            <symbol id="423:17552" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+          </frame>
+        </frame>
+        <frame id="423:17561" name="Group 3" x="446" y="1016" width="286" height="173">
+          <frame id="423:17562" name="Frame 6" x="446" y="1016" width="147" height="50">
+            <text id="423:17563" name="Tittle" x="0" y="0" width="131" height="50" />
+            <line id="423:17564" name="Line 1" x="147" y="14.5" width="9.179384505841881e-7" height="21" />
+          </frame>
+          <frame id="423:17565" name="Globe" x="446" y="1096" width="64" height="93">
+            <symbol id="423:17566" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+            <symbol id="423:17568" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+          </frame>
+          <frame id="423:17570" name="Location_Slash" x="520" y="1096" width="64" height="93">
+            <symbol id="423:17571" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+            <symbol id="423:17573" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+          </frame>
+          <frame id="423:17575" name="Location" x="594" y="1096" width="64" height="93">
+            <symbol id="423:17576" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+            <symbol id="423:17578" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+          </frame>
+          <frame id="423:17580" name="Map" x="668" y="1096" width="64" height="93">
+            <symbol id="423:17581" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+            <symbol id="423:17583" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+          </frame>
+        </frame>
+        <frame id="423:17585" name="Group 1" x="796" y="1016" width="438" height="252">
+          <frame id="423:17586" name="Frame 5" x="796" y="1016" width="143" height="50">
+            <text id="423:17587" name="Tittle" x="0" y="0" width="127" height="50" />
+            <line id="423:17588" name="Line 1" x="143" y="14.5" width="9.179384505841881e-7" height="21" />
+          </frame>
+          <frame id="423:17589" name="Lock" x="796" y="1096" width="64" height="118">
+            <symbol id="423:17590" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+            <symbol id="423:17592" name="Property 1=linear" x="20" y="74" width="24" height="24" />
+          </frame>
+          <frame id="423:17594" name="Eye" x="870" y="1096" width="64" height="118">
+            <symbol id="423:17595" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+            <symbol id="423:17597" name="Property 1=linear" x="20" y="74" width="24" height="24" />
+          </frame>
+          <frame id="423:17599" name="Eye_Slash" x="944" y="1096" width="64" height="172">
+            <symbol id="423:17600" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+            <symbol id="423:17602" name="Property 1=linear" x="20" y="74" width="24" height="24" />
+          </frame>
+          <frame id="423:17604" name="Security/Safe" x="1018" y="1096" width="64" height="118">
+            <symbol id="423:17605" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+            <symbol id="423:17607" name="Property 1=linear" x="20" y="74" width="24" height="24" />
+          </frame>
+          <frame id="423:17609" name="Password" x="1092" y="1096" width="64" height="118">
+            <symbol id="423:17610" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+            <symbol id="423:17612" name="Property 1=linear" x="20" y="74" width="24" height="24" />
+          </frame>
+          <frame id="423:17614" name="Key" x="1170" y="1096" width="64" height="118">
+            <symbol id="423:17615" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+            <symbol id="423:17617" name="Property 1=linear" x="20" y="74" width="24" height="24" />
+          </frame>
+        </frame>
+        <frame id="1292:1663" name="Group 8" x="96" y="1332" width="145.0009765625" height="174.884765625">
+          <frame id="1292:1664" name="Frame 8" x="96" y="1332" width="116" height="50">
+            <text id="1292:1665" name="Tittle" x="0" y="0" width="100" height="50" />
+            <line id="1292:1666" name="Line 1" x="116" y="14.5" width="9.179384505841881e-7" height="21" />
+          </frame>
+          <frame id="1292:1667" name="Money 01" x="96" y="1406" width="64" height="99">
+            <symbol id="1292:1790" name="Type=Linear" x="20" y="59" width="24" height="24" />
+            <symbol id="1292:1779" name="Type=Bulk" x="20" y="16" width="24" height="24" />
+          </frame>
+          <frame id="1292:1972" name="Money 02" x="176" y="1406" width="65.0009765625" height="100.884765625">
+            <symbol id="1292:1971" name="Type=Linear" x="20" y="56.884765625" width="24" height="24" />
+            <symbol id="1292:1961" name="Type=Bulk" x="21.0009765625" y="20" width="24" height="24" />
+          </frame>
+        </frame>
+        <frame id="1589:1588" name="Group 9" x="305.0009765625" y="1332" width="89.0009765625" height="168">
+          <frame id="1589:1589" name="Frame 8" x="305.001953125" y="1332" width="89" height="50">
+            <text id="1589:1590" name="Tittle" x="0" y="0" width="73" height="50" />
+            <line id="1589:1591" name="Line 1" x="89" y="14.5" width="9.179384505841881e-7" height="21" />
+          </frame>
+          <frame id="1589:1693" name="Clock" x="305.0009765625" y="1406" width="64" height="94">
+            <symbol id="1589:1692" name="Type=Linear" x="20" y="20" width="24" height="24" />
+            <symbol id="1589:1691" name="Type=Bulk" x="20" y="50" width="24" height="24" />
+          </frame>
+        </frame>
+      </frame>
+    </frame>
+  </frame>
+  <frame id="423:18000" name="Shadows" x="11641" y="-562" width="1195" height="880">
+    <instance id="423:18001" name="Title Header/Design System" x="82" y="80" width="999" height="134" />
+    <frame id="423:18002" name="Body" x="82" y="291" width="999" height="466">
+      <frame id="423:18003" name="Main Colors" x="0" y="0" width="999" height="466">
+        <rounded-rectangle id="423:19220" name="Rectangle 4" x="96" y="64" width="338" height="338" />
+        <rounded-rectangle id="423:19221" name="Rectangle 5" x="498" y="64" width="338" height="338" />
+      </frame>
+    </frame>
+  </frame>
+  <frame id="424:466" name="Loading Indicators" x="12999" y="-562" width="1487" height="1125">
+    <instance id="424:467" name="Title Header/Design System" x="82" y="80" width="1289" height="134" />
+    <frame id="424:468" name="Body" x="82" y="291" width="1289" height="685">
+      <frame id="424:469" name="Main Colors" x="0" y="0" width="1222" height="685">
+        <frame id="424:478" name="Group 8" x="100" y="64" width="1022" height="557">
+          <rounded-rectangle id="424:479" name="Rectangle 754" x="588" y="64" width="534" height="557" />
+          <rounded-rectangle id="424:480" name="Rectangle 755" x="100" y="505" width="155" height="56" />
+          <rounded-rectangle id="424:481" name="Rectangle 756" x="100" y="380" width="414" height="16" />
+          <rounded-rectangle id="424:482" name="Rectangle 759" x="100" y="84" width="414" height="53" />
+          <rounded-rectangle id="424:483" name="Rectangle 760" x="100" y="167" width="327" height="53" />
+          <rounded-rectangle id="424:484" name="Rectangle 761" x="100" y="250" width="414" height="53" />
+          <rounded-rectangle id="424:485" name="Rectangle 757" x="100" y="412" width="414" height="16" />
+          <rounded-rectangle id="424:486" name="Rectangle 758" x="100" y="445" width="241" height="16" />
+        </frame>
+      </frame>
+    </frame>
+  </frame>
+  <frame id="424:487" name="Grids/Spacing" x="14649" y="-562" width="3192" height="1735">
+    <instance id="424:488" name="Title Header/Design System" x="82" y="80" width="2970" height="134" />
+    <frame id="424:489" name="Body" x="82" y="291" width="2970" height="1313">
+      <frame id="424:490" name="Main Colors" x="0" y="0" width="2970" height="1313">
+        <frame id="424:505" name="mobile" x="96" y="64" width="407" height="773">
+          <text id="424:506" name="mobile" x="16" y="16" width="375" height="38" />
+          <frame id="424:507" name="Preview" x="16" y="90" width="375" height="667" />
+        </frame>
+        <frame id="424:508" name="tab" x="567" y="64" width="800" height="1130">
+          <text id="424:509" name="tab" x="16" y="16" width="768" height="38" />
+          <frame id="424:510" name="Preview" x="16" y="90" width="768" height="1024" />
+        </frame>
+        <frame id="424:511" name="desktop" x="1431" y="64" width="1440" height="906">
+          <text id="424:512" name="desktop" x="16" y="16" width="1408" height="38" />
+          <frame id="424:513" name="Preview" x="0" y="90" width="1440" height="800" />
+        </frame>
+      </frame>
+    </frame>
+  </frame>
+  <frame id="424:15248" name="Containers" x="18004" y="-562" width="3192" height="3422">
+    <instance id="424:15249" name="Title Header/Design System" x="82" y="80" width="2970" height="134" />
+    <frame id="424:15250" name="Body" x="82" y="291" width="2970" height="3051">
+      <frame id="424:15251" name="Main Colors" x="0" y="0" width="2970" height="3035">
+        <frame id="427:15296" name="Card/Small" x="96" y="64" width="1700" height="460">
+          <symbol id="427:15295" name="State=Plain" x="20" y="20" width="400" height="420" />
+          <symbol id="427:15297" name="State=Shadow" x="440" y="20" width="400" height="420" />
+          <symbol id="427:15299" name="State=Border" x="860" y="20" width="400" height="420" />
+          <symbol id="427:15301" name="State=Border/Shadow" x="1280" y="20" width="396" height="420" />
+        </frame>
+        <frame id="427:15310" name="Card/medium" x="96" y="588" width="2540" height="471">
+          <symbol id="427:15309" name="State=Plain" x="20" y="20" width="610" height="420" />
+          <symbol id="427:15313" name="State=Shadow" x="650" y="20" width="610" height="420" />
+          <symbol id="427:15315" name="State=border" x="1280" y="20" width="610" height="420" />
+          <symbol id="427:15317" name="State=shadow/border" x="1910" y="20" width="610" height="420" />
+        </frame>
+        <frame id="427:15324" name="Card/Large" x="96" y="1123" width="1300" height="1780">
+          <symbol id="427:15323" name="State=Plain" x="20" y="20" width="1260" height="420" />
+          <symbol id="427:15325" name="State=Shadow" x="20" y="460" width="1260" height="420" />
+          <symbol id="427:15327" name="State=Border" x="20" y="900" width="1260" height="420" />
+          <symbol id="427:15329" name="State=Shadow/border" x="20" y="1340" width="1260" height="420" />
+        </frame>
+      </frame>
+    </frame>
+  </frame>
+  <frame id="429:14557" name="Cards" x="21403" y="-562" width="2156" height="2118">
+    <instance id="429:14558" name="Title Header/Design System" x="82" y="80" width="1380" height="134" />
+    <frame id="429:14559" name="Body" x="82" y="291" width="1971" height="1747">
+      <frame id="429:14560" name="Main Colors" x="0" y="0" width="1971" height="1747">
+        <frame id="560:14178" name="Card" x="96" y="64" width="1779" height="1619">
+          <symbol id="560:14179" name="Size=Small, Style=Default" x="20" y="20" width="400" height="248" />
+          <symbol id="560:14185" name="Size=Small, Style=Shadow" x="440" y="20" width="400" height="248" />
+          <symbol id="560:14191" name="Size=Small, Style=Border" x="860" y="20" width="400" height="296" />
+          <symbol id="1849:29208" name="Size=Small, Style=Hover" x="1280" y="20" width="400" height="296" />
+          <symbol id="560:14197" name="Size=Medium, Style=Default" x="20" y="336" width="400" height="433" />
+          <symbol id="560:14203" name="Size=Medium, Style=Shadow" x="440" y="336" width="400" height="433" />
+          <symbol id="560:14209" name="Size=Medium, Style=Border" x="860" y="336" width="400" height="433" />
+          <symbol id="560:14215" name="Size=Large, Style=Default" x="20" y="789" width="610" height="409" />
+          <symbol id="560:14221" name="Size=Large, Style=Shadow" x="650" y="789" width="610" height="409" />
+          <symbol id="560:14227" name="Size=Large, Style=Border" x="20" y="1218" width="610" height="409" />
+        </frame>
+      </frame>
+    </frame>
+  </frame>
+  <frame id="562:14330" name="Nav Bar" x="25201" y="-566" width="593" height="1218">
+    <instance id="562:14331" name="Title Header/Design System" x="82" y="80" width="429" height="134" />
+    <frame id="562:14332" name="Body" x="82" y="291" width="429" height="818">
+      <frame id="562:14333" name="Main Colors" x="0" y="0" width="429" height="818">
+        <frame id="563:7960" name="NavBar" x="8" y="8" width="413" height="802">
+          <symbol id="563:7925" name="Size=Full" x="20" y="20" width="272" height="762" />
+          <symbol id="563:7961" name="Size=Folded" x="313" y="20" width="80" height="761.5" />
+        </frame>
+      </frame>
+    </frame>
+  </frame>
+  <frame id="424:514" name="Typography" x="4620" y="-562" width="3687" height="10649">
+    <instance id="424:515" name="Title Header/Design System" x="82" y="80" width="3512" height="134" />
+    <frame id="424:516" name="Body" x="82" y="291" width="3512" height="911">
+      <frame id="424:517" name="Main Colors" x="0" y="0" width="3512" height="911">
+        <frame id="424:531" name="Preview" x="96" y="64" width="1500" height="725">
+          <frame id="424:532" name="Primary Font" x="0" y="0" width="1500" height="725">
+            <text id="424:533" name="Primary Font" x="48" y="48" width="228" height="75" />
+            <text id="424:534" name="Preview" x="48" y="155" width="407" height="417" />
+            <text id="424:535" name="Name" x="48" y="604" width="224" height="73" />
+          </frame>
+        </frame>
+      </frame>
+    </frame>
+    <frame id="424:543" name="Frame 7241" x="82" y="1279" width="838.638671875" height="134">
+      <text id="424:544" name="Colors" x="0" y="0" width="217" height="66" />
+      <text id="424:545" name="Colors" x="0" y="68" width="123" height="66" />
+    </frame>
+    <frame id="424:536" name="Body" x="82" y="1490" width="3512" height="2405">
+      <frame id="424:537" name="Main Colors" x="0" y="0" width="3512" height="2415">
+        <frame id="424:546" name="Heading 1_Hero" x="96" y="64" width="3248" height="509">
+          <frame id="424:547" name="Heading 1_Hero" x="200" y="32" width="883" height="38">
+            <frame id="424:548" name="Heading 1_Hero" x="0" y="0" width="108" height="38">
+              <text id="424:549" name="Name" x="16" y="8" width="76" height="22" />
+            </frame>
+            <frame id="424:550" name="Font Size" x="124" y="0" width="152" height="38">
+              <text id="424:551" name="Font Size" x="16" y="8" width="120" height="22" />
+            </frame>
+            <frame id="424:552" name="Font Weight" x="292" y="0" width="182" height="38">
+              <text id="424:553" name="Font Weight" x="16" y="8" width="150" height="22" />
+            </frame>
+            <frame id="424:554" name="Line Height" x="490" y="0" width="170" height="38">
+              <text id="424:555" name="Line Height" x="16" y="8" width="138" height="22" />
+            </frame>
+            <frame id="424:556" name="Letter Spacing" x="676" y="0" width="207" height="38">
+              <text id="424:557" name="Letter Spacing" x="16" y="8" width="175" height="22" />
+            </frame>
+          </frame>
+          <text id="424:558" name="Preview" x="200" y="118" width="3048" height="320" />
+        </frame>
+        <frame id="424:559" name="Heading 2_Hero" x="96" y="637" width="3248" height="350">
+          <frame id="424:560" name="Heading 2_Hero" x="200" y="32" width="876" height="38">
+            <frame id="424:561" name="Heading 2_Hero" x="0" y="0" width="110" height="38">
+              <text id="424:562" name="Name" x="16" y="8" width="78" height="22" />
+            </frame>
+            <frame id="424:563" name="Font Size" x="126" y="0" width="143" height="38">
+              <text id="424:564" name="Font Size" x="16" y="8" width="111" height="22" />
+            </frame>
+            <frame id="424:565" name="Font Weight" x="285" y="0" width="182" height="38">
+              <text id="424:566" name="Font Weight" x="16" y="8" width="150" height="22" />
+            </frame>
+            <frame id="424:567" name="Line Height" x="483" y="0" width="170" height="38">
+              <text id="424:568" name="Line Height" x="16" y="8" width="138" height="22" />
+            </frame>
+            <frame id="424:569" name="Letter Spacing" x="669" y="0" width="207" height="38">
+              <text id="424:570" name="Letter Spacing" x="16" y="8" width="175" height="22" />
+            </frame>
+          </frame>
+          <text id="424:571" name="Preview" x="200" y="118" width="1838" height="200" />
+        </frame>
+        <frame id="424:572" name="Heading 3_Title" x="96" y="1051" width="3248" height="290">
+          <frame id="424:573" name="Heading 3_Title" x="200" y="32" width="873" height="38">
+            <frame id="424:574" name="Heading 3_Title" x="0" y="0" width="117" height="38">
+              <text id="424:575" name="Name" x="16" y="8" width="85" height="22" />
+            </frame>
+            <frame id="424:576" name="Font Size" x="133" y="0" width="143" height="38">
+              <text id="424:577" name="Font Size" x="16" y="8" width="111" height="22" />
+            </frame>
+            <frame id="424:578" name="Font Weight" x="292" y="0" width="182" height="38">
+              <text id="424:579" name="Font Weight" x="16" y="8" width="150" height="22" />
+            </frame>
+            <frame id="424:580" name="Line Height" x="490" y="0" width="160" height="38">
+              <text id="424:581" name="Line Height" x="16" y="8" width="128" height="22" />
+            </frame>
+            <frame id="424:582" name="Letter Spacing" x="666" y="0" width="207" height="38">
+              <text id="424:583" name="Letter Spacing" x="16" y="8" width="175" height="22" />
+            </frame>
+          </frame>
+          <text id="424:584" name="Preview" x="200" y="118" width="1171" height="140" />
+        </frame>
+        <frame id="424:585" name="Heading 4_Title" x="96" y="1405" width="3248" height="270">
+          <frame id="424:586" name="Heading 4_Title" x="200" y="32" width="891" height="38">
+            <frame id="424:587" name="Heading 4_Title" x="0" y="0" width="133" height="38">
+              <text id="424:588" name="Name" x="16" y="8" width="101" height="22" />
+            </frame>
+            <frame id="424:589" name="Font Size" x="149" y="0" width="144" height="38">
+              <text id="424:590" name="Font Size" x="16" y="8" width="112" height="22" />
+            </frame>
+            <frame id="424:591" name="Font Weight" x="309" y="0" width="182" height="38">
+              <text id="424:592" name="Font Weight" x="16" y="8" width="150" height="22" />
+            </frame>
+            <frame id="424:593" name="Line Height" x="507" y="0" width="161" height="38">
+              <text id="424:594" name="Line Height" x="16" y="8" width="129" height="22" />
+            </frame>
+            <frame id="424:595" name="Letter Spacing" x="684" y="0" width="207" height="38">
+              <text id="424:596" name="Letter Spacing" x="16" y="8" width="175" height="22" />
+            </frame>
+          </frame>
+          <text id="424:597" name="Preview" x="200" y="118" width="885" height="120" />
+        </frame>
+        <frame id="424:598" name="Heading 5_Title" x="96" y="1739" width="3248" height="246">
+          <frame id="424:599" name="Heading 5_Title" x="200" y="32" width="893" height="38">
+            <frame id="424:600" name="Heading 5_Title" x="0" y="0" width="134" height="38">
+              <text id="424:601" name="Name" x="16" y="8" width="102" height="22" />
+            </frame>
+            <frame id="424:602" name="Font Size" x="150" y="0" width="144" height="38">
+              <text id="424:603" name="Font Size" x="16" y="8" width="112" height="22" />
+            </frame>
+            <frame id="424:604" name="Font Weight" x="310" y="0" width="182" height="38">
+              <text id="424:605" name="Font Weight" x="16" y="8" width="150" height="22" />
+            </frame>
+            <frame id="424:606" name="Line Height" x="508" y="0" width="162" height="38">
+              <text id="424:607" name="Line Height" x="16" y="8" width="130" height="22" />
+            </frame>
+            <frame id="424:608" name="Letter Spacing" x="686" y="0" width="207" height="38">
+              <text id="424:609" name="Letter Spacing" x="16" y="8" width="175" height="22" />
+            </frame>
+          </frame>
+          <text id="424:610" name="Preview" x="200" y="118" width="835" height="96" />
+        </frame>
+        <frame id="560:14306" name="Heading 5_Title" x="96" y="2049" width="3248" height="226">
+          <frame id="560:14307" name="Heading 5_Title" x="200" y="32" width="892" height="38">
+            <frame id="560:14308" name="Heading 5_Title" x="0" y="0" width="134" height="38">
+              <text id="560:14309" name="Name" x="16" y="8" width="102" height="22" />
+            </frame>
+            <frame id="560:14310" name="Font Size" x="150" y="0" width="143" height="38">
+              <text id="560:14311" name="Font Size" x="16" y="8" width="111" height="22" />
+            </frame>
+            <frame id="560:14312" name="Font Weight" x="309" y="0" width="182" height="38">
+              <text id="560:14313" name="Font Weight" x="16" y="8" width="150" height="22" />
+            </frame>
+            <frame id="560:14314" name="Line Height" x="507" y="0" width="162" height="38">
+              <text id="560:14315" name="Line Height" x="16" y="8" width="130" height="22" />
+            </frame>
+            <frame id="560:14316" name="Letter Spacing" x="685" y="0" width="207" height="38">
+              <text id="560:14317" name="Letter Spacing" x="16" y="8" width="175" height="22" />
+            </frame>
+          </frame>
+          <text id="560:14318" name="Preview" x="200" y="118" width="835" height="76" />
+        </frame>
+      </frame>
+    </frame>
+    <frame id="424:611" name="Frame 7242" x="82" y="3972" width="838.638671875" height="134">
+      <text id="424:612" name="Colors" x="0" y="0" width="120" height="66" />
+      <text id="424:613" name="Colors" x="0" y="68" width="123" height="66" />
+    </frame>
+    <frame id="424:614" name="Body" x="82" y="4183" width="3512" height="2217">
+      <frame id="424:615" name="Main Colors" x="0" y="0" width="3512" height="2217">
+        <frame id="424:14731" name="Hero Bold" x="96" y="64" width="3248" height="222">
+          <frame id="424:14732" name="Hero Bold" x="200" y="32" width="981" height="38">
+            <frame id="424:14733" name="Hero Bold" x="0" y="0" width="223" height="38">
+              <text id="424:14734" name="Name" x="16" y="8" width="191" height="22" />
+            </frame>
+            <frame id="424:14735" name="Font Size" x="239" y="0" width="143" height="38">
+              <text id="424:14736" name="Font Size" x="16" y="8" width="111" height="22" />
+            </frame>
+            <frame id="424:14737" name="Font Weight" x="398" y="0" width="182" height="38">
+              <text id="424:14738" name="Font Weight" x="16" y="8" width="150" height="22" />
+            </frame>
+            <frame id="424:14739" name="Line Height" x="596" y="0" width="162" height="38">
+              <text id="424:14740" name="Line Height" x="16" y="8" width="130" height="22" />
+            </frame>
+            <frame id="424:14741" name="Letter Spacing" x="774" y="0" width="207" height="38">
+              <text id="424:14742" name="Letter Spacing" x="16" y="8" width="175" height="22" />
+            </frame>
+          </frame>
+          <text id="424:14743" name="Preview" x="200" y="118" width="580" height="72" />
+        </frame>
+        <frame id="424:14744" name="Hero Standard" x="96" y="279.29998779296875" width="3248" height="222">
+          <frame id="424:14745" name="Hero Standard" x="200" y="32" width="1047" height="38">
+            <frame id="424:14746" name="Hero Standard" x="0" y="0" width="262" height="38">
+              <text id="424:14747" name="Name" x="16" y="8" width="230" height="22" />
+            </frame>
+            <frame id="424:14748" name="Font Size" x="278" y="0" width="143" height="38">
+              <text id="424:14749" name="Font Size" x="16" y="8" width="111" height="22" />
+            </frame>
+            <frame id="424:14750" name="Font Weight" x="437" y="0" width="209" height="38">
+              <text id="424:14751" name="Font Weight" x="16" y="8" width="177" height="22" />
+            </frame>
+            <frame id="424:14752" name="Line Height" x="662" y="0" width="162" height="38">
+              <text id="424:14753" name="Line Height" x="16" y="8" width="130" height="22" />
+            </frame>
+            <frame id="424:14754" name="Letter Spacing" x="840" y="0" width="207" height="38">
+              <text id="424:14755" name="Letter Spacing" x="16" y="8" width="175" height="22" />
+            </frame>
+          </frame>
+          <text id="424:14756" name="Preview" x="200" y="118" width="476" height="72" />
+        </frame>
+        <frame id="424:14757" name="Feature Bold" x="96" y="494.5999755859375" width="3248" height="214">
+          <frame id="424:14758" name="Feature Bold" x="200" y="32" width="1004" height="38">
+            <frame id="424:14759" name="Feature Bold" x="0" y="0" width="246" height="38">
+              <text id="424:14760" name="Name" x="16" y="8" width="214" height="22" />
+            </frame>
+            <frame id="424:14761" name="Font Size" x="262" y="0" width="143" height="38">
+              <text id="424:14762" name="Font Size" x="16" y="8" width="111" height="22" />
+            </frame>
+            <frame id="424:14763" name="Font Weight" x="421" y="0" width="182" height="38">
+              <text id="424:14764" name="Font Weight" x="16" y="8" width="150" height="22" />
+            </frame>
+            <frame id="424:14765" name="Line Height" x="619" y="0" width="162" height="38">
+              <text id="424:14766" name="Line Height" x="16" y="8" width="130" height="22" />
+            </frame>
+            <frame id="424:14767" name="Letter Spacing" x="797" y="0" width="207" height="38">
+              <text id="424:14768" name="Letter Spacing" x="16" y="8" width="175" height="22" />
+            </frame>
+          </frame>
+          <text id="424:14769" name="Preview" x="200" y="118" width="421" height="64" />
+        </frame>
+        <frame id="424:14770" name="Feature Standard" x="96" y="709.8999633789062" width="3248" height="214">
+          <frame id="424:14771" name="Feature Standard" x="200" y="32" width="1071" height="38">
+            <frame id="424:14772" name="Feature Standard" x="0" y="0" width="286" height="38">
+              <text id="424:14773" name="Name" x="16" y="8" width="254" height="22" />
+            </frame>
+            <frame id="424:14774" name="Font Size" x="302" y="0" width="143" height="38">
+              <text id="424:14775" name="Font Size" x="16" y="8" width="111" height="22" />
+            </frame>
+            <frame id="424:14776" name="Font Weight" x="461" y="0" width="209" height="38">
+              <text id="424:14777" name="Font Weight" x="16" y="8" width="177" height="22" />
+            </frame>
+            <frame id="424:14778" name="Line Height" x="686" y="0" width="162" height="38">
+              <text id="424:14779" name="Line Height" x="16" y="8" width="130" height="22" />
+            </frame>
+            <frame id="424:14780" name="Letter Spacing" x="864" y="0" width="207" height="38">
+              <text id="424:14781" name="Letter Spacing" x="16" y="8" width="175" height="22" />
+            </frame>
+          </frame>
+          <text id="424:14782" name="Preview" x="200" y="118" width="392" height="64" />
+        </frame>
+        <frame id="424:14796" name="Content Bold" x="96" y="925.199951171875" width="3248" height="198">
+          <frame id="424:14797" name="Content Bold" x="200" y="32" width="1005" height="38">
+            <frame id="424:14798" name="Content Bold" x="0" y="0" width="250" height="38">
+              <text id="424:14799" name="Name" x="16" y="8" width="218" height="22" />
+            </frame>
+            <frame id="424:14800" name="Font Size" x="266" y="0" width="141" height="38">
+              <text id="424:14801" name="Font Size" x="16" y="8" width="109" height="22" />
+            </frame>
+            <frame id="424:14802" name="Font Weight" x="423" y="0" width="182" height="38">
+              <text id="424:14803" name="Font Weight" x="16" y="8" width="150" height="22" />
+            </frame>
+            <frame id="424:14804" name="Line Height" x="621" y="0" width="161" height="38">
+              <text id="424:14805" name="Line Height" x="16" y="8" width="129" height="22" />
+            </frame>
+            <frame id="424:14806" name="Letter Spacing" x="798" y="0" width="207" height="38">
+              <text id="424:14807" name="Letter Spacing" x="16" y="8" width="175" height="22" />
+            </frame>
+          </frame>
+          <text id="424:14808" name="Preview" x="200" y="118" width="282" height="48" />
+        </frame>
+        <frame id="424:14809" name="Content Accent" x="96" y="1140.5" width="3248" height="198">
+          <frame id="424:14810" name="Content Accent" x="200" y="32" width="1057" height="38">
+            <frame id="424:14811" name="Content Accent" x="0" y="0" width="272" height="38">
+              <text id="424:14812" name="Name" x="16" y="8" width="240" height="22" />
+            </frame>
+            <frame id="424:14813" name="Font Size" x="288" y="0" width="141" height="38">
+              <text id="424:14814" name="Font Size" x="16" y="8" width="109" height="22" />
+            </frame>
+            <frame id="424:14815" name="Font Weight" x="445" y="0" width="212" height="38">
+              <text id="424:14816" name="Font Weight" x="16" y="8" width="180" height="22" />
+            </frame>
+            <frame id="424:14817" name="Line Height" x="673" y="0" width="161" height="38">
+              <text id="424:14818" name="Line Height" x="16" y="8" width="129" height="22" />
+            </frame>
+            <frame id="424:14819" name="Letter Spacing" x="850" y="0" width="207" height="38">
+              <text id="424:14820" name="Letter Spacing" x="16" y="8" width="175" height="22" />
+            </frame>
+          </frame>
+          <text id="424:14821" name="Preview" x="200" y="118" width="304" height="48" />
+        </frame>
+        <frame id="424:14822" name="Content Regular" x="96" y="1355.800048828125" width="3248" height="198">
+          <frame id="424:14823" name="Content Regular" x="200" y="32" width="1059" height="38">
+            <frame id="424:14824" name="Content Regular" x="0" y="0" width="277" height="38">
+              <text id="424:14825" name="Name" x="16" y="8" width="245" height="22" />
+            </frame>
+            <frame id="424:14826" name="Font Size" x="293" y="0" width="141" height="38">
+              <text id="424:14827" name="Font Size" x="16" y="8" width="109" height="22" />
+            </frame>
+            <frame id="424:14828" name="Font Weight" x="450" y="0" width="209" height="38">
+              <text id="424:14829" name="Font Weight" x="16" y="8" width="177" height="22" />
+            </frame>
+            <frame id="424:14830" name="Line Height" x="675" y="0" width="161" height="38">
+              <text id="424:14831" name="Line Height" x="16" y="8" width="129" height="22" />
+            </frame>
+            <frame id="424:14832" name="Letter Spacing" x="852" y="0" width="207" height="38">
+              <text id="424:14833" name="Letter Spacing" x="16" y="8" width="175" height="22" />
+            </frame>
+          </frame>
+          <text id="424:14834" name="Preview" x="200" y="118" width="324" height="48" />
+        </frame>
+        <frame id="424:14835" name="Caption Bold" x="96" y="1571.10009765625" width="3248" height="190">
+          <frame id="424:14836" name="Caption Bold" x="200" y="32" width="1003" height="38">
+            <frame id="424:14837" name="Caption Bold" x="0" y="0" width="248" height="38">
+              <text id="424:14838" name="Name" x="16" y="8" width="216" height="22" />
+            </frame>
+            <frame id="424:14839" name="Font Size" x="264" y="0" width="141" height="38">
+              <text id="424:14840" name="Font Size" x="16" y="8" width="109" height="22" />
+            </frame>
+            <frame id="424:14841" name="Font Weight" x="421" y="0" width="182" height="38">
+              <text id="424:14842" name="Font Weight" x="16" y="8" width="150" height="22" />
+            </frame>
+            <frame id="424:14843" name="Line Height" x="619" y="0" width="161" height="38">
+              <text id="424:14844" name="Line Height" x="16" y="8" width="129" height="22" />
+            </frame>
+            <frame id="424:14845" name="Letter Spacing" x="796" y="0" width="207" height="38">
+              <text id="424:14846" name="Letter Spacing" x="16" y="8" width="175" height="22" />
+            </frame>
+          </frame>
+          <text id="424:14847" name="Preview" x="200" y="118" width="232" height="40" />
+        </frame>
+        <frame id="424:14848" name="Caption Medium" x="96" y="1786.400146484375" width="3248" height="190">
+          <frame id="424:14849" name="Caption Medium" x="200" y="32" width="1063" height="38">
+            <frame id="424:14850" name="Caption Medium" x="0" y="0" width="278" height="38">
+              <text id="424:14851" name="Name" x="16" y="8" width="246" height="22" />
+            </frame>
+            <frame id="424:14852" name="Font Size" x="294" y="0" width="141" height="38">
+              <text id="424:14853" name="Font Size" x="16" y="8" width="109" height="22" />
+            </frame>
+            <frame id="424:14854" name="Font Weight" x="451" y="0" width="212" height="38">
+              <text id="424:14855" name="Font Weight" x="16" y="8" width="180" height="22" />
+            </frame>
+            <frame id="424:14856" name="Line Height" x="679" y="0" width="161" height="38">
+              <text id="424:14857" name="Line Height" x="16" y="8" width="129" height="22" />
+            </frame>
+            <frame id="424:14858" name="Letter Spacing" x="856" y="0" width="207" height="38">
+              <text id="424:14859" name="Letter Spacing" x="16" y="8" width="175" height="22" />
+            </frame>
+          </frame>
+          <text id="424:14860" name="Preview" x="200" y="118" width="262" height="40" />
+        </frame>
+        <frame id="424:14861" name="Caption Regular" x="96" y="2001.7001953125" width="3248" height="190">
+          <frame id="424:14862" name="Caption Regular" x="200" y="32" width="1056" height="38">
+            <frame id="424:14863" name="Caption Regular" x="0" y="0" width="274" height="38">
+              <text id="424:14864" name="Name" x="16" y="8" width="242" height="22" />
+            </frame>
+            <frame id="424:14865" name="Font Size" x="290" y="0" width="141" height="38">
+              <text id="424:14866" name="Font Size" x="16" y="8" width="109" height="22" />
+            </frame>
+            <frame id="424:14867" name="Font Weight" x="447" y="0" width="209" height="38">
+              <text id="424:14868" name="Font Weight" x="16" y="8" width="177" height="22" />
+            </frame>
+            <frame id="424:14869" name="Line Height" x="672" y="0" width="161" height="38">
+              <text id="424:14870" name="Line Height" x="16" y="8" width="129" height="22" />
+            </frame>
+            <frame id="424:14871" name="Letter Spacing" x="849" y="0" width="207" height="38">
+              <text id="424:14872" name="Letter Spacing" x="16" y="8" width="175" height="22" />
+            </frame>
+          </frame>
+          <text id="424:14873" name="Preview" x="200" y="118" width="258" height="40" />
+        </frame>
+      </frame>
+    </frame>
+    <frame id="424:14874" name="Frame 7243" x="82" y="6477" width="838.638671875" height="134">
+      <text id="424:14875" name="Colors" x="0" y="0" width="217" height="66" />
+      <text id="424:14876" name="Colors" x="0" y="68" width="98" height="66" />
+    </frame>
+    <frame id="424:14877" name="Body" x="82" y="6688" width="3523" height="1222">
+      <frame id="424:14878" name="Main Colors" x="0" y="0" width="3523" height="1222">
+        <frame id="424:15022" name="Heading 1_Hero" x="96" y="64" width="3248" height="250">
+          <frame id="424:15023" name="Heading 1_Hero" x="200" y="32" width="972" height="38">
+            <frame id="424:15024" name="Heading 1_Hero" x="0" y="0" width="214" height="38">
+              <text id="424:15025" name="Name" x="16" y="8" width="182" height="22" />
+            </frame>
+            <frame id="424:15026" name="Font Size" x="230" y="0" width="144" height="38">
+              <text id="424:15027" name="Font Size" x="16" y="8" width="112" height="22" />
+            </frame>
+            <frame id="424:15028" name="Font Weight" x="390" y="0" width="182" height="38">
+              <text id="424:15029" name="Font Weight" x="16" y="8" width="150" height="22" />
+            </frame>
+            <frame id="424:15030" name="Line Height" x="588" y="0" width="161" height="38">
+              <text id="424:15031" name="Line Height" x="16" y="8" width="129" height="22" />
+            </frame>
+            <frame id="424:15032" name="Letter Spacing" x="765" y="0" width="207" height="38">
+              <text id="424:15033" name="Letter Spacing" x="16" y="8" width="175" height="22" />
+            </frame>
+          </frame>
+          <text id="424:15034" name="Preview" x="200" y="118" width="886" height="100" />
+        </frame>
+        <frame id="424:15035" name="Heading 2_Hero" x="96" y="378" width="3248" height="240">
+          <frame id="424:15036" name="Heading 2_Hero" x="200" y="32" width="975" height="38">
+            <frame id="424:15037" name="Heading 2_Hero" x="0" y="0" width="216" height="38">
+              <text id="424:15038" name="Name" x="16" y="8" width="184" height="22" />
+            </frame>
+            <frame id="424:15039" name="Font Size" x="232" y="0" width="144" height="38">
+              <text id="424:15040" name="Font Size" x="16" y="8" width="112" height="22" />
+            </frame>
+            <frame id="424:15041" name="Font Weight" x="392" y="0" width="182" height="38">
+              <text id="424:15042" name="Font Weight" x="16" y="8" width="150" height="22" />
+            </frame>
+            <frame id="424:15043" name="Line Height" x="590" y="0" width="162" height="38">
+              <text id="424:15044" name="Line Height" x="16" y="8" width="130" height="22" />
+            </frame>
+            <frame id="424:15045" name="Letter Spacing" x="768" y="0" width="207" height="38">
+              <text id="424:15046" name="Letter Spacing" x="16" y="8" width="175" height="22" />
+            </frame>
+          </frame>
+          <text id="424:15047" name="Preview" x="200" y="118" width="739" height="90" />
+        </frame>
+        <frame id="424:15048" name="Heading 3" x="96" y="682" width="3248" height="214">
+          <frame id="424:15049" name="Heading 3" x="200" y="32" width="981" height="38">
+            <frame id="424:15050" name="Heading 3" x="0" y="0" width="223" height="38">
+              <text id="424:15051" name="Name" x="16" y="8" width="191" height="22" />
+            </frame>
+            <frame id="424:15052" name="Font Size" x="239" y="0" width="143" height="38">
+              <text id="424:15053" name="Font Size" x="16" y="8" width="111" height="22" />
+            </frame>
+            <frame id="424:15054" name="Font Weight" x="398" y="0" width="182" height="38">
+              <text id="424:15055" name="Font Weight" x="16" y="8" width="150" height="22" />
+            </frame>
+            <frame id="424:15056" name="Line Height" x="596" y="0" width="162" height="38">
+              <text id="424:15057" name="Line Height" x="16" y="8" width="130" height="22" />
+            </frame>
+            <frame id="424:15058" name="Letter Spacing" x="774" y="0" width="207" height="38">
+              <text id="424:15059" name="Letter Spacing" x="16" y="8" width="175" height="22" />
+            </frame>
+          </frame>
+          <text id="424:15060" name="Preview" x="200" y="118" width="532" height="64" />
+        </frame>
+        <frame id="424:15061" name="Heading 4" x="96" y="960" width="3248" height="198">
+          <frame id="424:15062" name="Heading 4" x="200" y="32" width="983" height="38">
+            <frame id="424:15063" name="Heading 4" x="0" y="0" width="226" height="38">
+              <text id="424:15064" name="Name" x="16" y="8" width="194" height="22" />
+            </frame>
+            <frame id="424:15065" name="Font Size" x="242" y="0" width="143" height="38">
+              <text id="424:15066" name="Font Size" x="16" y="8" width="111" height="22" />
+            </frame>
+            <frame id="424:15067" name="Font Weight" x="401" y="0" width="182" height="38">
+              <text id="424:15068" name="Font Weight" x="16" y="8" width="150" height="22" />
+            </frame>
+            <frame id="424:15069" name="Line Height" x="599" y="0" width="161" height="38">
+              <text id="424:15070" name="Line Height" x="16" y="8" width="129" height="22" />
+            </frame>
+            <frame id="424:15071" name="Letter Spacing" x="776" y="0" width="207" height="38">
+              <text id="424:15072" name="Letter Spacing" x="16" y="8" width="175" height="22" />
+            </frame>
+          </frame>
+          <text id="424:15073" name="Preview" x="200" y="118" width="369" height="48" />
+        </frame>
+      </frame>
+    </frame>
+    <frame id="424:15074" name="Frame 7244" x="82" y="7987" width="838.638671875" height="134">
+      <text id="424:15075" name="Colors" x="0" y="0" width="120" height="66" />
+      <text id="424:15076" name="Colors" x="0" y="68" width="98" height="66" />
+    </frame>
+    <frame id="424:15077" name="Body" x="82" y="8198" width="3514" height="2302">
+      <frame id="424:15078" name="Main Colors" x="0" y="0" width="3514" height="2302">
+        <frame id="424:15131" name="Feature Bold" x="96" y="64" width="3248" height="192">
+          <frame id="424:15132" name="Feature Bold" x="200" y="32" width="1016" height="38">
+            <frame id="424:15133" name="Feature Bold" x="0" y="0" width="246" height="38">
+              <text id="424:15134" name="Name" x="16" y="8" width="214" height="22" />
+            </frame>
+            <frame id="424:15135" name="Font Size" x="262" y="0" width="140" height="38">
+              <text id="424:15136" name="Font Size" x="16" y="8" width="108" height="22" />
+            </frame>
+            <frame id="424:15137" name="Font Weight" x="418" y="0" width="182" height="38">
+              <text id="424:15138" name="Font Weight" x="16" y="8" width="150" height="22" />
+            </frame>
+            <frame id="424:15139" name="Line Height" x="616" y="0" width="177" height="38">
+              <text id="424:15140" name="Line Height" x="16" y="8" width="145" height="22" />
+            </frame>
+            <frame id="424:15141" name="Letter Spacing" x="809" y="0" width="207" height="38">
+              <text id="424:15142" name="Letter Spacing" x="16" y="8" width="175" height="22" />
+            </frame>
+          </frame>
+          <text id="424:15143" name="Preview" x="200" y="118" width="386" height="42" />
+        </frame>
+        <frame id="424:15144" name="Feature Medium" x="96" y="320" width="3248" height="191">
+          <frame id="424:15145" name="Feature Medium" x="200" y="32" width="1076" height="38">
+            <frame id="424:15146" name="Feature Medium" x="0" y="0" width="276" height="38">
+              <text id="424:15147" name="Name" x="16" y="8" width="244" height="22" />
+            </frame>
+            <frame id="424:15148" name="Font Size" x="292" y="0" width="140" height="38">
+              <text id="424:15149" name="Font Size" x="16" y="8" width="108" height="22" />
+            </frame>
+            <frame id="424:15150" name="Font Weight" x="448" y="0" width="212" height="38">
+              <text id="424:15151" name="Font Weight" x="16" y="8" width="180" height="22" />
+            </frame>
+            <frame id="424:15152" name="Line Height" x="676" y="0" width="177" height="38">
+              <text id="424:15153" name="Line Height" x="16" y="8" width="145" height="22" />
+            </frame>
+            <frame id="424:15154" name="Letter Spacing" x="869" y="0" width="207" height="38">
+              <text id="424:15155" name="Letter Spacing" x="16" y="8" width="175" height="22" />
+            </frame>
+          </frame>
+          <text id="424:15156" name="Preview" x="200" y="118" width="276" height="41" />
+        </frame>
+        <frame id="424:15157" name="Feature Standard" x="96" y="575" width="3248" height="191">
+          <frame id="424:15158" name="Feature Standard" x="200" y="32" width="1083" height="38">
+            <frame id="424:15159" name="Feature Standard" x="0" y="0" width="286" height="38">
+              <text id="424:15160" name="Name" x="16" y="8" width="254" height="22" />
+            </frame>
+            <frame id="424:15161" name="Font Size" x="302" y="0" width="140" height="38">
+              <text id="424:15162" name="Font Size" x="16" y="8" width="108" height="22" />
+            </frame>
+            <frame id="424:15163" name="Font Weight" x="458" y="0" width="209" height="38">
+              <text id="424:15164" name="Font Weight" x="16" y="8" width="177" height="22" />
+            </frame>
+            <frame id="424:15165" name="Line Height" x="683" y="0" width="177" height="38">
+              <text id="424:15166" name="Line Height" x="16" y="8" width="145" height="22" />
+            </frame>
+            <frame id="424:15167" name="Letter Spacing" x="876" y="0" width="207" height="38">
+              <text id="424:15168" name="Letter Spacing" x="16" y="8" width="175" height="22" />
+            </frame>
+          </frame>
+          <text id="424:15169" name="Preview" x="200" y="118" width="318" height="41" />
+        </frame>
+        <frame id="424:15170" name="Highlight Bold" x="96" y="830" width="3248" height="186">
+          <frame id="424:15171" name="Highlight Bold" x="200" y="32" width="1011" height="38">
+            <frame id="424:15172" name="Highlight Bold" x="0" y="0" width="258" height="38">
+              <text id="424:15173" name="Name" x="16" y="8" width="226" height="22" />
+            </frame>
+            <frame id="424:15174" name="Font Size" x="274" y="0" width="141" height="38">
+              <text id="424:15175" name="Font Size" x="16" y="8" width="109" height="22" />
+            </frame>
+            <frame id="424:15176" name="Font Weight" x="431" y="0" width="182" height="38">
+              <text id="424:15177" name="Font Weight" x="16" y="8" width="150" height="22" />
+            </frame>
+            <frame id="424:15178" name="Line Height" x="629" y="0" width="159" height="38">
+              <text id="424:15179" name="Line Height" x="16" y="8" width="127" height="22" />
+            </frame>
+            <frame id="424:15180" name="Letter Spacing" x="804" y="0" width="207" height="38">
+              <text id="424:15181" name="Letter Spacing" x="16" y="8" width="175" height="22" />
+            </frame>
+          </frame>
+          <text id="424:15182" name="Preview" x="200" y="118" width="258" height="36" />
+        </frame>
+        <frame id="424:15183" name="Highlight Standard" x="96" y="1080" width="3248" height="186">
+          <frame id="424:15184" name="Highlight Standard" x="200" y="32" width="1077" height="38">
+            <frame id="424:15185" name="Highlight Standard" x="0" y="0" width="297" height="38">
+              <text id="424:15186" name="Name" x="16" y="8" width="265" height="22" />
+            </frame>
+            <frame id="424:15187" name="Font Size" x="313" y="0" width="141" height="38">
+              <text id="424:15188" name="Font Size" x="16" y="8" width="109" height="22" />
+            </frame>
+            <frame id="424:15189" name="Font Weight" x="470" y="0" width="209" height="38">
+              <text id="424:15190" name="Font Weight" x="16" y="8" width="177" height="22" />
+            </frame>
+            <frame id="424:15191" name="Line Height" x="695" y="0" width="159" height="38">
+              <text id="424:15192" name="Line Height" x="16" y="8" width="127" height="22" />
+            </frame>
+            <frame id="424:15193" name="Letter Spacing" x="870" y="0" width="207" height="38">
+              <text id="424:15194" name="Letter Spacing" x="16" y="8" width="175" height="22" />
+            </frame>
+          </frame>
+          <text id="424:15195" name="Preview" x="200" y="118" width="264" height="36" />
+        </frame>
+        <frame id="424:15196" name="Content Bold" x="96" y="1330" width="3248" height="182">
+          <frame id="424:15197" name="Content Bold" x="200" y="32" width="1003" height="38">
+            <frame id="424:15198" name="Content Bold" x="0" y="0" width="250" height="38">
+              <text id="424:15199" name="Name" x="16" y="8" width="218" height="22" />
+            </frame>
+            <frame id="424:15200" name="Font Size" x="266" y="0" width="141" height="38">
+              <text id="424:15201" name="Font Size" x="16" y="8" width="109" height="22" />
+            </frame>
+            <frame id="424:15202" name="Font Weight" x="423" y="0" width="182" height="38">
+              <text id="424:15203" name="Font Weight" x="16" y="8" width="150" height="22" />
+            </frame>
+            <frame id="424:15204" name="Line Height" x="621" y="0" width="159" height="38">
+              <text id="424:15205" name="Line Height" x="16" y="8" width="127" height="22" />
+            </frame>
+            <frame id="424:15206" name="Letter Spacing" x="796" y="0" width="207" height="38">
+              <text id="424:15207" name="Letter Spacing" x="16" y="8" width="175" height="22" />
+            </frame>
+          </frame>
+          <text id="424:15208" name="Preview" x="200" y="118" width="282" height="32" />
+        </frame>
+        <frame id="424:15209" name="Content Regular" x="96" y="1576" width="3248" height="182">
+          <frame id="424:15210" name="Content Regular" x="200" y="32" width="1057" height="38">
+            <frame id="424:15211" name="Content Regular" x="0" y="0" width="277" height="38">
+              <text id="424:15212" name="Name" x="16" y="8" width="245" height="22" />
+            </frame>
+            <frame id="424:15213" name="Font Size" x="293" y="0" width="141" height="38">
+              <text id="424:15214" name="Font Size" x="16" y="8" width="109" height="22" />
+            </frame>
+            <frame id="424:15215" name="Font Weight" x="450" y="0" width="209" height="38">
+              <text id="424:15216" name="Font Weight" x="16" y="8" width="177" height="22" />
+            </frame>
+            <frame id="424:15217" name="Line Height" x="675" y="0" width="159" height="38">
+              <text id="424:15218" name="Line Height" x="16" y="8" width="127" height="22" />
+            </frame>
+            <frame id="424:15219" name="Letter Spacing" x="850" y="0" width="207" height="38">
+              <text id="424:15220" name="Letter Spacing" x="16" y="8" width="175" height="22" />
+            </frame>
+          </frame>
+          <text id="424:15221" name="Preview" x="200" y="118" width="209" height="32" />
+        </frame>
+        <frame id="424:15222" name="Caption Regular" x="96" y="1822" width="3248" height="178">
+          <frame id="424:15223" name="Caption Regular" x="200" y="32" width="1053" height="38">
+            <frame id="424:15224" name="Caption Regular" x="0" y="0" width="274" height="38">
+              <text id="424:15225" name="Name" x="16" y="8" width="242" height="22" />
+            </frame>
+            <frame id="424:15226" name="Font Size" x="290" y="0" width="140" height="38">
+              <text id="424:15227" name="Font Size" x="16" y="8" width="108" height="22" />
+            </frame>
+            <frame id="424:15228" name="Font Weight" x="446" y="0" width="209" height="38">
+              <text id="424:15229" name="Font Weight" x="16" y="8" width="177" height="22" />
+            </frame>
+            <frame id="424:15230" name="Line Height" x="671" y="0" width="159" height="38">
+              <text id="424:15231" name="Line Height" x="16" y="8" width="127" height="22" />
+            </frame>
+            <frame id="424:15232" name="Letter Spacing" x="846" y="0" width="207" height="38">
+              <text id="424:15233" name="Letter Spacing" x="16" y="8" width="175" height="22" />
+            </frame>
+          </frame>
+          <text id="424:15234" name="Preview" x="200" y="118" width="200" height="28" />
+        </frame>
+        <frame id="424:15235" name="Footnote Regular" x="96" y="2064" width="3248" height="174">
+          <frame id="424:15236" name="Footnote Regular" x="200" y="32" width="1063" height="38">
+            <frame id="424:15237" name="Footnote Regular" x="0" y="0" width="284" height="38">
+              <text id="424:15238" name="Name" x="16" y="8" width="252" height="22" />
+            </frame>
+            <frame id="424:15239" name="Font Size" x="300" y="0" width="141" height="38">
+              <text id="424:15240" name="Font Size" x="16" y="8" width="109" height="22" />
+            </frame>
+            <frame id="424:15241" name="Font Weight" x="457" y="0" width="209" height="38">
+              <text id="424:15242" name="Font Weight" x="16" y="8" width="177" height="22" />
+            </frame>
+            <frame id="424:15243" name="Line Height" x="682" y="0" width="158" height="38">
+              <text id="424:15244" name="Line Height" x="16" y="8" width="126" height="22" />
+            </frame>
+            <frame id="424:15245" name="Letter Spacing" x="856" y="0" width="207" height="38">
+              <text id="424:15246" name="Letter Spacing" x="16" y="8" width="175" height="22" />
+            </frame>
+          </frame>
+          <text id="424:15247" name="Preview" x="200" y="118" width="168" height="24" />
+        </frame>
+      </frame>
+    </frame>
+  </frame>
+  <frame id="472:14136" name="Frame 7246" x="2788" y="1173" width="1226" height="1024">
+    <text id="474:14140" name="Preview" x="85" y="157" width="873" height="560" />
+  </frame>
+  <frame id="539:62188" name="Frame 7247" x="4620" y="-6694" width="1512" height="982">
+    <instance id="539:62192" name="Card" x="128" y="160" width="400" height="457" />
+    <instance id="539:62205" name="Card" x="528" y="124" width="400" height="272" />
+  </frame>
+  <section id="562:14322" name="Sprint 2" x="24451" y="-1353" width="336" height="512" />
+  <frame id="564:1625" name="Autentication 01" x="25891" y="-566" width="1440" height="800">
+    <ellipse id="564:20343" name="Ellipse 1" x="161" y="165" width="483" height="483" />
+    <frame id="564:13933" name="Frame 7250" x="812" y="253" width="421" height="184">
+      <frame id="564:13931" name="Group 13" x="0" y="0" width="376" height="66">
+        <text id="564:13884" name="Provide your phone number" x="0" y="0" width="376" height="36" />
+        <text id="564:13885" name="To login, please provide your phone number" x="0" y="42" width="322" height="24" />
+      </frame>
+      <frame id="564:13932" name="Group 14" x="0" y="114" width="421" height="70">
+        <instance id="564:13475" name="Component 4" x="0" y="140" width="320" height="44" />
+        <instance id="564:13783" name="Component 5" x="332" y="140" width="89" height="44" />
+        <text id="564:13886" name="Phone Number *" x="0" y="114" width="92" height="14" />
+      </frame>
+    </frame>
+    <frame id="564:13929" name="Frame 7249" x="92" y="40" width="616" height="720">
+      <frame id="564:13887" name="Group 10" x="80" y="48" width="125" height="48">
+        <text id="564:13888" name="Ishema" x="148" y="61" width="57" height="21" />
+        <instance id="564:13890" name="RSSB Logo" x="80" y="48" width="53" height="48" />
+      </frame>
+      <frame id="564:13928" name="Group 12" x="80" y="575" width="383" height="109">
+        <text id="564:13925" name="Welcome to Ishema" x="80" y="575" width="383" height="48" />
+        <text id="564:13926" name="Experience a streamlined approach to managing your contributions" x="80" y="636" width="382" height="48" />
+      </frame>
+      <frame id="565:15780" name="Frame 7254" x="180" y="232" width="256" height="256" />
+    </frame>
+    <frame id="565:1561" name="Frame 7255" x="92" y="40" width="616" height="720" hidden="true">
+      <frame id="565:1562" name="Group 10" x="80" y="48" width="125" height="48">
+        <text id="565:1563" name="Ishema" x="148" y="61" width="57" height="21" />
+        <instance id="565:1564" name="RSSB Logo" x="80" y="48" width="53" height="48" />
+      </frame>
+      <frame id="565:1565" name="Group 12" x="80" y="575" width="383" height="109">
+        <text id="565:1566" name="Welcome to Ishema" x="80" y="575" width="383" height="48" />
+        <text id="565:1567" name="Experience a streamlined approach to managing your contributions" x="80" y="636" width="382" height="48" />
+      </frame>
+    </frame>
+    <vector id="564:13941" name="Vector 1" x="812" y="76" width="456" height="0" />
+    <vector id="564:13945" name="Vector 2" x="812" y="76" width="136" height="0" />
+    <frame id="564:13950" name="Frame 7254" x="884" y="64" width="312" height="24">
+      <frame id="564:13944" name="Frame 7251" x="0" y="0" width="24" height="24">
+        <text id="564:13943" name="1" x="9" y="0" width="6" height="24" />
+      </frame>
+      <frame id="564:13946" name="Frame 7252" x="144" y="0" width="24" height="24">
+        <text id="564:13947" name="2" x="7" y="0" width="10" height="24" />
+      </frame>
+      <frame id="564:13948" name="Frame 7253" x="288" y="0" width="24" height="24">
+        <text id="564:13949" name="3" x="7" y="0" width="10" height="24" />
+      </frame>
+    </frame>
+  </frame>
+  <frame id="567:16716" name="Progress Indicator" x="27523" y="-612" width="1440" height="956">
+    <vector id="567:17717" name="Vector 1" x="148" y="80" width="456" height="0" />
+    <vector id="567:17733" name="Vector 5" x="148" y="224" width="600" height="0" />
+    <vector id="573:17878" name="Vector 7" x="148" y="734" width="600" height="0" />
+    <vector id="573:17883" name="Vector 8" x="148" y="734" width="600" height="0" />
+    <vector id="567:17718" name="Vector 2" x="148" y="80" width="336" height="0" />
+    <vector id="567:17734" name="Vector 6" x="148" y="224" width="544" height="0" />
+    <frame id="567:17719" name="Frame 7254" x="220" y="68" width="312" height="24">
+      <frame id="567:17720" name="Frame 7251" x="0" y="0" width="24" height="24">
+        <vector id="567:17726" name="Vector" x="7.002499580383301" y="8.416250228881836" width="9.995000839233398" height="7.167500019073486" />
+      </frame>
+      <frame id="567:17722" name="Frame 7252" x="144" y="0" width="24" height="24">
+        <text id="567:17723" name="2" x="7" y="0" width="10" height="24" />
+      </frame>
+      <frame id="567:17724" name="Frame 7253" x="288" y="0" width="24" height="24">
+        <text id="567:17725" name="3" x="7" y="0" width="10" height="24" />
+      </frame>
+    </frame>
+    <frame id="567:17735" name="Frame 7255" x="220" y="212" width="456" height="24">
+      <frame id="567:17736" name="Frame 7251" x="0" y="0" width="24" height="24">
+        <vector id="567:17737" name="Vector" x="7.002499580383301" y="8.416250228881836" width="9.995000839233398" height="7.167500019073486" />
+      </frame>
+      <frame id="567:17738" name="Frame 7252" x="144" y="0" width="24" height="24">
+        <vector id="567:17747" name="Vector" x="7.002499580383301" y="8.416250228881836" width="9.995000839233398" height="7.167500019073486" />
+      </frame>
+      <frame id="567:17740" name="Frame 7253" x="288" y="0" width="24" height="24">
+        <text id="567:17741" name="3" x="7" y="0" width="10" height="24" />
+      </frame>
+      <frame id="567:17745" name="Frame 7254" x="432" y="0" width="24" height="24">
+        <text id="567:17746" name="4" x="6.5" y="0" width="11" height="24" />
+      </frame>
+    </frame>
+    <frame id="567:17754" name="Frame 7256" x="142" y="360" width="588" height="30">
+      <frame id="567:17755" name="Frame 7251" x="0" y="3" width="24" height="24">
+        <vector id="567:17756" name="Vector" x="7.002499580383301" y="8.416250228881836" width="9.995000839233398" height="7.167500019073486" />
+      </frame>
+      <vector id="567:17753" name="Vector 8" x="32" y="15" width="146" height="0" />
+      <frame id="567:17757" name="Frame 7252" x="186" y="3" width="24" height="24">
+        <vector id="567:17758" name="Vector" x="7.002499580383301" y="8.416250228881836" width="9.995000839233398" height="7.167500019073486" />
+      </frame>
+      <vector id="567:17766" name="Vector 9" x="218" y="15" width="146" height="0" />
+      <frame id="567:17804" name="Group 17" x="372" y="0" width="30" height="30">
+        <frame id="567:17759" name="Frame 7253" x="375" y="3" width="24" height="24">
+          <instance id="567:17787" name="Document_Text" x="6" y="6" width="12" height="12" />
+        </frame>
+        <frame id="567:17795" name="Frame 7255" x="372" y="0" width="30" height="30" />
+      </frame>
+      <frame id="567:17821" name="Group 18" x="410" y="15" width="146" height="0" />
+      <frame id="567:17761" name="Frame 7254" x="564" y="3" width="24" height="24">
+        <instance id="567:17812" name="Document_Text" x="6" y="6" width="12" height="12" />
+      </frame>
+    </frame>
+    <frame id="573:17881" name="Frame 7255" x="733" y="705" width="14" height="14">
+      <vector id="573:17882" name="Vector" x="3" y="4" width="8" height="6" />
+    </frame>
+    <frame id="567:17852" name="Frame 7258" x="976" y="52" width="30" height="327.0686950683594">
+      <frame id="567:17823" name="Frame 7251" x="3" y="0" width="24" height="24">
+        <vector id="567:17824" name="Vector" x="7.002499580383301" y="8.416250228881836" width="9.995000839233398" height="7.167500019073486" />
+      </frame>
+      <vector id="567:17825" name="Vector 8" x="15" y="32" width="0" height="59" />
+      <frame id="567:17826" name="Frame 7252" x="3" y="99" width="24" height="24">
+        <vector id="567:17827" name="Vector" x="7.002499580383301" y="8.416250228881836" width="9.995000839233398" height="7.167500019073486" />
+      </frame>
+      <vector id="567:17828" name="Vector 9" x="15" y="131" width="0.0000025789740902837366" height="59" />
+      <frame id="567:17829" name="Group 17" x="0" y="198" width="30" height="30">
+        <frame id="567:17830" name="Frame 7253" x="3" y="201" width="24" height="24">
+          <instance id="567:17831" name="Document_Text" x="6" y="6" width="12" height="12" />
+        </frame>
+        <frame id="567:17832" name="Frame 7255" x="0" y="198" width="30" height="30" />
+      </frame>
+      <frame id="567:17833" name="Group 18" x="15" y="236" width="0.0000025819754227995872" height="59.068702697753906" />
+      <frame id="567:17836" name="Frame 7254" x="3" y="303.0686950683594" width="24" height="24">
+        <instance id="567:17837" name="Document_Text" x="6" y="6" width="12" height="12" />
+      </frame>
+    </frame>
+    <text id="567:17742" name="Sign up" x="214" y="243" width="35" height="12" />
+    <text id="567:17763" name="STEP 1" x="142" y="392" width="17" height="12" />
+    <text id="567:17769" name="STEP 2" x="328" y="392" width="19" height="12" />
+    <text id="567:17771" name="STEP 3" x="514" y="392" width="19" height="12" />
+    <text id="567:17773" name="STEP 4" x="700" y="392" width="19" height="12" />
+    <text id="567:17768" name="Basic Details" x="142" y="404" width="62" height="12" />
+    <text id="573:17880" name="Upload Completed" x="147" y="706" width="92" height="12" />
+    <text id="573:17884" name="100%" x="697" y="706" width="27" height="12" />
+    <text id="567:17770" name="Company Details" x="328" y="404" width="83" height="12" />
+    <text id="567:17772" name="Review" x="514" y="404" width="34" height="12" />
+    <frame id="567:17868" name="Group 20" x="1028" y="253" width="34" height="24">
+      <text id="567:17863" name="STEP 3" x="1028" y="253" width="19" height="12" />
+      <text id="567:17864" name="Review" x="1028" y="265" width="34" height="12" />
+    </frame>
+    <text id="567:17774" name="Submit" x="700" y="404" width="35" height="12" />
+    <frame id="567:17867" name="Group 19" x="1028" y="355" width="35" height="24">
+      <text id="567:17865" name="STEP 4" x="1028" y="355" width="19" height="12" />
+      <text id="567:17866" name="Submit" x="1028" y="367" width="35" height="12" />
+    </frame>
+    <text id="567:17743" name="Update info" x="348" y="243" width="54" height="12" />
+    <text id="567:17744" name="Review" x="504" y="243" width="32" height="12" />
+    <frame id="1869:28723" name="Frame 7261" x="148" y="538" width="584" height="64">
+      <rounded-rectangle id="567:17729" name="Rectangle 771" x="0" y="0" width="584" height="64" />
+      <vector id="567:17727" name="Vector 3" x="0" y="62" width="584" height="0" />
+      <vector id="567:17728" name="Vector 4" x="0" y="62" width="484" height="0" />
+      <text id="567:17730" name="69%" x="22" y="22" width="34" height="24" />
+      <text id="567:17731" name="Upload in Progress..." x="84" y="22" width="151" height="24" />
+      <text id="567:17732" name="15s left" x="524" y="25" width="32" height="12" />
+    </frame>
+    <instance id="567:17775" name="Badge" x="142" y="432" width="32" height="12" />
+    <frame id="567:17870" name="Group 22" x="1028" y="52" width="62" height="40">
+      <text id="567:17853" name="STEP 1" x="1028" y="52" width="17" height="12" />
+      <text id="567:17854" name="Basic Details" x="1028" y="64" width="62" height="12" />
+      <instance id="567:17855" name="Badge" x="1028" y="92" width="32" height="12" />
+    </frame>
+    <instance id="567:17784" name="Badge" x="328" y="432" width="32" height="12" />
+    <instance id="567:17871" name="Badge" x="514" y="432" width="32" height="12" />
+    <instance id="567:17875" name="Badge" x="1028" y="293" width="32" height="12" />
+    <frame id="567:17869" name="Group 21" x="1028" y="151" width="83" height="40">
+      <text id="567:17858" name="STEP 2" x="1028" y="151" width="19" height="12" />
+      <text id="567:17859" name="Company Details" x="1028" y="163" width="83" height="12" />
+      <instance id="567:17860" name="Badge" x="1028" y="191" width="32" height="12" />
+    </frame>
+  </frame>
+  <frame id="564:13951" name="Autentication 02" x="25891" y="267" width="1440" height="800">
+    <frame id="564:13952" name="Frame 7250" x="812" y="223" width="336" height="244">
+      <frame id="564:13953" name="Group 13" x="0" y="0" width="272" height="66">
+        <text id="564:13954" name="Use your phone" x="0" y="0" width="211" height="36" />
+        <text id="564:13955" name="Dial the following code in your phone" x="0" y="42" width="272" height="24" />
+      </frame>
+      <frame id="564:14100" name="_Button base" x="0" y="94" width="336" height="78">
+        <frame id="564:14101" name="Lock" x="20" y="31" width="16" height="16">
+          <instance id="564:14102" name="vuesax/bulk/lock" x="0" y="0" width="16" height="16" />
+        </frame>
+        <text id="564:14103" name="Text" x="54" y="20" width="262" height="38" />
+        <instance id="564:14104" name="arrow-right" x="124" y="14" width="16" height="16" hidden="true" />
+      </frame>
+      <frame id="564:13956" name="Group 14" x="0" y="200" width="115" height="44">
+        <instance id="564:13958" name="Component 5" x="0" y="200" width="115" height="44" />
+      </frame>
+    </frame>
+    <vector id="564:13967" name="Vector 1" x="812" y="76" width="456" height="0" />
+    <vector id="564:13968" name="Vector 2" x="812" y="76" width="296" height="0" />
+    <frame id="564:13969" name="Frame 7254" x="884" y="64" width="312" height="24">
+      <frame id="564:13970" name="Frame 7251" x="0" y="0" width="24" height="24">
+        <text id="564:13971" name="1" x="9" y="0" width="6" height="24" />
+      </frame>
+      <frame id="564:13972" name="Frame 7252" x="144" y="0" width="24" height="24">
+        <text id="564:13973" name="2" x="7" y="0" width="10" height="24" />
+      </frame>
+      <frame id="564:13974" name="Frame 7253" x="288" y="0" width="24" height="24">
+        <text id="564:13975" name="3" x="7" y="0" width="10" height="24" />
+      </frame>
+    </frame>
+    <ellipse id="565:14670" name="Ellipse 1" x="161" y="165" width="483" height="483" />
+    <frame id="565:14671" name="Frame 7249" x="92" y="40" width="616" height="720">
+      <frame id="565:14672" name="Group 10" x="80" y="48" width="125" height="48">
+        <text id="565:14673" name="Ishema" x="148" y="61" width="57" height="21" />
+        <instance id="565:14674" name="RSSB Logo" x="80" y="48" width="53" height="48" />
+      </frame>
+      <frame id="565:14675" name="Group 12" x="80" y="565" width="383" height="109">
+        <text id="565:14676" name="Welcome to Ishema" x="80" y="565" width="383" height="48" />
+        <text id="565:14677" name="Experience a streamlined approach to managing your contributions" x="80" y="626" width="382" height="48" />
+      </frame>
+      <frame id="565:14754" name="Frame 7254" x="180" y="201" width="256" height="256" />
+    </frame>
+  </frame>
+  <frame id="564:14116" name="Autentication 3" x="23664" y="-566" width="1440" height="800">
+    <frame id="564:14117" name="Frame 7250" x="812" y="256.9998474121094" width="460" height="176">
+      <frame id="564:14118" name="Group 13" x="0" y="0" width="367" height="66">
+        <text id="564:14119" name="Enter OTP" x="0" y="0" width="135" height="36" />
+        <text id="564:14120" name="Enter the OTP code that was sent to your phondd" x="0" y="42" width="367" height="24" />
+      </frame>
+      <frame id="564:14234" name="Group 16" x="0" y="106" width="439" height="70">
+        <frame id="564:14233" name="Group 15" x="0" y="106" width="320" height="70">
+          <text id="564:14196" name="One Time Password" x="0" y="106" width="110" height="14" />
+          <instance id="564:14194" name="Component 4" x="0" y="132" width="320" height="44" />
+        </frame>
+        <instance id="564:14195" name="Component 5" x="332" y="132" width="107" height="44" />
+      </frame>
+    </frame>
+    <vector id="564:14135" name="Vector 1" x="812" y="76" width="456" height="0" />
+    <vector id="564:14136" name="Vector 2" x="812" y="76" width="456" height="0" />
+    <frame id="564:14137" name="Frame 7254" x="884" y="64" width="312" height="24">
+      <frame id="564:14138" name="Frame 7251" x="0" y="0" width="24" height="24">
+        <text id="564:14139" name="1" x="9" y="0" width="6" height="24" />
+      </frame>
+      <frame id="564:14140" name="Frame 7252" x="144" y="0" width="24" height="24">
+        <text id="564:14141" name="2" x="7" y="0" width="10" height="24" />
+      </frame>
+      <frame id="564:14142" name="Frame 7253" x="288" y="0" width="24" height="24">
+        <text id="564:14143" name="3" x="7" y="0" width="10" height="24" />
+      </frame>
+    </frame>
+    <ellipse id="565:14712" name="Ellipse 1" x="161" y="165" width="483" height="483" />
+    <frame id="565:14713" name="Frame 7249" x="92" y="40" width="616" height="720">
+      <frame id="565:14714" name="Group 10" x="84" y="16" width="121" height="66">
+        <text id="565:14715" name="Ishema" x="148" y="61" width="57" height="21" />
+        <instance id="565:14716" name="RSSB Logo" x="84" y="16" width="53" height="48" />
+      </frame>
+      <frame id="565:14717" name="Group 12" x="80" y="575" width="383" height="109">
+        <text id="565:14718" name="Welcome to Ishema" x="80" y="575" width="383" height="48" />
+        <text id="565:14719" name="Experience a streamlined approach to managing your contributions" x="80" y="636" width="382" height="48" />
+      </frame>
+      <frame id="565:14785" name="Frame 7254" x="180" y="232" width="256" height="256" />
+    </frame>
+  </frame>
+  <frame id="699:1577" name="Icons" x="8944" y="564" width="771" height="469">
+    <instance id="699:1578" name="alarm-clock" x="64" y="43" width="45.599998474121094" height="45.599998474121094" />
+    <instance id="699:1579" name="bar-line-chart" x="409.7998046875" y="43" width="45.599998474121094" height="45.599998474121094" />
+    <instance id="699:1580" name="message-notification-circle" x="582.7001953125" y="43" width="45.599998474121094" height="45.599998474121094" />
+    <instance id="699:1581" name="file-lock-02" x="236.900390625" y="43" width="45.599998474121094" height="45.599998474121094" />
+  </frame>
+  <symbol id="562:16043" name="RSSB Logo" x="29126" y="-612" width="41" height="37" />
+  <frame id="2022:1023" name="Group 1261152955" x="18345" y="-2115" width="655" height="80">
+    <frame id="2022:1024" name="Frame 1261152955" x="18345" y="-2115" width="655" height="80">
+      <frame id="2022:1025" name="Group 1261152957" x="60" y="17" width="287" height="48">
+        <text id="2022:1026" name="Your Declaration has been filed" x="60" y="17" width="244.29440307617188" height="24" />
+        <text id="2022:1027" name="Lorem ipsum dolor sit amet consectetur." x="60" y="42" width="287" height="23" />
+      </frame>
+      <frame id="2022:1028" name="Group 1261152954" x="15" y="15" width="36" height="35.30769348144531">
+        <rounded-rectangle id="2022:1029" name="Rectangle 1832" x="15" y="15" width="36" height="35.30769348144531" />
+        <frame id="2022:1030" name="Icon/Money/wallet-check" x="22.6153564453125" y="20.537109375" width="20.76923179626465" height="20.76923179626465" />
+      </frame>
+      <instance id="2022:1040" name="Modal / Assets / Close" x="643" y="32" width="19" height="19" />
+    </frame>
+  </frame>
+</canvas>
+IMPORTANT: After you call this tool, you MUST call get_design_context if trying to implement the design, since this tool only returns metadata. If you do not call get_design_context, the agent will not be able to implement the design.
+IMPORTANT: Inform the user that Figma recommends using the remote MCP server for workflows between design and code: https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/

@@ -1,0 +1,5 @@
+<canvas id="20:49" name="~ EMPTY STATE" x="0" y="0" width="0" height="0">
+  <symbol id="2148:31" name="Empty State" x="0" y="200" width="400" height="340" />
+</canvas>
+IMPORTANT: After you call this tool, you MUST call get_design_context if trying to implement the design, since this tool only returns metadata. If you do not call get_design_context, the agent will not be able to implement the design.
+IMPORTANT: Inform the user that Figma recommends using the remote MCP server for workflows between design and code: https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/

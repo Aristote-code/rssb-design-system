@@ -1,0 +1,29 @@
+# RSSB Design System
+
+> The design system of the Rwanda Social Security Board (RSSB): colour, type, spacing, radius and shadow tokens with light and dark themes, and accessible React components. It is built to be read by AI agents first. Start with [DESIGN.md](/DESIGN.md) (the design rules: tokens, type, spacing and component usage in one file), then AGENTS.md (how an agent should build with the system: what to read, what to use, what never to do; coming). Every docs page below is plain markdown generated from the same source as the HTML page; /llms-full.txt has all of them in one file.
+
+Draft v0.1. Light values come from the RSSB Figma file; dark values are proposals. Use the semantic tokens (`--rssb-text-*`, `--rssb-bg-*`, `--rssb-border-*`, `--rssb-icon-*`), never the primitives, in components.
+
+## Getting started
+
+- [Introduction](/introduction.md): Draft placeholder. The RSSB Design System will bring the colours, type, spacing and components used across RSSB services into one shared, documented source, so every team builds from the same parts.
+
+## Foundations
+
+- [Colour](/foundations/colour.md): The RSSB core palette: indigo primary, neutrals, three status colours, white and the logo navy, plus the semantic tokens components use.
+- [Typography](/foundations/typography.md): One type ramp in DM Sans. Every style below is drawn at its real size with its size, line height and weight; line heights are in pixels.
+- [Spacing](/foundations/spacing.md): A 4px spacing scale named by its pixel value, plus the fixed sizes of the Button.
+- [Radius](/foundations/radius.md): Four corner radii on the 4px grid and one for pills and avatars.
+- [Shadow](/foundations/shadow.md): Two elevation shadows and a focus ring. Each has a light and a proposed dark value.
+
+## Components
+
+- [Button](/components/button.md): Starts an action, such as submitting a form, saving changes or opening a dialog.
+
+## Tokens
+
+- [tokens.json](/tokens.json): every RSSB token in one JSON file (colour with light and dark values, type, spacing, radius, border, motion, shadow). The single source `app/tokens.css` and these docs are generated from.
+
+## Optional
+
+- [llms-full.txt](/llms-full.txt): every page above in one markdown file, in nav order.

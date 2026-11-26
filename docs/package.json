@@ -1,0 +1,43 @@
+{
+  "name": "rssb-docs",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --port 3310",
+    "build": "next build",
+    "start": "next start --port 3310",
+    "typecheck": "tsc --noEmit",
+    "tokens": "node scripts/build-tokens.mjs",
+    "icons": "node scripts/build-icons.mjs",
+    "validate:tokens": "node scripts/validate-tokens.mjs",
+    "check:tokens": "node scripts/check-literals.mjs",
+    "check:contrast": "node scripts/check-contrast.mjs",
+    "check:llms": "node scripts/check-llms.mjs",
+    "shots": "node scripts/screenshots.mjs",
+    "test:components": "node scripts/test-components.mjs",
+    "test:button": "node scripts/test-components.mjs --only button",
+    "specs": "node scripts/build-specs.mjs",
+    "check:docs": "node scripts/check-doc-names.mjs",
+    "lint:usage": "node scripts/lint-usage.mjs",
+    "test:lint-usage": "node scripts/test-lint-usage.mjs",
+    "verify": "node scripts/verify.mjs",
+    "new:component": "node scripts/new-component.mjs",
+    "remove:component": "node scripts/remove-component.mjs"
+  },
+  "dependencies": {
+    "@radix-ui/react-dropdown-menu": "2.2.1",
+    "@radix-ui/react-slot": "1.5.0",
+    "next": "15.5.29",
+    "react": "19.2.4",
+    "react-dom": "19.2.4"
+  },
+  "devDependencies": {
+    "@types/node": "22.19.1",
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3",
+    "autoprefixer": "10.4.22",
+    "postcss": "8.5.33",
+    "tailwindcss": "3.4.19",
+    "typescript": "5.9.3"
+  }
+}

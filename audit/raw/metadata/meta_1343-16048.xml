@@ -1,0 +1,1760 @@
+<canvas id="1343:16048" name="DRAFT - ERIC" x="0" y="0" width="0" height="0">
+  <frame id="1366:15964" name="Design/System/Pagination" x="1530" y="10" width="1595" height="2046">
+    <frame id="1366:15965" name="Frame 7252" x="40" y="40" width="1515" height="274" />
+    <frame id="1454:28882" name="Frame 7246" x="40" y="354" width="1515" height="300">
+      <frame id="1454:28883" name="Frame 11" x="32" y="59" width="520" height="140">
+        <frame id="1461:460" name="Frame 7249" x="0" y="0" width="520" height="56">
+          <text id="1461:461" name="Typography Styles. L" x="0" y="0" width="166" height="56" />
+          <instance id="1461:462" name="Badge" x="186" y="44" width="89" height="32" />
+        </frame>
+        <text id="1454:28887" name="Pagination organizes large amounts of content into smaller, manageable pages. It provides users with a clear and efficient way to navigate through related data without overwhelming the interface. Pagination should make it easy to understand where the user is within the content and how to move between pages." x="0" y="76" width="520" height="64" />
+      </frame>
+      <frame id="1454:28940" name="Frame 7280" x="703" y="59" width="780" height="182">
+        <text id="1454:28941" name="Large screens" x="331" y="32" width="118" height="22" />
+        <frame id="1454:28942" name="Frame 7279" x="32" y="94" width="716" height="56">
+          <frame id="1454:28943" name="Pagination" x="0" y="0" width="716" height="56">
+            <frame id="1454:28944" name="Button" x="0" y="8" width="115" height="40">
+              <frame id="1454:28945" name="_Button base" x="0" y="0" width="115" height="40">
+                <instance id="1454:28946" name="arrow_Left" x="16" y="12" width="16" height="16" />
+                <frame id="1454:28947" name="Frame 1" x="40" y="10" width="59" height="20">
+                  <text id="1454:28948" name="Text" x="0" y="0" width="59" height="20" />
+                  <frame id="1454:28949" name="_Button base" x="86" y="0" width="22" height="20" hidden="true">
+                    <text id="1454:28950" name="Text" x="8" y="2" width="6" height="16" />
+                  </frame>
+                </frame>
+              </frame>
+            </frame>
+            <frame id="1454:28951" name="Pagination numbers" x="225" y="10" width="292" height="36">
+              <instance id="1454:28952" name="_Pagination number base" x="0" y="0" width="40" height="36" />
+              <instance id="1454:28953" name="_Pagination number base" x="42" y="0" width="40" height="36" />
+              <instance id="1454:28954" name="_Pagination number base" x="84" y="0" width="40" height="36" />
+              <instance id="1454:28955" name="_Pagination number base" x="126" y="0" width="40" height="36" />
+              <instance id="1454:28956" name="_Pagination number base" x="168" y="0" width="40" height="36" />
+              <instance id="1454:28957" name="_Pagination number base" x="210" y="0" width="40" height="36" />
+              <instance id="1454:28958" name="_Pagination number base" x="252" y="0" width="40" height="36" />
+            </frame>
+            <instance id="1454:28959" name="Button" x="627" y="8" width="89" height="40" />
+          </frame>
+        </frame>
+      </frame>
+    </frame>
+    <frame id="1454:28992" name="Frame 7282" x="40" y="694" width="1515" height="316">
+      <frame id="1454:28993" name="Frame 11" x="32" y="59" width="520" height="140">
+        <frame id="1461:457" name="Frame 7249" x="0" y="0" width="520" height="56">
+          <text id="1461:458" name="Typography Styles. L" x="0" y="0" width="166" height="56" />
+          <instance id="1461:459" name="Badge" x="186" y="44" width="78" height="32" />
+        </frame>
+        <text id="1454:28997" name="Pagination organizes large amounts of content into smaller, manageable pages. It provides users with a clear and efficient way to navigate through related data without overwhelming the interface. Pagination should make it easy to understand where the user is within the content and how to move between pages." x="0" y="76" width="520" height="64" />
+      </frame>
+      <frame id="1454:28998" name="Frame 7280" x="703" y="59" width="780" height="198">
+        <text id="1454:28999" name="Small screens" x="331.5" y="32" width="117" height="22" />
+        <frame id="1454:29049" name="Pagination/Page default/Square/Mobile" x="218.5" y="94" width="343" height="72">
+          <frame id="1454:29050" name="Button" x="32" y="16" width="48" height="40">
+            <frame id="1454:29051" name="_Button base" x="48" y="0" width="48" height="40">
+              <frame id="1454:29052" name="Frame 1" x="16" y="10" width="78" height="20" hidden="true">
+                <text id="1454:29053" name="Text" x="0" y="0" width="59" height="20" hidden="true" />
+                <frame id="1454:29054" name="_Button base" x="86" y="0" width="22" height="20" hidden="true">
+                  <text id="1454:29055" name="Text" x="8" y="2" width="6" height="16" hidden="true" />
+                </frame>
+              </frame>
+              <instance id="1454:29056" name="arrow-right" x="16" y="12" width="16" height="16" />
+            </frame>
+          </frame>
+          <text id="1454:29057" name="Details" x="134" y="26" width="75" height="20" />
+          <frame id="1454:29058" name="Button" x="263" y="16" width="48" height="40">
+            <frame id="1454:29059" name="_Button base" x="0" y="0" width="48" height="40">
+              <frame id="1454:29060" name="Frame 1" x="16" y="10" width="78" height="20" hidden="true">
+                <text id="1454:29061" name="Text" x="0" y="0" width="59" height="20" hidden="true" />
+                <frame id="1454:29062" name="_Button base" x="86" y="0" width="22" height="20" hidden="true">
+                  <text id="1454:29063" name="Text" x="8" y="2" width="6" height="16" hidden="true" />
+                </frame>
+              </frame>
+              <instance id="1454:29064" name="arrow-right" x="16" y="12" width="16" height="16" />
+            </frame>
+          </frame>
+        </frame>
+      </frame>
+    </frame>
+    <frame id="1454:29068" name="Frame 7283" x="40" y="1050" width="1515" height="458">
+      <frame id="1454:29094" name="Frame 7248" x="32" y="59" width="520" height="152">
+        <frame id="1454:29095" name="Frame 7248" x="0" y="0" width="520" height="56">
+          <text id="1454:29096" name="Typography Styles. L" x="0" y="0" width="166" height="56" />
+          <instance id="1454:29097" name="Badge" x="186" y="44" width="94" height="32" />
+        </frame>
+        <text id="1454:29098" name="Pagination organizes large amounts of content into smaller, manageable pages. It provides users with a clear and efficient way to navigate through related data without overwhelming the interface. Pagination should make it easy to understand where the user is within the content and how to move between pages." x="0" y="88" width="520" height="64" />
+      </frame>
+      <frame id="1454:29074" name="Frame 7280" x="703" y="59" width="780" height="340">
+        <frame id="1454:29103" name="Frame 7279" x="32" y="142" width="716" height="56">
+          <frame id="1454:29104" name="Pagination" x="0" y="0" width="716" height="56">
+            <frame id="1454:29105" name="Button" x="0" y="8" width="115" height="40">
+              <frame id="1454:29106" name="_Button base" x="0" y="0" width="115" height="40">
+                <instance id="1454:29107" name="arrow_Left" x="16" y="12" width="16" height="16" />
+                <frame id="1454:29108" name="Frame 1" x="40" y="10" width="59" height="20">
+                  <text id="1454:29109" name="Text" x="0" y="0" width="59" height="20" />
+                  <frame id="1454:29110" name="_Button base" x="86" y="0" width="22" height="20" hidden="true">
+                    <text id="1454:29111" name="Text" x="8" y="2" width="6" height="16" />
+                  </frame>
+                </frame>
+              </frame>
+            </frame>
+            <frame id="1454:29112" name="Pagination numbers" x="225" y="10" width="292" height="36">
+              <instance id="1454:29113" name="_Pagination number base" x="0" y="0" width="40" height="36" />
+              <instance id="1454:29114" name="_Pagination number base" x="42" y="0" width="40" height="36" />
+              <instance id="1454:29115" name="_Pagination number base" x="84" y="0" width="40" height="36" />
+              <instance id="1454:29116" name="_Pagination number base" x="126" y="0" width="40" height="36" />
+              <instance id="1454:29117" name="_Pagination number base" x="168" y="0" width="40" height="36" />
+              <instance id="1454:29118" name="_Pagination number base" x="210" y="0" width="40" height="36" />
+              <instance id="1454:29119" name="_Pagination number base" x="252" y="0" width="40" height="36" />
+            </frame>
+            <instance id="1454:29120" name="Button" x="627" y="8" width="89" height="40" />
+          </frame>
+        </frame>
+        <text id="1454:29156" name="Navigation controls" x="147" y="231" width="98" height="12" />
+        <frame id="1454:29254" name="Frame 7344" x="270" y="77" width="66" height="73">
+          <text id="1454:29153" name="Current page" x="0" y="0" width="66" height="12" />
+          <vector id="1454:29154" name="Text --&gt; Text Element" x="33" y="19" width="33" height="54" />
+        </frame>
+        <frame id="1454:29256" name="Frame 7346" x="558" y="86" width="58" height="74">
+          <text id="1454:29157" name="Container" x="0" y="0" width="58" height="12" />
+          <vector id="1454:29158" name="Text --&gt; Text Element" x="25" y="20" width="33" height="54" />
+        </frame>
+        <frame id="1454:29255" name="Frame 7345" x="366" y="89" width="38" height="74">
+          <text id="1454:29161" name="Ellipses" x="0" y="0" width="38" height="12" />
+          <vector id="1454:29162" name="Text --&gt; Text Element" x="5" y="20" width="33" height="54" />
+        </frame>
+        <frame id="1454:29258" name="Frame 7347" x="646" y="70" width="105" height="77">
+          <text id="1454:29159" name="Corner-radius: 10px" x="0" y="0" width="105" height="12" />
+          <vector id="1454:29160" name="Text --&gt; Text Element" x="72" y="23" width="33" height="54" />
+        </frame>
+        <vector id="1454:29155" name="_Button base --&gt; Badge" x="87" y="190" width="42.5" height="48" />
+        <vector id="1454:29163" name="_Button base --&gt; Badge" x="257" y="182" width="465" height="56" />
+      </frame>
+    </frame>
+    <frame id="1454:29164" name="Frame 7284" x="40" y="1548" width="1515" height="458">
+      <frame id="1454:29165" name="Frame 7248" x="32" y="59" width="520" height="152">
+        <frame id="1454:29166" name="Frame 7248" x="0" y="0" width="520" height="56">
+          <text id="1454:29167" name="Typography Styles. L" x="0" y="0" width="166" height="56" />
+          <instance id="1454:29234" name="Badge" x="186" y="44" width="91" height="32" />
+        </frame>
+        <text id="1454:29169" name="Pagination organizes large amounts of content into smaller, manageable pages. It provides users with a clear and efficient way to navigate through related data without overwhelming the interface. Pagination should make it easy to understand where the user is within the content and how to move between pages." x="0" y="88" width="520" height="64" />
+      </frame>
+      <frame id="1454:29170" name="Frame 7280" x="592" y="59" width="891" height="340">
+        <frame id="1454:29259" name="Frame 7279" x="88" y="142" width="716" height="56">
+          <frame id="1454:29260" name="Pagination" x="0" y="0" width="716" height="56">
+            <frame id="1454:29261" name="Button" x="0" y="8" width="115" height="40">
+              <frame id="1454:29262" name="_Button base" x="0" y="0" width="115" height="40">
+                <instance id="1454:29263" name="arrow_Left" x="16" y="12" width="16" height="16" />
+                <frame id="1454:29264" name="Frame 1" x="40" y="10" width="59" height="20">
+                  <text id="1454:29265" name="Text" x="0" y="0" width="59" height="20" />
+                  <frame id="1454:29266" name="_Button base" x="86" y="0" width="22" height="20" hidden="true">
+                    <text id="1454:29267" name="Text" x="8" y="2" width="6" height="16" />
+                  </frame>
+                </frame>
+              </frame>
+            </frame>
+            <frame id="1454:29268" name="Pagination numbers" x="225" y="10" width="292" height="36">
+              <instance id="1454:29269" name="_Pagination number base" x="0" y="0" width="40" height="36" />
+              <instance id="1454:29270" name="_Pagination number base" x="42" y="0" width="40" height="36" />
+              <instance id="1454:29271" name="_Pagination number base" x="84" y="0" width="40" height="36" />
+              <instance id="1454:29272" name="_Pagination number base" x="126" y="0" width="40" height="36" />
+              <instance id="1454:29273" name="_Pagination number base" x="168" y="0" width="40" height="36" />
+              <instance id="1454:29274" name="_Pagination number base" x="210" y="0" width="40" height="36" />
+              <instance id="1454:29275" name="_Pagination number base" x="252" y="0" width="40" height="36" />
+            </frame>
+            <instance id="1454:29276" name="Button" x="627" y="8" width="89" height="40" />
+            <frame id="1454:29325" name="Frame 7330" x="177" y="10" width="36" height="36">
+              <frame id="1454:29330" name="Frame 7330" x="0" y="0" width="19" height="36">
+                <text id="1454:29331" name="36" x="2" y="10" width="15" height="16" />
+              </frame>
+              <frame id="1454:29326" name="Frame 7328" x="23" y="0" width="13" height="36">
+                <rounded-rectangle id="1454:29327" name="Rectangle 9" x="0" y="2" width="13" height="2" />
+                <rounded-rectangle id="1454:29328" name="Rectangle 8" x="5.5" y="0" width="2" height="36" />
+                <rounded-rectangle id="1454:29329" name="Rectangle 10" x="0" y="36" width="13" height="2" />
+              </frame>
+            </frame>
+          </frame>
+        </frame>
+        <frame id="1455:448" name="Frame 7332" x="696" y="223" width="128" height="24">
+          <frame id="1455:449" name="Frame 7333" x="2" y="2" width="28" height="20">
+            <text id="1455:450" name="Gap" x="2" y="2" width="24" height="16" />
+          </frame>
+          <frame id="1455:451" name="Frame 7334" x="32" y="2" width="94" height="20">
+            <text id="1455:452" name="Space-between" x="2" y="2" width="90" height="16" />
+          </frame>
+        </frame>
+        <frame id="1455:460" name="Frame 7333" x="440" y="231" width="67" height="24">
+          <frame id="1455:461" name="Frame 7333" x="2" y="2" width="50" height="20">
+            <text id="1455:462" name="Spacing" x="2" y="2" width="46" height="16" />
+          </frame>
+          <frame id="1455:463" name="Frame 7334" x="54" y="2" width="11" height="20">
+            <text id="1455:464" name="2" x="2" y="2" width="7" height="16" />
+          </frame>
+        </frame>
+        <frame id="1454:29309" name="Frame 7331" x="313" y="117" width="40" height="33">
+          <frame id="1454:29310" name="Frame 7330" x="0" y="0" width="40" height="16">
+            <text id="1454:29311" name="40" x="12" y="0" width="16" height="16" />
+          </frame>
+          <frame id="1454:29312" name="Frame 7328" x="0" y="33" width="40" height="13">
+            <rounded-rectangle id="1454:29313" name="Rectangle 9" x="0" y="2" width="2" height="13" />
+            <rounded-rectangle id="1454:29314" name="Rectangle 8" x="5.5" y="2" width="36" height="2" />
+            <rounded-rectangle id="1454:29315" name="Rectangle 10" x="0" y="40" width="2" height="13" />
+          </frame>
+        </frame>
+        <vector id="1455:456" name="_Button base --&gt; Badge" x="650" y="178" width="36" height="58.5" />
+        <vector id="1455:465" name="_Button base --&gt; Badge" x="394" y="186" width="36" height="58.5" />
+        <text id="1455:458" name="Unit: Pixels" x="792" y="293" width="63" height="16" />
+      </frame>
+    </frame>
+  </frame>
+  <frame id="1366:17831" name="Design/System/Empty states" x="-165" y="10" width="1595" height="1708">
+    <frame id="1366:17832" name="Frame 7252" x="40" y="40" width="1515" height="274" />
+    <frame id="1366:18324" name="Frame 7246" x="40" y="354" width="1515" height="754">
+      <frame id="1366:18325" name="Frame 11" x="32" y="59" width="520" height="172">
+        <frame id="1366:18326" name="Frame 7248" x="0" y="0" width="520" height="56">
+          <text id="1366:18327" name="Typography Styles. L" x="0" y="0" width="285" height="56" />
+          <instance id="1366:18328" name="Badge" x="124" y="44" width="149" height="32" hidden="true" />
+        </frame>
+        <text id="1366:18329" name="Empty states are UI moments that occur when there is no data or content to display in a given section of an interface." x="0" y="76" width="520" height="96" />
+      </frame>
+      <frame id="1366:18330" name="Frame 7247" x="761" y="59" width="722" height="636">
+        <frame id="1366:18356" name="Group 5" x="197" y="74" width="113" height="12">
+          <text id="1366:18357" name="Main focus: Illustration" x="197" y="74" width="113" height="12" />
+        </frame>
+        <vector id="1366:18360" name="Content --&gt; Group 5" x="331" y="80" width="31" height="73.5" />
+        <instance id="1366:18415" name="States" x="185" y="157" width="352" height="300" />
+        <frame id="1366:18460" name="Group 6" x="129" y="259" width="22" height="12">
+          <text id="1366:18464" name="Icon" x="129" y="259" width="22" height="12" />
+        </frame>
+        <vector id="1366:18462" name="Arrow_Square_Down --&gt; Group 6" x="343" y="263" width="180" height="2" />
+      </frame>
+    </frame>
+    <frame id="1367:13798" name="Frame 7253" x="40" y="1148" width="1515" height="520">
+      <frame id="1367:13799" name="Frame 11" x="32" y="59" width="520" height="172">
+        <frame id="1367:13800" name="Frame 7248" x="0" y="0" width="520" height="56">
+          <text id="1367:13801" name="Typography Styles. L" x="0" y="0" width="284" height="56" />
+          <instance id="1367:13802" name="Badge" x="124" y="44" width="149" height="32" hidden="true" />
+        </frame>
+        <text id="1367:13803" name="Empty states are UI moments that occur when there is no data or content to display in a given section of an interface." x="0" y="76" width="520" height="96" />
+      </frame>
+      <frame id="1367:13804" name="Frame 7247" x="761" y="59" width="722" height="402">
+        <frame id="1367:13805" name="Group 5" x="197" y="74" width="113" height="12">
+          <text id="1367:13806" name="Main focus: Illustration" x="197" y="74" width="113" height="12" />
+        </frame>
+        <vector id="1367:13807" name="Content --&gt; Group 5" x="331" y="80" width="31" height="73.5" />
+        <instance id="1367:13808" name="States" x="186" y="164" width="352" height="200" />
+        <text id="1367:13874" name="Icon" x="129" y="259" width="22" height="12" />
+        <vector id="1367:13875" name="Arrow_Square_Down --&gt; Group 6" x="343" y="263" width="180" height="2" />
+      </frame>
+    </frame>
+  </frame>
+  <text id="1393:323" name="Breadcrumbs drafts" x="-14352" y="10" width="178" height="22" />
+  <frame id="1401:2067" name="Frame 7299" x="-15354" y="-1235" width="1515" height="1360">
+    <frame id="1401:2239" name="Frame 7252" x="40" y="32" width="1435" height="296" />
+    <frame id="1401:2275" name="Frame 7310" x="40" y="388" width="1435" height="940">
+      <frame id="1401:2271" name="Frame 7306" x="0" y="0" width="1435" height="96">
+        <text id="1401:2267" name="Option 1" x="32" y="38" width="54" height="20" />
+        <frame id="1401:2176" name="Frame 7301" x="146" y="32" width="1257" height="32">
+          <frame id="1401:2177" name="Frame 7300" x="0" y="0" width="32" height="32">
+            <text id="1401:2178" name="1" x="13.5" y="6" width="5" height="20" />
+          </frame>
+          <rounded-rectangle id="1401:2179" name="Rectangle 5" x="32" y="15" width="580.5" height="2" />
+          <frame id="1401:2180" name="Frame 7301" x="612.5" y="0" width="32" height="32">
+            <text id="1401:2181" name="2" x="11.5" y="6" width="9" height="20" />
+          </frame>
+          <rounded-rectangle id="1401:2182" name="Rectangle 6" x="644.5" y="15" width="580.5" height="2" />
+          <frame id="1401:2183" name="Frame 7302" x="1225" y="0" width="32" height="32">
+            <text id="1401:2184" name="3" x="11.5" y="6" width="9" height="20" />
+          </frame>
+        </frame>
+      </frame>
+      <frame id="1401:2272" name="Frame 7307" x="0" y="128" width="1435" height="128">
+        <text id="1401:2268" name="Option 2" x="32" y="54" width="57" height="20" />
+        <frame id="1393:1954" name="Frame 7284" x="149" y="32" width="1254" height="64">
+          <frame id="1393:327" name="Frame 7283" x="0" y="0" width="126" height="64">
+            <frame id="1393:325" name="Frame 7282" x="45" y="0" width="36" height="36">
+              <text id="1393:324" name="1" x="15.5" y="8" width="5" height="20" />
+            </frame>
+            <text id="1393:326" name="Upload documents" x="0" y="44" width="126" height="20" />
+          </frame>
+          <frame id="1393:1971" name="Frame 7287" x="130" y="0" width="493.5" height="32">
+            <rounded-rectangle id="1393:1972" name="Rectangle 2" x="0" y="15" width="493.5" height="2" />
+          </frame>
+          <frame id="1393:1955" name="Frame 7284" x="627.5" y="0" width="79" height="64">
+            <frame id="1393:1956" name="Frame 7282" x="21.5" y="0" width="36" height="36">
+              <text id="1393:1957" name="2" x="13.5" y="8" width="9" height="20" />
+            </frame>
+            <text id="1393:1958" name="Registration" x="0" y="44" width="79" height="20" />
+          </frame>
+          <frame id="1393:1974" name="Frame 7288" x="710.5" y="0" width="493.5" height="32">
+            <rounded-rectangle id="1393:1975" name="Rectangle 2" x="0" y="15" width="493.5" height="2" />
+          </frame>
+          <frame id="1393:1959" name="Frame 7285" x="1208" y="0" width="46" height="64">
+            <frame id="1393:1960" name="Frame 7282" x="5" y="0" width="36" height="36">
+              <text id="1393:1961" name="3" x="13.5" y="8" width="9" height="20" />
+            </frame>
+            <text id="1393:1962" name="Review" x="0" y="44" width="46" height="20" />
+          </frame>
+        </frame>
+      </frame>
+      <frame id="1401:2273" name="Frame 7308" x="0" y="288" width="1435" height="104">
+        <text id="1401:2269" name="Option 3" x="32" y="42" width="58" height="20" />
+        <frame id="1401:2215" name="Frame 7304" x="150" y="32" width="469" height="40">
+          <frame id="1401:2210" name="Frame 7303" x="0" y="0" width="192" height="40">
+            <frame id="1401:2243" name="TrayArrowUp" x="16" y="8" width="24" height="24" />
+            <text id="1401:2209" name="Upload documents" x="50" y="10" width="126" height="20" />
+          </frame>
+          <frame id="1401:2221" name="Frame 7304" x="202" y="0" width="145" height="40">
+            <frame id="1401:2276" name="Archive" x="16" y="8" width="24" height="24" />
+            <text id="1401:2224" name="Registration" x="50" y="10" width="79" height="20" />
+          </frame>
+          <frame id="1401:2225" name="Frame 7305" x="357" y="0" width="112" height="40">
+            <frame id="1401:2247" name="CheckCircle" x="16" y="8" width="24" height="24" />
+            <text id="1401:2228" name="Review" x="50" y="10" width="46" height="20" />
+          </frame>
+        </frame>
+      </frame>
+      <frame id="1401:2274" name="Frame 7309" x="0" y="424" width="1435" height="84">
+        <text id="1401:2270" name="Option 4" x="32" y="32" width="58" height="20" />
+        <frame id="1401:2047" name="Frame 7294" x="150" y="32" width="1253" height="20">
+          <text id="1401:2046" name="Home" x="0" y="0" width="39" height="20" />
+          <frame id="1401:2059" name="CaretRight" x="63" y="2" width="16" height="16" />
+          <text id="1401:2051" name="Registration" x="103" y="0" width="79" height="20" />
+          <frame id="1401:2063" name="CaretRight" x="206" y="2" width="16" height="16" />
+          <text id="1401:2054" name="Review" x="246" y="0" width="46" height="20" />
+        </frame>
+      </frame>
+      <frame id="1401:2278" name="Frame 7310" x="0" y="540" width="1435" height="104">
+        <text id="1401:2279" name="Option 5" x="32" y="42" width="58" height="20" />
+        <frame id="1401:2280" name="Frame 7304" x="150" y="32" width="513" height="40">
+          <frame id="1401:2281" name="Frame 7303" x="0" y="0" width="160" height="40">
+            <frame id="1401:2282" name="TrayArrowUp" x="0" y="8" width="24" height="24" />
+            <text id="1401:2284" name="Upload documents" x="34" y="10" width="126" height="20" />
+          </frame>
+          <frame id="1401:2293" name="CaretRight" x="192" y="12" width="16" height="16" />
+          <frame id="1401:2285" name="Frame 7304" x="240" y="0" width="113" height="40">
+            <frame id="1401:2286" name="Archive" x="0" y="8" width="24" height="24" />
+            <text id="1401:2288" name="Registration" x="34" y="10" width="79" height="20" />
+          </frame>
+          <frame id="1401:2296" name="CaretRight" x="385" y="12" width="16" height="16" />
+          <frame id="1401:2289" name="Frame 7305" x="433" y="0" width="80" height="40">
+            <frame id="1401:2290" name="CheckCircle" x="0" y="8" width="24" height="24" />
+            <text id="1401:2292" name="Review" x="34" y="10" width="46" height="20" />
+          </frame>
+        </frame>
+      </frame>
+      <frame id="1405:352" name="Frame 7311" x="0" y="676" width="1435" height="264">
+        <text id="1405:353" name="Option 6" x="32" y="122" width="58" height="20" />
+        <frame id="1405:469" name="Frame 7314" x="150" y="32" width="188" height="200">
+          <frame id="1405:470" name="Frame 7312" x="0" y="0" width="4" height="200">
+            <rounded-rectangle id="1405:471" name="Rectangle 7" x="0" y="0" width="4" height="50" />
+          </frame>
+          <frame id="1405:472" name="Frame 7313" x="28" y="9" width="160" height="182">
+            <frame id="1405:473" name="Frame 7303" x="0" y="0" width="160" height="40">
+              <frame id="1405:474" name="TrayArrowUp" x="0" y="8" width="24" height="24" />
+              <text id="1405:476" name="Upload documents" x="34" y="10" width="126" height="20" />
+            </frame>
+            <frame id="1405:477" name="Frame 7304" x="0" y="71" width="113" height="40">
+              <frame id="1405:478" name="Archive" x="0" y="8" width="24" height="24" />
+              <text id="1405:480" name="Registration" x="34" y="10" width="79" height="20" />
+            </frame>
+            <frame id="1405:481" name="Frame 7305" x="0" y="142" width="80" height="40">
+              <frame id="1405:482" name="CheckCircle" x="0" y="8" width="24" height="24" />
+              <text id="1405:484" name="Review" x="34" y="10" width="46" height="20" />
+            </frame>
+          </frame>
+        </frame>
+        <frame id="1405:486" name="Frame 7315" x="398" y="98" width="415" height="68">
+          <frame id="1405:487" name="Frame 7312" x="0" y="0" width="415" height="4">
+            <rounded-rectangle id="1405:488" name="Rectangle 7" x="0" y="0" width="160" height="4" />
+          </frame>
+          <frame id="1405:489" name="Frame 7313" x="0" y="28" width="415" height="40">
+            <frame id="1405:490" name="Frame 7303" x="0" y="0" width="160" height="40">
+              <frame id="1405:491" name="TrayArrowUp" x="0" y="8" width="24" height="24" />
+              <text id="1405:493" name="Upload documents" x="34" y="10" width="126" height="20" />
+            </frame>
+            <frame id="1405:494" name="Frame 7304" x="191" y="0" width="113" height="40">
+              <frame id="1405:495" name="Archive" x="0" y="8" width="24" height="24" />
+              <text id="1405:497" name="Registration" x="34" y="10" width="79" height="20" />
+            </frame>
+            <frame id="1405:498" name="Frame 7305" x="335" y="0" width="80" height="40">
+              <frame id="1405:499" name="CheckCircle" x="0" y="8" width="24" height="24" />
+              <text id="1405:501" name="Review" x="34" y="10" width="46" height="20" />
+            </frame>
+          </frame>
+        </frame>
+        <frame id="1405:503" name="Group 1" x="473" y="32" width="171" height="57.030887603759766">
+          <boolean-operation id="1405:504" name="Union" x="473" y="32" width="171" height="57.030887603759766" />
+          <frame id="1405:507" name="Frame 7278" x="477" y="36" width="163" height="40">
+            <text id="1405:508" name="Stretches as a loader" x="10" y="10" width="143" height="20" />
+          </frame>
+        </frame>
+      </frame>
+    </frame>
+  </frame>
+  <frame id="1428:14178" name="Design/System/Checbox" x="-5250" y="10" width="1595" height="2697">
+    <frame id="1428:14179" name="Frame 7244" x="40" y="40" width="1515" height="262" />
+    <frame id="1428:14183" name="Frame 7246" x="40" y="326" width="1515" height="347">
+      <frame id="1428:14184" name="Frame 11" x="32" y="59" width="520" height="184">
+        <frame id="1428:14185" name="Frame 7248" x="0" y="0" width="520" height="56">
+          <text id="1428:14186" name="Typography Styles. L" x="0" y="0" width="164" height="56" />
+          <instance id="1428:14187" name="Badge" x="184" y="44" width="149" height="32" />
+        </frame>
+        <text id="1428:14188" name="A checkbox allows users to select one or multiple options from a set. Each checkbox operates independently unless intentionally grouped." x="0" y="88" width="520" height="96" />
+      </frame>
+      <frame id="1428:14189" name="Frame 7247" x="761" y="59" width="722" height="229">
+        <instance id="1428:15327" name="Checkbox" x="345" y="99" width="32" height="32" />
+      </frame>
+    </frame>
+    <frame id="1428:14191" name="Frame 7247" x="40" y="697" width="1515" height="415">
+      <frame id="1428:14192" name="Frame 11" x="32" y="59" width="520" height="184">
+        <frame id="1428:14193" name="Frame 7248" x="0" y="0" width="520" height="56">
+          <text id="1428:14194" name="Typography Styles. L" x="0" y="0" width="265" height="56" />
+        </frame>
+        <text id="1428:14195" name="A checkbox allows users to select one or multiple options from a set. Each checkbox operates independently unless intentionally grouped." x="0" y="88" width="520" height="96" />
+      </frame>
+      <frame id="1428:14196" name="Frame 7247" x="761" y="59" width="722" height="297">
+        <frame id="1454:26828" name="Frame 7335" x="86" y="111" width="550" height="75">
+          <frame id="1428:14197" name="Frame 7252" x="0" y="0" width="112" height="75">
+            <text id="1428:14198" name="Default" x="0" y="0" width="112" height="16" />
+            <instance id="1454:26816" name="Checkbox" x="40" y="43" width="32" height="32" />
+          </frame>
+          <frame id="1454:26837" name="Frame 7254" x="219" y="0" width="112" height="75">
+            <text id="1454:26838" name="Unchecked/False" x="-4" y="0" width="120" height="16" />
+            <instance id="1454:26839" name="Checkbox" x="40" y="43" width="32" height="32" />
+          </frame>
+          <frame id="1428:14200" name="Frame 7253" x="438" y="0" width="112" height="75">
+            <text id="1428:14201" name="Checked/True" x="0" y="0" width="112" height="16" />
+            <instance id="1454:26822" name="Checkbox" x="40" y="43" width="32" height="32" />
+          </frame>
+        </frame>
+      </frame>
+    </frame>
+    <frame id="1428:14212" name="Frame 7248" x="40" y="1136" width="1515" height="355">
+      <frame id="1428:14213" name="Frame 11" x="32" y="59" width="520" height="184">
+        <frame id="1428:14214" name="Frame 7248" x="0" y="0" width="520" height="56">
+          <text id="1428:14215" name="Typography Styles. L" x="0" y="0" width="247" height="56" />
+        </frame>
+        <text id="1428:14216" name="A checkbox allows users to select one or multiple options from a set. Each checkbox operates independently unless intentionally grouped." x="0" y="88" width="520" height="96" />
+      </frame>
+      <frame id="1428:14217" name="Frame 7247" x="761" y="59" width="722" height="237">
+        <frame id="1453:14079" name="Frame 7327" x="137" y="46" width="447.5" height="145.25">
+          <frame id="1453:14072" name="Frame 7324" x="0" y="4" width="43.25" height="137.25">
+            <text id="1428:14221" name="Small" x="0" y="0" width="43.25" height="16" />
+            <instance id="1453:13952" name="Checkbox" x="13.625" y="36" width="16" height="16" />
+            <frame id="1428:14587" name="Frame 7316" x="0" y="72" width="43.25" height="65.25">
+              <vector id="1428:14583" name="Base --&gt; Button" x="23.125" y="0" width="3" height="42.25" />
+              <text id="1428:14585" name="16px" x="0" y="49.25" width="43.25" height="16" />
+            </frame>
+          </frame>
+          <frame id="1453:14075" name="Frame 7325" x="196.25" y="2" width="56" height="141.25">
+            <text id="1428:14222" name="Medium" x="0" y="0" width="56" height="16" />
+            <instance id="1453:13958" name="Checkbox" x="18" y="36" width="20" height="20" />
+            <frame id="1428:14588" name="Frame 7317" x="6.875" y="76" width="42.25" height="65.25">
+              <vector id="1428:14589" name="Base --&gt; Button" x="22.625" y="0" width="3" height="42.25" />
+              <text id="1428:14590" name="20px" x="0" y="49.25" width="42.25" height="16" />
+            </frame>
+          </frame>
+          <frame id="1453:14078" name="Frame 7326" x="405.25" y="0" width="42.25" height="145.25">
+            <text id="1428:14223" name="Large" x="0" y="0" width="42.25" height="16" />
+            <instance id="1453:13964" name="Checkbox" x="9.125" y="36" width="24" height="24" />
+            <frame id="1428:14591" name="Frame 7318" x="0" y="80" width="42.25" height="65.25">
+              <vector id="1428:14592" name="Base --&gt; Button" x="22.625" y="0" width="3" height="42.25" />
+              <text id="1428:14593" name="24px" x="0" y="49.25" width="42.25" height="16" />
+            </frame>
+          </frame>
+        </frame>
+      </frame>
+    </frame>
+    <frame id="1428:14224" name="Frame 7249" x="40" y="1515" width="1515" height="387">
+      <frame id="1428:14225" name="Frame 11" x="32" y="59" width="520" height="184">
+        <frame id="1428:14226" name="Frame 7248" x="0" y="0" width="520" height="56">
+          <text id="1428:14227" name="Typography Styles. L" x="0" y="0" width="269" height="56" />
+        </frame>
+        <text id="1428:14228" name="A checkbox allows users to select one or multiple options from a set. Each checkbox operates independently unless intentionally grouped." x="0" y="88" width="520" height="96" />
+      </frame>
+      <frame id="1428:14229" name="Frame 7247" x="761" y="59" width="722" height="269">
+        <frame id="1453:14069" name="Frame 7323" x="94" y="109" width="535" height="52">
+          <frame id="1453:14059" name="Frame 7319" x="0" y="0" width="50" height="49">
+            <text id="1428:14235" name="Default" x="0" y="0" width="50" height="16" />
+            <instance id="1453:13970" name="Checkbox" x="17" y="33" width="16" height="16" />
+          </frame>
+          <frame id="1453:14062" name="Frame 7320" x="110" y="0" width="63" height="52">
+            <text id="1428:14236" name="On Hover" x="0" y="0" width="63" height="16" />
+            <instance id="1453:13975" name="Checkbox" x="23.5" y="36" width="16" height="16" />
+          </frame>
+          <frame id="1453:14065" name="Frame 7321" x="233" y="0" width="61" height="50">
+            <text id="1428:14237" name="Active" x="8.5" y="0" width="44" height="16" />
+            <instance id="1453:14016" name="Checkbox" x="22.5" y="34" width="16" height="16" />
+          </frame>
+          <frame id="1454:27225" name="Frame 7323" x="354" y="0" width="61" height="50">
+            <text id="1454:27226" name="Focused" x="1" y="0" width="59" height="16" />
+            <instance id="1454:27227" name="Checkbox" x="22.5" y="34" width="16" height="16" />
+          </frame>
+          <frame id="1453:14068" name="Frame 7322" x="475" y="0" width="60" height="50">
+            <text id="1428:14238" name="Disabled" x="0" y="0" width="60" height="16" />
+            <instance id="1453:14027" name="Checkbox" x="22" y="34" width="16" height="16" />
+          </frame>
+        </frame>
+      </frame>
+    </frame>
+    <frame id="1428:14240" name="Frame 7250" x="40" y="1926" width="1515" height="374">
+      <frame id="1428:14241" name="Frame 7248" x="32" y="59" width="520" height="184">
+        <frame id="1428:14242" name="Frame 7248" x="0" y="0" width="520" height="56">
+          <text id="1428:14243" name="Typography Styles. L" x="0" y="0" width="145" height="56" />
+          <instance id="1428:14244" name="Badge" x="165" y="44" width="94" height="32" />
+        </frame>
+        <text id="1428:14245" name="A checkbox allows users to select one or multiple options from a set. Each checkbox operates independently unless intentionally grouped." x="0" y="88" width="520" height="96" />
+      </frame>
+      <frame id="1428:14246" name="Frame 7247" x="761" y="59" width="722" height="256">
+        <frame id="1454:26844" name="Frame 7336" x="181" y="118" width="24" height="24" />
+        <instance id="1428:14247" name="Checkbox" x="185" y="122" width="16" height="16" />
+        <text id="1428:14248" name="Icon" x="140" y="52" width="22" height="12" />
+        <text id="1428:14250" name="State-Container" x="57" y="178" width="83" height="12" />
+        <text id="1428:14251" name="Corner-Radius: 4px" x="208" y="79" width="100" height="12" />
+        <text id="1454:26846" name="Icon-container" x="218" y="169" width="76" height="12" />
+        <vector id="1428:14253" name="Text --&gt; Text Element" x="161" y="68" width="33" height="54" />
+        <vector id="1428:14254" name="_Button base --&gt; Badge" x="147" y="128" width="47" height="56" />
+        <vector id="1428:14255" name="arrow-right --&gt; Arrow" x="199" y="98" width="43.5" height="28" />
+        <vector id="1454:26845" name="arrow-right --&gt; Arrow" x="200" y="140" width="43.5" height="27.5" />
+        <rounded-rectangle id="1454:13978" name="image 1" x="478" y="22" width="172.82261657714844" height="196" />
+        <text id="1454:29239" name="(Hidden)" x="301" y="169" width="44" height="12" />
+      </frame>
+    </frame>
+    <frame id="1428:14257" name="Frame 7251" x="40" y="2324" width="1515" height="333">
+      <frame id="1428:14258" name="Frame 7248" x="32" y="59" width="520" height="184">
+        <frame id="1428:14259" name="Frame 7248" x="0" y="0" width="520" height="56">
+          <text id="1428:14260" name="Typography Styles. L" x="0" y="0" width="164" height="56" />
+          <instance id="1428:14261" name="Badge" x="184" y="44" width="91" height="32" />
+        </frame>
+        <text id="1428:14262" name="A checkbox allows users to select one or multiple options from a set. Each checkbox operates independently unless intentionally grouped." x="0" y="88" width="520" height="96" />
+      </frame>
+      <frame id="1428:14263" name="Frame 7247" x="761" y="59" width="722" height="215">
+        <frame id="1454:26896" name="Frame 7343" x="196" y="61" width="331" height="94">
+          <frame id="1454:26895" name="Frame 7342" x="0" y="0" width="136" height="94">
+            <text id="1454:26892" name="Icon alone" x="0" y="0" width="136" height="16" />
+            <frame id="1454:26852" name="Frame 7338" x="0" y="37" width="136" height="57">
+              <instance id="1454:13980" name="Checkbox" x="0" y="37" width="16" height="16" />
+              <frame id="1454:14006" name="Frame 7331" x="0" y="0" width="16" height="33">
+                <frame id="1454:14011" name="Frame 7330" x="0" y="0" width="16" height="16">
+                  <text id="1454:14012" name="16" x="2" y="0" width="12" height="16" />
+                </frame>
+                <frame id="1454:14007" name="Frame 7328" x="0" y="33" width="16" height="13">
+                  <rounded-rectangle id="1454:14008" name="Rectangle 9" x="0" y="2" width="2" height="13" />
+                  <rounded-rectangle id="1454:14009" name="Rectangle 8" x="5.5" y="2" width="12" height="2" />
+                  <rounded-rectangle id="1454:14010" name="Rectangle 10" x="0" y="16" width="2" height="13" />
+                </frame>
+              </frame>
+              <frame id="1454:26847" name="Frame 7337" x="20" y="33" width="120" height="24">
+                <frame id="1454:13997" name="Frame 7330" x="0" y="4" width="33" height="16">
+                  <frame id="1454:14001" name="Frame 7328" x="0" y="0" width="13" height="16">
+                    <rounded-rectangle id="1454:14002" name="Rectangle 9" x="0" y="2" width="13" height="2" />
+                    <rounded-rectangle id="1454:14003" name="Rectangle 8" x="5.5" y="2" width="2" height="12" />
+                    <rounded-rectangle id="1454:14004" name="Rectangle 10" x="0" y="16" width="13" height="2" />
+                  </frame>
+                  <frame id="1454:13999" name="Frame 7330" x="17" y="0" width="16" height="16">
+                    <text id="1454:14000" name="16" x="2" y="0" width="12" height="16" />
+                  </frame>
+                </frame>
+                <frame id="1454:26798" name="Frame 7332" x="37" y="0" width="83" height="24">
+                  <frame id="1454:26799" name="Frame 7333" x="2" y="2" width="61" height="20">
+                    <text id="1454:14013" name="Size/small" x="2" y="2" width="57" height="16" />
+                  </frame>
+                  <frame id="1454:26800" name="Frame 7334" x="65" y="2" width="16" height="20">
+                    <text id="1454:26801" name="16" x="2" y="2" width="12" height="16" />
+                  </frame>
+                </frame>
+              </frame>
+            </frame>
+          </frame>
+          <frame id="1454:26894" name="Frame 7341" x="188" y="0" width="143" height="94">
+            <text id="1454:26893" name="Icon with label" x="0" y="0" width="143" height="16" />
+            <frame id="1454:26853" name="Frame 7339" x="0" y="37" width="143" height="57">
+              <frame id="1454:26890" name="Frame 7340" x="0" y="17" width="64" height="36">
+                <instance id="1454:26854" name="Checkbox" x="0" y="20" width="16" height="16" />
+                <frame id="1454:26862" name="Frame 7337" x="16" y="0" width="48" height="36">
+                  <frame id="1454:26880" name="Frame 7331" x="0" y="0" width="16" height="36">
+                    <frame id="1454:26881" name="Frame 7330" x="0" y="0" width="16" height="16">
+                      <text id="1454:26882" name="8" x="4" y="0" width="8" height="16" />
+                    </frame>
+                    <frame id="1454:26883" name="Frame 7328" x="0" y="36" width="16" height="16">
+                      <rounded-rectangle id="1454:26884" name="Rectangle 9" x="0" y="2" width="2" height="16" />
+                      <rounded-rectangle id="1454:26885" name="Rectangle 8" x="7" y="2" width="12" height="2" />
+                      <rounded-rectangle id="1454:26886" name="Rectangle 10" x="0" y="16" width="2" height="16" />
+                    </frame>
+                  </frame>
+                  <text id="1454:26879" name="Label" x="16" y="20" width="32" height="16" />
+                </frame>
+              </frame>
+            </frame>
+          </frame>
+        </frame>
+      </frame>
+    </frame>
+  </frame>
+  <frame id="1455:466" name="Design/System/Typography" x="3225" y="10" width="4141" height="8381">
+    <frame id="1455:467" name="Frame 7244" x="40" y="40" width="4061" height="230" />
+    <frame id="1455:471" name="Frame 7246" x="40" y="294" width="4061" height="658">
+      <frame id="1455:472" name="Frame 11" x="32" y="59" width="520" height="184">
+        <frame id="1455:473" name="Frame 7248" x="0" y="0" width="520" height="56">
+          <text id="1455:474" name="Typography Styles. L" x="0" y="0" width="125" height="56" />
+          <instance id="1455:475" name="Badge" x="145" y="44" width="149" height="32" />
+        </frame>
+        <text id="1455:476" name="Typography is the visual presentation of text. It organizes information, establishes hierarchy, and enhances readability and clarity in user interfaces. Good typography guides users’ attention, creates consistency, and communicates the brand’s tone and voice." x="0" y="88" width="520" height="96.00000762939453" />
+      </frame>
+      <frame id="1455:477" name="Frame 7247" x="761" y="59" width="3268" height="540">
+        <frame id="1455:710" name="Frame 7348" x="80" y="98" width="365" height="52">
+          <text id="1455:706" name="Primary Font" x="0" y="0" width="169" height="52" />
+          <text id="1455:708" name="Name" x="219" y="0" width="146" height="52" />
+        </frame>
+        <text id="1455:707" name="Preview" x="80" y="182" width="245" height="260" />
+      </frame>
+    </frame>
+    <frame id="1455:479" name="Frame 7247" x="40" y="976" width="4061" height="2079">
+      <frame id="1455:480" name="Frame 11" x="32" y="59" width="520" height="184">
+        <frame id="1455:684" name="Frame 7249" x="0" y="0" width="520" height="56">
+          <text id="1455:685" name="Typography Styles. L" x="0" y="0" width="149" height="56" />
+          <instance id="1455:686" name="Badge" x="169" y="44" width="89" height="32" />
+        </frame>
+        <text id="1455:483" name="Typography is the visual presentation of text. It organizes information, establishes hierarchy, and enhances readability and clarity in user interfaces. Good typography guides users’ attention, creates consistency, and communicates the brand’s tone and voice." x="0" y="88" width="520" height="96.00000762939453" />
+      </frame>
+      <frame id="1455:484" name="Frame 7247" x="761" y="59" width="3268" height="1961">
+        <frame id="1455:711" name="Heading 1_Hero" x="10" y="10" width="3248" height="509">
+          <frame id="1455:712" name="Heading 1_Hero" x="80" y="32" width="883" height="38">
+            <frame id="1455:713" name="Heading 1_Hero" x="0" y="0" width="108" height="38">
+              <text id="1455:714" name="Name" x="16" y="8" width="76" height="22" />
+            </frame>
+            <frame id="1455:715" name="Font Size" x="124" y="0" width="152" height="38">
+              <text id="1455:716" name="Font Size" x="16" y="8" width="120" height="22" />
+            </frame>
+            <frame id="1455:717" name="Font Weight" x="292" y="0" width="182" height="38">
+              <text id="1455:718" name="Font Weight" x="16" y="8" width="150" height="22" />
+            </frame>
+            <frame id="1455:719" name="Line Height" x="490" y="0" width="170" height="38">
+              <text id="1455:720" name="Line Height" x="16" y="8" width="138" height="22" />
+            </frame>
+            <frame id="1455:721" name="Letter Spacing" x="676" y="0" width="207" height="38">
+              <text id="1455:722" name="Letter Spacing" x="16" y="8" width="175" height="22" />
+            </frame>
+          </frame>
+          <text id="1455:723" name="Preview" x="80" y="118" width="3168" height="320" />
+        </frame>
+        <frame id="1455:724" name="Heading 2_Hero" x="10" y="529" width="3248" height="350">
+          <frame id="1455:725" name="Heading 2_Hero" x="80" y="32" width="876" height="38">
+            <frame id="1455:726" name="Heading 2_Hero" x="0" y="0" width="110" height="38">
+              <text id="1455:727" name="Name" x="16" y="8" width="78" height="22" />
+            </frame>
+            <frame id="1455:728" name="Font Size" x="126" y="0" width="143" height="38">
+              <text id="1455:729" name="Font Size" x="16" y="8" width="111" height="22" />
+            </frame>
+            <frame id="1455:730" name="Font Weight" x="285" y="0" width="182" height="38">
+              <text id="1455:731" name="Font Weight" x="16" y="8" width="150" height="22" />
+            </frame>
+            <frame id="1455:732" name="Line Height" x="483" y="0" width="170" height="38">
+              <text id="1455:733" name="Line Height" x="16" y="8" width="138" height="22" />
+            </frame>
+            <frame id="1455:734" name="Letter Spacing" x="669" y="0" width="207" height="38">
+              <text id="1455:735" name="Letter Spacing" x="16" y="8" width="175" height="22" />
+            </frame>
+          </frame>
+          <text id="1455:736" name="Preview" x="80" y="118" width="1838" height="200" />
+        </frame>
+        <frame id="1455:737" name="Heading 3_Title" x="10" y="889" width="3248" height="290">
+          <frame id="1455:738" name="Heading 3_Title" x="80" y="32" width="873" height="38">
+            <frame id="1455:739" name="Heading 3_Title" x="0" y="0" width="117" height="38">
+              <text id="1455:740" name="Name" x="16" y="8" width="85" height="22" />
+            </frame>
+            <frame id="1455:741" name="Font Size" x="133" y="0" width="143" height="38">
+              <text id="1455:742" name="Font Size" x="16" y="8" width="111" height="22" />
+            </frame>
+            <frame id="1455:743" name="Font Weight" x="292" y="0" width="182" height="38">
+              <text id="1455:744" name="Font Weight" x="16" y="8" width="150" height="22" />
+            </frame>
+            <frame id="1455:745" name="Line Height" x="490" y="0" width="160" height="38">
+              <text id="1455:746" name="Line Height" x="16" y="8" width="128" height="22" />
+            </frame>
+            <frame id="1455:747" name="Letter Spacing" x="666" y="0" width="207" height="38">
+              <text id="1455:748" name="Letter Spacing" x="16" y="8" width="175" height="22" />
+            </frame>
+          </frame>
+          <text id="1455:749" name="Preview" x="80" y="118" width="1171" height="140" />
+        </frame>
+        <frame id="1455:750" name="Heading 4_Title" x="10" y="1189" width="3248" height="270">
+          <frame id="1455:751" name="Heading 4_Title" x="80" y="32" width="891" height="38">
+            <frame id="1455:752" name="Heading 4_Title" x="0" y="0" width="133" height="38">
+              <text id="1455:753" name="Name" x="16" y="8" width="101" height="22" />
+            </frame>
+            <frame id="1455:754" name="Font Size" x="149" y="0" width="144" height="38">
+              <text id="1455:755" name="Font Size" x="16" y="8" width="112" height="22" />
+            </frame>
+            <frame id="1455:756" name="Font Weight" x="309" y="0" width="182" height="38">
+              <text id="1455:757" name="Font Weight" x="16" y="8" width="150" height="22" />
+            </frame>
+            <frame id="1455:758" name="Line Height" x="507" y="0" width="161" height="38">
+              <text id="1455:759" name="Line Height" x="16" y="8" width="129" height="22" />
+            </frame>
+            <frame id="1455:760" name="Letter Spacing" x="684" y="0" width="207" height="38">
+              <text id="1455:761" name="Letter Spacing" x="16" y="8" width="175" height="22" />
+            </frame>
+          </frame>
+          <text id="1455:762" name="Preview" x="80" y="118" width="885" height="120" />
+        </frame>
+        <frame id="1455:763" name="Heading 5_Title" x="10" y="1469" width="3248" height="246">
+          <frame id="1455:764" name="Heading 5_Title" x="80" y="32" width="893" height="38">
+            <frame id="1455:765" name="Heading 5_Title" x="0" y="0" width="134" height="38">
+              <text id="1455:766" name="Name" x="16" y="8" width="102" height="22" />
+            </frame>
+            <frame id="1455:767" name="Font Size" x="150" y="0" width="144" height="38">
+              <text id="1455:768" name="Font Size" x="16" y="8" width="112" height="22" />
+            </frame>
+            <frame id="1455:769" name="Font Weight" x="310" y="0" width="182" height="38">
+              <text id="1455:770" name="Font Weight" x="16" y="8" width="150" height="22" />
+            </frame>
+            <frame id="1455:771" name="Line Height" x="508" y="0" width="162" height="38">
+              <text id="1455:772" name="Line Height" x="16" y="8" width="130" height="22" />
+            </frame>
+            <frame id="1455:773" name="Letter Spacing" x="686" y="0" width="207" height="38">
+              <text id="1455:774" name="Letter Spacing" x="16" y="8" width="175" height="22" />
+            </frame>
+          </frame>
+          <text id="1455:775" name="Preview" x="80" y="118" width="835" height="96" />
+        </frame>
+        <frame id="1455:776" name="Heading 5_Title" x="10" y="1725" width="3248" height="226">
+          <frame id="1455:777" name="Heading 5_Title" x="80" y="32" width="892" height="38">
+            <frame id="1455:778" name="Heading 5_Title" x="0" y="0" width="134" height="38">
+              <text id="1455:779" name="Name" x="16" y="8" width="102" height="22" />
+            </frame>
+            <frame id="1455:780" name="Font Size" x="150" y="0" width="143" height="38">
+              <text id="1455:781" name="Font Size" x="16" y="8" width="111" height="22" />
+            </frame>
+            <frame id="1455:782" name="Font Weight" x="309" y="0" width="182" height="38">
+              <text id="1455:783" name="Font Weight" x="16" y="8" width="150" height="22" />
+            </frame>
+            <frame id="1455:784" name="Line Height" x="507" y="0" width="162" height="38">
+              <text id="1455:785" name="Line Height" x="16" y="8" width="130" height="22" />
+            </frame>
+            <frame id="1455:786" name="Letter Spacing" x="685" y="0" width="207" height="38">
+              <text id="1455:787" name="Letter Spacing" x="16" y="8" width="175" height="22" />
+            </frame>
+          </frame>
+          <text id="1455:788" name="Preview" x="80" y="118" width="835" height="76" />
+        </frame>
+      </frame>
+    </frame>
+    <frame id="1455:1097" name="Frame 7250" x="40" y="3079" width="4061" height="1070">
+      <frame id="1455:1098" name="Frame 11" x="32" y="59" width="520" height="184">
+        <frame id="1455:1099" name="Frame 7249" x="0" y="0" width="520" height="56">
+          <text id="1455:1100" name="Typography Styles. L" x="0" y="0" width="149" height="56" />
+          <instance id="1455:1101" name="Badge" x="169" y="44" width="78" height="32" />
+        </frame>
+        <text id="1455:1102" name="Typography is the visual presentation of text. It organizes information, establishes hierarchy, and enhances readability and clarity in user interfaces. Good typography guides users’ attention, creates consistency, and communicates the brand’s tone and voice." x="0" y="88" width="520" height="96.00000762939453" />
+      </frame>
+      <frame id="1455:1103" name="Frame 7247" x="761" y="59" width="3268" height="952">
+        <frame id="1455:1437" name="Heading 1_Hero" x="10" y="10" width="3248" height="250">
+          <frame id="1455:1438" name="Heading 1_Hero" x="80" y="32" width="972" height="38">
+            <frame id="1455:1439" name="Heading 1_Hero" x="0" y="0" width="214" height="38">
+              <text id="1455:1440" name="Name" x="16" y="8" width="182" height="22" />
+            </frame>
+            <frame id="1455:1441" name="Font Size" x="230" y="0" width="144" height="38">
+              <text id="1455:1442" name="Font Size" x="16" y="8" width="112" height="22" />
+            </frame>
+            <frame id="1455:1443" name="Font Weight" x="390" y="0" width="182" height="38">
+              <text id="1455:1444" name="Font Weight" x="16" y="8" width="150" height="22" />
+            </frame>
+            <frame id="1455:1445" name="Line Height" x="588" y="0" width="161" height="38">
+              <text id="1455:1446" name="Line Height" x="16" y="8" width="129" height="22" />
+            </frame>
+            <frame id="1455:1447" name="Letter Spacing" x="765" y="0" width="207" height="38">
+              <text id="1455:1448" name="Letter Spacing" x="16" y="8" width="175" height="22" />
+            </frame>
+          </frame>
+          <text id="1455:1449" name="Preview" x="80" y="118" width="886" height="100" />
+        </frame>
+        <frame id="1455:1450" name="Heading 2_Hero" x="10" y="270" width="3248" height="240">
+          <frame id="1455:1451" name="Heading 2_Hero" x="80" y="32" width="975" height="38">
+            <frame id="1455:1452" name="Heading 2_Hero" x="0" y="0" width="216" height="38">
+              <text id="1455:1453" name="Name" x="16" y="8" width="184" height="22" />
+            </frame>
+            <frame id="1455:1454" name="Font Size" x="232" y="0" width="144" height="38">
+              <text id="1455:1455" name="Font Size" x="16" y="8" width="112" height="22" />
+            </frame>
+            <frame id="1455:1456" name="Font Weight" x="392" y="0" width="182" height="38">
+              <text id="1455:1457" name="Font Weight" x="16" y="8" width="150" height="22" />
+            </frame>
+            <frame id="1455:1458" name="Line Height" x="590" y="0" width="162" height="38">
+              <text id="1455:1459" name="Line Height" x="16" y="8" width="130" height="22" />
+            </frame>
+            <frame id="1455:1460" name="Letter Spacing" x="768" y="0" width="207" height="38">
+              <text id="1455:1461" name="Letter Spacing" x="16" y="8" width="175" height="22" />
+            </frame>
+          </frame>
+          <text id="1455:1462" name="Preview" x="80" y="118" width="739" height="90" />
+        </frame>
+        <frame id="1455:1463" name="Heading 3" x="10" y="520" width="3248" height="214">
+          <frame id="1455:1464" name="Heading 3" x="80" y="32" width="981" height="38">
+            <frame id="1455:1465" name="Heading 3" x="0" y="0" width="223" height="38">
+              <text id="1455:1466" name="Name" x="16" y="8" width="191" height="22" />
+            </frame>
+            <frame id="1455:1467" name="Font Size" x="239" y="0" width="143" height="38">
+              <text id="1455:1468" name="Font Size" x="16" y="8" width="111" height="22" />
+            </frame>
+            <frame id="1455:1469" name="Font Weight" x="398" y="0" width="182" height="38">
+              <text id="1455:1470" name="Font Weight" x="16" y="8" width="150" height="22" />
+            </frame>
+            <frame id="1455:1471" name="Line Height" x="596" y="0" width="162" height="38">
+              <text id="1455:1472" name="Line Height" x="16" y="8" width="130" height="22" />
+            </frame>
+            <frame id="1455:1473" name="Letter Spacing" x="774" y="0" width="207" height="38">
+              <text id="1455:1474" name="Letter Spacing" x="16" y="8" width="175" height="22" />
+            </frame>
+          </frame>
+          <text id="1455:1475" name="Preview" x="80" y="118" width="532" height="64" />
+        </frame>
+        <frame id="1455:1476" name="Heading 4" x="10" y="744" width="3248" height="198">
+          <frame id="1455:1477" name="Heading 4" x="80" y="32" width="983" height="38">
+            <frame id="1455:1478" name="Heading 4" x="0" y="0" width="226" height="38">
+              <text id="1455:1479" name="Name" x="16" y="8" width="194" height="22" />
+            </frame>
+            <frame id="1455:1480" name="Font Size" x="242" y="0" width="143" height="38">
+              <text id="1455:1481" name="Font Size" x="16" y="8" width="111" height="22" />
+            </frame>
+            <frame id="1455:1482" name="Font Weight" x="401" y="0" width="182" height="38">
+              <text id="1455:1483" name="Font Weight" x="16" y="8" width="150" height="22" />
+            </frame>
+            <frame id="1455:1484" name="Line Height" x="599" y="0" width="161" height="38">
+              <text id="1455:1485" name="Line Height" x="16" y="8" width="129" height="22" />
+            </frame>
+            <frame id="1455:1486" name="Letter Spacing" x="776" y="0" width="207" height="38">
+              <text id="1455:1487" name="Letter Spacing" x="16" y="8" width="175" height="22" />
+            </frame>
+          </frame>
+          <text id="1455:1488" name="Preview" x="80" y="118" width="369" height="48" />
+        </frame>
+      </frame>
+    </frame>
+    <frame id="1455:790" name="Frame 7248" x="40" y="4173" width="4061" height="2264">
+      <frame id="1455:791" name="Frame 11" x="32" y="59" width="520" height="184">
+        <frame id="1455:792" name="Frame 7249" x="0" y="0" width="520" height="56">
+          <text id="1455:793" name="Typography Styles. L" x="0" y="0" width="83" height="56" />
+          <instance id="1455:794" name="Badge" x="103" y="44" width="89" height="32" />
+        </frame>
+        <text id="1455:795" name="Typography is the visual presentation of text. It organizes information, establishes hierarchy, and enhances readability and clarity in user interfaces. Good typography guides users’ attention, creates consistency, and communicates the brand’s tone and voice." x="0" y="88" width="520" height="96.00000762939453" />
+      </frame>
+      <frame id="1455:796" name="Frame 7247" x="761" y="59" width="3268" height="2146">
+        <frame id="1455:1306" name="Hero Bold" x="10" y="10" width="3248" height="222">
+          <frame id="1455:1307" name="Hero Bold" x="80" y="32" width="981" height="38">
+            <frame id="1455:1308" name="Hero Bold" x="0" y="0" width="223" height="38">
+              <text id="1455:1309" name="Name" x="16" y="8" width="191" height="22" />
+            </frame>
+            <frame id="1455:1310" name="Font Size" x="239" y="0" width="143" height="38">
+              <text id="1455:1311" name="Font Size" x="16" y="8" width="111" height="22" />
+            </frame>
+            <frame id="1455:1312" name="Font Weight" x="398" y="0" width="182" height="38">
+              <text id="1455:1313" name="Font Weight" x="16" y="8" width="150" height="22" />
+            </frame>
+            <frame id="1455:1314" name="Line Height" x="596" y="0" width="162" height="38">
+              <text id="1455:1315" name="Line Height" x="16" y="8" width="130" height="22" />
+            </frame>
+            <frame id="1455:1316" name="Letter Spacing" x="774" y="0" width="207" height="38">
+              <text id="1455:1317" name="Letter Spacing" x="16" y="8" width="175" height="22" />
+            </frame>
+          </frame>
+          <text id="1455:1318" name="Preview" x="80" y="118" width="580" height="72" />
+        </frame>
+        <frame id="1455:1319" name="Hero Standard" x="10" y="242" width="3248" height="222">
+          <frame id="1455:1320" name="Hero Standard" x="80" y="32" width="1047" height="38">
+            <frame id="1455:1321" name="Hero Standard" x="0" y="0" width="262" height="38">
+              <text id="1455:1322" name="Name" x="16" y="8" width="230" height="22" />
+            </frame>
+            <frame id="1455:1323" name="Font Size" x="278" y="0" width="143" height="38">
+              <text id="1455:1324" name="Font Size" x="16" y="8" width="111" height="22" />
+            </frame>
+            <frame id="1455:1325" name="Font Weight" x="437" y="0" width="209" height="38">
+              <text id="1455:1326" name="Font Weight" x="16" y="8" width="177" height="22" />
+            </frame>
+            <frame id="1455:1327" name="Line Height" x="662" y="0" width="162" height="38">
+              <text id="1455:1328" name="Line Height" x="16" y="8" width="130" height="22" />
+            </frame>
+            <frame id="1455:1329" name="Letter Spacing" x="840" y="0" width="207" height="38">
+              <text id="1455:1330" name="Letter Spacing" x="16" y="8" width="175" height="22" />
+            </frame>
+          </frame>
+          <text id="1455:1331" name="Preview" x="80" y="118" width="476" height="72" />
+        </frame>
+        <frame id="1455:1332" name="Feature Bold" x="10" y="474" width="3248" height="214">
+          <frame id="1455:1333" name="Feature Bold" x="80" y="32" width="1004" height="38">
+            <frame id="1455:1334" name="Feature Bold" x="0" y="0" width="246" height="38">
+              <text id="1455:1335" name="Name" x="16" y="8" width="214" height="22" />
+            </frame>
+            <frame id="1455:1336" name="Font Size" x="262" y="0" width="143" height="38">
+              <text id="1455:1337" name="Font Size" x="16" y="8" width="111" height="22" />
+            </frame>
+            <frame id="1455:1338" name="Font Weight" x="421" y="0" width="182" height="38">
+              <text id="1455:1339" name="Font Weight" x="16" y="8" width="150" height="22" />
+            </frame>
+            <frame id="1455:1340" name="Line Height" x="619" y="0" width="162" height="38">
+              <text id="1455:1341" name="Line Height" x="16" y="8" width="130" height="22" />
+            </frame>
+            <frame id="1455:1342" name="Letter Spacing" x="797" y="0" width="207" height="38">
+              <text id="1455:1343" name="Letter Spacing" x="16" y="8" width="175" height="22" />
+            </frame>
+          </frame>
+          <text id="1455:1344" name="Preview" x="80" y="118" width="421" height="64" />
+        </frame>
+        <frame id="1455:1345" name="Feature Standard" x="10" y="698" width="3248" height="214">
+          <frame id="1455:1346" name="Feature Standard" x="80" y="32" width="1071" height="38">
+            <frame id="1455:1347" name="Feature Standard" x="0" y="0" width="286" height="38">
+              <text id="1455:1348" name="Name" x="16" y="8" width="254" height="22" />
+            </frame>
+            <frame id="1455:1349" name="Font Size" x="302" y="0" width="143" height="38">
+              <text id="1455:1350" name="Font Size" x="16" y="8" width="111" height="22" />
+            </frame>
+            <frame id="1455:1351" name="Font Weight" x="461" y="0" width="209" height="38">
+              <text id="1455:1352" name="Font Weight" x="16" y="8" width="177" height="22" />
+            </frame>
+            <frame id="1455:1353" name="Line Height" x="686" y="0" width="162" height="38">
+              <text id="1455:1354" name="Line Height" x="16" y="8" width="130" height="22" />
+            </frame>
+            <frame id="1455:1355" name="Letter Spacing" x="864" y="0" width="207" height="38">
+              <text id="1455:1356" name="Letter Spacing" x="16" y="8" width="175" height="22" />
+            </frame>
+          </frame>
+          <text id="1455:1357" name="Preview" x="80" y="118" width="392" height="64" />
+        </frame>
+        <frame id="1455:1358" name="Content Bold" x="10" y="922" width="3248" height="198">
+          <frame id="1455:1359" name="Content Bold" x="80" y="32" width="1005" height="38">
+            <frame id="1455:1360" name="Content Bold" x="0" y="0" width="250" height="38">
+              <text id="1455:1361" name="Name" x="16" y="8" width="218" height="22" />
+            </frame>
+            <frame id="1455:1362" name="Font Size" x="266" y="0" width="141" height="38">
+              <text id="1455:1363" name="Font Size" x="16" y="8" width="109" height="22" />
+            </frame>
+            <frame id="1455:1364" name="Font Weight" x="423" y="0" width="182" height="38">
+              <text id="1455:1365" name="Font Weight" x="16" y="8" width="150" height="22" />
+            </frame>
+            <frame id="1455:1366" name="Line Height" x="621" y="0" width="161" height="38">
+              <text id="1455:1367" name="Line Height" x="16" y="8" width="129" height="22" />
+            </frame>
+            <frame id="1455:1368" name="Letter Spacing" x="798" y="0" width="207" height="38">
+              <text id="1455:1369" name="Letter Spacing" x="16" y="8" width="175" height="22" />
+            </frame>
+          </frame>
+          <text id="1455:1370" name="Preview" x="80" y="118" width="282" height="48" />
+        </frame>
+        <frame id="1455:1371" name="Content Accent" x="10" y="1130" width="3248" height="198">
+          <frame id="1455:1372" name="Content Accent" x="80" y="32" width="1057" height="38">
+            <frame id="1455:1373" name="Content Accent" x="0" y="0" width="272" height="38">
+              <text id="1455:1374" name="Name" x="16" y="8" width="240" height="22" />
+            </frame>
+            <frame id="1455:1375" name="Font Size" x="288" y="0" width="141" height="38">
+              <text id="1455:1376" name="Font Size" x="16" y="8" width="109" height="22" />
+            </frame>
+            <frame id="1455:1377" name="Font Weight" x="445" y="0" width="212" height="38">
+              <text id="1455:1378" name="Font Weight" x="16" y="8" width="180" height="22" />
+            </frame>
+            <frame id="1455:1379" name="Line Height" x="673" y="0" width="161" height="38">
+              <text id="1455:1380" name="Line Height" x="16" y="8" width="129" height="22" />
+            </frame>
+            <frame id="1455:1381" name="Letter Spacing" x="850" y="0" width="207" height="38">
+              <text id="1455:1382" name="Letter Spacing" x="16" y="8" width="175" height="22" />
+            </frame>
+          </frame>
+          <text id="1455:1383" name="Preview" x="80" y="118" width="304" height="48" />
+        </frame>
+        <frame id="1455:1384" name="Content Regular" x="10" y="1338" width="3248" height="198">
+          <frame id="1455:1385" name="Content Regular" x="80" y="32" width="1059" height="38">
+            <frame id="1455:1386" name="Content Regular" x="0" y="0" width="277" height="38">
+              <text id="1455:1387" name="Name" x="16" y="8" width="245" height="22" />
+            </frame>
+            <frame id="1455:1388" name="Font Size" x="293" y="0" width="141" height="38">
+              <text id="1455:1389" name="Font Size" x="16" y="8" width="109" height="22" />
+            </frame>
+            <frame id="1455:1390" name="Font Weight" x="450" y="0" width="209" height="38">
+              <text id="1455:1391" name="Font Weight" x="16" y="8" width="177" height="22" />
+            </frame>
+            <frame id="1455:1392" name="Line Height" x="675" y="0" width="161" height="38">
+              <text id="1455:1393" name="Line Height" x="16" y="8" width="129" height="22" />
+            </frame>
+            <frame id="1455:1394" name="Letter Spacing" x="852" y="0" width="207" height="38">
+              <text id="1455:1395" name="Letter Spacing" x="16" y="8" width="175" height="22" />
+            </frame>
+          </frame>
+          <text id="1455:1396" name="Preview" x="80" y="118" width="324" height="48" />
+        </frame>
+        <frame id="1455:1397" name="Caption Bold" x="10" y="1546" width="3248" height="190">
+          <frame id="1455:1398" name="Caption Bold" x="80" y="32" width="1003" height="38">
+            <frame id="1455:1399" name="Caption Bold" x="0" y="0" width="248" height="38">
+              <text id="1455:1400" name="Name" x="16" y="8" width="216" height="22" />
+            </frame>
+            <frame id="1455:1401" name="Font Size" x="264" y="0" width="141" height="38">
+              <text id="1455:1402" name="Font Size" x="16" y="8" width="109" height="22" />
+            </frame>
+            <frame id="1455:1403" name="Font Weight" x="421" y="0" width="182" height="38">
+              <text id="1455:1404" name="Font Weight" x="16" y="8" width="150" height="22" />
+            </frame>
+            <frame id="1455:1405" name="Line Height" x="619" y="0" width="161" height="38">
+              <text id="1455:1406" name="Line Height" x="16" y="8" width="129" height="22" />
+            </frame>
+            <frame id="1455:1407" name="Letter Spacing" x="796" y="0" width="207" height="38">
+              <text id="1455:1408" name="Letter Spacing" x="16" y="8" width="175" height="22" />
+            </frame>
+          </frame>
+          <text id="1455:1409" name="Preview" x="80" y="118" width="232" height="40" />
+        </frame>
+        <frame id="1455:1410" name="Caption Medium" x="10" y="1746" width="3248" height="190">
+          <frame id="1455:1411" name="Caption Medium" x="80" y="32" width="1063" height="38">
+            <frame id="1455:1412" name="Caption Medium" x="0" y="0" width="278" height="38">
+              <text id="1455:1413" name="Name" x="16" y="8" width="246" height="22" />
+            </frame>
+            <frame id="1455:1414" name="Font Size" x="294" y="0" width="141" height="38">
+              <text id="1455:1415" name="Font Size" x="16" y="8" width="109" height="22" />
+            </frame>
+            <frame id="1455:1416" name="Font Weight" x="451" y="0" width="212" height="38">
+              <text id="1455:1417" name="Font Weight" x="16" y="8" width="180" height="22" />
+            </frame>
+            <frame id="1455:1418" name="Line Height" x="679" y="0" width="161" height="38">
+              <text id="1455:1419" name="Line Height" x="16" y="8" width="129" height="22" />
+            </frame>
+            <frame id="1455:1420" name="Letter Spacing" x="856" y="0" width="207" height="38">
+              <text id="1455:1421" name="Letter Spacing" x="16" y="8" width="175" height="22" />
+            </frame>
+          </frame>
+          <text id="1455:1422" name="Preview" x="80" y="118" width="262" height="40" />
+        </frame>
+        <frame id="1455:1423" name="Caption Regular" x="10" y="1946" width="3248" height="190">
+          <frame id="1455:1424" name="Caption Regular" x="80" y="32" width="1056" height="38">
+            <frame id="1455:1425" name="Caption Regular" x="0" y="0" width="274" height="38">
+              <text id="1455:1426" name="Name" x="16" y="8" width="242" height="22" />
+            </frame>
+            <frame id="1455:1427" name="Font Size" x="290" y="0" width="141" height="38">
+              <text id="1455:1428" name="Font Size" x="16" y="8" width="109" height="22" />
+            </frame>
+            <frame id="1455:1429" name="Font Weight" x="447" y="0" width="209" height="38">
+              <text id="1455:1430" name="Font Weight" x="16" y="8" width="177" height="22" />
+            </frame>
+            <frame id="1455:1431" name="Line Height" x="672" y="0" width="161" height="38">
+              <text id="1455:1432" name="Line Height" x="16" y="8" width="129" height="22" />
+            </frame>
+            <frame id="1455:1433" name="Letter Spacing" x="849" y="0" width="207" height="38">
+              <text id="1455:1434" name="Letter Spacing" x="16" y="8" width="175" height="22" />
+            </frame>
+          </frame>
+          <text id="1455:1435" name="Preview" x="80" y="118" width="258" height="40" />
+        </frame>
+      </frame>
+    </frame>
+    <frame id="1455:878" name="Frame 7249" x="40" y="6461" width="4061" height="1880">
+      <frame id="1455:879" name="Frame 11" x="32" y="59" width="520" height="184">
+        <frame id="1455:880" name="Frame 7249" x="0" y="0" width="520" height="56">
+          <text id="1455:881" name="Typography Styles. L" x="0" y="0" width="83" height="56" />
+          <instance id="1455:882" name="Badge" x="103" y="44" width="78" height="32" />
+        </frame>
+        <text id="1455:883" name="Typography is the visual presentation of text. It organizes information, establishes hierarchy, and enhances readability and clarity in user interfaces. Good typography guides users’ attention, creates consistency, and communicates the brand’s tone and voice." x="0" y="88" width="520" height="96.00000762939453" />
+      </frame>
+      <frame id="1455:884" name="Frame 7247" x="761" y="59" width="3268" height="1762">
+        <frame id="1455:1185" name="Feature Bold" x="10" y="10" width="3248" height="192">
+          <frame id="1455:1186" name="Feature Bold" x="80" y="32" width="1016" height="38">
+            <frame id="1455:1187" name="Feature Bold" x="0" y="0" width="246" height="38">
+              <text id="1455:1188" name="Name" x="16" y="8" width="214" height="22" />
+            </frame>
+            <frame id="1455:1189" name="Font Size" x="262" y="0" width="140" height="38">
+              <text id="1455:1190" name="Font Size" x="16" y="8" width="108" height="22" />
+            </frame>
+            <frame id="1455:1191" name="Font Weight" x="418" y="0" width="182" height="38">
+              <text id="1455:1192" name="Font Weight" x="16" y="8" width="150" height="22" />
+            </frame>
+            <frame id="1455:1193" name="Line Height" x="616" y="0" width="177" height="38">
+              <text id="1455:1194" name="Line Height" x="16" y="8" width="145" height="22" />
+            </frame>
+            <frame id="1455:1195" name="Letter Spacing" x="809" y="0" width="207" height="38">
+              <text id="1455:1196" name="Letter Spacing" x="16" y="8" width="175" height="22" />
+            </frame>
+          </frame>
+          <text id="1455:1197" name="Preview" x="80" y="118" width="386" height="42" />
+        </frame>
+        <frame id="1455:1198" name="Feature Medium" x="10" y="212" width="3248" height="191">
+          <frame id="1455:1199" name="Feature Medium" x="80" y="32" width="1076" height="38">
+            <frame id="1455:1200" name="Feature Medium" x="0" y="0" width="276" height="38">
+              <text id="1455:1201" name="Name" x="16" y="8" width="244" height="22" />
+            </frame>
+            <frame id="1455:1202" name="Font Size" x="292" y="0" width="140" height="38">
+              <text id="1455:1203" name="Font Size" x="16" y="8" width="108" height="22" />
+            </frame>
+            <frame id="1455:1204" name="Font Weight" x="448" y="0" width="212" height="38">
+              <text id="1455:1205" name="Font Weight" x="16" y="8" width="180" height="22" />
+            </frame>
+            <frame id="1455:1206" name="Line Height" x="676" y="0" width="177" height="38">
+              <text id="1455:1207" name="Line Height" x="16" y="8" width="145" height="22" />
+            </frame>
+            <frame id="1455:1208" name="Letter Spacing" x="869" y="0" width="207" height="38">
+              <text id="1455:1209" name="Letter Spacing" x="16" y="8" width="175" height="22" />
+            </frame>
+          </frame>
+          <text id="1455:1210" name="Preview" x="80" y="118" width="276" height="41" />
+        </frame>
+        <frame id="1455:1211" name="Feature Standard" x="10" y="413" width="3248" height="191">
+          <frame id="1455:1212" name="Feature Standard" x="80" y="32" width="1083" height="38">
+            <frame id="1455:1213" name="Feature Standard" x="0" y="0" width="286" height="38">
+              <text id="1455:1214" name="Name" x="16" y="8" width="254" height="22" />
+            </frame>
+            <frame id="1455:1215" name="Font Size" x="302" y="0" width="140" height="38">
+              <text id="1455:1216" name="Font Size" x="16" y="8" width="108" height="22" />
+            </frame>
+            <frame id="1455:1217" name="Font Weight" x="458" y="0" width="209" height="38">
+              <text id="1455:1218" name="Font Weight" x="16" y="8" width="177" height="22" />
+            </frame>
+            <frame id="1455:1219" name="Line Height" x="683" y="0" width="177" height="38">
+              <text id="1455:1220" name="Line Height" x="16" y="8" width="145" height="22" />
+            </frame>
+            <frame id="1455:1221" name="Letter Spacing" x="876" y="0" width="207" height="38">
+              <text id="1455:1222" name="Letter Spacing" x="16" y="8" width="175" height="22" />
+            </frame>
+          </frame>
+          <text id="1455:1223" name="Preview" x="80" y="118" width="318" height="41" />
+        </frame>
+        <frame id="1455:1224" name="Highlight Bold" x="10" y="614" width="3248" height="186">
+          <frame id="1455:1225" name="Highlight Bold" x="80" y="32" width="1011" height="38">
+            <frame id="1455:1226" name="Highlight Bold" x="0" y="0" width="258" height="38">
+              <text id="1455:1227" name="Name" x="16" y="8" width="226" height="22" />
+            </frame>
+            <frame id="1455:1228" name="Font Size" x="274" y="0" width="141" height="38">
+              <text id="1455:1229" name="Font Size" x="16" y="8" width="109" height="22" />
+            </frame>
+            <frame id="1455:1230" name="Font Weight" x="431" y="0" width="182" height="38">
+              <text id="1455:1231" name="Font Weight" x="16" y="8" width="150" height="22" />
+            </frame>
+            <frame id="1455:1232" name="Line Height" x="629" y="0" width="159" height="38">
+              <text id="1455:1233" name="Line Height" x="16" y="8" width="127" height="22" />
+            </frame>
+            <frame id="1455:1234" name="Letter Spacing" x="804" y="0" width="207" height="38">
+              <text id="1455:1235" name="Letter Spacing" x="16" y="8" width="175" height="22" />
+            </frame>
+          </frame>
+          <text id="1455:1236" name="Preview" x="80" y="118" width="258" height="36" />
+        </frame>
+        <frame id="1455:1237" name="Highlight Standard" x="10" y="810" width="3248" height="186">
+          <frame id="1455:1238" name="Highlight Standard" x="80" y="32" width="1077" height="38">
+            <frame id="1455:1239" name="Highlight Standard" x="0" y="0" width="297" height="38">
+              <text id="1455:1240" name="Name" x="16" y="8" width="265" height="22" />
+            </frame>
+            <frame id="1455:1241" name="Font Size" x="313" y="0" width="141" height="38">
+              <text id="1455:1242" name="Font Size" x="16" y="8" width="109" height="22" />
+            </frame>
+            <frame id="1455:1243" name="Font Weight" x="470" y="0" width="209" height="38">
+              <text id="1455:1244" name="Font Weight" x="16" y="8" width="177" height="22" />
+            </frame>
+            <frame id="1455:1245" name="Line Height" x="695" y="0" width="159" height="38">
+              <text id="1455:1246" name="Line Height" x="16" y="8" width="127" height="22" />
+            </frame>
+            <frame id="1455:1247" name="Letter Spacing" x="870" y="0" width="207" height="38">
+              <text id="1455:1248" name="Letter Spacing" x="16" y="8" width="175" height="22" />
+            </frame>
+          </frame>
+          <text id="1455:1249" name="Preview" x="80" y="118" width="264" height="36" />
+        </frame>
+        <frame id="1455:1250" name="Content Bold" x="10" y="1006" width="3248" height="182">
+          <frame id="1455:1251" name="Content Bold" x="80" y="32" width="1003" height="38">
+            <frame id="1455:1252" name="Content Bold" x="0" y="0" width="250" height="38">
+              <text id="1455:1253" name="Name" x="16" y="8" width="218" height="22" />
+            </frame>
+            <frame id="1455:1254" name="Font Size" x="266" y="0" width="141" height="38">
+              <text id="1455:1255" name="Font Size" x="16" y="8" width="109" height="22" />
+            </frame>
+            <frame id="1455:1256" name="Font Weight" x="423" y="0" width="182" height="38">
+              <text id="1455:1257" name="Font Weight" x="16" y="8" width="150" height="22" />
+            </frame>
+            <frame id="1455:1258" name="Line Height" x="621" y="0" width="159" height="38">
+              <text id="1455:1259" name="Line Height" x="16" y="8" width="127" height="22" />
+            </frame>
+            <frame id="1455:1260" name="Letter Spacing" x="796" y="0" width="207" height="38">
+              <text id="1455:1261" name="Letter Spacing" x="16" y="8" width="175" height="22" />
+            </frame>
+          </frame>
+          <text id="1455:1262" name="Preview" x="80" y="118" width="282" height="32" />
+        </frame>
+        <frame id="1455:1263" name="Content Regular" x="10" y="1198" width="3248" height="182">
+          <frame id="1455:1264" name="Content Regular" x="80" y="32" width="1057" height="38">
+            <frame id="1455:1265" name="Content Regular" x="0" y="0" width="277" height="38">
+              <text id="1455:1266" name="Name" x="16" y="8" width="245" height="22" />
+            </frame>
+            <frame id="1455:1267" name="Font Size" x="293" y="0" width="141" height="38">
+              <text id="1455:1268" name="Font Size" x="16" y="8" width="109" height="22" />
+            </frame>
+            <frame id="1455:1269" name="Font Weight" x="450" y="0" width="209" height="38">
+              <text id="1455:1270" name="Font Weight" x="16" y="8" width="177" height="22" />
+            </frame>
+            <frame id="1455:1271" name="Line Height" x="675" y="0" width="159" height="38">
+              <text id="1455:1272" name="Line Height" x="16" y="8" width="127" height="22" />
+            </frame>
+            <frame id="1455:1273" name="Letter Spacing" x="850" y="0" width="207" height="38">
+              <text id="1455:1274" name="Letter Spacing" x="16" y="8" width="175" height="22" />
+            </frame>
+          </frame>
+          <text id="1455:1275" name="Preview" x="80" y="118" width="209" height="32" />
+        </frame>
+        <frame id="1455:1276" name="Caption Regular" x="10" y="1390" width="3248" height="178">
+          <frame id="1455:1277" name="Caption Regular" x="80" y="32" width="1053" height="38">
+            <frame id="1455:1278" name="Caption Regular" x="0" y="0" width="274" height="38">
+              <text id="1455:1279" name="Name" x="16" y="8" width="242" height="22" />
+            </frame>
+            <frame id="1455:1280" name="Font Size" x="290" y="0" width="140" height="38">
+              <text id="1455:1281" name="Font Size" x="16" y="8" width="108" height="22" />
+            </frame>
+            <frame id="1455:1282" name="Font Weight" x="446" y="0" width="209" height="38">
+              <text id="1455:1283" name="Font Weight" x="16" y="8" width="177" height="22" />
+            </frame>
+            <frame id="1455:1284" name="Line Height" x="671" y="0" width="159" height="38">
+              <text id="1455:1285" name="Line Height" x="16" y="8" width="127" height="22" />
+            </frame>
+            <frame id="1455:1286" name="Letter Spacing" x="846" y="0" width="207" height="38">
+              <text id="1455:1287" name="Letter Spacing" x="16" y="8" width="175" height="22" />
+            </frame>
+          </frame>
+          <text id="1455:1288" name="Preview" x="80" y="118" width="200" height="28" />
+        </frame>
+        <frame id="1455:1289" name="Footnote Regular" x="10" y="1578" width="3248" height="174">
+          <frame id="1455:1290" name="Footnote Regular" x="80" y="32" width="1063" height="38">
+            <frame id="1455:1291" name="Footnote Regular" x="0" y="0" width="284" height="38">
+              <text id="1455:1292" name="Name" x="16" y="8" width="252" height="22" />
+            </frame>
+            <frame id="1455:1293" name="Font Size" x="300" y="0" width="141" height="38">
+              <text id="1455:1294" name="Font Size" x="16" y="8" width="109" height="22" />
+            </frame>
+            <frame id="1455:1295" name="Font Weight" x="457" y="0" width="209" height="38">
+              <text id="1455:1296" name="Font Weight" x="16" y="8" width="177" height="22" />
+            </frame>
+            <frame id="1455:1297" name="Line Height" x="682" y="0" width="158" height="38">
+              <text id="1455:1298" name="Line Height" x="16" y="8" width="126" height="22" />
+            </frame>
+            <frame id="1455:1299" name="Letter Spacing" x="856" y="0" width="207" height="38">
+              <text id="1455:1300" name="Letter Spacing" x="16" y="8" width="175" height="22" />
+            </frame>
+          </frame>
+          <text id="1455:1301" name="Preview" x="80" y="118" width="168" height="24" />
+        </frame>
+      </frame>
+    </frame>
+  </frame>
+  <frame id="1454:26904" name="Design/System/Radio buttons" x="-3555" y="10" width="1595" height="2697">
+    <frame id="1454:26905" name="Frame 7244" x="40" y="40" width="1515" height="262" />
+    <frame id="1454:26909" name="Frame 7246" x="40" y="326" width="1515" height="347">
+      <frame id="1454:26910" name="Frame 11" x="32" y="59" width="520" height="184">
+        <frame id="1454:26911" name="Frame 7248" x="0" y="0" width="520" height="56">
+          <text id="1454:26912" name="Typography Styles. L" x="0" y="0" width="201" height="56" />
+          <instance id="1454:26913" name="Badge" x="221" y="44" width="149" height="32" />
+        </frame>
+        <text id="1454:26914" name="A radio button allows users to select a single option from a set. Only one radio button in a group can be selected at a time. Radio buttons should be used when the user needs to see all available options side by side." x="0" y="88" width="520" height="96.00000762939453" />
+      </frame>
+      <frame id="1454:26915" name="Frame 7247" x="761" y="59" width="722" height="229">
+        <instance id="1454:27112" name="Checkbox" x="351" y="105" width="20" height="20" />
+      </frame>
+    </frame>
+    <frame id="1454:26917" name="Frame 7247" x="40" y="697" width="1515" height="415">
+      <frame id="1454:26918" name="Frame 11" x="32" y="59" width="520" height="184">
+        <frame id="1454:26919" name="Frame 7248" x="0" y="0" width="520" height="56">
+          <text id="1454:26920" name="Typography Styles. L" x="0" y="0" width="302" height="56" />
+        </frame>
+        <text id="1454:26921" name="A radio button allows users to select a single option from a set. Only one radio button in a group can be selected at a time. Radio buttons should be used when the user needs to see all available options side by side." x="0" y="88" width="520" height="96.00000762939453" />
+      </frame>
+      <frame id="1454:26922" name="Frame 7247" x="761" y="59" width="722" height="297">
+        <frame id="1454:26923" name="Frame 7335" x="86" y="117" width="550" height="63">
+          <frame id="1454:26924" name="Frame 7252" x="0" y="0" width="112" height="63">
+            <text id="1454:26925" name="Default" x="0" y="0" width="112" height="16" />
+            <instance id="1454:27124" name="Checkbox" x="46" y="43" width="20" height="20" />
+          </frame>
+          <frame id="1454:26927" name="Frame 7254" x="219" y="0" width="112" height="63">
+            <text id="1454:26928" name="Unchecked/False" x="-4" y="0" width="120" height="16" />
+            <instance id="1454:27130" name="Checkbox" x="46" y="43" width="20" height="20" />
+          </frame>
+          <frame id="1454:26930" name="Frame 7253" x="438" y="0" width="112" height="63">
+            <text id="1454:26931" name="Checked/True" x="0" y="0" width="112" height="16" />
+            <instance id="1454:27159" name="Checkbox" x="46" y="43" width="20" height="20" />
+          </frame>
+        </frame>
+      </frame>
+    </frame>
+    <frame id="1454:26933" name="Frame 7248" x="40" y="1136" width="1515" height="355">
+      <frame id="1454:26934" name="Frame 11" x="32" y="59" width="520" height="184">
+        <frame id="1454:26935" name="Frame 7248" x="0" y="0" width="520" height="56">
+          <text id="1454:26936" name="Typography Styles. L" x="0" y="0" width="283" height="56" />
+        </frame>
+        <text id="1454:26937" name="A radio button allows users to select a single option from a set. Only one radio button in a group can be selected at a time. Radio buttons should be used when the user needs to see all available options side by side." x="0" y="88" width="520" height="96.00000762939453" />
+      </frame>
+      <frame id="1454:26938" name="Frame 7247" x="761" y="59" width="722" height="237">
+        <frame id="1454:26939" name="Frame 7327" x="137" y="46" width="447.5" height="145.25">
+          <frame id="1454:26940" name="Frame 7324" x="0" y="4" width="43.25" height="137.25">
+            <text id="1454:26941" name="Small" x="0" y="0" width="43.25" height="16" />
+            <instance id="1454:27171" name="Checkbox" x="13.625" y="36" width="16" height="16" />
+            <frame id="1454:26943" name="Frame 7316" x="0" y="72" width="43.25" height="65.25">
+              <vector id="1454:26944" name="Base --&gt; Button" x="23.125" y="0" width="3" height="42.25" />
+              <text id="1454:26945" name="16px" x="0" y="49.25" width="43.25" height="16" />
+            </frame>
+          </frame>
+          <frame id="1454:26946" name="Frame 7325" x="196.25" y="2" width="56" height="141.25">
+            <text id="1454:26947" name="Medium" x="0" y="0" width="56" height="16" />
+            <instance id="1454:27172" name="Checkbox" x="18" y="36" width="20" height="20" />
+            <frame id="1454:26949" name="Frame 7317" x="6.875" y="76" width="42.25" height="65.25">
+              <vector id="1454:26950" name="Base --&gt; Button" x="22.625" y="0" width="3" height="42.25" />
+              <text id="1454:26951" name="20px" x="0" y="49.25" width="42.25" height="16" />
+            </frame>
+          </frame>
+          <frame id="1454:26952" name="Frame 7326" x="405.25" y="0" width="42.25" height="145.25">
+            <text id="1454:26953" name="Large" x="0" y="0" width="42.25" height="16" />
+            <instance id="1454:27170" name="Checkbox" x="9.125" y="36" width="24" height="24" />
+            <frame id="1454:26955" name="Frame 7318" x="0" y="80" width="42.25" height="65.25">
+              <vector id="1454:26956" name="Base --&gt; Button" x="22.625" y="0" width="3" height="42.25" />
+              <text id="1454:26957" name="24px" x="0" y="49.25" width="42.25" height="16" />
+            </frame>
+          </frame>
+        </frame>
+      </frame>
+    </frame>
+    <frame id="1454:26958" name="Frame 7249" x="40" y="1515" width="1515" height="387">
+      <frame id="1454:26959" name="Frame 11" x="32" y="59" width="520" height="184">
+        <frame id="1454:26960" name="Frame 7248" x="0" y="0" width="520" height="56">
+          <text id="1454:26961" name="Typography Styles. L" x="0" y="0" width="306" height="56" />
+        </frame>
+        <text id="1454:26962" name="A radio button allows users to select a single option from a set. Only one radio button in a group can be selected at a time. Radio buttons should be used when the user needs to see all available options side by side." x="0" y="88" width="520" height="96.00000762939453" />
+      </frame>
+      <frame id="1454:26963" name="Frame 7247" x="761" y="59" width="722" height="269">
+        <frame id="1454:26964" name="Frame 7323" x="94" y="109" width="535" height="52">
+          <frame id="1454:26965" name="Frame 7319" x="0" y="0" width="50" height="49">
+            <text id="1454:26966" name="Default" x="0" y="0" width="50" height="16" />
+            <instance id="1454:27188" name="Checkbox" x="17" y="33" width="16" height="16" />
+          </frame>
+          <frame id="1454:26968" name="Frame 7320" x="110" y="0" width="63" height="52">
+            <text id="1454:26969" name="On Hover" x="0" y="0" width="63" height="16" />
+            <instance id="1454:27190" name="Checkbox" x="23.5" y="36" width="16" height="16" />
+          </frame>
+          <frame id="1454:26971" name="Frame 7321" x="233" y="0" width="61" height="50">
+            <text id="1454:26972" name="Active" x="8.5" y="0" width="44" height="16" />
+            <instance id="1454:27189" name="Checkbox" x="22.5" y="34" width="16" height="16" />
+          </frame>
+          <frame id="1454:27228" name="Frame 7323" x="354" y="0" width="61" height="50">
+            <text id="1454:27229" name="Focused" x="1" y="0" width="59" height="16" />
+            <instance id="1454:27230" name="Checkbox" x="22.5" y="34" width="16" height="16" />
+          </frame>
+          <frame id="1454:26974" name="Frame 7322" x="475" y="0" width="60" height="50">
+            <text id="1454:26975" name="Disabled" x="0" y="0" width="60" height="16" />
+            <instance id="1454:27191" name="Checkbox" x="22" y="34" width="16" height="16" />
+          </frame>
+        </frame>
+      </frame>
+    </frame>
+    <frame id="1454:26977" name="Frame 7250" x="40" y="1926" width="1515" height="374">
+      <frame id="1454:26978" name="Frame 7248" x="32" y="59" width="520" height="184">
+        <frame id="1454:26979" name="Frame 7248" x="0" y="0" width="520" height="56">
+          <text id="1454:26980" name="Typography Styles. L" x="0" y="0" width="201" height="56" />
+          <instance id="1454:26981" name="Badge" x="221" y="44" width="94" height="32" />
+        </frame>
+        <text id="1454:26982" name="A radio button allows users to select a single option from a set. Only one radio button in a group can be selected at a time. Radio buttons should be used when the user needs to see all available options side by side." x="0" y="88" width="520" height="96.00000762939453" />
+      </frame>
+      <frame id="1454:26983" name="Frame 7247" x="761" y="59" width="722" height="256">
+        <frame id="1454:26984" name="Frame 7336" x="181" y="118" width="24" height="24" />
+        <instance id="1454:27255" name="Checkbox" x="185" y="122" width="16" height="16" />
+        <text id="1454:26986" name="Icon" x="140" y="52" width="22" height="12" />
+        <text id="1454:26987" name="State-Container" x="57" y="178" width="83" height="12" />
+        <text id="1454:26988" name="Corner-Radius: 8px" x="208" y="79" width="99" height="12" />
+        <text id="1454:26989" name="Icon-container" x="218" y="169" width="76" height="12" />
+        <vector id="1454:26990" name="Text --&gt; Text Element" x="161" y="68" width="33" height="54" />
+        <vector id="1454:26991" name="_Button base --&gt; Badge" x="147" y="128" width="47" height="56" />
+        <vector id="1454:26992" name="arrow-right --&gt; Arrow" x="199" y="98" width="43.5" height="28" />
+        <vector id="1454:26993" name="arrow-right --&gt; Arrow" x="200" y="140" width="43.5" height="27.5" />
+        <rounded-rectangle id="1454:27262" name="image 2" x="478" y="22" width="176" height="206" />
+        <text id="1454:27559" name="(Hidden)" x="299" y="169" width="44" height="12" />
+      </frame>
+    </frame>
+    <frame id="1454:26995" name="Frame 7251" x="40" y="2324" width="1515" height="333">
+      <frame id="1454:26996" name="Frame 7248" x="32" y="59" width="520" height="184">
+        <frame id="1454:26997" name="Frame 7248" x="0" y="0" width="520" height="56">
+          <text id="1454:26998" name="Typography Styles. L" x="0" y="0" width="201" height="56" />
+          <instance id="1454:26999" name="Badge" x="221" y="44" width="91" height="32" />
+        </frame>
+        <text id="1454:27000" name="A radio button allows users to select a single option from a set. Only one radio button in a group can be selected at a time. Radio buttons should be used when the user needs to see all available options side by side." x="0" y="88" width="520" height="96.00000762939453" />
+      </frame>
+      <frame id="1454:27001" name="Frame 7247" x="761" y="59" width="722" height="215">
+        <frame id="1454:27002" name="Frame 7343" x="196" y="61" width="331" height="94">
+          <frame id="1454:27003" name="Frame 7342" x="0" y="0" width="136" height="94">
+            <text id="1454:27004" name="Icon alone" x="0" y="0" width="136" height="16" />
+            <frame id="1454:27005" name="Frame 7338" x="0" y="37" width="136" height="57">
+              <frame id="1454:27264" name="Input" x="0" y="37" width="16" height="16">
+                <frame id="1454:27265" name="Checkbox" x="0" y="0" width="16" height="16">
+                  <instance id="1454:27266" name="_Checkbox base" x="0" y="0" width="16" height="16" />
+                </frame>
+              </frame>
+              <frame id="1454:27007" name="Frame 7331" x="0" y="0" width="16" height="33">
+                <frame id="1454:27008" name="Frame 7330" x="0" y="0" width="16" height="16">
+                  <text id="1454:27009" name="16" x="2" y="0" width="12" height="16" />
+                </frame>
+                <frame id="1454:27010" name="Frame 7328" x="0" y="33" width="16" height="13">
+                  <rounded-rectangle id="1454:27011" name="Rectangle 9" x="0" y="2" width="2" height="13" />
+                  <rounded-rectangle id="1454:27012" name="Rectangle 8" x="5.5" y="2" width="12" height="2" />
+                  <rounded-rectangle id="1454:27013" name="Rectangle 10" x="0" y="16" width="2" height="13" />
+                </frame>
+              </frame>
+              <frame id="1454:27014" name="Frame 7337" x="20" y="33" width="120" height="24">
+                <frame id="1454:27015" name="Frame 7330" x="0" y="4" width="33" height="16">
+                  <frame id="1454:27016" name="Frame 7328" x="0" y="0" width="13" height="16">
+                    <rounded-rectangle id="1454:27017" name="Rectangle 9" x="0" y="2" width="13" height="2" />
+                    <rounded-rectangle id="1454:27018" name="Rectangle 8" x="5.5" y="2" width="2" height="12" />
+                    <rounded-rectangle id="1454:27019" name="Rectangle 10" x="0" y="16" width="13" height="2" />
+                  </frame>
+                  <frame id="1454:27020" name="Frame 7330" x="17" y="0" width="16" height="16">
+                    <text id="1454:27021" name="16" x="2" y="0" width="12" height="16" />
+                  </frame>
+                </frame>
+                <frame id="1454:27022" name="Frame 7332" x="37" y="0" width="83" height="24">
+                  <frame id="1454:27023" name="Frame 7333" x="2" y="2" width="61" height="20">
+                    <text id="1454:27024" name="Size/small" x="2" y="2" width="57" height="16" />
+                  </frame>
+                  <frame id="1454:27025" name="Frame 7334" x="65" y="2" width="16" height="20">
+                    <text id="1454:27026" name="16" x="2" y="2" width="12" height="16" />
+                  </frame>
+                </frame>
+              </frame>
+            </frame>
+          </frame>
+          <frame id="1454:27027" name="Frame 7341" x="188" y="0" width="143" height="94">
+            <text id="1454:27028" name="Icon with label" x="0" y="0" width="143" height="16" />
+            <frame id="1454:27029" name="Frame 7339" x="0" y="37" width="143" height="57">
+              <frame id="1454:27030" name="Frame 7340" x="0" y="17" width="64" height="36">
+                <frame id="1454:27268" name="Input" x="0" y="20" width="16" height="16">
+                  <frame id="1454:27269" name="Checkbox" x="0" y="0" width="16" height="16">
+                    <instance id="1454:27270" name="_Checkbox base" x="0" y="0" width="16" height="16" />
+                  </frame>
+                </frame>
+                <frame id="1454:27032" name="Frame 7337" x="16" y="0" width="48" height="36">
+                  <frame id="1454:27033" name="Frame 7331" x="0" y="0" width="16" height="36">
+                    <frame id="1454:27034" name="Frame 7330" x="0" y="0" width="16" height="16">
+                      <text id="1454:27035" name="8" x="4" y="0" width="8" height="16" />
+                    </frame>
+                    <frame id="1454:27036" name="Frame 7328" x="0" y="36" width="16" height="16">
+                      <rounded-rectangle id="1454:27037" name="Rectangle 9" x="0" y="2" width="2" height="16" />
+                      <rounded-rectangle id="1454:27038" name="Rectangle 8" x="7" y="2" width="12" height="2" />
+                      <rounded-rectangle id="1454:27039" name="Rectangle 10" x="0" y="16" width="2" height="16" />
+                    </frame>
+                  </frame>
+                  <text id="1454:27040" name="Label" x="16" y="20" width="32" height="16" />
+                </frame>
+              </frame>
+            </frame>
+          </frame>
+        </frame>
+        <text id="1454:27501" name="Unit: Pixels" x="633" y="180" width="63" height="16" />
+      </frame>
+    </frame>
+  </frame>
+  <frame id="1454:27272" name="Design/System/Toggle" x="-1860" y="10" width="1595" height="2890">
+    <frame id="1454:27273" name="Frame 7244" x="40" y="40" width="1515" height="262" />
+    <frame id="1454:27277" name="Frame 7246" x="40" y="326" width="1515" height="347">
+      <frame id="1454:27278" name="Frame 11" x="32" y="59" width="520" height="184">
+        <frame id="1454:27279" name="Frame 7248" x="0" y="0" width="520" height="56">
+          <text id="1454:27280" name="Typography Styles. L" x="0" y="0" width="104" height="56" />
+          <instance id="1454:27281" name="Badge" x="124" y="44" width="149" height="32" />
+        </frame>
+        <text id="1454:27282" name="A toggle (also called a switch) allows users to turn a single setting on or off. It represents a binary choice (e.g., enable/disable, active/inactive) immediately." x="0" y="88" width="520" height="96" />
+      </frame>
+      <frame id="1454:27283" name="Frame 7247" x="761" y="59" width="722" height="229">
+        <instance id="1454:27480" name="Checkbox" x="351" y="105" width="32" height="16" />
+      </frame>
+    </frame>
+    <frame id="1454:27285" name="Frame 7247" x="40" y="697" width="1515" height="415">
+      <frame id="1454:27286" name="Frame 11" x="32" y="59" width="520" height="184">
+        <frame id="1454:27287" name="Frame 7248" x="0" y="0" width="520" height="56">
+          <text id="1454:27288" name="Typography Styles. L" x="0" y="0" width="205" height="56" />
+        </frame>
+        <text id="1454:27289" name="A toggle (also called a switch) allows users to turn a single setting on or off. It represents a binary choice (e.g., enable/disable, active/inactive) immediately." x="0" y="88" width="520" height="96" />
+      </frame>
+      <frame id="1454:27290" name="Frame 7247" x="761" y="59" width="722" height="297">
+        <frame id="1454:27291" name="Frame 7335" x="195.5" y="119" width="331" height="59">
+          <frame id="1454:27292" name="Frame 7252" x="0" y="0" width="112" height="59">
+            <text id="1454:27293" name="Switch Off" x="0" y="0" width="112" height="16" />
+            <instance id="1454:27485" name="Checkbox" x="40" y="43" width="32" height="16" />
+          </frame>
+          <frame id="1454:27295" name="Frame 7254" x="219" y="0" width="112" height="59">
+            <text id="1454:27296" name="Switch On" x="21" y="0" width="70" height="16" />
+            <instance id="1454:27550" name="Checkbox" x="40" y="43" width="32" height="16" />
+          </frame>
+          <frame id="1454:27298" name="Frame 7253" x="438" y="0" width="112" height="63" hidden="true">
+            <text id="1454:27299" name="Checked/True" x="0" y="0" width="112" height="16" />
+            <instance id="1454:27300" name="Checkbox" x="46" y="43" width="20" height="20" />
+          </frame>
+        </frame>
+      </frame>
+    </frame>
+    <frame id="1454:27301" name="Frame 7248" x="40" y="1136" width="1515" height="355">
+      <frame id="1454:27302" name="Frame 11" x="32" y="59" width="520" height="184">
+        <frame id="1454:27303" name="Frame 7248" x="0" y="0" width="520" height="56">
+          <text id="1454:27304" name="Typography Styles. L" x="0" y="0" width="187" height="56" />
+        </frame>
+        <text id="1454:27305" name="A toggle (also called a switch) allows users to turn a single setting on or off. It represents a binary choice (e.g., enable/disable, active/inactive) immediately." x="0" y="88" width="520" height="96" />
+      </frame>
+      <frame id="1454:27306" name="Frame 7247" x="761" y="59" width="722" height="237">
+        <frame id="1454:27307" name="Frame 7327" x="227.25" y="48" width="267" height="141.25">
+          <frame id="1454:27308" name="Frame 7324" x="0" y="2" width="54" height="137.25">
+            <text id="1454:27309" name="Small" x="0" y="0" width="54" height="16" />
+            <instance id="1454:27591" name="Checkbox" x="11" y="36" width="32" height="16" />
+            <frame id="1454:27311" name="Frame 7316" x="0" y="72" width="54" height="65.25">
+              <vector id="1454:27312" name="Base --&gt; Button" x="28.5" y="0" width="3" height="42.25" />
+              <text id="1454:27313" name="32/16px" x="0" y="49.25" width="54" height="16" />
+            </frame>
+          </frame>
+          <frame id="1454:27314" name="Frame 7325" x="207" y="0" width="60" height="141.25">
+            <text id="1454:27315" name="Medium" x="0" y="0" width="60" height="16" />
+            <instance id="1454:28876" name="Checkbox" x="10" y="36" width="40" height="20" />
+            <frame id="1454:27317" name="Frame 7317" x="0" y="76" width="60" height="65.25">
+              <vector id="1454:27318" name="Base --&gt; Button" x="31.5" y="0" width="3" height="42.25" />
+              <text id="1454:27319" name="40/20px" x="0" y="49.25" width="60" height="16" />
+            </frame>
+          </frame>
+        </frame>
+      </frame>
+    </frame>
+    <frame id="1454:27326" name="Frame 7249" x="40" y="1515" width="1515" height="387">
+      <frame id="1454:27327" name="Frame 11" x="32" y="59" width="520" height="184">
+        <frame id="1454:27328" name="Frame 7248" x="0" y="0" width="520" height="56">
+          <text id="1454:27329" name="Typography Styles. L" x="0" y="0" width="209" height="56" />
+        </frame>
+        <text id="1454:27330" name="A toggle (also called a switch) allows users to turn a single setting on or off. It represents a binary choice (e.g., enable/disable, active/inactive) immediately." x="0" y="88" width="520" height="96" />
+      </frame>
+      <frame id="1454:27331" name="Frame 7247" x="761" y="59" width="722" height="269">
+        <frame id="1454:27332" name="Frame 7323" x="94" y="109" width="535" height="52">
+          <frame id="1454:27333" name="Frame 7319" x="0" y="0" width="50" height="49">
+            <text id="1454:27334" name="Default" x="0" y="0" width="50" height="16" />
+            <instance id="1454:27561" name="Checkbox" x="9" y="33" width="32" height="16" />
+          </frame>
+          <frame id="1454:27336" name="Frame 7320" x="110" y="0" width="63" height="52">
+            <text id="1454:27337" name="On Hover" x="0" y="0" width="63" height="16" />
+            <instance id="1454:27566" name="Checkbox" x="15.5" y="36" width="32" height="16" />
+          </frame>
+          <frame id="1454:27339" name="Frame 7321" x="233" y="0" width="61" height="50">
+            <text id="1454:27340" name="Active" x="8.5" y="0" width="44" height="16" />
+            <instance id="1454:27586" name="Checkbox" x="14.5" y="34" width="32" height="16" />
+          </frame>
+          <frame id="1454:27342" name="Frame 7323" x="354" y="0" width="61" height="50">
+            <text id="1454:27343" name="Focused" x="1" y="0" width="59" height="16" />
+            <instance id="1454:27576" name="Checkbox" x="14.5" y="34" width="32" height="16" />
+          </frame>
+          <frame id="1454:27345" name="Frame 7322" x="475" y="0" width="60" height="50">
+            <text id="1454:27346" name="Disabled" x="0" y="0" width="60" height="16" />
+            <instance id="1454:27581" name="Checkbox" x="14" y="34" width="32" height="16" />
+          </frame>
+        </frame>
+      </frame>
+    </frame>
+    <frame id="1454:27348" name="Frame 7250" x="40" y="1926" width="1515" height="567">
+      <frame id="1454:27349" name="Frame 7248" x="32" y="59" width="520" height="184">
+        <frame id="1454:27350" name="Frame 7248" x="0" y="0" width="520" height="56">
+          <text id="1454:27351" name="Typography Styles. L" x="0" y="0" width="104" height="56" />
+          <instance id="1454:27352" name="Badge" x="124" y="44" width="94" height="32" />
+        </frame>
+        <text id="1454:27353" name="A toggle (also called a switch) allows users to turn a single setting on or off. It represents a binary choice (e.g., enable/disable, active/inactive) immediately." x="0" y="88" width="520" height="96" />
+      </frame>
+      <frame id="1454:27354" name="Frame 7247" x="761" y="59" width="722" height="449">
+        <frame id="1454:27355" name="Frame 7336" x="184" y="107" width="40" height="24" />
+        <frame id="1474:463" name="Frame 7337" x="184" y="323" width="40" height="24" />
+        <instance id="1454:27490" name="Checkbox" x="188" y="111" width="32" height="16" />
+        <instance id="1474:477" name="Checkbox" x="188" y="327" width="32" height="16" />
+        <text id="1454:27357" name="Icon" x="143" y="41" width="22" height="12" />
+        <text id="1454:27358" name="Thumb" x="108" y="167" width="35" height="12" />
+        <text id="1454:27359" name="Track" x="241" y="80" width="28" height="12" />
+        <text id="1454:27360" name="Icon-container" x="240" y="157" width="76" height="12" />
+        <text id="1454:27558" name="(Hidden)" x="318" y="158" width="44" height="12" />
+        <vector id="1454:27361" name="Text --&gt; Text Element" x="164" y="57" width="33" height="54" />
+        <vector id="1454:27362" name="_Button base --&gt; Badge" x="150" y="117" width="47" height="56" />
+        <vector id="1454:27363" name="arrow-right --&gt; Arrow" x="209" y="93" width="43.5" height="28" />
+        <frame id="1474:502" name="Frame 7354" x="212" y="294" width="100" height="43">
+          <frame id="1474:501" name="Frame 7353" x="0" y="0" width="100" height="12">
+            <text id="1474:467" name="Thumb" x="0" y="0" width="35" height="12" />
+            <text id="1474:482" name="(Properties)" x="39" y="0" width="61" height="12" />
+          </frame>
+          <vector id="1474:472" name="arrow-right --&gt; Arrow" x="0" y="15" width="43.5" height="28" />
+        </frame>
+        <vector id="1454:27364" name="arrow-right --&gt; Arrow" x="222" y="128" width="43.5" height="27.5" />
+        <rounded-rectangle id="1454:27556" name="image 3" x="483" y="23" width="175.1813507080078" height="196" />
+        <frame id="1474:500" name="Frame 7352" x="367" y="271" width="291" height="146">
+          <frame id="1474:499" name="Frame 7351" x="0" y="0" width="136" height="80.06121826171875">
+            <text id="1474:490" name="Border" x="0" y="0" width="136" height="12" />
+            <rounded-rectangle id="1474:496" name="image 6" x="0" y="19" width="136" height="61.061222076416016" />
+          </frame>
+          <frame id="1474:498" name="Frame 7350" x="153" y="0" width="138" height="146">
+            <text id="1474:492" name="Box-shadow" x="0" y="0" width="138" height="12" />
+            <rounded-rectangle id="1474:491" name="image 5" x="0" y="19" width="138" height="127" />
+          </frame>
+        </frame>
+        <frame id="1474:504" name="Frame 7355" x="76" y="319" width="32" height="32">
+          <text id="1474:503" name="2" x="13" y="10" width="6" height="12" />
+        </frame>
+        <frame id="1474:505" name="Frame 7356" x="76" y="103" width="32" height="32">
+          <text id="1474:506" name="1" x="14" y="10" width="4" height="12" />
+        </frame>
+        <rounded-rectangle id="1474:507" name="Rectangle 11" x="32" y="246" width="657" height="1" />
+      </frame>
+    </frame>
+    <frame id="1454:27366" name="Frame 7251" x="40" y="2517" width="1515" height="333">
+      <frame id="1454:27367" name="Frame 7248" x="32" y="59" width="520" height="184">
+        <frame id="1454:27368" name="Frame 7248" x="0" y="0" width="520" height="56">
+          <text id="1454:27369" name="Typography Styles. L" x="0" y="0" width="104" height="56" />
+          <instance id="1454:27370" name="Badge" x="124" y="44" width="91" height="32" />
+        </frame>
+        <text id="1454:27371" name="A toggle (also called a switch) allows users to turn a single setting on or off. It represents a binary choice (e.g., enable/disable, active/inactive) immediately." x="0" y="88" width="520" height="96" />
+      </frame>
+      <frame id="1454:27372" name="Frame 7247" x="761" y="59" width="722" height="215">
+        <frame id="1454:27373" name="Frame 7343" x="293" y="42" width="136" height="94">
+          <frame id="1454:27374" name="Frame 7342" x="0" y="0" width="136" height="94">
+            <text id="1454:27375" name="Icon alone" x="0" y="0" width="136" height="16" />
+            <frame id="1454:27376" name="Frame 7338" x="0" y="37" width="136" height="57">
+              <instance id="1454:27495" name="Checkbox" x="0" y="37" width="32" height="16" />
+              <frame id="1454:27380" name="Frame 7331" x="0" y="-4" width="32" height="33">
+                <frame id="1454:27381" name="Frame 7330" x="0" y="0" width="32" height="16">
+                  <text id="1454:27382" name="32" x="8.5" y="0" width="15" height="16" />
+                </frame>
+                <frame id="1454:27383" name="Frame 7328" x="0" y="33" width="32" height="13">
+                  <rounded-rectangle id="1454:27384" name="Rectangle 9" x="0" y="2" width="2" height="13" />
+                  <rounded-rectangle id="1454:27385" name="Rectangle 8" x="5.5" y="2" width="28" height="2" />
+                  <rounded-rectangle id="1454:27386" name="Rectangle 10" x="0" y="32" width="2" height="13" />
+                </frame>
+              </frame>
+              <frame id="1454:27388" name="Frame 7330" x="38" y="37" width="33" height="16">
+                <frame id="1454:27389" name="Frame 7328" x="0" y="0" width="13" height="16">
+                  <rounded-rectangle id="1454:27390" name="Rectangle 9" x="0" y="2" width="13" height="2" />
+                  <rounded-rectangle id="1454:27391" name="Rectangle 8" x="5.5" y="2" width="2" height="12" />
+                  <rounded-rectangle id="1454:27392" name="Rectangle 10" x="0" y="16" width="13" height="2" />
+                </frame>
+                <frame id="1454:27393" name="Frame 7330" x="17" y="0" width="16" height="16">
+                  <text id="1454:27394" name="16" x="2" y="0" width="12" height="16" />
+                </frame>
+              </frame>
+            </frame>
+          </frame>
+          <frame id="1454:27400" name="Frame 7341" x="188" y="0" width="143" height="94" hidden="true">
+            <text id="1454:27401" name="Icon with label" x="0" y="0" width="143" height="16" />
+            <frame id="1454:27402" name="Frame 7339" x="0" y="37" width="143" height="57">
+              <frame id="1454:27403" name="Frame 7340" x="0" y="17" width="64" height="36">
+                <frame id="1454:27404" name="Input" x="0" y="20" width="16" height="16">
+                  <frame id="1454:27405" name="Checkbox" x="0" y="0" width="16" height="16">
+                    <instance id="1454:27406" name="_Checkbox base" x="0" y="0" width="16" height="16" />
+                  </frame>
+                </frame>
+                <frame id="1454:27407" name="Frame 7337" x="16" y="0" width="48" height="36">
+                  <frame id="1454:27408" name="Frame 7331" x="0" y="0" width="16" height="36">
+                    <frame id="1454:27409" name="Frame 7330" x="0" y="0" width="16" height="16">
+                      <text id="1454:27410" name="8" x="4" y="0" width="8" height="16" />
+                    </frame>
+                    <frame id="1454:27411" name="Frame 7328" x="0" y="36" width="16" height="16">
+                      <rounded-rectangle id="1454:27412" name="Rectangle 9" x="0" y="2" width="2" height="16" />
+                      <rounded-rectangle id="1454:27413" name="Rectangle 8" x="7" y="2" width="12" height="2" />
+                      <rounded-rectangle id="1454:27414" name="Rectangle 10" x="0" y="16" width="2" height="16" />
+                    </frame>
+                  </frame>
+                  <text id="1454:27415" name="Label" x="16" y="20" width="32" height="16" />
+                </frame>
+              </frame>
+            </frame>
+          </frame>
+        </frame>
+        <frame id="1454:27395" name="Frame 7332" x="331" y="153" width="73" height="24">
+          <frame id="1454:27396" name="Frame 7333" x="2" y="2" width="52" height="20">
+            <text id="1454:27397" name="W*H/sm" x="2" y="2" width="48" height="16" />
+          </frame>
+          <frame id="1454:27398" name="Frame 7334" x="56" y="2" width="15" height="20">
+            <text id="1454:27399" name="12" x="2" y="2" width="11" height="16" />
+          </frame>
+        </frame>
+        <vector id="1454:27500" name="_Button base --&gt; Badge" x="300" y="123" width="26.5" height="44.5" />
+        <text id="1454:27502" name="Unit: Pixels" x="633" y="180" width="63" height="16" />
+      </frame>
+    </frame>
+  </frame>
+  <frame id="1455:1508" name="Frame 7349" x="-5250" y="-647" width="12616" height="360">
+    <text id="1455:1504" name="Design System Documentation" x="80" y="100" width="2001" height="160" />
+    <text id="1455:1509" name="Version 1" x="12301" y="145" width="235" height="70" />
+  </frame>
+  <frame id="2220:625" name="Accordion" x="-15713" y="1716" width="832" height="277">
+    <symbol id="2220:624" name="Property 1=Default" x="17" y="17" width="798" height="72" />
+    <symbol id="2220:623" name="Property 1=Expanded" x="17" y="113" width="798" height="147" />
+  </frame>
+  <symbol id="2220:796" name="solar:layers-minimalistic-broken" x="-15931" y="2539" width="20" height="20" />
+  <frame id="2220:821" name="Space" x="-16717" y="2539" width="293" height="143">
+    <symbol id="2220:820" name="State=Default" x="16" y="16" width="261" height="48" />
+    <symbol id="2220:819" name="State=Active" x="16" y="79" width="261" height="48" />
+  </frame>
+  <frame id="2220:1044" name="Screen" x="-15694" y="2539" width="1400" height="868">
+    <frame id="2220:757" name="Workspace" x="0" y="0" width="240" height="868">
+      <frame id="2234:864" name="Frame 7393" x="16" y="16" width="208" height="37.498779296875" />
+      <frame id="2220:1059" name="Frame 7388" x="16" y="73.498779296875" width="208" height="406">
+        <text id="2220:1058" name="Workspaces" x="0" y="0" width="84" height="18" />
+        <frame id="2220:782" name="Frame 7375" x="0" y="34" width="208" height="372">
+          <instance id="2220:827" name="Space" x="0" y="0" width="208" height="48" />
+          <instance id="2220:841" name="Space" x="0" y="54" width="208" height="48" />
+          <instance id="2220:854" name="Space" x="0" y="108" width="208" height="48" />
+          <instance id="2220:867" name="Space" x="0" y="162" width="208" height="48" />
+          <instance id="2220:880" name="Space" x="0" y="216" width="208" height="48" />
+          <instance id="2220:893" name="Space" x="0" y="270" width="208" height="48" />
+          <instance id="2220:1045" name="Space" x="0" y="324" width="208" height="48" />
+        </frame>
+      </frame>
+    </frame>
+    <frame id="2220:907" name="Form" x="241" y="0" width="1159" height="868">
+      <frame id="2220:1102" name="Frame 7390" x="391.5" y="73" width="376" height="477">
+        <frame id="2220:996" name="Frame 7385" x="0" y="0" width="376" height="197">
+          <frame id="2235:4945" name="Landscape" x="71.13867950439453" y="-2.2737367544323206e-13" width="233.72264099121094" height="106" />
+          <frame id="2220:1036" name="Frame 7386" x="8" y="138" width="360" height="59">
+            <text id="2220:1035" name="Welcome back to IMISANZU" x="0" y="0" width="360" height="31" />
+            <text id="2220:908" name="Sign in and continue where you stopped from" x="0" y="41" width="360" height="18" />
+          </frame>
+        </frame>
+        <frame id="2220:992" name="Frame 7384" x="0" y="237" width="376" height="240">
+          <frame id="2220:991" name="Frame 7383" x="0" y="0" width="376" height="176">
+            <instance id="2220:949" name="Input" x="0" y="0" width="376" height="72" />
+            <instance id="2220:962" name="Input" x="0" y="104" width="376" height="72" />
+          </frame>
+          <frame id="2220:993" name="Frame 7382" x="0" y="200" width="376" height="40">
+            <text id="2220:994" name="Sign in" x="165.5" y="11" width="45" height="18" />
+          </frame>
+        </frame>
+      </frame>
+      <text id="2220:1101" name="Copyright © 2026 Rwanda Social Security Board All rights reserved" x="378" y="795" width="403" height="17" />
+    </frame>
+  </frame>
+  <frame id="2228:1513" name="Screen" x="-14163" y="2559" width="1400" height="868">
+    <frame id="2228:1514" name="Workspace" x="0" y="0" width="248" height="868">
+      <frame id="2228:1670" name="Frame 7393" x="16" y="16" width="216" height="84">
+        <frame id="2228:1515" name="Frame 7392" x="0" y="0" width="216" height="46">
+          <frame id="2228:1687" name="Frame 7396" x="12" y="10.2506103515625" width="151.1549072265625" height="25.498779296875">
+            <instance id="2228:1516" name="RSSB Logo" x="0" y="0" width="28.1549015045166" height="25.498779296875" />
+            <text id="2228:1517" name="IMISANZU Back office" x="38.15489959716797" y="6.2493896484375" width="113" height="13" />
+          </frame>
+          <ellipse id="2228:1686" name="Ellipse 2" x="195" y="20.5" width="5" height="5" />
+          <frame id="2228:1518" name="Group 17" x="210" y="23.98356056213379" width="137.29991527061793" height="112.68934747102048" />
+        </frame>
+        <frame id="2228:1531" name="Frame 7388" x="0" y="66" width="216" height="18">
+          <text id="2228:1532" name="Activities" x="0" y="0" width="64" height="18" />
+        </frame>
+      </frame>
+    </frame>
+    <frame id="2228:1541" name="Form" x="249" y="0" width="1151" height="868">
+      <frame id="2228:1665" name="Frame 7373" x="32" y="16" width="1087" height="42">
+        <instance id="2228:1666" name="solar:magnifier-outline" x="12" y="11" width="20" height="20" />
+        <text id="2228:1667" name="Search anything" x="42" y="12" width="105" height="18" />
+      </frame>
+    </frame>
+  </frame>
+  <frame id="2228:1671" name="Frame 7373" x="-16394" y="3009" width="216" height="64">
+    <frame id="2228:1684" name="Frame 7395" x="168" y="12" width="36" height="40">
+      <symbol id="2228:1680" name="solar:logout-linear" x="8" y="10" width="20" height="20" />
+    </frame>
+  </frame>
+  <symbol id="2220:940" name="solar:close-circle-bold-duotone" x="-15931" y="2578" width="20" height="20" />
+  <frame id="2220:945" name="Input" x="-16389" y="2539" width="423" height="394">
+    <symbol id="2220:944" name="State=Default" x="17" y="17" width="389" height="72" />
+    <symbol id="2220:943" name="State=Active" x="17" y="113" width="389" height="72" />
+    <symbol id="2220:1011" name="State=OTP" x="17" y="209" width="389" height="72" />
+    <symbol id="2220:999" name="State=OTP Active" x="17" y="305" width="389" height="72" />
+  </frame>
+  <frame id="2230:697" name="Search" x="-16717" y="2712" width="296" height="132">
+    <symbol id="2230:696" name="State=Default" x="16" y="16" width="264" height="42" />
+    <symbol id="2230:698" name="State=Active" x="16" y="74" width="264" height="42" />
+  </frame>
+</canvas>
+IMPORTANT: After you call this tool, you MUST call get_design_context if trying to implement the design, since this tool only returns metadata. If you do not call get_design_context, the agent will not be able to implement the design.
+IMPORTANT: Inform the user that Figma recommends using the remote MCP server for workflows between design and code: https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/

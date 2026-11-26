@@ -1,0 +1,268 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import type { Metadata } from "next";
+import { CellText, Chip, DocTable } from "@/components/docs/DocTable";
+import { FoundationPage } from "@/components/docs/FoundationPage";
+import { IconGrid, type IconEntry } from "@/components/docs/IconGrid";
+import { SourceBlock } from "@/components/docs/SourceBlock";
+import { Code, P } from "@/components/docs/Typography";
+import { cssVar, rssb } from "@/lib/rssb";
+import { tokenExcerpt, tokenValue } from "@/lib/tokens";
+import { Icon, ICON_NAMES, type IconName } from "@/registry/ui/icon";
+
+export const metadata: Metadata = { title: "Icons" };
+
+/* Names, categories and search words come from the list the generator compiles (never the SVG files). */
+type IconList = { categories: Record<string, string>; statusNames: Record<string, string>; aliases: Record<string, string>; icons: IconEntry[] };
+const list = JSON.parse(readFileSync(path.join(process.cwd(), "scripts", "icon-list.json"), "utf8")) as IconList;
+const own = (o: Record<string, string>) => Object.entries(o).filter(([k]) => !k.startsWith("$"));
+const statusNames = own(list.statusNames);
+const aliases = own(list.aliases);
+const icons: IconEntry[] = list.icons
+  .map(({ name, category, keywords, figma }) => ({ name, category, keywords, ...(figma ? { figma } : {}) }))
+  .sort((a, b) => a.name.localeCompare(b.name));
+
+const SIZE_USE: Record<string, string> = {
+  "icon-16": "Beside caption-size text (14/20), in dense table cells, chips and badges. A sm Button draws its icons at 16.",
+  "icon-20": "The default. Beside body text (16/24), in inputs, menu items and list rows. A md or lg Button draws its icons at 20.",
+  "icon-24": "A standalone icon that is the action (close a dialog, a toolbar action), empty states and feature lists.",
+};
+const STROKE: Record<string, string> = { "icon-16": "1px", "icon-20": "1.25px", "icon-24": "1.5px" };
+
+const installCode = `import { Icon } from "@/components/ui/icon";
+
+export function PaymentReceived() {
+  return (
+    <p className="flex items-center gap-8 text-success">
+      <Icon name="status-success" />
+      Payment received
+    </p>
+  );
+}`;
+
+const sizeCode = `<Icon name="info-circle" size={16} />   {/* caption text, dense rows */}
+<Icon name="info-circle" />              {/* 20, the default: body text */}
+<Icon name="info-circle" size={24} />   {/* standalone action, empty state */}`;
+
+const colourCode = `{/* Takes the colour of its text: */}
+<p className="text-error">
+  <Icon name="status-error" /> Enter a date of birth in the past
+</p>
+
+{/* Set apart from its text with an icon token: */}
+<Icon name="chevron-down" className="text-icon-default" />`;
+
+const a11yCode = `{/* Decorative: the words say it all. Hidden from screen readers by default. */}
+<Button leadingIcon="add">Add dependant</Button>
+<span className="flex items-center gap-4">
+  <Icon name="calendar" size={16} /> Due 15 December
+</span>
+
+{/* Meaningful on its own: give it a label. */}
+<Icon name="status-success" aria-label="Paid" />
+
+{/* The icon is the whole control: label the control, not the icon. */}
+<Button iconOnly variant="ghost" aria-label="Close dialog">
+  <Icon name="close" />
+</Button>`;
+
+export default function IconsPage() {
+  const sizeTokens = rssb().spacing.tokens.filter((t) => /^icon-\d+$/.test(t.name));
+  return (
+    <FoundationPage
+      href="/foundations/icons"
+      title="Icons"
+      lead={`${ICON_NAMES.length} line icons drawn on a 24 grid with a 1.5 stroke, used through one Icon component by name. They take the colour of the text around them.`}
+      families={[
+        {
+          id: "set",
+          title: "The set",
+          description: (
+            <>
+              The RSSB icons are a curated subset of the free icons by{" "}
+              <a href="https://iconsax.io" className="prose-a">
+                Iconsax
+              </a>{" "}
+              in the linear style (the vuesax set), compiled into the RSSB <Code>Icon</Code> component. Every icon has a name from a typed list, so an
+              unknown name fails the type check and <Code>npm run lint:usage</Code>. Use only these icons: no other icon
+              library, no hand-drawn SVG and no text glyphs (✕, →) as icons.
+            </>
+          ),
+          content: (
+            <>
+              <P>
+                Install: copy <Code>docs/registry/ui/icon.tsx</Code> and the generated{" "}
+                <Code>docs/registry/ui/icon-data.ts</Code> into <Code>components/ui/</Code> unchanged. Both are part of the
+                product UI; the icons are not a separate download.
+              </P>
+              <SourceBlock path="/components/payment-received.tsx" code={installCode} />
+            </>
+          ),
+        },
+        {
+          id: "sizes",
+          title: "Sizes",
+          description: (
+            <>
+              Three sizes from the <Code>icon-16</Code>, <Code>icon-20</Code> and <Code>icon-24</Code> tokens, set with the{" "}
+              <Code>size</Code> prop (20 by default). Inside a Button, leave the size out: the button draws its icons at 16
+              (sm) or 20 (md, lg). The stroke scales with the icon.
+            </>
+          ),
+          content: (
+            <>
+              <DocTable
+                caption="Icon size tokens"
+                columns={[
+                  { label: "Token", width: "18%" },
+                  { label: "Value", width: "12%" },
+                  { label: "Stroke", width: "12%" },
+                  { label: "Usage", width: "46%" },
+                  { label: "Preview", width: "12%" },
+                ]}
+                rows={sizeTokens.map((t) => ({
+                  key: t.name,
+                  cells: [
+                    <Chip key="t">{t.name}</Chip>,
+                    <CellText key="v">
+                      <span className="font-mono">{tokenValue(cssVar(t.name))}</span>
+                    </CellText>,
+                    <CellText key="s">
+                      <span className="font-mono">{STROKE[t.name]}</span>
+                    </CellText>,
+                    <CellText key="u">{SIZE_USE[t.name]}</CellText>,
+                    <span key="p" className="flex text-primary">
+                      <Icon name="profile-2user" size={Number(t.name.slice(5)) as 16 | 20 | 24} />
+                    </span>,
+                  ],
+                }))}
+              />
+              <SourceBlock path="/components/sizes.tsx" code={sizeCode} />
+            </>
+          ),
+        },
+        {
+          id: "colour",
+          title: "Colour",
+          description: (
+            <>
+              An icon is drawn in <Code>currentColor</Code>: beside text it takes the text&apos;s colour, which is almost
+              always right (a <Code>status-error</Code> icon in an error message is <Code>text-error</Code>). To set an icon apart
+              from its text, put an icon token on it: <Code>icon-default</Code> for icons that support text (chevrons,
+              field icons) and <Code>icon-strong</Code> for an icon that is the action. Never a literal colour or a
+              primitive.
+            </>
+          ),
+          content: <SourceBlock path="/components/colour.tsx" code={colourCode} />,
+        },
+        {
+          id: "status",
+          title: "Status icons",
+          description: (
+            <>
+              One icon per status, named for its meaning. Use these names wherever an icon shows a status: messages,
+              badges, empty states, progress. Iconsax&apos;s own names read backwards (its <Code>danger</Code> is the
+              triangle and its <Code>warning</Code> the octagon), so they are kept only as aliases that still draw, and{" "}
+              <Code>npm run lint:usage</Code> flags them. Pair every status icon with a word: status is never an icon or a
+              colour alone.
+            </>
+          ),
+          content: (
+            <>
+              <DocTable
+                caption="Status icon names"
+                columns={[
+                  { label: "Name", width: "24%" },
+                  { label: "Means", width: "56%" },
+                  { label: "Icon", width: "20%" },
+                ]}
+                rows={statusNames.map(([name, means]) => ({
+                  key: name,
+                  cells: [
+                    <Chip key="n">{name}</Chip>,
+                    <CellText key="m">{means}</CellText>,
+                    <span key="i" className="flex text-primary">
+                      <Icon name={name as IconName} />
+                    </span>,
+                  ],
+                }))}
+              />
+              <DocTable
+                caption="Old names kept as aliases (flagged by lint:usage)"
+                columns={[
+                  { label: "Old name", width: "30%" },
+                  { label: "Write instead", width: "70%" },
+                ]}
+                rows={aliases.map(([alias, use]) => ({
+                  key: alias,
+                  cells: [<Chip key="a">{alias}</Chip>, <Chip key="u">{use}</Chip>],
+                }))}
+              />
+            </>
+          ),
+        },
+        {
+          id: "accessibility",
+          title: "Accessibility",
+          description: (
+            <>
+              Icons are decorative by default: the component sets <Code>aria-hidden</Code>, because the words next to them
+              carry the meaning. When an icon carries meaning on its own (a status with no word beside it), give it an{" "}
+              <Code>aria-label</Code>; it is then announced as an image. When the icon is the whole control, label the
+              control (an <Code>iconOnly</Code> Button with <Code>aria-label</Code>), not the icon. Never put meaning in an
+              icon alone where a word fits: pair a status icon with a word (&ldquo;Paid&rdquo;).
+            </>
+          ),
+          content: <SourceBlock path="/components/accessibility.tsx" code={a11yCode} />,
+        },
+        {
+          id: "adding-icons",
+          title: "Adding and finding icons",
+          content: (
+            <ul className="prose-ul">
+              <li>
+                Use only icons from this set. When the one you need is missing, use the closest icon whose meaning is right, or
+                none, and report the gap (AGENTS.md). The design system team adds icons to <Code>docs/scripts/icon-list.json</Code>{" "}
+                and compiles them with <Code>npm run icons</Code>, only from the Iconsax free linear style, so the set keeps one
+                stroke and one licence.
+              </li>
+              <li>
+                The icons ship inside the RSSB <Code>Icon</Code> component and are never handed out as SVG files: the licence
+                allows the component, not a downloadable pack. This page shows names and usage only.
+              </li>
+              <li>
+                The stroke is 1.5 on the 24 grid and scales with the icon (1.25px at 20, 1px at 16), so small icons, such as
+                the arrow in a small button, draw thinner and keep their proportions.
+              </li>
+              <li>
+                Names follow the vuesax layer names (<Code>setting-2</Code>, <Code>profile-2user</Code>, <Code>save-2</Code>);
+                the chevrons are <Code>chevron-up</Code>, <Code>-down</Code>, <Code>-left</Code> and <Code>-right</Code>. The
+                search below also matches the design set name: type Wallet or 2users.
+              </li>
+            </ul>
+          ),
+        },
+        {
+          id: "all-icons",
+          title: "All icons",
+          description: (
+            <>
+              Search by name, use or design set name. Copy usage copies the JSX for the icon; there is no SVG to copy or
+              download.
+            </>
+          ),
+          content: <IconGrid icons={icons} categories={list.categories} />,
+        },
+      ]}
+      usage={{
+        intro: (
+          <>
+            The size tokens, as written in <Code>app/tokens.css</Code>. Where a value equals a spacing step, the file
+            writes it as that step.
+          </>
+        ),
+        blocks: [{ path: "/app/tokens.css", lang: "css", code: tokenExcerpt(sizeTokens.map((t) => cssVar(t.name))) }],
+      }}
+    />
+  );
+}

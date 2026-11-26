@@ -1,0 +1,12 @@
+Button fixtures, computed styles (computed.mjs): 7 variants x 3 sizes x 8 cases, light + dark, rest / hover / active / focus-visible,
+21 properties per entry plus the icon box and icon colour.
+
+Round 3: before (T7e state) vs after-r3, 1080 existing entries (the six old variants)
+  identical in every property: 1036
+  differing only in svgColor: 26 (icon colour read mid-transition: run-to-run noise)
+  real differences: 18, all light destructive {sm,md,lg} {disabled, link-disabled} x {rest, hover, active}:
+    color          rgb(246,76,76) error-500   -> rgb(173,117,115) disabled-red
+    borderTopColor rgb(250,158,158) error-200 -> rgb(173,117,115) disabled-red
+    outlineColor   follows currentColor (not shown: disabled is not focusable)
+  dark: 0 differences
+new entries: 180 (destructive-confirm); its light disabled fill is disabled-red rgb(173,117,115) (round 2), dark disabled-red-dark.

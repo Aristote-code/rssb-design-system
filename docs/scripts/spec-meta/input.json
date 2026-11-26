@@ -1,0 +1,239 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/input.spec.json (scaffolded by npm run new:component). Only judgement lives here; props, values, defaults, tokens and sizes are read from registry/ui/input.tsx and tokens/tokens.json. Set status to \"approved\" when the component is reviewed. No variants (one field look). Sizes sm / md / lg are the size prop's values; their guidance is below, and build-specs reads their tokens (control-sm/md/lg-height, the Button heights) from the FieldBox classes in field.tsx.",
+  "name": "Input",
+  "title": "Input",
+  "status": "approved",
+  "summary": "A labelled single-line text field for a member ID, national ID, phone number, amount, email or password. Label, hint and error sit above the box.",
+  "group": "forms",
+  "page": "/components/input",
+  "keywords": [
+    "text field",
+    "text input",
+    "textbox",
+    "form field",
+    "password",
+    "phone number",
+    "amount",
+    "email"
+  ],
+  "element": "input",
+  "replacesElements": [
+    "input:not([type])",
+    "input[type=text]",
+    "input[type=email]",
+    "input[type=tel]",
+    "input[type=password]",
+    "input[type=url]",
+    "input[type=search]",
+    "input[type=number]"
+  ],
+  "importPath": "@/components/ui/input",
+  "dependencies": [
+    "@/lib/cn (docs/lib/cn.ts)",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)",
+    "RSSB Field: field.tsx (docs/registry/ui/), beside input.tsx",
+    "RSSB Icon: icon.tsx and icon-data.ts (docs/registry/ui/), beside input.tsx"
+  ],
+  "variants": {},
+  "sizes": {
+    "sm": {
+      "use": "36 tall (control-sm-height), caption-regular value, 16 icon. Dense desktop tables and toolbars used with a pointer, beside sm Buttons; never on touch screens (14px text makes iOS zoom in)."
+    },
+    "md": {
+      "use": "40 tall (control-md-height), content-regular value, 20 icon. The default: forms, pages and dialogs, beside md Buttons."
+    },
+    "lg": {
+      "use": "48 tall (control-lg-height), content-regular value, 20 icon. Mobile product forms, beside lg Buttons."
+    }
+  },
+  "states": {
+    "default": {
+      "trigger": "At rest, empty or filled.",
+      "behaviour": "bg-surface fill, 1px border-strong edge, value text-primary, placeholder text-muted."
+    },
+    "hover": {
+      "trigger": "Pointer over the box (enabled, editable, no error).",
+      "behaviour": "Edge turns border-primary; nothing else changes. No prop: CSS :hover."
+    },
+    "focus": {
+      "trigger": "The input has focus, from the keyboard or a click (text fields show it on click too).",
+      "behaviour": "Edge border-primary plus the focus-ring outline (2px border-focus, 2px away). With an error the edge stays border-error. Focus on the Show / Hide action rings only the action."
+    },
+    "error": {
+      "trigger": "error prop (or invalid, or an error on the Fieldset around it).",
+      "behaviour": "border-error edge at rest, on hover and on focus; aria-invalid; the message with the status-error icon and a hidden \"Error:\" sits under the hint, read first in aria-describedby. The value is kept."
+    },
+    "disabled": {
+      "trigger": "disabled prop, or a disabled Fieldset.",
+      "behaviour": "bg-subtle fill, border-strong-disabled edge, value and affixes text-neutral-disabled (3:1 at least), not-allowed pointer; not focusable, not submitted. The label stays text-secondary."
+    },
+    "read-only": {
+      "trigger": "readOnly prop.",
+      "behaviour": "No fill (shows the surface behind it), border-default edge, value text-primary, no \"(required)\" or \"(optional)\" (it is not an answer), no hover change; focusable with the focus ring, not editable, submitted."
+    }
+  },
+  "slots": {
+    "label": "The question, a noun phrase in sentence case (Member ID). Always visible above the box; followed by \"(required)\" or \"(optional)\". Carries the unit of an affix (Contribution amount in RWF).",
+    "hint": "One sentence between the label and the error: the format or where to find the answer (8 digits, on your RSSB membership card).",
+    "error": "What went wrong and how to fix it, between the hint and the box (Enter your member ID as it appears on your card: 8 digits).",
+    "leadingIcon": "An RSSB icon name drawn at the start of the box (16 at sm, 20 at md and lg), icon-default. Decorative.",
+    "leadingText": "Fixed text before the value, text-muted, never wraps. Hidden from screen readers: the label says it. Never a fixed country code.",
+    "trailingText": "Fixed text after the value (RWF, %), text-muted, never wraps. Hidden from screen readers: the label says it."
+  },
+  "inheritedProps": {
+    "id": {
+      "description": "The input's id; the label points at it. Generated when left out."
+    },
+    "name": {
+      "description": "Field name in the submitted form data."
+    },
+    "value": {
+      "description": "Controlled value. Pair with onChange."
+    },
+    "defaultValue": {
+      "description": "Starting value of an uncontrolled input."
+    },
+    "onChange": {
+      "description": "Runs on every change. Once a field shows an error, validate here and clear the error as soon as the value is valid."
+    },
+    "onBlur": {
+      "description": "Runs when focus leaves. Check the format of a value here; never flag an empty required field on blur, only on submit."
+    },
+    "autoComplete": {
+      "description": "What the browser may fill: tel for phone numbers, email, given-name, family-name, current-password, new-password, one-time-code. Required by WCAG 1.3.5 for personal data."
+    },
+    "inputMode": {
+      "description": "The on-screen keyboard: numeric for member IDs, national IDs and amounts (with type text), tel for phone numbers, email for email."
+    },
+    "placeholder": {
+      "description": "An example only (e.g. 0788 123 456), never the label or an instruction. Prefer the hint: a placeholder disappears on typing."
+    },
+    "maxLength": {
+      "description": "Hard limit on characters. For known-length values; say the length in the hint."
+    },
+    "pattern": {
+      "description": "Native pattern. Forms use noValidate and show RSSB errors, so it only feeds your own validation."
+    },
+    "spellCheck": {
+      "description": "Off by default for password and email; set it false for IDs and names."
+    },
+    "autoCapitalize": {
+      "description": "Off by default for password and email; set off for IDs and email-like values."
+    },
+    "aria-describedby": {
+      "description": "Extra ids to describe the input. Added after the field's own error and hint ids."
+    },
+    "className": {
+      "description": "Layout only, on the field (label, hint, error and box): margin, grid placement, width for a known-length value. Never colour, height, padding, radius or font."
+    },
+    "style": {
+      "description": "Inline styles on the field. Do not restyle the field: colours, height, padding and radius come from the size and state."
+    },
+    "ref": {
+      "type": "Ref<HTMLInputElement>",
+      "description": "Forwarded to the native input element."
+    }
+  },
+  "accessibility": [
+    "Every Input has a visible label above the box; never a placeholder or a floating label in its place.",
+    "Mark both: required shows \"(required)\" (hidden from screen readers, since required and aria-required already say it); every other editable field shows \"(optional)\", read as part of the label. Read-only fields and inputs inside a Fieldset show neither. Words come from the translation files through FieldTextProvider.",
+    "Hint and error sit above the box (label, hint, error, box) and are linked with aria-describedby, error first, then hint.",
+    "An error sets aria-invalid and border-error, and its message starts with a visually hidden \"Error:\" (translated) and the decorative status-error icon; colour is never the only cue.",
+    "Field messages are not live regions: on submit the form moves focus to the error summary (forms with more than three fields) or the first invalid field, which reads its error.",
+    "leadingText and trailingText are hidden from screen readers: the label says the unit (Contribution amount in RWF).",
+    "type password adds a Show / Hide button inside the box: visible words, accessible name Show password / Hide password, no aria-pressed; a polite status says \"Your password is shown\" or \"hidden\"; spell check and capitalisation are off.",
+    "The Show / Hide button is a real button: Tab reaches it after the input; a pointer press keeps focus and the caret in the input.",
+    "Disabled inputs are not focusable and are not submitted; read-only inputs are focusable and submitted. Prefer neither: a disabled field cannot explain itself.",
+    "Use autoComplete for personal data (WCAG 1.3.5) and inputMode numeric for IDs and amounts; never type number.",
+    "Labels, hints and errors come from the translation files (Kinyarwanda, English, French) and wrap; never fix the width of text."
+  ],
+  "related": [
+    {
+      "id": "field",
+      "relation": "Input is built on the Field parts; group several inputs under one question (date of birth, address) with Fieldset."
+    },
+    {
+      "id": "button",
+      "relation": "Size parity: an md input sits next to an md button (both 40), sm next to sm, lg next to lg."
+    },
+    {
+      "id": "search-field",
+      "relation": "For search: a magnifier, a clear action and a <search> landmark. Not an Input with a search icon."
+    },
+    {
+      "id": "textarea",
+      "relation": "For answers longer than one line."
+    },
+    {
+      "id": "select",
+      "relation": "For choosing one of 8 or more known options."
+    },
+    {
+      "id": "otp-input",
+      "relation": "For a one-time verification code."
+    }
+  ],
+  "propAliases": {
+    "helperText": "hint",
+    "helper": "hint",
+    "description": "hint",
+    "caption": "hint",
+    "supportingText": "hint",
+    "errorMessage": "error",
+    "errorText": "error",
+    "validationMessage": "error",
+    "isRequired": "required",
+    "isDisabled": "disabled",
+    "isReadOnly": "readOnly",
+    "isInvalid": "invalid",
+    "status": "error (the message) or invalid",
+    "validationState": "error (the message) or invalid",
+    "optional": "leave required off: the label then says (optional)",
+    "showOptional": "leave required off: the label then says (optional)",
+    "labelText": "label",
+    "hideLabel": "nothing: an Input label is always visible. SearchField has a hidden label",
+    "floatingLabel": "nothing: the label sits above the box",
+    "prefix": "leadingText",
+    "suffix": "trailingText",
+    "addonBefore": "leadingText",
+    "addonAfter": "trailingText",
+    "startAdornment": "leadingText or leadingIcon",
+    "endAdornment": "trailingText",
+    "icon": "leadingIcon=\"<icon name>\"",
+    "startIcon": "leadingIcon=\"<icon name>\"",
+    "leftIcon": "leadingIcon=\"<icon name>\"",
+    "trailingIcon": "nothing: the end of the box is for trailingText and the built-in password action",
+    "rightIcon": "nothing: the end of the box is for trailingText and the built-in password action",
+    "trailingAction": "nothing: only type password has a built-in action (Show / Hide); a clear action belongs to SearchField",
+    "showPasswordToggle": "type password (the Show / Hide action is built in)",
+    "revealable": "type password (the Show / Hide action is built in)",
+    "variant": "nothing: there is one field look",
+    "fullWidth": "nothing: the field fills its container by default",
+    "width": "className with a layout width class",
+    "onValueChange": "onChange",
+    "loading": "nothing: show an async check's result as the hint or the error",
+    "valid": "nothing: a correct value needs no decoration",
+    "success": "nothing: a correct value needs no decoration"
+  },
+  "valueAliases": {
+    "size": {
+      "xs": "sm",
+      "small": "sm",
+      "medium": "md",
+      "default": "md",
+      "large": "lg",
+      "xl": "lg"
+    },
+    "type": {
+      "number": "text with inputMode=\"numeric\" (never number: it drops leading zeros and changes on scroll)",
+      "phone": "tel",
+      "mobile": "tel",
+      "search": "SearchField",
+      "date": "nothing yet: report the gap (a date input is not in the system)",
+      "checkbox": "Checkbox",
+      "radio": "Radio",
+      "file": "nothing yet: report the gap",
+      "hidden": "a native input type hidden, not Input"
+    }
+  }
+}

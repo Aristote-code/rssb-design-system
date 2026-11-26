@@ -1,0 +1,462 @@
+<canvas id="20:6" name="~ ICONS" x="0" y="0" width="0" height="0">
+  <frame id="946:3641" name="Icons" x="-801" y="-798" width="1600" height="1867">
+    <instance id="946:3642" name="Title Header/Design System" x="82" y="80" width="1436" height="134" />
+    <frame id="946:3643" name="Body" x="82" y="291" width="1436" height="1297">
+      <frame id="946:3644" name="Main Colors" x="0" y="0" width="1436" height="1395">
+        <frame id="946:3645" name="Group 5" x="96" y="64" width="287" height="176">
+          <frame id="946:3646" name="Frame 2" x="96" y="64" width="116" height="50">
+            <text id="946:3647" name="Tittle" x="0" y="0" width="100" height="50" />
+            <line id="946:3648" name="Line 1" x="116" y="14.5" width="9.17938905331539e-7" height="21" />
+          </frame>
+          <frame id="946:3649" name="Wallet Add" x="96" y="147" width="64" height="93">
+            <symbol id="946:3650" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+            <symbol id="946:3661" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+          </frame>
+          <frame id="946:3669" name="Wallet" x="171" y="144" width="64" height="96">
+            <symbol id="946:3670" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+            <symbol id="946:3678" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+          </frame>
+          <frame id="946:3687" name="Receipt" x="245" y="144" width="64" height="93">
+            <symbol id="946:3688" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+            <symbol id="946:3697" name="Property 1=cc" x="20" y="20" width="24" height="24" />
+          </frame>
+          <frame id="946:3704" name="Percentage" x="319" y="144" width="64" height="93">
+            <symbol id="946:3705" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+            <symbol id="946:3712" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+          </frame>
+        </frame>
+        <frame id="946:3721" name="Group 4" x="447" y="64" width="360" height="173">
+          <frame id="946:3722" name="Frame 4" x="447" y="64" width="83" height="50">
+            <text id="946:3723" name="Tittle" x="0" y="0" width="67" height="50" />
+            <line id="946:3724" name="Line 1" x="83" y="14.5" width="9.179389337532484e-7" height="21" />
+          </frame>
+          <frame id="946:3725" name="Profile" x="447" y="144" width="64" height="93">
+            <symbol id="946:3726" name="Property 1=linear" x="20" y="20" width="24" height="24" />
+            <symbol id="946:3728" name="Property 1=bulk" x="20" y="49" width="24" height="24" />
+          </frame>
+          <frame id="946:3730" name="2users" x="521" y="144" width="64" height="93">
+            <symbol id="946:3731" name="Property 1=linear" x="20" y="20" width="24" height="24" />
+            <symbol id="946:3733" name="Property 1=bulk" x="20" y="49" width="24" height="24" />
+          </frame>
+          <frame id="946:3735" name="User_Edit" x="595" y="144" width="64" height="93">
+            <symbol id="946:3736" name="Property 1=linear" x="20" y="20" width="24" height="24" />
+            <symbol id="946:3738" name="Property 1=bulk" x="20" y="49" width="24" height="24" />
+          </frame>
+          <frame id="946:3740" name="People" x="669" y="144" width="64" height="93">
+            <symbol id="946:3741" name="Property 1=linear" x="20" y="20" width="24" height="24" />
+            <symbol id="946:3743" name="Property 1=bulk" x="20" y="49" width="24" height="24" />
+          </frame>
+          <frame id="946:3745" name="User" x="743" y="144" width="64" height="93">
+            <symbol id="946:3746" name="Property 1=linear" x="20" y="20" width="24" height="24" />
+            <symbol id="946:3748" name="Property 1=bulk" x="20" y="49" width="24" height="24" />
+          </frame>
+        </frame>
+        <frame id="946:3750" name="Group 6" x="96" y="301" width="1248" height="300">
+          <frame id="946:3751" name="Frame 3" x="96" y="301" width="146" height="50">
+            <text id="946:3752" name="Tittle" x="0" y="0" width="130" height="50" />
+            <line id="946:3753" name="Line 1" x="146" y="14.5" width="9.17938905331539e-7" height="21" />
+          </frame>
+          <frame id="946:3754" name="Info_Circle" x="96" y="381" width="64" height="93">
+            <symbol id="946:3755" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+            <symbol id="946:3762" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+          </frame>
+          <frame id="946:3769" name="Danger" x="170" y="381" width="64" height="93">
+            <symbol id="946:3770" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+            <symbol id="946:3777" name="Property 1=Linear" x="20" y="49" width="24" height="24" />
+          </frame>
+          <frame id="946:3784" name="Cake" x="244" y="381" width="64" height="93">
+            <symbol id="946:3785" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+            <symbol id="946:3795" name="Property 1=Linear" x="20" y="49" width="24" height="24" />
+          </frame>
+          <frame id="946:3806" name="Search_Filter" x="318" y="381" width="64" height="93">
+            <symbol id="946:3807" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+            <symbol id="946:3813" name="Property 1=Linear" x="20" y="49" width="24" height="24" />
+          </frame>
+          <frame id="946:3819" name="Home" x="392" y="381" width="64" height="93">
+            <symbol id="946:3820" name="Property 1=Bulk" x="20" y="20" width="24" height="24" />
+            <symbol id="946:3826" name="Property 1=Linear" x="20" y="49" width="24" height="24" />
+          </frame>
+          <frame id="946:3832" name="Tag_Cross" x="466" y="381" width="64" height="93">
+            <symbol id="946:3833" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+            <symbol id="946:3839" name="Property 1=Linear" x="20" y="49" width="24" height="24" />
+          </frame>
+          <frame id="946:3846" name="Menu" x="540" y="381" width="64" height="93">
+            <symbol id="946:3847" name="Property 1=Bulk" x="20" y="20" width="24" height="24" />
+            <symbol id="946:3855" name="Property 1=Linear" x="20" y="49" width="24" height="24" />
+          </frame>
+          <frame id="946:3862" name="Add" x="614" y="381" width="64" height="93">
+            <symbol id="946:3863" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+            <symbol id="946:3869" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+          </frame>
+          <frame id="946:3876" name="Tick" x="688" y="381" width="64" height="93">
+            <symbol id="946:3877" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+            <symbol id="946:3883" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+          </frame>
+          <frame id="946:3889" name="Minus" x="762" y="381" width="64" height="93">
+            <symbol id="946:3890" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+            <symbol id="946:3896" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+          </frame>
+          <frame id="946:3902" name="Close" x="836" y="381" width="64" height="93">
+            <symbol id="946:3903" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+            <symbol id="946:3909" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+          </frame>
+          <frame id="946:3916" name="More" x="910" y="381" width="64" height="93">
+            <symbol id="946:3917" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+            <symbol id="946:3925" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+          </frame>
+          <frame id="946:3933" name="Home" x="984" y="381" width="64" height="93">
+            <symbol id="946:3934" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+            <symbol id="946:3940" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+          </frame>
+          <frame id="946:3946" name="Flag" x="1058" y="381" width="64" height="93">
+            <symbol id="946:3947" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+            <symbol id="946:3954" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+          </frame>
+          <frame id="946:3960" name="Delete" x="1132" y="381" width="64" height="93">
+            <symbol id="946:3961" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+            <symbol id="946:3969" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+          </frame>
+          <frame id="946:3978" name="Star" x="1206" y="381" width="64" height="93">
+            <symbol id="946:3979" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+            <symbol id="946:3984" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+          </frame>
+          <frame id="946:3990" name="Folder" x="1280" y="381" width="64" height="93">
+            <symbol id="946:3991" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+            <symbol id="946:3997" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+          </frame>
+          <frame id="946:4002" name="Medal" x="96" y="479" width="64" height="122">
+            <symbol id="946:4003" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+            <symbol id="946:4009" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+            <symbol id="946:4015" name="Property 1=Color/Accent" x="20" y="78" width="24" height="24" />
+          </frame>
+          <frame id="946:4021" name="Heart" x="170" y="479" width="64" height="93">
+            <symbol id="946:4022" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+            <symbol id="946:4027" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+          </frame>
+          <frame id="946:4033" name="Like" x="244" y="479" width="64" height="93">
+            <symbol id="946:4034" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+            <symbol id="946:4040" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+          </frame>
+          <frame id="946:4046" name="Dislike" x="318" y="479" width="64" height="93">
+            <symbol id="946:4047" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+            <symbol id="946:4053" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+          </frame>
+          <frame id="946:4059" name="Medal_Star" x="392" y="479" width="64" height="93">
+            <symbol id="946:4060" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+            <symbol id="946:4067" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+          </frame>
+          <frame id="946:4074" name="Timer" x="466" y="479" width="64" height="93">
+            <symbol id="946:4075" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+            <symbol id="946:4082" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+          </frame>
+          <frame id="946:4087" name="Calendar" x="540" y="479" width="64" height="93">
+            <symbol id="946:4088" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+            <symbol id="946:4106" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+          </frame>
+          <frame id="946:4120" name="Calendar_Tick" x="614" y="479" width="64" height="93">
+            <symbol id="946:4121" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+            <symbol id="946:4131" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+          </frame>
+          <frame id="946:4145" name="Document" x="688" y="479" width="64" height="93">
+            <symbol id="946:4146" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+            <symbol id="946:4152" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+          </frame>
+          <frame id="946:4158" name="Document_Text" x="762" y="479" width="64" height="93">
+            <symbol id="946:4159" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+            <symbol id="946:4167" name="Property 1=Linear" x="20" y="49" width="24" height="24" />
+          </frame>
+          <frame id="946:4175" name="Category" x="836" y="479" width="64" height="93">
+            <symbol id="946:4176" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+            <symbol id="946:4184" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+          </frame>
+          <frame id="946:4192" name="Notification" x="910" y="479" width="64" height="93">
+            <symbol id="946:4193" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+            <symbol id="946:4200" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+          </frame>
+          <frame id="946:4207" name="Save/Bookmark" x="984" y="479" width="64" height="93">
+            <symbol id="946:4208" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+            <symbol id="946:4214" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+          </frame>
+          <frame id="946:4221" name="Settings" x="1058" y="479" width="64" height="93">
+            <symbol id="946:4222" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+            <symbol id="946:4228" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+          </frame>
+          <frame id="946:4234" name="Edit" x="1132" y="479" width="64" height="93">
+            <symbol id="946:4235" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+            <symbol id="946:4242" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+          </frame>
+          <frame id="946:4249" name="Copy" x="1206" y="479" width="64" height="93">
+            <symbol id="946:4250" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+            <symbol id="946:4257" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+          </frame>
+          <frame id="946:4266" name="Paste" x="1280" y="479" width="64" height="93">
+            <symbol id="946:4267" name="Property 1=Bulk" x="20" y="20" width="24" height="24" />
+            <symbol id="946:4273" name="Property 1=Linear" x="20" y="49" width="24" height="24" />
+          </frame>
+        </frame>
+        <frame id="946:4279" name="Group 7" x="96" y="665" width="952" height="202">
+          <frame id="946:4280" name="Frame 7" x="102" y="665" width="119" height="50">
+            <text id="946:4281" name="Tittle" x="0" y="0" width="103" height="50" />
+            <line id="946:4282" name="Line 1" x="119" y="14.5" width="9.17938905331539e-7" height="21" />
+          </frame>
+          <frame id="946:4283" name="Arrange02" x="96" y="745" width="64" height="93">
+            <symbol id="946:4284" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+            <symbol id="946:4286" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+          </frame>
+          <frame id="946:4288" name="Arrange" x="170" y="745" width="64" height="93">
+            <symbol id="946:4289" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+            <symbol id="946:4291" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+          </frame>
+          <frame id="946:4293" name="Reload" x="244" y="745" width="64" height="93">
+            <symbol id="946:4294" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+            <symbol id="946:4296" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+          </frame>
+          <frame id="946:4298" name="Refresh_Right" x="318" y="745" width="64" height="93">
+            <symbol id="946:4299" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+            <symbol id="946:4301" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+          </frame>
+          <frame id="946:4303" name="Download" x="392" y="745" width="64" height="93">
+            <symbol id="946:4304" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+            <symbol id="946:4306" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+          </frame>
+          <frame id="946:4308" name="Arrow_Square_Up" x="466" y="745" width="64" height="122">
+            <symbol id="946:4309" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+            <symbol id="946:4311" name="Property 1=Linear/NoSquare" x="20" y="78" width="24" height="24" />
+            <symbol id="946:4313" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+          </frame>
+          <frame id="946:4315" name="Arrow_Square_Down" x="540" y="745" width="64" height="122">
+            <symbol id="946:4316" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+            <symbol id="946:4318" name="Property 1=Linear/NoSquare" x="20" y="78" width="24" height="24" />
+            <symbol id="946:4320" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+          </frame>
+          <frame id="946:4322" name="Arrow_Square_Left" x="614" y="745" width="64" height="93">
+            <symbol id="946:4323" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+            <symbol id="946:4325" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+          </frame>
+          <frame id="946:4327" name="Arrow_Square_Right" x="688" y="745" width="64" height="93">
+            <symbol id="946:4328" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+            <symbol id="946:4330" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+          </frame>
+          <frame id="946:4332" name="arrow_right" x="762" y="745" width="64" height="93">
+            <symbol id="946:4333" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+            <symbol id="946:4335" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+          </frame>
+          <frame id="946:4337" name="arrow_Left" x="836" y="745" width="64" height="93">
+            <symbol id="946:4338" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+            <symbol id="946:4340" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+          </frame>
+          <frame id="946:4342" name="arrow_up" x="910" y="745" width="64" height="93">
+            <symbol id="946:4343" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+            <symbol id="946:4345" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+          </frame>
+          <frame id="946:4347" name="Arrow_Down" x="984" y="745" width="64" height="93">
+            <symbol id="946:4348" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+            <symbol id="946:4350" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+          </frame>
+        </frame>
+        <frame id="946:4352" name="Group 2" x="96" y="931" width="360" height="173">
+          <frame id="946:4353" name="Frame 8" x="96" y="931" width="172" height="50">
+            <text id="946:4354" name="Tittle" x="0" y="0" width="156" height="50" />
+            <line id="946:4355" name="Line 1" x="172" y="14.5" width="9.17938905331539e-7" height="21" />
+          </frame>
+          <frame id="946:4356" name="Send" x="96" y="1011" width="64" height="93">
+            <symbol id="946:4357" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+            <symbol id="946:4366" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+          </frame>
+          <frame id="946:4374" name="Message" x="170" y="1011" width="64" height="93">
+            <symbol id="946:4375" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+            <symbol id="946:4381" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+          </frame>
+          <frame id="946:4387" name="Mail" x="244" y="1011" width="64" height="93">
+            <symbol id="946:4388" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+            <symbol id="946:4394" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+          </frame>
+          <frame id="1135:15290" name="Phone" x="392" y="1010" width="64" height="93">
+            <symbol id="1135:15351" name="Property 1=linear" x="20" y="50" width="24" height="24" />
+            <symbol id="1135:15343" name="Property 1=bulk" x="20" y="21" width="24" height="24" />
+          </frame>
+          <frame id="946:4401" name="Mail_Notification" x="318" y="1011" width="64" height="93">
+            <symbol id="946:4402" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+            <symbol id="946:4409" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+          </frame>
+        </frame>
+        <frame id="946:4418" name="Group 3" x="632" y="949" width="286" height="173">
+          <frame id="946:4419" name="Frame 6" x="632" y="949" width="142" height="50">
+            <text id="946:4420" name="Tittle" x="0" y="0" width="126" height="50" />
+            <line id="946:4421" name="Line 1" x="142" y="14.5" width="9.179389337532484e-7" height="21" />
+          </frame>
+          <frame id="946:4422" name="Globe" x="632" y="1029" width="64" height="93">
+            <symbol id="946:4423" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+            <symbol id="946:4425" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+          </frame>
+          <frame id="946:4427" name="Location_Slash" x="706" y="1029" width="64" height="93">
+            <symbol id="946:4428" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+            <symbol id="946:4430" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+          </frame>
+          <frame id="946:4432" name="Location" x="780" y="1029" width="64" height="93">
+            <symbol id="946:4433" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+            <symbol id="946:4435" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+          </frame>
+          <frame id="946:4437" name="Map" x="854" y="1029" width="64" height="93">
+            <symbol id="946:4438" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+            <symbol id="946:4440" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+          </frame>
+        </frame>
+        <frame id="946:4442" name="Group 1" x="982" y="949" width="438" height="198">
+          <frame id="946:4443" name="Frame 5" x="982" y="949" width="139" height="50">
+            <text id="946:4444" name="Tittle" x="0" y="0" width="123" height="50" />
+            <line id="946:4445" name="Line 1" x="139" y="14.5" width="9.17938905331539e-7" height="21" />
+          </frame>
+          <frame id="946:4446" name="Lock" x="982" y="1029" width="64" height="118">
+            <symbol id="946:4447" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+            <symbol id="946:4449" name="Property 1=linear" x="20" y="74" width="24" height="24" />
+          </frame>
+          <frame id="946:4451" name="Eye" x="1056" y="1029" width="64" height="118">
+            <symbol id="946:4452" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+            <symbol id="946:4454" name="Property 1=linear" x="20" y="74" width="24" height="24" />
+          </frame>
+          <frame id="946:4456" name="Eye_Slash" x="1130" y="1029" width="64" height="118">
+            <symbol id="946:4457" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+            <symbol id="946:4459" name="Property 1=linear" x="20" y="74" width="24" height="24" />
+          </frame>
+          <frame id="946:4461" name="Security/Safe" x="1204" y="1029" width="64" height="118">
+            <symbol id="946:4462" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+            <symbol id="946:4464" name="Property 1=linear" x="20" y="74" width="24" height="24" />
+          </frame>
+          <frame id="946:4466" name="Password" x="1278" y="1029" width="64" height="118">
+            <symbol id="946:4467" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+            <symbol id="946:4469" name="Property 1=linear" x="20" y="74" width="24" height="24" />
+          </frame>
+          <frame id="946:4471" name="Key" x="1356" y="1029" width="64" height="118">
+            <symbol id="946:4472" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+            <symbol id="946:4474" name="Property 1=linear" x="20" y="74" width="24" height="24" />
+          </frame>
+        </frame>
+        <frame id="1864:14548" name="Play circle" x="96" y="1184" width="64" height="108">
+          <symbol id="1864:14547" name="Property 1=Bulk" x="20" y="20" width="24" height="24" />
+          <symbol id="1864:14549" name="Property 1=Linear" x="20" y="64" width="24" height="24" />
+        </frame>
+        <frame id="2249:8083" name="search icon" x="1055" y="744" width="64" height="108">
+          <symbol id="2249:8082" name="Property 1=Default" x="20" y="20" width="24" height="24" />
+          <symbol id="2249:8084" name="Property 1=Variant2" x="20" y="64" width="24" height="24" />
+        </frame>
+      </frame>
+    </frame>
+  </frame>
+  <frame id="991:723" name="Frame 7244" x="-2574" y="-798" width="1595" height="1798">
+    <frame id="991:724" name="Frame 7244" x="40" y="40" width="1457" height="294">
+      <frame id="991:725" name="Group 10" x="73" y="48" width="1311" height="198">
+        <text id="991:726" name="Documentation" x="73" y="48" width="1311" height="70" />
+        <text id="991:727" name="This is the button component, and it is my favorite thing to do , it has layers and beautiful This is the button component has layers and beautiful This is the button component, and it is my favorite thing to do , it has layers and beautiful rite thing to do , it has layers and beautiful" x="73" y="150" width="1311" height="96" />
+      </frame>
+    </frame>
+    <frame id="991:728" name="Frame 7246" x="40" y="358" width="1515" height="347">
+      <frame id="991:729" name="Frame 11" x="32" y="59" width="520" height="184">
+        <frame id="991:730" name="Frame 7248" x="0" y="0" width="520" height="56">
+          <text id="991:731" name="Typography Styles. L" x="0" y="0" width="67" height="56" />
+          <instance id="991:732" name="Badge" x="87" y="44" width="149" height="32" />
+        </frame>
+        <text id="991:733" name="Text input fields allow users to enter text and can be used to collect user feedback or enter information in data entry forms." x="0" y="88" width="520" height="96" />
+      </frame>
+      <frame id="991:734" name="Frame 7247" x="761" y="59" width="722" height="229">
+        <frame id="991:996" name="Wallet Add" x="329" y="68" width="64" height="93">
+          <symbol id="991:997" name="Property 1=linear" x="20" y="49" width="24" height="24" />
+          <symbol id="991:1008" name="Property 1=bulk" x="20" y="20" width="24" height="24" />
+        </frame>
+        <frame id="1402:2272" name="Group 5" x="205" y="125" width="33" height="12">
+          <text id="1402:2273" name="Stroke" x="205" y="125" width="33" height="12" />
+        </frame>
+        <vector id="1402:2276" name="Component 3/Default --&gt; Group 6" x="248" y="130" width="104.5" height="3" />
+        <frame id="1402:2280" name="Group 5" x="214" y="22" width="106" height="12">
+          <text id="1402:2281" name="Fill/background color" x="214" y="22" width="106" height="12" />
+        </frame>
+        <vector id="1402:2282" name="Content --&gt; Group 5" x="327" y="28" width="31" height="73.5" />
+      </frame>
+    </frame>
+    <frame id="991:736" name="Frame 7247" x="40" y="729" width="1515" height="323">
+      <frame id="991:737" name="Frame 11" x="32" y="59" width="520" height="184">
+        <frame id="991:738" name="Frame 7248" x="0" y="0" width="520" height="56">
+          <text id="991:739" name="Typography Styles. L" x="0" y="0" width="164" height="56" />
+        </frame>
+        <text id="991:740" name="Text input fields allow users to enter text and can be used to collect user feedback or enter information in data entry forms." x="0" y="88" width="520" height="96" />
+      </frame>
+      <frame id="1396:1725" name="Frame 7248" x="761" y="59" width="722" height="205">
+        <frame id="1402:1877" name="Frame 7258" x="212" y="111" width="367" height="24">
+          <instance id="1402:1878" name="Wallet" x="0" y="0" width="24" height="24" />
+          <instance id="1402:1879" name="Profile" x="49" y="0" width="24" height="24" />
+          <instance id="1402:1880" name="Info_Circle" x="98" y="0" width="24" height="24" />
+          <instance id="1402:1881" name="Cake" x="147" y="0" width="24" height="24" />
+          <instance id="1402:1882" name="Medal_Star" x="196" y="0" width="24" height="24" />
+          <instance id="1402:1883" name="Message" x="245" y="0" width="24" height="24" />
+          <instance id="1402:1884" name="Map" x="294" y="0" width="24" height="24" />
+          <instance id="1402:1885" name="Folder" x="343" y="0" width="24" height="24" />
+        </frame>
+        <frame id="1402:1702" name="Frame 7255" x="212" y="42" width="367" height="24">
+          <instance id="1396:1847" name="Wallet" x="0" y="0" width="24" height="24" />
+          <instance id="1396:1891" name="Profile" x="49" y="0" width="24" height="24" />
+          <instance id="1402:1746" name="Info_Circle" x="98" y="0" width="24" height="24" />
+          <instance id="1402:1754" name="Cake" x="147" y="0" width="24" height="24" />
+          <instance id="1402:1765" name="Medal_Star" x="196" y="0" width="24" height="24" />
+          <instance id="1402:1789" name="Message" x="245" y="0" width="24" height="24" />
+          <instance id="1402:1796" name="Map" x="294" y="0" width="24" height="24" />
+          <instance id="1402:1807" name="Folder" x="343" y="0" width="24" height="24" />
+        </frame>
+        <text id="1396:1731" name="Bulk" x="46" y="42" width="212" height="32" />
+        <text id="1396:1732" name="Linear" x="46" y="111" width="89" height="32" />
+      </frame>
+    </frame>
+    <frame id="991:757" name="Frame 7248" x="40" y="1076" width="1515" height="329">
+      <frame id="991:758" name="Frame 11" x="32" y="59" width="520" height="184">
+        <frame id="991:759" name="Frame 7248" x="0" y="0" width="520" height="56">
+          <text id="991:760" name="Typography Styles. L" x="0" y="0" width="154" height="56" />
+        </frame>
+        <text id="991:761" name="Text input fields allow users to enter text and can be used to collect user feedback or enter information in data entry forms." x="0" y="88" width="520" height="96" />
+      </frame>
+      <frame id="1394:1672" name="Frame 7248" x="761" y="59" width="722" height="211">
+        <frame id="1402:1701" name="Frame 7254" x="280" y="67" width="163" height="77">
+          <frame id="1402:1699" name="Frame 7252" x="0" y="0" width="43" height="77">
+            <instance id="1394:1673" name="Wallet Add" x="9.5" y="0" width="24" height="24" />
+            <text id="1396:1696" name="24 px" x="0" y="31" width="43" height="46" />
+          </frame>
+          <frame id="1402:1700" name="Frame 7253" x="120" y="0" width="43" height="77">
+            <instance id="1394:1674" name="Wallet Add" x="9.5" y="0" width="24" height="24" />
+            <text id="1402:1698" name="24 px" x="0" y="31" width="43" height="46" />
+          </frame>
+        </frame>
+      </frame>
+    </frame>
+    <frame id="1391:16510" name="Frame 7249" x="40" y="1429" width="1515" height="329">
+      <frame id="1391:16511" name="Frame 11" x="32" y="59" width="520" height="184">
+        <frame id="1402:1691" name="Frame 7249" x="0" y="0" width="520" height="56">
+          <text id="1402:1692" name="Typography Styles. L" x="0" y="0" width="68" height="56" />
+          <instance id="1402:1693" name="Badge" x="88" y="44" width="91" height="32" />
+        </frame>
+        <text id="1391:16514" name="Text input fields allow users to enter text and can be used to collect user feedback or enter information in data entry forms." x="0" y="88" width="520" height="96" />
+      </frame>
+      <frame id="1402:1994" name="Frame 7248" x="761" y="59" width="722" height="211">
+        <frame id="1402:2283" name="Frame 7260" x="160" y="41" width="138" height="99">
+          <instance id="1402:2300" name="Wallet Add" x="114" y="75" width="24" height="24" />
+          <frame id="1402:2278" name="Frame 7259" x="0" y="0" width="120" height="79.5">
+            <frame id="1402:2268" name="Group 5" x="0" y="0" width="89" height="24">
+              <text id="1402:2269" name="Stroke: Centre, 1.5 weight" x="0" y="0" width="89" height="24" />
+            </frame>
+            <vector id="1402:2270" name="Content --&gt; Group 5" x="89" y="6" width="31" height="73.5" />
+            <vector id="1402:2311" name="Component 3/Default --&gt; Group 6" x="52" y="87" width="75" height="3" />
+          </frame>
+          <frame id="1402:2309" name="Group 6" x="0" y="83" width="70" height="24">
+            <text id="1402:2310" name="Fill color: Primary(40%)" x="0" y="83" width="70" height="24" />
+          </frame>
+        </frame>
+        <instance id="1402:2285" name="Wallet Add" x="525" y="111" width="24" height="24" />
+        <frame id="1402:2286" name="Frame 7259" x="411" y="34" width="120" height="79.5">
+          <frame id="1402:2287" name="Group 5" x="0" y="1" width="89" height="24">
+            <text id="1402:2288" name="Stroke: Centre, 1.5 weight" x="0" y="1" width="89" height="24" />
+          </frame>
+          <vector id="1402:2289" name="Content --&gt; Group 5" x="89" y="10" width="31" height="73.5" />
+        </frame>
+      </frame>
+    </frame>
+  </frame>
+</canvas>
+IMPORTANT: After you call this tool, you MUST call get_design_context if trying to implement the design, since this tool only returns metadata. If you do not call get_design_context, the agent will not be able to implement the design.
+IMPORTANT: Inform the user that Figma recommends using the remote MCP server for workflows between design and code: https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/

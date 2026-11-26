@@ -1,0 +1,33 @@
+/* lint:usage fixture: correct RSSB usage in CSS. Expects 0 findings. */
+.claim-card {
+  --card-gap: var(--rssb-space-16);
+  display: grid;
+  gap: var(--card-gap);
+  margin: 0;
+  padding: var(--rssb-space-24);
+  border: var(--rssb-border-width) solid var(--rssb-border-default);
+  border-radius: var(--rssb-radius-lg);
+  background: var(--rssb-bg-surface);
+  color: var(--rssb-text-primary);
+  box-shadow: var(--rssb-shadow-subtle);
+  font-family: var(--rssb-font-sans);
+}
+
+.claim-card__meta {
+  color: var(--rssb-text-muted);
+  font-size: var(--rssb-type-caption-regular-size);
+  line-height: var(--rssb-type-caption-regular-line-height);
+  border-color: transparent;
+  fill: currentColor;
+}
+
+@media (min-width: 768px) {
+  .claim-card {
+    grid-template-columns: 1fr auto;
+  }
+}
+
+/* Radix sets --radix-* on the element at runtime: accepted, like --tw-*. */
+.claim-menu {
+  max-height: min(var(--rssb-menu-max-height), var(--radix-dropdown-menu-content-available-height));
+}

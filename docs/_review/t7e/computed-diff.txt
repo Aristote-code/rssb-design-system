@@ -1,0 +1,22 @@
+entries 1154 | computed-style differences: {'link-disabled': 144}
+  e.g. light|primary-sm-link-disabled|rest {'backgroundColor': ('rgb(55, 37, 199)', 'rgb(135, 124, 221)'), 'cursor': ('pointer', 'not-allowed')}
+
+screenshots:
+  components_button-dark.png: SIZE (1440, 16254) -> (1440, 16446)
+  components_button-light.png: SIZE (1440, 16254) -> (1440, 16446)
+  fixtures-dark.png: 40762 px differ in (497, 156, 1240, 1212)
+  fixtures-light.png: 40379 px differ in (497, 156, 1240, 1212)
+  foundations_colour-dark.png: SIZE (1440, 14109) -> (1440, 15981)
+  foundations_colour-light.png: SIZE (1440, 14109) -> (1440, 15981)
+  foundations_icons-dark.png: 12997 px differ in (390, 677, 1363, 7552)
+  foundations_icons-light.png: 13141 px differ in (390, 677, 1363, 7552)
+  foundations_radius-dark.png: SIZE (1440, 2215) -> (1440, 2239)
+  foundations_radius-light.png: SIZE (1440, 2215) -> (1440, 2239)
+  foundations_shadow-dark.png: SIZE (1440, 1929) -> (1440, 1953)
+  foundations_shadow-light.png: SIZE (1440, 1929) -> (1440, 1953)
+  foundations_spacing-dark.png: SIZE (1440, 3837) -> (1440, 3861)
+  foundations_spacing-light.png: SIZE (1440, 3837) -> (1440, 3861)
+  foundations_typography-dark.png: 10861 px differ in (336, 5018, 1371, 5058)
+  foundations_typography-light.png: 10916 px differ in (336, 5018, 1371, 5058)
+  introduction-dark.png: SIZE (1440, 1245) -> (1440, 1397)
+  introduction-light.png: SIZE (1440, 1245) -> (1440, 1397)

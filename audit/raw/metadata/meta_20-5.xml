@@ -1,0 +1,630 @@
+<canvas id="20:5" name="~ TYPOGRAHY" x="0" y="0" width="0" height="0">
+  <frame id="946:3128" name="Typography" x="-1844" y="-5325" width="3687" height="10649">
+    <instance id="946:3129" name="Title Header/Design System" x="82" y="80" width="3512" height="134" />
+    <frame id="946:3130" name="Body" x="82" y="291" width="3512" height="911">
+      <frame id="946:3131" name="Main Colors" x="0" y="0" width="3512" height="911">
+        <frame id="946:3132" name="Preview" x="96" y="64" width="1500" height="725">
+          <frame id="946:3133" name="Primary Font" x="0" y="0" width="1500" height="725">
+            <text id="946:3134" name="Primary Font" x="48" y="48" width="228" height="75" />
+            <text id="946:3135" name="Preview" x="48" y="155" width="407" height="417" />
+            <text id="946:3136" name="Name" x="48" y="604" width="224" height="73" />
+          </frame>
+        </frame>
+      </frame>
+    </frame>
+    <frame id="946:3137" name="Frame 7241" x="82" y="1279" width="838.638671875" height="134">
+      <text id="946:3138" name="Colors" x="0" y="0" width="217" height="66" />
+      <text id="946:3139" name="Colors" x="0" y="68" width="123" height="66" />
+    </frame>
+    <frame id="946:3140" name="Body" x="82" y="1490" width="3512" height="2405">
+      <frame id="946:3141" name="Main Colors" x="0" y="0" width="3512" height="2415">
+        <frame id="946:3142" name="Heading 1_Hero" x="96" y="64" width="3248" height="509">
+          <frame id="946:3143" name="Heading 1_Hero" x="200" y="32" width="883" height="38">
+            <frame id="946:3144" name="Heading 1_Hero" x="0" y="0" width="108" height="38">
+              <text id="946:3145" name="Name" x="16" y="8" width="76" height="22" />
+            </frame>
+            <frame id="946:3146" name="Font Size" x="124" y="0" width="152" height="38">
+              <text id="946:3147" name="Font Size" x="16" y="8" width="120" height="22" />
+            </frame>
+            <frame id="946:3148" name="Font Weight" x="292" y="0" width="182" height="38">
+              <text id="946:3149" name="Font Weight" x="16" y="8" width="150" height="22" />
+            </frame>
+            <frame id="946:3150" name="Line Height" x="490" y="0" width="170" height="38">
+              <text id="946:3151" name="Line Height" x="16" y="8" width="138" height="22" />
+            </frame>
+            <frame id="946:3152" name="Letter Spacing" x="676" y="0" width="207" height="38">
+              <text id="946:3153" name="Letter Spacing" x="16" y="8" width="175" height="22" />
+            </frame>
+          </frame>
+          <text id="946:3154" name="Preview" x="200" y="118" width="3048" height="320" />
+        </frame>
+        <frame id="946:3155" name="Heading 2_Hero" x="96" y="637" width="3248" height="350">
+          <frame id="946:3156" name="Heading 2_Hero" x="200" y="32" width="876" height="38">
+            <frame id="946:3157" name="Heading 2_Hero" x="0" y="0" width="110" height="38">
+              <text id="946:3158" name="Name" x="16" y="8" width="78" height="22" />
+            </frame>
+            <frame id="946:3159" name="Font Size" x="126" y="0" width="143" height="38">
+              <text id="946:3160" name="Font Size" x="16" y="8" width="111" height="22" />
+            </frame>
+            <frame id="946:3161" name="Font Weight" x="285" y="0" width="182" height="38">
+              <text id="946:3162" name="Font Weight" x="16" y="8" width="150" height="22" />
+            </frame>
+            <frame id="946:3163" name="Line Height" x="483" y="0" width="170" height="38">
+              <text id="946:3164" name="Line Height" x="16" y="8" width="138" height="22" />
+            </frame>
+            <frame id="946:3165" name="Letter Spacing" x="669" y="0" width="207" height="38">
+              <text id="946:3166" name="Letter Spacing" x="16" y="8" width="175" height="22" />
+            </frame>
+          </frame>
+          <text id="946:3167" name="Preview" x="200" y="118" width="1838" height="200" />
+        </frame>
+        <frame id="946:3168" name="Heading 3_Title" x="96" y="1051" width="3248" height="290">
+          <frame id="946:3169" name="Heading 3_Title" x="200" y="32" width="873" height="38">
+            <frame id="946:3170" name="Heading 3_Title" x="0" y="0" width="117" height="38">
+              <text id="946:3171" name="Name" x="16" y="8" width="85" height="22" />
+            </frame>
+            <frame id="946:3172" name="Font Size" x="133" y="0" width="143" height="38">
+              <text id="946:3173" name="Font Size" x="16" y="8" width="111" height="22" />
+            </frame>
+            <frame id="946:3174" name="Font Weight" x="292" y="0" width="182" height="38">
+              <text id="946:3175" name="Font Weight" x="16" y="8" width="150" height="22" />
+            </frame>
+            <frame id="946:3176" name="Line Height" x="490" y="0" width="160" height="38">
+              <text id="946:3177" name="Line Height" x="16" y="8" width="128" height="22" />
+            </frame>
+            <frame id="946:3178" name="Letter Spacing" x="666" y="0" width="207" height="38">
+              <text id="946:3179" name="Letter Spacing" x="16" y="8" width="175" height="22" />
+            </frame>
+          </frame>
+          <text id="946:3180" name="Preview" x="200" y="118" width="1171" height="140" />
+        </frame>
+        <frame id="946:3181" name="Heading 4_Title" x="96" y="1405" width="3248" height="270">
+          <frame id="946:3182" name="Heading 4_Title" x="200" y="32" width="891" height="38">
+            <frame id="946:3183" name="Heading 4_Title" x="0" y="0" width="133" height="38">
+              <text id="946:3184" name="Name" x="16" y="8" width="101" height="22" />
+            </frame>
+            <frame id="946:3185" name="Font Size" x="149" y="0" width="144" height="38">
+              <text id="946:3186" name="Font Size" x="16" y="8" width="112" height="22" />
+            </frame>
+            <frame id="946:3187" name="Font Weight" x="309" y="0" width="182" height="38">
+              <text id="946:3188" name="Font Weight" x="16" y="8" width="150" height="22" />
+            </frame>
+            <frame id="946:3189" name="Line Height" x="507" y="0" width="161" height="38">
+              <text id="946:3190" name="Line Height" x="16" y="8" width="129" height="22" />
+            </frame>
+            <frame id="946:3191" name="Letter Spacing" x="684" y="0" width="207" height="38">
+              <text id="946:3192" name="Letter Spacing" x="16" y="8" width="175" height="22" />
+            </frame>
+          </frame>
+          <text id="946:3193" name="Preview" x="200" y="118" width="885" height="120" />
+        </frame>
+        <frame id="946:3194" name="Heading 5_Title" x="96" y="1739" width="3248" height="246">
+          <frame id="946:3195" name="Heading 5_Title" x="200" y="32" width="893" height="38">
+            <frame id="946:3196" name="Heading 5_Title" x="0" y="0" width="134" height="38">
+              <text id="946:3197" name="Name" x="16" y="8" width="102" height="22" />
+            </frame>
+            <frame id="946:3198" name="Font Size" x="150" y="0" width="144" height="38">
+              <text id="946:3199" name="Font Size" x="16" y="8" width="112" height="22" />
+            </frame>
+            <frame id="946:3200" name="Font Weight" x="310" y="0" width="182" height="38">
+              <text id="946:3201" name="Font Weight" x="16" y="8" width="150" height="22" />
+            </frame>
+            <frame id="946:3202" name="Line Height" x="508" y="0" width="162" height="38">
+              <text id="946:3203" name="Line Height" x="16" y="8" width="130" height="22" />
+            </frame>
+            <frame id="946:3204" name="Letter Spacing" x="686" y="0" width="207" height="38">
+              <text id="946:3205" name="Letter Spacing" x="16" y="8" width="175" height="22" />
+            </frame>
+          </frame>
+          <text id="946:3206" name="Preview" x="200" y="118" width="835" height="96" />
+        </frame>
+        <frame id="946:3207" name="Heading 5_Title" x="96" y="2049" width="3248" height="226">
+          <frame id="946:3208" name="Heading 5_Title" x="200" y="32" width="892" height="38">
+            <frame id="946:3209" name="Heading 5_Title" x="0" y="0" width="134" height="38">
+              <text id="946:3210" name="Name" x="16" y="8" width="102" height="22" />
+            </frame>
+            <frame id="946:3211" name="Font Size" x="150" y="0" width="143" height="38">
+              <text id="946:3212" name="Font Size" x="16" y="8" width="111" height="22" />
+            </frame>
+            <frame id="946:3213" name="Font Weight" x="309" y="0" width="182" height="38">
+              <text id="946:3214" name="Font Weight" x="16" y="8" width="150" height="22" />
+            </frame>
+            <frame id="946:3215" name="Line Height" x="507" y="0" width="162" height="38">
+              <text id="946:3216" name="Line Height" x="16" y="8" width="130" height="22" />
+            </frame>
+            <frame id="946:3217" name="Letter Spacing" x="685" y="0" width="207" height="38">
+              <text id="946:3218" name="Letter Spacing" x="16" y="8" width="175" height="22" />
+            </frame>
+          </frame>
+          <text id="946:3219" name="Preview" x="200" y="118" width="835" height="76" />
+        </frame>
+      </frame>
+    </frame>
+    <frame id="946:3220" name="Frame 7242" x="82" y="3972" width="838.638671875" height="134">
+      <text id="946:3221" name="Colors" x="0" y="0" width="120" height="66" />
+      <text id="946:3222" name="Colors" x="0" y="68" width="123" height="66" />
+    </frame>
+    <frame id="946:3223" name="Body" x="82" y="4183" width="3512" height="2217">
+      <frame id="946:3224" name="Main Colors" x="0" y="0" width="3512" height="2217">
+        <frame id="946:3225" name="Hero Bold" x="96" y="64" width="3248" height="222">
+          <frame id="946:3226" name="Hero Bold" x="200" y="32" width="981" height="38">
+            <frame id="946:3227" name="Hero Bold" x="0" y="0" width="223" height="38">
+              <text id="946:3228" name="Name" x="16" y="8" width="191" height="22" />
+            </frame>
+            <frame id="946:3229" name="Font Size" x="239" y="0" width="143" height="38">
+              <text id="946:3230" name="Font Size" x="16" y="8" width="111" height="22" />
+            </frame>
+            <frame id="946:3231" name="Font Weight" x="398" y="0" width="182" height="38">
+              <text id="946:3232" name="Font Weight" x="16" y="8" width="150" height="22" />
+            </frame>
+            <frame id="946:3233" name="Line Height" x="596" y="0" width="162" height="38">
+              <text id="946:3234" name="Line Height" x="16" y="8" width="130" height="22" />
+            </frame>
+            <frame id="946:3235" name="Letter Spacing" x="774" y="0" width="207" height="38">
+              <text id="946:3236" name="Letter Spacing" x="16" y="8" width="175" height="22" />
+            </frame>
+          </frame>
+          <text id="946:3237" name="Preview" x="200" y="118" width="580" height="72" />
+        </frame>
+        <frame id="946:3238" name="Hero Standard" x="96" y="279.29998779296875" width="3248" height="222">
+          <frame id="946:3239" name="Hero Standard" x="200" y="32" width="1047" height="38">
+            <frame id="946:3240" name="Hero Standard" x="0" y="0" width="262" height="38">
+              <text id="946:3241" name="Name" x="16" y="8" width="230" height="22" />
+            </frame>
+            <frame id="946:3242" name="Font Size" x="278" y="0" width="143" height="38">
+              <text id="946:3243" name="Font Size" x="16" y="8" width="111" height="22" />
+            </frame>
+            <frame id="946:3244" name="Font Weight" x="437" y="0" width="209" height="38">
+              <text id="946:3245" name="Font Weight" x="16" y="8" width="177" height="22" />
+            </frame>
+            <frame id="946:3246" name="Line Height" x="662" y="0" width="162" height="38">
+              <text id="946:3247" name="Line Height" x="16" y="8" width="130" height="22" />
+            </frame>
+            <frame id="946:3248" name="Letter Spacing" x="840" y="0" width="207" height="38">
+              <text id="946:3249" name="Letter Spacing" x="16" y="8" width="175" height="22" />
+            </frame>
+          </frame>
+          <text id="946:3250" name="Preview" x="200" y="118" width="476" height="72" />
+        </frame>
+        <frame id="946:3251" name="Feature Bold" x="96" y="494.5999755859375" width="3248" height="214">
+          <frame id="946:3252" name="Feature Bold" x="200" y="32" width="1004" height="38">
+            <frame id="946:3253" name="Feature Bold" x="0" y="0" width="246" height="38">
+              <text id="946:3254" name="Name" x="16" y="8" width="214" height="22" />
+            </frame>
+            <frame id="946:3255" name="Font Size" x="262" y="0" width="143" height="38">
+              <text id="946:3256" name="Font Size" x="16" y="8" width="111" height="22" />
+            </frame>
+            <frame id="946:3257" name="Font Weight" x="421" y="0" width="182" height="38">
+              <text id="946:3258" name="Font Weight" x="16" y="8" width="150" height="22" />
+            </frame>
+            <frame id="946:3259" name="Line Height" x="619" y="0" width="162" height="38">
+              <text id="946:3260" name="Line Height" x="16" y="8" width="130" height="22" />
+            </frame>
+            <frame id="946:3261" name="Letter Spacing" x="797" y="0" width="207" height="38">
+              <text id="946:3262" name="Letter Spacing" x="16" y="8" width="175" height="22" />
+            </frame>
+          </frame>
+          <text id="946:3263" name="Preview" x="200" y="118" width="421" height="64" />
+        </frame>
+        <frame id="946:3264" name="Feature Standard" x="96" y="709.8999633789062" width="3248" height="214">
+          <frame id="946:3265" name="Feature Standard" x="200" y="32" width="1071" height="38">
+            <frame id="946:3266" name="Feature Standard" x="0" y="0" width="286" height="38">
+              <text id="946:3267" name="Name" x="16" y="8" width="254" height="22" />
+            </frame>
+            <frame id="946:3268" name="Font Size" x="302" y="0" width="143" height="38">
+              <text id="946:3269" name="Font Size" x="16" y="8" width="111" height="22" />
+            </frame>
+            <frame id="946:3270" name="Font Weight" x="461" y="0" width="209" height="38">
+              <text id="946:3271" name="Font Weight" x="16" y="8" width="177" height="22" />
+            </frame>
+            <frame id="946:3272" name="Line Height" x="686" y="0" width="162" height="38">
+              <text id="946:3273" name="Line Height" x="16" y="8" width="130" height="22" />
+            </frame>
+            <frame id="946:3274" name="Letter Spacing" x="864" y="0" width="207" height="38">
+              <text id="946:3275" name="Letter Spacing" x="16" y="8" width="175" height="22" />
+            </frame>
+          </frame>
+          <text id="946:3276" name="Preview" x="200" y="118" width="392" height="64" />
+        </frame>
+        <frame id="946:3277" name="Content Bold" x="96" y="925.199951171875" width="3248" height="198">
+          <frame id="946:3278" name="Content Bold" x="200" y="32" width="1005" height="38">
+            <frame id="946:3279" name="Content Bold" x="0" y="0" width="250" height="38">
+              <text id="946:3280" name="Name" x="16" y="8" width="218" height="22" />
+            </frame>
+            <frame id="946:3281" name="Font Size" x="266" y="0" width="141" height="38">
+              <text id="946:3282" name="Font Size" x="16" y="8" width="109" height="22" />
+            </frame>
+            <frame id="946:3283" name="Font Weight" x="423" y="0" width="182" height="38">
+              <text id="946:3284" name="Font Weight" x="16" y="8" width="150" height="22" />
+            </frame>
+            <frame id="946:3285" name="Line Height" x="621" y="0" width="161" height="38">
+              <text id="946:3286" name="Line Height" x="16" y="8" width="129" height="22" />
+            </frame>
+            <frame id="946:3287" name="Letter Spacing" x="798" y="0" width="207" height="38">
+              <text id="946:3288" name="Letter Spacing" x="16" y="8" width="175" height="22" />
+            </frame>
+          </frame>
+          <text id="946:3289" name="Preview" x="200" y="118" width="282" height="48" />
+        </frame>
+        <frame id="946:3290" name="Content Accent" x="96" y="1140.5" width="3248" height="198">
+          <frame id="946:3291" name="Content Accent" x="200" y="32" width="1057" height="38">
+            <frame id="946:3292" name="Content Accent" x="0" y="0" width="272" height="38">
+              <text id="946:3293" name="Name" x="16" y="8" width="240" height="22" />
+            </frame>
+            <frame id="946:3294" name="Font Size" x="288" y="0" width="141" height="38">
+              <text id="946:3295" name="Font Size" x="16" y="8" width="109" height="22" />
+            </frame>
+            <frame id="946:3296" name="Font Weight" x="445" y="0" width="212" height="38">
+              <text id="946:3297" name="Font Weight" x="16" y="8" width="180" height="22" />
+            </frame>
+            <frame id="946:3298" name="Line Height" x="673" y="0" width="161" height="38">
+              <text id="946:3299" name="Line Height" x="16" y="8" width="129" height="22" />
+            </frame>
+            <frame id="946:3300" name="Letter Spacing" x="850" y="0" width="207" height="38">
+              <text id="946:3301" name="Letter Spacing" x="16" y="8" width="175" height="22" />
+            </frame>
+          </frame>
+          <text id="946:3302" name="Preview" x="200" y="118" width="304" height="48" />
+        </frame>
+        <frame id="946:3303" name="Content Regular" x="96" y="1355.800048828125" width="3248" height="198">
+          <frame id="946:3304" name="Content Regular" x="200" y="32" width="1059" height="38">
+            <frame id="946:3305" name="Content Regular" x="0" y="0" width="277" height="38">
+              <text id="946:3306" name="Name" x="16" y="8" width="245" height="22" />
+            </frame>
+            <frame id="946:3307" name="Font Size" x="293" y="0" width="141" height="38">
+              <text id="946:3308" name="Font Size" x="16" y="8" width="109" height="22" />
+            </frame>
+            <frame id="946:3309" name="Font Weight" x="450" y="0" width="209" height="38">
+              <text id="946:3310" name="Font Weight" x="16" y="8" width="177" height="22" />
+            </frame>
+            <frame id="946:3311" name="Line Height" x="675" y="0" width="161" height="38">
+              <text id="946:3312" name="Line Height" x="16" y="8" width="129" height="22" />
+            </frame>
+            <frame id="946:3313" name="Letter Spacing" x="852" y="0" width="207" height="38">
+              <text id="946:3314" name="Letter Spacing" x="16" y="8" width="175" height="22" />
+            </frame>
+          </frame>
+          <text id="946:3315" name="Preview" x="200" y="118" width="324" height="48" />
+        </frame>
+        <frame id="946:3316" name="Caption Bold" x="96" y="1571.10009765625" width="3248" height="190">
+          <frame id="946:3317" name="Caption Bold" x="200" y="32" width="1003" height="38">
+            <frame id="946:3318" name="Caption Bold" x="0" y="0" width="248" height="38">
+              <text id="946:3319" name="Name" x="16" y="8" width="216" height="22" />
+            </frame>
+            <frame id="946:3320" name="Font Size" x="264" y="0" width="141" height="38">
+              <text id="946:3321" name="Font Size" x="16" y="8" width="109" height="22" />
+            </frame>
+            <frame id="946:3322" name="Font Weight" x="421" y="0" width="182" height="38">
+              <text id="946:3323" name="Font Weight" x="16" y="8" width="150" height="22" />
+            </frame>
+            <frame id="946:3324" name="Line Height" x="619" y="0" width="161" height="38">
+              <text id="946:3325" name="Line Height" x="16" y="8" width="129" height="22" />
+            </frame>
+            <frame id="946:3326" name="Letter Spacing" x="796" y="0" width="207" height="38">
+              <text id="946:3327" name="Letter Spacing" x="16" y="8" width="175" height="22" />
+            </frame>
+          </frame>
+          <text id="946:3328" name="Preview" x="200" y="118" width="232" height="40" />
+        </frame>
+        <frame id="946:3329" name="Caption Medium" x="96" y="1786.400146484375" width="3248" height="190">
+          <frame id="946:3330" name="Caption Medium" x="200" y="32" width="1063" height="38">
+            <frame id="946:3331" name="Caption Medium" x="0" y="0" width="278" height="38">
+              <text id="946:3332" name="Name" x="16" y="8" width="246" height="22" />
+            </frame>
+            <frame id="946:3333" name="Font Size" x="294" y="0" width="141" height="38">
+              <text id="946:3334" name="Font Size" x="16" y="8" width="109" height="22" />
+            </frame>
+            <frame id="946:3335" name="Font Weight" x="451" y="0" width="212" height="38">
+              <text id="946:3336" name="Font Weight" x="16" y="8" width="180" height="22" />
+            </frame>
+            <frame id="946:3337" name="Line Height" x="679" y="0" width="161" height="38">
+              <text id="946:3338" name="Line Height" x="16" y="8" width="129" height="22" />
+            </frame>
+            <frame id="946:3339" name="Letter Spacing" x="856" y="0" width="207" height="38">
+              <text id="946:3340" name="Letter Spacing" x="16" y="8" width="175" height="22" />
+            </frame>
+          </frame>
+          <text id="946:3341" name="Preview" x="200" y="118" width="262" height="40" />
+        </frame>
+        <frame id="946:3342" name="Caption Regular" x="96" y="2001.7001953125" width="3248" height="190">
+          <frame id="946:3343" name="Caption Regular" x="200" y="32" width="1056" height="38">
+            <frame id="946:3344" name="Caption Regular" x="0" y="0" width="274" height="38">
+              <text id="946:3345" name="Name" x="16" y="8" width="242" height="22" />
+            </frame>
+            <frame id="946:3346" name="Font Size" x="290" y="0" width="141" height="38">
+              <text id="946:3347" name="Font Size" x="16" y="8" width="109" height="22" />
+            </frame>
+            <frame id="946:3348" name="Font Weight" x="447" y="0" width="209" height="38">
+              <text id="946:3349" name="Font Weight" x="16" y="8" width="177" height="22" />
+            </frame>
+            <frame id="946:3350" name="Line Height" x="672" y="0" width="161" height="38">
+              <text id="946:3351" name="Line Height" x="16" y="8" width="129" height="22" />
+            </frame>
+            <frame id="946:3352" name="Letter Spacing" x="849" y="0" width="207" height="38">
+              <text id="946:3353" name="Letter Spacing" x="16" y="8" width="175" height="22" />
+            </frame>
+          </frame>
+          <text id="946:3354" name="Preview" x="200" y="118" width="258" height="40" />
+        </frame>
+      </frame>
+    </frame>
+    <frame id="946:3355" name="Frame 7243" x="82" y="6477" width="838.638671875" height="134">
+      <text id="946:3356" name="Colors" x="0" y="0" width="217" height="66" />
+      <text id="946:3357" name="Colors" x="0" y="68" width="98" height="66" />
+    </frame>
+    <frame id="946:3358" name="Body" x="82" y="6688" width="3523" height="1222">
+      <frame id="946:3359" name="Main Colors" x="0" y="0" width="3523" height="1222">
+        <frame id="946:3360" name="Heading 1_Hero" x="96" y="64" width="3248" height="250">
+          <frame id="946:3361" name="Heading 1_Hero" x="200" y="32" width="972" height="38">
+            <frame id="946:3362" name="Heading 1_Hero" x="0" y="0" width="214" height="38">
+              <text id="946:3363" name="Name" x="16" y="8" width="182" height="22" />
+            </frame>
+            <frame id="946:3364" name="Font Size" x="230" y="0" width="144" height="38">
+              <text id="946:3365" name="Font Size" x="16" y="8" width="112" height="22" />
+            </frame>
+            <frame id="946:3366" name="Font Weight" x="390" y="0" width="182" height="38">
+              <text id="946:3367" name="Font Weight" x="16" y="8" width="150" height="22" />
+            </frame>
+            <frame id="946:3368" name="Line Height" x="588" y="0" width="161" height="38">
+              <text id="946:3369" name="Line Height" x="16" y="8" width="129" height="22" />
+            </frame>
+            <frame id="946:3370" name="Letter Spacing" x="765" y="0" width="207" height="38">
+              <text id="946:3371" name="Letter Spacing" x="16" y="8" width="175" height="22" />
+            </frame>
+          </frame>
+          <text id="946:3372" name="Preview" x="200" y="118" width="886" height="100" />
+        </frame>
+        <frame id="946:3373" name="Heading 2_Hero" x="96" y="378" width="3248" height="240">
+          <frame id="946:3374" name="Heading 2_Hero" x="200" y="32" width="975" height="38">
+            <frame id="946:3375" name="Heading 2_Hero" x="0" y="0" width="216" height="38">
+              <text id="946:3376" name="Name" x="16" y="8" width="184" height="22" />
+            </frame>
+            <frame id="946:3377" name="Font Size" x="232" y="0" width="144" height="38">
+              <text id="946:3378" name="Font Size" x="16" y="8" width="112" height="22" />
+            </frame>
+            <frame id="946:3379" name="Font Weight" x="392" y="0" width="182" height="38">
+              <text id="946:3380" name="Font Weight" x="16" y="8" width="150" height="22" />
+            </frame>
+            <frame id="946:3381" name="Line Height" x="590" y="0" width="162" height="38">
+              <text id="946:3382" name="Line Height" x="16" y="8" width="130" height="22" />
+            </frame>
+            <frame id="946:3383" name="Letter Spacing" x="768" y="0" width="207" height="38">
+              <text id="946:3384" name="Letter Spacing" x="16" y="8" width="175" height="22" />
+            </frame>
+          </frame>
+          <text id="946:3385" name="Preview" x="200" y="118" width="739" height="90" />
+        </frame>
+        <frame id="946:3386" name="Heading 3" x="96" y="682" width="3248" height="214">
+          <frame id="946:3387" name="Heading 3" x="200" y="32" width="981" height="38">
+            <frame id="946:3388" name="Heading 3" x="0" y="0" width="223" height="38">
+              <text id="946:3389" name="Name" x="16" y="8" width="191" height="22" />
+            </frame>
+            <frame id="946:3390" name="Font Size" x="239" y="0" width="143" height="38">
+              <text id="946:3391" name="Font Size" x="16" y="8" width="111" height="22" />
+            </frame>
+            <frame id="946:3392" name="Font Weight" x="398" y="0" width="182" height="38">
+              <text id="946:3393" name="Font Weight" x="16" y="8" width="150" height="22" />
+            </frame>
+            <frame id="946:3394" name="Line Height" x="596" y="0" width="162" height="38">
+              <text id="946:3395" name="Line Height" x="16" y="8" width="130" height="22" />
+            </frame>
+            <frame id="946:3396" name="Letter Spacing" x="774" y="0" width="207" height="38">
+              <text id="946:3397" name="Letter Spacing" x="16" y="8" width="175" height="22" />
+            </frame>
+          </frame>
+          <text id="946:3398" name="Preview" x="200" y="118" width="532" height="64" />
+        </frame>
+        <frame id="946:3399" name="Heading 4" x="96" y="960" width="3248" height="198">
+          <frame id="946:3400" name="Heading 4" x="200" y="32" width="983" height="38">
+            <frame id="946:3401" name="Heading 4" x="0" y="0" width="226" height="38">
+              <text id="946:3402" name="Name" x="16" y="8" width="194" height="22" />
+            </frame>
+            <frame id="946:3403" name="Font Size" x="242" y="0" width="143" height="38">
+              <text id="946:3404" name="Font Size" x="16" y="8" width="111" height="22" />
+            </frame>
+            <frame id="946:3405" name="Font Weight" x="401" y="0" width="182" height="38">
+              <text id="946:3406" name="Font Weight" x="16" y="8" width="150" height="22" />
+            </frame>
+            <frame id="946:3407" name="Line Height" x="599" y="0" width="161" height="38">
+              <text id="946:3408" name="Line Height" x="16" y="8" width="129" height="22" />
+            </frame>
+            <frame id="946:3409" name="Letter Spacing" x="776" y="0" width="207" height="38">
+              <text id="946:3410" name="Letter Spacing" x="16" y="8" width="175" height="22" />
+            </frame>
+          </frame>
+          <text id="946:3411" name="Preview" x="200" y="118" width="369" height="48" />
+        </frame>
+      </frame>
+    </frame>
+    <frame id="946:3412" name="Frame 7244" x="82" y="7987" width="838.638671875" height="134">
+      <text id="946:3413" name="Colors" x="0" y="0" width="120" height="66" />
+      <text id="946:3414" name="Colors" x="0" y="68" width="98" height="66" />
+    </frame>
+    <frame id="946:3415" name="Body" x="82" y="8198" width="3514" height="2302">
+      <frame id="946:3416" name="Main Colors" x="0" y="0" width="3514" height="2302">
+        <frame id="946:3417" name="Feature Bold" x="96" y="64" width="3248" height="192">
+          <frame id="946:3418" name="Feature Bold" x="200" y="32" width="1016" height="38">
+            <frame id="946:3419" name="Feature Bold" x="0" y="0" width="246" height="38">
+              <text id="946:3420" name="Name" x="16" y="8" width="214" height="22" />
+            </frame>
+            <frame id="946:3421" name="Font Size" x="262" y="0" width="140" height="38">
+              <text id="946:3422" name="Font Size" x="16" y="8" width="108" height="22" />
+            </frame>
+            <frame id="946:3423" name="Font Weight" x="418" y="0" width="182" height="38">
+              <text id="946:3424" name="Font Weight" x="16" y="8" width="150" height="22" />
+            </frame>
+            <frame id="946:3425" name="Line Height" x="616" y="0" width="177" height="38">
+              <text id="946:3426" name="Line Height" x="16" y="8" width="145" height="22" />
+            </frame>
+            <frame id="946:3427" name="Letter Spacing" x="809" y="0" width="207" height="38">
+              <text id="946:3428" name="Letter Spacing" x="16" y="8" width="175" height="22" />
+            </frame>
+          </frame>
+          <text id="946:3429" name="Preview" x="200" y="118" width="386" height="42" />
+        </frame>
+        <frame id="946:3430" name="Feature Medium" x="96" y="320" width="3248" height="191">
+          <frame id="946:3431" name="Feature Medium" x="200" y="32" width="1076" height="38">
+            <frame id="946:3432" name="Feature Medium" x="0" y="0" width="276" height="38">
+              <text id="946:3433" name="Name" x="16" y="8" width="244" height="22" />
+            </frame>
+            <frame id="946:3434" name="Font Size" x="292" y="0" width="140" height="38">
+              <text id="946:3435" name="Font Size" x="16" y="8" width="108" height="22" />
+            </frame>
+            <frame id="946:3436" name="Font Weight" x="448" y="0" width="212" height="38">
+              <text id="946:3437" name="Font Weight" x="16" y="8" width="180" height="22" />
+            </frame>
+            <frame id="946:3438" name="Line Height" x="676" y="0" width="177" height="38">
+              <text id="946:3439" name="Line Height" x="16" y="8" width="145" height="22" />
+            </frame>
+            <frame id="946:3440" name="Letter Spacing" x="869" y="0" width="207" height="38">
+              <text id="946:3441" name="Letter Spacing" x="16" y="8" width="175" height="22" />
+            </frame>
+          </frame>
+          <text id="946:3442" name="Preview" x="200" y="118" width="276" height="41" />
+        </frame>
+        <frame id="946:3443" name="Feature Standard" x="96" y="575" width="3248" height="191">
+          <frame id="946:3444" name="Feature Standard" x="200" y="32" width="1083" height="38">
+            <frame id="946:3445" name="Feature Standard" x="0" y="0" width="286" height="38">
+              <text id="946:3446" name="Name" x="16" y="8" width="254" height="22" />
+            </frame>
+            <frame id="946:3447" name="Font Size" x="302" y="0" width="140" height="38">
+              <text id="946:3448" name="Font Size" x="16" y="8" width="108" height="22" />
+            </frame>
+            <frame id="946:3449" name="Font Weight" x="458" y="0" width="209" height="38">
+              <text id="946:3450" name="Font Weight" x="16" y="8" width="177" height="22" />
+            </frame>
+            <frame id="946:3451" name="Line Height" x="683" y="0" width="177" height="38">
+              <text id="946:3452" name="Line Height" x="16" y="8" width="145" height="22" />
+            </frame>
+            <frame id="946:3453" name="Letter Spacing" x="876" y="0" width="207" height="38">
+              <text id="946:3454" name="Letter Spacing" x="16" y="8" width="175" height="22" />
+            </frame>
+          </frame>
+          <text id="946:3455" name="Preview" x="200" y="118" width="318" height="41" />
+        </frame>
+        <frame id="946:3456" name="Highlight Bold" x="96" y="830" width="3248" height="186">
+          <frame id="946:3457" name="Highlight Bold" x="200" y="32" width="1011" height="38">
+            <frame id="946:3458" name="Highlight Bold" x="0" y="0" width="258" height="38">
+              <text id="946:3459" name="Name" x="16" y="8" width="226" height="22" />
+            </frame>
+            <frame id="946:3460" name="Font Size" x="274" y="0" width="141" height="38">
+              <text id="946:3461" name="Font Size" x="16" y="8" width="109" height="22" />
+            </frame>
+            <frame id="946:3462" name="Font Weight" x="431" y="0" width="182" height="38">
+              <text id="946:3463" name="Font Weight" x="16" y="8" width="150" height="22" />
+            </frame>
+            <frame id="946:3464" name="Line Height" x="629" y="0" width="159" height="38">
+              <text id="946:3465" name="Line Height" x="16" y="8" width="127" height="22" />
+            </frame>
+            <frame id="946:3466" name="Letter Spacing" x="804" y="0" width="207" height="38">
+              <text id="946:3467" name="Letter Spacing" x="16" y="8" width="175" height="22" />
+            </frame>
+          </frame>
+          <text id="946:3468" name="Preview" x="200" y="118" width="258" height="36" />
+        </frame>
+        <frame id="946:3469" name="Highlight Standard" x="96" y="1080" width="3248" height="186">
+          <frame id="946:3470" name="Highlight Standard" x="200" y="32" width="1077" height="38">
+            <frame id="946:3471" name="Highlight Standard" x="0" y="0" width="297" height="38">
+              <text id="946:3472" name="Name" x="16" y="8" width="265" height="22" />
+            </frame>
+            <frame id="946:3473" name="Font Size" x="313" y="0" width="141" height="38">
+              <text id="946:3474" name="Font Size" x="16" y="8" width="109" height="22" />
+            </frame>
+            <frame id="946:3475" name="Font Weight" x="470" y="0" width="209" height="38">
+              <text id="946:3476" name="Font Weight" x="16" y="8" width="177" height="22" />
+            </frame>
+            <frame id="946:3477" name="Line Height" x="695" y="0" width="159" height="38">
+              <text id="946:3478" name="Line Height" x="16" y="8" width="127" height="22" />
+            </frame>
+            <frame id="946:3479" name="Letter Spacing" x="870" y="0" width="207" height="38">
+              <text id="946:3480" name="Letter Spacing" x="16" y="8" width="175" height="22" />
+            </frame>
+          </frame>
+          <text id="946:3481" name="Preview" x="200" y="118" width="264" height="36" />
+        </frame>
+        <frame id="946:3482" name="Content Bold" x="96" y="1330" width="3248" height="182">
+          <frame id="946:3483" name="Content Bold" x="200" y="32" width="1003" height="38">
+            <frame id="946:3484" name="Content Bold" x="0" y="0" width="250" height="38">
+              <text id="946:3485" name="Name" x="16" y="8" width="218" height="22" />
+            </frame>
+            <frame id="946:3486" name="Font Size" x="266" y="0" width="141" height="38">
+              <text id="946:3487" name="Font Size" x="16" y="8" width="109" height="22" />
+            </frame>
+            <frame id="946:3488" name="Font Weight" x="423" y="0" width="182" height="38">
+              <text id="946:3489" name="Font Weight" x="16" y="8" width="150" height="22" />
+            </frame>
+            <frame id="946:3490" name="Line Height" x="621" y="0" width="159" height="38">
+              <text id="946:3491" name="Line Height" x="16" y="8" width="127" height="22" />
+            </frame>
+            <frame id="946:3492" name="Letter Spacing" x="796" y="0" width="207" height="38">
+              <text id="946:3493" name="Letter Spacing" x="16" y="8" width="175" height="22" />
+            </frame>
+          </frame>
+          <text id="946:3494" name="Preview" x="200" y="118" width="282" height="32" />
+        </frame>
+        <frame id="946:3495" name="Content Regular" x="96" y="1576" width="3248" height="182">
+          <frame id="946:3496" name="Content Regular" x="200" y="32" width="1057" height="38">
+            <frame id="946:3497" name="Content Regular" x="0" y="0" width="277" height="38">
+              <text id="946:3498" name="Name" x="16" y="8" width="245" height="22" />
+            </frame>
+            <frame id="946:3499" name="Font Size" x="293" y="0" width="141" height="38">
+              <text id="946:3500" name="Font Size" x="16" y="8" width="109" height="22" />
+            </frame>
+            <frame id="946:3501" name="Font Weight" x="450" y="0" width="209" height="38">
+              <text id="946:3502" name="Font Weight" x="16" y="8" width="177" height="22" />
+            </frame>
+            <frame id="946:3503" name="Line Height" x="675" y="0" width="159" height="38">
+              <text id="946:3504" name="Line Height" x="16" y="8" width="127" height="22" />
+            </frame>
+            <frame id="946:3505" name="Letter Spacing" x="850" y="0" width="207" height="38">
+              <text id="946:3506" name="Letter Spacing" x="16" y="8" width="175" height="22" />
+            </frame>
+          </frame>
+          <text id="946:3507" name="Preview" x="200" y="118" width="209" height="32" />
+        </frame>
+        <frame id="946:3508" name="Caption Regular" x="96" y="1822" width="3248" height="178">
+          <frame id="946:3509" name="Caption Regular" x="200" y="32" width="1053" height="38">
+            <frame id="946:3510" name="Caption Regular" x="0" y="0" width="274" height="38">
+              <text id="946:3511" name="Name" x="16" y="8" width="242" height="22" />
+            </frame>
+            <frame id="946:3512" name="Font Size" x="290" y="0" width="140" height="38">
+              <text id="946:3513" name="Font Size" x="16" y="8" width="108" height="22" />
+            </frame>
+            <frame id="946:3514" name="Font Weight" x="446" y="0" width="209" height="38">
+              <text id="946:3515" name="Font Weight" x="16" y="8" width="177" height="22" />
+            </frame>
+            <frame id="946:3516" name="Line Height" x="671" y="0" width="159" height="38">
+              <text id="946:3517" name="Line Height" x="16" y="8" width="127" height="22" />
+            </frame>
+            <frame id="946:3518" name="Letter Spacing" x="846" y="0" width="207" height="38">
+              <text id="946:3519" name="Letter Spacing" x="16" y="8" width="175" height="22" />
+            </frame>
+          </frame>
+          <text id="946:3520" name="Preview" x="200" y="118" width="200" height="28" />
+        </frame>
+        <frame id="946:3521" name="Footnote Regular" x="96" y="2064" width="3248" height="174">
+          <frame id="946:3522" name="Footnote Regular" x="200" y="32" width="1063" height="38">
+            <frame id="946:3523" name="Footnote Regular" x="0" y="0" width="284" height="38">
+              <text id="946:3524" name="Name" x="16" y="8" width="252" height="22" />
+            </frame>
+            <frame id="946:3525" name="Font Size" x="300" y="0" width="141" height="38">
+              <text id="946:3526" name="Font Size" x="16" y="8" width="109" height="22" />
+            </frame>
+            <frame id="946:3527" name="Font Weight" x="457" y="0" width="209" height="38">
+              <text id="946:3528" name="Font Weight" x="16" y="8" width="177" height="22" />
+            </frame>
+            <frame id="946:3529" name="Line Height" x="682" y="0" width="158" height="38">
+              <text id="946:3530" name="Line Height" x="16" y="8" width="126" height="22" />
+            </frame>
+            <frame id="946:3531" name="Letter Spacing" x="856" y="0" width="207" height="38">
+              <text id="946:3532" name="Letter Spacing" x="16" y="8" width="175" height="22" />
+            </frame>
+          </frame>
+          <text id="946:3533" name="Preview" x="200" y="118" width="168" height="24" />
+        </frame>
+      </frame>
+    </frame>
+  </frame>
+</canvas>
+IMPORTANT: After you call this tool, you MUST call get_design_context if trying to implement the design, since this tool only returns metadata. If you do not call get_design_context, the agent will not be able to implement the design.
+IMPORTANT: Inform the user that Figma recommends using the remote MCP server for workflows between design and code: https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/

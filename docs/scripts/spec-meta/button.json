@@ -1,0 +1,227 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs. Only judgement lives here (intent, guidance, accessibility rules). Props, values, defaults, tokens and sizes are read from registry/ui/button.tsx and tokens/tokens.json. The generator fails if a variant, size or state in the code has no entry here, or an entry here has no match in the code.",
+  "name": "Button",
+  "status": "approved",
+  "summary": "Starts an action, such as submitting a form, saving changes or opening a dialog. For navigation, render a link through asChild.",
+  "group": "actions",
+  "page": "/components/button",
+  "keywords": [
+    "action",
+    "cta"
+  ],
+  "element": "button",
+  "replacesElements": [
+    "button"
+  ],
+  "importPath": "@/components/ui/button",
+  "dependencies": [
+    "@radix-ui/react-slot",
+    "@/lib/cn (docs/lib/cn.ts)",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)",
+    "RSSB Icon: icon.tsx and icon-data.ts (docs/registry/ui/), beside button.tsx"
+  ],
+  "variants": {
+    "primary": {
+      "intent": "The one action that moves the person forward on this view.",
+      "use": "Submit claim, Continue, Pay contribution, Confirm payment.",
+      "avoid": "More than one per view. Destructive actions."
+    },
+    "secondary": {
+      "intent": "A useful second action beside the primary one. Filled, so it reads as a button without competing.",
+      "use": "Save draft, Download statement next to Continue.",
+      "avoid": "As the main action. As a second primary."
+    },
+    "tertiary": {
+      "intent": "A lighter brand action that adds to the task: indigo label, no fill, tinted on hover.",
+      "use": "Add another dependant, Show more contributions.",
+      "avoid": "Repeated actions in table rows or cards (use ghost)."
+    },
+    "outline": {
+      "intent": "Neutral actions, actions of equal weight in a group, and the safe choice beside a destructive button.",
+      "use": "Back, Cancel, Keep dependant.",
+      "avoid": "The main action of a form."
+    },
+    "ghost": {
+      "intent": "The quietest button: neutral label, no fill or edge until pressed. For actions that repeat in tables, cards and toolbars.",
+      "use": "Edit, View details in a table row.",
+      "avoid": "Standalone actions that must be found; anything destructive."
+    },
+    "destructive": {
+      "intent": "Deletes data or cannot easily be undone. Outlined red: the ordinary destructive action on a page, a card or a menu, which opens a confirmation.",
+      "use": "Remove dependant, Cancel payment, Delete draft, as the button that starts a destructive action.",
+      "avoid": "As the confirm button inside a confirmation dialog (use destructive-confirm). Without a confirmation step. Labels like OK or Yes."
+    },
+    "destructive-confirm": {
+      "intent": "The final step that confirms a destructive action: solid red fill, white label. Only inside a confirmation (an alertdialog, or a confirm page) that names what will be lost.",
+      "use": "Delete claim in the Delete claim? dialog; Remove dependant in the Remove dependant? dialog. Beside an outline safe choice (Keep claim).",
+      "avoid": "Anywhere that is not the last step of a confirmation: page toolbars, table rows, cards, menus (use destructive). More than one per view. Non-destructive actions. Labels like OK, Yes or Confirm."
+    }
+  },
+  "sizes": {
+    "sm": {
+      "use": "Dense tables, toolbars, table row actions. Pairs with sm inputs and selects."
+    },
+    "md": {
+      "use": "Default for forms, pages and dialogs. Pairs with md inputs and selects."
+    },
+    "lg": {
+      "use": "A single main action on a mobile screen. Pairs with lg inputs."
+    }
+  },
+  "states": {
+    "default": {
+      "trigger": "At rest.",
+      "behaviour": "Variant colours."
+    },
+    "hover": {
+      "trigger": "Pointer over the button.",
+      "behaviour": "Hover fill and label. No prop: CSS :hover."
+    },
+    "focus-visible": {
+      "trigger": "Keyboard focus.",
+      "behaviour": "Keeps the state's colours and adds a focus-ring-width outline in border-focus, focus-ring-offset away. Never remove it."
+    },
+    "pressed": {
+      "trigger": "Pointer or key down.",
+      "behaviour": "Pressed fill and label. No prop: CSS :active."
+    },
+    "disabled": {
+      "trigger": "disabled prop.",
+      "behaviour": "Faded variant colours, not-allowed pointer, no hover or pressed change, removed from the tab order. Say why next to it and link it with aria-describedby."
+    },
+    "loading": {
+      "trigger": "loading prop.",
+      "behaviour": "Spinner before the label (in place of leadingIcon; icon-only swaps the icon), aria-busy, stays focusable, ignores clicks, hover and pressed keep the default colours. Not available with asChild."
+    }
+  },
+  "slots": {
+    "children": "The label: a verb and a noun in sentence case (Submit claim). For iconOnly, a single <Icon name=\"...\" /> with no size.",
+    "leadingIcon": "An RSSB icon name (names in icon.spec.json), drawn before the label. Decorative (aria-hidden). The button sizes it: 16 at sm, 20 at md and lg. Replaced by the spinner while loading.",
+    "trailingIcon": "An RSSB icon name drawn after the label, sized like leadingIcon. Decorative (aria-hidden). Keep for forward movement (arrow-right on Continue)."
+  },
+  "inheritedProps": {
+    "children": {
+      "required": true,
+      "type": "ReactNode",
+      "description": "The label. For an icon-only button, the icon."
+    },
+    "type": {
+      "description": "Defaults to \"button\" so it never submits a form by accident. Set \"submit\" on the button that submits."
+    },
+    "disabled": {
+      "description": "Blocks the action, removes the button from the tab order, shows a faded variant. With asChild the link is made inert the same way (aria-disabled, tabindex -1, clicks and navigation blocked). Prefer an enabled button that explains what is missing."
+    },
+    "onClick": {
+      "description": "Runs on click, Enter or Space. Not called while loading."
+    },
+    "aria-label": {
+      "description": "Accessible name when there is no visible text. Required with iconOnly."
+    },
+    "aria-labelledby": {
+      "description": "Alternative to aria-label: the id of visible text that names the button."
+    },
+    "aria-describedby": {
+      "description": "Points at text that explains the action, such as why it is unavailable."
+    },
+    "form": {
+      "description": "The id of the form to submit, when the button sits outside it."
+    },
+    "className": {
+      "description": "Layout only (margin, width, flex). Never colour, height, padding or radius."
+    },
+    "style": {
+      "description": "Inline styles. Do not restyle a button in product UI: colours, height, padding and radius come from the variant and size."
+    },
+    "ref": {
+      "type": "Ref<HTMLButtonElement>",
+      "description": "Forwarded to the button element."
+    }
+  },
+  "accessibility": [
+    "An iconOnly button must have aria-label (or aria-labelledby) that names the action, such as \"Search members\".",
+    "Slot icons (leadingIcon, trailingIcon) are hidden from screen readers. Never put meaning only in an icon.",
+    "Never remove or restyle the focus outline (focus-ring-width in border-focus, focus-ring-offset gap).",
+    "A disabled button cannot be focused, so it cannot explain itself: show the reason as visible text and point aria-describedby at it.",
+    "While loading the button stays focusable and sets aria-busy. Announce the result in a role=\"status\" region; the spinner is not read out.",
+    "Navigation is a link: use asChild with an <a> or next/link inside, never onClick that changes the location.",
+    "Only the button that submits a form gets type=\"submit\"; every other button keeps the default type=\"button\".",
+    "Labels come from the translation files (Kinyarwanda, English, French). Never fix the width: leave room for longer text.",
+    "A destructive-confirm button sits only in a confirmation that names what will be lost; its label repeats the verb of the title (Delete claim? → Delete claim), so the colour is never the only cue."
+  ],
+  "related": [
+    {
+      "id": "dialog",
+      "relation": "Destructive actions confirm in a dialog (alertdialog): the footer holds an outline safe choice and the destructive-confirm button, last."
+    },
+    {
+      "id": "link",
+      "relation": "Inline navigation in text. A link that must look like a button uses Button asChild."
+    },
+    {
+      "id": "input",
+      "relation": "Size parity: an md input sits next to an md button (both 40)."
+    },
+    {
+      "id": "select",
+      "relation": "Size parity: same heights as Button per size."
+    },
+    {
+      "id": "table",
+      "relation": "Row actions use ghost (or iconOnly ghost) at sm."
+    },
+    {
+      "id": "empty-state",
+      "relation": "One primary call to action."
+    }
+  ],
+  "propAliases": {
+    "isLoading": "loading",
+    "isDisabled": "disabled",
+    "icon": "leadingIcon=\"<icon name>\" (or iconOnly with <Icon name=\"...\" /> as the child)",
+    "startIcon": "leadingIcon=\"<icon name>\"",
+    "leftIcon": "leadingIcon=\"<icon name>\"",
+    "endIcon": "trailingIcon=\"<icon name>\"",
+    "rightIcon": "trailingIcon=\"<icon name>\"",
+    "intent": "variant",
+    "kind": "variant",
+    "appearance": "variant",
+    "color": "variant",
+    "danger": "variant=\"destructive\"",
+    "fullWidth": "className=\"w-full\" (layout only)",
+    "block": "className=\"w-full\" (layout only)",
+    "href": "asChild with a link inside: <Button asChild><a href=\"...\">...</a></Button>",
+    "label": "the children (visible text) or aria-label for iconOnly",
+    "rounded": "nothing: radius is fixed by button-radius",
+    "shape": "iconOnly for a square button",
+    "emphasis": "variant (a solid red confirm button is variant=\"destructive-confirm\")",
+    "tone": "variant"
+  },
+  "valueAliases": {
+    "variant": {
+      "default": "primary (or omit variant); Figma's Type=Default is ghost",
+      "danger": "destructive",
+      "error": "destructive",
+      "delete": "destructive",
+      "outlined": "outline",
+      "bordered": "outline",
+      "link": "ghost, or asChild with a link inside",
+      "text": "ghost or tertiary",
+      "subtle": "ghost",
+      "plain": "ghost",
+      "solid": "primary",
+      "destructive-solid": "destructive-confirm",
+      "danger-solid": "destructive-confirm",
+      "solid-destructive": "destructive-confirm",
+      "confirm-destructive": "destructive-confirm",
+      "danger-confirm": "destructive-confirm"
+    },
+    "size": {
+      "xs": "sm",
+      "small": "sm",
+      "medium": "md",
+      "default": "md",
+      "large": "lg",
+      "xl": "lg"
+    }
+  }
+}

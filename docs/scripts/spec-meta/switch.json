@@ -1,0 +1,155 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/switch.spec.json. Only judgement lives here; props, values, defaults, tokens and sizes are read from registry/ui/switch.tsx and tokens/tokens.json. The colour tokens per part and state are the `colours` table in the source (checked by npm run check:contrast); they are also written out in the states below. Set status to \"approved\" when the component is reviewed.",
+  "name": "Switch",
+  "title": "Switch",
+  "status": "approved",
+  "summary": "Turns one setting on or off, and the change applies at once, such as SMS reminders before each contribution is due. Inside a form that is submitted, use a checkbox.",
+  "group": "forms",
+  "page": "/components/switch",
+  "keywords": [
+    "toggle",
+    "toggle switch",
+    "on off",
+    "setting",
+    "preference",
+    "notifications"
+  ],
+  "element": "button",
+  "importPath": "@/components/ui/switch",
+  "dependencies": [
+    "@/lib/cn (docs/lib/cn.ts)",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)"
+  ],
+  "sizes": {
+    "sm": {
+      "use": "Track 32 x 16, label caption-medium, 8 from the switch. Dense desktop settings tables used with a pointer. The row is still at least 40 tall."
+    },
+    "md": {
+      "use": "Track 40 x 20, label content-accent, 12 from the switch. The default: settings pages, panels and every touch screen."
+    }
+  },
+  "states": {
+    "default": {
+      "trigger": "At rest, off (checked false).",
+      "behaviour": "Off: track bg-surface with a border-strong edge, thumb icon-default at the start, no tick."
+    },
+    "on": {
+      "trigger": "checked (or defaultChecked) true.",
+      "behaviour": "Track bg-primary with a border-selection-on edge, shared with the checked checkbox and radio (transparent in light, so the fill shows edge to edge; primary-300 in dark, where bg-primary alone is under 3:1), white thumb (text-on-primary) at the end with a bg-primary tick. Position, fill and tick show the state, never colour alone."
+    },
+    "hover": {
+      "trigger": "Pointer over the row (label, description or switch).",
+      "behaviour": "Off: edge border-primary, no fill change. On: fill and tick bg-primary-hover, edge unchanged (border-selection-on). None while disabled or loading."
+    },
+    "pressed": {
+      "trigger": "Pointer or key down.",
+      "behaviour": "Keeps the hover look; the switch changes on release (the thumb slides across in duration-fast, at once under reduced motion)."
+    },
+    "focus-visible": {
+      "trigger": "Keyboard focus.",
+      "behaviour": "Keeps the state's colours and adds a focus-ring-width outline in border-focus, focus-ring-offset from the track (around the track, not the label). Never remove it."
+    },
+    "disabled": {
+      "trigger": "disabled prop.",
+      "behaviour": "Off: track bg-subtle, edge border-strong-disabled, thumb icon-disabled. On: track bg-primary-disabled, edge border-selection-on-disabled (transparent in light, disabled-grey in dark), thumb text-on-primary-disabled with a bg-primary-disabled tick. Label and description text-neutral-disabled. Not focusable, ignores presses, not-allowed pointer, no hover. Off and on stay apart by thumb position, fill and tick."
+    },
+    "loading": {
+      "trigger": "loading prop, while the change is saved.",
+      "behaviour": "Keeps the new position and colours, sets aria-busy, stays focusable, ignores presses, progress pointer, no hover. On failure set checked back and announce it in a role=\"status\" message."
+    }
+  },
+  "slots": {
+    "label": "What the switch turns on, in sentence case: \"SMS reminders before each contribution is due\". Names the setting, not the state; never \"On\", \"Enable\", \"Disable\" or a question. Same text in both states. From the translation files; wraps, never truncated.",
+    "description": "Optional supporting line (caption-regular, text-secondary) that says what changes or where: \"We text you 3 days before each contribution is due\". Linked with aria-describedby."
+  },
+  "inheritedProps": {
+    "id": {
+      "description": "Id of the button. Generated when left out; the label and description ids are derived from it."
+    },
+    "aria-describedby": {
+      "description": "More text that explains the setting (such as why it is unavailable); added after the description id."
+    },
+    "onClick": {
+      "description": "Runs on click, label click, Space or Enter, before the switch changes. Call event.preventDefault() to keep the state."
+    },
+    "form": {
+      "description": "With name: the id of the form the value belongs to, when the switch sits outside it."
+    },
+    "className": {
+      "description": "Layout of the row only (margin, width, grid placement). Never colour, height, padding or radius."
+    },
+    "style": {
+      "description": "Inline styles on the row. Do not restyle a switch: colours and sizes come from the state and size."
+    },
+    "ref": {
+      "type": "Ref<HTMLButtonElement>",
+      "description": "Forwarded to the button (the switch itself)."
+    }
+  },
+  "accessibility": [
+    "A native <button role=\"switch\"> with aria-checked=\"true\" or \"false\" (WAI-ARIA APG Switch). Space and Enter toggle; Tab moves to it.",
+    "The whole row is a <label> for the button: the label, the description and the switch are one target, at least 40 tall.",
+    "The button is named by the visible label (aria-labelledby) and described by the description (aria-describedby). The label names the setting and never changes with the state; the state is read from aria-checked.",
+    "The state shows in three ways: thumb position, track fill and a tick in the thumb when on. Never colour alone; no On/Off words to translate.",
+    "Off track edge border-strong and on track fill (light) or edge (dark) are at least 3:1 against the surface; the thumb at least 4.5:1 on its track; the tick at least 4.5:1 on the thumb.",
+    "The focus ring (focus-ring-width in border-focus, focus-ring-offset gap) goes around the track. Never remove it.",
+    "A switch applies at once. While saving, set loading (aria-busy, focus kept, presses ignored); on failure set it back and announce the error in a role=\"status\" region.",
+    "Never put a switch in a form that waits for Submit or Save: use a checkbox there.",
+    "Disabled switches cannot be focused, so they cannot explain themselves: show the reason as visible text and point aria-describedby at it.",
+    "Labels come from the translation files (Kinyarwanda, English, French) and wrap; the switch stays aligned with the first line. Set lang on a label in another language."
+  ],
+  "related": [
+    {
+      "id": "checkbox",
+      "relation": "A choice that is sent with a form (Submit, Save), consent, or one option of several: use a checkbox. A switch applies at once."
+    },
+    {
+      "id": "radio",
+      "relation": "Two or more named options that exclude each other (Monthly, Quarterly): use radios, not a switch."
+    },
+    {
+      "id": "button",
+      "relation": "An action that happens once (Download statement) is a button, not a switch."
+    },
+    {
+      "id": "field",
+      "relation": "The label and description type styles match the Field label and hint; the Switch may reuse the Field parts later."
+    }
+  ],
+  "propAliases": {
+    "isOn": "checked",
+    "isChecked": "checked",
+    "on": "checked",
+    "defaultValue": "defaultChecked",
+    "onChange": "onCheckedChange (receives the new boolean)",
+    "onToggle": "onCheckedChange",
+    "onValueChange": "onCheckedChange",
+    "isDisabled": "disabled",
+    "isLoading": "loading",
+    "busy": "loading",
+    "children": "label",
+    "text": "label",
+    "helperText": "description",
+    "hint": "description",
+    "supportingText": "description",
+    "labelPlacement": "labelPosition",
+    "labelSide": "labelPosition",
+    "color": "nothing: the colours come from the state",
+    "variant": "nothing: the Switch has one look"
+  },
+  "valueAliases": {
+    "size": {
+      "small": "sm",
+      "medium": "md",
+      "default": "md",
+      "lg": "md (the switch has sm and md; the row is already at least 40 tall)",
+      "large": "md"
+    },
+    "labelPosition": {
+      "left": "start",
+      "right": "end",
+      "before": "start",
+      "after": "end"
+    }
+  }
+}

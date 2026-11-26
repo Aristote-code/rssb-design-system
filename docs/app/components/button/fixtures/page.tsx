@@ -1,0 +1,76 @@
+import type { Metadata } from "next";
+import { Button, type ButtonSize, type ButtonVariant } from "@/registry/ui/button";
+import { Icon } from "@/registry/ui/icon";
+
+/**
+ * Test fixture (not in the nav, not indexed): every Button variant x size x prop state, one per
+ * [data-case] cell, for tests/button.test.mjs and computed-style diffs. Hover, pressed and
+ * focus-visible are driven by the test with a real pointer and keyboard.
+ */
+export const metadata: Metadata = { title: "Button fixtures", robots: { index: false } };
+
+const VARIANTS: ButtonVariant[] = ["primary", "secondary", "tertiary", "outline", "ghost", "destructive", "destructive-confirm"];
+const SIZES: ButtonSize[] = ["sm", "md", "lg"];
+
+export default function ButtonFixtures() {
+  return (
+    <main id="main" className="flex flex-col gap-24 p-24">
+      <h1>Button fixtures</h1>
+      {VARIANTS.map((v) => (
+        <section key={v} aria-label={v} className="flex flex-wrap items-center gap-16">
+          {SIZES.map((s) => (
+            <div key={s} className="flex flex-wrap items-center gap-8">
+              <div data-case={`${v}-${s}-default`}>
+                <Button variant={v} size={s}>
+                  Save
+                </Button>
+              </div>
+              <div data-case={`${v}-${s}-disabled`}>
+                <Button variant={v} size={s} disabled>
+                  Save
+                </Button>
+              </div>
+              <div data-case={`${v}-${s}-loading`}>
+                <Button variant={v} size={s} loading>
+                  Save
+                </Button>
+              </div>
+              <div data-case={`${v}-${s}-leading`}>
+                <Button variant={v} size={s} leadingIcon="add">
+                  Add dependant
+                </Button>
+              </div>
+              <div data-case={`${v}-${s}-trailing`}>
+                <Button variant={v} size={s} trailingIcon="arrow-right">
+                  Continue
+                </Button>
+              </div>
+              <div data-case={`${v}-${s}-icon-only`}>
+                <Button variant={v} size={s} iconOnly aria-label="Search members">
+                  <Icon name="search-normal" />
+                </Button>
+              </div>
+              <div data-case={`${v}-${s}-link`}>
+                <Button variant={v} size={s} asChild>
+                  <a href="#fixture-target">View claims</a>
+                </Button>
+              </div>
+              <div data-case={`${v}-${s}-link-disabled`}>
+                <Button variant={v} size={s} asChild disabled>
+                  <a href="#fixture-target">View claims</a>
+                </Button>
+              </div>
+            </div>
+          ))}
+        </section>
+      ))}
+      <div data-case="icons" className="flex items-center gap-8">
+        <Icon name="add" size={16} />
+        <Icon name="add" size={20} />
+        <Icon name="add" size={24} />
+        <Icon name="search-normal" aria-label="Search" />
+      </div>
+      <p id="fixture-target">Link target</p>
+    </main>
+  );
+}

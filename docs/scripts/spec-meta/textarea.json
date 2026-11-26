@@ -1,0 +1,209 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/textarea.spec.json (scaffolded by npm run new:component). Only judgement lives here; props, values, defaults, tokens and sizes are read from registry/ui/textarea.tsx and tokens/tokens.json. Set status to \"approved\" when the component is reviewed. No variants (one field look) and no sizes: the height comes from rows, the type is the md field type.",
+  "name": "Textarea",
+  "title": "Textarea",
+  "status": "approved",
+  "summary": "A labelled multi-line text field for answers in people's own words: what happened, the reason for an appeal, a message to RSSB. Label, hint and error sit above the box; a count in words sits under it when there is a character limit.",
+  "group": "forms",
+  "page": "/components/textarea",
+  "keywords": [
+    "text area",
+    "textarea",
+    "multi-line text",
+    "multiline",
+    "long text",
+    "free text",
+    "comment",
+    "message",
+    "description",
+    "notes",
+    "character count",
+    "character limit",
+    "word count",
+    "auto-grow"
+  ],
+  "element": "textarea",
+  "replacesElements": [
+    "textarea"
+  ],
+  "importPath": "@/components/ui/textarea",
+  "dependencies": [
+    "@/lib/cn (docs/lib/cn.ts)",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)",
+    "RSSB Field: field.tsx (docs/registry/ui/), beside textarea.tsx",
+    "RSSB Icon: icon.tsx and icon-data.ts (docs/registry/ui/), beside textarea.tsx (field.tsx draws the error icon)"
+  ],
+  "variants": {},
+  "sizes": {},
+  "states": {
+    "default": {
+      "trigger": "At rest, empty or filled, within any character limit.",
+      "behaviour": "bg-surface fill, 1px border-strong edge, text-primary text, placeholder text-muted. As tall as rows lines (4: 112); drag the bottom corner to make it taller, or it grows with the text when maxRows is set."
+    },
+    "hover": {
+      "trigger": "Pointer over the box (enabled, editable, no error, within the limit).",
+      "behaviour": "Edge turns border-primary; nothing else changes. No prop: CSS :hover."
+    },
+    "focus": {
+      "trigger": "The textarea has focus, from the keyboard or a click.",
+      "behaviour": "Edge border-primary plus the focus-ring outline (2px border-focus, 2px away). With an error or an over-limit text the edge stays border-error."
+    },
+    "error": {
+      "trigger": "error prop (or invalid, or an error on the Fieldset around it).",
+      "behaviour": "border-error edge at rest, on hover and on focus; aria-invalid; the message with the status-error icon and a hidden \"Error:\" sits under the hint, read first in aria-describedby. The text is kept."
+    },
+    "over-limit": {
+      "trigger": "The text is longer than characterLimit (typed or pasted: nothing is cut).",
+      "behaviour": "The count under the box says \"You have 12 characters too many\" in text-error; the box turns border-error and the textarea gets aria-invalid. The form refuses the answer on submit with an error above the box (\"Reason for your appeal must be 1,000 characters or less\")."
+    },
+    "disabled": {
+      "trigger": "disabled prop, or a disabled Fieldset.",
+      "behaviour": "bg-subtle fill, border-strong-disabled edge, text text-neutral-disabled, no resize handle, not-allowed pointer; not focusable, not submitted. The label stays text-secondary."
+    },
+    "read-only": {
+      "trigger": "readOnly prop.",
+      "behaviour": "No fill (shows the surface behind it), border-default edge, text-primary text, no \"(required)\" or \"(optional)\", no hover change; focusable with the focus ring and scrollable, not editable, submitted."
+    }
+  },
+  "slots": {
+    "label": "The question, a noun phrase in sentence case (Reason for your appeal). Always visible above the box; followed by \"(required)\" or \"(optional)\".",
+    "hint": "One sentence between the label and the error: what to write, what to leave out (Do not include your PIN or password). Says the limit when countThreshold hides the count (Up to 500 characters).",
+    "error": "What went wrong and how to fix it, between the hint and the box (Reason for your appeal must be 1,000 characters or less).",
+    "characterLimit": "The count, under the box, 8 below it, start-aligned: caption-medium text-muted, text-error when over. In words: \"You have 120 characters remaining\", \"You have 12 characters too many\"; the words (charactersRemaining, charactersTooMany) come from FieldTextProvider."
+  },
+  "inheritedProps": {
+    "id": {
+      "description": "The textarea's id; the label points at it. Generated when left out."
+    },
+    "name": {
+      "description": "Field name in the submitted form data."
+    },
+    "value": {
+      "description": "Controlled value. Pair with onChange. The count follows it."
+    },
+    "defaultValue": {
+      "description": "Starting text of an uncontrolled textarea. The count follows what is in the box (also after a form reset)."
+    },
+    "onChange": {
+      "description": "Runs on every change. Once the field shows an error, validate here and clear the error as soon as the text is right.",
+      "type": "ChangeEventHandler<HTMLTextAreaElement>"
+    },
+    "onBlur": {
+      "description": "Runs when focus leaves. Never flag an empty required textarea on blur, only on submit.",
+      "type": "FocusEventHandler<HTMLTextAreaElement>"
+    },
+    "placeholder": {
+      "description": "A short example only (For example, I slipped on a wet floor), never the label or an instruction. Prefer the hint: a placeholder disappears on typing."
+    },
+    "autoComplete": {
+      "description": "What the browser may fill: street-address for address lines; off for messages and notes."
+    },
+    "spellCheck": {
+      "description": "On by default for a textarea (free text). Set it false for codes and reference lists."
+    },
+    "lang": {
+      "description": "The language of the expected answer when it differs from the page (rw, en, fr), so spell check and screen readers use the right language."
+    },
+    "aria-describedby": {
+      "description": "Extra ids to describe the textarea. Added after the field's own error, hint and count ids."
+    },
+    "className": {
+      "description": "Layout only, on the field (label, hint, error, box and count): margin, grid placement, width. Never colour, height, padding, radius or font: rows and maxRows set the height."
+    },
+    "style": {
+      "description": "Inline styles on the field. Do not restyle the field: colours, height, padding and radius come from rows and the state."
+    },
+    "ref": {
+      "type": "Ref<HTMLTextAreaElement>",
+      "description": "Forwarded to the native textarea element."
+    }
+  },
+  "accessibility": [
+    "Every Textarea has a visible label above the box; never a placeholder or a floating label in its place.",
+    "Mark both: required shows \"(required)\" (hidden from screen readers, since required and aria-required already say it); every other editable field shows \"(optional)\", read as part of the label. Read-only textareas and textareas inside a Fieldset show neither. Words come from the translation files through FieldTextProvider.",
+    "Hint and error sit above the box, the count below it; aria-describedby lists the error, the hint, then the count, so the error is read first.",
+    "An error sets aria-invalid and border-error, and its message starts with a visually hidden \"Error:\" (translated) and the decorative status-error icon; colour is never the only cue.",
+    "The character limit is soft: typing and pasting past it is allowed and nothing is cut. The count says the limit in words (\"You have 12 characters too many\"), so colour is never the only cue; over the limit the textarea gets aria-invalid.",
+    "A polite status (role status) repeats the count once typing pauses for a second, never on every key. With countThreshold, the count is neither shown nor announced until the text reaches the threshold; the hint says the limit.",
+    "Enter adds a line and never submits the form; Tab leaves the textarea (no tab characters).",
+    "Without maxRows the box has a vertical resize handle; with maxRows it grows with the text and the page does not jump under the caret. Both keep at least rows lines.",
+    "Field messages are not live regions: on submit the form moves focus to the error summary (forms with more than three fields) or the first invalid field, which reads its error.",
+    "Disabled textareas are not focusable and are not submitted; read-only textareas are focusable, scrollable and submitted.",
+    "Labels, hints, errors and the count words come from the translation files (Kinyarwanda, English, French) and wrap; never fix the width of text."
+  ],
+  "related": [
+    {
+      "id": "input",
+      "relation": "For one line: a member ID, a phone number, an amount. A one-row Textarea is 40 tall, the md Input height, but use Input for one-line answers."
+    },
+    {
+      "id": "field",
+      "relation": "Textarea is built on the Field parts; group it with other controls under one question (an address) with Fieldset."
+    },
+    {
+      "id": "button",
+      "relation": "The form's submit Button stays enabled: an over-limit or empty answer gets its error on submit."
+    },
+    {
+      "id": "error-summary",
+      "relation": "On submit, a form with more than three fields lists its errors at the top, the over-limit message among them, and moves focus there."
+    },
+    {
+      "id": "select",
+      "relation": "When the answer is one of a known list, ask with a Select or radios instead of free text."
+    }
+  ],
+  "propAliases": {
+    "helperText": "hint",
+    "helper": "hint",
+    "description": "hint",
+    "caption": "hint",
+    "supportingText": "hint",
+    "errorMessage": "error",
+    "errorText": "error",
+    "validationMessage": "error",
+    "isRequired": "required",
+    "isDisabled": "disabled",
+    "isReadOnly": "readOnly",
+    "isInvalid": "invalid",
+    "status": "error (the message) or invalid",
+    "validationState": "error (the message) or invalid",
+    "optional": "leave required off: the label then says (optional)",
+    "labelText": "label",
+    "hideLabel": "nothing: a Textarea label is always visible",
+    "floatingLabel": "nothing: the label sits above the box",
+    "maxLength": "characterLimit (a soft limit with a count; maxLength cuts pasted text without telling anyone)",
+    "maxlength": "characterLimit",
+    "limit": "characterLimit",
+    "maxChars": "characterLimit",
+    "maxCharacters": "characterLimit",
+    "charLimit": "characterLimit",
+    "showCount": "characterLimit (the count shows whenever there is a limit)",
+    "showCharacterCount": "characterLimit (the count shows whenever there is a limit)",
+    "counter": "characterLimit",
+    "characterCount": "characterLimit",
+    "maxWords": "nothing: the limit is in characters (characterLimit)",
+    "wordLimit": "nothing: the limit is in characters (characterLimit)",
+    "threshold": "countThreshold",
+    "minRows": "rows",
+    "autoSize": "maxRows (grows with the text up to that many lines)",
+    "autosize": "maxRows (grows with the text up to that many lines)",
+    "autoGrow": "maxRows (grows with the text up to that many lines)",
+    "autoResize": "maxRows (grows with the text up to that many lines)",
+    "resize": "nothing: vertical resize without maxRows, none with it",
+    "resizable": "nothing: vertical resize without maxRows, none with it",
+    "height": "rows",
+    "minHeight": "rows",
+    "maxHeight": "maxRows",
+    "cols": "nothing: the textarea fills its container; narrow it with a layout width in className",
+    "size": "nothing: the height comes from rows; the type is the md field type",
+    "variant": "nothing: there is one field look",
+    "fullWidth": "nothing: the field fills its container by default",
+    "width": "className with a layout width class",
+    "onValueChange": "onChange",
+    "submitOnEnter": "nothing: Enter adds a line; submit with the form's Button",
+    "valid": "nothing: a correct value needs no decoration",
+    "success": "nothing: a correct value needs no decoration"
+  },
+  "valueAliases": {}
+}
