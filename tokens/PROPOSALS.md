@@ -352,3 +352,34 @@ The Switch edge tokens of 12.7 become the edge of every "on" selection control. 
 |---|---|---|---|
 | `search-field-min-width` | 192px | The smallest width of the SearchField box when a submit Button sits beside it | The box used to shrink without limit (`min-w-0`), so in a narrow row (a phone, a side panel) the Button squeezed the box until a query no longer showed. 192 (the `menu-min-width` value) leaves about 13 characters between the magnifier and Clear at md: a member ID or a short name. On a 360 phone (328 inside the 16 gutters) the box and a md "Search" Button still share the row; a longer translated label ("Rechercher un membre") wraps the Button under the box, at the start, `space-8` below |
 
+
+## 13. Button colour rebalance (after the user's review, 2026-11-26)
+
+The user found the Button colours too heavy, the outlined one most of all, and asked to follow AlignUI. Measured against AlignUI v1.2 and Untitled UI (`docs/_review/button-colours/analysis.md`): their neutral "stroke" button is white with a soft 1px edge (AlignUI `#ebebeb`, 1.19:1; Untitled `#d5d7da`, 1.44:1), a 1px shadow and a mid-grey label, and their hover and pressed are one small step (AlignUI primary hover 1.42:1 from rest, pressed = hover). RSSB's Outline had a `border-strong` (neutral-500, 5.03:1) edge and a near-black label, and Primary and Destructive-confirm pressed jumped to near-black fills (primary-800, error-900). WCAG 1.4.11 asks 3:1 only of the visual information needed to identify a control; a Button's label does that, so its edge may be soft. Edges that are the only cue (inputs, selects, checkboxes, radios) keep `border-strong`. Every pair is checked by `npm run check:contrast` (labels 4.5:1, disabled labels 3:1, focus rings 3:1; the soft edges at the decorative minimum, 1.15:1 light and 1.3:1 dark, on the surfaces their notes name) and the faded-disabled rule (9.3, 12.6) still holds.
+
+New primitive:
+
+| Token | Value | Reason |
+|---|---|---|
+| `error-750` | `#9d0909` (OKLCH midpoint of error-700 and error-800) | One gentle darker step for the solid red button: 1.35:1 from error-700, close to AlignUI's 1.44:1 hover step, where error-800 is a 1.81:1 jump to maroon. White on it 8.48:1. |
+
+New semantic tokens:
+
+| Token | Light | Dark (proposed) | Used for | Contrast |
+|---|---|---|---|---|
+| `border-soft` | neutral-300 `#ced2da` | neutral-600 `#414e62` | Outline button edge (the Untitled value; neutral-200 would leave no fainter step for disabled without changing `border-strong-disabled`, which fields share) | light 1.52 on white, 1.44 on `bg-subtle`; dark 2.16 / 1.90 / 1.49 on page / surface / raised |
+| `border-soft-disabled` | neutral-200 `#e4e7ec` | neutral-700 `#2a3442` | Disabled Outline edge, fainter than `border-soft` | decorative; light 1.24, dark 1.45 / 1.27 / 1.00 |
+| `border-error-soft` | error-200 `#fa9e9e` | error-700 `#c20a0a` | Destructive (outlined red) edge, Untitled's soft red stroke (AlignUI keeps a full red stroke; the user asked for less contrast) | light 2.01 on white; dark 2.89 / 2.55 / 2.00 |
+| `border-focus-error` | error-700 `#c20a0a` | error-300 `#f98686` | Focus ring of `destructive` and `destructive-confirm` (user request: a red action has a red ring, as in AlignUI). Same width and offset as `border-focus` | light 6.28 on white, 5.70 on `bg-muted`; dark 7.61 / 6.71 / 5.26; on the confirm fill: light 1.00 (the white 2px gap separates them, 6.28:1, as on Primary), dark 4.76 |
+| `shadow-control` | `0px 1px 2px 0px #10161d0d` | `0px 1px 2px 0px #0000004d` | The faint lift under the white Outline and Destructive buttons (AlignUI `0 1px 2px` at 3%, Untitled at 5%), none when disabled. Not `shadow-xs`: the docs chrome already owns that class | n/a |
+
+Changed values (light only unless stated; dark unchanged):
+
+| Token | Before | After | Reason |
+|---|---|---|---|
+| `bg-primary-pressed` | primary-800 `#1c1364` | primary-700 `#2c1e9f` (now both themes) | Pressed equals hover, one step (1.26:1) from rest, as AlignUI; no near-black flash. White 11.71:1 |
+| `bg-error-hover` | error-800 `#790707` | error-750 `#9d0909` | One gentle step instead of a jump to maroon. White 8.48:1 |
+| `bg-error-pressed` | error-900 `#490404` | error-750 `#9d0909` | Pressed equals hover. Dark keeps error-900 (the dark red scale has no lighter step that keeps white at 4.5:1 and the ring at 3:1) |
+| `border-error-disabled` | disabled-red `#ad7573` (3.77:1) | error-100 `#fccfcf` (1.40:1) | The enabled edge is now the soft error-200 (2.01:1, chroma 0.110); the disabled edge must be fainter and less saturated (chroma 0.051). Dark stays error-800 (1.60 / 1.41 / 1.11, under the new error-700 edge) |
+
+Button table changes that use existing tokens: Outline label `text-secondary` (8.43:1 light, 10.58:1 dark) instead of `text-primary`, `text-primary` on hover (16.51 / 11.97:1) and press (14.67 / 8.02:1); Outline hover `bg-muted` and pressed `bg-muted-hover` as before. Ghost: label `text-secondary`, hover `bg-muted` + `text-primary`, pressed `bg-muted-hover` + `text-primary` (was a black label turning indigo, no hover fill: AlignUI's ghost). Destructive: `bg-surface` fill (was transparent) with `shadow-control`, as AlignUI and Untitled. Secondary and Tertiary are unchanged: their tints already sit in AlignUI's range. `border-strong` no longer names the Outline button; `bg-muted` and `bg-muted-hover` now name Ghost too.

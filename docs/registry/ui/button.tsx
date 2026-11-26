@@ -20,7 +20,9 @@ export type ButtonSize = "sm" | "md" | "lg";
  * Colour classes per state: each class is a semantic colour token of the same name (bg-surface is
  * --rssb-bg-surface); bg-transparent and border-transparent mean no fill or no stroke. Hover and
  * pressed are CSS :hover and :active; disabled is [data-disabled], set on a disabled button and on
- * a disabled asChild link alike. npm run check:contrast and npm run specs read this table.
+ * a disabled asChild link alike. Optional: shadow and shadowDisabled (a shadow token; none when
+ * left out), and ring, the focus ring colour when it is not border-focus (focus-ring-error reads
+ * border-focus-error). npm run check:contrast and npm run specs read this table.
  */
 type VariantColours = {
   bg: string;
@@ -33,6 +35,9 @@ type VariantColours = {
   fgDisabled: string;
   border: string;
   borderDisabled: string;
+  shadow?: string;
+  shadowDisabled?: string;
+  ring?: string;
 };
 
 const colours: Record<ButtonVariant, VariantColours> = {
@@ -72,41 +77,50 @@ const colours: Record<ButtonVariant, VariantColours> = {
     border: "border-transparent",
     borderDisabled: "data-[disabled]:border-transparent",
   },
+  /* White with a soft edge, a faint shadow and a calm label: the label identifies the button, so
+     the edge does not need 3:1. Hover and press step the fill gently and darken the label. */
   outline: {
     bg: "bg-surface",
     bgHover: "hover:bg-muted",
     bgPressed: "active:bg-muted-hover",
     bgDisabled: "data-[disabled]:bg-surface",
-    fg: "text-primary",
+    fg: "text-secondary",
     fgHover: "hover:text-primary",
     fgPressed: "active:text-primary",
     fgDisabled: "data-[disabled]:text-neutral-disabled",
-    border: "border-strong",
-    borderDisabled: "data-[disabled]:border-strong-disabled",
+    border: "border-soft",
+    borderDisabled: "data-[disabled]:border-soft-disabled",
+    shadow: "shadow-control",
+    shadowDisabled: "data-[disabled]:shadow-none",
   },
   ghost: {
     bg: "bg-transparent",
-    bgHover: "hover:bg-transparent",
-    bgPressed: "active:bg-muted",
+    bgHover: "hover:bg-muted",
+    bgPressed: "active:bg-muted-hover",
     bgDisabled: "data-[disabled]:bg-transparent",
-    fg: "text-primary",
-    fgHover: "hover:text-link",
-    fgPressed: "active:text-link",
+    fg: "text-secondary",
+    fgHover: "hover:text-primary",
+    fgPressed: "active:text-primary",
     fgDisabled: "data-[disabled]:text-neutral-disabled",
     border: "border-transparent",
     borderDisabled: "data-[disabled]:border-transparent",
   },
+  /* Outline in red: white, a soft red edge and the shadow, a red label, a red tint on hover and
+     press. The focus ring is red too (border-focus-error). */
   destructive: {
-    bg: "bg-transparent",
+    bg: "bg-surface",
     bgHover: "hover:bg-error-subtle",
     bgPressed: "active:bg-error-subtle-pressed",
-    bgDisabled: "data-[disabled]:bg-transparent",
+    bgDisabled: "data-[disabled]:bg-surface",
     fg: "text-error",
     fgHover: "hover:text-error",
     fgPressed: "active:text-error-pressed",
     fgDisabled: "data-[disabled]:text-error-disabled",
-    border: "border-error",
+    border: "border-error-soft",
     borderDisabled: "data-[disabled]:border-error-disabled",
+    shadow: "shadow-control",
+    shadowDisabled: "data-[disabled]:shadow-none",
+    ring: "focus-visible:focus-ring-error",
   },
   /* Solid red: only the button that confirms a destructive action, as the last step of a
      confirmation (the "Delete claim" button inside the "Delete claim?" dialog). */
@@ -121,6 +135,7 @@ const colours: Record<ButtonVariant, VariantColours> = {
     fgDisabled: "data-[disabled]:text-on-error-disabled",
     border: "border-transparent",
     borderDisabled: "data-[disabled]:border-transparent",
+    ring: "focus-visible:focus-ring-error",
   },
 };
 
@@ -128,7 +143,8 @@ const colours: Record<ButtonVariant, VariantColours> = {
 function colourClasses(variant: ButtonVariant, loading: boolean) {
   const c = colours[variant];
   const interactive = loading ? [] : [c.bgHover, c.fgHover, c.bgPressed, c.fgPressed];
-  return [c.bg, c.fg, c.border, ...interactive, c.bgDisabled, c.fgDisabled, c.borderDisabled].join(" ");
+  const extra = [c.shadow, c.shadowDisabled, c.ring].filter(Boolean);
+  return [c.bg, c.fg, c.border, ...interactive, c.bgDisabled, c.fgDisabled, c.borderDisabled, ...extra].join(" ");
 }
 
 const base = [
@@ -139,7 +155,7 @@ const base = [
   "focus-visible:focus-ring",
   // Disabled: a faded version of the variant; no hover or pressed change ([data-disabled] rules come last).
   "data-[disabled]:cursor-not-allowed",
-  "transition-[background-color,color,border-color] duration-fast ease-standard motion-reduce:transition-none",
+  "transition-[background-color,color,border-color,box-shadow] duration-fast ease-standard motion-reduce:transition-none",
   "data-[loading]:cursor-progress",
 ].join(" ");
 

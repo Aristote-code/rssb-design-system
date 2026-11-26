@@ -5,7 +5,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
-const SKIP_DIRS = new Set(["node_modules", ".next", ".next-build", "_review", "scripts"]);
+const SKIP_DIRS = new Set(["node_modules", ".next", ".next-build", ".netlify", "out", "_review", "scripts"]);
 const EXT = new Set([".ts", ".tsx", ".css", ".mjs", ".js"]);
 const HEX = /#[0-9a-fA-F]{3,8}\b/g;
 const FN = new RegExp("\\b(" + ["rg" + "ba?", "hs" + "la?"].join("|") + ")\\s*\\(", "g");

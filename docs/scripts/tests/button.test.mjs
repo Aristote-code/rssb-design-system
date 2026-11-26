@@ -2,8 +2,9 @@
 // (or alone: npm run test:button, or node scripts/tests/button.test.mjs [baseUrl]).
 //
 // 0. Source: registry/ui/button.tsx styles itself with RSSB preset classes only.
-// 1. Keyboard (Button page): Tab reaches every enabled Button with a visible 2px border-focus
-//    outline, never a disabled one (a disabled asChild link, aria-disabled="true", counts as
+// 1. Keyboard (Button page): Tab reaches every enabled Button with a visible 2px outline in
+//    border-focus (border-focus-error on the red variants, destructive and destructive-confirm),
+//    never a disabled one (a disabled asChild link, aria-disabled="true", counts as
 //    disabled), and no overflow container cuts the ring; loading buttons stay in the tab order.
 // 2. Clicks (Loading example): Space and Enter activate it; while loading, Enter, Space, a pointer
 //    click and element.click() do not call onClick, focus stays, the width does not change.
@@ -14,9 +15,10 @@
 //    out of the tab order, a click and Enter do not navigate or call onClick) and looks exactly like
 //    the disabled button.
 // 4b. Rendered contrast (md fixtures, light and dark): every variant's label on the painted fill at rest,
-//    hover and press (4.5:1) and disabled (3:1); the destructive-confirm focus ring 3:1 (ring or gap).
+//    hover and press (4.5:1) and disabled (3:1); the destructive-confirm (red) focus ring 3:1 (ring or gap).
 // 4c. Focus ring (fixtures, light and dark): every variant x size as button, icon-only and link,
-//    focused by a real Tab: 2px solid border-focus outline, offset 2px, own border unchanged, and on
+//    focused by a real Tab: 2px solid outline in the variant's ring colour (border-focus, or
+//    border-focus-error on destructive and destructive-confirm), offset 2px, own border unchanged, and on
 //    screen the ring sits 4px outside the box on all sides, 2px thick, with a 2px gap; a mouse click
 //    draws no ring. The Button page's static Focus-visible cells render exactly the Tab-focus ring.
 // 5. No console errors on the Button page and fixtures; axe on the Button page (AXE_PATH).
@@ -27,6 +29,9 @@ const FIXTURES = "/components/button/fixtures";
 const HEIGHT = { sm: 36, md: 40, lg: 48 };
 const ICON = { sm: 16, md: 20, lg: 20 };
 const BUTTONS = 'main [data-rssb="button"]';
+// The red variants carry a red focus ring (border-focus-error); every other variant border-focus.
+const RED = /^(destructive|destructive-confirm)$/;
+const ringVar = (variant) => (RED.test(variant) ? "--rssb-border-focus-error" : "--rssb-border-focus");
 
 section("SOURCE");
 await registryUsesPreset("button");
@@ -50,14 +55,17 @@ const browser = await chromium.launch();
         return { id: String(i), disabled: e.matches(":disabled") || inertLink, loading: e.hasAttribute("data-loading") };
       }),
   );
-  const focusRing = await page.evaluate(() => {
-    const probe = document.createElement("div");
-    probe.style.color = "var(--rssb-border-focus)";
-    document.body.append(probe);
-    const c = getComputedStyle(probe).color;
-    probe.remove();
-    return c;
-  });
+  const colourOf = (v) =>
+    page.evaluate((v) => {
+      const probe = document.createElement("div");
+      probe.style.color = `var(${v})`;
+      document.body.append(probe);
+      const c = getComputedStyle(probe).color;
+      probe.remove();
+      return c;
+    }, v);
+  const focusRing = await colourOf("--rssb-border-focus");
+  const errorRing = await colourOf("--rssb-border-focus-error");
   const seen = new Map();
   await page.locator("body").press("Home");
   for (let i = 0; i < 700; i++) {
@@ -79,7 +87,9 @@ const browser = await chromium.launch();
         const y = c.overflowY !== "visible" && (b.top - ext < t - 0.01 || b.bottom + ext > t + n.clientHeight + 0.01);
         if (x || y) clippedBy = `${n.tagName.toLowerCase()}.${String(n.className).split(" ").slice(0, 3).join(".")}`;
       }
-      return { id: a.dataset.testId, label: a.getAttribute("aria-label") ?? a.textContent.trim(), visible: a.matches(":focus-visible"), style: cs.outlineStyle, width: cs.outlineWidth, offset: cs.outlineOffset, color: cs.outlineColor, clippedBy };
+      // A red variant: the destructive label (text-error) or the solid red fill (bg-error).
+      const red = /(^|\s)(text-error|bg-error)(\s|$)/.test(String(a.className));
+      return { id: a.dataset.testId, label: a.getAttribute("aria-label") ?? a.textContent.trim(), red, visible: a.matches(":focus-visible"), style: cs.outlineStyle, width: cs.outlineWidth, offset: cs.outlineOffset, color: cs.outlineColor, clippedBy };
     });
     if (info === "body" && i > 10) break;
     if (info && info !== "body" && !seen.has(info.id)) seen.set(info.id, info);
@@ -90,9 +100,11 @@ const browser = await chromium.launch();
   check(disabled.every((b) => !seen.has(b.id)), `Tab skips all ${disabled.length} disabled Buttons (aria-disabled links included)`);
   check(all.filter((b) => b.loading).every((b) => seen.has(b.id)), `loading Buttons stay in the tab order (${all.filter((b) => b.loading).length})`);
   const rings = [...seen.values()];
+  const wrongRing = rings.filter((r) => !(r.visible && r.style === "solid" && r.width === "2px" && r.offset === "2px" && r.color === (r.red ? errorRing : focusRing)));
   check(
-    rings.every((r) => r.visible && r.style === "solid" && r.width === "2px" && r.offset === "2px" && r.color === focusRing),
-    `every focused Button shows a 2px solid outline, offset 2px, in border-focus (${focusRing})`,
+    wrongRing.length === 0 && rings.some((r) => r.red) && rings.some((r) => !r.red),
+    `every focused Button shows a 2px solid outline, offset 2px: border-focus (${focusRing}) on ${rings.filter((r) => !r.red).length}, border-focus-error (${errorRing}) on the ${rings.filter((r) => r.red).length} red ones`,
+    wrongRing.slice(0, 4).map((r) => `${r.label}: ${r.color}${r.red ? " (red variant)" : ""}`),
   );
   const cut = rings.filter((r) => r.clippedBy);
   check(cut.length === 0, `no focused Button's ring is cut off by an overflow container (${rings.length} rings, 1440 wide)`, cut.slice(0, 4).map((r) => `${r.label}: ${r.clippedBy}`));
@@ -297,8 +309,8 @@ const browser = await chromium.launch();
   for (const theme of ["light", "dark"]) {
     const { ctx, page } = await open(browser, FIXTURES, { reducedMotion: "reduce", colorScheme: theme });
     await page.evaluate((t) => document.documentElement.setAttribute("data-theme", t), theme);
-    const look = (sel) =>
-      page.$eval(sel, (el) => {
+    const look = (sel, ringVarName = "--rssb-border-focus") =>
+      page.$eval(sel, (el, ringVarName) => {
         const rgb = (c) => (c.match(/[\d.]+/g) ?? []).map(Number);
         const paint = (e) => {
           for (let n = e; n; n = n.parentElement) {
@@ -317,14 +329,14 @@ const browser = await chromium.launch();
         };
         const fill = paint(el);
         const pageBg = paint(el.parentElement);
-        // The ring colour is border-focus (the keyboard test checks the outline uses it).
+        // The ring colour of the variant (the keyboard and focus tests check the outline uses it).
         const probe = document.createElement("span");
-        probe.style.color = "var(--rssb-border-focus)";
+        probe.style.color = `var(${ringVarName})`;
         document.body.append(probe);
         const ring = rgb(getComputedStyle(probe).color).slice(0, 3);
         probe.remove();
         return { label: ratio(rgb(getComputedStyle(el).color).slice(0, 3), fill), ring: ratio(ring, fill), gap: ratio(pageBg, fill) };
-      });
+      }, ringVarName);
     const variants = await page.$$eval('[data-case$="-md-default"]', (els) => els.map((e) => e.dataset.case.replace(/-md-default$/, "")));
     const low = [];
     for (const v of variants) {
@@ -332,33 +344,33 @@ const browser = await chromium.launch();
       const b = page.locator(sel);
       await b.scrollIntoViewIfNeeded();
       await page.mouse.move(0, 0);
-      const rest = await look(sel);
+      const rest = await look(sel, ringVar(v));
       const box = await b.boundingBox();
       await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
       await page.waitForTimeout(50);
-      const hover = await look(sel);
+      const hover = await look(sel, ringVar(v));
       await page.mouse.down();
       await page.waitForTimeout(50);
-      const pressed = await look(sel);
+      const pressed = await look(sel, ringVar(v));
       await page.mouse.up();
       await page.mouse.move(0, 0);
       const disabled = await look(`[data-case="${v}-md-disabled"] > button`);
       for (const [state, r, min] of [["rest", rest.label, 4.5], ["hover", hover.label, 4.5], ["pressed", pressed.label, 4.5], ["disabled", disabled.label, 3]]) if (r < min) low.push(`${v} ${state} ${r.toFixed(2)}:1`);
       if (v === "destructive-confirm") {
-        console.log(`      ${theme} destructive-confirm label: rest ${rest.label.toFixed(2)}, hover ${hover.label.toFixed(2)}, pressed ${pressed.label.toFixed(2)}, disabled ${disabled.label.toFixed(2)}; focus ring ${rest.ring.toFixed(2)} on fill, page gap ${rest.gap.toFixed(2)}`);
+        console.log(`      ${theme} destructive-confirm label: rest ${rest.label.toFixed(2)}, hover ${hover.label.toFixed(2)}, pressed ${pressed.label.toFixed(2)}, disabled ${disabled.label.toFixed(2)}; red focus ring ${rest.ring.toFixed(2)} on fill, page gap ${rest.gap.toFixed(2)}`);
         for (const [state, x] of [["rest", rest], ["hover", hover], ["pressed", pressed]]) if (Math.max(x.ring, x.gap) < 3) low.push(`${v} ${state} focus ring ${x.ring.toFixed(2)}:1, gap ${x.gap.toFixed(2)}:1`);
         if (!(hover.label > rest.label && pressed.label >= hover.label)) low.push(`${v}: hover and press did not darken the fill (label ${rest.label.toFixed(2)} / ${hover.label.toFixed(2)} / ${pressed.label.toFixed(2)})`);
       }
     }
-    check(variants.length === 7 && low.length === 0, `${theme}: ${variants.length} variants, label 4.5:1 at rest, hover and press, disabled 3:1; destructive-confirm focus ring 3:1`, low);
+    check(variants.length === 7 && low.length === 0, `${theme}: ${variants.length} variants, label 4.5:1 at rest, hover and press, disabled 3:1; destructive-confirm red focus ring 3:1`, low);
     await ctx.close();
   }
 }
 
 // ---- 4c. Focus ring geometry, both themes -------------------------------------------------------
 // Fixtures: every variant x size as a button, an icon-only button and an asChild link, focused by a
-// real Tab. Computed: :focus-visible, solid 2px outline, offset 2px, colour = border-focus, the
-// variant's own border unchanged. Rendered (2x screenshot, scanned from outside in along the middle of
+// real Tab. Computed: :focus-visible, solid 2px outline, offset 2px, colour = the variant's ring
+// (border-focus; border-focus-error on destructive and destructive-confirm), own border unchanged. Rendered (2x screenshot, scanned from outside in along the middle of
 // each side): the ring's outer edge is 4px outside the button box, the ring is 2px thick and the page
 // shows through a gap of at least 2px (exactly 2 where the button has a fill or border). A mouse click
 // focuses without :focus-visible and draws nothing outside the button. Button page: each static
@@ -388,15 +400,15 @@ const browser = await chromium.launch();
     const page = await ctx.newPage();
     const decoder = await ctx.newPage(); // decodes screenshots on a canvas (no image library needed)
     const setTheme = () => page.evaluate((t) => document.documentElement.setAttribute("data-theme", t), theme);
-    const ringRgb = async () =>
-      page.evaluate(() => {
+    const ringRgb = async (v) =>
+      page.evaluate((v) => {
         const p = document.createElement("span");
-        p.style.color = "var(--rssb-border-focus)";
+        p.style.color = `var(${v})`;
         document.body.append(p);
         const c = getComputedStyle(p).color;
         p.remove();
         return c;
-      });
+      }, v);
     // Scan a screenshot of the button plus PAD from each side's midpoint inwards: [outer edge, ring, gap] in CSS px.
     const scan = async (el, ring) => {
       const box = await el.boundingBox();
@@ -444,8 +456,10 @@ const browser = await chromium.launch();
     // Fixtures: every variant x size x (button, icon-only, link), real Tab.
     await page.goto(base + FIXTURES, { waitUntil: "networkidle" });
     await setTheme();
-    const focusRing = await ringRgb();
-    const ring = focusRing.match(/\d+/g).slice(0, 3).map(Number);
+    const rings = { "--rssb-border-focus": await ringRgb("--rssb-border-focus"), "--rssb-border-focus-error": await ringRgb("--rssb-border-focus-error") };
+    const ringOf = (variant) => rings[ringVar(variant)];
+    const rgbOf = (c) => c.match(/\d+/g).slice(0, 3).map(Number);
+    const variantOf = (id) => /^(destructive-confirm|[a-z]+)-/.exec(id)[1];
     const ids = await page.$$eval('[data-case$="-default"], [data-case$="-icon-only"], [data-case$="-link"]', (els) => els.map((e) => e.dataset.case));
     const badComputed = [];
     const badGeometry = [];
@@ -457,8 +471,8 @@ const browser = await chromium.launch();
       const rest = await computed(el);
       await tabTo(page, el);
       const f = await computed(el);
-      if (!(f.focused && f.visible && f.style === "solid" && f.width === "2px" && f.offset === "2px" && f.color === focusRing && f.border === rest.border)) badComputed.push(`${id}: ${JSON.stringify(f)} (border at rest ${rest.border})`);
-      const { sides } = await scan(el, ring);
+      if (!(f.focused && f.visible && f.style === "solid" && f.width === "2px" && f.offset === "2px" && f.color === ringOf(variantOf(id)) && f.border === rest.border)) badComputed.push(`${id}: ${JSON.stringify(f)} (border at rest ${rest.border}; ring expected ${ringOf(variantOf(id))})`);
+      const { sides } = await scan(el, rgbOf(ringOf(variantOf(id))));
       const filled = !/^(tertiary|ghost)-/.test(id); // tertiary and ghost: no fill, no border, the page runs on inside
       for (const [side, s] of Object.entries(sides)) {
         const ok = Math.abs(s.outside - 4) <= 0.5 && Math.abs(s.ring - 2) <= 0.5 && s.gap >= 1.5 && (!filled || s.gap <= 2.5);
@@ -470,12 +484,12 @@ const browser = await chromium.launch();
       await el.evaluate((e) => e.addEventListener("click", (ev) => ev.preventDefault(), { once: true }));
       await el.click();
       const m = await computed(el);
-      const { sides: ms } = await scan(el, ring);
+      const { sides: ms } = await scan(el, rgbOf(ringOf(variantOf(id))));
       const drawn = Object.entries(ms).filter(([, s]) => s.outside > 0.5).map(([side, s]) => `${side} ${s.outside}px`);
       if (!m.focused || m.visible || m.style !== "none" || drawn.length) clickRing.push(`${id}: focused ${m.focused}, focus-visible ${m.visible}, outline ${m.style}; ring pixels outside the button: ${drawn.join(", ") || "none"}`);
       await page.evaluate(() => document.activeElement?.blur());
     }
-    check(ids.length === 63 && badComputed.length === 0, `${theme}: Tab on ${ids.length} fixtures (7 variants x 3 sizes x button, icon-only, link): focus-visible, solid 2px, offset 2px, ${focusRing}, own border unchanged`, badComputed.slice(0, 4));
+    check(ids.length === 63 && badComputed.length === 0, `${theme}: Tab on ${ids.length} fixtures (7 variants x 3 sizes x button, icon-only, link): focus-visible, solid 2px, offset 2px, ${rings["--rssb-border-focus"]} (border-focus-error ${rings["--rssb-border-focus-error"]} on destructive and destructive-confirm), own border unchanged`, badComputed.slice(0, 4));
     check(badGeometry.length === 0, `${theme}: on screen every ring sits 4px outside the button box on all four sides, 2px thick, with a 2px gap showing the page`, badGeometry.slice(0, 6));
     check(clickRing.length === 0, `${theme}: a mouse click on each of the ${ids.length} fixtures focuses without :focus-visible and draws no ring`, clickRing.slice(0, 4));
 
@@ -492,6 +506,8 @@ const browser = await chromium.launch();
       await page.mouse.move(0, 0);
       await page.evaluate(() => document.activeElement?.blur());
       const still = await computed(forced);
+      const ring = rgbOf(ringOf(v));
+      if (still.color !== ringOf(v)) mismatch.push(`${v}: static ring ${still.color}, expected ${ringOf(v)}`);
       const shot = await scan(forced, ring);
       await tabTo(page, plain);
       const real = await computed(plain);

@@ -15,12 +15,12 @@ export function Example() {
 1. **One `primary` per view.** It is the action that moves the person forward. Everything else is `secondary`, `tertiary`, `outline` or `ghost`. (A confirmation dialog's `destructive-confirm` takes the primary's place there.)
 2. **Pick the variant by job, not by looks.**
    - `secondary`: a useful second action beside the primary (Save draft).
-   - `outline`: neutral actions (Back, Cancel) and the safe choice beside a destructive button.
+   - `outline`: neutral actions (Back, Cancel) and the safe choice beside a destructive button. White, a soft grey edge (`border-soft`), a faint shadow and a grey label: calm next to the primary.
    - `tertiary`: a lighter brand action that adds to the task (Add another dependant). Indigo label.
-   - `ghost`: actions that repeat in table rows, cards and toolbars (Edit, View details). Neutral label.
+   - `ghost`: actions that repeat in table rows, cards and toolbars (Edit, View details). Grey label, a faint grey fill on hover.
    - Tertiary or ghost? If it appears once and moves the task on, `tertiary`. If it repeats per row or card, `ghost`.
 3. **Red only for deleting or irreversible actions, and solid red only to confirm.**
-   - `destructive` (outlined red) starts a destructive action on a page, card or menu ("Delete claim"). It opens a confirmation that names what will be lost; it never deletes on the first press.
+   - `destructive` (outlined red: white, a soft red edge, red label) starts a destructive action on a page, card or menu ("Delete claim"). It opens a confirmation that names what will be lost; it never deletes on the first press.
    - `destructive-confirm` (solid red, white label) is only the last step of that confirmation: the button inside the "Delete claim?" dialog. It repeats the verb of the title ("Delete claim", never "OK", "Yes" or "Confirm"), comes last in the footer, and an `outline` safe choice ("Keep claim") sits before it. One per view.
    - Never solid red as a first step, in a toolbar, table row, card or menu, or for anything that is not destructive (Sign out, Cancel editing and Close are not destructive: use `outline` or `ghost`).
 4. **Size by context, and match neighbours.** `md` (40, default) for forms, pages, dialogs; `lg` (48) for one main action on a mobile screen and for the stacked footer of a bottom sheet. `sm` (36) only in dense desktop tables and toolbars used with a pointer: on touch screens use `md` or larger. Every control in a row uses the same size.
@@ -30,7 +30,7 @@ export function Example() {
 8. **Icons are RSSB icon names.** `leadingIcon="add"`, `trailingIcon="arrow-right"`: the button draws them at its size (16 at `sm`, 20 at `md` and `lg`). For `iconOnly`, the child is `<Icon name="search-normal" />` from `@/components/ui/icon`, with no `size`. Never pass an element or an icon from another library ([icon.md](icon.md)).
 9. **Navigation is a link.** Use `asChild` with an `<a>` or `next/link` inside. `loading` does not work with `asChild`. With `disabled`, the link is made inert: `aria-disabled`, out of the tab order, clicks do nothing.
 10. **`type="submit"` only on the button that submits the form.** The default is `type="button"`.
-11. **Never restyle.** No colour, height, padding, radius or font classes and no `style` colours. `className` is for layout only (margin, `w-full`, flex). If no variant fits, report it.
+11. **Never restyle.** No colour, border, shadow, height, padding, radius or font classes and no `style` colours. `className` is for layout only (margin, `w-full`, flex). The soft edge of `outline` and `destructive` is deliberate: the label identifies the button, so the edge does not need 3:1; never darken it to `border-strong`. The focus ring is indigo, and red on `destructive` and `destructive-confirm`; never change it. If no variant fits, report it.
 12. **Labels:** verb + noun, sentence case, one to three words, no full stop, from the translation files.
 
 ## Good examples

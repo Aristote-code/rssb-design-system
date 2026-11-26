@@ -42,7 +42,7 @@
       "avoid": "The main action of a form."
     },
     "ghost": {
-      "intent": "The quietest button: neutral label, no fill or edge until pressed. For actions that repeat in tables, cards and toolbars.",
+      "intent": "The quietest button: a grey label with no fill or edge until hovered, then a faint grey fill. For actions that repeat in tables, cards and toolbars.",
       "use": "Edit, View details in a table row.",
       "avoid": "Standalone actions that must be found; anything destructive."
     },
@@ -79,7 +79,7 @@
     },
     "focus-visible": {
       "trigger": "Keyboard focus.",
-      "behaviour": "Keeps the state's colours and adds a focus-ring-width outline in border-focus, focus-ring-offset away. Never remove it."
+      "behaviour": "Keeps the state's colours and adds a focus-ring-width outline, focus-ring-offset away: border-focus (indigo) on every variant, border-focus-error (red) on destructive and destructive-confirm. Never remove it."
     },
     "pressed": {
       "trigger": "Pointer or key down.",
@@ -140,7 +140,7 @@
   "accessibility": [
     "An iconOnly button must have aria-label (or aria-labelledby) that names the action, such as \"Search members\".",
     "Slot icons (leadingIcon, trailingIcon) are hidden from screen readers. Never put meaning only in an icon.",
-    "Never remove or restyle the focus outline (focus-ring-width in border-focus, focus-ring-offset gap).",
+    "Never remove or restyle the focus outline (focus-ring-width in border-focus, red border-focus-error on the destructive variants, focus-ring-offset gap).",
     "A disabled button cannot be focused, so it cannot explain itself: show the reason as visible text and point aria-describedby at it.",
     "While loading the button stays focusable and sets aria-busy. Announce the result in a role=\"status\" region; the spinner is not read out.",
     "Navigation is a link: use asChild with an <a> or next/link inside, never onClick that changes the location.",

@@ -281,6 +281,11 @@
       "utility": "border-color"
     },
     {
+      "class": "border-focus-error",
+      "token": "border-focus-error",
+      "utility": "border-color"
+    },
+    {
       "class": "border-primary",
       "token": "border-primary",
       "utility": "border-color"
@@ -318,6 +323,21 @@
     {
       "class": "border-strong-disabled",
       "token": "border-strong-disabled",
+      "utility": "border-color"
+    },
+    {
+      "class": "border-soft",
+      "token": "border-soft",
+      "utility": "border-color"
+    },
+    {
+      "class": "border-soft-disabled",
+      "token": "border-soft-disabled",
+      "utility": "border-color"
+    },
+    {
+      "class": "border-error-soft",
+      "token": "border-error-soft",
       "utility": "border-color"
     },
     {
@@ -671,6 +691,11 @@
       "utility": "border-radius"
     },
     {
+      "class": "shadow-control",
+      "token": "shadow-control",
+      "utility": "box-shadow"
+    },
+    {
       "class": "shadow-subtle",
       "token": "shadow-subtle",
       "utility": "box-shadow"
@@ -814,6 +839,11 @@
       "class": "focus-ring",
       "token": "focus-ring-width, focus-ring-offset, border-focus",
       "utility": "outline (style, width, offset, colour): use as focus-visible:focus-ring"
+    },
+    {
+      "class": "focus-ring-error",
+      "token": "border-focus-error",
+      "utility": "outline colour of the focus ring on red actions, after focus-ring: use as focus-visible:focus-ring-error"
     },
     {
       "class": "stroke-selection-mark-width",

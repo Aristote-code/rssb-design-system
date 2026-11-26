@@ -3,7 +3,7 @@ import path from "node:path";
 import type * as React from "react";
 import type { Metadata } from "next";
 import { ComponentPreview } from "@/components/docs/ComponentPreview";
-import { CellText, Chip, DocTable } from "@/components/docs/DocTable";
+import { CellText, Chip, ChipList, DocTable } from "@/components/docs/DocTable";
 import { DocPage } from "@/components/docs/DocPage";
 import { Example } from "@/components/docs/Example";
 import { InheritedProps } from "@/components/docs/InheritedProps";
@@ -237,7 +237,7 @@ const examples: ButtonExample[] = [
     id: "outline",
     title: "Outline",
     Component: Outline,
-    notes: "For neutral actions such as Back or Cancel, the safe choice beside a destructive button, and actions of equal weight in a group. The border marks the edge on any surface.",
+    notes: "For neutral actions such as Back or Cancel, the safe choice beside a destructive button, and actions of equal weight in a group. White with a soft grey edge, a faint shadow and a grey label, so it stays calm beside the primary; on hover the fill tints and the label darkens.",
   },
   { id: "outline-sizes", title: "Outline sizes", Component: OutlineSizes },
   { id: "outline-leading-icon", title: "Outline with leading icon", Component: OutlineLeadingIcon },
@@ -269,7 +269,7 @@ const examples: ButtonExample[] = [
     id: "ghost",
     title: "Ghost",
     Component: Ghost,
-    notes: "The quietest button: a neutral label with no fill or edge until pressed. For actions that repeat in tables, cards and toolbars, such as Edit or View details. Place it where the layout shows which content it belongs to.",
+    notes: "The quietest button: a grey label with no fill or edge until hovered, then a faint grey fill. For actions that repeat in tables, cards and toolbars, such as Edit or View details. Place it where the layout shows which content it belongs to.",
   },
   { id: "ghost-sizes", title: "Ghost sizes", Component: GhostSizes },
   { id: "ghost-leading-icon", title: "Ghost with leading icon", Component: GhostLeadingIcon },
@@ -294,7 +294,7 @@ const examples: ButtonExample[] = [
     title: "Destructive",
     Component: Destructive,
     notes: [
-      "Outlined red, for starting an action that deletes data or cannot easily be undone, such as Delete claim. It never deletes on the first press: it opens a confirmation that names what will be lost.",
+      "Outlined red, for starting an action that deletes data or cannot easily be undone, such as Delete claim: white with a soft red edge and a red label, tinted red on hover. It never deletes on the first press: it opens a confirmation that names what will be lost.",
       "Do not give it a trailing icon or a loading state: the confirmation does the work, with a destructive-confirm button.",
     ],
   },
@@ -474,9 +474,14 @@ function forcedColours(variant: ButtonVariant, state: StateId): React.CSSPropert
   return { backgroundColor: bg ? `var(--rssb-${bg})` : "transparent", color: `var(--rssb-${fg})` };
 }
 
-/* Focus-visible drawn statically with the class the Button applies on keyboard focus (focus-ring,
-   without the focus-visible: prefix), so the cell is the real ring. Important (!) so the docs'
-   :focus:not(:focus-visible) reset cannot remove it when the cell is clicked. */
+/* Focus-visible drawn statically with the classes the Button applies on keyboard focus (focus-ring,
+   and focus-ring-error on the red variants, without the focus-visible: prefix), so the cell is the
+   real ring. Important (!) so the docs' :focus:not(:focus-visible) reset cannot remove it when the
+   cell is clicked. Keyed by the ring token in the Button's colour table. */
+const STATIC_RING: Record<string, string> = {
+  "border-focus": "!focus-ring",
+  "border-focus-error": "!focus-ring !focus-ring-error",
+};
 function StateButton({ variant, state }: { variant: ButtonVariant; state: StateId }) {
   return (
     <Button
@@ -484,7 +489,7 @@ function StateButton({ variant, state }: { variant: ButtonVariant; state: StateI
       disabled={state === "disabled"}
       loading={state === "loading"}
       aria-label={`Save, ${variant}, ${STATES.find((s) => s.id === state)!.label.toLowerCase()}`}
-      className={state === "focus" ? "!focus-ring" : undefined}
+      className={state === "focus" ? STATIC_RING[buttonColours()[variant].ring ?? "border-focus"] : undefined}
       style={forcedColours(variant, state)}
       {...(state === "hover" || state === "focus" || state === "pressed" ? { "data-force-state": state } : {})}
     >
@@ -506,26 +511,45 @@ const statesCode = `// Default
 // stays focusable, ignores clicks.
 <Button loading>Save</Button>`;
 
-/** One row per variant and state: the fill and label tokens the component uses. */
+/** One row per variant and state: the fill, label and edge tokens the component uses (edge: the
+    border, and the shadow where the variant has one), then the focus ring of each variant. */
 function colourRows() {
   const STATE_KEYS = [
-    ["default", "bg", "fg"],
-    ["hover", "bgHover", "fgHover"],
-    ["pressed", "bgPressed", "fgPressed"],
-    ["disabled", "bgDisabled", "fgDisabled"],
+    ["default", "bg", "fg", "border"],
+    ["hover", "bgHover", "fgHover", "border"],
+    ["pressed", "bgPressed", "fgPressed", "border"],
+    ["disabled", "bgDisabled", "fgDisabled", "borderDisabled"],
   ] as const;
   return VARIANTS.flatMap((v) => {
     const c = buttonColours()[v.id];
-    return STATE_KEYS.map(([state, bg, fg]) => ({
-      key: `${v.id}-${state}`,
+    const rows = STATE_KEYS.map(([state, bg, fg, border]) => {
+      const shadow = state === "disabled" ? c.shadowDisabled : c.shadow;
+      return {
+        key: `${v.id}-${state}`,
+        cells: [
+          <CellText key="n">
+            {v.label} · {state}
+          </CellText>,
+          <Chip key="f">{c[bg] ?? "transparent"}</Chip>,
+          <Chip key="l">{c[fg]}</Chip>,
+          c[border] || shadow ? (
+            <ChipList key="e" items={[c[border], shadow].filter((t): t is string => Boolean(t))} />
+          ) : (
+            <CellText key="e">none</CellText>
+          ),
+        ],
+      };
+    });
+    rows.push({
+      key: `${v.id}-focus`,
       cells: [
-        <CellText key="n">
-          {v.label} · {state}
-        </CellText>,
-        <Chip key="f">{c[bg] ?? "transparent"}</Chip>,
-        <Chip key="l">{c[fg]}</Chip>,
+        <CellText key="n">{v.label} · focus-visible ring</CellText>,
+        <CellText key="f">as the state</CellText>,
+        <CellText key="l">as the state</CellText>,
+        <Chip key="e">{c.ring ?? "border-focus"}</Chip>,
       ],
-    }));
+    });
+    return rows;
   });
 }
 
@@ -751,25 +775,32 @@ export default function ButtonPage() {
         id="states"
         title="States"
         notes="Every variant in every state. Hover, focus-visible and pressed are drawn statically here; in use they follow the pointer and keyboard. Focus-visible shows only for keyboard focus."
-        a11y="Every variant gets the same focus ring: 2px in the border-focus colour, 2px outside the button's edge, at least 3:1 against the page in both themes. Tertiary and ghost have no fill or border, so the ring is their only visible edge. Never remove it."
+        a11y="Every variant gets the same focus ring: 2px, 2px outside the button's edge, at least 3:1 against the page in both themes. It is indigo (border-focus) on every variant and red (border-focus-error) on destructive and destructive-confirm, so a red action keeps a red ring. Tertiary and ghost have no fill or border, so the ring is their only visible edge. Never remove it."
         code={statesCode}
         label="Button states"
         after={
           <>
             <P>
-              The colour tokens behind each state. Outline keeps a <Code>border-strong</Code> border and destructive a{" "}
-              <Code>border-error</Code> border in every enabled state; disabled, they fade to{" "}
-              <Code>border-strong-disabled</Code> and <Code>border-error-disabled</Code> (a muted red, like the disabled
-              destructive label). The other variants have no border.
-              Destructive-confirm fills with <Code>bg-error</Code> and darkens on hover and press in both themes (no lighter
-              red keeps the white label at 4.5:1 and the focus ring at 3:1). Enabled labels are at least
-              4.5:1 on their fill; disabled labels at least 3:1, and never more saturated or higher in contrast
-              than the enabled label. Focus-visible keeps the state&apos;s colours and adds the
-              ring.
+              The colour tokens behind each state. Outline and destructive are white with a soft edge (
+              <Code>border-soft</Code>, <Code>border-error-soft</Code>) and the faint <Code>shadow-control</Code> in every
+              enabled state; disabled, the shadow goes and the edge fades to <Code>border-soft-disabled</Code> and{" "}
+              <Code>border-error-disabled</Code>. Their label names the action, so the edge only needs to be visible,
+              not 3:1; an input or checkbox, whose edge is the only cue, keeps <Code>border-strong</Code>. The other
+              variants have no border. Hover and press are small steps: a faint tint on the light variants (the outline
+              and ghost label also darken to <Code>text-primary</Code>), one shade darker on primary and
+              destructive-confirm, the same shade for hover and press. Enabled labels are at least 4.5:1 on their
+              fill; disabled labels at least 3:1, and never more saturated or higher in contrast than the enabled
+              label. Focus-visible keeps the state&apos;s colours and adds the ring: <Code>border-focus</Code>, or{" "}
+              <Code>border-focus-error</Code> on the two red variants.
             </P>
             <DocTable
               caption="Button colour tokens by variant and state"
-              columns={[{ label: "Variant · state", width: "28%" }, { label: "Fill", width: "38%" }, { label: "Label", width: "34%" }]}
+              columns={[
+                { label: "Variant · state", width: "25%" },
+                { label: "Fill", width: "25%" },
+                { label: "Label", width: "25%" },
+                { label: "Edge", width: "25%" },
+              ]}
               rows={colourRows()}
             />
           </>

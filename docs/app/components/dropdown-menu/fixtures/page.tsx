@@ -39,7 +39,8 @@ const LONG = [
 ];
 
 export default async function DropdownMenuFixtures({ searchParams }: { searchParams: Promise<{ open?: string }> }) {
-  const { open } = await searchParams;
+  // The static export (Netlify) has no query string; tests run against the dev server, which does.
+  const { open } = process.env.NEXT_OUTPUT === "export" ? { open: undefined } : await searchParams;
   const opened = (id: string) => (open === id ? { defaultOpen: true } : {});
   return (
     <main id="main" className="flex flex-col gap-24 py-24">

@@ -23,7 +23,7 @@ export default function ShadowPage() {
     <FoundationPage
       href="/foundations/shadow"
       title="Shadow"
-      lead="Two elevation shadows and a focus ring. Each has a light and a dark value."
+      lead="Two elevation shadows, the faint lift of a white button and a focus ring. Each has a light and a dark value."
       families={[
         {
           id: "scale",
@@ -36,9 +36,10 @@ export default function ShadowPage() {
         intro: (
           <>
             Use <Code>shadow-subtle</Code> for cards on the page and <Code>shadow-float</Code> for dialogs, menus and
-            popovers (the classes have the same names). <Code>shadow-focus-ring</Code> draws the focus ring for a control
-            that cannot use an outline; prefer the <Code>focus-visible:focus-ring</Code> class, a 2px outline in{" "}
-            <Code>border-focus</Code> with a 2px offset.
+            popovers (the classes have the same names). <Code>shadow-control</Code> is the 1px lift under the outline and
+            destructive Buttons; the Button applies it, so never add it yourself. <Code>shadow-focus-ring</Code> draws the
+            focus ring for a control that cannot use an outline; prefer the <Code>focus-visible:focus-ring</Code> class, a
+            2px outline in <Code>border-focus</Code> with a 2px offset.
           </>
         ),
         blocks: [

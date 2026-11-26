@@ -19,7 +19,8 @@
 //   type       each text style -> one class: text-content-regular sets size, line height and
 //              weight. font-sans, font-mono for the families.
 //   motion     duration-fast, ease-standard
-//   border     border = border-width (1px); focus-ring = the whole focus outline; other stroke
+//   border     border = border-width (1px); focus-ring = the whole focus outline (focus-ring-error
+//              turns its colour red, for the destructive Buttons); other stroke
 //              widths keep their full name: stroke-selection-mark-width
 //   breakpoint breakpoint-sm|md|lg -> the screens sm: md: lg: (640 / 768 / 1024; no xl, 2xl)
 //   layer      z-sticky|overlay|popover|toast -> the same class (Tailwind's z-10 ... z-50 are gone)
@@ -146,6 +147,8 @@ export function buildPreset(json) {
   const names = new Set((json.border?.tokens ?? []).map((t) => t.name));
   for (const n of ["border-width", "focus-ring-width", "focus-ring-offset"]) if (!names.has(n)) throw new Error(`build-preset: tokens.json has no ${n}`);
   add("focus-ring", "focus-ring-width, focus-ring-offset, border-focus", "outline (style, width, offset, colour): use as focus-visible:focus-ring");
+  if (!json.color.tokens.some((t) => t.name === "border-focus-error")) throw new Error("build-preset: tokens.json has no border-focus-error");
+  add("focus-ring-error", "border-focus-error", "outline colour of the focus ring on red actions, after focus-ring: use as focus-visible:focus-ring-error");
   // Other stroke widths (selection-mark-width): one stroke-* and one border-* class each, full name.
   for (const t of json.border?.tokens ?? []) {
     if (["border-width", "focus-ring-width", "focus-ring-offset"].includes(t.name)) continue;
@@ -210,7 +213,7 @@ export function buildPreset(json) {
   return { theme, classes, scale };
 }
 
-/** The .cjs source: plain data plus one plugin (the focus-ring utility). */
+/** The .cjs source: plain data plus one plugin (the focus-ring utilities). */
 export function presetSource(json) {
   const { theme } = buildPreset(json);
   return `// =============================================================================
@@ -237,6 +240,9 @@ module.exports = {
   theme: ${JSON.stringify(theme, null, 2).replace(/\n/g, "\n  ")},
   plugins: [
     // focus-ring: the RSSB focus outline in one class (use as focus-visible:focus-ring).
+    // focus-ring-error: the same ring in border-focus-error, for red actions only. It comes after
+    // focus-ring in this one rule set, so "focus-visible:focus-ring focus-visible:focus-ring-error"
+    // draws a red ring of the same width and offset whatever the class order.
     function rssbFocusRing({ addUtilities }) {
       addUtilities({
         ".focus-ring": {
@@ -244,6 +250,9 @@ module.exports = {
           "outline-width": "var(--rssb-focus-ring-width)",
           "outline-offset": "var(--rssb-focus-ring-offset)",
           "outline-color": "var(--rssb-border-focus)",
+        },
+        ".focus-ring-error": {
+          "outline-color": "var(--rssb-border-focus-error)",
         },
       });
     },

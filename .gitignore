@@ -19,3 +19,7 @@ docs/_review/**/*.webp
 # local env files
 .env
 .env.*
+
+# knowledge graph (local)
+graphify-out/
+docs/out/

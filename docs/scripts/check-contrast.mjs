@@ -13,9 +13,12 @@
 // 2. Docs chrome pairs, read from app/tokens.css (text/surface, focus/surface).
 // 3. Component pairs, read from the colour-state table (`const colours`) of EVERY component in
 //    registry/ui/ (scripts/lib/state-table.mjs): label on fill per state (4.5:1; disabled 3:1),
-//    border on fill and on the surfaces around it (3:1), focus ring against the fill or
-//    separated from it by a 3:1 offset gap (3:1). A new component is checked as soon as its
-//    source has the table; nothing here names a component.
+//    border on fill and on the surfaces around it (3:1), focus ring (border-focus, or the
+//    table's ring token) against the fill or separated from it by a 3:1 offset gap (3:1).
+//    A soft edge, a border token whose usage note says "Visible on" (border-soft,
+//    border-error-soft: the edge of a Button whose label identifies it, WCAG 1.4.11), is held to
+//    the decorative minimum on the surfaces instead of 3:1, and not checked against its own fill.
+//    A new component is checked as soon as its source has the table; nothing here names a component.
 //    Both themes: every disabled label, border and fill is no more saturated (OKLCH
 //    chroma) and has less contrast than the enabled one, so disabled reads as faded.
 // 4. Figma-exact pairs from audit.md 8.1 that fail, and the semantic token that
@@ -236,6 +239,9 @@ const STATES = [
   ["pressed", "bgPressed", "fgPressed"],
 ];
 const tokenHex = (name, th) => resolve(name, th);
+// Soft edges: border tokens whose usage note names the surfaces they are "Visible on" (decorative,
+// section 1b) rather than "Shown on" (3:1). On a Button the label identifies the control.
+const softEdge = new Set(decorative.map(([fg]) => fg));
 const components = readStateTables();
 for (const comp of components) {
   const label = comp.id[0].toUpperCase() + comp.id.slice(1);
@@ -253,18 +259,19 @@ for (const comp of components) {
           line(r >= 4.5, r, 4.5, `${label} ${name} ${state}: label ${c[fgKey]} on ${where}`);
           // Border that identifies the control, against its own fill (a fully transparent edge
           // draws nothing: the fill is the boundary; see "Border against the surfaces" below).
-          if (c.border && c[bgKey] && alphaOf(tokenHex(c.border, th)) > 0) {
+          if (c.border && c[bgKey] && alphaOf(tokenHex(c.border, th)) > 0 && !softEdge.has(c.border)) {
             const rb = ratio(tokenHex(c.border, th), tokenHex(fill, th));
             line(rb >= 3, rb, 3, `${label} ${name} ${state}: border ${c.border} on fill ${fill}`);
           }
           // Focus ring: 3:1 against the fill, or a 3:1 offset gap (the surface) between ring and fill.
+          const ringToken = c.ring ?? "border-focus";
           for (const gap of outer) {
-            const ringFill = ratio(tokenHex("border-focus", th), tokenHex(fill, th));
+            const ringFill = ratio(tokenHex(ringToken, th), tokenHex(fill, th));
             const gapFill = c[bgKey] ? ratio(tokenHex(gap, th), tokenHex(fill, th)) : Infinity;
             const ok = ringFill >= 3 || gapFill >= 3;
             const best = ringFill >= 3 ? ringFill : gapFill;
             if (!c[bgKey] && gap !== fill) continue; // transparent: the fill is the surface itself
-            line(ok, best, 3, `${label} ${name} ${state}: focus ring on ${where}${ringFill >= 3 ? "" : ` (ring ${ringFill.toFixed(2)}:1; separated by the ${gap} offset gap)`}`);
+            line(ok, best, 3, `${label} ${name} ${state}: focus ring ${ringToken} on ${where}${ringFill >= 3 ? "" : ` (ring ${ringFill.toFixed(2)}:1; separated by the ${gap} offset gap)`}`);
           }
         }
       }
@@ -289,15 +296,17 @@ for (const comp of components) {
         const behind = c.bg ? composite(tokenHex(c.bg, th), tokenHex(s, th)) : tokenHex(s, th);
         const seen = composite(edge, behind);
         const r = ratio(seen, tokenHex(s, th));
-        line(r >= 3, r, 3, `${label} ${name}: border ${c.border} on ${s}${seen !== edge.toLowerCase() ? ` (seen as ${seen})` : ""}`);
+        const min = softEdge.has(c.border) ? DECORATIVE_MIN[th] : 3;
+        line(r >= min, r, min, `${label} ${name}: border ${c.border} on ${s}${seen !== edge.toLowerCase() ? ` (seen as ${seen})` : ""}${softEdge.has(c.border) ? " (soft edge: the label identifies the control)" : ""}`);
       }
     }
   }
 }
+const ringTokens = new Set(["border-focus", ...components.flatMap((comp) => comp.variants.map((v) => v.c.ring).filter(Boolean))]);
 for (const th of ["light", "dark"]) {
-  for (const s of outer) {
-    const r = ratio(tokenHex("border-focus", th), tokenHex(s, th));
-    line(r >= 3, r, 3, `${th}: focus ring border-focus on ${s}`);
+  for (const ring of ringTokens) for (const s of outer) {
+    const r = ratio(tokenHex(ring, th), tokenHex(s, th));
+    line(r >= 3, r, 3, `${th}: focus ring ${ring} on ${s}`);
   }
 }
 
@@ -390,7 +399,7 @@ const figma = [
   ["Input border Neutrals200 on white (8.1 #38)", "#e4e7ec", "#ffffff", 3, "border-strong; neutral-200 is border-default (decorative)"],
   ["Text area border Gray/300 on white (8.1 #39)", "#d0d5dd", "#ffffff", 3, "border-strong; Gray/* dropped"],
   ["Input error border Error200 on white (8.1 #40)", "#fa9e9e", "#ffffff", 3, "border-error = error-600"],
-  ["Outlined button border Neutrals200 (8.1 #41)", "#e4e7ec", "#ffffff", 3, "border-strong = neutral-500"],
+  ["Outlined button border Neutrals200 (8.1 #41)", "#e4e7ec", "#ffffff", 3, "border-soft = neutral-300 (1.52:1): the label identifies the button, so 1.4.11 asks no 3:1 edge"],
   ["Selected ring #D7D3F4 (8.1 #42)", "#d7d3f4", "#ffffff", 3, "shadow-focus-ring / border-focus"],
   ["Selected ring #EBEEF5 (8.1 #43)", "#ebeef5", "#ffffff", 3, "shadow-focus-ring / border-focus"],
   ["Destructive ring #FEE7E7 (8.1 #44)", "#fee7e7", "#ffffff", 3, "shadow-focus-ring / border-focus"],

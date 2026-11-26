@@ -255,7 +255,7 @@
           "background": {
             "token": "bg-primary-pressed",
             "var": "--rssb-bg-primary-pressed",
-            "light": "#1c1364",
+            "light": "#2c1e9f",
             "dark": "#2c1e9f"
           },
           "label": {
@@ -584,16 +584,22 @@
             "dark": "#1a222c"
           },
           "label": {
-            "token": "text-primary",
-            "var": "--rssb-text-primary",
-            "light": "#10161d",
-            "dark": "#f9f9fb"
+            "token": "text-secondary",
+            "var": "--rssb-text-secondary",
+            "light": "#414e62",
+            "dark": "#ced2da"
           },
           "border": {
-            "token": "border-strong",
-            "var": "--rssb-border-strong",
-            "light": "#637083",
-            "dark": "#97a1af"
+            "token": "border-soft",
+            "var": "--rssb-border-soft",
+            "light": "#ced2da",
+            "dark": "#414e62"
+          },
+          "shadow": {
+            "token": "shadow-control",
+            "var": "--rssb-shadow-control",
+            "light": "0px 1px 2px 0px #10161d0d",
+            "dark": "0px 1px 2px 0px #0000004d"
           }
         },
         "hover": {
@@ -610,10 +616,16 @@
             "dark": "#f9f9fb"
           },
           "border": {
-            "token": "border-strong",
-            "var": "--rssb-border-strong",
-            "light": "#637083",
-            "dark": "#97a1af"
+            "token": "border-soft",
+            "var": "--rssb-border-soft",
+            "light": "#ced2da",
+            "dark": "#414e62"
+          },
+          "shadow": {
+            "token": "shadow-control",
+            "var": "--rssb-shadow-control",
+            "light": "0px 1px 2px 0px #10161d0d",
+            "dark": "0px 1px 2px 0px #0000004d"
           }
         },
         "pressed": {
@@ -630,10 +642,16 @@
             "dark": "#f9f9fb"
           },
           "border": {
-            "token": "border-strong",
-            "var": "--rssb-border-strong",
-            "light": "#637083",
-            "dark": "#97a1af"
+            "token": "border-soft",
+            "var": "--rssb-border-soft",
+            "light": "#ced2da",
+            "dark": "#414e62"
+          },
+          "shadow": {
+            "token": "shadow-control",
+            "var": "--rssb-shadow-control",
+            "light": "0px 1px 2px 0px #10161d0d",
+            "dark": "0px 1px 2px 0px #0000004d"
           }
         },
         "disabled": {
@@ -650,10 +668,14 @@
             "dark": "#868686"
           },
           "border": {
-            "token": "border-strong-disabled",
-            "var": "--rssb-border-strong-disabled",
+            "token": "border-soft-disabled",
+            "var": "--rssb-border-soft-disabled",
             "light": "#e4e7ec",
-            "dark": "#868686"
+            "dark": "#2a3442"
+          },
+          "shadow": {
+            "token": null,
+            "value": "none"
           }
         },
         "focus-visible": {
@@ -664,16 +686,22 @@
             "dark": "#1a222c"
           },
           "label": {
-            "token": "text-primary",
-            "var": "--rssb-text-primary",
-            "light": "#10161d",
-            "dark": "#f9f9fb"
+            "token": "text-secondary",
+            "var": "--rssb-text-secondary",
+            "light": "#414e62",
+            "dark": "#ced2da"
           },
           "border": {
-            "token": "border-strong",
-            "var": "--rssb-border-strong",
-            "light": "#637083",
-            "dark": "#97a1af"
+            "token": "border-soft",
+            "var": "--rssb-border-soft",
+            "light": "#ced2da",
+            "dark": "#414e62"
+          },
+          "shadow": {
+            "token": "shadow-control",
+            "var": "--rssb-shadow-control",
+            "light": "0px 1px 2px 0px #10161d0d",
+            "dark": "0px 1px 2px 0px #0000004d"
           },
           "outline": {
             "token": "border-focus",
@@ -690,16 +718,22 @@
             "dark": "#1a222c"
           },
           "label": {
-            "token": "text-primary",
-            "var": "--rssb-text-primary",
-            "light": "#10161d",
-            "dark": "#f9f9fb"
+            "token": "text-secondary",
+            "var": "--rssb-text-secondary",
+            "light": "#414e62",
+            "dark": "#ced2da"
           },
           "border": {
-            "token": "border-strong",
-            "var": "--rssb-border-strong",
-            "light": "#637083",
-            "dark": "#97a1af"
+            "token": "border-soft",
+            "var": "--rssb-border-soft",
+            "light": "#ced2da",
+            "dark": "#414e62"
+          },
+          "shadow": {
+            "token": "shadow-control",
+            "var": "--rssb-shadow-control",
+            "light": "0px 1px 2px 0px #10161d0d",
+            "dark": "0px 1px 2px 0px #0000004d"
           }
         }
       }
@@ -707,7 +741,7 @@
     {
       "name": "ghost",
       "default": false,
-      "intent": "The quietest button: neutral label, no fill or edge until pressed. For actions that repeat in tables, cards and toolbars.",
+      "intent": "The quietest button: a grey label with no fill or edge until hovered, then a faint grey fill. For actions that repeat in tables, cards and toolbars.",
       "use": "Edit, View details in a table row.",
       "avoid": "Standalone actions that must be found; anything destructive.",
       "tokens": {
@@ -717,6 +751,24 @@
             "value": "transparent"
           },
           "label": {
+            "token": "text-secondary",
+            "var": "--rssb-text-secondary",
+            "light": "#414e62",
+            "dark": "#ced2da"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          }
+        },
+        "hover": {
+          "background": {
+            "token": "bg-muted",
+            "var": "--rssb-bg-muted",
+            "light": "#f2f4f7",
+            "dark": "#2a3442"
+          },
+          "label": {
             "token": "text-primary",
             "var": "--rssb-text-primary",
             "light": "#10161d",
@@ -727,34 +779,18 @@
             "value": "transparent"
           }
         },
-        "hover": {
-          "background": {
-            "token": null,
-            "value": "transparent"
-          },
-          "label": {
-            "token": "text-link",
-            "var": "--rssb-text-link",
-            "light": "#3725c7",
-            "dark": "#afa8e9"
-          },
-          "border": {
-            "token": null,
-            "value": "transparent"
-          }
-        },
         "pressed": {
           "background": {
-            "token": "bg-muted",
-            "var": "--rssb-bg-muted",
-            "light": "#f2f4f7",
-            "dark": "#2a3442"
+            "token": "bg-muted-hover",
+            "var": "--rssb-bg-muted-hover",
+            "light": "#e4e7ec",
+            "dark": "#414e62"
           },
           "label": {
-            "token": "text-link",
-            "var": "--rssb-text-link",
-            "light": "#3725c7",
-            "dark": "#afa8e9"
+            "token": "text-primary",
+            "var": "--rssb-text-primary",
+            "light": "#10161d",
+            "dark": "#f9f9fb"
           },
           "border": {
             "token": null,
@@ -783,10 +819,10 @@
             "value": "transparent"
           },
           "label": {
-            "token": "text-primary",
-            "var": "--rssb-text-primary",
-            "light": "#10161d",
-            "dark": "#f9f9fb"
+            "token": "text-secondary",
+            "var": "--rssb-text-secondary",
+            "light": "#414e62",
+            "dark": "#ced2da"
           },
           "border": {
             "token": null,
@@ -805,10 +841,10 @@
             "value": "transparent"
           },
           "label": {
-            "token": "text-primary",
-            "var": "--rssb-text-primary",
-            "light": "#10161d",
-            "dark": "#f9f9fb"
+            "token": "text-secondary",
+            "var": "--rssb-text-secondary",
+            "light": "#414e62",
+            "dark": "#ced2da"
           },
           "border": {
             "token": null,
@@ -826,8 +862,10 @@
       "tokens": {
         "default": {
           "background": {
-            "token": null,
-            "value": "transparent"
+            "token": "bg-surface",
+            "var": "--rssb-bg-surface",
+            "light": "#ffffff",
+            "dark": "#1a222c"
           },
           "label": {
             "token": "text-error",
@@ -836,10 +874,16 @@
             "dark": "#f98686"
           },
           "border": {
-            "token": "border-error",
-            "var": "--rssb-border-error",
-            "light": "#f20d0d",
-            "dark": "#f76e6e"
+            "token": "border-error-soft",
+            "var": "--rssb-border-error-soft",
+            "light": "#fa9e9e",
+            "dark": "#c20a0a"
+          },
+          "shadow": {
+            "token": "shadow-control",
+            "var": "--rssb-shadow-control",
+            "light": "0px 1px 2px 0px #10161d0d",
+            "dark": "0px 1px 2px 0px #0000004d"
           }
         },
         "hover": {
@@ -856,10 +900,16 @@
             "dark": "#f98686"
           },
           "border": {
-            "token": "border-error",
-            "var": "--rssb-border-error",
-            "light": "#f20d0d",
-            "dark": "#f76e6e"
+            "token": "border-error-soft",
+            "var": "--rssb-border-error-soft",
+            "light": "#fa9e9e",
+            "dark": "#c20a0a"
+          },
+          "shadow": {
+            "token": "shadow-control",
+            "var": "--rssb-shadow-control",
+            "light": "0px 1px 2px 0px #10161d0d",
+            "dark": "0px 1px 2px 0px #0000004d"
           }
         },
         "pressed": {
@@ -876,16 +926,24 @@
             "dark": "#f98686"
           },
           "border": {
-            "token": "border-error",
-            "var": "--rssb-border-error",
-            "light": "#f20d0d",
-            "dark": "#f76e6e"
+            "token": "border-error-soft",
+            "var": "--rssb-border-error-soft",
+            "light": "#fa9e9e",
+            "dark": "#c20a0a"
+          },
+          "shadow": {
+            "token": "shadow-control",
+            "var": "--rssb-shadow-control",
+            "light": "0px 1px 2px 0px #10161d0d",
+            "dark": "0px 1px 2px 0px #0000004d"
           }
         },
         "disabled": {
           "background": {
-            "token": null,
-            "value": "transparent"
+            "token": "bg-surface",
+            "var": "--rssb-bg-surface",
+            "light": "#ffffff",
+            "dark": "#1a222c"
           },
           "label": {
             "token": "text-error-disabled",
@@ -896,14 +954,20 @@
           "border": {
             "token": "border-error-disabled",
             "var": "--rssb-border-error-disabled",
-            "light": "#ad7573",
+            "light": "#fccfcf",
             "dark": "#790707"
+          },
+          "shadow": {
+            "token": null,
+            "value": "none"
           }
         },
         "focus-visible": {
           "background": {
-            "token": null,
-            "value": "transparent"
+            "token": "bg-surface",
+            "var": "--rssb-bg-surface",
+            "light": "#ffffff",
+            "dark": "#1a222c"
           },
           "label": {
             "token": "text-error",
@@ -912,22 +976,30 @@
             "dark": "#f98686"
           },
           "border": {
-            "token": "border-error",
-            "var": "--rssb-border-error",
-            "light": "#f20d0d",
-            "dark": "#f76e6e"
+            "token": "border-error-soft",
+            "var": "--rssb-border-error-soft",
+            "light": "#fa9e9e",
+            "dark": "#c20a0a"
+          },
+          "shadow": {
+            "token": "shadow-control",
+            "var": "--rssb-shadow-control",
+            "light": "0px 1px 2px 0px #10161d0d",
+            "dark": "0px 1px 2px 0px #0000004d"
           },
           "outline": {
-            "token": "border-focus",
-            "var": "--rssb-border-focus",
-            "light": "#3725c7",
-            "dark": "#afa8e9"
+            "token": "border-focus-error",
+            "var": "--rssb-border-focus-error",
+            "light": "#c20a0a",
+            "dark": "#f98686"
           }
         },
         "loading": {
           "background": {
-            "token": null,
-            "value": "transparent"
+            "token": "bg-surface",
+            "var": "--rssb-bg-surface",
+            "light": "#ffffff",
+            "dark": "#1a222c"
           },
           "label": {
             "token": "text-error",
@@ -936,10 +1008,16 @@
             "dark": "#f98686"
           },
           "border": {
-            "token": "border-error",
-            "var": "--rssb-border-error",
-            "light": "#f20d0d",
-            "dark": "#f76e6e"
+            "token": "border-error-soft",
+            "var": "--rssb-border-error-soft",
+            "light": "#fa9e9e",
+            "dark": "#c20a0a"
+          },
+          "shadow": {
+            "token": "shadow-control",
+            "var": "--rssb-shadow-control",
+            "light": "0px 1px 2px 0px #10161d0d",
+            "dark": "0px 1px 2px 0px #0000004d"
           }
         }
       }
@@ -973,7 +1051,7 @@
           "background": {
             "token": "bg-error-hover",
             "var": "--rssb-bg-error-hover",
-            "light": "#790707",
+            "light": "#9d0909",
             "dark": "#490404"
           },
           "label": {
@@ -991,7 +1069,7 @@
           "background": {
             "token": "bg-error-pressed",
             "var": "--rssb-bg-error-pressed",
-            "light": "#490404",
+            "light": "#9d0909",
             "dark": "#490404"
           },
           "label": {
@@ -1041,10 +1119,10 @@
             "value": "transparent"
           },
           "outline": {
-            "token": "border-focus",
-            "var": "--rssb-border-focus",
-            "light": "#3725c7",
-            "dark": "#afa8e9"
+            "token": "border-focus-error",
+            "var": "--rssb-border-focus-error",
+            "light": "#c20a0a",
+            "dark": "#f98686"
           }
         },
         "loading": {
@@ -1233,7 +1311,7 @@
     {
       "name": "focus-visible",
       "trigger": "Keyboard focus.",
-      "behaviour": "Keeps the state's colours and adds a focus-ring-width outline in border-focus, focus-ring-offset away. Never remove it."
+      "behaviour": "Keeps the state's colours and adds a focus-ring-width outline, focus-ring-offset away: border-focus (indigo) on every variant, border-focus-error (red) on destructive and destructive-confirm. Never remove it."
     },
     {
       "name": "pressed",
@@ -1312,7 +1390,7 @@
   "accessibility": [
     "An iconOnly button must have aria-label (or aria-labelledby) that names the action, such as \"Search members\".",
     "Slot icons (leadingIcon, trailingIcon) are hidden from screen readers. Never put meaning only in an icon.",
-    "Never remove or restyle the focus outline (focus-ring-width in border-focus, focus-ring-offset gap).",
+    "Never remove or restyle the focus outline (focus-ring-width in border-focus, red border-focus-error on the destructive variants, focus-ring-offset gap).",
     "A disabled button cannot be focused, so it cannot explain itself: show the reason as visible text and point aria-describedby at it.",
     "While loading the button stays focusable and sets aria-busy. Announce the result in a role=\"status\" region; the spinner is not read out.",
     "Navigation is a link: use asChild with an <a> or next/link inside, never onClick that changes the location.",

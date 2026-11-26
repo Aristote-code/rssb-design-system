@@ -101,6 +101,7 @@ module.exports = {
       "default": "var(--rssb-border-default)",
       "strong": "var(--rssb-border-strong)",
       "focus": "var(--rssb-border-focus)",
+      "focus-error": "var(--rssb-border-focus-error)",
       "primary": "var(--rssb-border-primary)",
       "selected": "var(--rssb-border-selected)",
       "error": "var(--rssb-border-error)",
@@ -109,6 +110,9 @@ module.exports = {
       "info": "var(--rssb-border-info)",
       "error-disabled": "var(--rssb-border-error-disabled)",
       "strong-disabled": "var(--rssb-border-strong-disabled)",
+      "soft": "var(--rssb-border-soft)",
+      "soft-disabled": "var(--rssb-border-soft-disabled)",
+      "error-soft": "var(--rssb-border-error-soft)",
       "selection-on": "var(--rssb-border-selection-on)",
       "selection-on-disabled": "var(--rssb-border-selection-on-disabled)"
     },
@@ -120,6 +124,7 @@ module.exports = {
       "default": "var(--rssb-border-default)",
       "strong": "var(--rssb-border-strong)",
       "focus": "var(--rssb-border-focus)",
+      "focus-error": "var(--rssb-border-focus-error)",
       "primary": "var(--rssb-border-primary)",
       "selected": "var(--rssb-border-selected)",
       "error": "var(--rssb-border-error)",
@@ -128,6 +133,9 @@ module.exports = {
       "info": "var(--rssb-border-info)",
       "error-disabled": "var(--rssb-border-error-disabled)",
       "strong-disabled": "var(--rssb-border-strong-disabled)",
+      "soft": "var(--rssb-border-soft)",
+      "soft-disabled": "var(--rssb-border-soft-disabled)",
+      "error-soft": "var(--rssb-border-error-soft)",
       "selection-on": "var(--rssb-border-selection-on)",
       "selection-on-disabled": "var(--rssb-border-selection-on-disabled)"
     },
@@ -138,6 +146,7 @@ module.exports = {
       "default": "var(--rssb-border-default)",
       "strong": "var(--rssb-border-strong)",
       "focus": "var(--rssb-border-focus)",
+      "focus-error": "var(--rssb-border-focus-error)",
       "primary": "var(--rssb-border-primary)",
       "selected": "var(--rssb-border-selected)",
       "error": "var(--rssb-border-error)",
@@ -146,6 +155,9 @@ module.exports = {
       "info": "var(--rssb-border-info)",
       "error-disabled": "var(--rssb-border-error-disabled)",
       "strong-disabled": "var(--rssb-border-strong-disabled)",
+      "soft": "var(--rssb-border-soft)",
+      "soft-disabled": "var(--rssb-border-soft-disabled)",
+      "error-soft": "var(--rssb-border-error-soft)",
       "selection-on": "var(--rssb-border-selection-on)",
       "selection-on-disabled": "var(--rssb-border-selection-on-disabled)"
     },
@@ -157,6 +169,7 @@ module.exports = {
       "default": "var(--rssb-border-default)",
       "strong": "var(--rssb-border-strong)",
       "focus": "var(--rssb-border-focus)",
+      "focus-error": "var(--rssb-border-focus-error)",
       "primary": "var(--rssb-border-primary)",
       "selected": "var(--rssb-border-selected)",
       "error": "var(--rssb-border-error)",
@@ -165,6 +178,9 @@ module.exports = {
       "info": "var(--rssb-border-info)",
       "error-disabled": "var(--rssb-border-error-disabled)",
       "strong-disabled": "var(--rssb-border-strong-disabled)",
+      "soft": "var(--rssb-border-soft)",
+      "soft-disabled": "var(--rssb-border-soft-disabled)",
+      "error-soft": "var(--rssb-border-error-soft)",
       "selection-on": "var(--rssb-border-selection-on)",
       "selection-on-disabled": "var(--rssb-border-selection-on-disabled)"
     },
@@ -268,6 +284,7 @@ module.exports = {
     },
     "boxShadow": {
       "none": "none",
+      "control": "var(--rssb-shadow-control)",
       "subtle": "var(--rssb-shadow-subtle)",
       "float": "var(--rssb-shadow-float)",
       "focus-ring": "var(--rssb-shadow-focus-ring)"
@@ -637,6 +654,9 @@ module.exports = {
   },
   plugins: [
     // focus-ring: the RSSB focus outline in one class (use as focus-visible:focus-ring).
+    // focus-ring-error: the same ring in border-focus-error, for red actions only. It comes after
+    // focus-ring in this one rule set, so "focus-visible:focus-ring focus-visible:focus-ring-error"
+    // draws a red ring of the same width and offset whatever the class order.
     function rssbFocusRing({ addUtilities }) {
       addUtilities({
         ".focus-ring": {
@@ -644,6 +664,9 @@ module.exports = {
           "outline-width": "var(--rssb-focus-ring-width)",
           "outline-offset": "var(--rssb-focus-ring-offset)",
           "outline-color": "var(--rssb-border-focus)",
+        },
+        ".focus-ring-error": {
+          "outline-color": "var(--rssb-border-focus-error)",
         },
       });
     },

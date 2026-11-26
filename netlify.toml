@@ -1,0 +1,20 @@
+# The docs site is fully static: every page, markdown twin and llms.txt is prerendered.
+# NEXT_OUTPUT=export makes next build write a static site into NEXT_DIST_DIR.
+[build]
+  base = "docs"
+  command = "NEXT_OUTPUT=export NEXT_DIST_DIR=out npm run build"
+  publish = "docs/out"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[[redirects]]
+  from = "/"
+  to = "/introduction"
+  status = 301
+
+# Markdown twins and llms files are plain text for agents.
+[[headers]]
+  for = "/*.md"
+  [headers.values]
+    Content-Type = "text/markdown; charset=utf-8"

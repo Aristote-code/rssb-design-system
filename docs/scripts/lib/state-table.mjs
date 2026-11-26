@@ -1,9 +1,11 @@
 // Reads the colour-state table of every component in registry/ui/ (the `const colours = {...}`
 // object): one entry per variant, one preset class per state, e.g.
 //   primary: { bg: "bg-primary", bgHover: "hover:bg-primary-hover", fgDisabled: "data-[disabled]:text-on-primary-disabled", ... }
-// The class name is the token name; bg-transparent / border-transparent mean none (null).
+// The class name is the token name; bg-transparent / border-transparent / shadow-none mean none (null).
 // Keys: bg fg border (default), bgHover fgHover, bgPressed fgPressed, bgDisabled fgDisabled
 // borderDisabled. Only bg and fg are required; a component without hover or pressed leaves them out.
+// Optional: shadow, shadowDisabled (shadow tokens) and ring, the focus ring when it is not
+// border-focus: "focus-visible:focus-ring-error" reads border-focus-error (focus-ring-X -> border-focus-X).
 // Used by check-contrast.mjs and build-specs.mjs; lib/button-colours.ts reads the same format.
 import { existsSync, globSync, readFileSync } from "node:fs";
 import path from "node:path";
@@ -11,11 +13,13 @@ import { fileURLToPath } from "node:url";
 
 const DOCS = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 
-/** "data-[disabled]:bg-primary-disabled" -> "bg-primary-disabled"; *-transparent -> null. */
+/** "data-[disabled]:bg-primary-disabled" -> "bg-primary-disabled"; *-transparent, *-none -> null;
+ *  a focus ring class names its colour token: focus-ring -> border-focus, focus-ring-error -> border-focus-error. */
 export function tokenOfClass(value) {
   if (value == null) return null;
   const cls = String(value).replace(/^.*:/, "");
-  return /-transparent$/.test(cls) ? null : cls;
+  if (/^focus-ring(-|$)/.test(cls)) return cls.replace(/^focus-ring/, "border-focus");
+  return /-(transparent|none)$/.test(cls) ? null : cls;
 }
 
 /** The table in one source file, or null when it has none: [{ name, c: { key: token|null }, raw }]. */

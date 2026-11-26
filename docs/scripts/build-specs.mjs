@@ -86,6 +86,13 @@ const colourRef = (name) =>
   name === null
     ? { token: null, value: "transparent" }
     : { token: name, var: `--rssb-${name}`, light: resolveColour(name, "light"), dark: resolveColour(name, "dark") };
+/** A shadow token with its light and dark value; null is no shadow. */
+const shadowRef = (name) => {
+  if (name === null) return { token: null, value: "none" };
+  const t = tokens.shadow.tokens.find((x) => x.name === name);
+  if (!t) fail(`shadow token "${name}" is not in tokens.json`);
+  return { token: name, var: `--rssb-${name}`, light: t.value.light ?? t.value, dark: t.value.dark ?? t.value };
+};
 
 /** A spacing/radius component token, with the scale step it equals (as build-tokens.mjs aliases it). */
 function sizeRef(name) {
@@ -483,13 +490,23 @@ function build({ id, source, propsType, meta }, react) {
     const tokensByState = Object.fromEntries(
       Object.entries(STATE_KEYS)
         .filter(([, [, fg]]) => fg in col)
-        .map(([state, [bg, fg, border]]) => [state, { background: colourRef(col[bg] ?? null), label: colourRef(col[fg]), border: colourRef(col[border] ?? null) }]),
+        .map(([state, [bg, fg, border]]) => [
+          state,
+          {
+            background: colourRef(col[bg] ?? null),
+            label: colourRef(col[fg]),
+            border: colourRef(col[border] ?? null),
+            // A variant with a shadow (Outline, Destructive) keeps it while enabled; shadowDisabled when disabled.
+            ...("shadow" in col ? { shadow: shadowRef(state === "disabled" ? (col.shadowDisabled ?? null) : (col.shadow ?? null)) } : {}),
+          },
+        ]),
     );
-    tokensByState["focus-visible"] = { ...tokensByState.default, outline: colourRef("border-focus") };
+    // The focus ring: border-focus, or the table's ring (border-focus-error on the red variants).
+    tokensByState["focus-visible"] = { ...tokensByState.default, outline: colourRef(col.ring ?? "border-focus") };
     if (meta.states?.loading) tokensByState.loading = tokensByState.default;
     return { name: v, default: c.defaults.get("variant") === v, ...metaVariants[v], tokens: tokensByState };
   });
-  for (const v of variants) for (const s of Object.values(v.tokens)) for (const r of Object.values(s)) if (r.token && !isSemanticColour(r.token)) fail(`${v.name} uses primitive ${r.token}`);
+  for (const v of variants) for (const s of Object.values(v.tokens)) for (const [part, r] of Object.entries(s)) if (part !== "shadow" && r.token && !isSemanticColour(r.token)) fail(`${v.name} uses primitive ${r.token}`);
 
   // Sizes: the size-named tokens (<anything>-<size>-<role>) in the classes the source keys by size;
   // a source with none (Input) takes them from the registry files it imports (field.tsx). A role is

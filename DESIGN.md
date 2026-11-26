@@ -65,15 +65,15 @@ Use semantic tokens only. Primitives (`primary-600`, `neutral-500`, `error-700`,
 | Error, warning, success, info banners and badges | `bg-error-subtle`, `bg-warning-subtle`, `bg-success-subtle`, `bg-info-subtle` |
 | Behind a modal (the scrim) | `bg-scrim` |
 | Dividers, card and table outlines (decorative) | `border-default` |
-| Edges that identify a control (input, checkbox) | `border-strong` |
+| Edges that identify a control (input, checkbox); soft edge of a labelled Button (Outline; Destructive in red), set by Button | `border-strong`; `border-soft`, `border-error-soft` |
 | Field edge on hover and focus; selected card edge | `border-primary`; `border-selected` |
 | Avatar fallback fill; progress indicator | `bg-avatar`; `bg-progress` |
 | Input in error; callout edges | `border-error`; `border-warning`, `border-success`, `border-info` |
-| Focus ring (only) | `border-focus` |
+| Focus ring (only); on the destructive Buttons | `border-focus`; `border-focus-error` |
 | Icon beside text; icon that is the action | `icon-default`; `icon-strong` |
 
 - Put a text token only on the backgrounds its `usage` note in `tokens.json` names. `text-muted` on `bg-primary-subtle` is not checked: use `text-primary` there.
-- Button state tokens (`bg-secondary`, `bg-primary-hover`, `text-on-secondary`, `bg-error`, `text-on-error`, every `*-hover`, `*-pressed` and `*-disabled` fill) belong to Button and the controls their usage notes name. Use the component; do not rebuild it from them.
+- Button state tokens (`bg-secondary`, `bg-primary-hover`, `text-on-secondary`, `bg-error`, `text-on-error`, `border-soft`, `border-error-soft`, `border-focus-error`, `shadow-control`, every `*-hover`, `*-pressed` and `*-disabled` fill) belong to Button and the controls their usage notes name. Use the component; do not rebuild it from them. An edge needs 3:1 only when it is the only cue to a control: inputs, selects, checkboxes and radios use `border-strong`. A Button's label identifies it (WCAG 1.4.11 asks 3:1 only of what is needed to identify the control), so Outline and Destructive have a soft edge (`border-soft`, `border-error-soft`) that only has to stay visible. Never give a field a soft edge.
 - A token whose note says "Fill only: never a text colour" is never text.
 - `brand-navy` is for the RSSB logo artwork only, never UI.
 - Status is never colour alone: always a word ("Paid", "Overdue"); an icon, if any, is its `status-*` icon beside the word.
@@ -170,7 +170,7 @@ A modal sits on a `bg-scrim` layer that covers the page. Stacking, low to high: 
 
 - Do: `box-shadow: var(--rssb-shadow-float);`
   Don't: `box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);`
-- `shadow-focus-ring` is only for a control that cannot use an outline.
+- `shadow-focus-ring` is only for a control that cannot use an outline. `shadow-control` is the 1px lift the Button sets under Outline and Destructive: not an elevation level, never on cards, panels or fields.
 - In dark, levels read mainly through `bg-surface` and `bg-raised`.
 
 ## Iconography
@@ -207,12 +207,12 @@ An RSSB illustration set is planned; the art is not commissioned yet ([Illustrat
 
 ## Focus and accessibility
 
-- Every interactive element shows a focus ring on keyboard focus: outline `focus-ring-width` in `border-focus`, `focus-ring-offset` away. RSSB components already do this; never remove or restyle it.
+- Every interactive element shows a focus ring on keyboard focus: outline `focus-ring-width` in `border-focus` (indigo), `focus-ring-offset` away. The one exception is red: the `destructive` and `destructive-confirm` Buttons draw the same ring in `border-focus-error`. RSSB components already do this; never remove or restyle it.
   Do: `className="focus-visible:focus-ring"`
   Don't: `className="focus:outline-none"`
 - Actions are buttons or links, never a `div` with `onClick`. Navigation is a link (Button `asChild` when it must look like a button).
 - An icon-only control has an `aria-label` that names the action. Decorative icons are hidden from screen readers.
-- Text meets 4.5:1 and controls 3:1 only on the pairs the token notes name; do not invent pairs.
+- Text meets 4.5:1 and controls 3:1 only on the pairs the token notes name; do not invent pairs. A control's edge is held to 3:1 when it is the only cue (`border-strong`); a labelled Button's soft edge is not (see Colour).
 - Link error and helper text to its field with `aria-describedby`; announce results in a `role="status"` region.
 - Transitions use `duration-fast` and `ease-standard` and stop under `prefers-reduced-motion` (`motion-reduce:transition-none`).
 - Set `lang` on the page (`rw`, `en`, `fr`) and on any passage in another language.
