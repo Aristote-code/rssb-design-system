@@ -3,11 +3,9 @@
 import { useEffect, useState } from "react";
 import { MoonIcon, SunIcon } from "@/components/icons";
 import { Button } from "@/registry/ui/button";
+import { THEME_KEY } from "./init-scripts";
 
-export const THEME_KEY = "rssb-docs-theme";
-
-/** Runs in <head> before paint so the stored choice never flashes. */
-export const themeInitScript = `(function(){try{var t=localStorage.getItem("${THEME_KEY}");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t)}}catch(e){}})();`;
+// The stored choice is applied before paint by themeInitScript (init-scripts.ts).
 
 function effectiveIsDark() {
   const attr = document.documentElement.getAttribute("data-theme");

@@ -4,8 +4,8 @@ import "./globals.css";
 import { Sidebar } from "@/components/shell/Sidebar";
 import { TopBar } from "@/components/shell/TopBar";
 import { SearchProvider } from "@/components/shell/Search";
-import { themeInitScript } from "@/components/shell/ThemeToggle";
 import { NavProvider } from "@/components/shell/NavContext";
+import { navInitScript, themeInitScript } from "@/components/shell/init-scripts";
 import { getNav } from "@/lib/nav-server";
 
 // DM Sans from Google Fonts (RSSB type, tokens/tokens.json). Loaded as the
@@ -26,10 +26,15 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={dmSans.variable} suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
-      </head>
       <body>
+        {/* The stored theme and closed sidebar groups are applied by this blocking script, the first
+            thing in <body>: it runs before any content is parsed (the stylesheets in <head> already
+            block paint), so neither flashes. It is not in <head> on purpose: React hydrates a
+            <head> child by walking the head's nodes, skips foreign elements but fails on a foreign
+            text node, and hosts inject those (Netlify adds "\n<!-- … -->" after <meta charset>),
+            which threw React error 418 on every page. With nothing of ours in <head>, React never walks it.
+            npm run check:export serves the export with that injection and fails on any error. */}
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript + navInitScript }} />
         <a
           href="#main"
           className="sr-only z-dialog rounded-docs-sm bg-surface px-12 py-8 text-sm font-medium text-text-strong shadow-raised focus:not-sr-only focus:fixed focus:left-16 focus:top-16"

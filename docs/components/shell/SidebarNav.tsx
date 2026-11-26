@@ -8,6 +8,7 @@ import type { NavCategory, NavItem } from "@/lib/nav";
 import { Icon } from "@/registry/ui/icon";
 import { useNav } from "./NavContext";
 import { cn } from "@/lib/cn";
+import { NAV_INIT_STYLE_ID, NAV_STORAGE_KEY } from "./init-scripts";
 
 /* ---------------------------------------------------------------------------
    Open / closed state of every collapsible in the sidebar, per person.
@@ -15,8 +16,9 @@ import { cn } from "@/lib/cn";
    localStorage (wrapped in try/catch: storage can be blocked). Every section and
    category is open until the person closes it (AlignUI: all open by default);
    the section and category holding the current page open again on arrival.
+   The server renders everything open; navInitScript (init-scripts.ts) collapses
+   the stored closed groups before paint, until the stored map is rendered.
    --------------------------------------------------------------------------- */
-const STORAGE_KEY = "rssb-docs-nav-open";
 type OpenMap = Record<string, boolean>;
 const EMPTY: OpenMap = {};
 let openMap: OpenMap | null = null;
@@ -25,7 +27,7 @@ const listeners = new Set<() => void>();
 function read(): OpenMap {
   if (openMap) return openMap;
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
+    const raw = window.localStorage.getItem(NAV_STORAGE_KEY);
     const parsed = raw ? JSON.parse(raw) : {};
     openMap = parsed && typeof parsed === "object" ? (parsed as OpenMap) : {};
   } catch {
@@ -36,7 +38,7 @@ function read(): OpenMap {
 function write(next: OpenMap) {
   openMap = next;
   try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+    window.localStorage.setItem(NAV_STORAGE_KEY, JSON.stringify(next));
   } catch {
     /* storage blocked: the choice lasts for this page view */
   }
@@ -55,6 +57,7 @@ function subscribe(l: () => void) {
 function useOpenMap() {
   return useSyncExternalStore(subscribe, read, () => EMPTY);
 }
+
 
 /** Groups, categories, items and dashed dividers. Shared by the desktop sidebar and the mobile drawer. */
 export function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
@@ -78,6 +81,12 @@ export function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
       if (c) setOpen(`${g.id}/${c.id}`, true);
     }
   }, [pathname, NAV]);
+
+  // The stored map is rendered now (open is no longer the server snapshot): the pre-paint style
+  // (navInitScript, init-scripts.ts) has done its job and would otherwise pin groups shut.
+  useEffect(() => {
+    if (open !== EMPTY) document.getElementById(NAV_INIT_STYLE_ID)?.remove();
+  }, [open]);
 
   const isOpen = (id: string) => open[id] !== false;
 

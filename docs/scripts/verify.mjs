@@ -7,7 +7,10 @@
 //  4 check:contrast                       or start `next dev` there, or on :3319 when :3310 is
 //  5 icons --check                        taken by a server that does not answer)
 //  6 specs --check    10 build           (into .next-build, so a running dev server is untouched)
-//                     11 check:llms -- --no-build
+//                     11 check:export    (the static export, served as Netlify serves it: every page
+//                                         hydrates with no console or page error, in every theme and
+//                                         saved-preference state)
+//                     12 check:llms -- --no-build
 //
 // test:components needs Playwright: a local `playwright` install, PLAYWRIGHT_PATH, or the copy in
 // ~/.claude/skills/extract-site/node_modules/playwright (this machine's default). VERIFY_BASE=<url>
@@ -29,6 +32,7 @@ const STEPS = [
   ["test:lint-usage"],
   ["test:components"],
   ["build"],
+  ["check:export"],
   ["check:llms", "--no-build"],
 ];
 

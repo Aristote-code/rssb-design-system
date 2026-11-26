@@ -64,7 +64,8 @@ npm run verify
   8. `npm run test:lint-usage`: the linter's fixtures, every component page, and every example in `DESIGN.md` and `specs/*.md`
   9. `npm run test:components`: every `docs/scripts/tests/*.test.mjs` (Button keyboard, clicks, heights and inert links; Icon sizes; the preset; console errors and markdown twins on every page). Uses the server on port 3310, or starts `next dev` there (on 3319 when 3310 is taken by a server that does not answer); `VERIFY_BASE=<url>` uses another server. Needs Playwright: a local install, `PLAYWRIGHT_PATH`, or `~/.claude/skills/extract-site/node_modules/playwright`. With `AXE_PATH` (axe-core's `axe.min.js`) it also runs axe. One component only: `npm run test:components -- --only button` (or `npm run test:button`)
   10. `npm run build`: production build, into `.next-build` so a running dev server is not disturbed
-  11. `npm run check:llms -- --no-build`: the llms.txt and markdown page export
+  11. `npm run check:export`: builds the static export (what Netlify serves) into a temporary folder, serves it as Netlify does, and opens every page in light, dark and with saved preferences (theme, closed sidebar groups); fails on any console or page error, such as a hydration mismatch
+  12. `npm run check:llms -- --no-build`: the llms.txt and markdown page export
 - Report the exact commands you ran and their result. Do not say "done" with a failing check.
 
 ## Adding a component

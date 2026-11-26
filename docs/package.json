@@ -13,6 +13,7 @@
     "check:tokens": "node scripts/check-literals.mjs",
     "check:contrast": "node scripts/check-contrast.mjs",
     "check:llms": "node scripts/check-llms.mjs",
+    "check:export": "node scripts/check-export.mjs",
     "shots": "node scripts/screenshots.mjs",
     "test:components": "node scripts/test-components.mjs",
     "test:button": "node scripts/test-components.mjs --only button",
