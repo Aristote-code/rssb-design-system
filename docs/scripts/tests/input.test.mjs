@@ -7,7 +7,8 @@
 // 2. Wiring: the label click focuses the input; the error replaces the hint and is the one id in
 //    aria-describedby; the described text starts with the hidden "Error:"; aria-invalid and
 //    aria-required; order label, box, message; no mark on a required label, "(Optional)" read on an
-//    optional one; a read-only field shows none; a Fieldset carries the error under its inputs,
+//    optional one; a read-only field shows none; a Fieldset carries its hint under the legend and
+//    the error under its inputs,
 //    which follow invalid.
 // 3. Focus look: the focused input draws a 2px solid border-focus outline 2px away around the box and
 //    a border-primary edge (an error keeps border-error); real hover turns the edge border-primary.
@@ -123,9 +124,11 @@ const tokenColour = (page, token) =>
     const error = f.querySelector("[data-rssb='field-error']");
     const year = document.getElementById("fx-dob-year").closest("[data-rssb='field-box']");
     const errorUnderInputs = error.getBoundingClientRect().top >= year.getBoundingClientRect().bottom;
-    return { errorUnderInputs, order: ids.map((i) => (document.getElementById(i)?.dataset.rssb === "field-error" ? "error" : "hint")), legend, labels, invalid, disabled: disabled.disabled && disabled.closest("[data-rssb='field-box']").hasAttribute("data-disabled") };
+    const hint = f.querySelector("[data-rssb='field-hint']");
+    const hintAboveInputs = Boolean(hint) && hint.getBoundingClientRect().bottom <= f.querySelector("[data-rssb='field']").getBoundingClientRect().top;
+    return { errorUnderInputs, hintAboveInputs, order: ids.map((i) => (document.getElementById(i)?.dataset.rssb === "field-error" ? "error" : "hint")), legend, labels, invalid, disabled: disabled.disabled && disabled.closest("[data-rssb='field-box']").hasAttribute("data-disabled") };
   });
-  check(fs.order.join() === "error" && fs.errorUnderInputs, "Fieldset: the error replaces the hint under the inputs; aria-describedby on the fieldset is the error");
+  check(fs.order.join() === "hint,error" && fs.errorUnderInputs && fs.hintAboveInputs, `Fieldset: the hint under the legend, the error under the inputs; aria-describedby on the fieldset is the hint, then the error (${fs.order.join(", ")})`);
   check(fs.legend === "Date of birth" && fs.labels.join() === "Day,Month,Year", `Fieldset: a required legend and the inputs inside show no mark ("${fs.legend}"; ${fs.labels.join(", ")})`);
   check(fs.invalid.join() === ",,true", `Fieldset error: inputs follow it unless invalid={false} (aria-invalid ${JSON.stringify(fs.invalid)})`);
   check(fs.disabled, "a disabled Fieldset disables its inputs and draws them disabled");

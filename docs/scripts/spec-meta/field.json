@@ -53,7 +53,7 @@
     "Order: label, control, then one message (the hint, or the error in its place). The control's aria-describedby names the message that shows; the label's htmlFor points at the control.",
     "Only optional fields are marked: \"(Optional)\" after the label, read as part of it. A required field has no mark; its control carries required and aria-required. Inside a Fieldset only the legend shows the mark.",
     "Errors: the status-error icon is decorative, a visually hidden \"Error:\" (translated) leads the message, the control gets aria-invalid and border-error. Messages are not live regions; the form moves focus on submit.",
-    "Fieldset is a native fieldset and legend: the legend names the group (caption-bold text-primary over labelled fields, a field label over a set of options); the group's hint, or its error in the hint's place, sits under the controls and is linked with aria-describedby on the fieldset. Disabling a Fieldset disables every control inside it.",
+    "Fieldset is a native fieldset and legend: the legend names the group (caption-bold text-primary over labelled fields, a field label over a set of options); the order is legend, hint, controls, error: the group's hint sits under the legend (the instruction, read first) and stays when the error shows under the controls; aria-describedby on the fieldset names the hint, then the error. Disabling a Fieldset disables every control inside it.",
     "Words come from the translation files through FieldTextProvider: \"(Optional)\", \"Error:\", and the password action's words.",
     "Labels, hints and errors wrap; never fix the width of text."
   ],

@@ -4,7 +4,8 @@
 // Checkbox: Tab, Space toggles, Enter does not), pointer on the box, label and description (2 apart
 // at md, 0 at sm), the
 // 40-tall row and the 40 x 40 bare target, indeterminate (mixed) and select all, groups (fieldset,
-// label-style legend, hint or error under the options, aria-invalid, "(Optional)" read, the hidden
+// label-style legend, the hint right under it, the error under the options with the hint kept,
+// aria-describedby hint then error, aria-invalid, "(Optional)" read, the hidden
 // "(Required)" of a required group, exclusive option with no "or", controlled
 // value, disabled group), form data, sizes and size parity beside a Button, rendered colours
 // against the source's colour table in both themes, focus ring, wrapping at 390, console errors
@@ -180,8 +181,12 @@ section("GROUPS (fieldset, legend, hint, error, exclusive, value)");
     nativeRequired: [...f.querySelectorAll("input")].some((i) => i.required),
     errorUnderOptions: f.querySelector('[data-rssb="field-error"]').getBoundingClientRect().top >= f.querySelector('[data-part="options"]').getBoundingClientRect().bottom,
     hintShown: f.querySelector('[data-rssb="field-hint"]') !== null,
+    // Legend, hint, options: the hint right under the legend (0), the options 8 under the hint.
+    hintGap: f.querySelector('[data-rssb="field-hint"]').getBoundingClientRect().top - f.querySelector("legend").getBoundingClientRect().bottom,
+    optionsGap: f.querySelector('[data-part="options"]').getBoundingClientRect().top - f.querySelector('[data-rssb="field-hint"]').getBoundingClientRect().bottom,
   }));
-  check(g.describedby.length === 1 && g.describedby[0]?.startsWith("Error: Select at least one benefit") && !g.hintShown, "group: the error replaces the hint; aria-describedby on the fieldset is the error", [JSON.stringify(g.describedby)]);
+  check(g.describedby.length === 2 && g.describedby[0] === "Select all that apply" && g.describedby[1]?.startsWith("Error: Select at least one benefit") && g.hintShown, "group: the hint stays with the error; aria-describedby on the fieldset is the hint, then the error", [JSON.stringify(g.describedby)]);
+  check(Math.round(g.hintGap) === 0 && Math.round(g.optionsGap) === 8, `group: the hint right under the legend (${g.hintGap}), the options 8 under the hint (${g.optionsGap})`);
   check(g.invalid && g.edges && !g.nativeRequired && g.errorUnderOptions, "group in error: one message under the options, every option aria-invalid and drawn in error, no option natively required", [JSON.stringify(g)]);
   const name = await page.getByRole("group", { name: "Which benefits are you applying for? (Required)", exact: true }).count();
   const shownLegend = await page.locator('[data-case="group-error"] legend').evaluate((l) => ({ text: (() => { const c = l.cloneNode(true); c.querySelectorAll(".sr-only").forEach((e) => e.remove()); return c.textContent.trim(); })(), hidden: l.querySelector(".sr-only")?.textContent, style: l.closest("fieldset").dataset.legendStyle }));

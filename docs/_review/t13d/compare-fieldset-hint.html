@@ -1,0 +1,29 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Fieldset hint under the legend: references and RSSB before / after</title><style>body{margin:0;padding:32px;background:#f4f5f7;font:14px/20px -apple-system,system-ui,sans-serif;color:#1d2433;width:1536px}
+h1{font-size:20px;margin:0 0 4px}p.sub{margin:0 0 24px;color:#5b6576;max-width:1440px}
+.grid{display:grid;grid-template-columns:150px repeat(3,1fr);gap:16px;align-items:start}
+.h{font-weight:600}.row{font-weight:600;padding-top:8px}
+.cell{background:#fff;border:1px solid #e3e6ea;border-radius:12px;padding:12px;display:flex;flex-direction:column;align-items:center}
+.cell img{width:100%;max-width:440px;height:auto;display:block}
+.text{align-self:stretch;font-size:13px;line-height:18px}
+.text b{display:block;margin-bottom:4px}
+.n{color:#5b6576;font-size:12px;line-height:16px;margin-top:6px;align-self:stretch}</style></head><body>
+<h1>Fieldset hint: legend, hint, options, error</h1>
+<p class="sub">ClickUp and Untitled UI put a group's instruction directly under its title, above the options; Notion's section headings carry no hint. RSSB before: the group's hint sat under the options and the error replaced it. RSSB after: the hint sits under the legend (0 under a label-style legend, 4 under a group legend), the options 8 / fields 16 under the hint, the error 8 under the last option, and the hint stays. aria-describedby on the fieldset: hint id, then error id.</p>
+<div class="grid">
+<div></div><div class="h">Reference</div><div class="h">RSSB before</div><div class="h">RSSB after</div>
+
+<div class="row">Group of labelled fields (Next of kin)</div>
+<div class="cell"><img src="reference/untitled-section-legend-drawer-crop.png"><div class="n">Untitled UI drawer (local extract, components-drawers 16): "In-app notifications" 14/20 600, its description 4 under it, the first option 16 under the description.</div></div>
+<div class="cell"><img src="before/field-fieldset-hint-error-light-390.png"><div class="n">Before: no hint in error; the error took its slot under the fields.</div></div>
+<div class="cell"><img src="after/field-fieldset-hint-error-light-390.png"><div class="n">After: legend, hint 4 under it, fields 16 under the hint, error 8 under the fields.</div></div>
+
+<div class="row">Checkbox group with an error</div>
+<div class="cell"><div class="text"><b>ClickUp, "Use List Template" (described, not copied)</b>The "Tasks" group title is followed directly by its description, "Customize task properties that you want to include below.", and only then by the checkboxes.</div><img src="reference/untitled-checkbox-label-hint-crop.png" style="margin-top:12px;max-width:303px"><div class="n">Untitled UI checkbox: 14/20 label, 14/20 hint, 0 apart. RSSB's label-style legend uses the same 0.</div></div>
+<div class="cell"><img src="before/checkbox-group-error-light-390.png"><div class="n">Before: "Select all that apply" hidden while the error shows under the options.</div></div>
+<div class="cell"><img src="after/checkbox-group-error-light-390.png"><div class="n">After: "Select all that apply" right under the legend, options 8 under it, the error under the options.</div></div>
+
+<div class="row">Radio group with a hint</div>
+<div class="cell"><div class="text"><b>Notion</b>Section headings with no hint: nothing to place. With no hint, RSSB keeps the options 8 under the legend, as before.</div></div>
+<div class="cell"><img src="before/radio-hint-light-390.png"><div class="n">Before: the hint under the options.</div></div>
+<div class="cell"><img src="after/radio-hint-light-390.png"><div class="n">After: the hint under the legend, read before the options.</div></div>
+</div></body></html>

@@ -58,7 +58,7 @@
     },
     "error": {
       "trigger": "error on a single checkbox, error on its CheckboxGroup, or invalid.",
-      "behaviour": "Edge border-error (unchecked and checked), aria-invalid on the input. A single checkbox shows its message under the row; a group shows one message under the options, in place of its hint."
+      "behaviour": "Edge border-error (unchecked and checked), aria-invalid on the input. A single checkbox shows its message under the row; a group shows one error under the options, and its hint stays under the legend."
     },
     "disabled": {
       "trigger": "disabled prop, or a disabled CheckboxGroup.",
@@ -114,7 +114,7 @@
     "The state shows by fill and mark, never colour alone: an empty box, a box with a tick, a box with a bar.",
     "Edges: unchecked border-strong and checked bg-primary (light) or border-selection-on (dark) are at least 3:1 against the surface; the tick and bar at least 4.5:1 on the fill.",
     "The focus ring (focus-ring-width in border-focus, focus-ring-offset gap) goes around the box. Never remove it.",
-    "CheckboxGroup is a native fieldset and legend: the legend (the question, drawn as a field label) names the group; the hint, or the group's error in its place, is linked with aria-describedby on the fieldset, and every option gets aria-invalid while the group is in error. An optional group's legend ends with \"(Optional)\", read with it. A required group shows no mark; because no checkbox in a group can carry required (any one ticked answers it), its legend ends with a visually hidden \"(Required)\" (FieldText.required), so screen readers name it \"Which benefits are you applying for? (Required)\". The form checks it on submit.",
+    "CheckboxGroup is a native fieldset and legend: the legend (the question, drawn as a field label) names the group; the hint (under the legend) and the group's error (under the options) are linked with aria-describedby on the fieldset, hint first, and every option gets aria-invalid while the group is in error. An optional group's legend ends with \"(Optional)\", read with it. A required group shows no mark; because no checkbox in a group can carry required (any one ticked answers it), its legend ends with a visually hidden \"(Required)\" (FieldText.required), so screen readers name it \"Which benefits are you applying for? (Required)\". The form checks it on submit.",
     "A single required checkbox (a declaration) sets required and aria-required, with no mark on its label; a required group means at least one ticked, checked by the form on submit.",
     "An exclusive option (\"None of these\") is the last option and looks like the others, with no \"or\" before it; ticking it clears the others, ticking another clears it.",
     "A follow-up revealed under a ticked option sets aria-expanded and aria-controls on the checkbox; use it only for a follow-up question.",
@@ -132,7 +132,7 @@
     },
     {
       "id": "field",
-      "relation": "CheckboxGroup is the Fieldset with a label-style legend: \"(Optional)\" on an optional group, a hidden \"(Required)\" on a required one, the hint or error under the options. Words come from FieldTextProvider."
+      "relation": "CheckboxGroup is the Fieldset with a label-style legend: \"(Optional)\" on an optional group, a hidden \"(Required)\" on a required one, the hint under the legend, the error under the options. Words come from FieldTextProvider."
     },
     {
       "id": "select",

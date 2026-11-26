@@ -81,7 +81,7 @@ const PARTS: { name: string; kind: string; what: string }[] = [
   {
     name: "Fieldset",
     kind: "component",
-    what: "A group of controls under one question: the legend (caption-bold text-primary, one step stronger than the field labels under it), the controls 16 under it, then the hint or the error in its place 8 under them (aria-describedby on the fieldset). Props: legend, hint, error, required, hideNecessity, disabled, legendStyle, plus fieldset attributes. legendStyle=\"label\" draws the legend as a field label, for a set of options with no labels of their own (CheckboxGroup and RadioGroup set it). Only an optional legend is marked, with \"(Optional)\".",
+    what: "A group of controls under one question: the legend (caption-bold text-primary, one step stronger than the field labels under it), the hint 4 under it, the controls 16 under the hint, then the error 8 under the controls, with the hint still shown (aria-describedby on the fieldset: the hint, then the error). Props: legend, hint, error, required, hideNecessity, disabled, legendStyle, plus fieldset attributes. legendStyle=\"label\" draws the legend as a field label, for a set of options with no labels of their own (CheckboxGroup and RadioGroup set it). Only an optional legend is marked, with \"(Optional)\".",
   },
   {
     name: "FieldsetReset",
@@ -245,9 +245,9 @@ export default function FieldPage() {
       id: "fieldset-hint-error",
       title: "Fieldset with a hint and an error",
       notes: [
-        "The group's hint, or its one error in the hint's place, sits 8 under the controls. Every input inside draws the red edge unless it sets invalid to false: mark only the part that is wrong (here the phone number).",
+        "The order is legend, hint, fields, error. The hint is the instruction for the whole question, so it sits 4 under the legend and people read it before they answer; the fields start 16 under it. The group's one error sits 8 under the fields, and the hint stays. Every input inside draws the red edge unless it sets invalid to false: mark only the part that is wrong (here the phone number).",
       ],
-      a11y: "aria-describedby on the fieldset names the message that shows (the error, else the hint), read when focus enters the group. The input in error gets aria-invalid; its own label stays short.",
+      a11y: "aria-describedby on the fieldset names the hint, then the error, read when focus enters the group. The input in error gets aria-invalid; its own label stays short.",
       code: source("fieldset-hint-error"),
       render: full("fieldset-hint-error", <NextOfKin />),
     },
@@ -255,7 +255,7 @@ export default function FieldPage() {
       id: "fieldset-disabled",
       title: "Disabled fieldset",
       notes: [
-        'disabled on the Fieldset disables every control inside it (the native fieldset does) and draws them disabled. Say why in the hint.',
+        'disabled on the Fieldset disables every control inside it (the native fieldset does) and draws them disabled. Say why in the hint under the legend.',
       ],
       code: source("fieldset-disabled"),
       render: full("fieldset-disabled", <EmployerContact />),
@@ -317,7 +317,7 @@ export default function FieldPage() {
       id: "bank-account",
       title: "Bank account",
       notes: [
-        "A bank account is one question in two parts: a Fieldset whose legend says what the account is for, a hint with the one condition, and two Inputs side by side from the sm breakpoint.",
+        "A bank account is one question in two parts: a Fieldset whose legend says what the account is for, the hint under it with the one condition, and two Inputs side by side from the sm breakpoint.",
       ],
       code: source("bank-account"),
       render: full("bank-account", <BankAccount />),
@@ -326,7 +326,7 @@ export default function FieldPage() {
       id: "date-of-birth",
       title: "Date of birth, checked on submit",
       notes: [
-        'Press Continue: the year is missing, so the group shows one error, "Date of birth must include a year", only the year turns red and focus moves to it. Try a 31 in the month: the whole date is marked, "Date of birth must be a real date". Fill all three to save.',
+        'Press Continue: the year is missing, so the group shows one error under the fields, "Date of birth must include a year", only the year turns red and focus moves to it; the hint stays under the legend. Try a 31 in the month: the whole date is marked, "Date of birth must be a real date". Fill all three to save.',
       ],
       a11y: "The error is not a live region: it is read with the fieldset when focus lands on the year. The status line under the button announces the save.",
       code: source("date-of-birth"),
@@ -446,7 +446,7 @@ export default function FieldPage() {
           "One Fieldset per question. Do not nest them, and do not use one just to draw a box around a form.",
           "Never wrap a raw input, select or textarea in Field or FieldBox in product code: use the RSSB control, or report the gap.",
           "Use a Fieldset when several fields answer one question: a date in three parts, an address, a bank account. For a set of options use CheckboxGroup or RadioGroup, which are Fieldsets already. A single Input has its own label and needs none.",
-          'Order is label, control, then one message: the hint, or the error in its place.',
+          'Order is label, control, then one message: the hint, or the error in its place. A Fieldset is legend, hint, controls, error: its hint stays under the legend.',
           'Mark only optional questions, with "(Optional)" after the label or legend; required ones show no mark and carry required and aria-required.',
           "Errors are not live regions: an error is read with its field when the field gets focus, and on submit the form moves focus to the error summary (more than three fields) or the first field in error.",
           "A third-party control, such as a date picker, is never wrapped in Field in product code: report the missing control.",

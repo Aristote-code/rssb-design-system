@@ -154,7 +154,7 @@ export default function ErrorSummaryPage() {
       notes: [
         "A question in several parts (a date, a bank account) has one error, on its Fieldset. Its link goes to the first control in error, here the empty year; when no part is singled out, to the first control of the group.",
       ],
-      a11y: "When the year gets focus, the page scrolls to the legend \"Date of birth\" if it fits in view with the field, so the person sees the whole question and its error.",
+      a11y: "When the year gets focus, the page scrolls to the legend \"Date of birth\" if it fits in view with the field, so the person sees the whole question, its hint and its error.",
       code: source("fieldset-error"),
       render: half("fieldset-error", <DateOfBirthInSummary />),
     },

@@ -4,12 +4,13 @@
  * RSSB Field: the parts every RSSB form control is built from.
  *
  *   Field          label, control, then the hint or the error, with the ids wired (useFieldControl)
- *   Fieldset       a group of controls under one question (legend, controls, then the hint or the error);
+ *   Fieldset       a group of controls under one question (legend, hint, controls, then the error);
  *                  the legend is one step stronger than the labels of the fields under it, or a plain
  *                  label over a set of options (legendStyle="label": CheckboxGroup, RadioGroup)
  *   FieldLabel     the label, with "(Optional)" after it on an optional field
- *   FieldHint      the hint under the control
- *   FieldError     the error under the control, in place of the hint: status-error icon, hidden "Error:" prefix, message
+ *   FieldHint      the hint under the control (under the legend in a Fieldset)
+ *   FieldError     the error under the control, in place of the hint (in a Fieldset: under the controls, its
+ *                  hint kept under the legend): status-error icon, hidden "Error:" prefix, message
  *   FieldBox       the field box (border, fill, radius, height, states) a text control sits in
  *   FieldAction    the one action a field may own (password Show / Hide, SearchField clear)
  *   FieldsetReset  ends the Fieldset around it: a follow-up field inside a group's option is its own question
@@ -24,7 +25,9 @@
  * Order: label, control, then one message: the hint, or the error in its place. Control 4 under the
  * label, message 4 under the control (AlignUI's 4 / 4; Untitled UI's 6 / 6). Only an optional field
  * is marked ("(Optional)" after the label); a required one carries required and aria-required and
- * shows no mark. aria-describedby names the message that shows.
+ * shows no mark. aria-describedby names the message that shows. A Fieldset differs: its hint is the
+ * instruction for the whole group, so it sits under the legend and stays when the error shows under
+ * the controls (legend, hint, controls, error).
  *
  * Needs: the RSSB tokens (tokens.css) and Tailwind preset (rssb-preset.cjs), Tailwind CSS 3.4+,
  * the cn helper and the RSSB Icon (icon.tsx + icon-data.ts) beside this file. Every class is an
@@ -272,7 +275,7 @@ export function FieldsetReset({ disabled = false, children }: { disabled?: boole
   return <FieldsetContext.Provider value={value}>{children}</FieldsetContext.Provider>;
 }
 
-/** Joins ids, skipping empty ones: the message shown (error or hint), then any the caller adds. */
+/** Joins ids, skipping empty ones: the messages shown, then any the caller adds. */
 const joinIds = (...ids: Array<string | undefined | false>) => ids.filter(Boolean).join(" ") || undefined;
 const shown = (node: React.ReactNode) => node !== undefined && node !== null && node !== false && node !== "";
 
@@ -327,7 +330,7 @@ export const FieldLabel = React.forwardRef<HTMLLabelElement, FieldLabelProps>(fu
   );
 });
 
-/** The hint: caption-regular text-muted, under the control. Give it the id the control's aria-describedby names. */
+/** The hint: caption-regular text-muted, under the control (under the legend in a Fieldset). Give it the id the control's aria-describedby names. */
 export function FieldHint({ className, ...props }: React.HTMLAttributes<HTMLParagraphElement>) {
   return <p {...props} data-rssb="field-hint" className={cn(messageClasses, colours.hint.fg, className)} />;
 }
@@ -460,9 +463,9 @@ export type FieldsetLegendStyle = "group" | "label";
 export type FieldsetProps = Omit<React.FieldsetHTMLAttributes<HTMLFieldSetElement>, "children"> & {
   /** The question for the whole group ("Date of birth", "How do you want to receive your pension?"). Pass a heading element to make it the page heading. */
   legend: React.ReactNode;
-  /** One short sentence under the controls ("For example, 27 3 1985"). The error takes its place while there is one. */
+  /** One short sentence under the legend, the instruction for the whole group ("For example, 27 3 1985", "Select all that apply"). It stays while the group shows an error. */
   hint?: React.ReactNode;
-  /** The group's error, under the controls in place of the hint. Controls inside draw border-error unless they set invalid={false}. */
+  /** The group's error, under the controls (the hint stays under the legend). Controls inside draw border-error unless they set invalid={false}. */
   error?: React.ReactNode;
   /** The group must be answered: no mark. Without it the legend ends with "(Optional)". The controls inside never show it. */
   required?: boolean;
@@ -470,24 +473,29 @@ export type FieldsetProps = Omit<React.FieldsetHTMLAttributes<HTMLFieldSetElemen
   hideNecessity?: boolean;
   /** Disables every control inside (native fieldset disabled), and draws them disabled. */
   disabled?: boolean;
-  /** "group" (default): the legend sits over fields that have labels of their own, so it is one step stronger than them (caption-bold text-primary) and the fields start 16 under it. "label": the legend is the only label of a set of options, drawn as a field label (caption-medium text-secondary), the options 8 under it. CheckboxGroup and RadioGroup set "label"; product code leaves it out. */
+  /** "group" (default): the legend sits over fields that have labels of their own, so it is one step stronger than them (caption-bold text-primary), the hint 4 under it and the fields 16 under the hint (or the legend). "label": the legend is the only label of a set of options, drawn as a field label (caption-medium text-secondary), the hint right under it and the options 8 under the hint (or the legend). CheckboxGroup and RadioGroup set "label"; product code leaves it out. */
   legendStyle?: FieldsetLegendStyle;
   children: React.ReactNode;
 };
 
-/* Legend per style, and the space between the legend and the controls. "group" follows the section
-   heading over a group of labelled options in Untitled UI (14/20 semibold, text-primary, content 16
-   under it): RSSB caption-bold (DM Sans has no 600) in text-primary over caption-medium text-secondary
-   labels, so the question reads above its parts without a larger size. "label" is the FieldLabel. */
-const legendStyles: Record<FieldsetLegendStyle, { legend: string; content: string }> = {
-  group: { legend: cn("text-caption-bold font-sans break-words", colours.legend.fg), content: "pt-16" },
-  label: { legend: labelClasses, content: "pt-8" },
+/* Legend per style, the space between the legend and the hint, and between the hint (or the legend,
+   without one) and the controls. "group" follows the section heading over a group of labelled options
+   in Untitled UI (14/20 semibold, text-primary, its description 4 under it, content 16 under that):
+   RSSB caption-bold (DM Sans has no 600) in text-primary over caption-medium text-secondary labels,
+   so the question reads above its parts without a larger size. "label" is the FieldLabel, and its
+   hint sits right under it as a description under a label does (Untitled checkbox and toggle: 14/20
+   label, 14/20 hint, 0 apart). */
+const legendStyles: Record<FieldsetLegendStyle, { legend: string; hint: string; content: string }> = {
+  group: { legend: cn("text-caption-bold font-sans break-words", colours.legend.fg), hint: "mt-4", content: "pt-16" },
+  label: { legend: labelClasses, hint: "mt-0", content: "pt-8" },
 };
 
 /**
- * A group of controls under one question: a native fieldset and legend, the controls under the
- * legend (16 for a group of labelled fields, 8 for a set of options, whose rows add their own 8),
- * then the hint or the error 8 under the controls (linked with aria-describedby on the fieldset).
+ * A group of controls under one question: a native fieldset and legend, the hint under the legend
+ * (4 for a group of labelled fields, 0 for a set of options), the controls under the hint (16 for
+ * labelled fields, 8 for options, whose rows add their own 8), then the error 8 under the controls.
+ * People read the group's instruction before they answer, so the hint stays when the error shows;
+ * aria-describedby on the fieldset names the hint, then the error.
  */
 export const Fieldset = React.forwardRef<HTMLFieldSetElement, FieldsetProps>(function Fieldset(
   { legend, hint, error, required = false, hideNecessity = false, disabled = false, legendStyle = "group", className, children, id, "aria-describedby": describedBy, ...props },
@@ -498,7 +506,7 @@ export const Fieldset = React.forwardRef<HTMLFieldSetElement, FieldsetProps>(fun
   const hintId = `${base}-hint`;
   const errorId = `${base}-error`;
   const hasError = shown(error);
-  const hasHint = !hasError && shown(hint);
+  const hasHint = shown(hint);
   const value = React.useMemo(() => ({ invalid: hasError, disabled, grouped: true }), [hasError, disabled]);
   const style = legendStyles[legendStyle];
   return (
@@ -508,7 +516,7 @@ export const Fieldset = React.forwardRef<HTMLFieldSetElement, FieldsetProps>(fun
         id={id}
         {...props}
         disabled={disabled}
-        aria-describedby={joinIds(hasError && errorId, hasHint && hintId, describedBy)}
+        aria-describedby={joinIds(hasHint && hintId, hasError && errorId, describedBy)}
         data-rssb="fieldset"
         data-legend-style={legendStyle}
         className={cn("m-0 min-w-0 border-0 p-0", className)}
@@ -517,9 +525,14 @@ export const Fieldset = React.forwardRef<HTMLFieldSetElement, FieldsetProps>(fun
           {legend}
           {hideNecessity || required ? null : <OptionalMark />}
         </legend>
+        {hasHint ? (
+          <FieldHint id={hintId} data-part="hint" className={style.hint}>
+            {hint}
+          </FieldHint>
+        ) : null}
         <div className={cn("flex min-w-0 flex-col gap-8", style.content)}>
           <div className="min-w-0">{children}</div>
-          <FieldMessage hint={hint} error={error} hintId={hintId} errorId={errorId} />
+          {hasError ? <FieldError id={errorId}>{error}</FieldError> : null}
         </div>
       </fieldset>
     </FieldsetContext.Provider>

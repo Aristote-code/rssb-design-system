@@ -16,7 +16,7 @@
  * passes through to the input (name, value, onChange, aria-*, form ...); the ref is the input.
  *
  * CheckboxGroup is the RSSB Fieldset (field.tsx) with a label-style legend (the question),
- * "(Optional)" on the legend only, the options, then the hint or the group's error under them. A
+ * "(Optional)" on the legend only, the hint under it, the options, then the group's error under them. A
  * required group shows no mark; its legend ends with a visually hidden "(Required)" (FieldText.required),
  * because no checkbox in it can carry required. It owns the checked values (value / defaultValue /
  * onValueChange) and gives every option its name and size. One option may be exclusive ("None of
@@ -378,9 +378,9 @@ export const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(functi
 export type CheckboxGroupProps = Omit<React.FieldsetHTMLAttributes<HTMLFieldSetElement>, "children" | "defaultValue" | "defaultChecked" | "onChange" | "name" | "disabled"> & {
   /** The question, in sentence case, ending with "?" when it is one ("Which benefits are you applying for?"). Pass a heading element when it heads the page or a section. */
   legend: React.ReactNode;
-  /** One short sentence under the options (the error takes its place while there is one). */
+  /** One short sentence under the legend, read before the options: usually "Select all that apply". It stays while the group shows an error. */
   hint?: React.ReactNode;
-  /** The group's error, under the options in place of the hint ("Select at least one benefit"). Every unticked box draws border-error and every option gets aria-invalid. */
+  /** The group's error, under the options; the hint stays under the legend ("Select at least one benefit"). Every unticked box draws border-error and every option gets aria-invalid. */
   error?: React.ReactNode;
   /** At least one option must be ticked: no visible mark (screen readers hear "(Required)" after the legend). Without it the legend ends with "(Optional)". The form checks it on submit; no option carries native required. */
   required?: boolean;

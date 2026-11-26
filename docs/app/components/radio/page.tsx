@@ -289,7 +289,7 @@ export default function RadioPage() {
       id: "hint",
       title: "With a hint",
       notes: [
-        "One short sentence under the options that helps people answer the whole question. A hint for one option is that option's description.",
+        "One short sentence right under the legend that helps people answer the whole question, read before the options; the options start 8 under it. A hint for one option is that option's description.",
       ],
       a11y: "The hint is linked to the group (aria-describedby on the fieldset) and read when focus enters it.",
       code: source("hint"),
@@ -317,10 +317,10 @@ export default function RadioPage() {
       id: "with-error",
       title: "With an error",
       notes: [
-        "The group's error sits under the options in place of the hint: the status-error icon and the message in text-error. Every empty circle draws a border-error edge. Say what to do in the words of the question: \"Select who is paying this contribution\", never \"Invalid\" or \"This field is required\".",
+        "The group's error sits 8 under the options: the status-error icon and the message in text-error. The hint stays under the legend, because it is still the instruction. Every empty circle draws a border-error edge. Say what to do in the words of the question: \"Select who is paying this contribution\", never \"Invalid\" or \"This field is required\".",
         "Clear the error as soon as an option is chosen.",
       ],
-      a11y: 'Every radio gets aria-invalid. A hidden "Error:" leads the message, read when focus enters the group: on submit, move focus to the first radio (or to the error summary in a form of more than three fields).',
+      a11y: 'Every radio gets aria-invalid. aria-describedby on the group names the hint, then the error; a hidden "Error:" leads the message, read when focus enters the group: on submit, move focus to the first radio (or to the error summary in a form of more than three fields).',
       code: source("with-error"),
       render: half("with-error", <WhoIsPaying />),
     },
@@ -434,7 +434,7 @@ export default function RadioPage() {
       notes: [
         'Press Save and continue with nothing chosen: the group shows "Select how you want to receive your pension", the empty circles turn red and focus moves to the first option. Choose one and the error clears at once.',
       ],
-      a11y: "The status line announces the save. On the error, the focused radio reads the question, the error and the hint.",
+      a11y: "The status line announces the save. On the error, the focused radio reads the question, the hint, then the error.",
       code: source("pension-payment"),
       render: half("pension-payment", <PensionPaymentStep />),
     },
@@ -488,7 +488,7 @@ export default function RadioPage() {
         intro: (
           <>
             Use radios for one question whose answers exclude each other, when people should see every answer before they choose: two options, or three to
-            seven they compare. <Code>RadioGroup</Code> asks the question with a legend, hint and error, and holds the value; each <Code>Radio</Code> is one
+            seven they compare. <Code>RadioGroup</Code> asks the question with a legend, the hint under it and the error under the options, and holds the value; each <Code>Radio</Code> is one
             answer.
           </>
         ),

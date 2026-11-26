@@ -339,7 +339,7 @@ export default function CheckboxPage() {
       id: "group",
       title: "Checkbox group",
       notes: [
-        'Several answers to one question sit in a CheckboxGroup. The legend asks the question in the field label style, the hint sits under the options, and an optional group\'s legend ends with "(Optional)". Each option has a value; the group sends name=value for every ticked one.',
+        'Several answers to one question sit in a CheckboxGroup. The legend asks the question in the field label style, the hint sits right under it so it is read before the options, and an optional group\'s legend ends with "(Optional)". Each option has a value; the group sends name=value for every ticked one.',
         "Options stack one per row, 16 apart at md. That space is the rows' own padding, so the targets touch and there is no dead gap between them.",
       ],
       a11y: 'A native fieldset and legend: a screen reader reads "Where does your income come from? (Optional), group" on entering it. A required group shows no mark, but its legend ends with a visually hidden "(Required)", because no checkbox in it can carry required. Each checkbox is its own tab stop.',
@@ -350,9 +350,9 @@ export default function CheckboxPage() {
       id: "group-error",
       title: "Group with an error",
       notes: [
-        'The group has one error, under the options in place of the hint. Every empty box draws the border-error edge. Say what to do: "Select at least one person to cover".',
+        'The group has one error, 8 under the options; the hint stays under the legend, because it is still the instruction. Every empty box draws the border-error edge. Say what to do: "Select at least one person to cover".',
       ],
-      a11y: "aria-describedby on the fieldset names the error (in place of the hint), read when focus enters the group; every option gets aria-invalid.",
+      a11y: "aria-describedby on the fieldset names the hint, then the error, read when focus enters the group; every option gets aria-invalid.",
       code: source("group-error"),
       render: half("group-error", <DependantsCovered />),
     },
@@ -504,7 +504,7 @@ export default function CheckboxPage() {
           <>
             Use a checkbox for an answer that is sent with a form: on its own for a declaration, a consent or one preference, and in a{" "}
             <Code>CheckboxGroup</Code> when the person can pick any number of answers to one question. The group is the RSSB Fieldset: the legend asks the
-            question, the hint or the error sits under the options.
+            question, the hint sits under it, and the error under the options.
           </>
         ),
         guidance: [

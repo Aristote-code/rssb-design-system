@@ -9,7 +9,8 @@
 //    names it, then the count; the hidden "Error:" is read first; aria-invalid and aria-required; no
 //    mark on a required label, "(Optional)" read on an optional one; a read-only field shows none;
 //    order on screen is label, box, then one line with the message at its start and the count at its
-//    end, 4 under the box; a Fieldset carries the error.
+//    end, 4 under the box; a Fieldset carries its hint under the legend and the error under the
+//    fields (aria-describedby hint, then error).
 // 3. Focus and hover look: a 2px solid border-focus outline 2px away and a border-primary edge (an
 //    error keeps border-error); real hover turns the edge border-primary; read-only has no fill.
 // 4. Keyboard (no APG pattern: a native textarea): Tab order skips the disabled field and reaches the
@@ -149,8 +150,15 @@ const boxOf = (page, id) => page.evaluate((i) => {
     const f = document.getElementById("fx-fieldset");
     const legend = f.querySelector("legend").textContent.replace(/\s+/g, " ").trim();
     const label = document.querySelector('label[for="fx-fs-directions"]').textContent.trim();
-    return { legend, label, invalid: document.getElementById("fx-fs-directions").getAttribute("aria-invalid"), village: document.getElementById("fx-fs-village").getAttribute("aria-invalid") };
+    const ids = (f.getAttribute("aria-describedby") ?? "").split(/\s+/);
+    const order = ids.map((i) => document.getElementById(i)?.dataset.rssb ?? "missing");
+    const hint = f.querySelector("[data-rssb='field-hint']");
+    const error = f.querySelector(":scope > div > [data-rssb='field-error']");
+    const fields = [...f.querySelectorAll("[data-rssb='field']")];
+    const onScreen = Boolean(hint && error) && hint.getBoundingClientRect().bottom <= fields[0].getBoundingClientRect().top && error.getBoundingClientRect().top >= fields[fields.length - 1].getBoundingClientRect().bottom;
+    return { legend, label, order, onScreen, invalid: document.getElementById("fx-fs-directions").getAttribute("aria-invalid"), village: document.getElementById("fx-fs-village").getAttribute("aria-invalid") };
   });
+  check(fs.order.join() === "field-hint,field-error" && fs.onScreen, `Fieldset: the hint under the legend, the error under the fields; aria-describedby on the fieldset is the hint, then the error (${fs.order.join(", ")})`);
   check(fs.legend === "Address" && fs.label === "Directions to your home", `Fieldset: a required legend and the textarea inside show no mark ("${fs.legend}"; "${fs.label}")`);
   check(fs.invalid === "true" && fs.village === null, "Fieldset error: the textarea follows it; the input with invalid={false} does not");
   await ctx.close();

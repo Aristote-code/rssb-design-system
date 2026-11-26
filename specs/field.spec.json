@@ -251,7 +251,7 @@
     },
     {
       "name": "FieldHint",
-      "description": "The hint: caption-regular text-muted, under the control. Give it the id the control's aria-describedby names.",
+      "description": "The hint: caption-regular text-muted, under the control (under the legend in a Fieldset). Give it the id the control's aria-describedby names.",
       "propsType": null,
       "extends": [
         "React.HTMLAttributes<HTMLParagraphElement>"
@@ -279,7 +279,7 @@
     },
     {
       "name": "Fieldset",
-      "description": "A group of controls under one question: a native fieldset and legend, the controls under the legend (16 for a group of labelled fields, 8 for a set of options, whose rows add their own 8), then the hint or the error 8 under the controls (linked with aria-describedby on the fieldset).",
+      "description": "A group of controls under one question: a native fieldset and legend, the hint under the legend (4 for a group of labelled fields, 0 for a set of options), the controls under the hint (16 for labelled fields, 8 for options, whose rows add their own 8), then the error 8 under the controls. People read the group's instruction before they answer, so the hint stays when the error shows; aria-describedby on the fieldset names the hint, then the error.",
       "propsType": "FieldsetProps",
       "extends": [
         "Omit<React.FieldsetHTMLAttributes<HTMLFieldSetElement>, \"children\">"
@@ -299,7 +299,7 @@
           "default": null,
           "required": false,
           "source": "own",
-          "description": "One short sentence under the controls (\"For example, 27 3 1985\"). The error takes its place while there is one."
+          "description": "One short sentence under the legend, the instruction for the whole group (\"For example, 27 3 1985\", \"Select all that apply\"). It stays while the group shows an error."
         },
         {
           "name": "error",
@@ -307,7 +307,7 @@
           "default": null,
           "required": false,
           "source": "own",
-          "description": "The group's error, under the controls in place of the hint. Controls inside draw border-error unless they set invalid={false}."
+          "description": "The group's error, under the controls (the hint stays under the legend). Controls inside draw border-error unless they set invalid={false}."
         },
         {
           "name": "required",
@@ -343,7 +343,7 @@
           "default": "group",
           "required": false,
           "source": "own",
-          "description": "\"group\" (default): the legend sits over fields that have labels of their own, so it is one step stronger than them (caption-bold text-primary) and the fields start 16 under it. \"label\": the legend is the only label of a set of options, drawn as a field label (caption-medium text-secondary), the options 8 under it. CheckboxGroup and RadioGroup set \"label\"; product code leaves it out."
+          "description": "\"group\" (default): the legend sits over fields that have labels of their own, so it is one step stronger than them (caption-bold text-primary), the hint 4 under it and the fields 16 under the hint (or the legend). \"label\": the legend is the only label of a set of options, drawn as a field label (caption-medium text-secondary), the hint right under it and the options 8 under the hint (or the legend). CheckboxGroup and RadioGroup set \"label\"; product code leaves it out."
         },
         {
           "name": "children",
@@ -664,7 +664,7 @@
     "Order: label, control, then one message (the hint, or the error in its place). The control's aria-describedby names the message that shows; the label's htmlFor points at the control.",
     "Only optional fields are marked: \"(Optional)\" after the label, read as part of it. A required field has no mark; its control carries required and aria-required. Inside a Fieldset only the legend shows the mark.",
     "Errors: the status-error icon is decorative, a visually hidden \"Error:\" (translated) leads the message, the control gets aria-invalid and border-error. Messages are not live regions; the form moves focus on submit.",
-    "Fieldset is a native fieldset and legend: the legend names the group (caption-bold text-primary over labelled fields, a field label over a set of options); the group's hint, or its error in the hint's place, sits under the controls and is linked with aria-describedby on the fieldset. Disabling a Fieldset disables every control inside it.",
+    "Fieldset is a native fieldset and legend: the legend names the group (caption-bold text-primary over labelled fields, a field label over a set of options); the order is legend, hint, controls, error: the group's hint sits under the legend (the instruction, read first) and stays when the error shows under the controls; aria-describedby on the fieldset names the hint, then the error. Disabling a Fieldset disables every control inside it.",
     "Words come from the translation files through FieldTextProvider: \"(Optional)\", \"Error:\", and the password action's words.",
     "Labels, hints and errors wrap; never fix the width of text."
   ],

@@ -6,7 +6,8 @@
 //    in text-error, tabIndex -1, no role alert; nothing drawn without errors; plain text without target.
 // 2. Heading level and words: headingLevel 2 / 3 / 4, title, errorSummaryTitle from FieldTextProvider.
 // 3. Links (pointer and keyboard): a click or Enter focuses the control and brings its label, or the
-//    Fieldset's legend, into view; the URL does not change; keyboard focus rings the link.
+//    Fieldset's legend and the hint under it, into view; the URL does not change; keyboard focus
+//    rings the link.
 // 4. Focus on submit: useErrorSummary().focus() moves focus to the summary after a pointer or
 //    keyboard submit; the keyboard case shows the focus ring.
 // 5. Long translated text at 390: wraps, no overflow. Both themes use the tokens.
@@ -130,7 +131,7 @@ for (const colorScheme of ["light", "dark"]) {
   await page.keyboard.press("Enter");
   const b = await page.evaluate(() => document.activeElement?.id);
   check(b === "fx-dob-year", `keyboard: Enter on the link focuses the year inside the Fieldset (${b})`);
-  check(await inView("#fx-dob > legend"), "keyboard: the Fieldset's legend is in view, so the whole question shows");
+  check(await inView("#fx-dob > legend") && (await inView('#fx-dob > [data-rssb="field-hint"]')), "keyboard: the Fieldset's legend and the hint under it are in view, so the whole question shows");
 
   await page.evaluate(() => window.scrollTo(0, 0));
   await page.keyboard.press("Shift+Tab"); // reset to keyboard modality

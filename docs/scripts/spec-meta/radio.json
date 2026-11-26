@@ -54,7 +54,7 @@
     },
     "error": {
       "trigger": "error on the RadioGroup.",
-      "behaviour": "The message sits under the options in place of the hint, with the status-error icon. Every empty circle draws a border-error edge (also on hover); a chosen circle keeps its look. Every radio gets aria-invalid."
+      "behaviour": "The message sits under the options, with the status-error icon; the hint stays under the legend. Every empty circle draws a border-error edge (also on hover); a chosen circle keeps its look. Every radio gets aria-invalid."
     },
     "disabled": {
       "trigger": "disabled on a Radio (one option) or on the RadioGroup (every option).",
@@ -63,7 +63,7 @@
   },
   "slots": {
     "legend": "The question, in sentence case, with a question mark when it is one: \"How do you want to receive your pension?\". Drawn as a field label (caption-medium text-secondary). An optional question's legend ends with \"(Optional)\"; the options never show it. Pass a heading element when the question is the page heading.",
-    "hint": "One short sentence under the options that helps answer: \"You can change this later in your profile\". Linked to the group with aria-describedby; the error takes its place.",
+    "hint": "One short sentence under the legend, read before the options, that helps answer: \"You can change this later in your profile\". Linked to the group with aria-describedby; it stays while the group shows an error.",
     "error": "What to do, in the words of the question: \"Select how you want to receive your pension\", \"Select yes if you have dependants\". Never \"Invalid\" or \"This field is required\"."
   },
   "inheritedProps": {
@@ -83,7 +83,7 @@
   },
   "accessibility": [
     "Native radios with one shared name inside a fieldset with role=\"radiogroup\", named by its legend (WAI-ARIA APG Radio Group). The browser gives the keyboard: Tab enters the group on the chosen option (the first when none is chosen) and leaves it in one stop; arrow keys move to and choose the next or previous option, wrapping and skipping disabled ones; Space chooses the focused option when none is chosen.",
-    "Each radio is named by its label (aria-labelledby) and described by its description (aria-describedby). The group's hint, or its error in the hint's place, is linked to the fieldset (aria-describedby) and read when focus enters the group.",
+    "Each radio is named by its label (aria-labelledby) and described by its description (aria-describedby). The group's hint (under the legend) and its error (under the options) are linked to the fieldset (aria-describedby, hint then error) and read when focus enters the group.",
     "The whole row is a <label> for its radio: circle, label and description are one target, at least 40 tall (control-md-height), so a press on the words chooses the option.",
     "The chosen state shows as a filled circle with a white dot, not colour alone. The empty circle edge (border-strong), the chosen fill (light) and its edge (dark) are at least 3:1 against the surfaces; the dot at least 4.5:1 on the fill.",
     "Focus shows a focus-ring-width outline in border-focus, focus-ring-offset from the circle. Never remove it.",
@@ -110,7 +110,7 @@
     },
     {
       "id": "field",
-      "relation": "RadioGroup is a Fieldset with a label-style legend: the same \"(Optional)\" mark, hint or error, order and spacing."
+      "relation": "RadioGroup is a Fieldset with a label-style legend: the same \"(Optional)\" mark, order (legend, hint, options, error) and spacing."
     },
     {
       "id": "button",

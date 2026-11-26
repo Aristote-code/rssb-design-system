@@ -2,7 +2,7 @@
 // Fixtures: /components/radio/fixtures, one [data-case] per size x state (default, checked, error,
 // error-checked, disabled, disabled-checked, option-disabled), plus keyboard, controlled, form,
 // horizontal, size-parity and long-label cases. Covers the radiogroup role and its name, native
-// radios with one name, labels and descriptions, legend / options / hint-or-error wiring and order, the APG
+// radios with one name, labels and descriptions, legend / hint / options / error wiring and order, the APG
 // keyboard (one Tab stop, arrows move and select, wrap, skip disabled), pointer on the whole row,
 // controlled value, form data and the follow-up field, circle and dot sizes, row height, rendered
 // colours against the source's colour table in both themes, hover, focus ring, horizontal layout
@@ -72,7 +72,8 @@ section("ROLE, NAME AND WIRING");
     labelFor: el.closest("label")?.htmlFor === el.id,
   }));
   check(option.labelledBy === "Bank account" && option.describedBy === "Paid on the 25th" && option.labelFor, "each radio is named by its label only, described by its description, and its row is a <label> for it", [JSON.stringify(option)]);
-  // Legend, options, then the error in the hint's place; aria-describedby on the group names the error.
+  // Legend, hint (right under it), options (8 under the hint), then the error under the options; the
+  // hint stays, and aria-describedby on the group names the hint, then the error.
   const wiring = await group(page, "md-error").evaluate((fs) => {
     const ids = (fs.getAttribute("aria-describedby") ?? "").split(" ");
     const els = ids.map((id) => document.getElementById(id));
@@ -82,13 +83,19 @@ section("ROLE, NAME AND WIRING");
     return {
       ids: els.map((e) => e?.getAttribute("data-rssb") ?? e?.tagName),
       text: els.map((e) => e?.textContent),
-      order: y(legend) < y(first) && els[0].getBoundingClientRect().top >= fs.querySelector('[data-part="options"]').getBoundingClientRect().bottom,
+      order:
+        y(legend) < y(els[0]) &&
+        els[0].getBoundingClientRect().bottom <= y(first) + 0.5 &&
+        els[1].getBoundingClientRect().top >= fs.querySelector('[data-part="options"]').getBoundingClientRect().bottom,
       hintShown: fs.querySelector('[data-rssb="field-hint"]') !== null,
+      hintGap: Math.round(y(els[0]) - legend.getBoundingClientRect().bottom),
+      optionsGap: Math.round(y(fs.querySelector('[data-part="options"]')) - els[0].getBoundingClientRect().bottom),
       invalid: fs.getAttribute("aria-invalid"),
       radiosInvalid: [...fs.querySelectorAll("input")].every((i) => i.getAttribute("aria-invalid") === "true"),
     };
   });
-  check(wiring.ids.join() === "field-error" && !wiring.hintShown && wiring.order, "group: the error replaces the hint and is named by aria-describedby; order on screen: legend, options, error", [JSON.stringify(wiring)]);
+  check(wiring.ids.join() === "field-hint,field-error" && wiring.hintShown && wiring.order, "group: the hint stays with the error, aria-describedby names the hint then the error; order on screen: legend, hint, options, error", [JSON.stringify(wiring)]);
+  check(wiring.hintGap === 0 && wiring.optionsGap === 8, `group: the hint right under the legend (${wiring.hintGap}), the options 8 under the hint (${wiring.optionsGap})`);
   check(wiring.invalid === "true" && wiring.radiosInvalid, "in error, the group and every radio have aria-invalid");
   const clean = await radios(page, "md-default").evaluateAll((els) => els.every((e) => !e.hasAttribute("aria-invalid") && e.required));
   check(clean, "without an error no aria-invalid; required sets native required on the radios");

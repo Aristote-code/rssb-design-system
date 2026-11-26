@@ -10,7 +10,7 @@
 // 3. Wiring: label click focuses the select; the error replaces the hint and is the one id in
 //    aria-describedby; the hidden "Error:" is read first; aria-invalid, required and aria-required;
 //    order label, box, error; no mark on a required label, "(Optional)" read on an optional one; a
-//    Fieldset carries the error under its selects.
+//    Fieldset carries its hint under the legend and the error under its selects.
 // 4. Placeholder and form: the placeholder is a first, disabled, empty option, selected at start and drawn
 //    text-muted; a required select on it is invalid (valueMissing); it is never sent; a chosen value is
 //    sent; reset goes back to the placeholder; a controlled select follows its value.
@@ -169,9 +169,14 @@ const tokenColour = (page, token, prop = "color") =>
     const labels = ["fx-period-month", "fx-period-year"].map((i) => document.querySelector(`label[for="${i}"]`).textContent.trim());
     const invalid = ["fx-period-month", "fx-period-year"].map((i) => document.getElementById(i).getAttribute("aria-invalid"));
     const disabled = document.getElementById("fx-address-district");
-    return { order: ids.map((i) => (document.getElementById(i)?.dataset.rssb === "field-error" ? "error" : "hint")), legend, labels, invalid, disabled: disabled.disabled && disabled.closest("[data-rssb='field-box']").hasAttribute("data-disabled") };
+    const hint = f.querySelector("[data-rssb='field-hint']");
+    const error = f.querySelector("[data-rssb='field-error']");
+    const boxes = [...f.querySelectorAll("[data-rssb='field']")];
+    const hintAboveSelects = Boolean(hint) && hint.getBoundingClientRect().bottom <= boxes[0].getBoundingClientRect().top;
+    const errorUnderSelects = Boolean(error) && error.getBoundingClientRect().top >= boxes[boxes.length - 1].getBoundingClientRect().bottom;
+    return { hintAboveSelects, errorUnderSelects, order: ids.map((i) => (document.getElementById(i)?.dataset.rssb === "field-error" ? "error" : "hint")), legend, labels, invalid, disabled: disabled.disabled && disabled.closest("[data-rssb='field-box']").hasAttribute("data-disabled") };
   });
-  check(fs.order.join() === "error", "Fieldset: the error replaces the hint; aria-describedby on the fieldset is the error");
+  check(fs.order.join() === "hint,error" && fs.hintAboveSelects && fs.errorUnderSelects, `Fieldset: the hint under the legend, the error under the selects; aria-describedby on the fieldset is the hint, then the error (${fs.order.join(", ")})`);
   check(fs.legend === "Contribution period" && fs.labels.join() === "Month,Year", `Fieldset: a required legend and the selects inside show no mark ("${fs.legend}"; ${fs.labels.join(", ")})`);
   check(fs.invalid.join() === ",true", `Fieldset error: selects follow it unless invalid={false} (aria-invalid ${JSON.stringify(fs.invalid)})`);
   check(fs.disabled, "a disabled Fieldset disables its select and draws it disabled");

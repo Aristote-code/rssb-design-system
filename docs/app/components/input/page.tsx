@@ -425,7 +425,7 @@ export default function InputPage() {
       id: "in-a-group",
       title: "In a Fieldset",
       notes: [
-        'Several Inputs that answer one question sit in a Fieldset: the legend asks the question; the inputs show no mark. The group\'s error sits under the inputs in place of its hint; each input draws the red edge unless it sets invalid to false (here the day and month are fine).',
+        'Several Inputs that answer one question sit in a Fieldset: the legend asks the question; the inputs show no mark. The group\'s hint sits under the legend and stays; its error sits under the inputs; each input draws the red edge unless it sets invalid to false (here the day and month are fine).',
       ],
       code: source("in-a-group"),
       render: half("in-a-group", <DateOfBirth />),

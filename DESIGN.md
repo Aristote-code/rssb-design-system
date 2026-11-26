@@ -201,7 +201,7 @@ An RSSB illustration set is planned; the art is not commissioned yet ([Illustrat
 
 ## Forms
 
-- Order: label, field, then one message under the field. The hint sits there; an error takes its place, in `text-error` with the `status-error` icon, while the field draws `border-error`. The message that shows is linked with `aria-describedby`.
+- Order: label, field, then one message under the field. The hint sits there; an error takes its place, in `text-error` with the `status-error` icon, while the field draws `border-error`. A group (`Fieldset`, checkboxes, radios) is legend, hint, options, error: its hint is the instruction, read first, so it stays under the legend when the error shows under the options. The messages that show are linked with `aria-describedby`.
 - Mark only optional fields: "(Optional)" after the label, lighter than it (`text-muted`). Required fields show no mark; the control carries `required` and `aria-required` (a required checkbox group, whose boxes cannot, ends its legend with a visually hidden "(Required)"). Never an asterisk. Keep words few: a noun-phrase label, a one-sentence hint; an option only its label and an optional description (no "or" before "None of these"). A group's legend is the question: over labelled fields it is `caption-bold` in `text-primary`, one step above their labels; over a set of checkboxes or radios it is their field label. A checkbox, radio or switch comes before its label; stack switches with no rule between rows.
 - Never disable a submit button to signal missing input. Keep it enabled, validate on submit and explain each error next to its field.
 

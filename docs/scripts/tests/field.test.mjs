@@ -9,8 +9,9 @@
 //    the hidden prefix.
 // 2. FieldBox heights 36 / 40 / 48 and an icon FieldAction 34 / 38 / 46 square, named, icon 16 / 20.
 // 3. Fieldset: native fieldset + legend; a legend over labelled fields is caption-bold text-primary
-//    with the fields 16 under it, a set of options (CheckboxGroup) gets a label-style legend; the
-//    message 8 under the controls; the error replaces the hint in aria-describedby; only an optional
+//    with the fields 16 under it, a set of options (CheckboxGroup) gets a label-style legend; order
+//    legend, hint (4 under a group legend), controls (16 under the hint), error (8 under the controls);
+//    the hint stays with the error and aria-describedby is hint then error; only an optional
 //    legend is marked and the inputs inside never are; a required CheckboxGroup's legend ends with a
 //    visually hidden "(Required)"; invalid inherited unless invalid={false}; disabled disables.
 //    FieldsetReset: fields inside show their own "(Optional)" and error; disabled carries through.
@@ -142,16 +143,34 @@ const browser = await chromium.launch();
     const errorAfterControls = Boolean(lastBox.compareDocumentPosition(error) & Node.DOCUMENT_POSITION_FOLLOWING);
     const disabled = document.getElementById("fx-fs-disabled");
     const emp = document.getElementById("fx-fs-employer");
+    // Legend, hint, controls, error: on screen (top to bottom) and in the reading order.
+    const hint = fs.querySelector('[data-rssb="field-hint"]');
+    const firstField = fs.querySelector('[data-rssb="field"]');
+    const y = (e) => e.getBoundingClientRect();
+    const order = [
+      ["legend", legend],
+      ["hint", hint],
+      ["controls", firstField],
+      ["error", error],
+    ];
+    const onScreen = order.every(([, e], i) => i === 0 || y(order[i - 1][1]).bottom <= y(e).top + 0.5);
+    const inDom = order.every(([, e], i) => i === 0 || Boolean(order[i - 1][1].compareDocumentPosition(e) & Node.DOCUMENT_POSITION_FOLLOWING));
+    const hintGap = y(hint).top - y(legend).bottom;
+    const hintToFields = y(firstField).top - y(hint).bottom;
     const dHint = disabled.querySelector('[data-rssb="field-hint"]');
-    const dGap = dHint.getBoundingClientRect().top - emp.closest('[data-rssb="field-box"]').getBoundingClientRect().bottom;
-    return { tag: fs.tagName, kinds, legend: legend?.textContent, plainLegend: plain.querySelector("legend").textContent, labels, invalid, plainGap, errGap, errorAfterControls, hintShown: fs.querySelector('[data-rssb="field-hint"]') !== null, dGap, describedPlain: plain.getAttribute("aria-describedby"), disabled: disabled.disabled && emp.matches(":disabled") && emp.closest('[data-rssb="field-box"]').hasAttribute("data-disabled") };
+    const dHintGap = y(dHint).top - y(disabled.querySelector(":scope > legend")).bottom;
+    const dAfter = y(disabled.querySelector('[data-rssb="field"]')).top - y(dHint).bottom;
+    return { tag: fs.tagName, kinds, legend: legend?.textContent, plainLegend: plain.querySelector("legend").textContent, labels, invalid, plainGap, errGap, errorAfterControls, hintShown: hint !== null, onScreen, inDom, hintGap, hintToFields, dHintGap, dAfter, describedPlain: plain.getAttribute("aria-describedby"), describedDisabled: disabled.getAttribute("aria-describedby") === dHint.id, disabled: disabled.disabled && emp.matches(":disabled") && emp.closest('[data-rssb="field-box"]').hasAttribute("data-disabled") };
   });
   check(r.tag === "FIELDSET" && r.legend === "Date of birth", `native fieldset; a required legend has no mark ("${r.legend}")`);
   check(r.plainLegend === "Home address (Optional)", `an optional legend ends with "(Optional)" ("${r.plainLegend}")`);
-  check(r.kinds.join() === "error" && !r.hintShown, "the group's error replaces its hint; aria-describedby on the fieldset is the error");
+  check(r.kinds.join() === "hint,error" && r.hintShown, `the group's hint stays with its error; aria-describedby on the fieldset is the hint, then the error (${r.kinds.join(", ")})`);
+  check(r.onScreen && r.inDom, "order on screen and in the reading order: legend, hint, controls, error");
   check(r.labels.join() === "Day,Month,Year", "inputs inside a Fieldset show no mark");
   check(r.invalid.join() === ",,true", "inputs inherit the group's error unless invalid={false}");
-  check(r.errorAfterControls && Math.round(r.errGap) === 8 && Math.round(r.dGap) === 8, `the message sits 8 under the controls (error ${r.errGap}, hint ${r.dGap})`);
+  check(r.errorAfterControls && Math.round(r.errGap) === 8, `the error sits 8 under the controls (${r.errGap})`);
+  check(Math.round(r.hintGap) === 4 && Math.round(r.hintToFields) === 16, `a legend over labelled fields: the hint 4 under it, the first field 16 under the hint (${r.hintGap}, ${r.hintToFields})`);
+  check(Math.round(r.dHintGap) === 4 && Math.round(r.dAfter) === 16 && r.describedDisabled, `a disabled Fieldset keeps its hint under the legend, named by aria-describedby (${r.dHintGap}, ${r.dAfter})`);
   check(Math.round(r.plainGap) === 16, `a legend over labelled fields: the first field's label 16 under it (${r.plainGap})`);
   check(r.describedPlain === null, "a Fieldset without hint or error has no aria-describedby");
   check(r.disabled, "a disabled Fieldset disables its inputs and draws them disabled");

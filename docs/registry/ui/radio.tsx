@@ -8,8 +8,9 @@
  * people compare. Eight or more scannable options: a Select. Several answers: checkboxes. A
  * setting that applies at once: a Switch.
  *
- *   RadioGroup   the question: an RSSB Fieldset (a label-style legend, hint or error, "(Optional)"
- *                on the legend) with role="radiogroup", holding the options; owns the value
+ *   RadioGroup   the question: an RSSB Fieldset (a label-style legend, the hint under it, the error
+ *                under the options, "(Optional)" on the legend) with role="radiogroup", holding the
+ *                options; owns the value
  *   Radio        one option: a native <input type="radio"> drawn as the circle, its label (8 to its
  *                side at sm, 12 at md) and an optional description under it in caption-regular
  *                text-muted; the whole row is one target, at least 40 tall, so options sit 16 apart at md
@@ -168,9 +169,9 @@ export type RadioGroupProps = Omit<
 > & {
   /** The question, in sentence case, ending with a question mark when it is one: "How do you want to receive your pension?". Pass a heading element when the question is the page heading. */
   legend: React.ReactNode;
-  /** One short sentence under the options that helps answer: "You can change this later in your profile". The error takes its place while there is one. */
+  /** One short sentence under the legend, read before the options, that helps answer: "You can change this later in your profile". It stays while the group shows an error. */
   hint?: React.ReactNode;
-  /** The group's error, under the options in place of the hint: "Select how you want to receive your pension". The empty circles draw border-error and every radio gets aria-invalid. */
+  /** The group's error, under the options (the hint stays under the legend): "Select how you want to receive your pension". The empty circles draw border-error and every radio gets aria-invalid. */
   error?: React.ReactNode;
   /** Makes the browser require an answer (every radio carries required); the legend shows no mark. Without it the legend ends with "(Optional)". */
   required?: boolean;
@@ -198,7 +199,7 @@ export type RadioGroupProps = Omit<
 
 /**
  * The question and its options: an RSSB Fieldset (legend, "(Optional)" on the legend only, the hint
- * or the error under the options) with role="radiogroup". Holds the
+ * under the legend, the error under the options) with role="radiogroup". Holds the
  * chosen value (controlled with value + onValueChange, or uncontrolled with defaultValue).
  */
 export const RadioGroup = React.forwardRef<HTMLFieldSetElement, RadioGroupProps>(function RadioGroup(
