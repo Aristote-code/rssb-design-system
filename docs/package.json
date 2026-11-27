@@ -23,7 +23,14 @@
     "test:lint-usage": "node scripts/test-lint-usage.mjs",
     "verify": "node scripts/verify.mjs",
     "new:component": "node scripts/new-component.mjs",
-    "remove:component": "node scripts/remove-component.mjs"
+    "remove:component": "node scripts/remove-component.mjs",
+    "qa:parity": "node scripts/qa/parity.mjs",
+    "qa:visual": "node scripts/qa/visual.mjs",
+    "qa:sweep": "node scripts/qa/sweep.mjs",
+    "qa:report": "node scripts/qa/report.mjs",
+    "qa:baseline": "node scripts/qa/baseline.mjs",
+    "qa:diff": "node scripts/qa/baseline.mjs --diff",
+    "qa:self-test": "node scripts/qa/self-test.mjs"
   },
   "dependencies": {
     "@radix-ui/react-dropdown-menu": "2.2.1",

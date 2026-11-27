@@ -1,0 +1,799 @@
+{
+  "name": "Badge",
+  "title": "Badge",
+  "id": "badge",
+  "status": "approved",
+  "summary": "A short read-only label that states the status or category of one thing, such as a paid contribution, a claim in review or an overdue statement.",
+  "group": "display",
+  "page": "/components/badge",
+  "generated": {
+    "by": "docs/scripts/build-specs.mjs",
+    "from": [
+      "docs/registry/ui/badge.tsx",
+      "tokens/tokens.json",
+      "docs/scripts/spec-meta/badge.json",
+      "docs/node_modules/@types/react/index.d.ts"
+    ],
+    "regenerate": "cd docs && npm run specs",
+    "note": "Generated file. Do not edit by hand; change the sources and regenerate."
+  },
+  "themes": {
+    "light": "Values from the RSSB Figma file (exceptions in tokens/PROPOSALS.md).",
+    "dark": "PROPOSAL, not yet in Figma (tokens/PROPOSALS.md section 1). Use the semantic tokens; never hard-code a dark value."
+  },
+  "import": {
+    "statement": "import { Badge } from \"@/components/ui/badge\";",
+    "path": "@/components/ui/badge",
+    "registry": "docs/registry/ui/badge.tsx",
+    "howToInstall": "Copy docs/registry/ui/badge.tsx to components/ui/badge.tsx unchanged.",
+    "dependencies": [
+      "@/lib/cn (docs/lib/cn.ts)",
+      "the RSSB Icon (docs/registry/ui/icon.tsx + icon-data.ts), for showIcon",
+      "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)"
+    ]
+  },
+  "element": "span",
+  "replacesElements": [],
+  "extends": [
+    "React.HTMLAttributes<HTMLSpanElement>"
+  ],
+  "props": [
+    {
+      "name": "variant",
+      "type": "\"neutral\" | \"primary\" | \"success\" | \"warning\" | \"error\"",
+      "values": [
+        "neutral",
+        "primary",
+        "success",
+        "warning",
+        "error"
+      ],
+      "default": "neutral",
+      "required": false,
+      "source": "own",
+      "description": "The meaning: neutral (default) for a category or a state not yet sent, primary for in progress, new or a count, success for done, warning for needs attention soon, error for failed, refused or overdue."
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\"",
+      "values": [
+        "sm",
+        "md"
+      ],
+      "default": "sm",
+      "required": false,
+      "source": "own",
+      "description": "sm (24 tall, the default) in tables, lists, counts and inline after a name; md (28 tall) beside a record's title. Both have a 14px label."
+    },
+    {
+      "name": "showIcon",
+      "type": "boolean",
+      "default": false,
+      "required": false,
+      "source": "own",
+      "description": "Draws the variant's own icon before the label: status-success, status-warning, status-error, or clock for primary (leave it off for \"New\" and counts). neutral has no icon."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "default": null,
+      "required": true,
+      "source": "own",
+      "description": "The status in one to three words, sentence case: \"Paid\", \"In review\", \"Overdue\"."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "source": "inherited",
+      "description": "Layout only (margin, flex, alignment). Never colour, height, padding, radius or font."
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "source": "inherited",
+      "description": "Id of the span, for an aria-describedby elsewhere that points at the status."
+    },
+    {
+      "name": "lang",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "source": "inherited",
+      "description": "Language of the label when it differs from the page (rw, en, fr)."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLSpanElement>",
+      "default": null,
+      "required": false,
+      "source": "inherited",
+      "description": "Forwarded to the span."
+    }
+  ],
+  "parts": [],
+  "variants": [
+    {
+      "name": "neutral",
+      "default": true,
+      "intent": "A category or a state with no urgency: bg-muted fill, text-primary label. The default.",
+      "use": "Dependant, Employer, Not sent, Voluntary scheme, Not started.",
+      "avoid": "A status that needs action (use warning or error). On a bg-muted or bg-subtle surface it blends: put it on bg-surface or use another variant.",
+      "tokens": {
+        "default": {
+          "background": {
+            "token": "bg-muted",
+            "var": "--rssb-bg-muted",
+            "light": "#f2f4f7",
+            "dark": "#2a3442"
+          },
+          "label": {
+            "token": "text-primary",
+            "var": "--rssb-text-primary",
+            "light": "#10161d",
+            "dark": "#f9f9fb"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          }
+        },
+        "focus-visible": {
+          "background": {
+            "token": "bg-muted",
+            "var": "--rssb-bg-muted",
+            "light": "#f2f4f7",
+            "dark": "#2a3442"
+          },
+          "label": {
+            "token": "text-primary",
+            "var": "--rssb-text-primary",
+            "light": "#10161d",
+            "dark": "#f9f9fb"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          },
+          "outline": {
+            "token": "border-focus",
+            "var": "--rssb-border-focus",
+            "light": "#3725c7",
+            "dark": "#afa8e9"
+          }
+        }
+      }
+    },
+    {
+      "name": "primary",
+      "default": false,
+      "intent": "In progress, submitted, new or informational, and counts of new or pending items: bg-info-subtle fill, text-info label. Icon clock.",
+      "use": "In review, Submitted, Processing, New, a count of 3 new messages.",
+      "avoid": "A link or an action (a badge is not clickable); a count of failed or overdue items (use error).",
+      "tokens": {
+        "default": {
+          "background": {
+            "token": "bg-info-subtle",
+            "var": "--rssb-bg-info-subtle",
+            "light": "#ebe9f9",
+            "dark": "#110b3c"
+          },
+          "label": {
+            "token": "text-info",
+            "var": "--rssb-text-info",
+            "light": "#2c1e9f",
+            "dark": "#c3beee"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          }
+        },
+        "focus-visible": {
+          "background": {
+            "token": "bg-info-subtle",
+            "var": "--rssb-bg-info-subtle",
+            "light": "#ebe9f9",
+            "dark": "#110b3c"
+          },
+          "label": {
+            "token": "text-info",
+            "var": "--rssb-text-info",
+            "light": "#2c1e9f",
+            "dark": "#c3beee"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          },
+          "outline": {
+            "token": "border-focus",
+            "var": "--rssb-border-focus",
+            "light": "#3725c7",
+            "dark": "#afa8e9"
+          }
+        }
+      }
+    },
+    {
+      "name": "success",
+      "default": false,
+      "intent": "Done, approved, active: bg-success-subtle fill, text-success label. Icon status-success.",
+      "use": "Paid, Approved, Active, Uploaded, Verified.",
+      "avoid": "Every row of a list that is mostly done, outside a Status column: badge only the exceptions.",
+      "tokens": {
+        "default": {
+          "background": {
+            "token": "bg-success-subtle",
+            "var": "--rssb-bg-success-subtle",
+            "light": "#e8fcf2",
+            "dark": "#084326"
+          },
+          "label": {
+            "token": "text-success",
+            "var": "--rssb-text-success",
+            "light": "#0d703f",
+            "dark": "#a3f2cb"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          }
+        },
+        "focus-visible": {
+          "background": {
+            "token": "bg-success-subtle",
+            "var": "--rssb-bg-success-subtle",
+            "light": "#e8fcf2",
+            "dark": "#084326"
+          },
+          "label": {
+            "token": "text-success",
+            "var": "--rssb-text-success",
+            "light": "#0d703f",
+            "dark": "#a3f2cb"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          },
+          "outline": {
+            "token": "border-focus",
+            "var": "--rssb-border-focus",
+            "light": "#3725c7",
+            "dark": "#afa8e9"
+          }
+        }
+      }
+    },
+    {
+      "name": "warning",
+      "default": false,
+      "intent": "Needs attention soon: bg-warning-subtle fill, text-warning label. Icon status-warning (triangle).",
+      "use": "Due soon, Suspended, Expiring, Incomplete.",
+      "avoid": "Something that has already failed or is late (use error).",
+      "tokens": {
+        "default": {
+          "background": {
+            "token": "bg-warning-subtle",
+            "var": "--rssb-bg-warning-subtle",
+            "light": "#fff6e6",
+            "dark": "#4d3101"
+          },
+          "label": {
+            "token": "text-warning",
+            "var": "--rssb-text-warning",
+            "light": "#805102",
+            "dark": "#ffdd99"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          }
+        },
+        "focus-visible": {
+          "background": {
+            "token": "bg-warning-subtle",
+            "var": "--rssb-bg-warning-subtle",
+            "light": "#fff6e6",
+            "dark": "#4d3101"
+          },
+          "label": {
+            "token": "text-warning",
+            "var": "--rssb-text-warning",
+            "light": "#805102",
+            "dark": "#ffdd99"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          },
+          "outline": {
+            "token": "border-focus",
+            "var": "--rssb-border-focus",
+            "light": "#3725c7",
+            "dark": "#afa8e9"
+          }
+        }
+      }
+    },
+    {
+      "name": "error",
+      "default": false,
+      "intent": "Failed, refused or overdue: bg-error-subtle fill, text-error label. Icon status-error (octagon).",
+      "use": "Overdue, Rejected, Failed, a count of 3 overdue.",
+      "avoid": "Emphasis, or a count of new items (use primary).",
+      "tokens": {
+        "default": {
+          "background": {
+            "token": "bg-error-subtle",
+            "var": "--rssb-bg-error-subtle",
+            "light": "#fcf1f1",
+            "dark": "#490404"
+          },
+          "label": {
+            "token": "text-error",
+            "var": "--rssb-text-error",
+            "light": "#c20a0a",
+            "dark": "#f98686"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          }
+        },
+        "focus-visible": {
+          "background": {
+            "token": "bg-error-subtle",
+            "var": "--rssb-bg-error-subtle",
+            "light": "#fcf1f1",
+            "dark": "#490404"
+          },
+          "label": {
+            "token": "text-error",
+            "var": "--rssb-text-error",
+            "light": "#c20a0a",
+            "dark": "#f98686"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          },
+          "outline": {
+            "token": "border-focus",
+            "var": "--rssb-border-focus",
+            "light": "#3725c7",
+            "dark": "#afa8e9"
+          }
+        }
+      }
+    }
+  ],
+  "sizes": [
+    {
+      "name": "sm",
+      "default": true,
+      "use": "24 tall: caption-medium label (14/20), 2 above and below, 8 left and right; icon 16. The default: table cells, list rows, counts, inline after a name or an amount.",
+      "label": {
+        "style": "caption-medium",
+        "fontSize": "14px",
+        "lineHeight": "20px",
+        "fontWeight": 500
+      },
+      "tokens": [
+        "space-2",
+        "space-8"
+      ]
+    },
+    {
+      "name": "md",
+      "default": false,
+      "use": "28 tall: caption-medium label (14/20), 4 above and below, 12 left and right; icon 16. Beside a record's title, in a card header or a summary.",
+      "label": {
+        "style": "caption-medium",
+        "fontSize": "14px",
+        "lineHeight": "20px",
+        "fontWeight": 500
+      },
+      "tokens": [
+        "space-12",
+        "space-4"
+      ]
+    }
+  ],
+  "states": [
+    {
+      "name": "default",
+      "trigger": "Always.",
+      "behaviour": "Read-only: no hover, focus, pressed, disabled or loading state. A badge that needs one is a Button or a future Tag."
+    }
+  ],
+  "slots": [
+    {
+      "name": "children",
+      "description": "The children: the status in one to three words, sentence case, no full stop: \"Paid\", \"In review\", \"Overdue\". An adjective or a state, never an action or a date. From the translation files; the badge hugs it on one line and never truncates it."
+    },
+    {
+      "name": "showIcon",
+      "description": "Optional, with showIcon: the variant's own icon at 16, before the label and 4 from it (status-success, status-warning, status-error, or clock for primary; neutral has none). Decorative (aria-hidden) and drawn in the label colour. It repeats the word, never replaces it."
+    }
+  ],
+  "sharedTokens": [
+    {
+      "token": "space-4",
+      "var": "--rssb-space-4",
+      "value": "4px"
+    },
+    {
+      "token": "radius-sm",
+      "var": "--rssb-radius-sm",
+      "value": "4px"
+    },
+    {
+      "token": "font-sans",
+      "var": "--rssb-font-sans",
+      "value": "\"DM Sans\", system-ui, sans-serif"
+    }
+  ],
+  "accessibility": [
+    "A plain <span>: no role, not focusable, no keyboard behaviour. Screen readers read the label in reading order, with the text around it.",
+    "The word carries the status, never the colour alone: every variant needs its label. The icon repeats it and is aria-hidden.",
+    "Every label is at least 4.5:1 on its fill in light and dark (check:contrast checks each pair).",
+    "Do not add aria-label to a badge: the visible word is what is read. Where the badge sits away from what it describes (the end of a table row), the row or the column header gives the context.",
+    "A count needs its noun: write 3 with a visually hidden \" new messages\" in the badge, or put the count in the accessible name of the link or button it sits in.",
+    "Never put a Button, a link or a click handler on a badge. A removable or selectable chip is a different component (a future Tag).",
+    "Labels come from the translation files (Kinyarwanda, English, French) and can be twice as long in French: the badge hugs its label and the row around it wraps. Set lang on a label in another language."
+  ],
+  "devWarnings": [],
+  "related": [
+    {
+      "id": "button",
+      "relation": "An action (Pay now, Download statement) is a Button. A badge only states a status.",
+      "available": true
+    },
+    {
+      "id": "icon",
+      "relation": "showIcon draws the variant's RSSB status icon; never pass another icon.",
+      "available": true
+    },
+    {
+      "id": "error-summary",
+      "relation": "Form errors are messages next to their fields and an error summary, not badges.",
+      "available": true
+    }
+  ],
+  "propAliases": {
+    "color": "variant",
+    "colour": "variant",
+    "tone": "variant",
+    "status": "variant",
+    "intent": "variant",
+    "type": "variant",
+    "appearance": "nothing: every badge is a tinted fill with a label of the same hue",
+    "icon": "showIcon (the variant's own icon; no free icon)",
+    "iconLeading": "showIcon",
+    "leadingIcon": "showIcon",
+    "startIcon": "showIcon",
+    "withIcon": "showIcon",
+    "dot": "showIcon (no dot: the icon repeats the word)",
+    "label": "children",
+    "text": "children",
+    "onClose": "nothing: a badge is not removable (a future Tag)",
+    "onRemove": "nothing: a badge is not removable (a future Tag)",
+    "dismissible": "nothing: a badge is not removable (a future Tag)",
+    "filled": "nothing: badges are always a tinted fill",
+    "asChild": "nothing: a badge is always a span"
+  },
+  "valueAliases": {
+    "variant": {
+      "default": "neutral",
+      "gray": "neutral",
+      "grey": "neutral",
+      "secondary": "neutral",
+      "info": "primary",
+      "brand": "primary",
+      "pending": "primary",
+      "in-progress": "primary",
+      "completed": "success",
+      "positive": "success",
+      "caution": "warning",
+      "attention": "warning",
+      "destructive": "error",
+      "danger": "error",
+      "critical": "error",
+      "failed": "error",
+      "negative": "error"
+    },
+    "size": {
+      "small": "sm",
+      "medium": "md",
+      "default": "sm",
+      "xs": "sm",
+      "lg": "md (a badge has sm and md)",
+      "large": "md"
+    }
+  },
+  "htmlAttributes": [
+    "about",
+    "accessKey",
+    "aria-activedescendant",
+    "aria-atomic",
+    "aria-autocomplete",
+    "aria-braillelabel",
+    "aria-brailleroledescription",
+    "aria-busy",
+    "aria-checked",
+    "aria-colcount",
+    "aria-colindex",
+    "aria-colindextext",
+    "aria-colspan",
+    "aria-controls",
+    "aria-current",
+    "aria-describedby",
+    "aria-description",
+    "aria-details",
+    "aria-disabled",
+    "aria-dropeffect",
+    "aria-errormessage",
+    "aria-expanded",
+    "aria-flowto",
+    "aria-grabbed",
+    "aria-haspopup",
+    "aria-hidden",
+    "aria-invalid",
+    "aria-keyshortcuts",
+    "aria-label",
+    "aria-labelledby",
+    "aria-level",
+    "aria-live",
+    "aria-modal",
+    "aria-multiline",
+    "aria-multiselectable",
+    "aria-orientation",
+    "aria-owns",
+    "aria-placeholder",
+    "aria-posinset",
+    "aria-pressed",
+    "aria-readonly",
+    "aria-relevant",
+    "aria-required",
+    "aria-roledescription",
+    "aria-rowcount",
+    "aria-rowindex",
+    "aria-rowindextext",
+    "aria-rowspan",
+    "aria-selected",
+    "aria-setsize",
+    "aria-sort",
+    "aria-valuemax",
+    "aria-valuemin",
+    "aria-valuenow",
+    "aria-valuetext",
+    "autoCapitalize",
+    "autoCorrect",
+    "autoFocus",
+    "autoSave",
+    "className",
+    "color",
+    "content",
+    "contentEditable",
+    "contextMenu",
+    "dangerouslySetInnerHTML",
+    "datatype",
+    "defaultChecked",
+    "defaultValue",
+    "dir",
+    "draggable",
+    "enterKeyHint",
+    "exportparts",
+    "hidden",
+    "id",
+    "inert",
+    "inlist",
+    "inputMode",
+    "is",
+    "itemID",
+    "itemProp",
+    "itemRef",
+    "itemScope",
+    "itemType",
+    "lang",
+    "nonce",
+    "onAbort",
+    "onAbortCapture",
+    "onAnimationEnd",
+    "onAnimationEndCapture",
+    "onAnimationIteration",
+    "onAnimationIterationCapture",
+    "onAnimationStart",
+    "onAnimationStartCapture",
+    "onAuxClick",
+    "onAuxClickCapture",
+    "onBeforeInput",
+    "onBeforeInputCapture",
+    "onBeforeToggle",
+    "onBlur",
+    "onBlurCapture",
+    "onCanPlay",
+    "onCanPlayCapture",
+    "onCanPlayThrough",
+    "onCanPlayThroughCapture",
+    "onChange",
+    "onChangeCapture",
+    "onClick",
+    "onClickCapture",
+    "onCompositionEnd",
+    "onCompositionEndCapture",
+    "onCompositionStart",
+    "onCompositionStartCapture",
+    "onCompositionUpdate",
+    "onCompositionUpdateCapture",
+    "onContextMenu",
+    "onContextMenuCapture",
+    "onCopy",
+    "onCopyCapture",
+    "onCut",
+    "onCutCapture",
+    "onDoubleClick",
+    "onDoubleClickCapture",
+    "onDrag",
+    "onDragCapture",
+    "onDragEnd",
+    "onDragEndCapture",
+    "onDragEnter",
+    "onDragEnterCapture",
+    "onDragExit",
+    "onDragExitCapture",
+    "onDragLeave",
+    "onDragLeaveCapture",
+    "onDragOver",
+    "onDragOverCapture",
+    "onDragStart",
+    "onDragStartCapture",
+    "onDrop",
+    "onDropCapture",
+    "onDurationChange",
+    "onDurationChangeCapture",
+    "onEmptied",
+    "onEmptiedCapture",
+    "onEncrypted",
+    "onEncryptedCapture",
+    "onEnded",
+    "onEndedCapture",
+    "onError",
+    "onErrorCapture",
+    "onFocus",
+    "onFocusCapture",
+    "onGotPointerCapture",
+    "onGotPointerCaptureCapture",
+    "onInput",
+    "onInputCapture",
+    "onInvalid",
+    "onInvalidCapture",
+    "onKeyDown",
+    "onKeyDownCapture",
+    "onKeyPress",
+    "onKeyPressCapture",
+    "onKeyUp",
+    "onKeyUpCapture",
+    "onLoad",
+    "onLoadCapture",
+    "onLoadStart",
+    "onLoadStartCapture",
+    "onLoadedData",
+    "onLoadedDataCapture",
+    "onLoadedMetadata",
+    "onLoadedMetadataCapture",
+    "onLostPointerCapture",
+    "onLostPointerCaptureCapture",
+    "onMouseDown",
+    "onMouseDownCapture",
+    "onMouseEnter",
+    "onMouseLeave",
+    "onMouseMove",
+    "onMouseMoveCapture",
+    "onMouseOut",
+    "onMouseOutCapture",
+    "onMouseOver",
+    "onMouseOverCapture",
+    "onMouseUp",
+    "onMouseUpCapture",
+    "onPaste",
+    "onPasteCapture",
+    "onPause",
+    "onPauseCapture",
+    "onPlay",
+    "onPlayCapture",
+    "onPlaying",
+    "onPlayingCapture",
+    "onPointerCancel",
+    "onPointerCancelCapture",
+    "onPointerDown",
+    "onPointerDownCapture",
+    "onPointerEnter",
+    "onPointerLeave",
+    "onPointerMove",
+    "onPointerMoveCapture",
+    "onPointerOut",
+    "onPointerOutCapture",
+    "onPointerOver",
+    "onPointerOverCapture",
+    "onPointerUp",
+    "onPointerUpCapture",
+    "onProgress",
+    "onProgressCapture",
+    "onRateChange",
+    "onRateChangeCapture",
+    "onReset",
+    "onResetCapture",
+    "onScroll",
+    "onScrollCapture",
+    "onScrollEnd",
+    "onScrollEndCapture",
+    "onSeeked",
+    "onSeekedCapture",
+    "onSeeking",
+    "onSeekingCapture",
+    "onSelect",
+    "onSelectCapture",
+    "onStalled",
+    "onStalledCapture",
+    "onSubmit",
+    "onSubmitCapture",
+    "onSuspend",
+    "onSuspendCapture",
+    "onTimeUpdate",
+    "onTimeUpdateCapture",
+    "onToggle",
+    "onTouchCancel",
+    "onTouchCancelCapture",
+    "onTouchEnd",
+    "onTouchEndCapture",
+    "onTouchMove",
+    "onTouchMoveCapture",
+    "onTouchStart",
+    "onTouchStartCapture",
+    "onTransitionCancel",
+    "onTransitionCancelCapture",
+    "onTransitionEnd",
+    "onTransitionEndCapture",
+    "onTransitionRun",
+    "onTransitionRunCapture",
+    "onTransitionStart",
+    "onTransitionStartCapture",
+    "onVolumeChange",
+    "onVolumeChangeCapture",
+    "onWaiting",
+    "onWaitingCapture",
+    "onWheel",
+    "onWheelCapture",
+    "part",
+    "popover",
+    "popoverTarget",
+    "popoverTargetAction",
+    "prefix",
+    "property",
+    "radioGroup",
+    "rel",
+    "resource",
+    "results",
+    "rev",
+    "role",
+    "security",
+    "slot",
+    "spellCheck",
+    "style",
+    "suppressContentEditableWarning",
+    "suppressHydrationWarning",
+    "tabIndex",
+    "title",
+    "translate",
+    "typeof",
+    "unselectable",
+    "vocab"
+  ],
+  "htmlAttributeSets": {}
+}

@@ -1,0 +1,457 @@
+{
+  "$comment": "Reference parity map for scripts/qa/parity.mjs (npm run qa:parity). One entry per RSSB component + size: where to measure it on its fixtures page (case = [data-case], control/parts = CSS selectors inside the control; '@<case> sel' = inside another case of the same page; 'case:sel' = inside the case root; 'doc:sel' = the whole document; 'self' = the control), which measures to compare (scripts/qa/parity-lib.mjs MEASURES), and the reference examples (anatomy files under reference/<site>/<file>.anatomy.json) with node matchers for the same parts. A ref's 'only' limits it to some measures (for example a 40-tall icon button that only gives the icon size). 'values' is a hand-read value where the anatomy cannot give it, always with 'why'. Reference ranges are min-max over every ref sample of an entry.",
+  "tolerances": {
+    "size": 2,
+    "hairline": 1,
+    "typeSteps": 1,
+    "weight": 100,
+    "$comment": "size: px outside the range before warn becomes error (brief: 2px). hairline: border and focus-ring widths/offsets, 1px (2px would hide a doubled border). typeSteps: steps on the RSSB type scale (tokens.css). weight: 100 = one weight step."
+  },
+  "viewports": [1440, 390],
+  "entries": [
+    {
+      "id": "button.sm", "component": "Button", "size": "sm",
+      "page": "/components/button/fixtures", "case": "primary-sm-default", "control": "[data-rssb=button]",
+      "parts": { "icon": "@primary-sm-leading svg" },
+      "focus": "self",
+      "measures": ["height", "padX", "radius", "borderWidth", "labelSize", "labelLine", "labelWeight", "iconSize", "gapIconLabel", "focusRingWidth", "focusRingOffset"],
+      "refs": [
+        { "site": "alignui", "file": "ui-button/catalogue/05-size", "note": "Small 36", "control": { "tag": "button", "text": "^Small$" }, "focus": true },
+        { "site": "alignui", "file": "ui-button/catalogue/05-size", "note": "Xsmall 32", "control": { "tag": "button", "text": "^Xsmall$" }, "focus": true },
+        { "site": "untitled", "file": "components-buttons/catalogue/02-primary-buttons", "note": "sm 36", "control": { "tag": "button", "h": 36 }, "parts": { "label": { "class": "px-0\\.5" }, "content": { "class": "px-0\\.5" } }, "focus": true },
+        { "site": "untitled", "file": "components-buttons/catalogue/07-icon-leading-buttons-example", "note": "sm 36 with leading icon", "control": { "tag": "button", "h": 36 }, "parts": { "icon": { "tag": "svg" }, "label": { "class": "px-0\\.5" } }, "only": ["iconSize", "gapIconLabel"] }
+      ]
+    },
+    {
+      "id": "button.md", "component": "Button", "size": "md",
+      "page": "/components/button/fixtures", "case": "primary-md-default", "control": "[data-rssb=button]",
+      "parts": { "icon": "@primary-md-leading svg" },
+      "focus": "self",
+      "measures": ["height", "padX", "radius", "borderWidth", "labelSize", "labelLine", "labelWeight", "iconSize", "gapIconLabel", "focusRingWidth", "focusRingOffset"],
+      "refs": [
+        { "site": "alignui", "file": "ui-button/catalogue/05-size", "note": "Medium 40", "control": { "tag": "button", "text": "^Medium$" }, "focus": true },
+        { "site": "alignui", "file": "ui-button/catalogue/07-with-icon", "note": "Medium 40 with icon", "control": { "tag": "button", "text": "^Button$" }, "parts": { "icon": { "tag": "svg" } }, "only": ["iconSize", "gapIconLabel"] },
+        { "site": "untitled", "file": "components-buttons/catalogue/02-primary-buttons", "note": "md 40", "control": { "tag": "button", "h": 40 }, "parts": { "label": { "class": "px-0\\.5" }, "content": { "class": "px-0\\.5" } }, "focus": true },
+        { "site": "untitled", "file": "components-buttons/catalogue/07-icon-leading-buttons-example", "note": "md 40 with leading icon", "control": { "tag": "button", "h": 40 }, "parts": { "icon": { "tag": "svg" }, "label": { "class": "px-0\\.5" } }, "only": ["iconSize", "gapIconLabel"] }
+      ]
+    },
+    {
+      "id": "button.lg", "component": "Button", "size": "lg",
+      "page": "/components/button/fixtures", "case": "primary-lg-default", "control": "[data-rssb=button]",
+      "parts": { "icon": "@primary-lg-leading svg" },
+      "focus": "self",
+      "measures": ["height", "padX", "radius", "borderWidth", "labelSize", "labelLine", "labelWeight", "iconSize", "gapIconLabel", "focusRingWidth", "focusRingOffset"],
+      "refs": [
+        { "site": "alignui", "file": "ui-button/catalogue/05-size", "note": "Medium 40 (AlignUI's largest)", "control": { "tag": "button", "text": "^Medium$" }, "focus": true },
+        { "site": "untitled", "file": "components-buttons/catalogue/02-primary-buttons", "note": "lg 44 + xl 48", "control": { "tag": "button", "h": [44, 48], "all": true }, "parts": { "label": { "class": "px-0\\.5" }, "content": { "class": "px-0\\.5" } }, "focus": true },
+        { "site": "untitled", "file": "components-buttons/catalogue/07-icon-leading-buttons-example", "note": "lg/xl with leading icon", "control": { "tag": "button", "h": [44, 48], "all": true }, "parts": { "icon": { "tag": "svg" }, "label": { "class": "px-0\\.5" } }, "only": ["iconSize", "gapIconLabel"] }
+      ]
+    },
+    {
+      "id": "badge.sm", "component": "Badge", "size": "sm",
+      "page": "/components/badge/fixtures", "case": "neutral-sm", "control": "[data-rssb=badge]",
+      "parts": { "icon": "@primary-sm-icon svg" },
+      "measures": ["height", "padX", "padY", "radius", "labelSize", "labelLine", "labelWeight", "iconSize"],
+      "refs": [
+        { "site": "alignui", "file": "ui-badge/catalogue/07-size", "note": "medium 20", "control": { "class": "\\bh-5\\b", "kind": "text" }, "parts": { "icon": { "tag": "svg" } } },
+        { "site": "untitled", "file": "components-badges/catalogue/02-pill-color", "note": "sm 22 + md 24", "control": { "tag": "span", "h": [22, 24], "all": true, "limit": 2 } },
+        { "site": "untitled", "file": "components-badges/catalogue/17-with-icon-leading", "note": "sm/md with leading icon", "control": { "tag": "span", "h": [22, 24], "all": true, "limit": 2 }, "parts": { "icon": { "tag": "svg" } }, "only": ["iconSize"] },
+        { "site": "untitled", "file": "components-badges/catalogue/03-color", "note": "sm/md rounded (non-pill) badge", "control": { "tag": "span", "h": [22, 24], "all": true, "limit": 2 }, "only": ["radius"] }
+      ]
+    },
+    {
+      "id": "badge.md", "component": "Badge", "size": "md",
+      "page": "/components/badge/fixtures", "case": "neutral-md", "control": "[data-rssb=badge]",
+      "parts": { "icon": "@primary-md-icon svg" },
+      "measures": ["height", "padX", "padY", "radius", "labelSize", "labelLine", "labelWeight", "iconSize"],
+      "refs": [
+        { "site": "alignui", "file": "ui-badge/catalogue/07-size", "note": "medium 20 (AlignUI's largest)", "control": { "class": "\\bh-5\\b", "kind": "text" }, "parts": { "icon": { "tag": "svg" } } },
+        { "site": "untitled", "file": "components-badges/catalogue/02-pill-color", "note": "lg 28", "control": { "tag": "span", "h": 28 } },
+        { "site": "untitled", "file": "components-badges/catalogue/17-with-icon-leading", "note": "lg with leading icon", "control": { "tag": "span", "h": 28 }, "parts": { "icon": { "tag": "svg" } }, "only": ["iconSize"] },
+        { "site": "untitled", "file": "components-badges/catalogue/03-color", "note": "lg rounded (non-pill) badge", "control": { "tag": "span", "h": 28 }, "only": ["radius"] }
+      ]
+    },
+    {
+      "id": "checkbox.sm", "component": "Checkbox", "size": "sm",
+      "page": "/components/checkbox/fixtures", "case": "sm-unchecked", "control": "[data-part=row]",
+      "parts": { "box": "[data-part=box]", "label": "[data-part=label-text]", "hint": "[data-part=description]" },
+      "focus": "[data-part=input]",
+      "measures": ["boxSize", "boxRadius", "boxBorder", "gapControlLabel", "labelSize", "labelLine", "labelWeight", "gapLabelHint", "hintSize", "hintLine", "focusRingWidth", "focusRingOffset"],
+      "refs": [
+        { "site": "alignui", "file": "ui-checkbox/catalogue/03-with-label", "note": "single size (16 box in a 20 button)", "control": { "class": "items-center gap-2", "depth": 2 }, "parts": { "box": { "tag": "svg", "svg": true }, "label": { "tag": "label" } } },
+        { "site": "alignui", "file": "ui-checkbox/catalogue/01-overview", "note": "focus ring", "control": { "role": "checkbox" }, "focus": true, "only": ["focusRingWidth", "focusRingOffset"] },
+        { "site": "untitled", "file": "components-checkboxes/catalogue/06-sizes", "note": "sm (16)", "control": { "tag": "label", "nth": 0 }, "parts": { "box": { "tag": "div", "w": 16, "h": 16 }, "label": { "tag": "p" }, "hint": { "tag": "span", "kind": "text" } }, "focus": true }
+      ]
+    },
+    {
+      "id": "checkbox.md", "component": "Checkbox", "size": "md",
+      "page": "/components/checkbox/fixtures", "case": "md-unchecked", "control": "[data-part=row]",
+      "parts": { "box": "[data-part=box]", "label": "[data-part=label-text]", "hint": "[data-part=description]" },
+      "focus": "[data-part=input]",
+      "measures": ["boxSize", "boxRadius", "boxBorder", "gapControlLabel", "labelSize", "labelLine", "labelWeight", "gapLabelHint", "hintSize", "hintLine", "focusRingWidth", "focusRingOffset"],
+      "refs": [
+        { "site": "alignui", "file": "ui-checkbox/catalogue/03-with-label", "note": "single size (16 box in a 20 button)", "control": { "class": "items-center gap-2", "depth": 2 }, "parts": { "box": { "tag": "svg", "svg": true }, "label": { "tag": "label" } } },
+        { "site": "alignui", "file": "ui-checkbox/catalogue/01-overview", "note": "focus ring", "control": { "role": "checkbox" }, "focus": true, "only": ["focusRingWidth", "focusRingOffset"] },
+        { "site": "untitled", "file": "components-checkboxes/catalogue/06-sizes", "note": "md (20)", "control": { "tag": "label", "nth": 1 }, "parts": { "box": { "tag": "div", "w": 20, "h": 20 }, "label": { "tag": "p" }, "hint": { "tag": "span", "kind": "text" } }, "focus": true }
+      ]
+    },
+    {
+      "id": "radio.sm", "component": "Radio", "size": "sm",
+      "page": "/components/radio/fixtures", "case": "sm-default", "control": "[data-rssb=radio] label",
+      "parts": { "box": "[data-part=circle]", "label": "[data-part=label]", "hint": "[data-part=description]", "options": { "sel": "case:[data-rssb=radio]:not(:first-child)", "all": true } },
+      "focus": "[data-part=circle]",
+      "measures": ["boxSize", "boxBorder", "gapControlLabel", "labelSize", "labelLine", "labelWeight", "gapLabelHint", "hintSize", "hintLine", "optionPitch", "focusRingWidth", "focusRingOffset"],
+      "refs": [
+        { "site": "alignui", "file": "ui-radio/catalogue/03-with-label", "note": "single size (16 circle in a 20 button), space-y-5", "control": { "class": "group/radio flex", "depth": 2 }, "parts": { "box": { "tag": "svg", "svg": true }, "label": { "tag": "label" }, "options": { "from": "parent", "class": "group/radio flex", "all": true } } },
+        { "site": "alignui", "file": "ui-radio/catalogue/01-overview", "note": "focus ring", "control": { "role": "radio" }, "focus": true, "only": ["focusRingWidth", "focusRingOffset"] },
+        { "site": "untitled", "file": "components-radio-buttons/catalogue/06-sizes", "note": "sm (16)", "control": { "tag": "label", "nth": 0 }, "parts": { "box": { "tag": "div", "w": 16, "h": 16 }, "label": { "tag": "p" }, "hint": { "tag": "span", "kind": "text" } }, "focus": true },
+        { "site": "untitled", "file": "components-radio-buttons/catalogue/02-with-label", "note": "sm, one-line options", "control": { "tag": "label", "nth": 0 }, "parts": { "options": { "from": "parent", "tag": "label", "all": true } }, "only": ["optionPitch"] }
+      ]
+    },
+    {
+      "id": "radio.md", "component": "Radio", "size": "md",
+      "page": "/components/radio/fixtures", "case": "md-default", "control": "[data-rssb=radio] label",
+      "parts": { "box": "[data-part=circle]", "label": "[data-part=label]", "hint": "[data-part=description]", "options": { "sel": "case:[data-rssb=radio]:not(:first-child)", "all": true } },
+      "focus": "[data-part=circle]",
+      "measures": ["boxSize", "boxBorder", "gapControlLabel", "labelSize", "labelLine", "labelWeight", "gapLabelHint", "hintSize", "hintLine", "optionPitch", "focusRingWidth", "focusRingOffset"],
+      "refs": [
+        { "site": "alignui", "file": "ui-radio/catalogue/03-with-label", "note": "single size (16 circle in a 20 button), space-y-5", "control": { "class": "group/radio flex", "depth": 2 }, "parts": { "box": { "tag": "svg", "svg": true }, "label": { "tag": "label" }, "options": { "from": "parent", "class": "group/radio flex", "all": true } } },
+        { "site": "alignui", "file": "ui-radio/catalogue/01-overview", "note": "focus ring", "control": { "role": "radio" }, "focus": true, "only": ["focusRingWidth", "focusRingOffset"] },
+        { "site": "untitled", "file": "components-radio-buttons/catalogue/06-sizes", "note": "md (20)", "control": { "tag": "label", "class": "gap-3", "nth": 0 }, "parts": { "box": { "tag": "div", "w": 20, "h": 20 }, "label": { "tag": "p" }, "hint": { "tag": "span", "kind": "text" } }, "focus": true },
+        { "site": "untitled", "file": "components-radio-buttons/catalogue/02-with-label", "note": "one-line options (the only one-line group; sm text)", "control": { "tag": "label", "nth": 0 }, "parts": { "options": { "from": "parent", "tag": "label", "all": true } }, "only": ["optionPitch"] }
+      ]
+    },
+    {
+      "id": "switch.sm", "component": "Switch", "size": "sm",
+      "page": "/components/switch/fixtures", "case": "sm-off", "control": "[data-part=track]",
+      "parts": { "box": "self", "thumb": "[data-part=thumb]", "label": "case:[data-part=label]", "hint": "case:[data-part=description]" },
+      "focus": "self",
+      "measures": ["height", "width", "thumbSize", "gapControlLabel", "labelSize", "labelLine", "labelWeight", "gapLabelHint", "hintSize", "hintLine", "focusRingWidth", "focusRingOffset"],
+      "refs": [
+        { "site": "alignui", "file": "ui-switch/catalogue/03-with-label", "note": "single size: visible track 28x16 inside a 32x20 button", "control": { "class": "^h-4 w-7" }, "parts": { "box": { "self": true }, "thumb": { "tag": "span" }, "label": { "from": "up2", "tag": "label" } } },
+        { "site": "alignui", "file": "ui-switch/catalogue/01-overview", "note": "focus ring", "control": { "role": "switch" }, "focus": true, "only": ["focusRingWidth", "focusRingOffset"] },
+        { "site": "untitled", "file": "components-toggles/catalogue/06-sizes", "note": "sm 36x20", "control": { "tag": "div", "w": 36, "h": 20 }, "parts": { "box": { "self": true }, "thumb": { "tag": "div" }, "label": { "from": "parent", "tag": "p" }, "hint": { "from": "parent", "tag": "span", "kind": "text" } }, "focus": true }
+      ]
+    },
+    {
+      "id": "switch.md", "component": "Switch", "size": "md",
+      "page": "/components/switch/fixtures", "case": "md-off", "control": "[data-part=track]",
+      "parts": { "box": "self", "thumb": "[data-part=thumb]", "label": "case:[data-part=label]", "hint": "case:[data-part=description]" },
+      "focus": "self",
+      "measures": ["height", "width", "thumbSize", "gapControlLabel", "labelSize", "labelLine", "labelWeight", "gapLabelHint", "hintSize", "hintLine", "focusRingWidth", "focusRingOffset"],
+      "refs": [
+        { "site": "alignui", "file": "ui-switch/catalogue/03-with-label", "note": "single size: visible track 28x16 inside a 32x20 button", "control": { "class": "^h-4 w-7" }, "parts": { "box": { "self": true }, "thumb": { "tag": "span" }, "label": { "from": "up2", "tag": "label" } } },
+        { "site": "alignui", "file": "ui-switch/catalogue/01-overview", "note": "focus ring", "control": { "role": "switch" }, "focus": true, "only": ["focusRingWidth", "focusRingOffset"] },
+        { "site": "untitled", "file": "components-toggles/catalogue/06-sizes", "note": "md 44x24", "control": { "tag": "div", "w": 44, "h": 24 }, "parts": { "box": { "self": true }, "thumb": { "tag": "div" }, "label": { "from": "parent", "tag": "p" }, "hint": { "from": "parent", "tag": "span", "kind": "text" } }, "focus": true }
+      ]
+    },
+    {
+      "id": "input.sm", "component": "Input", "size": "sm",
+      "page": "/components/input/fixtures", "case": "sm-default-plain", "control": "[data-rssb=field-box]",
+      "parts": { "content": "[data-rssb=input]", "label": "case:label", "hint": "case:[data-rssb=field-hint]", "value": "[data-rssb=input]", "icon": "@sm-default-leading-icon [data-rssb=field-box] svg" },
+      "focus": "[data-rssb=input]",
+      "measures": ["height", "padX", "radius", "borderWidth", "valueSize", "valueLine", "iconSize", "focusRingWidth", "focusRingOffset"],
+      "refs": [
+        { "site": "alignui", "file": "ui-input/catalogue/03-size", "note": "small 36 + xsmall 32", "control": { "class": "group relative flex w-full", "h": [32, 36], "all": true }, "parts": { "content": { "tag": "label" }, "value": { "tag": "input" }, "icon": { "tag": "svg" } }, "focus": true },
+        { "site": "untitled", "file": "components-inputs/catalogue/05-sizes", "note": "sm 36", "control": { "role": "presentation", "h": 36 }, "parts": { "content": { "tag": "input" }, "value": { "tag": "input" } }, "focus": true }
+      ]
+    },
+    {
+      "id": "input.md", "component": "Input", "size": "md",
+      "page": "/components/input/fixtures", "case": "md-default-plain", "control": "[data-rssb=field-box]",
+      "parts": { "content": "[data-rssb=input]", "value": "[data-rssb=input]", "icon": "@md-default-leading-icon [data-rssb=field-box] svg" },
+      "focus": "[data-rssb=input]",
+      "measures": ["height", "padX", "radius", "borderWidth", "valueSize", "valueLine", "iconSize", "focusRingWidth", "focusRingOffset"],
+      "refs": [
+        { "site": "alignui", "file": "ui-input/catalogue/03-size", "note": "medium 40", "control": { "class": "group relative flex w-full", "h": 40 }, "parts": { "content": { "tag": "label" }, "value": { "tag": "input" }, "icon": { "tag": "svg" } }, "focus": true },
+        { "site": "untitled", "file": "components-inputs/catalogue/05-sizes", "note": "md 40", "control": { "role": "presentation", "h": 40 }, "parts": { "content": { "tag": "input" }, "value": { "tag": "input" } }, "focus": true },
+        { "site": "untitled", "file": "components-inputs/catalogue/06-leading-icon", "note": "md 40 leading icon", "control": { "role": "presentation", "h": 40 }, "parts": { "icon": { "tag": "svg", "nth": 0 } }, "only": ["iconSize"] }
+      ]
+    },
+    {
+      "id": "input.lg", "component": "Input", "size": "lg",
+      "page": "/components/input/fixtures", "case": "lg-default-plain", "control": "[data-rssb=field-box]",
+      "parts": { "content": "[data-rssb=input]", "value": "[data-rssb=input]", "icon": "@lg-default-leading-icon [data-rssb=field-box] svg" },
+      "focus": "[data-rssb=input]",
+      "measures": ["height", "padX", "radius", "borderWidth", "valueSize", "valueLine", "iconSize", "focusRingWidth", "focusRingOffset"],
+      "refs": [
+        { "site": "alignui", "file": "ui-input/catalogue/03-size", "note": "medium 40 (AlignUI's largest)", "control": { "class": "group relative flex w-full", "h": 40 }, "parts": { "content": { "tag": "label" }, "value": { "tag": "input" }, "icon": { "tag": "svg" } }, "focus": true },
+        { "site": "untitled", "file": "components-inputs/catalogue/05-sizes", "note": "lg 44 (Untitled's largest)", "control": { "role": "presentation", "h": 44 }, "parts": { "content": { "tag": "input" }, "value": { "tag": "input" } }, "focus": true }
+      ]
+    },
+    {
+      "id": "field.md", "component": "Field", "size": "md",
+      "page": "/components/field/fixtures", "case": "field-optional", "control": "[data-rssb=field-box]",
+      "parts": { "label": "case:label", "hint": "case:[data-rssb=field-hint]" },
+      "measures": ["labelSize", "labelLine", "labelWeight", "gapLabelControl", "gapControlHint", "hintSize", "hintLine"],
+      "refs": [
+        { "site": "alignui", "file": "ui-input/catalogue/06-with-label-and-hint", "note": "label + input + hint", "control": { "class": "group relative flex w-full" }, "parts": { "label": { "from": "parent", "tag": "label", "class": "text-label-sm" }, "hint": { "from": "parent", "class": "text-paragraph-xs" } } },
+        { "site": "untitled", "file": "components-inputs/catalogue/02-default", "note": "label + input + hint (md)", "control": { "role": "presentation" }, "parts": { "label": { "from": "parent", "tag": "label" }, "hint": { "from": "parent", "tag": "span", "class": "text-tertiary" } } }
+      ]
+    },
+    {
+      "id": "textarea.md", "component": "Textarea", "size": "md",
+      "page": "/components/textarea/fixtures", "case": "default-hint", "control": "[data-rssb=field-box]",
+      "parts": { "content": "[data-rssb=textarea]", "value": "[data-rssb=textarea]", "label": "case:label", "hint": "case:[data-rssb=field-hint]" },
+      "focus": "[data-rssb=textarea]",
+      "measures": ["height", "padX", "padY", "radius", "borderWidth", "valueSize", "valueLine", "gapLabelControl", "gapControlHint", "focusRingWidth", "focusRingOffset"],
+      "refs": [
+        { "site": "alignui", "file": "ui-textarea/catalogue/06-simple", "note": "simple textarea", "control": { "tag": "textarea" }, "parts": { "value": { "self": true } }, "focus": true },
+        { "site": "alignui", "file": "ui-textarea/catalogue/04-with-label-and-hint", "note": "with label and hint", "control": { "class": "group/textarea", "nth": 0 }, "parts": { "label": { "from": "example", "tag": "label", "nth": 0 }, "hint": { "from": "example", "class": "text-paragraph-xs", "nth": 0 } }, "only": ["gapLabelControl", "gapControlHint"] },
+        { "site": "untitled", "file": "components-textareas/catalogue/02-default", "note": "default", "control": { "tag": "textarea" }, "parts": { "value": { "self": true }, "label": { "from": "parent", "tag": "label" }, "hint": { "from": "parent", "tag": "span", "class": "text-tertiary" } }, "focus": true }
+      ]
+    },
+    {
+      "id": "select.sm", "component": "Select", "size": "sm",
+      "page": "/components/select/fixtures", "case": "sm-filled-plain", "control": "[data-rssb=field-box]",
+      "parts": { "content": "[data-rssb=select]", "value": "[data-rssb=select]", "icon": "[data-rssb=select-chevron] svg" },
+      "focus": "[data-rssb=select]",
+      "measures": ["height", "padX", "radius", "borderWidth", "valueSize", "valueLine", "iconSize", "focusRingWidth", "focusRingOffset"],
+      "refs": [
+        { "site": "alignui", "file": "ui-select/catalogue/04-size", "note": "small 36 + xsmall 32", "control": { "role": "combobox", "h": [32, 36], "all": true }, "parts": { "value": { "class": "flex flex-1 items-center" }, "icon": { "tag": "svg" } }, "focus": true },
+        { "site": "untitled", "file": "components-select/catalogue/04-sizes", "note": "sm 36", "control": { "tag": "button", "h": 36 }, "parts": { "content": { "tag": "span", "kind": "box", "nth": 0 }, "value": { "tag": "p" }, "icon": { "tag": "svg" } }, "focus": true }
+      ]
+    },
+    {
+      "id": "select.md", "component": "Select", "size": "md",
+      "page": "/components/select/fixtures", "case": "md-filled-plain", "control": "[data-rssb=field-box]",
+      "parts": { "content": "[data-rssb=select]", "value": "[data-rssb=select]", "icon": "[data-rssb=select-chevron] svg" },
+      "focus": "[data-rssb=select]",
+      "measures": ["height", "padX", "radius", "borderWidth", "valueSize", "valueLine", "iconSize", "focusRingWidth", "focusRingOffset"],
+      "refs": [
+        { "site": "alignui", "file": "ui-select/catalogue/04-size", "note": "medium 40", "control": { "role": "combobox", "h": 40 }, "parts": { "value": { "class": "flex flex-1 items-center" }, "icon": { "tag": "svg" } }, "focus": true },
+        { "site": "untitled", "file": "components-select/catalogue/04-sizes", "note": "md 40", "control": { "tag": "button", "h": 40 }, "parts": { "content": { "tag": "span", "kind": "box", "nth": 0 }, "value": { "tag": "p" }, "icon": { "tag": "svg" } }, "focus": true }
+      ]
+    },
+    {
+      "id": "select.lg", "component": "Select", "size": "lg",
+      "page": "/components/select/fixtures", "case": "lg-filled-plain", "control": "[data-rssb=field-box]",
+      "parts": { "content": "[data-rssb=select]", "value": "[data-rssb=select]", "icon": "[data-rssb=select-chevron] svg" },
+      "focus": "[data-rssb=select]",
+      "measures": ["height", "padX", "radius", "borderWidth", "valueSize", "valueLine", "iconSize", "focusRingWidth", "focusRingOffset"],
+      "refs": [
+        { "site": "alignui", "file": "ui-select/catalogue/04-size", "note": "medium 40 (AlignUI's largest)", "control": { "role": "combobox", "h": 40 }, "parts": { "value": { "class": "flex flex-1 items-center" }, "icon": { "tag": "svg" } }, "focus": true },
+        { "site": "untitled", "file": "components-select/catalogue/04-sizes", "note": "lg 44 (Untitled's largest)", "control": { "tag": "button", "h": 44 }, "parts": { "content": { "tag": "span", "kind": "box", "nth": 0 }, "value": { "tag": "p" }, "icon": { "tag": "svg" } }, "focus": true }
+      ]
+    },
+    {
+      "id": "search-field.sm", "component": "Search field", "size": "sm",
+      "page": "/components/search-field/fixtures", "case": "sm-empty-plain", "control": "[data-rssb=field-box]",
+      "parts": { "icon": "svg", "value": "[data-rssb=search-input]" },
+      "focus": "[data-rssb=search-input]",
+      "measures": ["height", "padX", "radius", "borderWidth", "valueSize", "valueLine", "iconSize", "gapIconLabel", "focusRingWidth", "focusRingOffset"],
+      "refs": [
+        { "site": "alignui", "file": "ui-input/catalogue/03-size", "note": "icon input small 36 + xsmall 32 (AlignUI's search field)", "control": { "class": "group relative flex w-full", "h": [32, 36], "all": true }, "parts": { "content": { "tag": "label" }, "icon": { "tag": "svg" }, "label": { "tag": "input" }, "value": { "tag": "input" } }, "focus": true },
+        { "site": "untitled", "file": "components-inputs/catalogue/05-sizes", "note": "sm 36 (no icon variant at sm)", "control": { "role": "presentation", "h": 36 }, "parts": { "content": { "tag": "input" }, "value": { "tag": "input" } }, "only": ["height", "padX", "radius", "borderWidth", "valueSize", "valueLine"] }
+      ]
+    },
+    {
+      "id": "search-field.md", "component": "Search field", "size": "md",
+      "page": "/components/search-field/fixtures", "case": "md-empty-plain", "control": "[data-rssb=field-box]",
+      "parts": { "icon": "svg", "value": "[data-rssb=search-input]" },
+      "focus": "[data-rssb=search-input]",
+      "measures": ["height", "padX", "radius", "borderWidth", "valueSize", "valueLine", "iconSize", "gapIconLabel", "focusRingWidth", "focusRingOffset"],
+      "refs": [
+        { "site": "alignui", "file": "ui-input/catalogue/02-icon", "note": "input with leading icon (AlignUI's search field)", "control": { "class": "group relative flex w-full", "h": 40 }, "parts": { "content": { "tag": "label" }, "icon": { "tag": "svg" }, "label": { "tag": "input" }, "value": { "tag": "input" } }, "focus": true },
+        { "site": "untitled", "file": "components-inputs/catalogue/06-leading-icon", "note": "md 40 leading icon", "control": { "role": "presentation", "h": 40 }, "parts": { "icon": { "tag": "svg", "nth": 0 }, "content": { "tag": "svg", "nth": 0 }, "label": { "tag": "input" }, "value": { "tag": "input" } }, "focus": true }
+      ]
+    },
+    {
+      "id": "search-field.lg", "component": "Search field", "size": "lg",
+      "page": "/components/search-field/fixtures", "case": "lg-empty-plain", "control": "[data-rssb=field-box]",
+      "parts": { "icon": "svg", "value": "[data-rssb=search-input]" },
+      "focus": "[data-rssb=search-input]",
+      "measures": ["height", "padX", "radius", "borderWidth", "valueSize", "valueLine", "iconSize", "gapIconLabel", "focusRingWidth", "focusRingOffset"],
+      "refs": [
+        { "site": "alignui", "file": "ui-input/catalogue/02-icon", "note": "input with leading icon, 40 (AlignUI's largest)", "control": { "class": "group relative flex w-full", "h": 40 }, "parts": { "content": { "tag": "label" }, "icon": { "tag": "svg" }, "label": { "tag": "input" }, "value": { "tag": "input" } }, "focus": true },
+        { "site": "untitled", "file": "components-inputs/catalogue/05-sizes", "note": "lg 44 (Untitled's largest)", "control": { "role": "presentation", "h": 44 }, "parts": { "content": { "tag": "input" }, "value": { "tag": "input" } }, "only": ["height", "radius", "borderWidth", "valueSize", "valueLine"] }
+      ]
+    },
+    {
+      "id": "otp-input.md", "component": "OTP input", "size": "md",
+      "page": "/components/otp-input/fixtures", "case": "md-empty", "control": "[data-rssb=otp-input]",
+      "parts": { "cells": { "sel": "[data-otp=cell]", "all": true }, "label": "label" },
+      "measures": ["cellSize", "cellGap", "cellRadius", "cellBorder", "digitSize"],
+      "refs": [
+        { "site": "alignui", "file": "ui-digit-input/catalogue/01-overview", "note": "64 cells", "control": { "class": "flex w-full items-center gap-2\\.5" }, "parts": { "cells": { "tag": "input", "all": true } } },
+        { "site": "alignui", "file": "ui-digit-input/catalogue/04-square-inputs", "note": "square cells", "control": { "class": "flex w-full items-center" }, "parts": { "cells": { "tag": "input", "all": true } } },
+        { "site": "untitled", "file": "components-verification-code-inputs/catalogue/06-sizes", "note": "sm 64", "control": { "class": "flex flex-row gap-2 h-16" }, "parts": { "cells": { "kind": "text", "tag": "div", "all": true } } }
+      ]
+    },
+    {
+      "id": "otp-input.lg", "component": "OTP input", "size": "lg",
+      "page": "/components/otp-input/fixtures", "case": "lg-empty", "control": "[data-rssb=otp-input]",
+      "parts": { "cells": { "sel": "[data-otp=cell]", "all": true } },
+      "measures": ["cellSize", "cellGap", "cellRadius", "cellBorder", "digitSize"],
+      "refs": [
+        { "site": "alignui", "file": "ui-digit-input/catalogue/01-overview", "note": "64 cells", "control": { "class": "flex w-full items-center gap-2\\.5" }, "parts": { "cells": { "tag": "input", "all": true } } },
+        { "site": "untitled", "file": "components-verification-code-inputs/catalogue/06-sizes", "note": "sm 64 + md 80", "control": { "class": "flex flex-row gap-[23]", "all": true, "limit": 2 }, "parts": { "cells": { "kind": "text", "tag": "div", "all": true } } }
+      ]
+    },
+    {
+      "id": "dropdown-menu.default", "component": "Dropdown menu", "size": "default",
+      "page": "/components/dropdown-menu/fixtures", "case": "keyboard", "control": "doc:[data-rssb=dropdown-menu]",
+      "open": { "focus": "doc:[data-testid=trigger]", "key": "Enter", "wait": "[data-rssb=dropdown-menu]" },
+      "parts": { "menu": "self", "items": { "sel": "[role=menuitem]", "all": true }, "icon": "[role=menuitem] svg", "label": "[role=menuitem] span span" },
+      "measures": ["menuRadius", "menuPadX", "menuPadY", "itemHeight", "itemPitch", "itemPadX", "itemRadius", "labelSize", "labelLine", "labelWeight", "iconSize", "gapIconLabel"],
+      "refs": [
+        { "site": "alignui", "file": "ui-dropdown/catalogue/01-overview", "overlay": true, "note": "open menu", "control": { "role": "menu" }, "parts": { "menu": { "self": true }, "items": { "role": "menuitem", "all": true, "skip": 1 }, "icon": { "tag": "svg", "class": "size-5" }, "label": { "role": "menuitem", "nth": 1 } }, "values": { "menuPadY": 8, "gapIconLabel": 8 }, "why": "the menu opens with an account header row (p-2 = 8 above it), not an item; item labels are the item's own text node after gap-2 (8)" },
+        { "site": "untitled", "file": "components-dropdowns/catalogue/03-button-advanced", "overlay": true, "note": "open menu with icons", "control": { "role": "dialog" }, "parts": { "menu": { "self": true }, "items": { "class": "relative flex items-center rounded-md", "all": true }, "icon": { "tag": "svg" }, "label": { "tag": "span", "class": "grow truncate" } } }
+      ]
+    },
+    {
+      "id": "avatar.xs", "component": "Avatar", "size": "xs",
+      "page": "/components/avatar/fixtures", "case": "person-initials-xs", "control": "[data-rssb=avatar]",
+      "parts": { "label": "[data-part=initials]" },
+      "measures": ["height", "labelSize", "labelWeight"],
+      "refs": [
+        { "site": "alignui", "file": "ui-avatar/catalogue/03-size", "note": "24 (image avatars; AlignUI shows initials only at 80)", "control": { "class": "relative flex shrink-0 items-center justify-center rounded-full", "h": 24 }, "only": ["height"] },
+        { "site": "untitled", "file": "components-avatars/catalogue/08-initials-example", "note": "xs 24", "control": { "class": "relative inline-flex size-full", "h": 24 }, "parts": { "label": { "tag": "span" } } }
+      ]
+    },
+    {
+      "id": "avatar.sm", "component": "Avatar", "size": "sm",
+      "page": "/components/avatar/fixtures", "case": "person-initials-sm", "control": "[data-rssb=avatar]",
+      "parts": { "label": "[data-part=initials]" },
+      "measures": ["height", "labelSize", "labelWeight"],
+      "refs": [
+        { "site": "alignui", "file": "ui-avatar/catalogue/03-size", "note": "32 (image avatars; AlignUI shows initials only at 80)", "control": { "class": "relative flex shrink-0 items-center justify-center rounded-full", "h": 32 }, "only": ["height"] },
+        { "site": "untitled", "file": "components-avatars/catalogue/08-initials-example", "note": "sm 32", "control": { "class": "relative inline-flex size-full", "h": 32 }, "parts": { "label": { "tag": "span" } } }
+      ]
+    },
+    {
+      "id": "avatar.md", "component": "Avatar", "size": "md",
+      "page": "/components/avatar/fixtures", "case": "person-initials-md", "control": "[data-rssb=avatar]",
+      "parts": { "label": "[data-part=initials]" },
+      "measures": ["height", "labelSize", "labelWeight"],
+      "refs": [
+        { "site": "alignui", "file": "ui-avatar/catalogue/03-size", "note": "40 (image avatars; AlignUI shows initials only at 80)", "control": { "class": "relative flex shrink-0 items-center justify-center rounded-full", "h": 40 }, "only": ["height"] },
+        { "site": "untitled", "file": "components-avatars/catalogue/08-initials-example", "note": "md 40", "control": { "class": "relative inline-flex size-full", "h": 40 }, "parts": { "label": { "tag": "span" } } }
+      ]
+    },
+    {
+      "id": "avatar.lg", "component": "Avatar", "size": "lg",
+      "page": "/components/avatar/fixtures", "case": "person-initials-lg", "control": "[data-rssb=avatar]",
+      "parts": { "label": "[data-part=initials]" },
+      "measures": ["height", "labelSize", "labelWeight"],
+      "refs": [
+        { "site": "alignui", "file": "ui-avatar/catalogue/03-size", "note": "48 (image avatars; AlignUI shows initials only at 80)", "control": { "class": "relative flex shrink-0 items-center justify-center rounded-full", "h": 48 }, "only": ["height"] },
+        { "site": "untitled", "file": "components-avatars/catalogue/08-initials-example", "note": "lg 48", "control": { "class": "relative inline-flex size-full", "h": 48 }, "parts": { "label": { "tag": "span" } } }
+      ]
+    },
+    {
+      "id": "avatar.xl", "component": "Avatar", "size": "xl",
+      "page": "/components/avatar/fixtures", "case": "person-initials-xl", "control": "[data-rssb=avatar]",
+      "parts": { "label": "[data-part=initials]" },
+      "measures": ["height", "labelSize", "labelWeight"],
+      "refs": [
+        { "site": "alignui", "file": "ui-avatar/catalogue/03-size", "note": "64 (image avatars; AlignUI shows initials only at 80)", "control": { "class": "relative flex shrink-0 items-center justify-center rounded-full", "h": 64 }, "only": ["height"] },
+        { "site": "untitled", "file": "components-avatars/catalogue/08-initials-example", "note": "2xl 64", "control": { "class": "relative inline-flex size-full", "h": 64 }, "parts": { "label": { "tag": "span" } } }
+      ]
+    },
+    {
+      "id": "user-chip.default", "component": "User chip", "size": "default",
+      "page": "/components/user-chip/fixtures", "case": "default", "control": "[data-rssb=user-chip]",
+      "parts": { "avatar": "[data-rssb=avatar]", "label": "[data-part=name]", "hint": "[data-part=role]", "content": "[data-rssb=avatar]" },
+      "focus": "self",
+      "measures": ["height", "padX", "radius", "borderWidth", "avatarSize", "labelSize", "labelLine", "labelWeight", "hintSize", "hintLine", "focusRingWidth", "focusRingOffset"],
+      "refs": [
+        { "site": "untitled", "file": "components-dropdowns/catalogue/14-account-card-md", "note": "account card md", "control": { "tag": "button" }, "parts": { "avatar": { "class": "size-10", "nth": 0 }, "content": { "class": "size-10", "nth": 0 }, "label": { "tag": "p", "nth": 0 }, "hint": { "tag": "p", "nth": 1 } }, "focus": true },
+        { "site": "untitled", "file": "components-dropdowns/catalogue/13-account-card-sm", "note": "account card sm", "control": { "tag": "button" }, "parts": { "avatar": { "class": "inline-flex shrink-0 rounded-full", "nth": 0 }, "content": { "class": "inline-flex shrink-0 rounded-full", "nth": 0 }, "label": { "tag": "p", "nth": 0 }, "hint": { "tag": "p", "nth": 1 } } },
+        { "site": "alignui", "file": "ui-dropdown/catalogue/01-overview", "overlay": true, "note": "account header row in the open menu (no chip component in AlignUI)", "control": { "class": "flex items-center gap-3 p-2" }, "parts": { "avatar": { "class": "rounded-full", "nth": 0 }, "label": { "class": "text-label-sm" }, "hint": { "class": "text-paragraph-xs" } }, "only": ["avatarSize", "labelSize", "labelLine", "labelWeight", "hintSize", "hintLine"] }
+      ]
+    },
+    {
+      "id": "card.md", "component": "Card", "size": "md",
+      "page": "/components/card/fixtures", "case": "outline-md", "control": "[data-rssb=card]",
+      "parts": { "content": "[data-part=header]", "title": "[data-part=title]", "hint": "[data-part=description]" },
+      "measures": ["padX", "padY", "radius", "borderWidth", "titleSize", "titleLine", "titleWeight", "hintSize", "hintLine"],
+      "refs": [
+        { "site": "untitled", "file": "components-metrics/catalogue/02-simple", "note": "metric card (Untitled has no Card component; this is its bordered card container)", "control": { "class": "rounded-xl", "nth": 0 }, "parts": { "content": { "kind": "text", "nth": 0 }, "title": { "kind": "text", "nth": 0 } }, "only": ["padX", "padY", "radius", "borderWidth"] },
+        { "site": "untitled", "file": "components-card-headers/catalogue/02-card-header-with-badge", "note": "card header title + description", "control": { "depth": 0 }, "parts": { "title": { "tag": "h2", "nth": 0 }, "hint": { "tag": "p", "class": "text-tertiary", "nth": 0 } }, "only": ["titleSize", "titleLine", "titleWeight", "hintSize", "hintLine"] }
+      ]
+    },
+    {
+      "id": "empty-state.sm", "component": "Empty state", "size": "sm",
+      "page": "/components/empty-state/fixtures", "case": "fx-empty-sm-center", "control": "[data-rssb=empty-state]",
+      "parts": { "box": "[data-slot=icon]", "title": "h2, h3, h4", "hint": "[data-slot=icon] + div p", "actions": "[data-slot=actions]" },
+      "measures": ["boxSize", "gapMediaTitle", "titleSize", "titleLine", "titleWeight", "gapTitleBody", "hintSize", "hintLine", "gapBodyActions"],
+      "refs": [
+        { "site": "untitled", "file": "components-empty-states/catalogue/02-featured-icon", "note": "featured icon (one size)", "control": { "class": "mx-auto flex w-full max-w-lg" }, "parts": { "box": { "tag": "div", "w": 48, "h": 48 }, "title": { "tag": "h1" }, "hint": { "tag": "p" }, "actions": { "tag": "footer" } } }
+      ]
+    },
+    {
+      "id": "empty-state.md", "component": "Empty state", "size": "md",
+      "page": "/components/empty-state/fixtures", "case": "fx-empty-md-center", "control": "[data-rssb=empty-state]",
+      "parts": { "box": "[data-slot=icon]", "title": "h2, h3, h4", "hint": "[data-slot=icon] + div p", "actions": "[data-slot=actions]" },
+      "measures": ["boxSize", "gapMediaTitle", "titleSize", "titleLine", "titleWeight", "gapTitleBody", "hintSize", "hintLine", "gapBodyActions"],
+      "refs": [
+        { "site": "untitled", "file": "components-empty-states/catalogue/02-featured-icon", "note": "featured icon (one size)", "control": { "class": "mx-auto flex w-full max-w-lg" }, "parts": { "box": { "tag": "div", "w": 48, "h": 48 }, "title": { "tag": "h1" }, "hint": { "tag": "p" }, "actions": { "tag": "footer" } } },
+        { "site": "untitled", "file": "components-empty-states/catalogue/03-illustration", "note": "illustration", "control": { "class": "mx-auto flex w-full max-w-lg" }, "parts": { "title": { "tag": "h1" }, "hint": { "tag": "p" }, "actions": { "tag": "footer" } }, "only": ["titleSize", "titleLine", "titleWeight", "gapTitleBody", "hintSize", "hintLine", "gapBodyActions"] }
+      ]
+    },
+    {
+      "id": "spinner.16", "component": "Spinner", "size": "16",
+      "page": "/components/spinner/fixtures", "case": "brand-16-hidden", "control": "[data-rssb=spinner]",
+      "parts": { "icon": "svg" },
+      "measures": ["iconSize"],
+      "refs": [
+        { "site": "untitled", "file": "components-buttons/catalogue/10-loading-buttons-example", "note": "spinner in an xs button (size-4 class)", "control": { "tag": "button", "h": 32 }, "parts": { "icon": { "tag": "svg" } } }
+      ]
+    },
+    {
+      "id": "spinner.20", "component": "Spinner", "size": "20",
+      "page": "/components/spinner/fixtures", "case": "brand-20", "control": "[data-rssb=spinner]",
+      "parts": { "icon": "svg", "label": "span" },
+      "measures": ["iconSize", "gapIconLabel", "labelSize", "labelLine", "labelWeight"],
+      "refs": [
+        { "site": "untitled", "file": "components-buttons/catalogue/10-loading-buttons-example", "note": "spinner in sm/md buttons", "control": { "tag": "button", "h": [36, 40], "all": true }, "parts": { "icon": { "tag": "svg" }, "label": { "class": "px-0\\.5" } } },
+        { "site": "untitled", "file": "components-loading-indicators/catalogue/03-line-simple-with-label", "note": "loading indicator label", "control": { "kind": "text" }, "only": ["labelSize", "labelLine", "labelWeight"] }
+      ]
+    },
+    {
+      "id": "spinner.24", "component": "Spinner", "size": "24",
+      "page": "/components/spinner/fixtures", "case": "brand-24", "control": "[data-rssb=spinner]",
+      "parts": { "icon": "svg", "label": "span" },
+      "measures": ["iconSize", "labelSize", "labelLine", "labelWeight"],
+      "refs": [
+        { "site": "untitled", "file": "components-buttons/catalogue/10-loading-buttons-example", "note": "spinner in md buttons (20)", "control": { "tag": "button", "h": 40 }, "parts": { "icon": { "tag": "svg" } }, "only": ["iconSize"] },
+        { "site": "untitled", "file": "components-loading-indicators/catalogue/08-sizes", "note": "standalone loader sm", "control": { "tag": "div", "class": "items-center justify-center gap-4", "nth": 0 }, "parts": { "label": { "kind": "text" } }, "values": { "iconSize": 32 }, "why": "class size-8: the captured svg box (37.95) is inflated by the spin animation" }
+      ]
+    },
+    {
+      "id": "progress-bar.sm", "component": "Progress bar", "size": "sm",
+      "page": "/components/progress-bar/fixtures", "case": "sm-active", "control": "[role=progressbar]",
+      "parts": { "label": "case:[data-rssb=progress-bar] > div:first-child > span" },
+      "measures": ["height", "radius", "labelSize", "labelLine"],
+      "refs": [
+        { "site": "alignui", "file": "ui-progress-bar/catalogue/03-with-label", "note": "6 track", "control": { "class": "h-1\\.5 w-full" }, "parts": { "label": { "from": "parent", "kind": "text" } } },
+        { "site": "untitled", "file": "components-progress-indicators/catalogue/04-text-bottom", "note": "8 track", "control": { "role": "progressbar" }, "parts": { "label": { "from": "parent", "kind": "text" } } }
+      ]
+    },
+    {
+      "id": "progress-bar.md", "component": "Progress bar", "size": "md",
+      "page": "/components/progress-bar/fixtures", "case": "md-active", "control": "[role=progressbar]",
+      "parts": { "label": "case:[data-rssb=progress-bar] > div:first-child > span" },
+      "measures": ["height", "radius", "labelSize", "labelLine"],
+      "refs": [
+        { "site": "alignui", "file": "ui-progress-bar/catalogue/03-with-label", "note": "6 track", "control": { "class": "h-1\\.5 w-full" }, "parts": { "label": { "from": "parent", "kind": "text" } } },
+        { "site": "untitled", "file": "components-progress-indicators/catalogue/04-text-bottom", "note": "8 track", "control": { "role": "progressbar" }, "parts": { "label": { "from": "parent", "kind": "text" } } }
+      ]
+    },
+    {
+      "id": "error-summary.default", "component": "Error summary", "size": "default",
+      "page": "/components/error-summary/fixtures", "case": "default", "control": "[data-rssb=error-summary]",
+      "parts": { "icon": "svg", "title": "h2", "label": "h2", "hint": "li" },
+      "measures": ["padX", "padY", "radius", "borderWidth", "iconSize", "gapIconLabel", "titleSize", "titleLine", "titleWeight", "hintSize", "hintLine"],
+      "refs": [
+        { "site": "alignui", "file": "ui-alert/catalogue/08-large", "note": "large alert", "control": { "class": "rounded-xl p-3\\.5", "nth": 0 }, "parts": { "icon": { "tag": "svg", "nth": 0 }, "title": { "class": "text-label-sm", "nth": 0 }, "label": { "class": "text-label-sm", "nth": 0 }, "hint": { "kind": "text", "nth": 1 } } },
+        { "site": "untitled", "file": "components-alerts/catalogue/05-floating-error", "note": "floating error alert", "control": { "class": "relative flex flex-col gap-4 rounded-xl border" }, "parts": { "title": { "tag": "p", "nth": 0 }, "hint": { "tag": "p", "nth": 1 } } }
+      ]
+    },
+    {
+      "id": "skeleton.n/a", "component": "Skeleton", "size": "n/a",
+      "na": "Neither reference has a skeleton component (AlignUI v1.2 and Untitled: none). Nothing to compare."
+    }
+  ]
+}

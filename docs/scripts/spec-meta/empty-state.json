@@ -1,0 +1,172 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/empty-state.spec.json (scaffolded by npm run new:component). Only judgement lives here; props, values, defaults and tokens are read from registry/ui/empty-state.tsx and tokens/tokens.json. Set status to \"approved\" when the component is reviewed.",
+  "name": "EmptyState",
+  "title": "Empty state",
+  "status": "approved",
+  "summary": "Fills a region that has nothing to show yet, found no results or could not load, and gives the next step.",
+  "group": "display",
+  "page": "/components/empty-state",
+  "keywords": [
+    "empty state",
+    "empty",
+    "no data",
+    "no results",
+    "nothing found",
+    "zero state",
+    "blank slate",
+    "first use",
+    "error state",
+    "could not load",
+    "empty table",
+    "empty list",
+    "placeholder"
+  ],
+  "element": "div",
+  "importPath": "@/components/ui/empty-state",
+  "dependencies": [
+    "@/lib/cn (docs/lib/cn.ts)",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)",
+    "RSSB Icon: icon.tsx and icon-data.ts (docs/registry/ui/), beside empty-state.tsx",
+    "RSSB Button (docs/registry/ui/button.tsx) for the actions"
+  ],
+  "variants": {
+    "empty": {
+      "intent": "Nothing has been created or received yet: say what will appear here and how to start.",
+      "use": "No claims yet, No dependants added, No employees declared, No statements for 2025.",
+      "avoid": "While the data is still loading (show Skeleton). For a search or filter that matched nothing (no-results)."
+    },
+    "no-results": {
+      "intent": "A search or filter matched nothing: name the search or filters and how to widen them.",
+      "use": "No members match \"Uwase\", No payments for March 2025, No claims match these filters.",
+      "avoid": "When nothing exists at all (empty). Without the search field, filters or tabs still on screen."
+    },
+    "error": {
+      "intent": "The region could not load: say what failed, offer Try again and a route to human help.",
+      "use": "Members could not load, Statements could not load. Try again (primary) and a Contact RSSB support link.",
+      "avoid": "For a form's validation errors (Field errors and the Error summary). For a whole page that failed (the product's error page). Jokes or \"Oops\"."
+    }
+  },
+  "sizes": {
+    "sm": {
+      "use": "Inside a table body, a card, a side panel or a menu: 48 icon holder (empty-state-media-sm), content-bold title, caption-regular description, 32 above and below and none at the sides, actions 24 below the text."
+    },
+    "md": {
+      "use": "On a page or a large panel: 64 icon holder (empty-state-media), feature-bold title, content-regular description, padding 64 (32 below the sm breakpoint), actions 32 below the text."
+    }
+  },
+  "states": {
+    "default": {
+      "trigger": "Static: the variant is the state of the region it replaces.",
+      "behaviour": "The icon holder (or the illustration), the title, the description and the actions in one column, centred or at the start."
+    }
+  },
+  "slots": {
+    "icon": "The RSSB icon in the round holder, 24: bulk for empty and no-results (indigo on bg-primary-subtle), linear status-error for error (text-error on bg-error-subtle). search-normal is always linear: its bulk drawing fills the lens. Pick an icon that names the content.",
+    "media": "An RSSB illustration in place of the icon holder: size md, page-level first use only, hidden below the sm breakpoint (the icon shows there). Decorative.",
+    "title": "What is, or is not, here, in the person's words. Sentence case, no full stop.",
+    "description": "One or two sentences: why, and what happens next. For no-results, name the search or filters.",
+    "actions": "At most one Button primary and one Button secondary (secondary first in the DOM); a help route is a link (Button tertiary asChild with an a). Stacked full width below the sm breakpoint, primary last."
+  },
+  "inheritedProps": {
+    "id": {
+      "description": "The empty state's id."
+    },
+    "className": {
+      "description": "Layout only (margin, width, grid placement). Never colour, padding, gap or type."
+    },
+    "ref": {
+      "type": "Ref<HTMLDivElement>",
+      "description": "The root div."
+    }
+  },
+  "accessibility": [
+    "Not a landmark and not a live region. The title is a real heading (h2 by default, titleAs h3 or h4 by the outline), so it is found in the page's headings.",
+    "When it replaces results after a search or filter, put it inside the results region with role=\"status\" (or announce a count there), so a screen reader reads the title. Never move focus to it.",
+    "After a failed load, the Try again Button keeps focus and shows loading while it retries; when the content arrives, the region announces it.",
+    "The icon holder and any illustration are decorative (aria-hidden): the title says what happened, never the icon or colour alone.",
+    "Keep the search field (with the query), filters, tabs and toolbar on screen above a no-results state, so the person can change them.",
+    "Show a Skeleton while loading; never an empty state before the data has arrived.",
+    "Actions stack full width below the sm breakpoint in DOM order, so reading order and visual order match. Words come from the translation files."
+  ],
+  "related": [
+    {
+      "id": "button",
+      "relation": "The actions: at most one primary and one secondary; a help link as Button tertiary asChild."
+    },
+    {
+      "id": "icon",
+      "relation": "The holder's icon: any RSSB icon name, bulk for empty and no-results."
+    },
+    {
+      "id": "search-field",
+      "relation": "A no-results state sits under the search field, which keeps the query."
+    },
+    {
+      "id": "card",
+      "relation": "Inside a card use size sm, align start."
+    }
+  ],
+  "propAliases": {
+    "type": "variant",
+    "kind": "variant",
+    "state": "variant",
+    "status": "variant",
+    "heading": "title",
+    "headline": "title",
+    "label": "title",
+    "message": "description",
+    "body": "description",
+    "text": "description",
+    "subtitle": "description",
+    "image": "media",
+    "illustration": "media",
+    "graphic": "media",
+    "picture": "media",
+    "headingLevel": "titleAs",
+    "as": "titleAs",
+    "level": "titleAs",
+    "cta": "actions",
+    "action": "actions",
+    "buttons": "actions",
+    "footer": "actions",
+    "iconName": "icon",
+    "alignment": "align",
+    "position": "align"
+  },
+  "valueAliases": {
+    "variant": {
+      "default": "empty",
+      "blank": "empty",
+      "zero": "empty",
+      "first-use": "empty",
+      "none": "empty",
+      "noResults": "no-results",
+      "no_results": "no-results",
+      "search": "no-results",
+      "not-found": "no-results",
+      "filtered": "no-results",
+      "danger": "error",
+      "failed": "error",
+      "destructive": "error",
+      "warning": "error"
+    },
+    "size": {
+      "small": "sm",
+      "compact": "sm",
+      "medium": "md",
+      "default": "md",
+      "large": "md",
+      "lg": "md"
+    },
+    "align": {
+      "left": "start",
+      "middle": "center",
+      "centre": "center"
+    },
+    "titleAs": {
+      "h1": "h2",
+      "h5": "h4",
+      "h6": "h4"
+    }
+  }
+}

@@ -1,0 +1,763 @@
+{
+  "name": "EmptyState",
+  "title": "Empty state",
+  "id": "empty-state",
+  "status": "approved",
+  "summary": "Fills a region that has nothing to show yet, found no results or could not load, and gives the next step.",
+  "group": "display",
+  "page": "/components/empty-state",
+  "generated": {
+    "by": "docs/scripts/build-specs.mjs",
+    "from": [
+      "docs/registry/ui/empty-state.tsx",
+      "tokens/tokens.json",
+      "docs/scripts/spec-meta/empty-state.json",
+      "docs/node_modules/@types/react/index.d.ts"
+    ],
+    "regenerate": "cd docs && npm run specs",
+    "note": "Generated file. Do not edit by hand; change the sources and regenerate."
+  },
+  "themes": {
+    "light": "Values from the RSSB Figma file (exceptions in tokens/PROPOSALS.md).",
+    "dark": "PROPOSAL, not yet in Figma (tokens/PROPOSALS.md section 1). Use the semantic tokens; never hard-code a dark value."
+  },
+  "import": {
+    "statement": "import { EmptyState } from \"@/components/ui/empty-state\";",
+    "path": "@/components/ui/empty-state",
+    "registry": "docs/registry/ui/empty-state.tsx",
+    "howToInstall": "Copy docs/registry/ui/empty-state.tsx to components/ui/empty-state.tsx unchanged.",
+    "dependencies": [
+      "@/lib/cn (docs/lib/cn.ts)",
+      "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)",
+      "RSSB Icon: icon.tsx and icon-data.ts (docs/registry/ui/), beside empty-state.tsx",
+      "RSSB Button (docs/registry/ui/button.tsx) for the actions"
+    ]
+  },
+  "element": "div",
+  "replacesElements": [],
+  "extends": [
+    "Omit<React.HTMLAttributes<HTMLDivElement>, \"title\" | \"children\">"
+  ],
+  "props": [
+    {
+      "name": "variant",
+      "type": "\"empty\" | \"no-results\" | \"error\"",
+      "values": [
+        "empty",
+        "no-results",
+        "error"
+      ],
+      "default": "empty",
+      "required": false,
+      "source": "own",
+      "description": "What the region shows: \"empty\" (nothing created yet, the default), \"no-results\" (a search or filter matched nothing) or \"error\" (it could not load). Sets the default icon and its colours."
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\"",
+      "values": [
+        "sm",
+        "md"
+      ],
+      "default": "md",
+      "required": false,
+      "source": "own",
+      "description": "\"md\" (default) on a page or in a table body; \"sm\" inside a card, side panel or menu."
+    },
+    {
+      "name": "align",
+      "type": "\"center\" | \"start\"",
+      "values": [
+        "center",
+        "start"
+      ],
+      "default": "center",
+      "required": false,
+      "source": "own",
+      "description": "\"center\" (default) on a page and in a table; \"start\" inside a card or side panel, in line with its title."
+    },
+    {
+      "name": "icon",
+      "type": "IconName",
+      "valuesFrom": "icon.spec.json#/names",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "The icon in the holder, in place of the variant's default; pick one that names the content (receipt-text for claims). Drawn at 24: bulk for empty and no-results (search-normal stays linear), linear for error."
+    },
+    {
+      "name": "media",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "An RSSB illustration in place of the icon holder, size md only, on a page-level first use. Hidden below the sm breakpoint, where the icon shows. Decorative: hidden from screen readers."
+    },
+    {
+      "name": "title",
+      "type": "ReactNode",
+      "default": null,
+      "required": true,
+      "source": "own",
+      "description": "What is, or is not, here, in the person's words: \"No claims yet\". Required."
+    },
+    {
+      "name": "titleAs",
+      "type": "\"h2\" | \"h3\" | \"h4\"",
+      "values": [
+        "h2",
+        "h3",
+        "h4"
+      ],
+      "default": "h2",
+      "required": false,
+      "source": "own",
+      "description": "The heading element, by the page outline: \"h2\" (default), \"h3\" inside a section or card with an h2, \"h4\"."
+    },
+    {
+      "name": "description",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "One or two sentences: why it is empty and what happens next."
+    },
+    {
+      "name": "actions",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "At most one Button primary and one Button secondary, secondary first; a help route is a link (Button tertiary asChild). They sit side by side and stack full width below the sm breakpoint."
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "source": "inherited",
+      "description": "The empty state's id."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "source": "inherited",
+      "description": "Layout only (margin, width, grid placement). Never colour, padding, gap or type."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLDivElement>",
+      "default": null,
+      "required": false,
+      "source": "inherited",
+      "description": "The root div."
+    }
+  ],
+  "parts": [],
+  "variants": [
+    {
+      "name": "empty",
+      "default": true,
+      "intent": "Nothing has been created or received yet: say what will appear here and how to start.",
+      "use": "No claims yet, No dependants added, No employees declared, No statements for 2025.",
+      "avoid": "While the data is still loading (show Skeleton). For a search or filter that matched nothing (no-results).",
+      "tokens": {
+        "default": {
+          "background": {
+            "token": "bg-primary-subtle",
+            "var": "--rssb-bg-primary-subtle",
+            "light": "#ebe9f9",
+            "dark": "#110b3c"
+          },
+          "label": {
+            "token": "icon-brand",
+            "var": "--rssb-icon-brand",
+            "light": "#3725c7",
+            "dark": "#afa8e9"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          }
+        },
+        "focus-visible": {
+          "background": {
+            "token": "bg-primary-subtle",
+            "var": "--rssb-bg-primary-subtle",
+            "light": "#ebe9f9",
+            "dark": "#110b3c"
+          },
+          "label": {
+            "token": "icon-brand",
+            "var": "--rssb-icon-brand",
+            "light": "#3725c7",
+            "dark": "#afa8e9"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          },
+          "outline": {
+            "token": "border-focus",
+            "var": "--rssb-border-focus",
+            "light": "#3725c7",
+            "dark": "#afa8e9"
+          }
+        }
+      }
+    },
+    {
+      "name": "no-results",
+      "default": false,
+      "intent": "A search or filter matched nothing: name the search or filters and how to widen them.",
+      "use": "No members match \"Uwase\", No payments for March 2025, No claims match these filters.",
+      "avoid": "When nothing exists at all (empty). Without the search field, filters or tabs still on screen.",
+      "tokens": {
+        "default": {
+          "background": {
+            "token": "bg-primary-subtle",
+            "var": "--rssb-bg-primary-subtle",
+            "light": "#ebe9f9",
+            "dark": "#110b3c"
+          },
+          "label": {
+            "token": "icon-brand",
+            "var": "--rssb-icon-brand",
+            "light": "#3725c7",
+            "dark": "#afa8e9"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          }
+        },
+        "focus-visible": {
+          "background": {
+            "token": "bg-primary-subtle",
+            "var": "--rssb-bg-primary-subtle",
+            "light": "#ebe9f9",
+            "dark": "#110b3c"
+          },
+          "label": {
+            "token": "icon-brand",
+            "var": "--rssb-icon-brand",
+            "light": "#3725c7",
+            "dark": "#afa8e9"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          },
+          "outline": {
+            "token": "border-focus",
+            "var": "--rssb-border-focus",
+            "light": "#3725c7",
+            "dark": "#afa8e9"
+          }
+        }
+      }
+    },
+    {
+      "name": "error",
+      "default": false,
+      "intent": "The region could not load: say what failed, offer Try again and a route to human help.",
+      "use": "Members could not load, Statements could not load. Try again (primary) and a Contact RSSB support link.",
+      "avoid": "For a form's validation errors (Field errors and the Error summary). For a whole page that failed (the product's error page). Jokes or \"Oops\".",
+      "tokens": {
+        "default": {
+          "background": {
+            "token": "bg-error-subtle",
+            "var": "--rssb-bg-error-subtle",
+            "light": "#fcf1f1",
+            "dark": "#490404"
+          },
+          "label": {
+            "token": "text-error",
+            "var": "--rssb-text-error",
+            "light": "#c20a0a",
+            "dark": "#f98686"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          }
+        },
+        "focus-visible": {
+          "background": {
+            "token": "bg-error-subtle",
+            "var": "--rssb-bg-error-subtle",
+            "light": "#fcf1f1",
+            "dark": "#490404"
+          },
+          "label": {
+            "token": "text-error",
+            "var": "--rssb-text-error",
+            "light": "#c20a0a",
+            "dark": "#f98686"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          },
+          "outline": {
+            "token": "border-focus",
+            "var": "--rssb-border-focus",
+            "light": "#3725c7",
+            "dark": "#afa8e9"
+          }
+        }
+      }
+    }
+  ],
+  "sizes": [
+    {
+      "name": "sm",
+      "default": false,
+      "use": "Inside a table body, a card, a side panel or a menu: 48 icon holder (empty-state-media-sm), content-bold title, caption-regular description, 32 above and below and none at the sides, actions 24 below the text.",
+      "label": {
+        "style": "content-bold",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "fontWeight": 700
+      },
+      "tokens": [
+        "empty-state-media-sm",
+        "space-24",
+        "space-32",
+        "space-4"
+      ]
+    },
+    {
+      "name": "md",
+      "default": true,
+      "use": "On a page or a large panel: 64 icon holder (empty-state-media), feature-bold title, content-regular description, padding 64 (32 below the sm breakpoint), actions 32 below the text.",
+      "label": {
+        "style": "feature-bold",
+        "fontSize": "24px",
+        "lineHeight": "32px",
+        "fontWeight": 700
+      },
+      "tokens": [
+        "empty-state-media",
+        "space-32",
+        "space-64",
+        "space-8"
+      ]
+    }
+  ],
+  "states": [
+    {
+      "name": "default",
+      "trigger": "Static: the variant is the state of the region it replaces.",
+      "behaviour": "The icon holder (or the illustration), the title, the description and the actions in one column, centred or at the start."
+    }
+  ],
+  "slots": [
+    {
+      "name": "icon",
+      "description": "The RSSB icon in the round holder, 24: bulk for empty and no-results (indigo on bg-primary-subtle), linear status-error for error (text-error on bg-error-subtle). search-normal is always linear: its bulk drawing fills the lens. Pick an icon that names the content."
+    },
+    {
+      "name": "media",
+      "description": "An RSSB illustration in place of the icon holder: size md, page-level first use only, hidden below the sm breakpoint (the icon shows there). Decorative."
+    },
+    {
+      "name": "title",
+      "description": "What is, or is not, here, in the person's words. Sentence case, no full stop."
+    },
+    {
+      "name": "description",
+      "description": "One or two sentences: why, and what happens next. For no-results, name the search or filters."
+    },
+    {
+      "name": "actions",
+      "description": "At most one Button primary and one Button secondary (secondary first in the DOM); a help route is a link (Button tertiary asChild with an a). Stacked full width below the sm breakpoint, primary last."
+    }
+  ],
+  "sharedTokens": [
+    {
+      "token": "font-sans",
+      "var": "--rssb-font-sans",
+      "value": "\"DM Sans\", system-ui, sans-serif"
+    }
+  ],
+  "accessibility": [
+    "Not a landmark and not a live region. The title is a real heading (h2 by default, titleAs h3 or h4 by the outline), so it is found in the page's headings.",
+    "When it replaces results after a search or filter, put it inside the results region with role=\"status\" (or announce a count there), so a screen reader reads the title. Never move focus to it.",
+    "After a failed load, the Try again Button keeps focus and shows loading while it retries; when the content arrives, the region announces it.",
+    "The icon holder and any illustration are decorative (aria-hidden): the title says what happened, never the icon or colour alone.",
+    "Keep the search field (with the query), filters, tabs and toolbar on screen above a no-results state, so the person can change them.",
+    "Show a Skeleton while loading; never an empty state before the data has arrived.",
+    "Actions stack full width below the sm breakpoint in DOM order, so reading order and visual order match. Words come from the translation files."
+  ],
+  "devWarnings": [
+    "EmptyState: media shows at size md only; at sm the icon holder is drawn instead."
+  ],
+  "related": [
+    {
+      "id": "button",
+      "relation": "The actions: at most one primary and one secondary; a help link as Button tertiary asChild.",
+      "available": true
+    },
+    {
+      "id": "icon",
+      "relation": "The holder's icon: any RSSB icon name, bulk for empty and no-results.",
+      "available": true
+    },
+    {
+      "id": "search-field",
+      "relation": "A no-results state sits under the search field, which keeps the query.",
+      "available": true
+    },
+    {
+      "id": "card",
+      "relation": "Inside a card use size sm, align start.",
+      "available": true
+    }
+  ],
+  "propAliases": {
+    "type": "variant",
+    "kind": "variant",
+    "state": "variant",
+    "status": "variant",
+    "heading": "title",
+    "headline": "title",
+    "label": "title",
+    "message": "description",
+    "body": "description",
+    "text": "description",
+    "subtitle": "description",
+    "image": "media",
+    "illustration": "media",
+    "graphic": "media",
+    "picture": "media",
+    "headingLevel": "titleAs",
+    "as": "titleAs",
+    "level": "titleAs",
+    "cta": "actions",
+    "action": "actions",
+    "buttons": "actions",
+    "footer": "actions",
+    "iconName": "icon",
+    "alignment": "align",
+    "position": "align"
+  },
+  "valueAliases": {
+    "variant": {
+      "default": "empty",
+      "blank": "empty",
+      "zero": "empty",
+      "first-use": "empty",
+      "none": "empty",
+      "noResults": "no-results",
+      "no_results": "no-results",
+      "search": "no-results",
+      "not-found": "no-results",
+      "filtered": "no-results",
+      "danger": "error",
+      "failed": "error",
+      "destructive": "error",
+      "warning": "error"
+    },
+    "size": {
+      "small": "sm",
+      "compact": "sm",
+      "medium": "md",
+      "default": "md",
+      "large": "md",
+      "lg": "md"
+    },
+    "align": {
+      "left": "start",
+      "middle": "center",
+      "centre": "center"
+    },
+    "titleAs": {
+      "h1": "h2",
+      "h5": "h4",
+      "h6": "h4"
+    }
+  },
+  "htmlAttributes": [
+    "about",
+    "accessKey",
+    "aria-activedescendant",
+    "aria-atomic",
+    "aria-autocomplete",
+    "aria-braillelabel",
+    "aria-brailleroledescription",
+    "aria-busy",
+    "aria-checked",
+    "aria-colcount",
+    "aria-colindex",
+    "aria-colindextext",
+    "aria-colspan",
+    "aria-controls",
+    "aria-current",
+    "aria-describedby",
+    "aria-description",
+    "aria-details",
+    "aria-disabled",
+    "aria-dropeffect",
+    "aria-errormessage",
+    "aria-expanded",
+    "aria-flowto",
+    "aria-grabbed",
+    "aria-haspopup",
+    "aria-hidden",
+    "aria-invalid",
+    "aria-keyshortcuts",
+    "aria-label",
+    "aria-labelledby",
+    "aria-level",
+    "aria-live",
+    "aria-modal",
+    "aria-multiline",
+    "aria-multiselectable",
+    "aria-orientation",
+    "aria-owns",
+    "aria-placeholder",
+    "aria-posinset",
+    "aria-pressed",
+    "aria-readonly",
+    "aria-relevant",
+    "aria-required",
+    "aria-roledescription",
+    "aria-rowcount",
+    "aria-rowindex",
+    "aria-rowindextext",
+    "aria-rowspan",
+    "aria-selected",
+    "aria-setsize",
+    "aria-sort",
+    "aria-valuemax",
+    "aria-valuemin",
+    "aria-valuenow",
+    "aria-valuetext",
+    "autoCapitalize",
+    "autoCorrect",
+    "autoFocus",
+    "autoSave",
+    "children",
+    "className",
+    "color",
+    "content",
+    "contentEditable",
+    "contextMenu",
+    "dangerouslySetInnerHTML",
+    "datatype",
+    "defaultChecked",
+    "defaultValue",
+    "dir",
+    "draggable",
+    "enterKeyHint",
+    "exportparts",
+    "hidden",
+    "id",
+    "inert",
+    "inlist",
+    "inputMode",
+    "is",
+    "itemID",
+    "itemProp",
+    "itemRef",
+    "itemScope",
+    "itemType",
+    "lang",
+    "nonce",
+    "onAbort",
+    "onAbortCapture",
+    "onAnimationEnd",
+    "onAnimationEndCapture",
+    "onAnimationIteration",
+    "onAnimationIterationCapture",
+    "onAnimationStart",
+    "onAnimationStartCapture",
+    "onAuxClick",
+    "onAuxClickCapture",
+    "onBeforeInput",
+    "onBeforeInputCapture",
+    "onBeforeToggle",
+    "onBlur",
+    "onBlurCapture",
+    "onCanPlay",
+    "onCanPlayCapture",
+    "onCanPlayThrough",
+    "onCanPlayThroughCapture",
+    "onChange",
+    "onChangeCapture",
+    "onClick",
+    "onClickCapture",
+    "onCompositionEnd",
+    "onCompositionEndCapture",
+    "onCompositionStart",
+    "onCompositionStartCapture",
+    "onCompositionUpdate",
+    "onCompositionUpdateCapture",
+    "onContextMenu",
+    "onContextMenuCapture",
+    "onCopy",
+    "onCopyCapture",
+    "onCut",
+    "onCutCapture",
+    "onDoubleClick",
+    "onDoubleClickCapture",
+    "onDrag",
+    "onDragCapture",
+    "onDragEnd",
+    "onDragEndCapture",
+    "onDragEnter",
+    "onDragEnterCapture",
+    "onDragExit",
+    "onDragExitCapture",
+    "onDragLeave",
+    "onDragLeaveCapture",
+    "onDragOver",
+    "onDragOverCapture",
+    "onDragStart",
+    "onDragStartCapture",
+    "onDrop",
+    "onDropCapture",
+    "onDurationChange",
+    "onDurationChangeCapture",
+    "onEmptied",
+    "onEmptiedCapture",
+    "onEncrypted",
+    "onEncryptedCapture",
+    "onEnded",
+    "onEndedCapture",
+    "onError",
+    "onErrorCapture",
+    "onFocus",
+    "onFocusCapture",
+    "onGotPointerCapture",
+    "onGotPointerCaptureCapture",
+    "onInput",
+    "onInputCapture",
+    "onInvalid",
+    "onInvalidCapture",
+    "onKeyDown",
+    "onKeyDownCapture",
+    "onKeyPress",
+    "onKeyPressCapture",
+    "onKeyUp",
+    "onKeyUpCapture",
+    "onLoad",
+    "onLoadCapture",
+    "onLoadStart",
+    "onLoadStartCapture",
+    "onLoadedData",
+    "onLoadedDataCapture",
+    "onLoadedMetadata",
+    "onLoadedMetadataCapture",
+    "onLostPointerCapture",
+    "onLostPointerCaptureCapture",
+    "onMouseDown",
+    "onMouseDownCapture",
+    "onMouseEnter",
+    "onMouseLeave",
+    "onMouseMove",
+    "onMouseMoveCapture",
+    "onMouseOut",
+    "onMouseOutCapture",
+    "onMouseOver",
+    "onMouseOverCapture",
+    "onMouseUp",
+    "onMouseUpCapture",
+    "onPaste",
+    "onPasteCapture",
+    "onPause",
+    "onPauseCapture",
+    "onPlay",
+    "onPlayCapture",
+    "onPlaying",
+    "onPlayingCapture",
+    "onPointerCancel",
+    "onPointerCancelCapture",
+    "onPointerDown",
+    "onPointerDownCapture",
+    "onPointerEnter",
+    "onPointerLeave",
+    "onPointerMove",
+    "onPointerMoveCapture",
+    "onPointerOut",
+    "onPointerOutCapture",
+    "onPointerOver",
+    "onPointerOverCapture",
+    "onPointerUp",
+    "onPointerUpCapture",
+    "onProgress",
+    "onProgressCapture",
+    "onRateChange",
+    "onRateChangeCapture",
+    "onReset",
+    "onResetCapture",
+    "onScroll",
+    "onScrollCapture",
+    "onScrollEnd",
+    "onScrollEndCapture",
+    "onSeeked",
+    "onSeekedCapture",
+    "onSeeking",
+    "onSeekingCapture",
+    "onSelect",
+    "onSelectCapture",
+    "onStalled",
+    "onStalledCapture",
+    "onSubmit",
+    "onSubmitCapture",
+    "onSuspend",
+    "onSuspendCapture",
+    "onTimeUpdate",
+    "onTimeUpdateCapture",
+    "onToggle",
+    "onTouchCancel",
+    "onTouchCancelCapture",
+    "onTouchEnd",
+    "onTouchEndCapture",
+    "onTouchMove",
+    "onTouchMoveCapture",
+    "onTouchStart",
+    "onTouchStartCapture",
+    "onTransitionCancel",
+    "onTransitionCancelCapture",
+    "onTransitionEnd",
+    "onTransitionEndCapture",
+    "onTransitionRun",
+    "onTransitionRunCapture",
+    "onTransitionStart",
+    "onTransitionStartCapture",
+    "onVolumeChange",
+    "onVolumeChangeCapture",
+    "onWaiting",
+    "onWaitingCapture",
+    "onWheel",
+    "onWheelCapture",
+    "part",
+    "popover",
+    "popoverTarget",
+    "popoverTargetAction",
+    "prefix",
+    "property",
+    "radioGroup",
+    "rel",
+    "resource",
+    "results",
+    "rev",
+    "role",
+    "security",
+    "slot",
+    "spellCheck",
+    "style",
+    "suppressContentEditableWarning",
+    "suppressHydrationWarning",
+    "tabIndex",
+    "translate",
+    "typeof",
+    "unselectable",
+    "vocab"
+  ],
+  "htmlAttributeSets": {}
+}

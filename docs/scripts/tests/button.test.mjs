@@ -21,12 +21,21 @@
 //    border-focus-error on destructive and destructive-confirm), offset 2px, own border unchanged, and on
 //    screen the ring sits 4px outside the box on all sides, 2px thick, with a 2px gap; a mouse click
 //    draws no ring. The Button page's static Focus-visible cells render exactly the Tab-focus ring.
+// 4d. Link variant (fixtures): no padding or border (the label's first letter, or the leading icon,
+//    is the button's left edge), caption-bold 20 tall at sm and content-bold 24 at md and lg, a 24
+//    tall target at sm (a ::before 2px above and below), underlined text-link at rest, still
+//    underlined and text-link-hover on hover, text-link-disabled with no underline when disabled;
+//    Enter and Space press it, Enter follows the asChild link; inside a sentence the line keeps its
+//    height and the label sits on the text's baseline.
 // 5. No console errors on the Button page and fixtures; axe on the Button page (AXE_PATH).
 import { axe, base, check, done, loadPlaywright, noConsoleErrors, open, registryUsesPreset, section } from "./_lib.mjs";
 
 const PAGE = "/components/button";
 const FIXTURES = "/components/button/fixtures";
 const HEIGHT = { sm: 36, md: 40, lg: 48 };
+// The link variant is as tall as its line: caption-bold (20) at sm, content-bold (24) at md and lg.
+const LINK_HEIGHT = { sm: 20, md: 24, lg: 24 };
+const isLinkClass = (cls) => /(^|\s)text-link(\s|$)/.test(cls);
 const ICON = { sm: 16, md: 20, lg: 20 };
 const BUTTONS = 'main [data-rssb="button"]';
 // The red variants carry a red focus ring (border-focus-error); every other variant border-focus.
@@ -146,31 +155,34 @@ const browser = await chromium.launch();
     els
       .filter((e) => e.offsetParent !== null)
       .map((e) => {
-        const size = /button-(sm|md|lg)-height/.exec(e.className)?.[1];
+        const link = /(^|\s)text-link(\s|$)/.test(e.className);
+        const size = link ? (/text-caption-bold/.test(e.className) ? "sm" : "md") : /button-(sm|md|lg)-height/.exec(e.className)?.[1];
         const r = e.getBoundingClientRect();
-        return { size, h: r.height, w: r.width, state: e.dataset.forceState ?? (e.disabled ? "disabled" : e.hasAttribute("data-loading") ? "loading" : "default"), label: e.getAttribute("aria-label") ?? e.textContent.trim() };
+        return { link, size, h: r.height, w: r.width, state: e.dataset.forceState ?? (e.disabled ? "disabled" : e.hasAttribute("data-loading") ? "loading" : "default"), label: e.getAttribute("aria-label") ?? e.textContent.trim() };
       }),
   );
-  const bad = rows.filter((r) => r.h !== HEIGHT[r.size]);
-  check(bad.length === 0, `${rows.length} Buttons on the page measure 36/40/48 by size${bad.length ? `: ${JSON.stringify(bad.slice(0, 5))}` : ""}`);
+  const bad = rows.filter((r) => r.h !== (r.link ? LINK_HEIGHT : HEIGHT)[r.size]);
+  check(bad.length === 0, `${rows.length} Buttons on the page measure 36/40/48 by size (the ${rows.filter((r) => r.link).length} link Buttons 20/24, their line)${bad.length ? `: ${JSON.stringify(bad.slice(0, 5))}` : ""}`);
   const table = {};
   for (const r of rows) {
-    const k = `${r.size} ${r.state}`;
+    const k = `${r.link ? "link " : ""}${r.size} ${r.state}`;
     table[k] = [...new Set([...(table[k] ?? []), r.h])];
   }
   console.log("      measured heights (size state: px):", JSON.stringify(table));
 
   // States matrix (md, no leading icon): every state keeps the default width,
-  // except loading, which grows by exactly the spinner (md icon box) and the gap.
+  // except loading, which grows by exactly the spinner (md icon box) and the gap (space-4 on link).
   const matrix = await page.$$eval("table", (ts) => {
     const t = ts.find((x) => x.querySelector("caption")?.textContent === "Button variants by state");
     const probe = getComputedStyle(document.documentElement);
     const icon = parseFloat(probe.getPropertyValue("--rssb-button-md-icon"));
     const gap = parseFloat(probe.getPropertyValue("--rssb-space-8"));
+    const linkGap = parseFloat(probe.getPropertyValue("--rssb-space-4"));
     return {
       grow: icon + gap,
+      linkGrow: icon + linkGap,
       rows: [...t.querySelectorAll("tbody tr")].map((tr) =>
-        [...tr.querySelectorAll("button")].map((b) => ({ w: b.getBoundingClientRect().width, loading: b.hasAttribute("data-loading") })),
+        [...tr.querySelectorAll("button")].map((b) => ({ w: b.getBoundingClientRect().width, loading: b.hasAttribute("data-loading"), link: /(^|\s)text-link(\s|$)/.test(b.className) })),
       ),
     };
   });
@@ -179,8 +191,8 @@ const browser = await chromium.launch();
     `States matrix: default, hover, focus, pressed and disabled share one width in all ${matrix.rows.length} variants`,
   );
   check(
-    matrix.rows.every((r) => r.filter((x) => x.loading).every((x) => Math.abs(x.w - r[0].w - matrix.grow) < 0.01)),
-    `States matrix: loading without a leading icon grows by spinner + gap (${matrix.grow}px) in all ${matrix.rows.length} variants`,
+    matrix.rows.every((r) => r.filter((x) => x.loading).every((x) => Math.abs(x.w - r[0].w - (x.link ? matrix.linkGrow : matrix.grow)) < 0.01)),
+    `States matrix: loading without a leading icon grows by spinner + gap (${matrix.grow}px; link ${matrix.linkGrow}px) in all ${matrix.rows.length} variants`,
   );
 
   // Disabled: not-allowed pointer, and hovering or pressing changes nothing.
@@ -214,15 +226,17 @@ const browser = await chromium.launch();
   for (let i = 0; i < n; i++) {
     const b = sizeButtons.nth(i);
     await b.scrollIntoViewIfNeeded();
-    const size = /button-(sm|md|lg)-height/.exec(await b.getAttribute("class"))[1];
+    const cls = await b.getAttribute("class");
+    const link = isLinkClass(cls);
+    const size = link ? (/text-caption-bold/.test(cls) ? "sm" : "md") : /button-(sm|md|lg)-height/.exec(cls)[1];
     await b.hover();
     const hover = (await b.boundingBox()).height;
     await page.mouse.down();
     const pressed = (await b.boundingBox()).height;
     await page.mouse.up();
-    real.push({ size, hover, pressed });
+    real.push({ size, link, hover, pressed });
   }
-  check(real.every((r) => r.hover === HEIGHT[r.size] && r.pressed === HEIGHT[r.size]), `${n} Buttons keep 36/40/48 under real hover and press`);
+  check(real.every((r) => r.hover === (r.link ? LINK_HEIGHT : HEIGHT)[r.size] && r.pressed === (r.link ? LINK_HEIGHT : HEIGHT)[r.size]), `${n} Buttons keep 36/40/48 (link 20/24) under real hover and press`);
   await ctx.close();
 }
 
@@ -232,7 +246,7 @@ const browser = await chromium.launch();
   const { ctx, page } = await open(browser, FIXTURES, { reducedMotion: "reduce" });
   const cells = await page.$$eval("[data-case]", (els) =>
     els
-      .filter((e) => e.dataset.case !== "icons")
+      .filter((e) => /^(.+)-(sm|md|lg)-(.+)$/.test(e.dataset.case))
       .map((cell) => {
         const el = cell.firstElementChild;
         // variant-size-case; a variant may hold a hyphen (destructive-confirm).
@@ -241,9 +255,9 @@ const browser = await chromium.launch();
         return { id: cell.dataset.case, variant, size, kind, h: el.getBoundingClientRect().height, svgs };
       }),
   );
-  const wrong = cells.filter((c) => c.h !== HEIGHT[c.size]);
+  const wrong = cells.filter((c) => c.h !== (c.variant === "link" ? LINK_HEIGHT : HEIGHT)[c.size]);
   const nVariants = new Set(cells.map((c) => c.variant)).size;
-  check(nVariants === 7 && cells.length === 7 * 3 * 8 && wrong.length === 0, `${cells.length} fixture Buttons (${nVariants} variants x 3 sizes x 8 cases) measure 36/40/48 by size`, wrong.slice(0, 5).map((c) => `${c.id}: ${c.h}`));
+  check(nVariants === 8 && cells.length === 7 * 3 * 8 + 3 * 7 && wrong.length === 0, `${cells.length} fixture Buttons (7 variants x 3 sizes x 8 cases, and link x 3 sizes x 7 cases, no icon-only) measure 36/40/48 by size, link 20/24`, wrong.slice(0, 5).map((c) => `${c.id}: ${c.h}`));
   const dc = cells.filter((c) => c.variant === "destructive-confirm");
   check(dc.length === 24 && dc.every((c) => c.h === HEIGHT[c.size]), `destructive-confirm: ${dc.length} fixture cases (default, disabled, loading, icons, links) measure 36/40/48`);
   const dcLoading = cells.filter((c) => c.variant === "destructive-confirm" && c.kind === "loading");
@@ -362,7 +376,7 @@ const browser = await chromium.launch();
         if (!(hover.label > rest.label && pressed.label >= hover.label)) low.push(`${v}: hover and press did not darken the fill (label ${rest.label.toFixed(2)} / ${hover.label.toFixed(2)} / ${pressed.label.toFixed(2)})`);
       }
     }
-    check(variants.length === 7 && low.length === 0, `${theme}: ${variants.length} variants, label 4.5:1 at rest, hover and press, disabled 3:1; destructive-confirm red focus ring 3:1`, low);
+    check(variants.length === 8 && low.length === 0, `${theme}: ${variants.length} variants, label 4.5:1 at rest, hover and press, disabled 3:1; destructive-confirm red focus ring 3:1`, low);
     await ctx.close();
   }
 }
@@ -473,7 +487,7 @@ const browser = await chromium.launch();
       const f = await computed(el);
       if (!(f.focused && f.visible && f.style === "solid" && f.width === "2px" && f.offset === "2px" && f.color === ringOf(variantOf(id)) && f.border === rest.border)) badComputed.push(`${id}: ${JSON.stringify(f)} (border at rest ${rest.border}; ring expected ${ringOf(variantOf(id))})`);
       const { sides } = await scan(el, rgbOf(ringOf(variantOf(id))));
-      const filled = !/^(tertiary|ghost)-/.test(id); // tertiary and ghost: no fill, no border, the page runs on inside
+      const filled = !/^(tertiary|ghost|link)-/.test(id); // tertiary, ghost and link: no fill, no border, the page runs on inside
       for (const [side, s] of Object.entries(sides)) {
         const ok = Math.abs(s.outside - 4) <= 0.5 && Math.abs(s.ring - 2) <= 0.5 && s.gap >= 1.5 && (!filled || s.gap <= 2.5);
         if (!ok) badGeometry.push(`${id} ${side}: outer edge ${s.outside}px outside, ring ${s.ring}px, gap ${s.gap}px`);
@@ -489,7 +503,7 @@ const browser = await chromium.launch();
       if (!m.focused || m.visible || m.style !== "none" || drawn.length) clickRing.push(`${id}: focused ${m.focused}, focus-visible ${m.visible}, outline ${m.style}; ring pixels outside the button: ${drawn.join(", ") || "none"}`);
       await page.evaluate(() => document.activeElement?.blur());
     }
-    check(ids.length === 63 && badComputed.length === 0, `${theme}: Tab on ${ids.length} fixtures (7 variants x 3 sizes x button, icon-only, link): focus-visible, solid 2px, offset 2px, ${rings["--rssb-border-focus"]} (border-focus-error ${rings["--rssb-border-focus-error"]} on destructive and destructive-confirm), own border unchanged`, badComputed.slice(0, 4));
+    check(ids.length === 69 && badComputed.length === 0, `${theme}: Tab on ${ids.length} fixtures (8 variants x 3 sizes x button and link, 7 x 3 icon-only): focus-visible, solid 2px, offset 2px, ${rings["--rssb-border-focus"]} (border-focus-error ${rings["--rssb-border-focus-error"]} on destructive and destructive-confirm), own border unchanged`, badComputed.slice(0, 4));
     check(badGeometry.length === 0, `${theme}: on screen every ring sits 4px outside the button box on all four sides, 2px thick, with a 2px gap showing the page`, badGeometry.slice(0, 6));
     check(clickRing.length === 0, `${theme}: a mouse click on each of the ${ids.length} fixtures focuses without :focus-visible and draws no ring`, clickRing.slice(0, 4));
 
@@ -523,7 +537,110 @@ const browser = await chromium.launch();
       const clicked = await computed(forced);
       if (key(clicked) !== key(real)) mismatch.push(`${v}: after a mouse click the static cell shows ${key(clicked)}`);
     }
-    check(variants.length === 7 && mismatch.length === 0, `${theme}: the ${variants.length} static Focus-visible cells compute and render exactly the Tab-focus ring, also after a click`, mismatch.slice(0, 6));
+    check(variants.length === 8 && mismatch.length === 0, `${theme}: the ${variants.length} static Focus-visible cells compute and render exactly the Tab-focus ring, also after a click`, mismatch.slice(0, 6));
+    await ctx.close();
+  }
+}
+
+// ---- 4d. Link variant ------------------------------------------------------------------------------
+{
+  console.log("\nLINK VARIANT (fixtures)");
+  for (const theme of ["light", "dark"]) {
+    const { ctx, page } = await open(browser, FIXTURES, { reducedMotion: "reduce", colorScheme: theme });
+    const tokens = await page.evaluate(() =>
+      Object.fromEntries(
+        ["text-link", "text-link-hover", "text-link-disabled"].map((t) => {
+          const p = document.createElement("span");
+          p.style.color = `var(--rssb-${t})`;
+          document.body.append(p);
+          const c = getComputedStyle(p).color;
+          p.remove();
+          return [t, c];
+        }),
+      ),
+    );
+    const geo = await page.$$eval('[data-case^="link-"]', (els) =>
+      els.map((cell) => {
+        const b = cell.firstElementChild;
+        b.scrollIntoView({ block: "center" });
+        const cs = getComputedStyle(b);
+        const r = b.getBoundingClientRect();
+        const first = [...b.childNodes].find((n) => n.nodeType === 1 || n.textContent.trim());
+        let left;
+        if (first.nodeType === 3) {
+          const range = document.createRange();
+          range.selectNodeContents(first);
+          left = range.getBoundingClientRect().left;
+        } else left = first.getBoundingClientRect().left;
+        // Target: a point 1px above and 1px below the box, at its middle, still hits the button.
+        const x = r.left + r.width / 2;
+        const hits = [r.top - 1, r.bottom + 1].map((y) => b.contains(document.elementFromPoint(x, y)));
+        return { id: cell.dataset.case, h: r.height, start: +(left - r.left).toFixed(2), pad: [cs.paddingLeft, cs.paddingRight, cs.borderLeftWidth, cs.borderTopWidth].join(" "), type: `${cs.fontSize}/${cs.lineHeight}/${cs.fontWeight}`, colour: cs.color, underline: cs.textDecorationLine, radius: cs.borderTopLeftRadius, hits };
+      }),
+    );
+    const size = (id) => /^link-(sm|md|lg)-/.exec(id)[1];
+    const badGeo = geo.filter((g) => g.start !== 0 || g.pad !== "0px 0px 0px 0px" || g.radius !== "4px" || g.type !== (size(g.id) === "sm" ? "14px/20px/700" : "16px/24px/700") || g.h !== LINK_HEIGHT[size(g.id)]);
+    check(geo.length === 21 && badGeo.length === 0, `${theme}: ${geo.length} link Buttons have no padding or border (the label or leading icon starts at the left edge), radius-sm for the ring, caption-bold 20 at sm and content-bold 24 at md and lg`, badGeo.slice(0, 4).map((g) => JSON.stringify(g)));
+    const smTarget = geo.filter((g) => size(g.id) === "sm" && !g.hits.every(Boolean));
+    check(smTarget.length === 0, `${theme}: at sm the target reaches 1px above and below the 20px box (24 tall)`, smTarget.slice(0, 3).map((g) => g.id));
+    const enabled = geo.filter((g) => !/disabled$/.test(g.id));
+    const disabled = geo.filter((g) => /disabled$/.test(g.id));
+    check(enabled.every((g) => g.underline === "underline" && g.colour === tokens["text-link"]), `${theme}: at rest the label is text-link and underlined (${enabled.length})`, enabled.filter((g) => g.underline !== "underline" || g.colour !== tokens["text-link"]).map((g) => `${g.id}: ${g.colour} ${g.underline}`));
+    check(disabled.every((g) => g.underline === "none" && g.colour === tokens["text-link-disabled"]), `${theme}: disabled, the label is text-link-disabled with no underline (${disabled.length})`, disabled.map((g) => `${g.id}: ${g.colour} ${g.underline}`));
+    // Hover and press: text-link-hover, still underlined, the box does not move.
+    const b = page.locator('[data-case="link-md-default"] > button');
+    await b.evaluate((e) => e.scrollIntoView({ block: "center" }));
+    const before = await b.boundingBox();
+    await b.hover();
+    await page.waitForTimeout(50);
+    const hover = await b.evaluate((e) => [getComputedStyle(e).color, getComputedStyle(e).textDecorationLine]);
+    await page.mouse.down();
+    const pressed = await b.evaluate((e) => getComputedStyle(e).color);
+    const during = await b.boundingBox();
+    await page.mouse.up();
+    await page.mouse.move(0, 0);
+    check(hover[0] === tokens["text-link-hover"] && hover[1] === "underline" && pressed === tokens["text-link-hover"] && JSON.stringify(before) === JSON.stringify(during), `${theme}: hover and press darken the label to text-link-hover, the underline stays, nothing moves`, [JSON.stringify({ hover, pressed, before, during })]);
+    if (theme === "light") {
+      // Keyboard: Enter and Space press the button; Enter follows the asChild link.
+      const presses = await page.evaluate(() => {
+        const btn = document.querySelector('[data-case="link-md-default"] > button');
+        window.__linkPresses = 0;
+        btn.addEventListener("click", () => window.__linkPresses++);
+        return true;
+      });
+      await b.focus();
+      await page.keyboard.press("Enter");
+      await page.keyboard.press("Space");
+      const n = await page.evaluate(() => window.__linkPresses);
+      const ring = await b.evaluate((e) => [e.matches(":focus-visible"), getComputedStyle(e).outlineStyle, getComputedStyle(e).outlineWidth, getComputedStyle(e).outlineOffset]);
+      check(presses && n === 2 && ring.join() === "true,solid,2px,2px", `Enter and Space press a link Button (${n} clicks); keyboard focus draws the 2px ring, 2px away`, [ring.join()]);
+      // locator.press focuses the link and presses Enter; retried, because a dev server's fast
+      // refresh (another file saved) can re-render the page and drop focus between the two.
+      let followed;
+      for (let attempt = 0; attempt < 3; attempt++) {
+        await page.evaluate(() => history.replaceState(null, "", location.pathname));
+        await page.locator('[data-case="link-md-link"] > a').press("Enter");
+        await page.waitForTimeout(200);
+        if ((await page.evaluate(() => location.hash)) === "#fixture-target") break;
+      }
+      followed = await page.evaluate(() => ({ hash: location.hash, active: document.activeElement?.outerHTML.slice(0, 60) }));
+      check(followed.hash === "#fixture-target", "Enter follows a link Button rendered as an <a> (asChild)", [JSON.stringify(followed)]);
+      // Inside a sentence: the line keeps its height, the label sits on the text's baseline.
+      const inline = await page.$$eval('[data-case^="inline-"]', (els) =>
+        els.map((p) => {
+          const lh = parseFloat(getComputedStyle(p).lineHeight);
+          const range = document.createRange();
+          range.selectNodeContents(p.firstChild);
+          const text = [...range.getClientRects()][0];
+          const btn = p.querySelector("button");
+          const label = document.createRange();
+          label.selectNodeContents([...btn.childNodes].find((n) => n.nodeType === 3));
+          const l = label.getBoundingClientRect();
+          return { id: p.dataset.case, lines: p.getBoundingClientRect().height / lh, textBottom: Math.round(text.bottom), labelBottom: Math.round(l.bottom), buttonTop: Math.round(btn.getBoundingClientRect().top - p.getBoundingClientRect().top) };
+        }),
+      );
+      check(inline.length === 2 && inline.every((i) => Number.isInteger(i.lines) && i.textBottom === i.labelBottom && i.buttonTop === 0), "inside a sentence (sm in caption text, md in body copy) the line keeps its height and the label sits on the text's baseline", [JSON.stringify(inline)]);
+    }
     await ctx.close();
   }
 }

@@ -1,0 +1,128 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/user-chip.spec.json (scaffolded by npm run new:component). Only judgement lives here; props, values, defaults, tokens and sizes are read from registry/ui/user-chip.tsx and tokens/tokens.json. Set status to \"approved\" when the component is reviewed.",
+  "name": "UserChip",
+  "title": "User chip",
+  "status": "approved",
+  "summary": "The signed-in person in a small control at the edge of a product header (avatar, name, role, chevron) that opens their account menu. The menu starts with their avatar, full name, role and organisation, then the items you pass. Not for listing other people (use Avatar beside a name).",
+  "group": "display",
+  "page": "/components/user-chip",
+  "keywords": [
+    "user chip",
+    "account button",
+    "account menu",
+    "user menu",
+    "profile menu",
+    "account switcher",
+    "signed-in user",
+    "current user",
+    "full length avatar",
+    "Full_length_Avatar",
+    "avatar dropdown",
+    "header user"
+  ],
+  "element": "button",
+  "importPath": "@/components/ui/user-chip",
+  "dependencies": [
+    "RSSB Dropdown menu (docs/registry/ui/dropdown-menu.tsx) and so @radix-ui/react-dropdown-menu and @radix-ui/react-slot: the chip opens it, and the menu items are its parts",
+    "RSSB Avatar (docs/registry/ui/avatar.tsx)",
+    "RSSB Icon: icon.tsx and icon-data.ts (docs/registry/ui/)",
+    "@/lib/cn (docs/lib/cn.ts)",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)"
+  ],
+  "variants": {
+    "default": {
+      "intent": "The one look, the Outline Button's: bg-surface with a border-soft edge and shadow-control, radius-md, 48 tall (control-lg-height), with an md Avatar, the name in caption-bold text-primary over the role in caption-regular text-secondary, and a 20 chevron-down in icon-default.",
+      "use": "The signed-in member, employer administrator, health facility officer or RSSB officer, at the end of the product header or at the foot of a side navigation.",
+      "avoid": "Other people (an employee list, a reviewer): use Avatar beside the name. A sign-in link for someone not signed in: use a Button."
+    }
+  },
+  "sizes": {},
+  "states": {
+    "default": {
+      "trigger": "At rest.",
+      "behaviour": "Fill bg-surface, edge border-soft, shadow-control; name text-primary, role text-secondary, chevron icon-default."
+    },
+    "hover": {
+      "trigger": "The pointer over the chip.",
+      "behaviour": "Fill bg-muted, as the Outline Button; the edge and the shadow stay (duration-fast, ease-standard; no transition under reduced motion). The bg-avatar circle stays a step darker than the fill."
+    },
+    "focus-visible": {
+      "trigger": "Keyboard focus.",
+      "behaviour": "The focus ring, as the Outline Button: focus-ring-width in border-focus, focus-ring-offset away from the edge."
+    },
+    "open": {
+      "trigger": "The menu is open (aria-expanded=\"true\", data-state=\"open\").",
+      "behaviour": "Keeps the hover fill, bg-muted, while the menu shows. In the spec's tokens this is the pressed state."
+    },
+    "narrow": {
+      "trigger": "Below breakpoint-sm (640), or a layout that gives the chip less room than its text.",
+      "behaviour": "Below 640 the chip shows the avatar and the chevron only (84 across); the name stays its accessible name. In a narrow layout above 640 the name and the role end in an ellipsis; the menu shows them whole."
+    }
+  },
+  "slots": {
+    "name": "The person's full name as stored (Uwase Mutoni). The chip's accessible name; cut with an ellipsis in a narrow chip, whole and wrapping in the menu.",
+    "role": "Their role in this product, sentence case, from the translation files: Member, Employer administrator, Claims officer, Pensioner.",
+    "organisation": "The organisation they act for (Umucyo Builders Ltd, RSSB). Shown in the menu's first block only, under the role.",
+    "children": "The menu items after the identity block: DropdownMenuItem, DropdownMenuSeparator, DropdownMenuRadioGroup with a DropdownMenuLabel. Profile and settings first, Sign out last after a separator, as a default item (never red)."
+  },
+  "inheritedProps": {
+    "className": {
+      "description": "Layout only (margin, max-width, flex). Never colour, height, padding or radius."
+    },
+    "aria-label": {
+      "description": "Not needed: the name labels the chip. Never replace it with \"Account\" or \"Menu\"."
+    }
+  },
+  "accessibility": [
+    "WAI-ARIA APG menu button: the chip is a <button> with aria-haspopup=\"menu\", aria-expanded and aria-controls (set by the Dropdown menu). Enter, Space or ArrowDown open the menu on the first item, ArrowUp on the last; Escape closes it and returns focus to the chip; Tab closes it and moves on.",
+    "The accessible name is the person's name (aria-labelledby on the name); the role and the organisation describe the chip (aria-describedby), so a screen reader says \"Uwase Mutoni, menu button, collapsed, Employer administrator, Umucyo Builders Ltd\". The menu is named by the chip.",
+    "Below breakpoint-sm the name and role are visually hidden, not removed: the avatar-and-chevron chip keeps the same name.",
+    "The menu's first block repeats the avatar, full name, role and organisation, untruncated. It is not an item: the arrow keys go from item to item.",
+    "48 tall (control-lg-height) and at least 84 across: a touch target in every layout. The avatar inside is decorative.",
+    "Name text-primary and role text-secondary on bg-surface and bg-muted; chevron icon-default; focus ring border-focus. The soft edge only has to stay visible: the name and the chevron identify the control, as on the Outline Button.",
+    "Names and roles come from the translation files and the member record; never fix the chip's width: give it room in the layout, and it cuts the text with an ellipsis only when the layout narrows it."
+  ],
+  "related": [
+    {
+      "id": "dropdown-menu",
+      "relation": "The menu the chip opens: pass DropdownMenuItem, DropdownMenuSeparator and DropdownMenuRadioGroup as the chip's children."
+    },
+    {
+      "id": "avatar",
+      "relation": "The md Avatar inside the chip and in the menu's first block. Use Avatar on its own for anyone who is not the signed-in person."
+    },
+    {
+      "id": "button",
+      "relation": "A Sign in Button takes the chip's place when nobody is signed in."
+    }
+  ],
+  "propAliases": {
+    "user": "name, role, organisation and src as separate props",
+    "fullName": "name",
+    "label": "name",
+    "subtitle": "role",
+    "description": "role",
+    "email": "role (RSSB shows the role in the product, not an email address)",
+    "company": "organisation",
+    "organization": "organisation",
+    "employer": "organisation",
+    "workspace": "organisation",
+    "avatar": "src (the chip draws its own Avatar)",
+    "image": "src",
+    "photo": "src",
+    "items": "children: DropdownMenuItem elements",
+    "menu": "children: DropdownMenuItem elements",
+    "size": "nothing: the chip has one size, 48 tall",
+    "showChevron": "nothing: the chip always opens the account menu, so the chevron always shows",
+    "showAvatar": "nothing: the chip always shows the avatar",
+    "isOpen": "open",
+    "onToggle": "onOpenChange",
+    "placement": "align"
+  },
+  "valueAliases": {
+    "align": {
+      "left": "start",
+      "right": "end"
+    }
+  }
+}

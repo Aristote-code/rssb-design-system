@@ -42,7 +42,7 @@
   "props": [
     {
       "name": "variant",
-      "type": "\"primary\" | \"secondary\" | \"tertiary\" | \"outline\" | \"ghost\" | \"destructive\" | \"destructive-confirm\"",
+      "type": "\"primary\" | \"secondary\" | \"tertiary\" | \"outline\" | \"ghost\" | \"destructive\" | \"destructive-confirm\" | \"link\"",
       "values": [
         "primary",
         "secondary",
@@ -50,12 +50,13 @@
         "outline",
         "ghost",
         "destructive",
-        "destructive-confirm"
+        "destructive-confirm",
+        "link"
       ],
       "default": "primary",
       "required": false,
       "source": "own",
-      "description": "Visual emphasis. Default \"primary\". \"destructive-confirm\" (solid red) only confirms a destructive action, as the last step of a confirmation; \"destructive\" (outlined red) everywhere else."
+      "description": "Visual emphasis. Default \"primary\". \"destructive-confirm\" (solid red) only confirms a destructive action, as the last step of a confirmation; \"destructive\" (outlined red) everywhere else. \"link\": an underlined label in the link colour with no padding, for an action that must line up with text (a card footer); navigation uses asChild with an <a>."
     },
     {
       "name": "size",
@@ -68,7 +69,7 @@
       "default": "md",
       "required": false,
       "source": "own",
-      "description": "sm 36, md 40 (default), lg 48."
+      "description": "sm 36, md 40 (default), lg 48. With variant=\"link\" only the label and icon: sm caption-bold and 16 icons, md and lg content-bold and 20 icons."
     },
     {
       "name": "leadingIcon",
@@ -94,7 +95,7 @@
       "default": false,
       "required": false,
       "source": "own",
-      "description": "Square button holding one <Icon> as its child (no size: the button sets it). Needs aria-label."
+      "description": "Square button holding one <Icon> as its child (no size: the button sets it). Needs aria-label. Not with variant=\"link\", which always shows its label."
     },
     {
       "name": "loading",
@@ -1144,13 +1145,124 @@
           }
         }
       }
+    },
+    {
+      "name": "link",
+      "default": false,
+      "intent": "An inline or footer action that must line up with text; navigation uses asChild with an <a>. An underlined label in the link colour (text-link) with no padding, fill or edge: its first letter (or leading icon) is its left edge. sm sets caption-bold with 16 icons, md and lg content-bold with 20 icons; the height is the line height (20 or 24), with a 24 target.",
+      "use": "The forward action in a card footer (Pay contribution, Download statement); a follow-up action beside a line of text (Change date); a View all link under a list.",
+      "avoid": "The main action of a form or dialog (use primary). An action in a row of buttons or a toolbar (use tertiary or ghost, which share the control height). Icon only. Destructive actions.",
+      "tokens": {
+        "default": {
+          "background": {
+            "token": null,
+            "value": "transparent"
+          },
+          "label": {
+            "token": "text-link",
+            "var": "--rssb-text-link",
+            "light": "#3725c7",
+            "dark": "#afa8e9"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          }
+        },
+        "hover": {
+          "background": {
+            "token": null,
+            "value": "transparent"
+          },
+          "label": {
+            "token": "text-link-hover",
+            "var": "--rssb-text-link-hover",
+            "light": "#2c1e9f",
+            "dark": "#c3beee"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          }
+        },
+        "pressed": {
+          "background": {
+            "token": null,
+            "value": "transparent"
+          },
+          "label": {
+            "token": "text-link-hover",
+            "var": "--rssb-text-link-hover",
+            "light": "#2c1e9f",
+            "dark": "#c3beee"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          }
+        },
+        "disabled": {
+          "background": {
+            "token": null,
+            "value": "transparent"
+          },
+          "label": {
+            "token": "text-link-disabled",
+            "var": "--rssb-text-link-disabled",
+            "light": "#877cdd",
+            "dark": "#84839e"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          }
+        },
+        "focus-visible": {
+          "background": {
+            "token": null,
+            "value": "transparent"
+          },
+          "label": {
+            "token": "text-link",
+            "var": "--rssb-text-link",
+            "light": "#3725c7",
+            "dark": "#afa8e9"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          },
+          "outline": {
+            "token": "border-focus",
+            "var": "--rssb-border-focus",
+            "light": "#3725c7",
+            "dark": "#afa8e9"
+          }
+        },
+        "loading": {
+          "background": {
+            "token": null,
+            "value": "transparent"
+          },
+          "label": {
+            "token": "text-link",
+            "var": "--rssb-text-link",
+            "light": "#3725c7",
+            "dark": "#afa8e9"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          }
+        }
+      }
     }
   ],
   "sizes": [
     {
       "name": "sm",
       "default": false,
-      "use": "Dense tables, toolbars, table row actions. Pairs with sm inputs and selects.",
+      "use": "Dense tables, toolbars, table row actions. Pairs with sm inputs and selects. With variant=\"link\": caption-bold and 16 icons, beside caption text and in card footers.",
       "height": {
         "token": "button-sm-height",
         "var": "--rssb-button-sm-height",
@@ -1199,7 +1311,7 @@
     {
       "name": "md",
       "default": true,
-      "use": "Default for forms, pages and dialogs. Pairs with md inputs and selects.",
+      "use": "Default for forms, pages and dialogs. Pairs with md inputs and selects. With variant=\"link\": content-bold and 20 icons, beside body copy.",
       "height": {
         "token": "button-md-height",
         "var": "--rssb-button-md-height",
@@ -1249,7 +1361,7 @@
     {
       "name": "lg",
       "default": false,
-      "use": "A single main action on a mobile screen. Pairs with lg inputs.",
+      "use": "A single main action on a mobile screen. Pairs with lg inputs. With variant=\"link\": the same as md.",
       "height": {
         "token": "button-lg-height",
         "var": "--rssb-button-lg-height",
@@ -1306,12 +1418,12 @@
     {
       "name": "hover",
       "trigger": "Pointer over the button.",
-      "behaviour": "Hover fill and label. No prop: CSS :hover."
+      "behaviour": "Hover fill and label (link: the label darkens to text-link-hover, the underline stays). No prop: CSS :hover."
     },
     {
       "name": "focus-visible",
       "trigger": "Keyboard focus.",
-      "behaviour": "Keeps the state's colours and adds a focus-ring-width outline, focus-ring-offset away: border-focus (indigo) on every variant, border-focus-error (red) on destructive and destructive-confirm. Never remove it."
+      "behaviour": "Keeps the state's colours and adds a focus-ring-width outline, focus-ring-offset away: border-focus (indigo) on every variant, border-focus-error (red) on destructive and destructive-confirm. On link the ring follows a radius-sm (4) corner round the label. Never remove it."
     },
     {
       "name": "pressed",
@@ -1321,7 +1433,7 @@
     {
       "name": "disabled",
       "trigger": "disabled prop.",
-      "behaviour": "Faded variant colours, not-allowed pointer, no hover or pressed change, removed from the tab order. Say why next to it and link it with aria-describedby."
+      "behaviour": "Faded variant colours (link: text-link-disabled and no underline), not-allowed pointer, no hover or pressed change, removed from the tab order. Say why next to it and link it with aria-describedby."
     },
     {
       "name": "loading",
@@ -1345,20 +1457,9 @@
   ],
   "sharedTokens": [
     {
-      "token": "button-radius",
-      "var": "--rssb-button-radius",
-      "value": "8px",
-      "scaleStep": "radius-md"
-    },
-    {
       "token": "font-sans",
       "var": "--rssb-font-sans",
       "value": "\"DM Sans\", system-ui, sans-serif"
-    },
-    {
-      "token": "border-width",
-      "var": "--rssb-border-width",
-      "value": "1px"
     },
     {
       "token": "focus-ring-width",
@@ -1396,11 +1497,13 @@
     "Navigation is a link: use asChild with an <a> or next/link inside, never onClick that changes the location.",
     "Only the button that submits a form gets type=\"submit\"; every other button keeps the default type=\"button\".",
     "Labels come from the translation files (Kinyarwanda, English, French). Never fix the width: leave room for longer text.",
-    "A destructive-confirm button sits only in a confirmation that names what will be lost; its label repeats the verb of the title (Delete claim? → Delete claim), so the colour is never the only cue."
+    "A destructive-confirm button sits only in a confirmation that names what will be lost; its label repeats the verb of the title (Delete claim? → Delete claim), so the colour is never the only cue.",
+    "A link button's label is underlined at rest, so colour is never its only cue beside text; it keeps a 24px tall target (WCAG 2.5.8). When it goes to another page, render an <a> with asChild."
   ],
   "devWarnings": [
     "Button: an iconOnly button needs an aria-label (or aria-labelledby) that says what it does.",
-    "Button: loading is not supported with asChild; render a <Button> instead."
+    "Button: loading is not supported with asChild; render a <Button> instead.",
+    "Button: variant=\"link\" always shows its label; use a ghost or tertiary iconOnly button for an icon alone."
   ],
   "related": [
     {
@@ -1431,7 +1534,7 @@
     {
       "id": "empty-state",
       "relation": "One primary call to action.",
-      "available": false
+      "available": true
     }
   ],
   "propAliases": {
@@ -1464,7 +1567,6 @@
       "delete": "destructive",
       "outlined": "outline",
       "bordered": "outline",
-      "link": "ghost, or asChild with a link inside",
       "text": "ghost or tertiary",
       "subtle": "ghost",
       "plain": "ghost",
@@ -1473,7 +1575,10 @@
       "danger-solid": "destructive-confirm",
       "solid-destructive": "destructive-confirm",
       "confirm-destructive": "destructive-confirm",
-      "danger-confirm": "destructive-confirm"
+      "danger-confirm": "destructive-confirm",
+      "text-link": "link",
+      "inline": "link",
+      "anchor": "link"
     },
     "size": {
       "xs": "sm",

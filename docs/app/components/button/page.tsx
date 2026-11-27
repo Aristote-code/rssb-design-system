@@ -41,6 +41,11 @@ import GhostLoading from "./_examples/ghost-loading";
 import GhostSizes from "./_examples/ghost-sizes";
 import GhostTrailingIcon from "./_examples/ghost-trailing-icon";
 import Hero from "./_examples/hero";
+import LinkButton from "./_examples/link";
+import LinkCardFooter from "./_examples/link-card-footer";
+import LinkDisabled from "./_examples/link-disabled";
+import LinkSizes from "./_examples/link-sizes";
+import LinkTrailingIcon from "./_examples/link-trailing-icon";
 import LongLabels from "./_examples/long-labels";
 import Outline from "./_examples/outline";
 import OutlineDisabled from "./_examples/outline-disabled";
@@ -337,6 +342,59 @@ const examples: ButtonExample[] = [
     notes: "The confirm button loads while the item is deleted. When it finishes, close the dialog and announce the result.",
   },
 
+  // Link
+  {
+    id: "link",
+    title: "Link",
+    Component: LinkButton,
+    notes: [
+      <>
+        An underlined label in the link colour with no padding, fill or edge, for an action that must line up with text: the forward action in a
+        card footer, or a follow-up beside a line of text (Change date). Its first letter, or its leading icon, is its left edge. On hover and press
+        the label darkens one step.
+      </>,
+      "It is not a control in a row of buttons: it has no control height. Beside other buttons, in toolbars and in table rows, use tertiary or ghost.",
+    ],
+    a11y: "The underline stays at rest, so the colour is never the only cue that it can be pressed. It is as tall as its line of text, and at sm its target reaches 24px.",
+  },
+  {
+    id: "link-trailing-icon",
+    title: "Link with trailing arrow",
+    Component: LinkTrailingIcon,
+    notes: (
+      <>
+        An arrow after the label says it goes somewhere. When it opens another page, render an <Code>&lt;a&gt;</Code> with <Code>asChild</Code>, as in
+        the code: it keeps link behaviour for keyboards, screen readers and new tabs.
+      </>
+    ),
+  },
+  {
+    id: "link-sizes",
+    title: "Link sizes",
+    Component: LinkSizes,
+    notes: (
+      <>
+        The size sets only the label and icon, to match the text around it: <Code>sm</Code> is caption-bold with 16 icons, beside caption text and
+        in card footers; <Code>md</Code> (the default) is content-bold with 20 icons, beside body copy; <Code>lg</Code> draws as <Code>md</Code>. Its
+        height is the line height (20 or 24), so the line it sits in keeps its height and the label sits on the text&apos;s baseline.
+      </>
+    ),
+  },
+  {
+    id: "link-disabled",
+    title: "Link disabled",
+    Component: LinkDisabled,
+    notes: "The label fades to the disabled link colour and loses its underline, with a not-allowed pointer. Say why next to it.",
+    a11y: "Link the reason with aria-describedby, as in the code. A disabled link Button is out of the tab order.",
+  },
+  {
+    id: "link-card-footer",
+    title: "Link in a card footer",
+    Component: LinkCardFooter,
+    width: "form",
+    notes: "The card's forward action is a link Button at sm: with no padding, its label starts at the content edge, in line with the eyebrow, title and text above it.",
+  },
+
   // Links
   {
     id: "as-link",
@@ -454,6 +512,7 @@ const VARIANTS: { id: ButtonVariant; label: string }[] = [
   { id: "ghost", label: "ghost" },
   { id: "destructive", label: "destructive" },
   { id: "destructive-confirm", label: "destructive-confirm" },
+  { id: "link", label: "link" },
 ];
 const SIZES: { id: ButtonSize; label: string }[] = [
   { id: "sm", label: "sm" },
@@ -572,7 +631,7 @@ const props: PropRow[] = [
   },
   {
     prop: "variant",
-    type: ['"primary"', '"secondary"', '"tertiary"', '"outline"', '"ghost"', '"destructive"', '"destructive-confirm"'],
+    type: ['"primary"', '"secondary"', '"tertiary"', '"outline"', '"ghost"', '"destructive"', '"destructive-confirm"', '"link"'],
     default: '"primary"',
     description: "How much the button stands out. See Examples.",
   },
@@ -580,7 +639,7 @@ const props: PropRow[] = [
     prop: "size",
     type: ['"sm"', '"md"', '"lg"'],
     default: '"md"',
-    description: "Height 36, 40 or 48. Also sets the label and icon size. See Sizes.",
+    description: "Height 36, 40 or 48. Also sets the label and icon size. See Sizes. With variant=\"link\", only the label and icon: sm caption-bold and 16 icons, md and lg content-bold and 20 icons.",
   },
   {
     prop: "leadingIcon",
@@ -734,7 +793,7 @@ export default function ButtonPage() {
       <Example
         id="sizes"
         title="Sizes"
-        notes="Every variant at every size, side by side. The size sets the height, padding, label and icon together."
+        notes="Every variant at every size, side by side. The size sets the height, padding, label and icon together; on link, which has no padding, only the label and icon."
         code={matrixCode}
         label="Button variants by size"
         after={
@@ -789,7 +848,7 @@ export default function ButtonPage() {
         id="states"
         title="States"
         notes="Every variant in every state. Hover, focus-visible and pressed are drawn statically here; in use they follow the pointer and keyboard. Focus-visible shows only for keyboard focus."
-        a11y="Every variant gets the same focus ring: 2px, 2px outside the button's edge, at least 3:1 against the page in both themes. It is indigo (border-focus) on every variant and red (border-focus-error) on destructive and destructive-confirm, so a red action keeps a red ring. Tertiary and ghost have no fill or border, so the ring is their only visible edge. Never remove it."
+        a11y="Every variant gets the same focus ring: 2px, 2px outside the button's edge, at least 3:1 against the page in both themes. It is indigo (border-focus) on every variant and red (border-focus-error) on destructive and destructive-confirm, so a red action keeps a red ring. Tertiary, ghost and link have no fill or border, so the ring is their only visible edge; on link it follows a 4px corner round the label. Never remove it."
         code={statesCode}
         label="Button states"
         after={

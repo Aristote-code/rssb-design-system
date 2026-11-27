@@ -1,17 +1,22 @@
-// Runs every test in scripts/tests/*.test.mjs (files starting with _ are helpers), one after the
-// other, and fails if any fails. Tests are DISCOVERED: a new component adds tests/<id>.test.mjs and
-// nothing else. Usage: npm run test:components [-- baseUrl] [-- --only button,icon]
+// Runs every test in scripts/tests/*.test.mjs (files starting with _ are helpers), several at a
+// time, and fails if any fails. Tests are DISCOVERED: a new component adds tests/<id>.test.mjs and
+// nothing else. Usage: npm run test:components [-- baseUrl] [-- --only button,icon] [-- --changed]
+//   --jobs N (or TEST_JOBS=N): how many test files run at once (default 4; 1 = one after the other).
+//   --changed: only the components whose files differ from git HEAD (all tests when a shared file
+//   changed: tokens, the preset, docs chrome, test helpers, globals.css).
+// Each file's output is printed in one block when it finishes, so parallel runs stay readable.
 //
 // Browser tests use the docs server on :3310, or start `next dev` there (on :3319 when :3310 is
 // taken by a server that does not answer). A base URL argument, or VERIFY_BASE=<url> in the
 // environment (the argument wins), skips that and uses the given server.
-import { spawn, spawnSync } from "node:child_process";
+import { spawn, spawnSync, execFileSync } from "node:child_process";
 import { existsSync, readdirSync } from "node:fs";
 import { createRequire } from "node:module";
 import net from "node:net";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { routes } from "./tests/_lib.mjs";
 
 const DOCS = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const TESTS = path.join(DOCS, "scripts", "tests");
@@ -24,7 +29,33 @@ if (fromEnv && !/^https?:\/\//.test(fromEnv)) {
   process.exit(2);
 }
 const given = (args.find((a) => /^https?:/.test(a)) ?? fromEnv)?.replace(/\/+$/, "") || undefined;
-const only = args.includes("--only") ? args[args.indexOf("--only") + 1].split(",") : null;
+let only = args.includes("--only") ? args[args.indexOf("--only") + 1].split(",") : null;
+const jobsArg = args.includes("--jobs") ? Number(args[args.indexOf("--jobs") + 1]) : Number(process.env.TEST_JOBS || 4);
+const JOBS = Math.max(1, Number.isFinite(jobsArg) ? jobsArg : 4);
+
+// --changed: component ids from files that differ from HEAD (staged, unstaged or untracked).
+if (args.includes("--changed")) {
+  const out = execFileSync("git", ["status", "--porcelain", "--untracked-files=all"], { cwd: DOCS, encoding: "utf8" });
+  const paths = out.split("\n").filter(Boolean).map((l) => l.slice(3).trim().replace(/^"|"$/g, ""));
+  const SHARED = /^(tokens\/|docs\/registry\/tailwind\/|docs\/components\/|docs\/lib\/|docs\/app\/(globals\.css|tokens\.css|layout\.tsx)|docs\/scripts\/tests\/_lib\.mjs)/;
+  if (paths.some((p) => SHARED.test(p))) {
+    console.log("test:components --changed: a shared file changed, running every test");
+  } else {
+    const ids = new Set();
+    for (const p of paths) {
+      const m =
+        p.match(/^docs\/registry\/ui\/([\w-]+)\.tsx$/) ??
+        p.match(/^docs\/app\/components\/([\w-]+)\//) ??
+        p.match(/^docs\/scripts\/(?:tests|spec-meta)\/([\w-]+)\.(?:test\.mjs|json)$/) ??
+        p.match(/^specs\/([\w-]+)\.(?:md|spec\.json)$/);
+      if (m) ids.add(m[1]);
+    }
+    if (ids.size) ids.add("site").add("preview-centre");
+    only = [...ids];
+    console.log(`test:components --changed: ${only.length ? only.join(", ") : "nothing changed"}`);
+    if (!only.length) process.exit(0);
+  }
+}
 
 function playwrightPath() {
   if (process.env.PLAYWRIGHT_PATH) return process.env.PLAYWRIGHT_PATH;
@@ -84,12 +115,42 @@ const env = { ...process.env };
 const pw = playwrightPath();
 if (pw) env.PLAYWRIGHT_PATH = pw;
 const server = await ensureServer();
-const results = [];
-for (const f of files) {
-  console.log(`\n==== test:components ${f}`);
-  const r = spawnSync(process.execPath, [path.join(TESTS, f), server.base], { cwd: DOCS, stdio: "inherit", env });
-  results.push([f, r.status === 0]);
+// Warm-up: a dev server compiles each page on first request. Load every page (and component
+// fixtures page) once, a few at a time, so parallel test files do not all wait on compiling.
+{
+  const t = Date.now();
+  const urls = routes().flatMap((r) => (r.startsWith("/components/") ? [r, `${r}/fixtures`] : [r]));
+  const q = [...urls];
+  await Promise.all(Array.from({ length: 4 }, async () => {
+    while (q.length) {
+      const u = q.shift();
+      try { await fetch(server.base + u, { signal: AbortSignal.timeout(180000) }); } catch {}
+    }
+  }));
+  console.log(`test:components: warmed ${urls.length} pages in ${Math.round((Date.now() - t) / 1000)}s`);
 }
+const results = [];
+// Each file runs in its own Node process; up to JOBS at once, output buffered per file.
+const runOne = (f) =>
+  new Promise((resolve) => {
+    const child = spawn(process.execPath, [path.join(TESTS, f), server.base], { cwd: DOCS, env });
+    let out = "";
+    child.stdout.on("data", (d) => (out += d));
+    child.stderr.on("data", (d) => (out += d));
+    child.on("close", (code) => {
+      process.stdout.write(`\n==== test:components ${f}\n${out}`);
+      resolve([f, code === 0]);
+    });
+  });
+const queue = [...files];
+const started = Date.now();
+await Promise.all(
+  Array.from({ length: Math.min(JOBS, queue.length) }, async () => {
+    while (queue.length) results.push(await runOne(queue.shift()));
+  }),
+);
+results.sort(([a], [b]) => a.localeCompare(b));
+console.log(`\ntest:components: ${files.length} files, ${JOBS} at a time, ${Math.round((Date.now() - started) / 1000)}s`);
 server.stop();
 console.log(`\ntest:components: ${results.filter(([, ok]) => ok).length}/${results.length} test files pass`);
 for (const [f, ok] of results) console.log(`  ${ok ? "pass" : "FAIL"}  ${f}`);

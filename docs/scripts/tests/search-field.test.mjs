@@ -93,7 +93,15 @@ const active = (page) => page.evaluate(() => document.activeElement?.id || docum
       } catch {
         return [];
       }
-    }).find((r) => r.selectorText?.endsWith("::-webkit-search-cancel-button") && r.style.display === "none" && input.matches(r.selectorText.replace("::-webkit-search-cancel-button", "")));
+    }).find(
+      // A production build merges rules into comma lists, so check each selector on its own.
+      (r) =>
+        r.style?.display === "none" &&
+        (r.selectorText ?? "").split(",").some((sel) => {
+          sel = sel.trim();
+          return sel.endsWith("::-webkit-search-cancel-button") && input.matches(sel.replace("::-webkit-search-cancel-button", ""));
+        }),
+    );
     const noLandmark = document.getElementById("fx-nolandmark").closest("[data-rssb='search-field']");
     const labelBox = label.getBoundingClientRect();
     return {

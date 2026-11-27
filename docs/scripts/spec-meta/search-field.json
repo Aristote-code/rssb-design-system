@@ -2,7 +2,7 @@
   "$comment": "Hand-written input to scripts/build-specs.mjs for specs/search-field.spec.json (scaffolded by npm run new:component). Only judgement lives here; props, values, defaults, tokens and sizes are read from registry/ui/search-field.tsx and tokens/tokens.json. Set status to \"approved\" when the component is reviewed. No variants (one field look). Sizes sm / md / lg are the size prop's values; build-specs reads their tokens (control-sm/md/lg-height, the Button heights) from the FieldBox classes in field.tsx.",
   "name": "SearchField",
   "title": "Search field",
-  "status": "draft",
+  "status": "approved",
   "summary": "A search box for a list, a table or a page: find a member by name or member ID, filter claims, search the help centre. A magnifier, Clear once there is a value, and a search landmark.",
   "group": "forms",
   "page": "/components/search-field",

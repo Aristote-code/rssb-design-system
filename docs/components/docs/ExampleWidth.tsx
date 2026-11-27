@@ -21,7 +21,7 @@ import { useEffect, useRef, type ReactNode } from "react";
  * Below each cap the block fills the frame (minus its padding), so nothing overflows at 390.
  * Two things meant to be compared side by side go in one block; the pair is centred.
  *
- * A `fit` block keeps the width it is first drawn at (measured once the fonts are in, and again
+ * A `fit` block that holds one item keeps the width it is first drawn at (measured once the fonts are in, and again
  * when the frame changes width), so a status line or a follow-up question that appears after a
  * click wraps inside the block instead of widening it and shifting the example sideways.
  *
@@ -46,7 +46,9 @@ export function ExampleWidth({
   useEffect(() => {
     const el = ref.current;
     const frame = el?.parentElement;
-    if (width !== "fit" || !el || !frame) return;
+    // Only a single block is locked (a group whose status line grows after a click). A row of
+    // items (Buttons, sizes side by side) keeps its natural width so its gaps never force a wrap.
+    if (width !== "fit" || !el || !frame || el.children.length !== 1) return;
     let frameWidth = -1;
     const lock = () => {
       const w = frame.clientWidth;

@@ -196,7 +196,7 @@
     },
     {
       "name": "DropdownMenuTrigger",
-      "description": "Wraps the RSSB Button that opens the menu and gives it aria-haspopup, aria-expanded and aria-controls.",
+      "description": "Wraps the RSSB Button (or UserChip) that opens the menu and gives it aria-haspopup, aria-expanded and aria-controls.",
       "propsType": "DropdownMenuTriggerProps",
       "extends": [],
       "props": [
@@ -740,7 +740,7 @@
   "devWarnings": [
     "DropdownMenu: give every item in a menu a leadingIcon, or none, so the labels line up (checkbox and radio items keep a tick slot before the label, so a menu that has them gives its other items icons).",
     "DropdownMenu: one destructive item at most, last in the menu, after a DropdownMenuSeparator.",
-    "DropdownMenuTrigger: the trigger must be one RSSB Button (<Button> from @/components/ui/button), not another element.",
+    "DropdownMenuTrigger: the trigger must be one RSSB Button (<Button> from @/components/ui/button) or the RSSB UserChip, not another element.",
     "DropdownMenuItem: description is not shown on an asChild (link) item; keep a link item to a label."
   ],
   "related": [

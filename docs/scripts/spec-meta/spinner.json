@@ -1,0 +1,110 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/spinner.spec.json. Only judgement lives here; props, values, defaults and tokens are read from registry/ui/spinner.tsx and tokens/tokens.json. Set status to \"approved\" when the component is reviewed.",
+  "name": "Spinner",
+  "title": "Spinner",
+  "status": "approved",
+  "summary": "Shows that a small part of the page is loading and says what, such as \"Loading contributions\", for waits of a few seconds whose layout is unknown.",
+  "group": "display",
+  "page": "/components/spinner",
+  "keywords": [
+    "spinner",
+    "loader",
+    "loading",
+    "loading indicator",
+    "activity indicator",
+    "busy",
+    "circular progress",
+    "throbber",
+    "wait"
+  ],
+  "element": "span",
+  "importPath": "@/components/ui/spinner",
+  "dependencies": [
+    "@/lib/cn (docs/lib/cn.ts)",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)"
+  ],
+  "sizes": {},
+  "states": {
+    "default": {
+      "trigger": "Shown while something loads, after LOADING_DELAY_MS (1000 ms) when it stands for a region (useLoadingDelay).",
+      "behaviour": "The arc turns once a second (Tailwind animate-spin); the label shows beside it and is read once (role=\"status\")."
+    },
+    "reduced-motion": {
+      "trigger": "prefers-reduced-motion: reduce.",
+      "behaviour": "The arc stays still at a quarter turn; the label still shows and is still read."
+    }
+  },
+  "slots": {
+    "label": "What is loading, as a verb and a noun: \"Loading contributions\", \"Checking eligibility\". Sentence case, no full stop, no ellipsis. Shown beside the spinner by default (caption-medium beside 16, content-accent beside 20 and 24, text-secondary), 8 from it; wraps, never truncated. From the translation files."
+  },
+  "inheritedProps": {
+    "className": {
+      "description": "Layout only (margin, alignment in its region). Never colour, size or font: tone and size set them."
+    },
+    "aria-live": {
+      "description": "Leave it: role=\"status\" is already a polite live region."
+    },
+    "ref": {
+      "type": "Ref<HTMLSpanElement>",
+      "description": "Forwarded to the status wrapper."
+    }
+  },
+  "accessibility": [
+    "The wrapper is role=\"status\" (a polite live region) and holds the label as text, so screen readers read \"Loading contributions\" once when it appears; the drawing is aria-hidden.",
+    "The label is always in the markup. showLabel={false} only hides it visually (sr-only), when visible text right beside the spinner already says what is loading.",
+    "Region indicators wait LOADING_DELAY_MS (1000 ms) before they appear and stay at least LOADING_MIN_VISIBLE_MS (500 ms): use useLoadingDelay, so fast answers never flash a spinner.",
+    "When loading ends, the content replaces the spinner. Announce the result only when it is not visible where focus is (\"Statement ready\" in a role=\"status\" message).",
+    "Under prefers-reduced-motion the arc stops turning (motion-safe:animate-spin); the words still say it is loading.",
+    "The brand arc (bg-progress) is at least 3:1 against its bg-muted ring and the page, surface and raised fills in both themes; the label is text-secondary.",
+    "Never inside a Button: Button loading sets aria-busy and keeps the button's name."
+  ],
+  "related": [
+    {
+      "id": "button",
+      "relation": "A pressed button that starts the wait shows Button loading, at once, with its label kept; never a Spinner inside or beside the button."
+    },
+    {
+      "id": "skeleton",
+      "relation": "A region whose layout is known (a list, a card, a table) loads with Skeleton shapes in that layout, not a Spinner."
+    },
+    {
+      "id": "progress-bar",
+      "relation": "Work whose progress is measurable (uploads, batches) or that lasts more than about 10 seconds shows a ProgressBar."
+    },
+    {
+      "id": "badge",
+      "relation": "A process that takes days (a claim in review) is a status Badge such as \"In review\", never a spinner."
+    }
+  ],
+  "propAliases": {
+    "text": "label",
+    "children": "label",
+    "message": "label",
+    "title": "label",
+    "hideLabel": "showLabel={false}",
+    "labelHidden": "showLabel={false}",
+    "color": "tone",
+    "variant": "tone",
+    "isLoading": "nothing: render the Spinner only while loading (useLoadingDelay)",
+    "delay": "useLoadingDelay(loading)",
+    "type": "nothing: one drawing"
+  },
+  "valueAliases": {
+    "size": {
+      "sm": "16",
+      "small": "16",
+      "md": "20",
+      "medium": "20",
+      "default": "20",
+      "lg": "24",
+      "large": "24",
+      "xl": "24"
+    },
+    "tone": {
+      "primary": "brand",
+      "default": "brand",
+      "inherit": "current",
+      "currentColor": "current"
+    }
+  }
+}

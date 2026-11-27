@@ -2,7 +2,7 @@
   "name": "SearchField",
   "title": "Search field",
   "id": "search-field",
-  "status": "draft",
+  "status": "approved",
   "summary": "A search box for a list, a table or a page: find a member by name or member ID, filter claims, search the help centre. A magnifier, Clear once there is a value, and a search landmark.",
   "group": "forms",
   "page": "/components/search-field",
@@ -537,7 +537,7 @@
     {
       "id": "empty-state",
       "relation": "For a no-results message that needs more than a line: what was searched, and what to try.",
-      "available": false
+      "available": true
     }
   ],
   "propAliases": {

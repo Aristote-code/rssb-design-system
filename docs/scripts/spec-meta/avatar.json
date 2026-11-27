@@ -1,0 +1,142 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/avatar.spec.json (scaffolded by npm run new:component). Only judgement lives here; props, values, defaults, tokens and sizes are read from registry/ui/avatar.tsx and tokens/tokens.json. Set status to \"approved\" when the component is reviewed.",
+  "name": "Avatar",
+  "title": "Avatar",
+  "status": "approved",
+  "summary": "A person (a circle) or an organisation (a rounded square) shown as a small mark beside or in place of their name: the initials of the name, or an icon when there is no name. Not interactive and never a status.",
+  "group": "display",
+  "page": "/components/avatar",
+  "keywords": [
+    "avatar",
+    "profile picture",
+    "profile photo",
+    "user picture",
+    "user image",
+    "initials",
+    "monogram",
+    "person icon",
+    "company logo",
+    "organisation logo",
+    "employer logo",
+    "AvatarImage",
+    "AvatarFallback"
+  ],
+  "element": "span",
+  "importPath": "@/components/ui/avatar",
+  "dependencies": [
+    "@/lib/cn (docs/lib/cn.ts)",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)",
+    "RSSB Icon: icon.tsx and icon-data.ts (docs/registry/ui/), beside avatar.tsx"
+  ],
+  "sizes": {
+    "2xs": {
+      "use": "16 (avatar-16). Always the icon, never letters. Only beside one line of caption text in a dense table."
+    },
+    "xs": {
+      "use": "24 (avatar-24), one initial in caption-bold. Beside one line of text: table cells, activity history, a reviewer's name."
+    },
+    "sm": {
+      "use": "32 (avatar-32), two initials in caption-bold. Compact lists with a name and one line under it."
+    },
+    "md": {
+      "use": "40 (avatar-40), two initials in content-bold. The default: list rows with a name and a second line, the User chip."
+    },
+    "lg": {
+      "use": "48 (avatar-48), two initials in content-bold. The person or organisation a section is about: dependants, the bank a pension is paid to."
+    },
+    "xl": {
+      "use": "64 (avatar-64), two initials in feature-bold. The header of a member or employer profile."
+    }
+  },
+  "states": {
+    "default": {
+      "trigger": "At rest. The avatar is not interactive: no hover, focus or pressed state.",
+      "behaviour": "Fill bg-avatar; initials or icon in text-secondary. A person is round (radius-full); an organisation is a rounded square (radius-sm at 16 and 24, radius-md from 32)."
+    },
+    "image-loading": {
+      "trigger": "src is set and the image has not loaded yet.",
+      "behaviour": "The fill and the initials (or the icon) show until the image covers them."
+    },
+    "image-error": {
+      "trigger": "The image at src failed to load.",
+      "behaviour": "The image is dropped; the initials show, or the icon when there is no name."
+    }
+  },
+  "slots": {
+    "name": "The full name as stored, family name first when stored that way (Niyonshuti Kagaba Etienne gives NK). The initials are the first letter of its first two words (one at xs), upper-cased for lang; the accessible name of a non-decorative avatar.",
+    "src": "Image URL, only where RSSB has approved a photo source. Until it loads, and if it fails, the initials or the icon show."
+  },
+  "inheritedProps": {
+    "className": {
+      "description": "Layout only (margin, flex). Never colour, size, padding or radius: size and kind set them."
+    },
+    "lang": {
+      "description": "Language of the name, for upper-casing the initials (rw, en, fr). Defaults to English rules."
+    }
+  },
+  "accessibility": [
+    "A named avatar is an image: role=\"img\" with aria-label set to the name (\"Uwase Mutoni\"), never \"Profile picture of ...\". The letters, the icon and the image inside are hidden from screen readers.",
+    "When the name is printed beside the avatar, set decorative: the avatar gets aria-hidden=\"true\" and the name is read once, from the text. An avatar without a name is hidden too.",
+    "Not interactive: no tab stop, no hover, no tooltip. To open a profile, make the name a link; for the signed-in person's menu use the User chip.",
+    "Initials are text-secondary on bg-avatar (6.80:1 light, 5.56:1 dark). Shape, not colour, tells a person (circle) from an organisation (rounded square); there is no status dot and no colour per person.",
+    "Initials keep the language's letters (é, É) by upper-casing with lang."
+  ],
+  "related": [
+    {
+      "id": "user-chip",
+      "relation": "The signed-in person's pill in a header: an md Avatar with the name, role and a chevron, opening the account menu."
+    },
+    {
+      "id": "badge",
+      "relation": "A status in words (Active, Suspended) beside the name. Never a coloured dot on the avatar."
+    }
+  ],
+  "propAliases": {
+    "alt": "name (a named avatar is role=\"img\" with aria-label=name), or decorative when the name is printed beside it",
+    "label": "name",
+    "fullName": "name",
+    "initials": "name (the initials are taken from the full name)",
+    "fallback": "name (initials), or leave name out for the icon",
+    "image": "src",
+    "imageUrl": "src",
+    "photo": "src",
+    "source": "src",
+    "variant": "kind",
+    "type": "kind",
+    "shape": "kind",
+    "rounded": "kind (person is round, organisation a rounded square)",
+    "isDecorative": "decorative",
+    "status": "nothing: an avatar has no status dot; put the status in words in a Badge beside the name",
+    "color": "nothing: one neutral fill (bg-avatar) for everyone",
+    "colour": "nothing: one neutral fill (bg-avatar) for everyone",
+    "onClick": "nothing: an avatar is not a control; make the name a link, or use the User chip for the account menu"
+  },
+  "valueAliases": {
+    "size": {
+      "tiny": "2xs",
+      "extra-small": "xs",
+      "small": "sm",
+      "medium": "md",
+      "large": "lg",
+      "extra-large": "xl",
+      "huge": "xl",
+      "2xl": "xl",
+      "16": "2xs",
+      "24": "xs",
+      "32": "sm",
+      "40": "md",
+      "48": "lg",
+      "56": "xl",
+      "64": "xl"
+    },
+    "kind": {
+      "user": "person",
+      "circle": "person",
+      "round": "person",
+      "company": "organisation",
+      "organization": "organisation",
+      "employer": "organisation",
+      "square": "organisation"
+    }
+  }
+}

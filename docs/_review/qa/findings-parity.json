@@ -1,0 +1,2184 @@
+[
+  {
+    "id": "parity-error-summary-default-titleline-1440",
+    "rule": "parity",
+    "severity": "error",
+    "page": "/components/error-summary/fixtures",
+    "example": "default",
+    "viewport": 1440,
+    "theme": "light",
+    "selector": "[data-rssb=error-summary]",
+    "message": "Error summary default title line height is 32px, above the reference range 20px by 2 type steps (AlignUI 20, Untitled 20).",
+    "measured": 32,
+    "expected": {
+      "min": 20,
+      "max": 20,
+      "alignui": "20",
+      "untitled": "20",
+      "tolerance": "line",
+      "refs": [
+        "AlignUI 20 (large alert; alignui/ui-alert/catalogue/08-large#2)",
+        "Untitled 20 (floating error alert; untitledui/components-alerts/catalogue/05-floating-error#3)"
+      ]
+    },
+    "crop": "docs/_review/qa/crops/parity-error-summary-default-titleline-1440.png",
+    "measure": "titleLine",
+    "component": "Error summary",
+    "size": "default"
+  },
+  {
+    "id": "parity-error-summary-default-titlesize-1440",
+    "rule": "parity",
+    "severity": "error",
+    "page": "/components/error-summary/fixtures",
+    "example": "default",
+    "viewport": 1440,
+    "theme": "light",
+    "selector": "[data-rssb=error-summary]",
+    "message": "Error summary default title font size is 24px, above the reference range 14px by 3 type steps (AlignUI 14, Untitled 14).",
+    "measured": 24,
+    "expected": {
+      "min": 14,
+      "max": 14,
+      "alignui": "14",
+      "untitled": "14",
+      "tolerance": "font",
+      "refs": [
+        "AlignUI 14 (large alert; alignui/ui-alert/catalogue/08-large#2)",
+        "Untitled 14 (floating error alert; untitledui/components-alerts/catalogue/05-floating-error#3)"
+      ]
+    },
+    "crop": "docs/_review/qa/crops/parity-error-summary-default-titlesize-1440.png",
+    "measure": "titleSize",
+    "component": "Error summary",
+    "size": "default"
+  },
+  {
+    "id": "parity-empty-state-sm-gapbodyactions-1440",
+    "rule": "parity",
+    "severity": "error",
+    "page": "/components/empty-state/fixtures",
+    "example": "fx-empty-sm-center",
+    "viewport": 1440,
+    "theme": "light",
+    "selector": "[data-rssb=empty-state]",
+    "message": "Empty state sm gap text → actions is 24px, below the reference range 32px by 8px (AlignUI —, Untitled 32).",
+    "measured": 24,
+    "expected": {
+      "min": 32,
+      "max": 32,
+      "alignui": "—",
+      "untitled": "32",
+      "tolerance": "size",
+      "refs": [
+        "Untitled 32 (featured icon (one size); untitledui/components-empty-states/catalogue/02-featured-icon#1)"
+      ]
+    },
+    "crop": "docs/_review/qa/crops/parity-empty-state-sm-gapbodyactions-1440.png",
+    "measure": "gapBodyActions",
+    "component": "Empty state",
+    "size": "sm"
+  },
+  {
+    "id": "parity-error-summary-default-padx-1440",
+    "rule": "parity",
+    "severity": "error",
+    "page": "/components/error-summary/fixtures",
+    "example": "default",
+    "viewport": 1440,
+    "theme": "light",
+    "selector": "[data-rssb=error-summary]",
+    "message": "Error summary default padding x (content start − edge) is 25px, above the reference range 14–17px by 8px (AlignUI 14, Untitled 17).",
+    "measured": 25,
+    "expected": {
+      "min": 14,
+      "max": 17,
+      "alignui": "14",
+      "untitled": "17",
+      "tolerance": "size",
+      "refs": [
+        "AlignUI 14 (large alert; alignui/ui-alert/catalogue/08-large#2)",
+        "Untitled 17 (floating error alert; untitledui/components-alerts/catalogue/05-floating-error#3)"
+      ]
+    },
+    "crop": "docs/_review/qa/crops/parity-error-summary-default-padx-1440.png",
+    "measure": "padX",
+    "component": "Error summary",
+    "size": "default"
+  },
+  {
+    "id": "parity-error-summary-default-pady-1440",
+    "rule": "parity",
+    "severity": "error",
+    "page": "/components/error-summary/fixtures",
+    "example": "default",
+    "viewport": 1440,
+    "theme": "light",
+    "selector": "[data-rssb=error-summary]",
+    "message": "Error summary default padding y (content top − edge) is 25px, above the reference range 14–17px by 8px (AlignUI 14, Untitled 17).",
+    "measured": 25,
+    "expected": {
+      "min": 14,
+      "max": 17,
+      "alignui": "14",
+      "untitled": "17",
+      "tolerance": "size",
+      "refs": [
+        "AlignUI 14 (large alert; alignui/ui-alert/catalogue/08-large#2)",
+        "Untitled 17 (floating error alert; untitledui/components-alerts/catalogue/05-floating-error#3)"
+      ]
+    },
+    "crop": "docs/_review/qa/crops/parity-error-summary-default-pady-1440.png",
+    "measure": "padY",
+    "component": "Error summary",
+    "size": "default"
+  },
+  {
+    "id": "parity-button-sm-iconsize-1440",
+    "rule": "parity",
+    "severity": "error",
+    "page": "/components/button/fixtures",
+    "example": "primary-sm-default",
+    "viewport": 1440,
+    "theme": "light",
+    "selector": "[data-rssb=button]",
+    "message": "Button sm icon size is 16px, below the reference range 20px by 4px (AlignUI —, Untitled 20).",
+    "measured": 16,
+    "expected": {
+      "min": 20,
+      "max": 20,
+      "alignui": "—",
+      "untitled": "20",
+      "tolerance": "size",
+      "refs": [
+        "Untitled 20 (sm 36 with leading icon; untitledui/components-buttons/catalogue/07-icon-leading-buttons-example#5)"
+      ]
+    },
+    "crop": "docs/_review/qa/crops/parity-button-sm-iconsize-1440.png",
+    "measure": "iconSize",
+    "component": "Button",
+    "size": "sm"
+  },
+  {
+    "id": "parity-badge-md-radius-1440",
+    "rule": "parity",
+    "severity": "error",
+    "page": "/components/badge/fixtures",
+    "example": "neutral-md",
+    "viewport": 1440,
+    "theme": "light",
+    "selector": "[data-rssb=badge]",
+    "message": "Badge md radius is 4px, below the reference range 8–14px by 4px (AlignUI 10, Untitled 8–14).",
+    "measured": 4,
+    "expected": {
+      "min": 8,
+      "max": 14,
+      "alignui": "10",
+      "untitled": "8–14",
+      "tolerance": "size",
+      "refs": [
+        "AlignUI 10 (medium 20 (AlignUI's largest); alignui/ui-badge/catalogue/07-size#3)",
+        "Untitled 14 (lg 28; untitledui/components-badges/catalogue/02-pill-color#5)",
+        "Untitled 8 (lg rounded (non-pill) badge; untitledui/components-badges/catalogue/03-color#5)"
+      ]
+    },
+    "crop": "docs/_review/qa/crops/parity-badge-md-radius-1440.png",
+    "measure": "radius",
+    "component": "Badge",
+    "size": "md"
+  },
+  {
+    "id": "parity-input-sm-iconsize-1440",
+    "rule": "parity",
+    "severity": "error",
+    "page": "/components/input/fixtures",
+    "example": "sm-default-plain",
+    "viewport": 1440,
+    "theme": "light",
+    "selector": "[data-rssb=field-box]",
+    "message": "Input sm icon size is 16px, below the reference range 20px by 4px (AlignUI 20, Untitled —).",
+    "measured": 16,
+    "expected": {
+      "min": 20,
+      "max": 20,
+      "alignui": "20",
+      "untitled": "—",
+      "tolerance": "size",
+      "refs": [
+        "AlignUI 20 (small 36 + xsmall 32; alignui/ui-input/catalogue/03-size#6)",
+        "AlignUI 20 (small 36 + xsmall 32; alignui/ui-input/catalogue/03-size#10)"
+      ]
+    },
+    "crop": "docs/_review/qa/crops/parity-input-sm-iconsize-1440.png",
+    "measure": "iconSize",
+    "component": "Input",
+    "size": "sm"
+  },
+  {
+    "id": "parity-search-field-sm-iconsize-1440",
+    "rule": "parity",
+    "severity": "error",
+    "page": "/components/search-field/fixtures",
+    "example": "sm-empty-plain",
+    "viewport": 1440,
+    "theme": "light",
+    "selector": "[data-rssb=field-box]",
+    "message": "Search field sm icon size is 16px, below the reference range 20px by 4px (AlignUI 20, Untitled —).",
+    "measured": 16,
+    "expected": {
+      "min": 20,
+      "max": 20,
+      "alignui": "20",
+      "untitled": "—",
+      "tolerance": "size",
+      "refs": [
+        "AlignUI 20 (icon input small 36 + xsmall 32 (AlignUI's search field); alignui/ui-input/catalogue/03-size#6)",
+        "AlignUI 20 (icon input small 36 + xsmall 32 (AlignUI's search field); alignui/ui-input/catalogue/03-size#10)"
+      ]
+    },
+    "crop": "docs/_review/qa/crops/parity-search-field-sm-iconsize-1440.png",
+    "measure": "iconSize",
+    "component": "Search field",
+    "size": "sm"
+  },
+  {
+    "id": "parity-card-md-padx-1440",
+    "rule": "parity",
+    "severity": "error",
+    "page": "/components/card/fixtures",
+    "example": "outline-md",
+    "viewport": 1440,
+    "theme": "light",
+    "selector": "[data-rssb=card]",
+    "message": "Card md padding x (content start − edge) is 16px, below the reference range 20px by 4px (AlignUI —, Untitled 20).",
+    "measured": 16,
+    "expected": {
+      "min": 20,
+      "max": 20,
+      "alignui": "—",
+      "untitled": "20",
+      "tolerance": "size",
+      "refs": [
+        "Untitled 20 (metric card (Untitled has no Card component; this is its bordered card container); untitledui/components-metrics/catalogue/02-simple#2)"
+      ]
+    },
+    "crop": "docs/_review/qa/crops/parity-card-md-padx-1440.png",
+    "measure": "padX",
+    "component": "Card",
+    "size": "md"
+  },
+  {
+    "id": "parity-card-md-pady-1440",
+    "rule": "parity",
+    "severity": "error",
+    "page": "/components/card/fixtures",
+    "example": "outline-md",
+    "viewport": 1440,
+    "theme": "light",
+    "selector": "[data-rssb=card]",
+    "message": "Card md padding y (content top − edge) is 16px, below the reference range 20px by 4px (AlignUI —, Untitled 20).",
+    "measured": 16,
+    "expected": {
+      "min": 20,
+      "max": 20,
+      "alignui": "—",
+      "untitled": "20",
+      "tolerance": "size",
+      "refs": [
+        "Untitled 20 (metric card (Untitled has no Card component; this is its bordered card container); untitledui/components-metrics/catalogue/02-simple#2)"
+      ]
+    },
+    "crop": "docs/_review/qa/crops/parity-card-md-pady-1440.png",
+    "measure": "padY",
+    "component": "Card",
+    "size": "md"
+  },
+  {
+    "id": "parity-empty-state-sm-gapmediatitle-1440",
+    "rule": "parity",
+    "severity": "error",
+    "page": "/components/empty-state/fixtures",
+    "example": "fx-empty-sm-center",
+    "viewport": 1440,
+    "theme": "light",
+    "selector": "[data-rssb=empty-state]",
+    "message": "Empty state sm gap media → title is 16px, below the reference range 20px by 4px (AlignUI —, Untitled 20).",
+    "measured": 16,
+    "expected": {
+      "min": 20,
+      "max": 20,
+      "alignui": "—",
+      "untitled": "20",
+      "tolerance": "size",
+      "refs": [
+        "Untitled 20 (featured icon (one size); untitledui/components-empty-states/catalogue/02-featured-icon#1)"
+      ]
+    },
+    "crop": "docs/_review/qa/crops/parity-empty-state-sm-gapmediatitle-1440.png",
+    "measure": "gapMediaTitle",
+    "component": "Empty state",
+    "size": "sm"
+  },
+  {
+    "id": "parity-empty-state-sm-gaptitlebody-1440",
+    "rule": "parity",
+    "severity": "error",
+    "page": "/components/empty-state/fixtures",
+    "example": "fx-empty-sm-center",
+    "viewport": 1440,
+    "theme": "light",
+    "selector": "[data-rssb=empty-state]",
+    "message": "Empty state sm gap title → description is 4px, below the reference range 8px by 4px (AlignUI —, Untitled 8).",
+    "measured": 4,
+    "expected": {
+      "min": 8,
+      "max": 8,
+      "alignui": "—",
+      "untitled": "8",
+      "tolerance": "size",
+      "refs": [
+        "Untitled 8 (featured icon (one size); untitledui/components-empty-states/catalogue/02-featured-icon#1)"
+      ]
+    },
+    "crop": "docs/_review/qa/crops/parity-empty-state-sm-gaptitlebody-1440.png",
+    "measure": "gapTitleBody",
+    "component": "Empty state",
+    "size": "sm"
+  },
+  {
+    "id": "parity-empty-state-md-gapmediatitle-1440",
+    "rule": "parity",
+    "severity": "error",
+    "page": "/components/empty-state/fixtures",
+    "example": "fx-empty-md-center",
+    "viewport": 1440,
+    "theme": "light",
+    "selector": "[data-rssb=empty-state]",
+    "message": "Empty state md gap media → title is 16px, below the reference range 20px by 4px (AlignUI —, Untitled 20).",
+    "measured": 16,
+    "expected": {
+      "min": 20,
+      "max": 20,
+      "alignui": "—",
+      "untitled": "20",
+      "tolerance": "size",
+      "refs": [
+        "Untitled 20 (featured icon (one size); untitledui/components-empty-states/catalogue/02-featured-icon#1)"
+      ]
+    },
+    "crop": "docs/_review/qa/crops/parity-empty-state-md-gapmediatitle-1440.png",
+    "measure": "gapMediaTitle",
+    "component": "Empty state",
+    "size": "md"
+  },
+  {
+    "id": "parity-error-summary-default-iconsize-1440",
+    "rule": "parity",
+    "severity": "error",
+    "page": "/components/error-summary/fixtures",
+    "example": "default",
+    "viewport": 1440,
+    "theme": "light",
+    "selector": "[data-rssb=error-summary]",
+    "message": "Error summary default icon size is 24px, above the reference range 20px by 4px (AlignUI 20, Untitled —).",
+    "measured": 24,
+    "expected": {
+      "min": 20,
+      "max": 20,
+      "alignui": "20",
+      "untitled": "—",
+      "tolerance": "size",
+      "refs": [
+        "AlignUI 20 (large alert; alignui/ui-alert/catalogue/08-large#2)"
+      ]
+    },
+    "crop": "docs/_review/qa/crops/parity-error-summary-default-iconsize-1440.png",
+    "measure": "iconSize",
+    "component": "Error summary",
+    "size": "default"
+  },
+  {
+    "id": "parity-user-chip-default-padx-1440",
+    "rule": "parity",
+    "severity": "error",
+    "page": "/components/user-chip/fixtures",
+    "example": "default",
+    "viewport": 1440,
+    "theme": "light",
+    "selector": "[data-rssb=user-chip]",
+    "message": "User chip default padding x (content start − edge) is 4px, below the reference range 7–9px by 3px (AlignUI —, Untitled 7–9).",
+    "measured": 4,
+    "expected": {
+      "min": 7,
+      "max": 9,
+      "alignui": "—",
+      "untitled": "7–9",
+      "tolerance": "size",
+      "refs": [
+        "Untitled 9 (account card md; untitledui/components-dropdowns/catalogue/14-account-card-md#1)",
+        "Untitled 7 (account card sm; untitledui/components-dropdowns/catalogue/13-account-card-sm#1)"
+      ]
+    },
+    "crop": "docs/_review/qa/crops/parity-user-chip-default-padx-1440.png",
+    "measure": "padX",
+    "component": "User chip",
+    "size": "default"
+  },
+  {
+    "id": "parity-button-sm-labelweight-1440",
+    "rule": "parity",
+    "severity": "warn",
+    "page": "/components/button/fixtures",
+    "example": "primary-sm-default",
+    "viewport": 1440,
+    "theme": "light",
+    "selector": "[data-rssb=button]",
+    "message": "Button sm label weight is 700, above the reference range 500–600 by 100 weight (AlignUI 500, Untitled 600).",
+    "measured": 700,
+    "expected": {
+      "min": 500,
+      "max": 600,
+      "alignui": "500",
+      "untitled": "600",
+      "tolerance": "weight",
+      "refs": [
+        "AlignUI 500 (Small 36; alignui/ui-button/catalogue/05-size#5)",
+        "AlignUI 500 (Xsmall 32; alignui/ui-button/catalogue/05-size#6)",
+        "Untitled 600 (sm 36; untitledui/components-buttons/catalogue/02-primary-buttons#4)"
+      ]
+    },
+    "crop": "docs/_review/qa/crops/parity-button-sm-labelweight-1440.png",
+    "measure": "labelWeight",
+    "component": "Button",
+    "size": "sm"
+  },
+  {
+    "id": "parity-button-md-labelweight-1440",
+    "rule": "parity",
+    "severity": "warn",
+    "page": "/components/button/fixtures",
+    "example": "primary-md-default",
+    "viewport": 1440,
+    "theme": "light",
+    "selector": "[data-rssb=button]",
+    "message": "Button md label weight is 700, above the reference range 500–600 by 100 weight (AlignUI 500, Untitled 600).",
+    "measured": 700,
+    "expected": {
+      "min": 500,
+      "max": 600,
+      "alignui": "500",
+      "untitled": "600",
+      "tolerance": "weight",
+      "refs": [
+        "AlignUI 500 (Medium 40; alignui/ui-button/catalogue/05-size#4)",
+        "Untitled 600 (md 40; untitledui/components-buttons/catalogue/02-primary-buttons#6)"
+      ]
+    },
+    "crop": "docs/_review/qa/crops/parity-button-md-labelweight-1440.png",
+    "measure": "labelWeight",
+    "component": "Button",
+    "size": "md"
+  },
+  {
+    "id": "parity-button-lg-labelweight-1440",
+    "rule": "parity",
+    "severity": "warn",
+    "page": "/components/button/fixtures",
+    "example": "primary-lg-default",
+    "viewport": 1440,
+    "theme": "light",
+    "selector": "[data-rssb=button]",
+    "message": "Button lg label weight is 700, above the reference range 500–600 by 100 weight (AlignUI 500, Untitled 600).",
+    "measured": 700,
+    "expected": {
+      "min": 500,
+      "max": 600,
+      "alignui": "500",
+      "untitled": "600",
+      "tolerance": "weight",
+      "refs": [
+        "AlignUI 500 (Medium 40 (AlignUI's largest); alignui/ui-button/catalogue/05-size#4)",
+        "Untitled 600 (lg 44 + xl 48; untitledui/components-buttons/catalogue/02-primary-buttons#8)",
+        "Untitled 600 (lg 44 + xl 48; untitledui/components-buttons/catalogue/02-primary-buttons#10)"
+      ]
+    },
+    "crop": "docs/_review/qa/crops/parity-button-lg-labelweight-1440.png",
+    "measure": "labelWeight",
+    "component": "Button",
+    "size": "lg"
+  },
+  {
+    "id": "parity-avatar-xs-labelweight-1440",
+    "rule": "parity",
+    "severity": "warn",
+    "page": "/components/avatar/fixtures",
+    "example": "person-initials-xs",
+    "viewport": 1440,
+    "theme": "light",
+    "selector": "[data-rssb=avatar]",
+    "message": "Avatar xs label weight is 700, above the reference range 600 by 100 weight (AlignUI —, Untitled 600).",
+    "measured": 700,
+    "expected": {
+      "min": 600,
+      "max": 600,
+      "alignui": "—",
+      "untitled": "600",
+      "tolerance": "weight",
+      "refs": [
+        "Untitled 600 (xs 24; untitledui/components-avatars/catalogue/08-initials-example#3)"
+      ]
+    },
+    "crop": "docs/_review/qa/crops/parity-avatar-xs-labelweight-1440.png",
+    "measure": "labelWeight",
+    "component": "Avatar",
+    "size": "xs"
+  },
+  {
+    "id": "parity-avatar-sm-labelweight-1440",
+    "rule": "parity",
+    "severity": "warn",
+    "page": "/components/avatar/fixtures",
+    "example": "person-initials-sm",
+    "viewport": 1440,
+    "theme": "light",
+    "selector": "[data-rssb=avatar]",
+    "message": "Avatar sm label weight is 700, above the reference range 600 by 100 weight (AlignUI —, Untitled 600).",
+    "measured": 700,
+    "expected": {
+      "min": 600,
+      "max": 600,
+      "alignui": "—",
+      "untitled": "600",
+      "tolerance": "weight",
+      "refs": [
+        "Untitled 600 (sm 32; untitledui/components-avatars/catalogue/08-initials-example#6)"
+      ]
+    },
+    "crop": "docs/_review/qa/crops/parity-avatar-sm-labelweight-1440.png",
+    "measure": "labelWeight",
+    "component": "Avatar",
+    "size": "sm"
+  },
+  {
+    "id": "parity-avatar-md-labelweight-1440",
+    "rule": "parity",
+    "severity": "warn",
+    "page": "/components/avatar/fixtures",
+    "example": "person-initials-md",
+    "viewport": 1440,
+    "theme": "light",
+    "selector": "[data-rssb=avatar]",
+    "message": "Avatar md label weight is 700, above the reference range 600 by 100 weight (AlignUI —, Untitled 600).",
+    "measured": 700,
+    "expected": {
+      "min": 600,
+      "max": 600,
+      "alignui": "—",
+      "untitled": "600",
+      "tolerance": "weight",
+      "refs": [
+        "Untitled 600 (md 40; untitledui/components-avatars/catalogue/08-initials-example#9)"
+      ]
+    },
+    "crop": "docs/_review/qa/crops/parity-avatar-md-labelweight-1440.png",
+    "measure": "labelWeight",
+    "component": "Avatar",
+    "size": "md"
+  },
+  {
+    "id": "parity-avatar-lg-labelweight-1440",
+    "rule": "parity",
+    "severity": "warn",
+    "page": "/components/avatar/fixtures",
+    "example": "person-initials-lg",
+    "viewport": 1440,
+    "theme": "light",
+    "selector": "[data-rssb=avatar]",
+    "message": "Avatar lg label weight is 700, above the reference range 600 by 100 weight (AlignUI —, Untitled 600).",
+    "measured": 700,
+    "expected": {
+      "min": 600,
+      "max": 600,
+      "alignui": "—",
+      "untitled": "600",
+      "tolerance": "weight",
+      "refs": [
+        "Untitled 600 (lg 48; untitledui/components-avatars/catalogue/08-initials-example#12)"
+      ]
+    },
+    "crop": "docs/_review/qa/crops/parity-avatar-lg-labelweight-1440.png",
+    "measure": "labelWeight",
+    "component": "Avatar",
+    "size": "lg"
+  },
+  {
+    "id": "parity-avatar-xl-labelweight-1440",
+    "rule": "parity",
+    "severity": "warn",
+    "page": "/components/avatar/fixtures",
+    "example": "person-initials-xl",
+    "viewport": 1440,
+    "theme": "light",
+    "selector": "[data-rssb=avatar]",
+    "message": "Avatar xl label weight is 700, above the reference range 600 by 100 weight (AlignUI —, Untitled 600).",
+    "measured": 700,
+    "expected": {
+      "min": 600,
+      "max": 600,
+      "alignui": "—",
+      "untitled": "600",
+      "tolerance": "weight",
+      "refs": [
+        "Untitled 600 (2xl 64; untitledui/components-avatars/catalogue/08-initials-example#18)"
+      ]
+    },
+    "crop": "docs/_review/qa/crops/parity-avatar-xl-labelweight-1440.png",
+    "measure": "labelWeight",
+    "component": "Avatar",
+    "size": "xl"
+  },
+  {
+    "id": "parity-user-chip-default-labelweight-1440",
+    "rule": "parity",
+    "severity": "warn",
+    "page": "/components/user-chip/fixtures",
+    "example": "default",
+    "viewport": 1440,
+    "theme": "light",
+    "selector": "[data-rssb=user-chip]",
+    "message": "User chip default label weight is 700, above the reference range 500–600 by 100 weight (AlignUI 500, Untitled 600).",
+    "measured": 700,
+    "expected": {
+      "min": 500,
+      "max": 600,
+      "alignui": "500",
+      "untitled": "600",
+      "tolerance": "weight",
+      "refs": [
+        "Untitled 600 (account card md; untitledui/components-dropdowns/catalogue/14-account-card-md#1)",
+        "Untitled 600 (account card sm; untitledui/components-dropdowns/catalogue/13-account-card-sm#1)",
+        "AlignUI 500 (account header row in the open menu (no chip component in AlignUI); alignui/ui-dropdown/catalogue/01-overview#2)"
+      ]
+    },
+    "crop": "docs/_review/qa/crops/parity-user-chip-default-labelweight-1440.png",
+    "measure": "labelWeight",
+    "component": "User chip",
+    "size": "default"
+  },
+  {
+    "id": "parity-card-md-titleweight-1440",
+    "rule": "parity",
+    "severity": "warn",
+    "page": "/components/card/fixtures",
+    "example": "outline-md",
+    "viewport": 1440,
+    "theme": "light",
+    "selector": "[data-rssb=card]",
+    "message": "Card md title weight is 700, above the reference range 600 by 100 weight (AlignUI —, Untitled 600).",
+    "measured": 700,
+    "expected": {
+      "min": 600,
+      "max": 600,
+      "alignui": "—",
+      "untitled": "600",
+      "tolerance": "weight",
+      "refs": [
+        "Untitled 600 (card header title + description; untitledui/components-card-headers/catalogue/02-card-header-with-badge#0)"
+      ]
+    },
+    "crop": "docs/_review/qa/crops/parity-card-md-titleweight-1440.png",
+    "measure": "titleWeight",
+    "component": "Card",
+    "size": "md"
+  },
+  {
+    "id": "parity-empty-state-sm-titleweight-1440",
+    "rule": "parity",
+    "severity": "warn",
+    "page": "/components/empty-state/fixtures",
+    "example": "fx-empty-sm-center",
+    "viewport": 1440,
+    "theme": "light",
+    "selector": "[data-rssb=empty-state]",
+    "message": "Empty state sm title weight is 700, above the reference range 600 by 100 weight (AlignUI —, Untitled 600).",
+    "measured": 700,
+    "expected": {
+      "min": 600,
+      "max": 600,
+      "alignui": "—",
+      "untitled": "600",
+      "tolerance": "weight",
+      "refs": [
+        "Untitled 600 (featured icon (one size); untitledui/components-empty-states/catalogue/02-featured-icon#1)"
+      ]
+    },
+    "crop": "docs/_review/qa/crops/parity-empty-state-sm-titleweight-1440.png",
+    "measure": "titleWeight",
+    "component": "Empty state",
+    "size": "sm"
+  },
+  {
+    "id": "parity-empty-state-md-titleweight-1440",
+    "rule": "parity",
+    "severity": "warn",
+    "page": "/components/empty-state/fixtures",
+    "example": "fx-empty-md-center",
+    "viewport": 1440,
+    "theme": "light",
+    "selector": "[data-rssb=empty-state]",
+    "message": "Empty state md title weight is 700, above the reference range 600 by 100 weight (AlignUI —, Untitled 600).",
+    "measured": 700,
+    "expected": {
+      "min": 600,
+      "max": 600,
+      "alignui": "—",
+      "untitled": "600",
+      "tolerance": "weight",
+      "refs": [
+        "Untitled 600 (featured icon (one size); untitledui/components-empty-states/catalogue/02-featured-icon#1)",
+        "Untitled 600 (illustration; untitledui/components-empty-states/catalogue/03-illustration#1)"
+      ]
+    },
+    "crop": "docs/_review/qa/crops/parity-empty-state-md-titleweight-1440.png",
+    "measure": "titleWeight",
+    "component": "Empty state",
+    "size": "md"
+  },
+  {
+    "id": "parity-error-summary-default-titleweight-1440",
+    "rule": "parity",
+    "severity": "warn",
+    "page": "/components/error-summary/fixtures",
+    "example": "default",
+    "viewport": 1440,
+    "theme": "light",
+    "selector": "[data-rssb=error-summary]",
+    "message": "Error summary default title weight is 700, above the reference range 500–600 by 100 weight (AlignUI 500, Untitled 600).",
+    "measured": 700,
+    "expected": {
+      "min": 500,
+      "max": 600,
+      "alignui": "500",
+      "untitled": "600",
+      "tolerance": "weight",
+      "refs": [
+        "AlignUI 500 (large alert; alignui/ui-alert/catalogue/08-large#2)",
+        "Untitled 600 (floating error alert; untitledui/components-alerts/catalogue/05-floating-error#3)"
+      ]
+    },
+    "crop": "docs/_review/qa/crops/parity-error-summary-default-titleweight-1440.png",
+    "measure": "titleWeight",
+    "component": "Error summary",
+    "size": "default"
+  },
+  {
+    "id": "parity-otp-input-md-digitsize-1440",
+    "rule": "parity",
+    "severity": "warn",
+    "page": "/components/otp-input/fixtures",
+    "example": "md-empty",
+    "viewport": 1440,
+    "theme": "light",
+    "selector": "[data-rssb=otp-input]",
+    "message": "OTP input md digit font size is 18px, below the reference range 24–48px by 1 type step (AlignUI 24, Untitled 48).",
+    "measured": 18,
+    "expected": {
+      "min": 24,
+      "max": 48,
+      "alignui": "24",
+      "untitled": "48",
+      "tolerance": "font",
+      "refs": [
+        "AlignUI 24 (64 cells; alignui/ui-digit-input/catalogue/01-overview#2)",
+        "AlignUI 24 (square cells; alignui/ui-digit-input/catalogue/04-square-inputs#2)",
+        "Untitled 48 (sm 64; untitledui/components-verification-code-inputs/catalogue/06-sizes#4)"
+      ]
+    },
+    "crop": "docs/_review/qa/crops/parity-otp-input-md-digitsize-1440.png",
+    "measure": "digitSize",
+    "component": "OTP input",
+    "size": "md"
+  },
+  {
+    "id": "parity-checkbox-md-hintline-1440",
+    "rule": "parity",
+    "severity": "warn",
+    "page": "/components/checkbox/fixtures",
+    "example": "md-unchecked",
+    "viewport": 1440,
+    "theme": "light",
+    "selector": "[data-part=row]",
+    "message": "Checkbox md hint/description line height is 20px, below the reference range 24px by 1 type step (AlignUI —, Untitled 24).",
+    "measured": 20,
+    "expected": {
+      "min": 24,
+      "max": 24,
+      "alignui": "—",
+      "untitled": "24",
+      "tolerance": "line",
+      "refs": [
+        "Untitled 24 (md (20); untitledui/components-checkboxes/catalogue/06-sizes#11)"
+      ]
+    },
+    "crop": "docs/_review/qa/crops/parity-checkbox-md-hintline-1440.png",
+    "measure": "hintLine",
+    "component": "Checkbox",
+    "size": "md"
+  },
+  {
+    "id": "parity-radio-md-hintline-1440",
+    "rule": "parity",
+    "severity": "warn",
+    "page": "/components/radio/fixtures",
+    "example": "md-default",
+    "viewport": 1440,
+    "theme": "light",
+    "selector": "[data-rssb=radio] label",
+    "message": "Radio md hint/description line height is 20px, below the reference range 24px by 1 type step (AlignUI —, Untitled 24).",
+    "measured": 20,
+    "expected": {
+      "min": 24,
+      "max": 24,
+      "alignui": "—",
+      "untitled": "24",
+      "tolerance": "line",
+      "refs": [
+        "Untitled 24 (md (20); untitledui/components-radio-buttons/catalogue/06-sizes#28)"
+      ]
+    },
+    "crop": "docs/_review/qa/crops/parity-radio-md-hintline-1440.png",
+    "measure": "hintLine",
+    "component": "Radio",
+    "size": "md"
+  },
+  {
+    "id": "parity-switch-md-hintline-1440",
+    "rule": "parity",
+    "severity": "warn",
+    "page": "/components/switch/fixtures",
+    "example": "md-off",
+    "viewport": 1440,
+    "theme": "light",
+    "selector": "[data-part=track]",
+    "message": "Switch md hint/description line height is 20px, below the reference range 24px by 1 type step (AlignUI —, Untitled 24).",
+    "measured": 20,
+    "expected": {
+      "min": 24,
+      "max": 24,
+      "alignui": "—",
+      "untitled": "24",
+      "tolerance": "line",
+      "refs": [
+        "Untitled 24 (md 44x24; untitledui/components-toggles/catalogue/06-sizes#13)"
+      ]
+    },
+    "crop": "docs/_review/qa/crops/parity-switch-md-hintline-1440.png",
+    "measure": "hintLine",
+    "component": "Switch",
+    "size": "md"
+  },
+  {
+    "id": "parity-empty-state-sm-titleline-1440",
+    "rule": "parity",
+    "severity": "warn",
+    "page": "/components/empty-state/fixtures",
+    "example": "fx-empty-sm-center",
+    "viewport": 1440,
+    "theme": "light",
+    "selector": "[data-rssb=empty-state]",
+    "message": "Empty state sm title line height is 24px, below the reference range 28px by 1 type step (AlignUI —, Untitled 28).",
+    "measured": 24,
+    "expected": {
+      "min": 28,
+      "max": 28,
+      "alignui": "—",
+      "untitled": "28",
+      "tolerance": "line",
+      "refs": [
+        "Untitled 28 (featured icon (one size); untitledui/components-empty-states/catalogue/02-featured-icon#1)"
+      ]
+    },
+    "crop": "docs/_review/qa/crops/parity-empty-state-sm-titleline-1440.png",
+    "measure": "titleLine",
+    "component": "Empty state",
+    "size": "sm"
+  },
+  {
+    "id": "parity-empty-state-md-hintline-1440",
+    "rule": "parity",
+    "severity": "warn",
+    "page": "/components/empty-state/fixtures",
+    "example": "fx-empty-md-center",
+    "viewport": 1440,
+    "theme": "light",
+    "selector": "[data-rssb=empty-state]",
+    "message": "Empty state md hint/description line height is 24px, above the reference range 20px by 1 type step (AlignUI —, Untitled 20).",
+    "measured": 24,
+    "expected": {
+      "min": 20,
+      "max": 20,
+      "alignui": "—",
+      "untitled": "20",
+      "tolerance": "line",
+      "refs": [
+        "Untitled 20 (featured icon (one size); untitledui/components-empty-states/catalogue/02-featured-icon#1)",
+        "Untitled 20 (illustration; untitledui/components-empty-states/catalogue/03-illustration#1)"
+      ]
+    },
+    "crop": "docs/_review/qa/crops/parity-empty-state-md-hintline-1440.png",
+    "measure": "hintLine",
+    "component": "Empty state",
+    "size": "md"
+  },
+  {
+    "id": "parity-spinner-20-labelline-1440",
+    "rule": "parity",
+    "severity": "warn",
+    "page": "/components/spinner/fixtures",
+    "example": "brand-20",
+    "viewport": 1440,
+    "theme": "light",
+    "selector": "[data-rssb=spinner]",
+    "message": "Spinner 20 label line height is 24px, above the reference range 20px by 1 type step (AlignUI —, Untitled 20).",
+    "measured": 24,
+    "expected": {
+      "min": 20,
+      "max": 20,
+      "alignui": "—",
+      "untitled": "20",
+      "tolerance": "line",
+      "refs": [
+        "Untitled 20 (spinner in sm/md buttons; untitledui/components-buttons/catalogue/10-loading-buttons-example#5)",
+        "Untitled 20 (spinner in sm/md buttons; untitledui/components-buttons/catalogue/10-loading-buttons-example#8)",
+        "Untitled 20 (spinner in sm/md buttons; untitledui/components-buttons/catalogue/10-loading-buttons-example#20)",
+        "Untitled 20 (spinner in sm/md buttons; untitledui/components-buttons/catalogue/10-loading-buttons-example#23)",
+        "Untitled 20 (spinner in sm/md buttons; untitledui/components-buttons/catalogue/10-loading-buttons-example#35)",
+        "Untitled 20 (spinner in sm/md buttons; untitledui/components-buttons/catalogue/10-loading-buttons-example#38)",
+        "Untitled 20 (loading indicator label; untitledui/components-loading-indicators/catalogue/03-line-simple-with-label#3)"
+      ]
+    },
+    "crop": "docs/_review/qa/crops/parity-spinner-20-labelline-1440.png",
+    "measure": "labelLine",
+    "component": "Spinner",
+    "size": "20"
+  },
+  {
+    "id": "parity-spinner-24-labelline-1440",
+    "rule": "parity",
+    "severity": "warn",
+    "page": "/components/spinner/fixtures",
+    "example": "brand-24",
+    "viewport": 1440,
+    "theme": "light",
+    "selector": "[data-rssb=spinner]",
+    "message": "Spinner 24 label line height is 24px, above the reference range 20px by 1 type step (AlignUI —, Untitled 20).",
+    "measured": 24,
+    "expected": {
+      "min": 20,
+      "max": 20,
+      "alignui": "—",
+      "untitled": "20",
+      "tolerance": "line",
+      "refs": [
+        "Untitled 20 (standalone loader sm; untitledui/components-loading-indicators/catalogue/08-sizes#2)"
+      ]
+    },
+    "crop": "docs/_review/qa/crops/parity-spinner-24-labelline-1440.png",
+    "measure": "labelLine",
+    "component": "Spinner",
+    "size": "24"
+  },
+  {
+    "id": "parity-error-summary-default-hintline-1440",
+    "rule": "parity",
+    "severity": "warn",
+    "page": "/components/error-summary/fixtures",
+    "example": "default",
+    "viewport": 1440,
+    "theme": "light",
+    "selector": "[data-rssb=error-summary]",
+    "message": "Error summary default hint/description line height is 24px, above the reference range 20px by 1 type step (AlignUI 20, Untitled 20).",
+    "measured": 24,
+    "expected": {
+      "min": 20,
+      "max": 20,
+      "alignui": "20",
+      "untitled": "20",
+      "tolerance": "line",
+      "refs": [
+        "AlignUI 20 (large alert; alignui/ui-alert/catalogue/08-large#2)",
+        "Untitled 20 (floating error alert; untitledui/components-alerts/catalogue/05-floating-error#3)"
+      ]
+    },
+    "crop": "docs/_review/qa/crops/parity-error-summary-default-hintline-1440.png",
+    "measure": "hintLine",
+    "component": "Error summary",
+    "size": "default"
+  },
+  {
+    "id": "parity-button-sm-padx-1440",
+    "rule": "parity",
+    "severity": "warn",
+    "page": "/components/button/fixtures",
+    "example": "primary-sm-default",
+    "viewport": 1440,
+    "theme": "light",
+    "selector": "[data-rssb=button]",
+    "message": "Button sm padding x (content start − edge) is 16px, above the reference range 10–14px by 2px (AlignUI 10–12, Untitled 14).",
+    "measured": 16,
+    "expected": {
+      "min": 10,
+      "max": 14,
+      "alignui": "10–12",
+      "untitled": "14",
+      "tolerance": "size",
+      "refs": [
+        "AlignUI 12 (Small 36; alignui/ui-button/catalogue/05-size#5)",
+        "AlignUI 10 (Xsmall 32; alignui/ui-button/catalogue/05-size#6)",
+        "Untitled 14 (sm 36; untitledui/components-buttons/catalogue/02-primary-buttons#4)"
+      ]
+    },
+    "crop": "docs/_review/qa/crops/parity-button-sm-padx-1440.png",
+    "measure": "padX",
+    "component": "Button",
+    "size": "sm"
+  },
+  {
+    "id": "parity-button-sm-gapiconlabel-1440",
+    "rule": "parity",
+    "severity": "warn",
+    "page": "/components/button/fixtures",
+    "example": "primary-sm-default",
+    "viewport": 1440,
+    "theme": "light",
+    "selector": "[data-rssb=button]",
+    "message": "Button sm gap icon → label is 8px, above the reference range 6px by 2px (AlignUI —, Untitled 6).",
+    "measured": 8,
+    "expected": {
+      "min": 6,
+      "max": 6,
+      "alignui": "—",
+      "untitled": "6",
+      "tolerance": "size",
+      "refs": [
+        "Untitled 6 (sm 36 with leading icon; untitledui/components-buttons/catalogue/07-icon-leading-buttons-example#5)"
+      ]
+    },
+    "crop": "docs/_review/qa/crops/parity-button-sm-gapiconlabel-1440.png",
+    "measure": "gapIconLabel",
+    "component": "Button",
+    "size": "sm"
+  },
+  {
+    "id": "parity-badge-sm-radius-1440",
+    "rule": "parity",
+    "severity": "warn",
+    "page": "/components/badge/fixtures",
+    "example": "neutral-sm",
+    "viewport": 1440,
+    "theme": "light",
+    "selector": "[data-rssb=badge]",
+    "message": "Badge sm radius is 4px, below the reference range 6–12px by 2px (AlignUI 10, Untitled 6–12).",
+    "measured": 4,
+    "expected": {
+      "min": 6,
+      "max": 12,
+      "alignui": "10",
+      "untitled": "6–12",
+      "tolerance": "size",
+      "refs": [
+        "AlignUI 10 (medium 20; alignui/ui-badge/catalogue/07-size#3)",
+        "Untitled 11 (sm 22 + md 24; untitledui/components-badges/catalogue/02-pill-color#3)",
+        "Untitled 12 (sm 22 + md 24; untitledui/components-badges/catalogue/02-pill-color#4)",
+        "Untitled 6 (sm/md rounded (non-pill) badge; untitledui/components-badges/catalogue/03-color#3)",
+        "Untitled 6 (sm/md rounded (non-pill) badge; untitledui/components-badges/catalogue/03-color#4)"
+      ]
+    },
+    "crop": "docs/_review/qa/crops/parity-badge-sm-radius-1440.png",
+    "measure": "radius",
+    "component": "Badge",
+    "size": "sm"
+  },
+  {
+    "id": "parity-checkbox-md-hintsize-1440",
+    "rule": "parity",
+    "severity": "warn",
+    "page": "/components/checkbox/fixtures",
+    "example": "md-unchecked",
+    "viewport": 1440,
+    "theme": "light",
+    "selector": "[data-part=row]",
+    "message": "Checkbox md hint/description font size is 14px, below the reference range 16px by 1 type step (AlignUI —, Untitled 16).",
+    "measured": 14,
+    "expected": {
+      "min": 16,
+      "max": 16,
+      "alignui": "—",
+      "untitled": "16",
+      "tolerance": "font",
+      "refs": [
+        "Untitled 16 (md (20); untitledui/components-checkboxes/catalogue/06-sizes#11)"
+      ]
+    },
+    "crop": "docs/_review/qa/crops/parity-checkbox-md-hintsize-1440.png",
+    "measure": "hintSize",
+    "component": "Checkbox",
+    "size": "md"
+  },
+  {
+    "id": "parity-radio-md-hintsize-1440",
+    "rule": "parity",
+    "severity": "warn",
+    "page": "/components/radio/fixtures",
+    "example": "md-default",
+    "viewport": 1440,
+    "theme": "light",
+    "selector": "[data-rssb=radio] label",
+    "message": "Radio md hint/description font size is 14px, below the reference range 16px by 1 type step (AlignUI —, Untitled 16).",
+    "measured": 14,
+    "expected": {
+      "min": 16,
+      "max": 16,
+      "alignui": "—",
+      "untitled": "16",
+      "tolerance": "font",
+      "refs": [
+        "Untitled 16 (md (20); untitledui/components-radio-buttons/catalogue/06-sizes#28)"
+      ]
+    },
+    "crop": "docs/_review/qa/crops/parity-radio-md-hintsize-1440.png",
+    "measure": "hintSize",
+    "component": "Radio",
+    "size": "md"
+  },
+  {
+    "id": "parity-switch-md-hintsize-1440",
+    "rule": "parity",
+    "severity": "warn",
+    "page": "/components/switch/fixtures",
+    "example": "md-off",
+    "viewport": 1440,
+    "theme": "light",
+    "selector": "[data-part=track]",
+    "message": "Switch md hint/description font size is 14px, below the reference range 16px by 1 type step (AlignUI —, Untitled 16).",
+    "measured": 14,
+    "expected": {
+      "min": 16,
+      "max": 16,
+      "alignui": "—",
+      "untitled": "16",
+      "tolerance": "font",
+      "refs": [
+        "Untitled 16 (md 44x24; untitledui/components-toggles/catalogue/06-sizes#13)"
+      ]
+    },
+    "crop": "docs/_review/qa/crops/parity-switch-md-hintsize-1440.png",
+    "measure": "hintSize",
+    "component": "Switch",
+    "size": "md"
+  },
+  {
+    "id": "parity-textarea-md-pady-1440",
+    "rule": "parity",
+    "severity": "warn",
+    "page": "/components/textarea/fixtures",
+    "example": "default-hint",
+    "viewport": 1440,
+    "theme": "light",
+    "selector": "[data-rssb=field-box]",
+    "message": "Textarea md padding y (content top − edge) is 8px, below the reference range 10–12px by 2px (AlignUI 10, Untitled 12).",
+    "measured": 8,
+    "expected": {
+      "min": 10,
+      "max": 12,
+      "alignui": "10",
+      "untitled": "12",
+      "tolerance": "size",
+      "refs": [
+        "AlignUI 10 (simple textarea; alignui/ui-textarea/catalogue/06-simple#2)",
+        "Untitled 12 (default; untitledui/components-textareas/catalogue/02-default#5)"
+      ]
+    },
+    "crop": "docs/_review/qa/crops/parity-textarea-md-pady-1440.png",
+    "measure": "padY",
+    "component": "Textarea",
+    "size": "md"
+  },
+  {
+    "id": "parity-otp-input-md-cellradius-1440",
+    "rule": "parity",
+    "severity": "warn",
+    "page": "/components/otp-input/fixtures",
+    "example": "md-empty",
+    "viewport": 1440,
+    "theme": "light",
+    "selector": "[data-rssb=otp-input]",
+    "message": "OTP input md cell radius is 8px, below the reference range 10–12px by 2px (AlignUI 10, Untitled 12).",
+    "measured": 8,
+    "expected": {
+      "min": 10,
+      "max": 12,
+      "alignui": "10",
+      "untitled": "12",
+      "tolerance": "size",
+      "refs": [
+        "AlignUI 10 (64 cells; alignui/ui-digit-input/catalogue/01-overview#2)",
+        "AlignUI 10 (square cells; alignui/ui-digit-input/catalogue/04-square-inputs#2)",
+        "Untitled 12 (sm 64; untitledui/components-verification-code-inputs/catalogue/06-sizes#4)"
+      ]
+    },
+    "crop": "docs/_review/qa/crops/parity-otp-input-md-cellradius-1440.png",
+    "measure": "cellRadius",
+    "component": "OTP input",
+    "size": "md"
+  },
+  {
+    "id": "parity-otp-input-lg-cellradius-1440",
+    "rule": "parity",
+    "severity": "warn",
+    "page": "/components/otp-input/fixtures",
+    "example": "lg-empty",
+    "viewport": 1440,
+    "theme": "light",
+    "selector": "[data-rssb=otp-input]",
+    "message": "OTP input lg cell radius is 8px, below the reference range 10–12px by 2px (AlignUI 10, Untitled 12).",
+    "measured": 8,
+    "expected": {
+      "min": 10,
+      "max": 12,
+      "alignui": "10",
+      "untitled": "12",
+      "tolerance": "size",
+      "refs": [
+        "AlignUI 10 (64 cells; alignui/ui-digit-input/catalogue/01-overview#2)",
+        "Untitled 12 (sm 64 + md 80; untitledui/components-verification-code-inputs/catalogue/06-sizes#4)",
+        "Untitled 12 (sm 64 + md 80; untitledui/components-verification-code-inputs/catalogue/06-sizes#14)"
+      ]
+    },
+    "crop": "docs/_review/qa/crops/parity-otp-input-lg-cellradius-1440.png",
+    "measure": "cellRadius",
+    "component": "OTP input",
+    "size": "lg"
+  },
+  {
+    "id": "parity-dropdown-menu-default-itempadx-1440",
+    "rule": "parity",
+    "severity": "warn",
+    "page": "/components/dropdown-menu/fixtures",
+    "example": "keyboard",
+    "viewport": 1440,
+    "theme": "light",
+    "selector": "doc:[data-rssb=dropdown-menu]",
+    "message": "Dropdown menu default item padding x is 12px, above the reference range 8–10px by 2px (AlignUI 8, Untitled 10).",
+    "measured": 12,
+    "expected": {
+      "min": 8,
+      "max": 10,
+      "alignui": "8",
+      "untitled": "10",
+      "tolerance": "size",
+      "refs": [
+        "AlignUI 8 (open menu; alignui/ui-dropdown/catalogue/01-overview#1)",
+        "Untitled 10 (open menu with icons; untitledui/components-dropdowns/catalogue/03-button-advanced#0)"
+      ]
+    },
+    "crop": "docs/_review/qa/crops/parity-dropdown-menu-default-itempadx-1440.png",
+    "measure": "itemPadX",
+    "component": "Dropdown menu",
+    "size": "default"
+  },
+  {
+    "id": "parity-dropdown-menu-default-itemradius-1440",
+    "rule": "parity",
+    "severity": "warn",
+    "page": "/components/dropdown-menu/fixtures",
+    "example": "keyboard",
+    "viewport": 1440,
+    "theme": "light",
+    "selector": "doc:[data-rssb=dropdown-menu]",
+    "message": "Dropdown menu default item radius is 4px, below the reference range 6–8px by 2px (AlignUI 8, Untitled 6).",
+    "measured": 4,
+    "expected": {
+      "min": 6,
+      "max": 8,
+      "alignui": "8",
+      "untitled": "6",
+      "tolerance": "size",
+      "refs": [
+        "AlignUI 8 (open menu; alignui/ui-dropdown/catalogue/01-overview#1)",
+        "Untitled 6 (open menu with icons; untitledui/components-dropdowns/catalogue/03-button-advanced#0)"
+      ]
+    },
+    "crop": "docs/_review/qa/crops/parity-dropdown-menu-default-itemradius-1440.png",
+    "measure": "itemRadius",
+    "component": "Dropdown menu",
+    "size": "default"
+  },
+  {
+    "id": "parity-avatar-xs-labelsize-1440",
+    "rule": "parity",
+    "severity": "warn",
+    "page": "/components/avatar/fixtures",
+    "example": "person-initials-xs",
+    "viewport": 1440,
+    "theme": "light",
+    "selector": "[data-rssb=avatar]",
+    "message": "Avatar xs label font size is 14px, above the reference range 12px by 1 type step (AlignUI —, Untitled 12).",
+    "measured": 14,
+    "expected": {
+      "min": 12,
+      "max": 12,
+      "alignui": "—",
+      "untitled": "12",
+      "tolerance": "font",
+      "refs": [
+        "Untitled 12 (xs 24; untitledui/components-avatars/catalogue/08-initials-example#3)"
+      ]
+    },
+    "crop": "docs/_review/qa/crops/parity-avatar-xs-labelsize-1440.png",
+    "measure": "labelSize",
+    "component": "Avatar",
+    "size": "xs"
+  },
+  {
+    "id": "parity-avatar-lg-labelsize-1440",
+    "rule": "parity",
+    "severity": "warn",
+    "page": "/components/avatar/fixtures",
+    "example": "person-initials-lg",
+    "viewport": 1440,
+    "theme": "light",
+    "selector": "[data-rssb=avatar]",
+    "message": "Avatar lg label font size is 16px, below the reference range 18px by 1 type step (AlignUI —, Untitled 18).",
+    "measured": 16,
+    "expected": {
+      "min": 18,
+      "max": 18,
+      "alignui": "—",
+      "untitled": "18",
+      "tolerance": "font",
+      "refs": [
+        "Untitled 18 (lg 48; untitledui/components-avatars/catalogue/08-initials-example#12)"
+      ]
+    },
+    "crop": "docs/_review/qa/crops/parity-avatar-lg-labelsize-1440.png",
+    "measure": "labelSize",
+    "component": "Avatar",
+    "size": "lg"
+  },
+  {
+    "id": "parity-empty-state-sm-titlesize-1440",
+    "rule": "parity",
+    "severity": "warn",
+    "page": "/components/empty-state/fixtures",
+    "example": "fx-empty-sm-center",
+    "viewport": 1440,
+    "theme": "light",
+    "selector": "[data-rssb=empty-state]",
+    "message": "Empty state sm title font size is 16px, below the reference range 18px by 1 type step (AlignUI —, Untitled 18).",
+    "measured": 16,
+    "expected": {
+      "min": 18,
+      "max": 18,
+      "alignui": "—",
+      "untitled": "18",
+      "tolerance": "font",
+      "refs": [
+        "Untitled 18 (featured icon (one size); untitledui/components-empty-states/catalogue/02-featured-icon#1)"
+      ]
+    },
+    "crop": "docs/_review/qa/crops/parity-empty-state-sm-titlesize-1440.png",
+    "measure": "titleSize",
+    "component": "Empty state",
+    "size": "sm"
+  },
+  {
+    "id": "parity-empty-state-md-hintsize-1440",
+    "rule": "parity",
+    "severity": "warn",
+    "page": "/components/empty-state/fixtures",
+    "example": "fx-empty-md-center",
+    "viewport": 1440,
+    "theme": "light",
+    "selector": "[data-rssb=empty-state]",
+    "message": "Empty state md hint/description font size is 16px, above the reference range 14px by 1 type step (AlignUI —, Untitled 14).",
+    "measured": 16,
+    "expected": {
+      "min": 14,
+      "max": 14,
+      "alignui": "—",
+      "untitled": "14",
+      "tolerance": "font",
+      "refs": [
+        "Untitled 14 (featured icon (one size); untitledui/components-empty-states/catalogue/02-featured-icon#1)",
+        "Untitled 14 (illustration; untitledui/components-empty-states/catalogue/03-illustration#1)"
+      ]
+    },
+    "crop": "docs/_review/qa/crops/parity-empty-state-md-hintsize-1440.png",
+    "measure": "hintSize",
+    "component": "Empty state",
+    "size": "md"
+  },
+  {
+    "id": "parity-spinner-20-gapiconlabel-1440",
+    "rule": "parity",
+    "severity": "warn",
+    "page": "/components/spinner/fixtures",
+    "example": "brand-20",
+    "viewport": 1440,
+    "theme": "light",
+    "selector": "[data-rssb=spinner]",
+    "message": "Spinner 20 gap icon → label is 8px, above the reference range 6px by 2px (AlignUI —, Untitled 6).",
+    "measured": 8,
+    "expected": {
+      "min": 6,
+      "max": 6,
+      "alignui": "—",
+      "untitled": "6",
+      "tolerance": "size",
+      "refs": [
+        "Untitled 6 (spinner in sm/md buttons; untitledui/components-buttons/catalogue/10-loading-buttons-example#5)",
+        "Untitled 6 (spinner in sm/md buttons; untitledui/components-buttons/catalogue/10-loading-buttons-example#8)",
+        "Untitled 6 (spinner in sm/md buttons; untitledui/components-buttons/catalogue/10-loading-buttons-example#20)",
+        "Untitled 6 (spinner in sm/md buttons; untitledui/components-buttons/catalogue/10-loading-buttons-example#23)",
+        "Untitled 6 (spinner in sm/md buttons; untitledui/components-buttons/catalogue/10-loading-buttons-example#35)",
+        "Untitled 6 (spinner in sm/md buttons; untitledui/components-buttons/catalogue/10-loading-buttons-example#38)"
+      ]
+    },
+    "crop": "docs/_review/qa/crops/parity-spinner-20-gapiconlabel-1440.png",
+    "measure": "gapIconLabel",
+    "component": "Spinner",
+    "size": "20"
+  },
+  {
+    "id": "parity-spinner-20-labelsize-1440",
+    "rule": "parity",
+    "severity": "warn",
+    "page": "/components/spinner/fixtures",
+    "example": "brand-20",
+    "viewport": 1440,
+    "theme": "light",
+    "selector": "[data-rssb=spinner]",
+    "message": "Spinner 20 label font size is 16px, above the reference range 14px by 1 type step (AlignUI —, Untitled 14).",
+    "measured": 16,
+    "expected": {
+      "min": 14,
+      "max": 14,
+      "alignui": "—",
+      "untitled": "14",
+      "tolerance": "font",
+      "refs": [
+        "Untitled 14 (spinner in sm/md buttons; untitledui/components-buttons/catalogue/10-loading-buttons-example#5)",
+        "Untitled 14 (spinner in sm/md buttons; untitledui/components-buttons/catalogue/10-loading-buttons-example#8)",
+        "Untitled 14 (spinner in sm/md buttons; untitledui/components-buttons/catalogue/10-loading-buttons-example#20)",
+        "Untitled 14 (spinner in sm/md buttons; untitledui/components-buttons/catalogue/10-loading-buttons-example#23)",
+        "Untitled 14 (spinner in sm/md buttons; untitledui/components-buttons/catalogue/10-loading-buttons-example#35)",
+        "Untitled 14 (spinner in sm/md buttons; untitledui/components-buttons/catalogue/10-loading-buttons-example#38)",
+        "Untitled 14 (loading indicator label; untitledui/components-loading-indicators/catalogue/03-line-simple-with-label#3)"
+      ]
+    },
+    "crop": "docs/_review/qa/crops/parity-spinner-20-labelsize-1440.png",
+    "measure": "labelSize",
+    "component": "Spinner",
+    "size": "20"
+  },
+  {
+    "id": "parity-spinner-24-labelsize-1440",
+    "rule": "parity",
+    "severity": "warn",
+    "page": "/components/spinner/fixtures",
+    "example": "brand-24",
+    "viewport": 1440,
+    "theme": "light",
+    "selector": "[data-rssb=spinner]",
+    "message": "Spinner 24 label font size is 16px, above the reference range 14px by 1 type step (AlignUI —, Untitled 14).",
+    "measured": 16,
+    "expected": {
+      "min": 14,
+      "max": 14,
+      "alignui": "—",
+      "untitled": "14",
+      "tolerance": "font",
+      "refs": [
+        "Untitled 14 (standalone loader sm; untitledui/components-loading-indicators/catalogue/08-sizes#2)"
+      ]
+    },
+    "crop": "docs/_review/qa/crops/parity-spinner-24-labelsize-1440.png",
+    "measure": "labelSize",
+    "component": "Spinner",
+    "size": "24"
+  },
+  {
+    "id": "parity-progress-bar-sm-height-1440",
+    "rule": "parity",
+    "severity": "warn",
+    "page": "/components/progress-bar/fixtures",
+    "example": "sm-active",
+    "viewport": 1440,
+    "theme": "light",
+    "selector": "[role=progressbar]",
+    "message": "Progress bar sm height is 4px, below the reference range 6–8px by 2px (AlignUI 6, Untitled 8).",
+    "measured": 4,
+    "expected": {
+      "min": 6,
+      "max": 8,
+      "alignui": "6",
+      "untitled": "8",
+      "tolerance": "size",
+      "refs": [
+        "AlignUI 6 (6 track; alignui/ui-progress-bar/catalogue/03-with-label#3)",
+        "Untitled 8 (8 track; untitledui/components-progress-indicators/catalogue/04-text-bottom#3)"
+      ]
+    },
+    "crop": "docs/_review/qa/crops/parity-progress-bar-sm-height-1440.png",
+    "measure": "height",
+    "component": "Progress bar",
+    "size": "sm"
+  },
+  {
+    "id": "parity-error-summary-default-hintsize-1440",
+    "rule": "parity",
+    "severity": "warn",
+    "page": "/components/error-summary/fixtures",
+    "example": "default",
+    "viewport": 1440,
+    "theme": "light",
+    "selector": "[data-rssb=error-summary]",
+    "message": "Error summary default hint/description font size is 16px, above the reference range 14px by 1 type step (AlignUI 14, Untitled 14).",
+    "measured": 16,
+    "expected": {
+      "min": 14,
+      "max": 14,
+      "alignui": "14",
+      "untitled": "14",
+      "tolerance": "font",
+      "refs": [
+        "AlignUI 14 (large alert; alignui/ui-alert/catalogue/08-large#2)",
+        "Untitled 14 (floating error alert; untitledui/components-alerts/catalogue/05-floating-error#3)"
+      ]
+    },
+    "crop": "docs/_review/qa/crops/parity-error-summary-default-hintsize-1440.png",
+    "measure": "hintSize",
+    "component": "Error summary",
+    "size": "default"
+  },
+  {
+    "id": "parity-search-field-sm-focusringwidth-1440",
+    "rule": "parity",
+    "severity": "warn",
+    "page": "/components/search-field/fixtures",
+    "example": "sm-empty-plain",
+    "viewport": 1440,
+    "theme": "light",
+    "selector": "[data-rssb=field-box]",
+    "message": "Search field sm focus ring width is 2px, above the reference range 1px by 1px (AlignUI 1, Untitled —).",
+    "measured": 2,
+    "expected": {
+      "min": 1,
+      "max": 1,
+      "alignui": "1",
+      "untitled": "—",
+      "tolerance": "hairline",
+      "refs": [
+        "AlignUI 1 (icon input small 36 + xsmall 32 (AlignUI's search field); alignui/ui-input/catalogue/03-size#6)",
+        "AlignUI 1 (icon input small 36 + xsmall 32 (AlignUI's search field); alignui/ui-input/catalogue/03-size#10)"
+      ]
+    },
+    "crop": "docs/_review/qa/crops/parity-search-field-sm-focusringwidth-1440.png",
+    "measure": "focusRingWidth",
+    "component": "Search field",
+    "size": "sm"
+  },
+  {
+    "id": "parity-search-field-lg-focusringwidth-1440",
+    "rule": "parity",
+    "severity": "warn",
+    "page": "/components/search-field/fixtures",
+    "example": "lg-empty-plain",
+    "viewport": 1440,
+    "theme": "light",
+    "selector": "[data-rssb=field-box]",
+    "message": "Search field lg focus ring width is 2px, above the reference range 1px by 1px (AlignUI 1, Untitled —).",
+    "measured": 2,
+    "expected": {
+      "min": 1,
+      "max": 1,
+      "alignui": "1",
+      "untitled": "—",
+      "tolerance": "hairline",
+      "refs": [
+        "AlignUI 1 (input with leading icon, 40 (AlignUI's largest); alignui/ui-input/catalogue/02-icon#2)"
+      ]
+    },
+    "crop": "docs/_review/qa/crops/parity-search-field-lg-focusringwidth-1440.png",
+    "measure": "focusRingWidth",
+    "component": "Search field",
+    "size": "lg"
+  },
+  {
+    "id": "parity-dropdown-menu-default-menupadx-1440",
+    "rule": "parity",
+    "severity": "warn",
+    "page": "/components/dropdown-menu/fixtures",
+    "example": "keyboard",
+    "viewport": 1440,
+    "theme": "light",
+    "selector": "doc:[data-rssb=dropdown-menu]",
+    "message": "Dropdown menu default menu padding x (edge → item) is 5px, below the reference range 6–8px by 1px (AlignUI 8, Untitled 6).",
+    "measured": 5,
+    "expected": {
+      "min": 6,
+      "max": 8,
+      "alignui": "8",
+      "untitled": "6",
+      "tolerance": "size",
+      "refs": [
+        "AlignUI 8 (open menu; alignui/ui-dropdown/catalogue/01-overview#1)",
+        "Untitled 6 (open menu with icons; untitledui/components-dropdowns/catalogue/03-button-advanced#0)"
+      ]
+    },
+    "crop": "docs/_review/qa/crops/parity-dropdown-menu-default-menupadx-1440.png",
+    "measure": "menuPadX",
+    "component": "Dropdown menu",
+    "size": "default"
+  },
+  {
+    "id": "parity-progress-bar-sm-radius-1440",
+    "rule": "parity",
+    "severity": "warn",
+    "page": "/components/progress-bar/fixtures",
+    "example": "sm-active",
+    "viewport": 1440,
+    "theme": "light",
+    "selector": "[role=progressbar]",
+    "message": "Progress bar sm radius is 2px, below the reference range 3–4px by 1px (AlignUI 3, Untitled 4).",
+    "measured": 2,
+    "expected": {
+      "min": 3,
+      "max": 4,
+      "alignui": "3",
+      "untitled": "4",
+      "tolerance": "size",
+      "refs": [
+        "AlignUI 3 (6 track; alignui/ui-progress-bar/catalogue/03-with-label#3)",
+        "Untitled 4 (8 track; untitledui/components-progress-indicators/catalogue/04-text-bottom#3)"
+      ]
+    },
+    "crop": "docs/_review/qa/crops/parity-progress-bar-sm-radius-1440.png",
+    "measure": "radius",
+    "component": "Progress bar",
+    "size": "sm"
+  },
+  {
+    "id": "parity-otp-input-md-cellsize-1440",
+    "rule": "parity",
+    "severity": "info",
+    "page": "/components/otp-input/fixtures",
+    "example": "md-empty",
+    "viewport": 1440,
+    "theme": "light",
+    "selector": "[data-rssb=otp-input]",
+    "message": "OTP input md cell size is 40px; the references range 64px. Decided departure: OTP cells use the control heights, 40 (md) and 48 (lg), like every other control (RSSB size parity); the references draw 64-80 cells.",
+    "measured": 40,
+    "expected": {
+      "min": 64,
+      "max": 64,
+      "alignui": "64",
+      "untitled": "64",
+      "tolerance": "size",
+      "refs": [
+        "AlignUI 64 (64 cells; alignui/ui-digit-input/catalogue/01-overview#2)",
+        "AlignUI 64 (square cells; alignui/ui-digit-input/catalogue/04-square-inputs#2)",
+        "Untitled 64 (sm 64; untitledui/components-verification-code-inputs/catalogue/06-sizes#4)"
+      ]
+    },
+    "crop": "docs/_review/qa/crops/parity-otp-input-md-cellsize-1440.png",
+    "measure": "cellSize",
+    "component": "OTP input",
+    "size": "md",
+    "decision": {
+      "reason": "OTP cells use the control heights, 40 (md) and 48 (lg), like every other control (RSSB size parity); the references draw 64-80 cells.",
+      "source": "plan.md line 54 (D4 size parity) and spec-meta otp-input.json sizes (control-md-height / control-lg-height)",
+      "status": "seeded"
+    }
+  },
+  {
+    "id": "parity-otp-input-lg-cellsize-1440",
+    "rule": "parity",
+    "severity": "info",
+    "page": "/components/otp-input/fixtures",
+    "example": "lg-empty",
+    "viewport": 1440,
+    "theme": "light",
+    "selector": "[data-rssb=otp-input]",
+    "message": "OTP input lg cell size is 48px; the references range 64–80px. Decided departure: OTP cells use the control heights, 40 (md) and 48 (lg), like every other control (RSSB size parity); the references draw 64-80 cells.",
+    "measured": 48,
+    "expected": {
+      "min": 64,
+      "max": 80,
+      "alignui": "64",
+      "untitled": "64–80",
+      "tolerance": "size",
+      "refs": [
+        "AlignUI 64 (64 cells; alignui/ui-digit-input/catalogue/01-overview#2)",
+        "Untitled 64 (sm 64 + md 80; untitledui/components-verification-code-inputs/catalogue/06-sizes#4)",
+        "Untitled 80 (sm 64 + md 80; untitledui/components-verification-code-inputs/catalogue/06-sizes#14)"
+      ]
+    },
+    "crop": "docs/_review/qa/crops/parity-otp-input-lg-cellsize-1440.png",
+    "measure": "cellSize",
+    "component": "OTP input",
+    "size": "lg",
+    "decision": {
+      "reason": "OTP cells use the control heights, 40 (md) and 48 (lg), like every other control (RSSB size parity); the references draw 64-80 cells.",
+      "source": "plan.md line 54 (D4 size parity) and spec-meta otp-input.json sizes (control-md-height / control-lg-height)",
+      "status": "seeded"
+    }
+  },
+  {
+    "id": "parity-empty-state-md-boxsize-1440",
+    "rule": "parity",
+    "severity": "info",
+    "page": "/components/empty-state/fixtures",
+    "example": "fx-empty-md-center",
+    "viewport": 1440,
+    "theme": "light",
+    "selector": "[data-rssb=empty-state]",
+    "message": "Empty state md box size is 64px; the references range 48px. Decided departure: The md icon holder is 64 (sm 48), bg-primary-subtle with a bulk indigo icon.",
+    "measured": 64,
+    "expected": {
+      "min": 48,
+      "max": 48,
+      "alignui": "—",
+      "untitled": "48",
+      "tolerance": "size",
+      "refs": [
+        "Untitled 48 (featured icon (one size); untitledui/components-empty-states/catalogue/02-featured-icon#1)"
+      ]
+    },
+    "crop": "docs/_review/qa/crops/parity-empty-state-md-boxsize-1440.png",
+    "measure": "boxSize",
+    "component": "Empty state",
+    "size": "md",
+    "decision": {
+      "reason": "The md icon holder is 64 (sm 48), bg-primary-subtle with a bulk indigo icon.",
+      "source": "plan.md line 133 (C2 Empty state APPROVED: 64/48 bg-primary-subtle holder)",
+      "status": "seeded"
+    }
+  },
+  {
+    "id": "parity-empty-state-md-titlesize-1440",
+    "rule": "parity",
+    "severity": "info",
+    "page": "/components/empty-state/fixtures",
+    "example": "fx-empty-md-center",
+    "viewport": 1440,
+    "theme": "light",
+    "selector": "[data-rssb=empty-state]",
+    "message": "Empty state md title font size is 24px; the references range 18px. Decided departure: The md title is feature-bold 24/32: RSSB has no 18 or 20 bold style (Untitled uses 18/600).",
+    "measured": 24,
+    "expected": {
+      "min": 18,
+      "max": 18,
+      "alignui": "—",
+      "untitled": "18",
+      "tolerance": "font",
+      "refs": [
+        "Untitled 18 (featured icon (one size); untitledui/components-empty-states/catalogue/02-featured-icon#1)",
+        "Untitled 18 (illustration; untitledui/components-empty-states/catalogue/03-illustration#1)"
+      ]
+    },
+    "crop": "docs/_review/qa/crops/parity-empty-state-md-titlesize-1440.png",
+    "measure": "titleSize",
+    "component": "Empty state",
+    "size": "md",
+    "decision": {
+      "reason": "The md title is feature-bold 24/32: RSSB has no 18 or 20 bold style (Untitled uses 18/600).",
+      "source": "plan.md line 133 (C2 Empty state APPROVED: md title feature-bold 24)",
+      "status": "seeded"
+    }
+  },
+  {
+    "id": "parity-input-lg-height-1440",
+    "rule": "parity",
+    "severity": "info",
+    "page": "/components/input/fixtures",
+    "example": "lg-default-plain",
+    "viewport": 1440,
+    "theme": "light",
+    "selector": "[data-rssb=field-box]",
+    "message": "Input lg height is 48px; the references range 40–44px. Decided departure: Control heights 36 / 40 / 48 match the Button sizes (RSSB size parity); the references stop at 40 (AlignUI) and 44 (Untitled).",
+    "measured": 48,
+    "expected": {
+      "min": 40,
+      "max": 44,
+      "alignui": "40",
+      "untitled": "44",
+      "tolerance": "size",
+      "refs": [
+        "AlignUI 40 (medium 40 (AlignUI's largest); alignui/ui-input/catalogue/03-size#2)",
+        "Untitled 44 (lg 44 (Untitled's largest); untitledui/components-inputs/catalogue/05-sizes#22)"
+      ]
+    },
+    "crop": "docs/_review/qa/crops/parity-input-lg-height-1440.png",
+    "measure": "height",
+    "component": "Input",
+    "size": "lg",
+    "decision": {
+      "reason": "Control heights 36 / 40 / 48 match the Button sizes (RSSB size parity); the references stop at 40 (AlignUI) and 44 (Untitled).",
+      "source": "plan.md line 54 (D4) and spec-meta input.json sizes (control-*-height)",
+      "status": "seeded"
+    }
+  },
+  {
+    "id": "parity-select-lg-height-1440",
+    "rule": "parity",
+    "severity": "info",
+    "page": "/components/select/fixtures",
+    "example": "lg-filled-plain",
+    "viewport": 1440,
+    "theme": "light",
+    "selector": "[data-rssb=field-box]",
+    "message": "Select lg height is 48px; the references range 40–44px. Decided departure: Control heights 36 / 40 / 48 match the Button sizes (RSSB size parity).",
+    "measured": 48,
+    "expected": {
+      "min": 40,
+      "max": 44,
+      "alignui": "40",
+      "untitled": "44",
+      "tolerance": "size",
+      "refs": [
+        "AlignUI 40 (medium 40 (AlignUI's largest); alignui/ui-select/catalogue/04-size#2)",
+        "Untitled 44 (lg 44 (Untitled's largest); untitledui/components-select/catalogue/04-sizes#34)"
+      ]
+    },
+    "crop": "docs/_review/qa/crops/parity-select-lg-height-1440.png",
+    "measure": "height",
+    "component": "Select",
+    "size": "lg",
+    "decision": {
+      "reason": "Control heights 36 / 40 / 48 match the Button sizes (RSSB size parity).",
+      "source": "plan.md line 54 (D4) and spec-meta select.json sizes (control-*-height)",
+      "status": "seeded"
+    }
+  },
+  {
+    "id": "parity-search-field-lg-height-1440",
+    "rule": "parity",
+    "severity": "info",
+    "page": "/components/search-field/fixtures",
+    "example": "lg-empty-plain",
+    "viewport": 1440,
+    "theme": "light",
+    "selector": "[data-rssb=field-box]",
+    "message": "Search field lg height is 48px; the references range 40–44px. Decided departure: Control heights 36 / 40 / 48 match the Button sizes (RSSB size parity).",
+    "measured": 48,
+    "expected": {
+      "min": 40,
+      "max": 44,
+      "alignui": "40",
+      "untitled": "44",
+      "tolerance": "size",
+      "refs": [
+        "AlignUI 40 (input with leading icon, 40 (AlignUI's largest); alignui/ui-input/catalogue/02-icon#2)",
+        "Untitled 44 (lg 44 (Untitled's largest); untitledui/components-inputs/catalogue/05-sizes#22)"
+      ]
+    },
+    "crop": "docs/_review/qa/crops/parity-search-field-lg-height-1440.png",
+    "measure": "height",
+    "component": "Search field",
+    "size": "lg",
+    "decision": {
+      "reason": "Control heights 36 / 40 / 48 match the Button sizes (RSSB size parity).",
+      "source": "plan.md line 54 (D4) and spec-meta search-field.json sizes (control-*-height)",
+      "status": "seeded"
+    }
+  },
+  {
+    "id": "parity-dropdown-menu-default-itemheight-1440",
+    "rule": "parity",
+    "severity": "info",
+    "page": "/components/dropdown-menu/fixtures",
+    "example": "keyboard",
+    "viewport": 1440,
+    "theme": "light",
+    "selector": "doc:[data-rssb=dropdown-menu]",
+    "message": "Dropdown menu default item height is 40px; the references range 36px. Decided departure: Menu items stay at least 40 tall (target size), above the references' 36.",
+    "measured": 40,
+    "expected": {
+      "min": 36,
+      "max": 36,
+      "alignui": "36",
+      "untitled": "36",
+      "tolerance": "size",
+      "refs": [
+        "AlignUI 36 (open menu; alignui/ui-dropdown/catalogue/01-overview#1)",
+        "Untitled 36 (open menu with icons; untitledui/components-dropdowns/catalogue/03-button-advanced#0)"
+      ]
+    },
+    "crop": "docs/_review/qa/crops/parity-dropdown-menu-default-itemheight-1440.png",
+    "measure": "itemHeight",
+    "component": "Dropdown menu",
+    "size": "default",
+    "decision": {
+      "reason": "Menu items stay at least 40 tall (target size), above the references' 36.",
+      "source": "plan.md line 147 (T13c-B APPROVED: items stay >=40, target size)",
+      "status": "seeded"
+    }
+  },
+  {
+    "id": "parity-empty-state-md-titleline-1440",
+    "rule": "parity",
+    "severity": "info",
+    "page": "/components/empty-state/fixtures",
+    "example": "fx-empty-md-center",
+    "viewport": 1440,
+    "theme": "light",
+    "selector": "[data-rssb=empty-state]",
+    "message": "Empty state md title line height is 32px; the references range 28px. Decided departure: feature-bold 24/32 (see titleSize).",
+    "measured": 32,
+    "expected": {
+      "min": 28,
+      "max": 28,
+      "alignui": "—",
+      "untitled": "28",
+      "tolerance": "line",
+      "refs": [
+        "Untitled 28 (featured icon (one size); untitledui/components-empty-states/catalogue/02-featured-icon#1)",
+        "Untitled 28 (illustration; untitledui/components-empty-states/catalogue/03-illustration#1)"
+      ]
+    },
+    "crop": "docs/_review/qa/crops/parity-empty-state-md-titleline-1440.png",
+    "measure": "titleLine",
+    "component": "Empty state",
+    "size": "md",
+    "decision": {
+      "reason": "feature-bold 24/32 (see titleSize).",
+      "source": "plan.md line 133",
+      "status": "seeded"
+    }
+  },
+  {
+    "id": "parity-input-sm-focusringoffset-1440",
+    "rule": "parity",
+    "severity": "info",
+    "page": "/components/input/fixtures",
+    "example": "sm-default-plain",
+    "viewport": 1440,
+    "theme": "light",
+    "selector": "[data-rssb=field-box]",
+    "message": "Input sm focus ring offset is 2px; the references range -2–0px. Decided departure: Every interactive element shows the same focus ring: outline focus-ring-width in border-focus, focus-ring-offset away (fields included); the references draw field focus inside or on the border.",
+    "measured": 2,
+    "expected": {
+      "min": -2,
+      "max": 0,
+      "alignui": "0",
+      "untitled": "-2",
+      "tolerance": "hairline",
+      "refs": [
+        "AlignUI 0 (small 36 + xsmall 32; alignui/ui-input/catalogue/03-size#6)",
+        "AlignUI 0 (small 36 + xsmall 32; alignui/ui-input/catalogue/03-size#10)",
+        "Untitled -2 (sm 36; untitledui/components-inputs/catalogue/05-sizes#6)"
+      ]
+    },
+    "crop": "docs/_review/qa/crops/parity-input-sm-focusringoffset-1440.png",
+    "measure": "focusRingOffset",
+    "component": "Input",
+    "size": "sm",
+    "decision": {
+      "reason": "Every interactive element shows the same focus ring: outline focus-ring-width in border-focus, focus-ring-offset away (fields included); the references draw field focus inside or on the border.",
+      "source": "DESIGN.md line 210 (focus ring rule)",
+      "status": "seeded"
+    }
+  },
+  {
+    "id": "parity-input-md-focusringoffset-1440",
+    "rule": "parity",
+    "severity": "info",
+    "page": "/components/input/fixtures",
+    "example": "md-default-plain",
+    "viewport": 1440,
+    "theme": "light",
+    "selector": "[data-rssb=field-box]",
+    "message": "Input md focus ring offset is 2px; the references range -2–0px. Decided departure: Every interactive element shows the same focus ring: outline focus-ring-width in border-focus, focus-ring-offset away (fields included); the references draw field focus inside or on the border.",
+    "measured": 2,
+    "expected": {
+      "min": -2,
+      "max": 0,
+      "alignui": "0",
+      "untitled": "-2",
+      "tolerance": "hairline",
+      "refs": [
+        "AlignUI 0 (medium 40; alignui/ui-input/catalogue/03-size#2)",
+        "Untitled -2 (md 40; untitledui/components-inputs/catalogue/05-sizes#14)"
+      ]
+    },
+    "crop": "docs/_review/qa/crops/parity-input-md-focusringoffset-1440.png",
+    "measure": "focusRingOffset",
+    "component": "Input",
+    "size": "md",
+    "decision": {
+      "reason": "Every interactive element shows the same focus ring: outline focus-ring-width in border-focus, focus-ring-offset away (fields included); the references draw field focus inside or on the border.",
+      "source": "DESIGN.md line 210 (focus ring rule)",
+      "status": "seeded"
+    }
+  },
+  {
+    "id": "parity-input-lg-focusringoffset-1440",
+    "rule": "parity",
+    "severity": "info",
+    "page": "/components/input/fixtures",
+    "example": "lg-default-plain",
+    "viewport": 1440,
+    "theme": "light",
+    "selector": "[data-rssb=field-box]",
+    "message": "Input lg focus ring offset is 2px; the references range -2–0px. Decided departure: Every interactive element shows the same focus ring: outline focus-ring-width in border-focus, focus-ring-offset away (fields included); the references draw field focus inside or on the border.",
+    "measured": 2,
+    "expected": {
+      "min": -2,
+      "max": 0,
+      "alignui": "0",
+      "untitled": "-2",
+      "tolerance": "hairline",
+      "refs": [
+        "AlignUI 0 (medium 40 (AlignUI's largest); alignui/ui-input/catalogue/03-size#2)",
+        "Untitled -2 (lg 44 (Untitled's largest); untitledui/components-inputs/catalogue/05-sizes#22)"
+      ]
+    },
+    "crop": "docs/_review/qa/crops/parity-input-lg-focusringoffset-1440.png",
+    "measure": "focusRingOffset",
+    "component": "Input",
+    "size": "lg",
+    "decision": {
+      "reason": "Every interactive element shows the same focus ring: outline focus-ring-width in border-focus, focus-ring-offset away (fields included); the references draw field focus inside or on the border.",
+      "source": "DESIGN.md line 210 (focus ring rule)",
+      "status": "seeded"
+    }
+  },
+  {
+    "id": "parity-search-field-sm-focusringoffset-1440",
+    "rule": "parity",
+    "severity": "info",
+    "page": "/components/search-field/fixtures",
+    "example": "sm-empty-plain",
+    "viewport": 1440,
+    "theme": "light",
+    "selector": "[data-rssb=field-box]",
+    "message": "Search field sm focus ring offset is 2px; the references range 0px. Decided departure: Every interactive element shows the same focus ring: outline focus-ring-width in border-focus, focus-ring-offset away (fields included); the references draw field focus inside or on the border.",
+    "measured": 2,
+    "expected": {
+      "min": 0,
+      "max": 0,
+      "alignui": "0",
+      "untitled": "—",
+      "tolerance": "hairline",
+      "refs": [
+        "AlignUI 0 (icon input small 36 + xsmall 32 (AlignUI's search field); alignui/ui-input/catalogue/03-size#6)",
+        "AlignUI 0 (icon input small 36 + xsmall 32 (AlignUI's search field); alignui/ui-input/catalogue/03-size#10)"
+      ]
+    },
+    "crop": "docs/_review/qa/crops/parity-search-field-sm-focusringoffset-1440.png",
+    "measure": "focusRingOffset",
+    "component": "Search field",
+    "size": "sm",
+    "decision": {
+      "reason": "Every interactive element shows the same focus ring: outline focus-ring-width in border-focus, focus-ring-offset away (fields included); the references draw field focus inside or on the border.",
+      "source": "DESIGN.md line 210 (focus ring rule)",
+      "status": "seeded"
+    }
+  },
+  {
+    "id": "parity-search-field-md-focusringoffset-1440",
+    "rule": "parity",
+    "severity": "info",
+    "page": "/components/search-field/fixtures",
+    "example": "md-empty-plain",
+    "viewport": 1440,
+    "theme": "light",
+    "selector": "[data-rssb=field-box]",
+    "message": "Search field md focus ring offset is 2px; the references range -2–0px. Decided departure: Every interactive element shows the same focus ring: outline focus-ring-width in border-focus, focus-ring-offset away (fields included); the references draw field focus inside or on the border.",
+    "measured": 2,
+    "expected": {
+      "min": -2,
+      "max": 0,
+      "alignui": "0",
+      "untitled": "-2",
+      "tolerance": "hairline",
+      "refs": [
+        "AlignUI 0 (input with leading icon (AlignUI's search field); alignui/ui-input/catalogue/02-icon#2)",
+        "Untitled -2 (md 40 leading icon; untitledui/components-inputs/catalogue/06-leading-icon#5)"
+      ]
+    },
+    "crop": "docs/_review/qa/crops/parity-search-field-md-focusringoffset-1440.png",
+    "measure": "focusRingOffset",
+    "component": "Search field",
+    "size": "md",
+    "decision": {
+      "reason": "Every interactive element shows the same focus ring: outline focus-ring-width in border-focus, focus-ring-offset away (fields included); the references draw field focus inside or on the border.",
+      "source": "DESIGN.md line 210 (focus ring rule)",
+      "status": "seeded"
+    }
+  },
+  {
+    "id": "parity-search-field-lg-focusringoffset-1440",
+    "rule": "parity",
+    "severity": "info",
+    "page": "/components/search-field/fixtures",
+    "example": "lg-empty-plain",
+    "viewport": 1440,
+    "theme": "light",
+    "selector": "[data-rssb=field-box]",
+    "message": "Search field lg focus ring offset is 2px; the references range 0px. Decided departure: Every interactive element shows the same focus ring: outline focus-ring-width in border-focus, focus-ring-offset away (fields included); the references draw field focus inside or on the border.",
+    "measured": 2,
+    "expected": {
+      "min": 0,
+      "max": 0,
+      "alignui": "0",
+      "untitled": "—",
+      "tolerance": "hairline",
+      "refs": [
+        "AlignUI 0 (input with leading icon, 40 (AlignUI's largest); alignui/ui-input/catalogue/02-icon#2)"
+      ]
+    },
+    "crop": "docs/_review/qa/crops/parity-search-field-lg-focusringoffset-1440.png",
+    "measure": "focusRingOffset",
+    "component": "Search field",
+    "size": "lg",
+    "decision": {
+      "reason": "Every interactive element shows the same focus ring: outline focus-ring-width in border-focus, focus-ring-offset away (fields included); the references draw field focus inside or on the border.",
+      "source": "DESIGN.md line 210 (focus ring rule)",
+      "status": "seeded"
+    }
+  },
+  {
+    "id": "parity-user-chip-default-focusringoffset-1440",
+    "rule": "parity",
+    "severity": "info",
+    "page": "/components/user-chip/fixtures",
+    "example": "default",
+    "viewport": 1440,
+    "theme": "light",
+    "selector": "[data-rssb=user-chip]",
+    "message": "User chip default focus ring offset is 2px; the references range 0px. Decided departure: Every interactive element shows the same focus ring, focus-ring-offset away (the chip is a button).",
+    "measured": 2,
+    "expected": {
+      "min": 0,
+      "max": 0,
+      "alignui": "—",
+      "untitled": "0",
+      "tolerance": "hairline",
+      "refs": [
+        "Untitled 0 (account card md; untitledui/components-dropdowns/catalogue/14-account-card-md#1)"
+      ]
+    },
+    "crop": "docs/_review/qa/crops/parity-user-chip-default-focusringoffset-1440.png",
+    "measure": "focusRingOffset",
+    "component": "User chip",
+    "size": "default",
+    "decision": {
+      "reason": "Every interactive element shows the same focus ring, focus-ring-offset away (the chip is a button).",
+      "source": "DESIGN.md line 210 (focus ring rule)",
+      "status": "seeded"
+    }
+  }
+]

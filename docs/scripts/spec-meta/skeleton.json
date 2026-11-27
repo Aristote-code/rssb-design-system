@@ -1,0 +1,109 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/skeleton.spec.json. Only judgement lives here; props, values, defaults and tokens are read from registry/ui/skeleton.tsx and tokens/tokens.json. Set status to \"approved\" when the component is reviewed.",
+  "name": "Skeleton",
+  "title": "Skeleton",
+  "status": "approved",
+  "summary": "Grey shapes in the layout of the content that is loading, such as the rows of a claims list, so the page keeps its shape while the data arrives.",
+  "group": "display",
+  "page": "/components/skeleton",
+  "keywords": [
+    "skeleton",
+    "skeleton screen",
+    "placeholder",
+    "shimmer",
+    "loading placeholder",
+    "ghost",
+    "content loader",
+    "loading"
+  ],
+  "element": "div",
+  "importPath": "@/components/ui/skeleton",
+  "dependencies": [
+    "@/lib/cn (docs/lib/cn.ts)",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)",
+    "@/components/ui/spinner (docs/registry/ui/spinner.tsx): the loading timing, re-exported"
+  ],
+  "sizes": {},
+  "states": {
+    "default": {
+      "trigger": "Shown while a region loads, after LOADING_DELAY_MS (1000 ms), for at least LOADING_MIN_VISIBLE_MS (500 ms) (useLoadingDelay).",
+      "behaviour": "bg-muted shapes pulse gently (opacity, Tailwind animate-pulse, 2 s)."
+    },
+    "reduced-motion": {
+      "trigger": "prefers-reduced-motion: reduce.",
+      "behaviour": "The shapes stay still."
+    }
+  },
+  "slots": {},
+  "inheritedProps": {
+    "className": {
+      "description": "Layout, and the size of a block or circle: the size of what it stands for (h-control-md-height w-1/3 for a button, size-avatar-40 for an avatar, w-1/2 for a short line). Never colour or radius."
+    },
+    "ref": {
+      "type": "Ref<HTMLDivElement>",
+      "description": "Forwarded to the shape (for text, the column of lines)."
+    }
+  },
+  "accessibility": [
+    "Every shape is aria-hidden: a screen reader hears nothing of the grey boxes.",
+    "Wrap a region's shapes in SkeletonGroup with a label that says what is loading (\"Loading claims\"): it is marked aria-busy and reads the label once from a visually hidden role=\"status\".",
+    "The page title, tabs, filters and toolbar render for real while the data loads: only the data areas are skeletons, so people and screen readers keep their place.",
+    "Skeletons wait LOADING_DELAY_MS (1000 ms) and stay at least LOADING_MIN_VISIBLE_MS (500 ms): use useLoadingDelay, so fast answers never flash.",
+    "The pulse runs only under motion-safe; with prefers-reduced-motion the shapes are still.",
+    "bg-muted is decorative and has no contrast minimum; the shapes carry no information.",
+    "Never for uploads or downloads (ProgressBar), and never an EmptyState before loading has finished: skeleton first, then the content or the empty state."
+  ],
+  "related": [
+    {
+      "id": "button",
+      "relation": "A pressed button that starts the wait shows Button loading, at once, with its label kept; never a Spinner inside or beside the button."
+    },
+    {
+      "id": "spinner",
+      "relation": "A small module or an unknown layout: Spinner with words."
+    },
+    {
+      "id": "progress-bar",
+      "relation": "Uploads, downloads and other measurable work: ProgressBar."
+    },
+    {
+      "id": "empty-state",
+      "relation": "Shown only after loading has finished and there is nothing to show; never in place of the skeleton."
+    },
+    {
+      "id": "avatar",
+      "relation": "A circle skeleton takes the avatar size class of the Avatar it stands for (size-avatar-40)."
+    }
+  ],
+  "propAliases": {
+    "variant": "shape",
+    "type": "shape",
+    "count": "lines",
+    "rows": "lines",
+    "width": "className (w-1/2, w-full)",
+    "height": "className (h-control-md-height)",
+    "animate": "nothing: it pulses under motion-safe, still otherwise",
+    "animation": "nothing: it pulses under motion-safe, still otherwise",
+    "isLoading": "nothing: render it only while loading (useLoadingDelay)",
+    "label": "SkeletonGroup label",
+    "size": "className (size-avatar-40) or textStyle"
+  },
+  "valueAliases": {
+    "shape": {
+      "rect": "block",
+      "rectangle": "block",
+      "box": "block",
+      "rounded": "block",
+      "line": "text",
+      "paragraph": "text",
+      "avatar": "circle",
+      "round": "circle"
+    },
+    "textStyle": {
+      "body": "content-regular",
+      "caption": "caption-regular",
+      "title": "feature-bold",
+      "heading": "feature-bold"
+    }
+  }
+}

@@ -2,7 +2,7 @@
   "$comment": "Hand-written input to scripts/build-specs.mjs for specs/checkbox.spec.json. Only judgement lives here; props, values, defaults, tokens and sizes are read from registry/ui/checkbox.tsx (Checkbox, and CheckboxGroup as a part) and tokens/tokens.json. The colour tokens per part and state are the `colours` table in the source (checked by npm run check:contrast); they are also written out in the states below. Set status to \"approved\" when the component is reviewed.",
   "name": "Checkbox",
   "title": "Checkbox",
-  "status": "draft",
+  "status": "approved",
   "summary": "A box the person ticks: on its own for a declaration or consent sent with a form, or in a CheckboxGroup to pick any number of answers to one question. A setting that applies at once is a Switch; one answer from several is a radio.",
   "group": "forms",
   "page": "/components/checkbox",

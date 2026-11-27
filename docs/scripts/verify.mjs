@@ -3,10 +3,11 @@
 //
 //  1 tokens            7 check:docs
 //  2 validate:tokens   8 test:lint-usage
-//  3 check:tokens      9 test:components (every scripts/tests/*.test.mjs; browser tests use :3310,
-//  4 check:contrast                       or start `next dev` there, or on :3319 when :3310 is
-//  5 icons --check                        taken by a server that does not answer)
-//  6 specs --check    10 build           (into .next-build, so a running dev server is untouched)
+//  3 check:tokens      9 build           (into .next-build, so a running dev server is untouched)
+//  4 check:contrast   10 test:components (every scripts/tests/*.test.mjs, 4 at a time, against a
+//  5 icons --check                        production server started from .next-build on :3318:
+//  6 specs --check                        pages load in milliseconds instead of compiling on
+//                                         demand as `next dev` does)
 //                     11 check:export    (the static export, served as Netlify serves it: every page
 //                                         hydrates with no console or page error, in every theme and
 //                                         saved-preference state)
@@ -15,7 +16,7 @@
 // test:components needs Playwright: a local `playwright` install, PLAYWRIGHT_PATH, or the copy in
 // ~/.claude/skills/extract-site/node_modules/playwright (this machine's default). VERIFY_BASE=<url>
 // runs the browser tests against that server instead.
-import { spawnSync } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -30,21 +31,49 @@ const STEPS = [
   ["specs", "--check"],
   ["check:docs"],
   ["test:lint-usage"],
-  ["test:components"],
   ["build"],
+  ["test:components"],
   ["check:export"],
   ["check:llms", "--no-build"],
 ];
+
+const PROD_PORT = 3318;
+let prod = null;
+async function startProd() {
+  const url = `http://localhost:${PROD_PORT}`;
+  prod = spawn(path.join(DOCS, "node_modules", ".bin", "next"), ["start", "--port", String(PROD_PORT)], {
+    cwd: DOCS,
+    stdio: "ignore",
+    detached: true,
+    env: { ...process.env, NEXT_DIST_DIR: ".next-build" },
+  });
+  for (let i = 0; i < 60; i++) {
+    try {
+      if ((await fetch(url + "/introduction", { signal: AbortSignal.timeout(3000) })).ok) return url;
+    } catch {}
+    await new Promise((r) => setTimeout(r, 1000));
+  }
+  throw new Error(`verify: the production server did not answer on :${PROD_PORT}`);
+}
+const stopProd = () => {
+  if (prod) try { process.kill(-prod.pid, "SIGTERM"); } catch {}
+  prod = null;
+};
+process.on("exit", stopProd);
 
 const started = Date.now();
 for (const [i, [script, ...args]] of STEPS.entries()) {
   const label = `npm run ${script}${args.length ? " -- " + args.join(" ") : ""}`;
   console.log(`\n==== ${i + 1}/${STEPS.length} ${label}`);
   const env = { ...process.env };
-  const extra = script === "test:components" && process.env.VERIFY_BASE ? [process.env.VERIFY_BASE] : [];
+  // Browser tests run against the production build (VERIFY_BASE=<url> overrides, e.g. a dev server).
+  const testBase = script === "test:components" ? process.env.VERIFY_BASE || (await startProd()) : null;
+  const extra = testBase ? [testBase] : [];
+  if (testBase) console.log(`verify: browser tests use ${testBase}`);
   if (script === "build") env.NEXT_DIST_DIR = env.NEXT_DIST_DIR || ".next-build";
   const all = [...args, ...extra];
   const r = spawnSync("npm", ["run", "--silent", script, ...(all.length ? ["--", ...all] : [])], { cwd: DOCS, stdio: "inherit", env });
+  if (script === "test:components") stopProd();
   if (r.status !== 0) {
     console.error(`\nverify: FAILED at step ${i + 1}/${STEPS.length}: ${label}`);
     process.exit(r.status || 1);

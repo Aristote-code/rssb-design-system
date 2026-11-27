@@ -18,7 +18,7 @@
 //                trailingIcon="x" outside ```bad``` blocks must be RSSB icon names (icon.spec.json)
 //   links        relative markdown links must point at files that exist
 //   commands     every `npm run <script>` must be a script in docs/package.json
-//   budget       DESIGN.md stays under 250 lines
+//   budget       DESIGN.md rules stay under 250 lines (the generated Components table is not counted)
 import { existsSync, globSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -198,8 +198,10 @@ for (const file of files) {
   }
 
   if (name === "DESIGN.md") {
-    const lines = raw.split("\n").length;
-    if (lines > MAX_DESIGN_LINES) errors.push(`DESIGN.md has ${lines} lines; the budget is ${MAX_DESIGN_LINES}. Cut a rule that does not change agent behaviour.`);
+    // The budget is for the hand-written rules: the generated Components table grows by one row per component and is not counted.
+    const rules = raw.replace(/<!-- components:start[\s\S]*?<!-- components:end -->/, "");
+    const lines = rules.split("\n").length;
+    if (lines > MAX_DESIGN_LINES) errors.push(`DESIGN.md has ${lines} lines of rules (the generated Components table not counted); the budget is ${MAX_DESIGN_LINES}. Cut a rule that does not change agent behaviour.`);
   }
 }
 

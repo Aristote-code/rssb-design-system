@@ -55,17 +55,22 @@
       "intent": "The final step that confirms a destructive action: solid red fill, white label. Only inside a confirmation (an alertdialog, or a confirm page) that names what will be lost.",
       "use": "Delete claim in the Delete claim? dialog; Remove dependant in the Remove dependant? dialog. Beside an outline safe choice (Keep claim).",
       "avoid": "Anywhere that is not the last step of a confirmation: page toolbars, table rows, cards, menus (use destructive). More than one per view. Non-destructive actions. Labels like OK, Yes or Confirm."
+    },
+    "link": {
+      "intent": "An inline or footer action that must line up with text; navigation uses asChild with an <a>. An underlined label in the link colour (text-link) with no padding, fill or edge: its first letter (or leading icon) is its left edge. sm sets caption-bold with 16 icons, md and lg content-bold with 20 icons; the height is the line height (20 or 24), with a 24 target.",
+      "use": "The forward action in a card footer (Pay contribution, Download statement); a follow-up action beside a line of text (Change date); a View all link under a list.",
+      "avoid": "The main action of a form or dialog (use primary). An action in a row of buttons or a toolbar (use tertiary or ghost, which share the control height). Icon only. Destructive actions."
     }
   },
   "sizes": {
     "sm": {
-      "use": "Dense tables, toolbars, table row actions. Pairs with sm inputs and selects."
+      "use": "Dense tables, toolbars, table row actions. Pairs with sm inputs and selects. With variant=\"link\": caption-bold and 16 icons, beside caption text and in card footers."
     },
     "md": {
-      "use": "Default for forms, pages and dialogs. Pairs with md inputs and selects."
+      "use": "Default for forms, pages and dialogs. Pairs with md inputs and selects. With variant=\"link\": content-bold and 20 icons, beside body copy."
     },
     "lg": {
-      "use": "A single main action on a mobile screen. Pairs with lg inputs."
+      "use": "A single main action on a mobile screen. Pairs with lg inputs. With variant=\"link\": the same as md."
     }
   },
   "states": {
@@ -75,11 +80,11 @@
     },
     "hover": {
       "trigger": "Pointer over the button.",
-      "behaviour": "Hover fill and label. No prop: CSS :hover."
+      "behaviour": "Hover fill and label (link: the label darkens to text-link-hover, the underline stays). No prop: CSS :hover."
     },
     "focus-visible": {
       "trigger": "Keyboard focus.",
-      "behaviour": "Keeps the state's colours and adds a focus-ring-width outline, focus-ring-offset away: border-focus (indigo) on every variant, border-focus-error (red) on destructive and destructive-confirm. Never remove it."
+      "behaviour": "Keeps the state's colours and adds a focus-ring-width outline, focus-ring-offset away: border-focus (indigo) on every variant, border-focus-error (red) on destructive and destructive-confirm. On link the ring follows a radius-sm (4) corner round the label. Never remove it."
     },
     "pressed": {
       "trigger": "Pointer or key down.",
@@ -87,7 +92,7 @@
     },
     "disabled": {
       "trigger": "disabled prop.",
-      "behaviour": "Faded variant colours, not-allowed pointer, no hover or pressed change, removed from the tab order. Say why next to it and link it with aria-describedby."
+      "behaviour": "Faded variant colours (link: text-link-disabled and no underline), not-allowed pointer, no hover or pressed change, removed from the tab order. Say why next to it and link it with aria-describedby."
     },
     "loading": {
       "trigger": "loading prop.",
@@ -146,7 +151,8 @@
     "Navigation is a link: use asChild with an <a> or next/link inside, never onClick that changes the location.",
     "Only the button that submits a form gets type=\"submit\"; every other button keeps the default type=\"button\".",
     "Labels come from the translation files (Kinyarwanda, English, French). Never fix the width: leave room for longer text.",
-    "A destructive-confirm button sits only in a confirmation that names what will be lost; its label repeats the verb of the title (Delete claim? → Delete claim), so the colour is never the only cue."
+    "A destructive-confirm button sits only in a confirmation that names what will be lost; its label repeats the verb of the title (Delete claim? → Delete claim), so the colour is never the only cue.",
+    "A link button's label is underlined at rest, so colour is never its only cue beside text; it keeps a 24px tall target (WCAG 2.5.8). When it goes to another page, render an <a> with asChild."
   ],
   "related": [
     {
@@ -204,7 +210,6 @@
       "delete": "destructive",
       "outlined": "outline",
       "bordered": "outline",
-      "link": "ghost, or asChild with a link inside",
       "text": "ghost or tertiary",
       "subtle": "ghost",
       "plain": "ghost",
@@ -213,7 +218,10 @@
       "danger-solid": "destructive-confirm",
       "solid-destructive": "destructive-confirm",
       "confirm-destructive": "destructive-confirm",
-      "danger-confirm": "destructive-confirm"
+      "danger-confirm": "destructive-confirm",
+      "text-link": "link",
+      "inline": "link",
+      "anchor": "link"
     },
     "size": {
       "xs": "sm",

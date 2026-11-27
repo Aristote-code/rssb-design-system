@@ -1,0 +1,161 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/badge.spec.json. Only judgement lives here; props, values, defaults, tokens and sizes are read from registry/ui/badge.tsx and tokens/tokens.json. Set status to \"approved\" when the component is reviewed.",
+  "name": "Badge",
+  "title": "Badge",
+  "status": "approved",
+  "summary": "A short read-only label that states the status or category of one thing, such as a paid contribution, a claim in review or an overdue statement.",
+  "group": "display",
+  "page": "/components/badge",
+  "keywords": [
+    "status",
+    "status badge",
+    "tag",
+    "label",
+    "lozenge",
+    "pill",
+    "chip",
+    "count",
+    "counter"
+  ],
+  "element": "span",
+  "importPath": "@/components/ui/badge",
+  "dependencies": [
+    "@/lib/cn (docs/lib/cn.ts)",
+    "the RSSB Icon (docs/registry/ui/icon.tsx + icon-data.ts), for showIcon",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)"
+  ],
+  "variants": {
+    "neutral": {
+      "intent": "A category or a state with no urgency: bg-muted fill, text-primary label. The default.",
+      "use": "Dependant, Employer, Not sent, Voluntary scheme, Not started.",
+      "avoid": "A status that needs action (use warning or error). On a bg-muted or bg-subtle surface it blends: put it on bg-surface or use another variant."
+    },
+    "primary": {
+      "intent": "In progress, submitted, new or informational, and counts of new or pending items: bg-info-subtle fill, text-info label. Icon clock.",
+      "use": "In review, Submitted, Processing, New, a count of 3 new messages.",
+      "avoid": "A link or an action (a badge is not clickable); a count of failed or overdue items (use error)."
+    },
+    "success": {
+      "intent": "Done, approved, active: bg-success-subtle fill, text-success label. Icon status-success.",
+      "use": "Paid, Approved, Active, Uploaded, Verified.",
+      "avoid": "Every row of a list that is mostly done, outside a Status column: badge only the exceptions."
+    },
+    "warning": {
+      "intent": "Needs attention soon: bg-warning-subtle fill, text-warning label. Icon status-warning (triangle).",
+      "use": "Due soon, Suspended, Expiring, Incomplete.",
+      "avoid": "Something that has already failed or is late (use error)."
+    },
+    "error": {
+      "intent": "Failed, refused or overdue: bg-error-subtle fill, text-error label. Icon status-error (octagon).",
+      "use": "Overdue, Rejected, Failed, a count of 3 overdue.",
+      "avoid": "Emphasis, or a count of new items (use primary)."
+    }
+  },
+  "sizes": {
+    "sm": {
+      "use": "24 tall: caption-medium label (14/20), 2 above and below, 8 left and right; icon 16. The default: table cells, list rows, counts, inline after a name or an amount."
+    },
+    "md": {
+      "use": "28 tall: caption-medium label (14/20), 4 above and below, 12 left and right; icon 16. Beside a record's title, in a card header or a summary."
+    }
+  },
+  "states": {
+    "default": {
+      "trigger": "Always.",
+      "behaviour": "Read-only: no hover, focus, pressed, disabled or loading state. A badge that needs one is a Button or a future Tag."
+    }
+  },
+  "slots": {
+    "children": "The children: the status in one to three words, sentence case, no full stop: \"Paid\", \"In review\", \"Overdue\". An adjective or a state, never an action or a date. From the translation files; the badge hugs it on one line and never truncates it.",
+    "showIcon": "Optional, with showIcon: the variant's own icon at 16, before the label and 4 from it (status-success, status-warning, status-error, or clock for primary; neutral has none). Decorative (aria-hidden) and drawn in the label colour. It repeats the word, never replaces it."
+  },
+  "inheritedProps": {
+    "className": {
+      "description": "Layout only (margin, flex, alignment). Never colour, height, padding, radius or font."
+    },
+    "id": {
+      "description": "Id of the span, for an aria-describedby elsewhere that points at the status."
+    },
+    "lang": {
+      "description": "Language of the label when it differs from the page (rw, en, fr)."
+    },
+    "ref": {
+      "type": "Ref<HTMLSpanElement>",
+      "description": "Forwarded to the span."
+    }
+  },
+  "accessibility": [
+    "A plain <span>: no role, not focusable, no keyboard behaviour. Screen readers read the label in reading order, with the text around it.",
+    "The word carries the status, never the colour alone: every variant needs its label. The icon repeats it and is aria-hidden.",
+    "Every label is at least 4.5:1 on its fill in light and dark (check:contrast checks each pair).",
+    "Do not add aria-label to a badge: the visible word is what is read. Where the badge sits away from what it describes (the end of a table row), the row or the column header gives the context.",
+    "A count needs its noun: write 3 with a visually hidden \" new messages\" in the badge, or put the count in the accessible name of the link or button it sits in.",
+    "Never put a Button, a link or a click handler on a badge. A removable or selectable chip is a different component (a future Tag).",
+    "Labels come from the translation files (Kinyarwanda, English, French) and can be twice as long in French: the badge hugs its label and the row around it wraps. Set lang on a label in another language."
+  ],
+  "related": [
+    {
+      "id": "button",
+      "relation": "An action (Pay now, Download statement) is a Button. A badge only states a status."
+    },
+    {
+      "id": "icon",
+      "relation": "showIcon draws the variant's RSSB status icon; never pass another icon."
+    },
+    {
+      "id": "error-summary",
+      "relation": "Form errors are messages next to their fields and an error summary, not badges."
+    }
+  ],
+  "propAliases": {
+    "color": "variant",
+    "colour": "variant",
+    "tone": "variant",
+    "status": "variant",
+    "intent": "variant",
+    "type": "variant",
+    "appearance": "nothing: every badge is a tinted fill with a label of the same hue",
+    "icon": "showIcon (the variant's own icon; no free icon)",
+    "iconLeading": "showIcon",
+    "leadingIcon": "showIcon",
+    "startIcon": "showIcon",
+    "withIcon": "showIcon",
+    "dot": "showIcon (no dot: the icon repeats the word)",
+    "label": "children",
+    "text": "children",
+    "onClose": "nothing: a badge is not removable (a future Tag)",
+    "onRemove": "nothing: a badge is not removable (a future Tag)",
+    "dismissible": "nothing: a badge is not removable (a future Tag)",
+    "filled": "nothing: badges are always a tinted fill",
+    "asChild": "nothing: a badge is always a span"
+  },
+  "valueAliases": {
+    "variant": {
+      "default": "neutral",
+      "gray": "neutral",
+      "grey": "neutral",
+      "secondary": "neutral",
+      "info": "primary",
+      "brand": "primary",
+      "pending": "primary",
+      "in-progress": "primary",
+      "completed": "success",
+      "positive": "success",
+      "caution": "warning",
+      "attention": "warning",
+      "destructive": "error",
+      "danger": "error",
+      "critical": "error",
+      "failed": "error",
+      "negative": "error"
+    },
+    "size": {
+      "small": "sm",
+      "medium": "md",
+      "default": "sm",
+      "xs": "sm",
+      "lg": "md (a badge has sm and md)",
+      "large": "md"
+    }
+  }
+}

@@ -275,9 +275,11 @@ for (const comp of components) {
     for (const { name, c } of comp.variants) {
       for (const [state, bgKey, fgKey] of STATES) {
         if (!(fgKey in c)) continue; // the component has no such state
-        const fills = c[bgKey] ? [c[bgKey]] : outer; // transparent: whatever surface is behind
+        // bgDark: the fill in the dark theme when the table names another token for it (Card subtle).
+        const own = th === "dark" && bgKey === "bg" && c.bgDark ? c.bgDark : c[bgKey];
+        const fills = own ? [own] : outer; // transparent: whatever surface is behind
         for (const fill of fills) {
-          const where = c[bgKey] ? fill : `${fill} (transparent fill)`;
+          const where = own ? fill : `${fill} (transparent fill)`;
           // Label (and a loading spinner, which uses the label colour).
           const r = ratio(tokenHex(c[fgKey], th), tokenHex(fill, th));
           line(r >= 4.5, r, 4.5, `${label} ${name} ${state}: label ${c[fgKey]} on ${where}`);

@@ -2,7 +2,7 @@
   "name": "Checkbox",
   "title": "Checkbox",
   "id": "checkbox",
-  "status": "draft",
+  "status": "approved",
   "summary": "A box the person ticks: on its own for a declaration or consent sent with a form, or in a CheckboxGroup to pick any number of answers to one question. A setting that applies at once is a Switch; one answer from several is a radio.",
   "group": "forms",
   "page": "/components/checkbox",

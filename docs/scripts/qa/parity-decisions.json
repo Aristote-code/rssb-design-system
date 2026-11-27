@@ -1,0 +1,138 @@
+{
+  "$comment": "Decided departures from the reference range, seeded from the plan (.claude/orchestration/2026-11-25-rssb-docs/plan.md) for the boss to confirm. Not an allow list: a matching finding is still reported, with severity info, so it stays visible. entry = a parity-map entry id, or '<component>.*' for every size. A decision applies only when the RSSB value is outside the range; inside it the measure simply passes. status: seeded (from the plan, unconfirmed) | confirmed.",
+  "decisions": [
+    {
+      "entry": "dropdown-menu.default",
+      "measure": "itemHeight",
+      "reason": "Menu items stay at least 40 tall (target size), above the references' 36.",
+      "source": "plan.md line 147 (T13c-B APPROVED: items stay >=40, target size)",
+      "status": "seeded"
+    },
+    {
+      "entry": "dropdown-menu.default",
+      "measure": "itemPitch",
+      "reason": "Follows from the 40px item height (target size).",
+      "source": "plan.md line 147 (T13c-B APPROVED)",
+      "status": "seeded"
+    },
+    {
+      "entry": "badge.*",
+      "measure": "labelSize",
+      "reason": "Both badge sizes use caption-medium 14/20: RSSB has no 12px text style.",
+      "source": "plan.md lines 136 and 138 (C2 Badge round 2: sm 24 / md 28, caption-medium 14/20 both; no 12px style)",
+      "status": "seeded"
+    },
+    {
+      "entry": "badge.*",
+      "measure": "labelLine",
+      "reason": "caption-medium 14/20 at both sizes (no 12/16 or 12/18 style in RSSB).",
+      "source": "plan.md lines 136 and 138",
+      "status": "seeded"
+    },
+    {
+      "entry": "badge.*",
+      "measure": "height",
+      "reason": "Badge sizes are 24 (sm) and 28 (md), matching Untitled md/lg.",
+      "source": "plan.md line 136 (C2 Badge APPROVED round 2)",
+      "status": "seeded"
+    },
+    {
+      "entry": "empty-state.md",
+      "measure": "titleSize",
+      "reason": "The md title is feature-bold 24/32: RSSB has no 18 or 20 bold style (Untitled uses 18/600).",
+      "source": "plan.md line 133 (C2 Empty state APPROVED: md title feature-bold 24)",
+      "status": "seeded"
+    },
+    {
+      "entry": "empty-state.md",
+      "measure": "titleLine",
+      "reason": "feature-bold 24/32 (see titleSize).",
+      "source": "plan.md line 133",
+      "status": "seeded"
+    },
+    {
+      "entry": "button.*",
+      "measure": "height",
+      "reason": "Control heights are 36 / 40 / 48 (sm / md / lg) for every control, so buttons and fields line up (RSSB size parity).",
+      "source": "plan.md line 54 (D4 Buttons S36 / M40 / L48) and line 215 (T6)",
+      "status": "seeded"
+    },
+    {
+      "entry": "input.*",
+      "measure": "height",
+      "reason": "Control heights 36 / 40 / 48 match the Button sizes (RSSB size parity); the references stop at 40 (AlignUI) and 44 (Untitled).",
+      "source": "plan.md line 54 (D4) and spec-meta input.json sizes (control-*-height)",
+      "status": "seeded"
+    },
+    {
+      "entry": "select.*",
+      "measure": "height",
+      "reason": "Control heights 36 / 40 / 48 match the Button sizes (RSSB size parity).",
+      "source": "plan.md line 54 (D4) and spec-meta select.json sizes (control-*-height)",
+      "status": "seeded"
+    },
+    {
+      "entry": "search-field.*",
+      "measure": "height",
+      "reason": "Control heights 36 / 40 / 48 match the Button sizes (RSSB size parity).",
+      "source": "plan.md line 54 (D4) and spec-meta search-field.json sizes (control-*-height)",
+      "status": "seeded"
+    },
+    {
+      "entry": "user-chip.default",
+      "measure": "height",
+      "reason": "The User chip is 48 tall (a 40 avatar with 4 around it).",
+      "source": "plan.md line 202 (Benchmark C2 APPROVED: UserChip 48)",
+      "status": "seeded"
+    },
+    {
+      "entry": "empty-state.md",
+      "measure": "boxSize",
+      "reason": "The md icon holder is 64 (sm 48), bg-primary-subtle with a bulk indigo icon.",
+      "source": "plan.md line 133 (C2 Empty state APPROVED: 64/48 bg-primary-subtle holder)",
+      "status": "seeded"
+    },
+    {
+      "entry": "otp-input.*",
+      "measure": "cellSize",
+      "reason": "OTP cells use the control heights, 40 (md) and 48 (lg), like every other control (RSSB size parity); the references draw 64-80 cells.",
+      "source": "plan.md line 54 (D4 size parity) and spec-meta otp-input.json sizes (control-md-height / control-lg-height)",
+      "status": "seeded"
+    },
+    {
+      "entry": "input.*",
+      "measure": "focusRingOffset",
+      "reason": "Every interactive element shows the same focus ring: outline focus-ring-width in border-focus, focus-ring-offset away (fields included); the references draw field focus inside or on the border.",
+      "source": "DESIGN.md line 210 (focus ring rule)",
+      "status": "seeded"
+    },
+    {
+      "entry": "search-field.*",
+      "measure": "focusRingOffset",
+      "reason": "Every interactive element shows the same focus ring: outline focus-ring-width in border-focus, focus-ring-offset away (fields included); the references draw field focus inside or on the border.",
+      "source": "DESIGN.md line 210 (focus ring rule)",
+      "status": "seeded"
+    },
+    {
+      "entry": "select.*",
+      "measure": "focusRingOffset",
+      "reason": "Every interactive element shows the same focus ring: outline focus-ring-width in border-focus, focus-ring-offset away (fields included); the references draw field focus inside or on the border.",
+      "source": "DESIGN.md line 210 (focus ring rule)",
+      "status": "seeded"
+    },
+    {
+      "entry": "textarea.*",
+      "measure": "focusRingOffset",
+      "reason": "Every interactive element shows the same focus ring: outline focus-ring-width in border-focus, focus-ring-offset away (fields included); the references draw field focus inside or on the border.",
+      "source": "DESIGN.md line 210 (focus ring rule)",
+      "status": "seeded"
+    },
+    {
+      "entry": "user-chip.default",
+      "measure": "focusRingOffset",
+      "reason": "Every interactive element shows the same focus ring, focus-ring-offset away (the chip is a button).",
+      "source": "DESIGN.md line 210 (focus ring rule)",
+      "status": "seeded"
+    }
+  ]
+}

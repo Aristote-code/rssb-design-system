@@ -3,7 +3,7 @@
   "name": "RadioGroup",
   "title": "Radio",
   "propsType": "RadioGroupProps",
-  "status": "draft",
+  "status": "approved",
   "summary": "One question with two to seven answers that exclude each other, all visible at once, such as how to receive a pension. RadioGroup asks the question; each Radio is one answer.",
   "group": "forms",
   "page": "/components/radio",

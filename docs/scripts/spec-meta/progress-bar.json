@@ -1,0 +1,136 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/progress-bar.spec.json. Only judgement lives here; props, values, defaults, tokens and sizes are read from registry/ui/progress-bar.tsx and tokens/tokens.json. Set status to \"approved\" when the component is reviewed.",
+  "name": "ProgressBar",
+  "title": "Progress bar",
+  "status": "approved",
+  "summary": "Shows how far a measurable task has got, such as \"Uploading payslip.pdf, 64%\", with time left under the bar and the outcome in words when it ends.",
+  "group": "display",
+  "page": "/components/progress-bar",
+  "keywords": [
+    "progress",
+    "progress bar",
+    "progress indicator",
+    "upload progress",
+    "determinate",
+    "percentage",
+    "meter",
+    "loading bar"
+  ],
+  "element": "div",
+  "importPath": "@/components/ui/progress-bar",
+  "dependencies": [
+    "@/lib/cn (docs/lib/cn.ts)",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)",
+    "@/components/ui/icon (docs/registry/ui/icon.tsx + icon-data.ts)"
+  ],
+  "sizes": {
+    "sm": {
+      "use": "Track 4 (progress-sm-height). Inside a list item, a file row or a dense card, where several bars stack."
+    },
+    "md": {
+      "use": "Track 8 (progress-md-height). The default: one task on its own, in a card, panel or dialog."
+    }
+  },
+  "states": {
+    "default": {
+      "trigger": "status \"active\" (default), value 0 to 100.",
+      "behaviour": "bg-progress indicator on a bg-muted track, width = value %, moving in duration-fast (at once under reduced motion). Value at the end of the label row; hint (time left) in text-muted under the bar."
+    },
+    "success": {
+      "trigger": "status \"success\" when the task is done.",
+      "behaviour": "The bar keeps bg-progress (at 100). The hint line starts with the status-success icon and says the outcome in the past tense, both in text-success, and is announced once."
+    },
+    "error": {
+      "trigger": "status \"error\" when the task stopped.",
+      "behaviour": "The bar stays where it stopped, in bg-progress. The hint line starts with the status-error icon and says what happened and how to fix it, in text-error, announced once."
+    }
+  },
+  "slots": {
+    "label": "What is progressing, named: \"Uploading payslip.pdf\", \"Sending 3 files\". Never \"Upload in progress…\". caption-medium text-primary above the bar; wraps.",
+    "valueText": "At the end of the label row in caption-bold: the percent (\"64%\", the default) or the steps (\"2 of 3 files\").",
+    "hint": "One line under the bar. Active: time left in words, generously rounded: \"About 15 seconds left\" (never \"15s\"). Success: the past tense, \"Uploaded\". Error: what happened and how to fix it: \"The file is larger than 5 MB. Choose a smaller file\"."
+  },
+  "inheritedProps": {
+    "id": {
+      "description": "Id of the wrapper; the label, hint and status ids are derived from it. Generated when left out."
+    },
+    "className": {
+      "description": "Layout only (margin, width, flex). The bar fills its container; never set its colour, height or radius."
+    },
+    "ref": {
+      "type": "Ref<HTMLDivElement>",
+      "description": "Forwarded to the wrapper."
+    }
+  },
+  "accessibility": [
+    "The bar is role=\"progressbar\" with aria-valuemin 0, aria-valuemax 100, aria-valuenow (rounded) and aria-valuetext (the value text: \"64%\" or \"2 of 3 files\"), named by the visible label (aria-labelledby) and described by the hint (aria-describedby).",
+    "The value beside the label is aria-hidden: it is read once, as the progressbar's value text.",
+    "Progress is not announced as it moves. The outcome is: on success or error the hint goes into a role=\"status\" region that is always present, so it is read once (\"Uploaded\", or the error).",
+    "Success and error never rely on colour: the bar keeps its colour, and a status icon plus words say the outcome. Never a green bar alone.",
+    "The bg-progress indicator is at least 3:1 against its bg-muted track and the surfaces around it in both themes; the hint is text-muted (4.5:1), the outcome text-success or text-error.",
+    "Unknown progress is not a progress bar: use Spinner. A task that can be stopped (an upload) gets a Button ghost sm \"Cancel upload\" at the end of the label row.",
+    "Width changes animate in duration-fast and stop under prefers-reduced-motion."
+  ],
+  "related": [
+    {
+      "id": "button",
+      "relation": "A pressed button that starts the wait shows Button loading, at once, with its label kept; never a Spinner inside or beside the button."
+    },
+    {
+      "id": "spinner",
+      "relation": "Progress that cannot be measured, for a few seconds: Spinner with words."
+    },
+    {
+      "id": "skeleton",
+      "relation": "Never a Skeleton for an upload or a download: show its progress."
+    },
+    {
+      "id": "badge",
+      "relation": "A process that takes days (a claim in review) is a status Badge plus a timeline of steps, not a progress bar."
+    }
+  ],
+  "propAliases": {
+    "percent": "value",
+    "progress": "value",
+    "now": "value",
+    "max": "nothing: value is a percent, 0 to 100",
+    "title": "label",
+    "text": "label",
+    "children": "label",
+    "formattedValue": "valueText",
+    "valueLabel": "valueText",
+    "valueFormatter": "valueText (a string)",
+    "helperText": "hint",
+    "description": "hint",
+    "caption": "hint",
+    "timeLeft": "hint",
+    "message": "hint",
+    "variant": "status",
+    "state": "status",
+    "color": "nothing: status sets the icon and words; the bar keeps its colour",
+    "isComplete": "status=\"success\"",
+    "isError": "status=\"error\"",
+    "indeterminate": "nothing: use Spinner",
+    "labelPosition": "nothing: label above, value at the end of its row, hint below"
+  },
+  "valueAliases": {
+    "size": {
+      "small": "sm",
+      "medium": "md",
+      "default": "md",
+      "lg": "md",
+      "large": "md"
+    },
+    "status": {
+      "default": "active",
+      "loading": "active",
+      "inProgress": "active",
+      "complete": "success",
+      "completed": "success",
+      "done": "success",
+      "failed": "error",
+      "danger": "error",
+      "destructive": "error"
+    }
+  }
+}

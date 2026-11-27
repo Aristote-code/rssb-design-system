@@ -13,6 +13,12 @@ Quality over speed: the user said "don't rush, I need it done perfectly". You ca
 - Forms rules already in DESIGN.md (label, field, message under it; "(Optional)" only; group hint under the legend) apply wherever your component uses fields.
 - **Every example is centred in its preview** using the docs' shared `ExampleWidth` (`docs/components/docs/ExampleWidth.tsx`: `fit | field | form | wide | full`); never a page-local width wrapper. `preview-centre.test.mjs` must pass for your page.
 
+## Speed (user direction 2026-11-27: rounds were taking hours)
+- Read ONLY: AGENTS.md "Adding a component", DESIGN.md sections your component touches, the decisions for your component, your component's reference folders, and one similar existing component as a pattern. Do not read the whole system.
+- While building, test only your component: `npm run test:components -- --only <id>` (add `preview-centre` once at the end). Do not re-run other components' tests.
+- Screenshots: the reference comparison image plus light/dark at 1440 and 390 of your page. No before/after sets unless you changed an existing component.
+- Use the shared server on 3310 (`VERIFY_BASE=http://localhost:3310`) unless your prompt gives you a port.
+
 ## Build
 1. Scaffold with `cd docs && npm run new:component -- <id> "<Name>" <group>` (command given below).
 2. Registry source on the preset, reusing existing components; forwardRef; native attributes pass through; controlled + uncontrolled where it applies.

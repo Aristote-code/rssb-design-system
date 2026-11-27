@@ -139,8 +139,15 @@
     max-width: 100%;
     margin-inline: auto;
   }
+  /* A fit block lays out several items (a row of Buttons, sizes side by side) the way the frame
+     used to: in a wrapping row, centred, 16 apart. One item is unaffected. */
   .docs-example[data-example-width="fit"] {
     width: fit-content;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-16);
   }
   .docs-example[data-example-width="field"],
   .docs-example[data-example-width="form"],

@@ -248,7 +248,7 @@ export type DropdownMenuTriggerProps = {
   asChild?: boolean;
 };
 
-/** Wraps the RSSB Button that opens the menu and gives it aria-haspopup, aria-expanded and aria-controls. */
+/** Wraps the RSSB Button (or UserChip) that opens the menu and gives it aria-haspopup, aria-expanded and aria-controls. */
 export const DropdownMenuTrigger = React.forwardRef<HTMLButtonElement, DropdownMenuTriggerProps>(function DropdownMenuTrigger({ children, asChild: _asChild, ...props }, ref) {
   const state = useMenuState("DropdownMenuTrigger");
   const child = React.Children.only(children) as React.ReactElement<{ disabled?: boolean }>;
@@ -257,7 +257,7 @@ export const DropdownMenuTrigger = React.forwardRef<HTMLButtonElement, DropdownM
   React.useEffect(() => {
     if (process.env.NODE_ENV === "production") return;
     const el = state.triggerRef.current;
-    if (el && el.dataset.rssb !== "button") console.warn("DropdownMenuTrigger: the trigger must be one RSSB Button (<Button> from @/components/ui/button), not another element.");
+    if (el && el.dataset.rssb !== "button" && el.dataset.rssb !== "user-chip") console.warn("DropdownMenuTrigger: the trigger must be one RSSB Button (<Button> from @/components/ui/button) or the RSSB UserChip, not another element.");
   }, [state.triggerRef]);
   return (
     <Menu.Trigger

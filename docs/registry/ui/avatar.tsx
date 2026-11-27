@@ -1,0 +1,157 @@
+"use client";
+
+/**
+ * RSSB Avatar: a person or an organisation shown as a small round (person) or rounded-square
+ * (organisation) mark, beside or in place of their name.
+ *
+ *   <Avatar name="Uwase Mutoni" />                              initials "UM" in a 40 circle
+ *   <Avatar name="Umucyo Builders Ltd" kind="organisation" />   "UB" in a rounded square
+ *   <Avatar size="xs" name="Uwase Mutoni" decorative />         beside the printed name
+ *
+ * Content, in this order: the image (src) once it has loaded; else the initials of the name; else an
+ * icon (user for a person, building for an organisation). Initials: the first letter of the first two
+ * words of the name as stored (family name first is kept), upper-cased for the language (lang); one
+ * letter at xs (24), two from sm (32) up, none at 2xs (16), which shows the icon. One neutral fill
+ * for everyone (bg-avatar), initials and icon in text-secondary.
+ *
+ * Needs: the RSSB tokens (tokens.css) and Tailwind preset (rssb-preset.cjs), Tailwind CSS 3.4+, the
+ * RSSB Icon (icon.tsx + icon-data.ts) and the cn helper. Every class is an RSSB preset class, so
+ * every colour, size and space comes from a token.
+ */
+import * as React from "react";
+import { cn } from "@/lib/cn";
+import { Icon, type IconSize } from "./icon";
+
+/** 2xs 16, xs 24, sm 32, md 40 (default), lg 48, xl 64. */
+export type AvatarSize = "2xs" | "xs" | "sm" | "md" | "lg" | "xl";
+
+/** person: round. organisation (an employer, health facility, bank): a rounded square. */
+export type AvatarKind = "person" | "organisation";
+
+/**
+ * Colour classes per kind, read by npm run check:contrast and npm run specs. Each class is a
+ * semantic token of the same name. The avatar is not interactive: one state. The fill shows behind
+ * the initials and the icon, and while an image loads.
+ */
+const colours: Record<AvatarKind, { bg: string; fg: string }> = {
+  person: {
+    bg: "bg-avatar",
+    fg: "text-secondary",
+  },
+  organisation: {
+    bg: "bg-avatar",
+    fg: "text-secondary",
+  },
+};
+
+/* Per size: the box (avatar-16 ... avatar-64) and the initials style (on the box; the letters inherit
+   it). No letters at 16. npm run specs reads this map. */
+const sizes: Record<AvatarSize, string> = {
+  "2xs": "size-avatar-16",
+  xs: "size-avatar-24 text-caption-bold",
+  sm: "size-avatar-32 text-caption-bold",
+  md: "size-avatar-40 text-content-bold",
+  lg: "size-avatar-48 text-content-bold",
+  xl: "size-avatar-64 text-feature-bold",
+};
+
+/* Per size: how many initials fit, the fallback icon (icon-16 at 16 to 32, icon-20 at 40, icon-24 at
+   48 and 64), and the organisation radius (radius-sm at 16 and 24, radius-md from 32). One initial at
+   24: two 14px letters do not fit a 24 circle and 10px letters are too small to read. */
+const content: Record<AvatarSize, { letters: 0 | 1 | 2; icon: IconSize; square: string }> = {
+  "2xs": { letters: 0, icon: 16, square: "rounded-sm" },
+  xs: { letters: 1, icon: 16, square: "rounded-sm" },
+  sm: { letters: 2, icon: 16, square: "rounded-md" },
+  md: { letters: 2, icon: 20, square: "rounded-md" },
+  lg: { letters: 2, icon: 24, square: "rounded-md" },
+  xl: { letters: 2, icon: 24, square: "rounded-md" },
+};
+
+/* A fixed square that never shrinks in a flex row; the content is centred and clipped to the shape.
+   select-none: the initials are a picture, not text to copy. */
+const base = "relative inline-flex shrink-0 select-none items-center justify-center overflow-hidden font-sans align-middle";
+
+/** The first letter of each of the first `count` words, upper-cased for the language. */
+function initialsOf(name: string | undefined, count: number, lang: string | undefined) {
+  if (!name || count === 0) return "";
+  const words = name.trim().split(/\s+/).filter(Boolean);
+  let out = "";
+  for (const word of words) {
+    // The first letter (or digit) of the word: skips a leading bracket or quote, keeps é, ŝ ...
+    const first = Array.from(word).find((ch) => /[\p{L}\p{N}]/u.test(ch));
+    if (!first) continue;
+    out += first;
+    if (Array.from(out).length === count) break;
+  }
+  try {
+    return out.toLocaleUpperCase(lang || "en");
+  } catch {
+    return out.toUpperCase();
+  }
+}
+
+export type AvatarProps = Omit<React.HTMLAttributes<HTMLSpanElement>, "children"> & {
+  /** 2xs 16, xs 24, sm 32, md 40 (default), lg 48, xl 64. One size per list: xs beside one line of text, sm or md beside two, lg on a card, xl in a profile header. */
+  size?: AvatarSize;
+  /** "person" (default, round) or "organisation" (rounded square) for an employer, health facility or bank. */
+  kind?: AvatarKind;
+  /** The full name as stored ("Uwase Mutoni", "Umucyo Builders Ltd"). Gives the initials and the accessible name. Without it the avatar shows the icon. */
+  name?: string;
+  /** Image URL. Shown once it loads; while it loads, and if it fails, the initials or the icon show. */
+  src?: string;
+  /** true when the name is printed beside the avatar (lists, the UserChip): hidden from screen readers, so the name is not read twice. */
+  decorative?: boolean;
+};
+
+/** A person or an organisation as a small mark: image, else initials, else an icon. Not interactive. */
+export const Avatar = React.forwardRef<HTMLSpanElement, AvatarProps>(function Avatar(
+  { size = "md", kind = "person", name, src, decorative = false, lang, className, ...props },
+  ref,
+) {
+  const box = sizes[size] ?? sizes.md;
+  const s = content[size] ?? content.md;
+  const c = colours[kind] ?? colours.person;
+  const [failed, setFailed] = React.useState(false);
+  const imgRef = React.useRef<HTMLImageElement | null>(null);
+
+  // A new src gets a new chance to load.
+  React.useEffect(() => setFailed(false), [src]);
+  // An image that failed before hydration fired its error event before React listened.
+  React.useEffect(() => {
+    const img = imgRef.current;
+    if (img && img.complete && img.naturalWidth === 0) setFailed(true);
+  }, [src]);
+
+  const initials = initialsOf(name, s.letters, lang);
+  const label = name?.trim();
+  const hidden = decorative || !label;
+  const a11y = hidden ? { "aria-hidden": true as const } : { role: "img", "aria-label": label };
+
+  return (
+    <span
+      ref={ref}
+      data-rssb="avatar"
+      data-size={size}
+      data-kind={kind}
+      lang={lang}
+      {...a11y}
+      {...props}
+      className={cn(base, box, kind === "organisation" ? s.square : "rounded-full", c.bg, c.fg, className)}
+    >
+      {initials ? (
+        <span aria-hidden="true" data-part="initials">
+          {initials}
+        </span>
+      ) : (
+        <span aria-hidden="true" data-part="icon" className="flex">
+          <Icon name={kind === "organisation" ? "building" : "user"} size={s.icon} />
+        </span>
+      )}
+      {src && !failed ? (
+        // The fill and the initials stay underneath while the image loads; it covers them once painted.
+        // eslint-disable-next-line @next/next/no-img-element
+        <img ref={imgRef} src={src} alt="" data-part="image" onError={() => setFailed(true)} className="absolute inset-0 size-full object-cover" />
+      ) : null}
+    </span>
+  );
+});

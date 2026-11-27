@@ -1,0 +1,180 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/card.spec.json. Only judgement lives here; props, values, defaults, tokens and sizes are read from registry/ui/card.tsx (Card, and CardHeader, CardTitle, CardDescription, CardFooter and CardSelectable as parts) and tokens/tokens.json. The colour tokens per variant are the `colours` table in the source (checked by npm run check:contrast); the part and state tokens are in its `parts` table and written out in the states below. Set status to \"approved\" when the component is reviewed.",
+  "name": "Card",
+  "title": "Card",
+  "status": "approved",
+  "summary": "A bordered surface that groups the content about one thing, such as a contribution period, a claim or a dependant: a header with the title, any content and an optional footer action. A card can also be a whole-card link, or one option of a radio or checkbox group.",
+  "group": "display",
+  "page": "/components/card",
+  "keywords": [
+    "card",
+    "container",
+    "panel",
+    "tile",
+    "box",
+    "surface",
+    "summary card",
+    "link card",
+    "clickable card",
+    "selectable card",
+    "radio card",
+    "checkbox card",
+    "option card",
+    "card header",
+    "card footer",
+    "eyebrow"
+  ],
+  "element": "div",
+  "importPath": "@/components/ui/card",
+  "dependencies": [
+    "@/lib/cn (docs/lib/cn.ts)",
+    "icon.tsx and icon-data.ts beside it (docs/registry/ui/icon.tsx, the link card's chevron)",
+    "for CardSelectable: radio.tsx or checkbox.tsx (with field.tsx) for the control it wraps",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)"
+  ],
+  "variants": {
+    "outline": {
+      "intent": "The card: bg-surface with a 1px border-default edge, radius-lg, no shadow. On RSSB's white page the edge, not a shadow, separates the card.",
+      "use": "A contribution period, a claim, a dependant, an employer account, a statement; a grid of summary figures; a whole-card link to a record.",
+      "avoid": "Page sections (use a heading and dividers), a single line of text, or anything inside another card."
+    },
+    "subtle": {
+      "intent": "A quiet fill with no edge, one step darker than the card around it: bg-subtle in light, bg-page in dark (bg-subtle is the same as bg-surface in dark). For a group inside a card or a panel.",
+      "use": "The employer's details inside an account card; a summary block inside a side panel.",
+      "avoid": "A card on the page (use outline), and nesting outline cards."
+    }
+  },
+  "sizes": {},
+  "states": {
+    "default": {
+      "trigger": "At rest.",
+      "behaviour": "outline: bg-surface fill, border-default edge. subtle: bg-subtle fill (bg-page in dark), no edge. Title text-primary, eyebrow and description text-secondary."
+    },
+    "hover": {
+      "trigger": "Pointer over a link card (CardTitle href) or over a selectable card that can still be chosen.",
+      "behaviour": "The edge turns border-strong; the fill does not change. A static card has no hover. On a selectable card the control shows its own hover (border-primary circle or box)."
+    },
+    "focus-visible": {
+      "trigger": "Keyboard focus on a link card's title link, or on the control of a selectable card.",
+      "behaviour": "Link card: a focus-ring-width outline in border-focus, focus-ring-offset round the whole card (the link's own outline gives way). Selectable card: the Radio or Checkbox draws its own ring. Never remove it."
+    },
+    "selected": {
+      "trigger": "The Radio or Checkbox inside a CardSelectable is checked.",
+      "behaviour": "bg-primary-subtle fill, a 1px border-selected edge (no change of width), the checked control, and the description in text-primary on the tint. The checked control is the cue that does not rely on colour."
+    },
+    "disabled": {
+      "trigger": "disabled on the Radio or Checkbox inside a CardSelectable, or on its group.",
+      "behaviour": "bg-subtle fill, border-default edge, no hover; the control and label draw their disabled look and the description keeps text-muted, because it says why. A static or link card is never disabled."
+    }
+  },
+  "slots": {
+    "children": "CardHeader, then any content (text, a definition list, figures, a Badge), then an optional CardFooter."
+  },
+  "inheritedProps": {
+    "id": {
+      "description": "Id of the card element."
+    },
+    "aria-label": {
+      "description": "Names a section or article card that has no CardTitle. With a CardTitle, the card is named by it (aria-labelledby)."
+    },
+    "className": {
+      "description": "Layout only (margin, width, grid placement). Never colour, padding, radius or shadow."
+    },
+    "ref": {
+      "type": "Ref<HTMLElement>",
+      "description": "Forwarded to the card element."
+    }
+  },
+  "accessibility": [
+    "A static card is a div. Use as=\"section\" when the card is a region of the page (it is named by its CardTitle with aria-labelledby) and as=\"article\" for a self-contained item in a feed. Cards in a list go in a ul with one li per card.",
+    "CardTitle is a real heading (h3 by default): pick the level by the page outline, never by size, so screen reader users can jump from card to card.",
+    "A link card is one link: the title's <a> is stretched over the card with a pseudo-element, so the whole card is one target and the link's name is the title alone (not every word on the card). Its CardDescriptions describe it (aria-describedby). Never wrap a card in <a>, and put no other link or button inside a link card.",
+    "A link card shows the focus ring round the whole card while its link has keyboard focus; the trailing chevron-right is decorative.",
+    "A selectable card wraps a real Radio (inside a RadioGroup) or Checkbox (inside a CheckboxGroup): the native control gives the keyboard (Tab, arrow keys between radios, Space), the focus ring, the form value and the error. The option's <label> is stretched over the card, so a press anywhere on it chooses the option. The card never carries role, aria-checked or tabindex of its own.",
+    "A group of selectable cards is a Fieldset (RadioGroup or CheckboxGroup): legend, hint, the cards, then the error under them.",
+    "Selected is shown by the checked control, not by the tint or the edge alone. The control is visible in every state.",
+    "Status inside a card is a word (a Badge), never the edge colour or a dot.",
+    "Titles, eyebrows and descriptions come from the translation files and wrap; nothing is truncated, and the card grows."
+  ],
+  "related": [
+    {
+      "id": "radio",
+      "relation": "CardSelectable wraps a Radio inside a RadioGroup when the options need more than a line each, such as payment methods or plans."
+    },
+    {
+      "id": "checkbox",
+      "relation": "CardSelectable wraps a Checkbox inside a CheckboxGroup for several choices drawn as cards."
+    },
+    {
+      "id": "field",
+      "relation": "A group of selectable cards is a Fieldset (RadioGroup or CheckboxGroup): legend, hint, cards, error."
+    },
+    {
+      "id": "button",
+      "relation": "The header action is a Button, usually tertiary sm; the footer action is a link sm Button (variant=\"link\"), whose label lines up with the content edge. At most one primary Button per view across all cards."
+    },
+    {
+      "id": "badge",
+      "relation": "The status of the thing a card is about (Paid, Overdue) is a Badge inside the card, never the card's colour."
+    },
+    {
+      "id": "empty-state",
+      "relation": "A card with nothing to show holds an empty state aligned to the start."
+    }
+  ],
+  "propAliases": {
+    "type": "variant",
+    "appearance": "variant",
+    "elevation": "nothing: a card has an edge and no shadow (variant outline)",
+    "shadow": "nothing: a card has an edge and no shadow (variant outline)",
+    "bordered": "variant=\"outline\" (the default)",
+    "size": "padding (on Card); size on CardTitle sets the title style",
+    "spacing": "padding",
+    "compact": "padding=\"md\"",
+    "asChild": "CardTitle href (a link card), or as on Card for the element",
+    "onClick": "CardTitle href for a link card, or CardSelectable for an option; never a clickable div",
+    "clickable": "CardTitle href",
+    "interactive": "CardTitle href",
+    "link": "CardTitle href",
+    "to": "CardTitle href",
+    "selected": "CardSelectable around a Radio or Checkbox; the group's value decides",
+    "checked": "CardSelectable around a Radio or Checkbox; the group's value decides",
+    "title": "CardTitle (a child of CardHeader)",
+    "heading": "CardTitle",
+    "subtitle": "CardDescription",
+    "category": "eyebrow (on CardHeader)",
+    "overline": "eyebrow (on CardHeader)",
+    "label": "eyebrow (on CardHeader), or CardTitle",
+    "actions": "action (on CardHeader) for a whole-card action, or CardFooter for the forward action",
+    "extra": "action (on CardHeader)",
+    "headingLevel": "as (on CardTitle)",
+    "level": "as (on CardTitle)"
+  },
+  "valueAliases": {
+    "variant": {
+      "default": "outline",
+      "bordered": "outline",
+      "outlined": "outline",
+      "border": "outline",
+      "elevated": "outline (a card has no shadow)",
+      "shadow": "outline (a card has no shadow)",
+      "filled": "subtle",
+      "muted": "subtle",
+      "plain": "subtle",
+      "ghost": "subtle"
+    },
+    "padding": {
+      "lg": "responsive (24 from the sm breakpoint up, 16 below)",
+      "large": "responsive",
+      "default": "responsive",
+      "sm": "md",
+      "small": "md",
+      "compact": "md",
+      "medium": "md"
+    },
+    "as": {
+      "aside": "section",
+      "li": "div inside an li (put the li around the card)"
+    }
+  }
+}

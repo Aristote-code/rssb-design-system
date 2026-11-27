@@ -1,0 +1,717 @@
+{
+  "name": "UserChip",
+  "title": "User chip",
+  "id": "user-chip",
+  "status": "approved",
+  "summary": "The signed-in person in a small control at the edge of a product header (avatar, name, role, chevron) that opens their account menu. The menu starts with their avatar, full name, role and organisation, then the items you pass. Not for listing other people (use Avatar beside a name).",
+  "group": "display",
+  "page": "/components/user-chip",
+  "generated": {
+    "by": "docs/scripts/build-specs.mjs",
+    "from": [
+      "docs/registry/ui/user-chip.tsx",
+      "tokens/tokens.json",
+      "docs/scripts/spec-meta/user-chip.json",
+      "docs/node_modules/@types/react/index.d.ts"
+    ],
+    "regenerate": "cd docs && npm run specs",
+    "note": "Generated file. Do not edit by hand; change the sources and regenerate."
+  },
+  "themes": {
+    "light": "Values from the RSSB Figma file (exceptions in tokens/PROPOSALS.md).",
+    "dark": "PROPOSAL, not yet in Figma (tokens/PROPOSALS.md section 1). Use the semantic tokens; never hard-code a dark value."
+  },
+  "import": {
+    "statement": "import { UserChip } from \"@/components/ui/user-chip\";",
+    "path": "@/components/ui/user-chip",
+    "registry": "docs/registry/ui/user-chip.tsx",
+    "howToInstall": "Copy docs/registry/ui/user-chip.tsx to components/ui/user-chip.tsx unchanged.",
+    "dependencies": [
+      "RSSB Dropdown menu (docs/registry/ui/dropdown-menu.tsx) and so @radix-ui/react-dropdown-menu and @radix-ui/react-slot: the chip opens it, and the menu items are its parts",
+      "RSSB Avatar (docs/registry/ui/avatar.tsx)",
+      "RSSB Icon: icon.tsx and icon-data.ts (docs/registry/ui/)",
+      "@/lib/cn (docs/lib/cn.ts)",
+      "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)"
+    ]
+  },
+  "element": "button",
+  "replacesElements": [],
+  "extends": [
+    "Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, \"children\" | \"type\" | \"name\" | \"role\">"
+  ],
+  "props": [
+    {
+      "name": "name",
+      "type": "string",
+      "default": null,
+      "required": true,
+      "source": "own",
+      "description": "The person's full name as stored (\"Uwase Mutoni\"). The chip's accessible name; cut with an ellipsis in a narrow chip, whole in the menu."
+    },
+    {
+      "name": "role",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "Their role in this product, sentence case (\"Employer administrator\", \"Member\", \"Claims officer\"). Second line of the chip and of the menu's first block."
+    },
+    {
+      "name": "organisation",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "The organisation they act for (\"Umucyo Builders Ltd\"). Shown only in the menu's first block, under the role."
+    },
+    {
+      "name": "src",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "Photo URL, passed to the Avatar. Without it (or until it loads) the avatar shows the initials."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "default": null,
+      "required": true,
+      "source": "own",
+      "description": "The menu items after the identity block: DropdownMenuItem, DropdownMenuSeparator, DropdownMenuRadioGroup ... Sign out last, after a separator."
+    },
+    {
+      "name": "align",
+      "type": "\"start\" | \"end\"",
+      "values": [
+        "start",
+        "end"
+      ],
+      "default": "end",
+      "required": false,
+      "source": "own",
+      "description": "\"end\" (default): the menu lines up with the chip's end, for a chip at the right of a header. \"start\" for a chip at the left (a side navigation)."
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "Controlled open state of the menu. Leave out to let the menu manage it."
+    },
+    {
+      "name": "defaultOpen",
+      "type": "boolean",
+      "default": false,
+      "required": false,
+      "source": "own",
+      "description": "Open the menu on first render (uncontrolled)."
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "Called with true when the menu opens and false when it closes."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "source": "inherited",
+      "description": "Layout only (margin, max-width, flex). Never colour, height, padding or radius."
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "source": "inherited",
+      "description": "Not needed: the name labels the chip. Never replace it with \"Account\" or \"Menu\"."
+    }
+  ],
+  "parts": [],
+  "variants": [
+    {
+      "name": "default",
+      "default": false,
+      "intent": "The one look, the Outline Button's: bg-surface with a border-soft edge and shadow-control, radius-md, 48 tall (control-lg-height), with an md Avatar, the name in caption-bold text-primary over the role in caption-regular text-secondary, and a 20 chevron-down in icon-default.",
+      "use": "The signed-in member, employer administrator, health facility officer or RSSB officer, at the end of the product header or at the foot of a side navigation.",
+      "avoid": "Other people (an employee list, a reviewer): use Avatar beside the name. A sign-in link for someone not signed in: use a Button.",
+      "tokens": {
+        "default": {
+          "background": {
+            "token": "bg-surface",
+            "var": "--rssb-bg-surface",
+            "light": "#ffffff",
+            "dark": "#1a222c"
+          },
+          "label": {
+            "token": "text-primary",
+            "var": "--rssb-text-primary",
+            "light": "#10161d",
+            "dark": "#f9f9fb"
+          },
+          "border": {
+            "token": "border-soft",
+            "var": "--rssb-border-soft",
+            "light": "#ced2da",
+            "dark": "#414e62"
+          },
+          "shadow": {
+            "token": "shadow-control",
+            "var": "--rssb-shadow-control",
+            "light": "0px 1px 2px 0px #10161d0d",
+            "dark": "0px 1px 2px 0px #0000004d"
+          }
+        },
+        "hover": {
+          "background": {
+            "token": "bg-muted",
+            "var": "--rssb-bg-muted",
+            "light": "#f2f4f7",
+            "dark": "#2a3442"
+          },
+          "label": {
+            "token": "text-primary",
+            "var": "--rssb-text-primary",
+            "light": "#10161d",
+            "dark": "#f9f9fb"
+          },
+          "border": {
+            "token": "border-soft",
+            "var": "--rssb-border-soft",
+            "light": "#ced2da",
+            "dark": "#414e62"
+          },
+          "shadow": {
+            "token": "shadow-control",
+            "var": "--rssb-shadow-control",
+            "light": "0px 1px 2px 0px #10161d0d",
+            "dark": "0px 1px 2px 0px #0000004d"
+          }
+        },
+        "pressed": {
+          "background": {
+            "token": "bg-muted",
+            "var": "--rssb-bg-muted",
+            "light": "#f2f4f7",
+            "dark": "#2a3442"
+          },
+          "label": {
+            "token": "text-primary",
+            "var": "--rssb-text-primary",
+            "light": "#10161d",
+            "dark": "#f9f9fb"
+          },
+          "border": {
+            "token": "border-soft",
+            "var": "--rssb-border-soft",
+            "light": "#ced2da",
+            "dark": "#414e62"
+          },
+          "shadow": {
+            "token": "shadow-control",
+            "var": "--rssb-shadow-control",
+            "light": "0px 1px 2px 0px #10161d0d",
+            "dark": "0px 1px 2px 0px #0000004d"
+          }
+        },
+        "focus-visible": {
+          "background": {
+            "token": "bg-surface",
+            "var": "--rssb-bg-surface",
+            "light": "#ffffff",
+            "dark": "#1a222c"
+          },
+          "label": {
+            "token": "text-primary",
+            "var": "--rssb-text-primary",
+            "light": "#10161d",
+            "dark": "#f9f9fb"
+          },
+          "border": {
+            "token": "border-soft",
+            "var": "--rssb-border-soft",
+            "light": "#ced2da",
+            "dark": "#414e62"
+          },
+          "shadow": {
+            "token": "shadow-control",
+            "var": "--rssb-shadow-control",
+            "light": "0px 1px 2px 0px #10161d0d",
+            "dark": "0px 1px 2px 0px #0000004d"
+          },
+          "outline": {
+            "token": "border-focus",
+            "var": "--rssb-border-focus",
+            "light": "#3725c7",
+            "dark": "#afa8e9"
+          }
+        }
+      }
+    }
+  ],
+  "sizes": [],
+  "states": [
+    {
+      "name": "default",
+      "trigger": "At rest.",
+      "behaviour": "Fill bg-surface, edge border-soft, shadow-control; name text-primary, role text-secondary, chevron icon-default."
+    },
+    {
+      "name": "hover",
+      "trigger": "The pointer over the chip.",
+      "behaviour": "Fill bg-muted, as the Outline Button; the edge and the shadow stay (duration-fast, ease-standard; no transition under reduced motion). The bg-avatar circle stays a step darker than the fill."
+    },
+    {
+      "name": "focus-visible",
+      "trigger": "Keyboard focus.",
+      "behaviour": "The focus ring, as the Outline Button: focus-ring-width in border-focus, focus-ring-offset away from the edge."
+    },
+    {
+      "name": "open",
+      "trigger": "The menu is open (aria-expanded=\"true\", data-state=\"open\").",
+      "behaviour": "Keeps the hover fill, bg-muted, while the menu shows. In the spec's tokens this is the pressed state."
+    },
+    {
+      "name": "narrow",
+      "trigger": "Below breakpoint-sm (640), or a layout that gives the chip less room than its text.",
+      "behaviour": "Below 640 the chip shows the avatar and the chevron only (84 across); the name stays its accessible name. In a narrow layout above 640 the name and the role end in an ellipsis; the menu shows them whole."
+    }
+  ],
+  "slots": [
+    {
+      "name": "name",
+      "description": "The person's full name as stored (Uwase Mutoni). The chip's accessible name; cut with an ellipsis in a narrow chip, whole and wrapping in the menu."
+    },
+    {
+      "name": "role",
+      "description": "Their role in this product, sentence case, from the translation files: Member, Employer administrator, Claims officer, Pensioner."
+    },
+    {
+      "name": "organisation",
+      "description": "The organisation they act for (Umucyo Builders Ltd, RSSB). Shown in the menu's first block only, under the role."
+    },
+    {
+      "name": "children",
+      "description": "The menu items after the identity block: DropdownMenuItem, DropdownMenuSeparator, DropdownMenuRadioGroup with a DropdownMenuLabel. Profile and settings first, Sign out last after a separator, as a default item (never red)."
+    }
+  ],
+  "sharedTokens": [
+    {
+      "token": "space-4",
+      "var": "--rssb-space-4",
+      "value": "4px"
+    },
+    {
+      "token": "border-width",
+      "var": "--rssb-border-width",
+      "value": "1px"
+    },
+    {
+      "token": "space-12",
+      "var": "--rssb-space-12",
+      "value": "12px"
+    },
+    {
+      "token": "space-0",
+      "var": "--rssb-space-0",
+      "value": "0px"
+    },
+    {
+      "token": "space-8",
+      "var": "--rssb-space-8",
+      "value": "8px"
+    },
+    {
+      "token": "radius-md",
+      "var": "--rssb-radius-md",
+      "value": "8px"
+    },
+    {
+      "token": "font-sans",
+      "var": "--rssb-font-sans",
+      "value": "\"DM Sans\", system-ui, sans-serif"
+    },
+    {
+      "token": "control-lg-height",
+      "var": "--rssb-control-lg-height",
+      "value": "48px",
+      "scaleStep": "space-48"
+    },
+    {
+      "token": "duration-fast",
+      "var": "--rssb-duration-fast",
+      "value": "150ms"
+    },
+    {
+      "token": "ease-standard",
+      "var": "--rssb-ease-standard",
+      "value": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "token": "focus-ring-width",
+      "var": "--rssb-focus-ring-width",
+      "value": "2px"
+    },
+    {
+      "token": "focus-ring-offset",
+      "var": "--rssb-focus-ring-offset",
+      "value": "2px"
+    },
+    {
+      "token": "border-focus",
+      "var": "--rssb-border-focus",
+      "light": "#3725c7",
+      "dark": "#afa8e9"
+    }
+  ],
+  "accessibility": [
+    "WAI-ARIA APG menu button: the chip is a <button> with aria-haspopup=\"menu\", aria-expanded and aria-controls (set by the Dropdown menu). Enter, Space or ArrowDown open the menu on the first item, ArrowUp on the last; Escape closes it and returns focus to the chip; Tab closes it and moves on.",
+    "The accessible name is the person's name (aria-labelledby on the name); the role and the organisation describe the chip (aria-describedby), so a screen reader says \"Uwase Mutoni, menu button, collapsed, Employer administrator, Umucyo Builders Ltd\". The menu is named by the chip.",
+    "Below breakpoint-sm the name and role are visually hidden, not removed: the avatar-and-chevron chip keeps the same name.",
+    "The menu's first block repeats the avatar, full name, role and organisation, untruncated. It is not an item: the arrow keys go from item to item.",
+    "48 tall (control-lg-height) and at least 84 across: a touch target in every layout. The avatar inside is decorative.",
+    "Name text-primary and role text-secondary on bg-surface and bg-muted; chevron icon-default; focus ring border-focus. The soft edge only has to stay visible: the name and the chevron identify the control, as on the Outline Button.",
+    "Names and roles come from the translation files and the member record; never fix the chip's width: give it room in the layout, and it cuts the text with an ellipsis only when the layout narrows it."
+  ],
+  "devWarnings": [],
+  "related": [
+    {
+      "id": "dropdown-menu",
+      "relation": "The menu the chip opens: pass DropdownMenuItem, DropdownMenuSeparator and DropdownMenuRadioGroup as the chip's children.",
+      "available": true
+    },
+    {
+      "id": "avatar",
+      "relation": "The md Avatar inside the chip and in the menu's first block. Use Avatar on its own for anyone who is not the signed-in person.",
+      "available": true
+    },
+    {
+      "id": "button",
+      "relation": "A Sign in Button takes the chip's place when nobody is signed in.",
+      "available": true
+    }
+  ],
+  "propAliases": {
+    "user": "name, role, organisation and src as separate props",
+    "fullName": "name",
+    "label": "name",
+    "subtitle": "role",
+    "description": "role",
+    "email": "role (RSSB shows the role in the product, not an email address)",
+    "company": "organisation",
+    "organization": "organisation",
+    "employer": "organisation",
+    "workspace": "organisation",
+    "avatar": "src (the chip draws its own Avatar)",
+    "image": "src",
+    "photo": "src",
+    "items": "children: DropdownMenuItem elements",
+    "menu": "children: DropdownMenuItem elements",
+    "size": "nothing: the chip has one size, 48 tall",
+    "showChevron": "nothing: the chip always opens the account menu, so the chevron always shows",
+    "showAvatar": "nothing: the chip always shows the avatar",
+    "isOpen": "open",
+    "onToggle": "onOpenChange",
+    "placement": "align"
+  },
+  "valueAliases": {
+    "align": {
+      "left": "start",
+      "right": "end"
+    }
+  },
+  "htmlAttributes": [
+    "about",
+    "accessKey",
+    "aria-activedescendant",
+    "aria-atomic",
+    "aria-autocomplete",
+    "aria-braillelabel",
+    "aria-brailleroledescription",
+    "aria-busy",
+    "aria-checked",
+    "aria-colcount",
+    "aria-colindex",
+    "aria-colindextext",
+    "aria-colspan",
+    "aria-controls",
+    "aria-current",
+    "aria-describedby",
+    "aria-description",
+    "aria-details",
+    "aria-disabled",
+    "aria-dropeffect",
+    "aria-errormessage",
+    "aria-expanded",
+    "aria-flowto",
+    "aria-grabbed",
+    "aria-haspopup",
+    "aria-hidden",
+    "aria-invalid",
+    "aria-keyshortcuts",
+    "aria-label",
+    "aria-labelledby",
+    "aria-level",
+    "aria-live",
+    "aria-modal",
+    "aria-multiline",
+    "aria-multiselectable",
+    "aria-orientation",
+    "aria-owns",
+    "aria-placeholder",
+    "aria-posinset",
+    "aria-pressed",
+    "aria-readonly",
+    "aria-relevant",
+    "aria-required",
+    "aria-roledescription",
+    "aria-rowcount",
+    "aria-rowindex",
+    "aria-rowindextext",
+    "aria-rowspan",
+    "aria-selected",
+    "aria-setsize",
+    "aria-sort",
+    "aria-valuemax",
+    "aria-valuemin",
+    "aria-valuenow",
+    "aria-valuetext",
+    "autoCapitalize",
+    "autoCorrect",
+    "autoFocus",
+    "autoSave",
+    "className",
+    "color",
+    "content",
+    "contentEditable",
+    "contextMenu",
+    "dangerouslySetInnerHTML",
+    "datatype",
+    "defaultChecked",
+    "defaultValue",
+    "dir",
+    "disabled",
+    "draggable",
+    "enterKeyHint",
+    "exportparts",
+    "form",
+    "formAction",
+    "formEncType",
+    "formMethod",
+    "formNoValidate",
+    "formTarget",
+    "hidden",
+    "id",
+    "inert",
+    "inlist",
+    "inputMode",
+    "is",
+    "itemID",
+    "itemProp",
+    "itemRef",
+    "itemScope",
+    "itemType",
+    "lang",
+    "nonce",
+    "onAbort",
+    "onAbortCapture",
+    "onAnimationEnd",
+    "onAnimationEndCapture",
+    "onAnimationIteration",
+    "onAnimationIterationCapture",
+    "onAnimationStart",
+    "onAnimationStartCapture",
+    "onAuxClick",
+    "onAuxClickCapture",
+    "onBeforeInput",
+    "onBeforeInputCapture",
+    "onBeforeToggle",
+    "onBlur",
+    "onBlurCapture",
+    "onCanPlay",
+    "onCanPlayCapture",
+    "onCanPlayThrough",
+    "onCanPlayThroughCapture",
+    "onChange",
+    "onChangeCapture",
+    "onClick",
+    "onClickCapture",
+    "onCompositionEnd",
+    "onCompositionEndCapture",
+    "onCompositionStart",
+    "onCompositionStartCapture",
+    "onCompositionUpdate",
+    "onCompositionUpdateCapture",
+    "onContextMenu",
+    "onContextMenuCapture",
+    "onCopy",
+    "onCopyCapture",
+    "onCut",
+    "onCutCapture",
+    "onDoubleClick",
+    "onDoubleClickCapture",
+    "onDrag",
+    "onDragCapture",
+    "onDragEnd",
+    "onDragEndCapture",
+    "onDragEnter",
+    "onDragEnterCapture",
+    "onDragExit",
+    "onDragExitCapture",
+    "onDragLeave",
+    "onDragLeaveCapture",
+    "onDragOver",
+    "onDragOverCapture",
+    "onDragStart",
+    "onDragStartCapture",
+    "onDrop",
+    "onDropCapture",
+    "onDurationChange",
+    "onDurationChangeCapture",
+    "onEmptied",
+    "onEmptiedCapture",
+    "onEncrypted",
+    "onEncryptedCapture",
+    "onEnded",
+    "onEndedCapture",
+    "onError",
+    "onErrorCapture",
+    "onFocus",
+    "onFocusCapture",
+    "onGotPointerCapture",
+    "onGotPointerCaptureCapture",
+    "onInput",
+    "onInputCapture",
+    "onInvalid",
+    "onInvalidCapture",
+    "onKeyDown",
+    "onKeyDownCapture",
+    "onKeyPress",
+    "onKeyPressCapture",
+    "onKeyUp",
+    "onKeyUpCapture",
+    "onLoad",
+    "onLoadCapture",
+    "onLoadStart",
+    "onLoadStartCapture",
+    "onLoadedData",
+    "onLoadedDataCapture",
+    "onLoadedMetadata",
+    "onLoadedMetadataCapture",
+    "onLostPointerCapture",
+    "onLostPointerCaptureCapture",
+    "onMouseDown",
+    "onMouseDownCapture",
+    "onMouseEnter",
+    "onMouseLeave",
+    "onMouseMove",
+    "onMouseMoveCapture",
+    "onMouseOut",
+    "onMouseOutCapture",
+    "onMouseOver",
+    "onMouseOverCapture",
+    "onMouseUp",
+    "onMouseUpCapture",
+    "onPaste",
+    "onPasteCapture",
+    "onPause",
+    "onPauseCapture",
+    "onPlay",
+    "onPlayCapture",
+    "onPlaying",
+    "onPlayingCapture",
+    "onPointerCancel",
+    "onPointerCancelCapture",
+    "onPointerDown",
+    "onPointerDownCapture",
+    "onPointerEnter",
+    "onPointerLeave",
+    "onPointerMove",
+    "onPointerMoveCapture",
+    "onPointerOut",
+    "onPointerOutCapture",
+    "onPointerOver",
+    "onPointerOverCapture",
+    "onPointerUp",
+    "onPointerUpCapture",
+    "onProgress",
+    "onProgressCapture",
+    "onRateChange",
+    "onRateChangeCapture",
+    "onReset",
+    "onResetCapture",
+    "onScroll",
+    "onScrollCapture",
+    "onScrollEnd",
+    "onScrollEndCapture",
+    "onSeeked",
+    "onSeekedCapture",
+    "onSeeking",
+    "onSeekingCapture",
+    "onSelect",
+    "onSelectCapture",
+    "onStalled",
+    "onStalledCapture",
+    "onSubmit",
+    "onSubmitCapture",
+    "onSuspend",
+    "onSuspendCapture",
+    "onTimeUpdate",
+    "onTimeUpdateCapture",
+    "onToggle",
+    "onTouchCancel",
+    "onTouchCancelCapture",
+    "onTouchEnd",
+    "onTouchEndCapture",
+    "onTouchMove",
+    "onTouchMoveCapture",
+    "onTouchStart",
+    "onTouchStartCapture",
+    "onTransitionCancel",
+    "onTransitionCancelCapture",
+    "onTransitionEnd",
+    "onTransitionEndCapture",
+    "onTransitionRun",
+    "onTransitionRunCapture",
+    "onTransitionStart",
+    "onTransitionStartCapture",
+    "onVolumeChange",
+    "onVolumeChangeCapture",
+    "onWaiting",
+    "onWaitingCapture",
+    "onWheel",
+    "onWheelCapture",
+    "part",
+    "popover",
+    "popoverTarget",
+    "popoverTargetAction",
+    "prefix",
+    "property",
+    "radioGroup",
+    "rel",
+    "resource",
+    "results",
+    "rev",
+    "security",
+    "slot",
+    "spellCheck",
+    "style",
+    "suppressContentEditableWarning",
+    "suppressHydrationWarning",
+    "tabIndex",
+    "title",
+    "translate",
+    "type",
+    "typeof",
+    "unselectable",
+    "value",
+    "vocab"
+  ],
+  "htmlAttributeSets": {}
+}

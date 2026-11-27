@@ -1,0 +1,55 @@
+{
+  "date": "2026-11-27T15:34:41.810Z",
+  "base": "http://localhost:3361",
+  "runs": 188,
+  "pages": 47,
+  "seconds": 779,
+  "partial": false,
+  "failures": [],
+  "rules": {
+    "align-edge": {
+      "severity": "error",
+      "tolerance": "start edges within 1px; flags a block 2–16px off its container's content edge (or the edge most siblings share), measured from the first thing it paints; aligned-to-a-sibling's-label indents, centred and list children excluded"
+    },
+    "grid-4": {
+      "severity": "error (padding, gap, vertical margin, one-line control height) / warn (content-driven heights, space measured between stacked siblings, docs chrome, the browser's 1px cell padding)",
+      "tolerance": "0.5px; 2px allowed (space-2); a 1px border counts with its padding; heights ≤ 64 of controls, data-rssb boxes and icons"
+    },
+    "gap-consistency": {
+      "severity": "error",
+      "tolerance": "gaps between 3+ repeated siblings within 1px; equal groups (a code in 3 + 3) allowed"
+    },
+    "text-clip": {
+      "severity": "error (cut off, overflow, text over text, a word alone on a line in a control) / warn (control label wraps)",
+      "tolerance": "1px; text with an ellipsis or inside a scroller is not cut off"
+    },
+    "overlap": {
+      "severity": "error",
+      "tolerance": "more than 1×1px; absolute / fixed overlays excluded"
+    },
+    "focus-ring": {
+      "severity": "error",
+      "tolerance": "ring ≥ 2px, ≥ 3:1 against the background behind it, not clipped by an overflow ancestor (real Tab presses)"
+    },
+    "target-size": {
+      "severity": "error (< 24×24 and not clear of other targets) / warn (< 24×24 passing WCAG 2.5.8 by spacing only; < 40 tall at 390)",
+      "tolerance": "0.5px; inline links in sentences exempt; labels and transparent ::before / ::after count"
+    },
+    "h-scroll": {
+      "severity": "error",
+      "tolerance": "1px; the cause found by removing elements until the page fits"
+    },
+    "token-only": {
+      "severity": "error / warn (docs chrome inside a preview, the browser's 1px cell padding)",
+      "tolerance": "exact match to a resolved --rssb-* value in the same theme; padding counts with a 1px edge"
+    },
+    "contrast-rendered": {
+      "severity": "error",
+      "tolerance": "4.5:1 text, 3:1 large text (≥ 24px, or ≥ 18.66px bold), 3:1 disabled (documented); colours composed with alpha and opacity"
+    },
+    "console": {
+      "severity": "error (console error, page error, HTTP error) / warn (console warning)",
+      "tolerance": "none"
+    }
+  }
+}

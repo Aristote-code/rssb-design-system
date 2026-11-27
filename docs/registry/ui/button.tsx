@@ -13,7 +13,7 @@ import { Slot, Slottable } from "@radix-ui/react-slot";
 import { cn } from "@/lib/cn";
 import { Icon, type IconName, type IconSize } from "./icon";
 
-export type ButtonVariant = "primary" | "secondary" | "tertiary" | "outline" | "ghost" | "destructive" | "destructive-confirm";
+export type ButtonVariant = "primary" | "secondary" | "tertiary" | "outline" | "ghost" | "destructive" | "destructive-confirm" | "link";
 export type ButtonSize = "sm" | "md" | "lg";
 
 /**
@@ -137,6 +137,21 @@ const colours: Record<ButtonVariant, VariantColours> = {
     borderDisabled: "data-[disabled]:border-transparent",
     ring: "focus-visible:focus-ring-error",
   },
+  /* A link-styled action: no fill, no edge, no padding, an underlined label in the link colour
+     (text-link), so it lines up with the text around it. Hover and press darken the label one step
+     (text-link-hover); disabled fades it to text-link-disabled and drops the underline. */
+  link: {
+    bg: "bg-transparent",
+    bgHover: "hover:bg-transparent",
+    bgPressed: "active:bg-transparent",
+    bgDisabled: "data-[disabled]:bg-transparent",
+    fg: "text-link",
+    fgHover: "hover:text-link-hover",
+    fgPressed: "active:text-link-hover",
+    fgDisabled: "data-[disabled]:text-link-disabled",
+    border: "border-transparent",
+    borderDisabled: "data-[disabled]:border-transparent",
+  },
 };
 
 /* While loading, hover and pressed keep the default colours: the button ignores presses. */
@@ -148,16 +163,24 @@ function colourClasses(variant: ButtonVariant, loading: boolean) {
 }
 
 const base = [
-  "relative inline-flex shrink-0 select-none items-center justify-center whitespace-nowrap align-middle no-underline",
-  "rounded-button-radius font-sans",
-  // Every variant has a border (transparent when it has no stroke), so labels line up.
-  "border border-solid",
+  "relative inline-flex shrink-0 select-none whitespace-nowrap font-sans",
   "focus-visible:focus-ring",
   // Disabled: a faded version of the variant; no hover or pressed change ([data-disabled] rules come last).
   "data-[disabled]:cursor-not-allowed",
   "transition-[background-color,color,border-color,box-shadow] duration-fast ease-standard motion-reduce:transition-none",
   "data-[loading]:cursor-progress",
 ].join(" ");
+
+/* Every variant but link is a box: centred content, button-radius, and a border (transparent when
+   it has no stroke), so labels line up. */
+const boxed = "items-center justify-center align-middle no-underline rounded-button-radius border border-solid";
+
+/* The link variant hugs its label: no padding and no border, so the label's first letter (or the
+   leading icon) is the button's left edge and lines up with the text above it. The label sets the
+   baseline (icons and the spinner are centred on the line), so in a sentence it sits on the text's
+   baseline; the label is underlined at rest (colour is never the only cue, D-C4), the focus ring is
+   rounded radius-sm (4), and disabled drops the underline. */
+const linkBox = "items-baseline [&>[aria-hidden]]:self-center align-baseline rounded-sm underline underline-offset-4 decoration-current data-[disabled]:no-underline";
 
 /* Height, padding, gap, label and icon size per size. Padding x is the token
    minus the border, so the label sits at the token's distance from the edge. */
@@ -171,6 +194,16 @@ const paddingX: Record<ButtonSize, string> = {
   sm: "px-[calc(var(--rssb-button-sm-padding-x)_-_var(--rssb-border-width))]",
   md: "px-[calc(var(--rssb-button-md-padding-x)_-_var(--rssb-border-width))]",
   lg: "px-[calc(var(--rssb-button-lg-padding-x)_-_var(--rssb-border-width))]",
+};
+/* Link sizes: only the type and the icon change. sm sets caption-bold (14/20) with 16 icons, beside
+   caption text and in card footers; md and lg set content-bold (16/24) with 20 icons, beside body
+   copy. The height is the line height (20 or 24), so the line it sits in does not grow; at sm a
+   transparent ::before reaches 2px above and below, so the target is 24 tall (WCAG 2.5.8). Icon to
+   label: space-4. */
+const linkSizes: Record<ButtonSize, string> = {
+  sm: "gap-4 text-caption-bold [&_svg]:size-icon-16 [&_svg]:shrink-0 before:absolute before:inset-x-0 before:-inset-y-2 before:content-['']",
+  md: "gap-4 text-content-bold [&_svg]:size-icon-20 [&_svg]:shrink-0",
+  lg: "gap-4 text-content-bold [&_svg]:size-icon-20 [&_svg]:shrink-0",
 };
 /* Slot icon size per button size: the button-{size}-icon tokens (icon-16 / icon-20 / icon-20). The
    classes above also size an icon passed as children (iconOnly) and the spinner. */
@@ -192,15 +225,15 @@ function Spinner() {
 }
 
 export type ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
-  /** Visual emphasis. Default "primary". "destructive-confirm" (solid red) only confirms a destructive action, as the last step of a confirmation; "destructive" (outlined red) everywhere else. */
+  /** Visual emphasis. Default "primary". "destructive-confirm" (solid red) only confirms a destructive action, as the last step of a confirmation; "destructive" (outlined red) everywhere else. "link": an underlined label in the link colour with no padding, for an action that must line up with text (a card footer); navigation uses asChild with an <a>. */
   variant?: ButtonVariant;
-  /** sm 36, md 40 (default), lg 48. */
+  /** sm 36, md 40 (default), lg 48. With variant="link" only the label and icon: sm caption-bold and 16 icons, md and lg content-bold and 20 icons. */
   size?: ButtonSize;
   /** RSSB icon name drawn before the label, sized by the button. Decorative: hidden from screen readers. */
   leadingIcon?: IconName;
   /** RSSB icon name drawn after the label, sized by the button. Decorative: hidden from screen readers. */
   trailingIcon?: IconName;
-  /** Square button holding one <Icon> as its child (no size: the button sets it). Needs aria-label. */
+  /** Square button holding one <Icon> as its child (no size: the button sets it). Needs aria-label. Not with variant="link", which always shows its label. */
   iconOnly?: boolean;
   /** Shows a spinner before the label (in place of leadingIcon), keeps focus, ignores clicks. */
   loading?: boolean;
@@ -231,10 +264,13 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function 
     if (process.env.NODE_ENV === "production") return;
     if (iconOnly && !labelled) console.warn("Button: an iconOnly button needs an aria-label (or aria-labelledby) that says what it does.");
     if (asChild && loading) console.warn("Button: loading is not supported with asChild; render a <Button> instead.");
-  }, [iconOnly, labelled, asChild, loading]);
+    if (iconOnly && variant === "link") console.warn('Button: variant="link" always shows its label; use a ghost or tertiary iconOnly button for an icon alone.');
+  }, [iconOnly, labelled, asChild, loading, variant]);
 
   const disabled = Boolean(props.disabled);
-  const classes = cn(base, colourClasses(variant, loading && !asChild), sizes[size], iconOnly ? square[size] : paddingX[size], className);
+  const link = variant === "link";
+  const box = link ? cn(linkBox, linkSizes[size]) : cn(boxed, sizes[size], iconOnly ? square[size] : paddingX[size]);
+  const classes = cn(base, colourClasses(variant, loading && !asChild), box, className);
   const lead = leadingIcon ? (
     <span aria-hidden="true" className="inline-flex">
       <Icon name={leadingIcon} size={iconSize[size]} />

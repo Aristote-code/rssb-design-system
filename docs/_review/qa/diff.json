@@ -1,0 +1,13 @@
+{
+  "date": "2026-11-27T15:57:58.695Z",
+  "baselineDate": "2026-11-27T15:45:21.114Z",
+  "threshold": {
+    "delta": 24,
+    "pixels": "max(20, 0.05% of the image)"
+  },
+  "changed": [],
+  "added": [],
+  "missing": [],
+  "same": 19,
+  "failures": []
+}

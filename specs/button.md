@@ -12,18 +12,19 @@ export function Example() {
 
 ## Rules
 
-1. **One `primary` per view.** It is the action that moves the person forward. Everything else is `secondary`, `tertiary`, `outline` or `ghost`. (A confirmation dialog's `destructive-confirm` takes the primary's place there.)
+1. **One `primary` per view.** It is the action that moves the person forward. Everything else is `secondary`, `tertiary`, `outline`, `ghost` or `link`. (A confirmation dialog's `destructive-confirm` takes the primary's place there.)
 2. **Pick the variant by job, not by looks.**
    - `secondary`: a useful second action beside the primary (Save draft).
    - `outline`: neutral actions (Back, Cancel) and the safe choice beside a destructive button. White, a soft grey edge (`border-soft`), a faint shadow and a grey label: calm next to the primary.
    - `tertiary`: a lighter brand action that adds to the task (Add another dependant). Indigo label.
    - `ghost`: actions that repeat in table rows, cards and toolbars (Edit, View details). Grey label, a faint grey fill on hover.
-   - Tertiary or ghost? If it appears once and moves the task on, `tertiary`. If it repeats per row or card, `ghost`.
+   - `link`: an inline or footer action that must line up with text: the forward action in a card footer (Pay contribution), a follow-up beside a line of text (Change date). No padding, fill or edge; an underlined indigo label (`text-link`), so its first letter or leading icon is its left edge. Navigation renders an `<a>` with `asChild`.
+   - Tertiary or ghost? If it appears once and moves the task on, `tertiary`. If it repeats per row or card, `ghost`. If it must line up with the text above or around it, `link`.
 3. **Red only for deleting or irreversible actions, and solid red only to confirm.**
    - `destructive` (outlined red: white, a soft red edge, red label) starts a destructive action on a page, card or menu ("Delete claim"). It opens a confirmation that names what will be lost; it never deletes on the first press.
    - `destructive-confirm` (solid red, white label) is only the last step of that confirmation: the button inside the "Delete claim?" dialog. It repeats the verb of the title ("Delete claim", never "OK", "Yes" or "Confirm"), comes last in the footer, and an `outline` safe choice ("Keep claim") sits before it. One per view.
    - Never solid red as a first step, in a toolbar, table row, card or menu, or for anything that is not destructive (Sign out, Cancel editing and Close are not destructive: use `outline` or `ghost`).
-4. **Size by context, and match neighbours.** `md` (40, default) for forms, pages, dialogs; `lg` (48) for one main action on a mobile screen and for the stacked footer of a bottom sheet. `sm` (36) only in dense desktop tables and toolbars used with a pointer: on touch screens use `md` or larger. Every control in a row uses the same size.
+4. **Size by context, and match neighbours.** `md` (40, default) for forms, pages, dialogs; `lg` (48) for one main action on a mobile screen and for the stacked footer of a bottom sheet. `sm` (36) only in dense desktop tables and toolbars used with a pointer: on touch screens use `md` or larger. Every control in a row uses the same size. `link` has no control height: it is as tall as its line (`sm` 20 with `caption-bold` and 16 icons, beside caption text and in card footers; `md` 24 with `content-bold` and 20 icons, beside body copy; `lg` draws as `md`), with a 24 target, so it never sits in a row of 36/40/48 controls.
 5. **Loading, not disabled, while an action runs.** Set `loading` after the press: it keeps focus, ignores more presses (no double payment) and sets `aria-busy`. Announce the result in a `role="status"` region. Give a button that loads a `leadingIcon` if its width must not change.
 6. **Disable only when the action is truly unavailable,** and show why in visible text linked with `aria-describedby`. Never disable Submit until a form is valid: keep it enabled and show errors on submit.
 7. **`iconOnly` needs `aria-label`** naming the action ("Search members"). Icons in `leadingIcon` and `trailingIcon` are decorative; the label carries the meaning.
@@ -266,6 +267,51 @@ export function StatementToolbar({ onSearch, periodOpen }: { onSearch: () => voi
 }
 ```
 
+### Card footer link
+
+The forward action of a card is a `link` Button: its icon starts at the content edge, in line with the title and text above it. It goes to another page, so it renders an `<a>`.
+
+```tsx
+import { Button } from "@/components/ui/button";
+import { Card, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+
+export function ContributionCard() {
+  return (
+    <Card>
+      <CardHeader eyebrow="Pension">
+        <CardTitle>November 2026 contribution</CardTitle>
+        <CardDescription>Declared by Inyange Industries Ltd</CardDescription>
+      </CardHeader>
+      <p className="m-0 text-content-regular text-primary">RWF 45,000 due by 15 December</p>
+      <CardFooter>
+        <Button asChild variant="link" size="sm" trailingIcon="arrow-right">
+          <a href="/contributions/2026-11/pay">Pay contribution</a>
+        </Button>
+      </CardFooter>
+    </Card>
+  );
+}
+```
+
+### A follow-up action in a line of text
+
+A `link` Button inside a sentence takes the size of the text around it (`sm` in caption text, `md` in body copy), so the line keeps its height and the label sits on the text's baseline.
+
+```tsx
+import { Button } from "@/components/ui/button";
+
+export function PaymentDate({ date, onChange }: { date: string; onChange: () => void }) {
+  return (
+    <p className="m-0 text-caption-regular text-secondary">
+      Your contribution is paid on {date} each month.{" "}
+      <Button variant="link" size="sm" onClick={onChange}>
+        Change date
+      </Button>
+    </p>
+  );
+}
+```
+
 ## Bad examples, with the fix
 
 ### Two primaries and labels that say nothing
@@ -349,6 +395,44 @@ import { Button } from "@/components/ui/button";
 
 export function SubmitClaim() {
   return <Button type="submit">Submit claim</Button>;
+}
+```
+
+### A link Button as the main action of a form
+
+The linter cannot catch this; review does. A link has no control height, so it does not line up with the md field and button around it, and it reads as a way out, not the step forward.
+
+```tsx bad
+import { Button } from "@/components/ui/button";
+
+export function ClaimFooter({ onBack }: { onBack: () => void }) {
+  return (
+    <div className="flex items-center gap-8">
+      <Button variant="outline" onClick={onBack}>
+        Back
+      </Button>
+      <Button variant="link" type="submit">
+        Submit claim
+      </Button>
+    </div>
+  );
+}
+```
+
+Fix: the step forward is `primary`; a link Button is only for an action that lines up with text (a card footer, a sentence).
+
+```tsx
+import { Button } from "@/components/ui/button";
+
+export function ClaimFooter({ onBack }: { onBack: () => void }) {
+  return (
+    <div className="flex items-center gap-8">
+      <Button variant="outline" onClick={onBack}>
+        Back
+      </Button>
+      <Button type="submit">Submit claim</Button>
+    </div>
+  );
 }
 ```
 
