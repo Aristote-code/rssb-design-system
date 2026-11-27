@@ -397,7 +397,7 @@ function parseComponent(file, propsTypeName) {
   const table = parseStateTable(text) ?? [];
   const colours = Object.fromEntries(table.map((v) => [v.name, v.c]));
   const classesOf = (name) =>
-    consts.has(name) ? Object.fromEntries(objectOf(name).properties.map((p) => [p.name.getText(sf), ts.isStringLiteralLike(p.initializer) ? p.initializer.text : p.initializer.getText(sf)])) : {};
+    consts.has(name) ? Object.fromEntries(objectOf(name).properties.map((p) => [p.name && (ts.isIdentifier(p.name) || ts.isStringLiteral(p.name)) ? p.name.text : p.name.getText(sf), ts.isStringLiteralLike(p.initializer) ? p.initializer.text : p.initializer.getText(sf)])) : {};
   const baseInit = consts.get("base");
   const baseText = baseInit ? baseInit.getText(sf) : "";
 
@@ -536,6 +536,9 @@ function build({ id, source, propsType, meta }, react) {
       iconOnlyWidth: c.aliases.has("ButtonSize") || ownNames.includes("iconOnly") ? pick("height")?.value : undefined,
       tokens: sized,
     };
+    // A size not keyed by its size name lists the size and spacing tokens its classes use:
+    // Badge (padding and type only, no height token by design) and Avatar (avatar-16 … avatar-64, named by pixels).
+    if (!out.tokens.length) out.tokens = used.filter((u) => sizeByName.has(u)).sort();
     if (!out.tokens.length)
       fail(`${source}: size ${s} uses no size token. Key the size classes by size ({ ${sizeValues.join(", ")} }) and use a token named <name>-${s}-<role> (h-${id}-${s}-height, h-control-${s}-height, size-selection-${s}-size)`);
     return Object.fromEntries(Object.entries(out).filter(([, val]) => val !== undefined));
