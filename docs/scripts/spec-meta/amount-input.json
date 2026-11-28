@@ -1,0 +1,124 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/amount-input.spec.json (scaffolded by npm run new:component). Only judgement lives here; props, values, defaults, tokens and sizes are read from registry/ui/amount-input.tsx and tokens/tokens.json. Set status to \"approved\" when the component is reviewed.",
+  "name": "AmountInput",
+  "title": "Amount input",
+  "status": "approved",
+  "summary": "A labelled money field: the currency (RWF) at the start of the box, the amount at its end in tabular figures with the thousands grouped as people type. The value is a number.",
+  "group": "forms",
+  "page": "/components/amount-input",
+  "keywords": [
+    "amount",
+    "money",
+    "currency",
+    "RWF",
+    "price",
+    "salary",
+    "contribution amount",
+    "payment amount",
+    "number input",
+    "thousands separator"
+  ],
+  "element": "input",
+  "importPath": "@/components/ui/amount-input",
+  "dependencies": [
+    "@/lib/cn (docs/lib/cn.ts)",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)",
+    "@/components/ui/field and icon (docs/registry/ui/)"
+  ],
+  "variants": {},
+  "sizes": {
+    "sm": {
+      "use": "36 tall (control-sm-height), caption-regular value. Dense desktop toolbars and filters only."
+    },
+    "md": {
+      "use": "40 tall (control-md-height), content-regular value. The default in forms."
+    },
+    "lg": {
+      "use": "48 tall (control-lg-height), content-regular value. Mobile forms and touch-first screens."
+    }
+  },
+  "states": {
+    "default": {
+      "trigger": "At rest, empty or filled.",
+      "behaviour": "The field box: bg-surface, border-soft edge with shadow-control, the currency in text-muted at its start and the amount at its end in text-primary, tabular figures."
+    },
+    "hover": {
+      "trigger": "Pointer over the box (enabled, editable, no error).",
+      "behaviour": "Edge turns border-primary."
+    },
+    "focus": {
+      "trigger": "The input has focus.",
+      "behaviour": "Edge border-primary plus the focus ring; with an error the edge stays border-error."
+    },
+    "error": {
+      "trigger": "The field's own check when focus leaves a filled box, or the product's error prop.",
+      "behaviour": "border-error and the message under the box (FieldError), named by aria-describedby; aria-invalid. Checked again on every change and cleared as soon as it is right. The message is also the input's custom validity."
+    },
+    "disabled": {
+      "trigger": "disabled, or inside a disabled Fieldset.",
+      "behaviour": "bg-subtle fill, faded value, not focusable, not submitted."
+    },
+    "readOnly": {
+      "trigger": "readOnly.",
+      "behaviour": "No fill, border-default; focusable and submitted, not editable."
+    }
+  },
+  "slots": {
+    "label": "The question with the currency in it: \"Contribution amount in RWF\".",
+    "hint": "Where the amount comes from or its limits: \"The gross salary on the payslip\", \"From RWF 1,000 to RWF 5,000,000\".",
+    "error": "What to do: \"Enter the amount on the medical invoice\", \"Enter an amount of RWF 1,000 or more\". Never \"Invalid amount\".",
+    "currency": "The currency code at the start of the box, text-muted, hidden from screen readers (the label says it)."
+  },
+  "inheritedProps": {
+    "id": {
+      "description": "The input's id; the label points at it. Generated when left out."
+    },
+    "className": {
+      "description": "Layout only (margin, width, grid placement). Never colour, height, padding or radius."
+    },
+    "ref": {
+      "type": "Ref<HTMLInputElement>",
+      "description": "Forwarded to the text input."
+    },
+    "name": {
+      "description": "A hidden input with this name submits the amount without separators (25000)."
+    },
+    "onBlur": {
+      "description": "Runs when focus leaves; the field checks min and max then."
+    }
+  },
+  "accessibility": [
+    "The text input is labelled by the visible label and described by the hint or the error (aria-describedby); aria-invalid while in error; required and aria-required when required.",
+    "inputMode numeric (decimal with decimals={2}) brings up the number keyboard on phones; type stays text, never number.",
+    "The currency in the box is aria-hidden: the label must say it (a development warning names a label without it).",
+    "Separators are added as people type without moving the caret off the digit it was after."
+  ],
+  "related": [
+    {
+      "id": "input",
+      "relation": "Input is for text and IDs; money is an AmountInput (it groups thousands and gives a number)."
+    },
+    {
+      "id": "field",
+      "relation": "Label, hint, error and the box come from the Field parts."
+    },
+    {
+      "id": "description-list",
+      "relation": "Show worked-out amounts (a contribution from a salary) as text, not as a disabled AmountInput."
+    }
+  ],
+  "propAliases": {
+    "onChange": "onValueChange",
+    "currencySymbol": "currency",
+    "prefix": "currency",
+    "precision": "decimals",
+    "fractionDigits": "decimals",
+    "minValue": "min",
+    "maxValue": "max",
+    "helperText": "hint",
+    "errorMessage": "error",
+    "isRequired": "required",
+    "isDisabled": "disabled"
+  },
+  "valueAliases": {}
+}

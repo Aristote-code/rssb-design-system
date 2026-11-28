@@ -1,3 +1,4 @@
+import { NoClaimsIllustration } from "@/registry/illustrations";
 import { EmptyState } from "@/registry/ui/empty-state";
 
 export function ClaimsQueue() {
@@ -6,7 +7,7 @@ export function ClaimsQueue() {
       <h2 id="claims-queue-title" className="border-b border-default pb-16 text-heading-4 text-primary">
         Claims to review
       </h2>
-      <EmptyState
+      <EmptyState media={<NoClaimsIllustration />}
         titleAs="h3"
         icon="clipboard-text"
         title="No claims to review"

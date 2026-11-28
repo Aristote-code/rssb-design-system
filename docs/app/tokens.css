@@ -17,6 +17,7 @@
 
   /* RSSB colour: primitives (same value in both themes) */
   --rssb-primary-50: #ebe9f9;
+  --rssb-primary-75: #e6e7f7;
   --rssb-primary-100: #d7d3f4;
   --rssb-primary-200: #c3beee;
   --rssb-primary-300: #afa8e9;
@@ -117,10 +118,15 @@
   --rssb-bg-error-subtle: var(--rssb-error-50);
   --rssb-bg-error-subtle-pressed: var(--rssb-error-100);
   --rssb-bg-warning-subtle: var(--rssb-warning-50);
+  --rssb-bg-warning: var(--rssb-warning-600);
+  --rssb-text-on-warning: var(--rssb-warning-900);
+  --rssb-bg-success: var(--rssb-success-600);
+  --rssb-text-on-success: var(--rssb-success-900);
   --rssb-bg-success-subtle: var(--rssb-success-50);
   --rssb-bg-info-subtle: var(--rssb-primary-50);
   --rssb-bg-scrim: #10161d80;
-  --rssb-bg-avatar: var(--rssb-neutral-200);
+  --rssb-bg-avatar: var(--rssb-primary-75);
+  --rssb-text-avatar: var(--rssb-primary-600);
   --rssb-bg-progress: var(--rssb-primary-600);
   --rssb-border-default: var(--rssb-neutral-200);
   --rssb-border-strong: var(--rssb-neutral-500);
@@ -147,6 +153,7 @@
   /* RSSB type */
   --rssb-font-sans: var(--font-dm-sans, "DM Sans"), system-ui, sans-serif;
   --rssb-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  --rssb-font-monogram: "Cloister Black", var(--font-unifraktur, "UnifrakturMaguntia"), serif;
   --rssb-type-display-1-size: 144px;
   --rssb-type-display-1-line-height: 160px;
   --rssb-type-display-1-weight: 700;
@@ -201,6 +208,9 @@
   --rssb-type-label-xs-size: 10px;
   --rssb-type-label-xs-line-height: 16px;
   --rssb-type-label-xs-weight: 700;
+  --rssb-type-label-sm-size: 12px;
+  --rssb-type-label-sm-line-height: 16px;
+  --rssb-type-label-sm-weight: 500;
   --rssb-type-button-sm-label-size: 14px;
   --rssb-type-button-sm-label-line-height: 20px;
   --rssb-type-button-sm-label-weight: 700;
@@ -254,6 +264,7 @@
   --rssb-menu-max-width: 320px;
   --rssb-menu-max-height: 352px;
   --rssb-search-field-min-width: 192px;
+  --rssb-top-bar-search-max-width: 320px;
   --rssb-avatar-16: var(--rssb-space-16);
   --rssb-avatar-24: var(--rssb-space-24);
   --rssb-avatar-32: var(--rssb-space-32);
@@ -266,12 +277,20 @@
   --rssb-dialog-sm-width: 440px;
   --rssb-dialog-md-width: 576px;
   --rssb-dialog-lg-width: 640px;
+  --rssb-dialog-xl-width: 800px;
+  --rssb-drawer-sm-width: 400px;
+  --rssb-drawer-md-width: 480px;
+  --rssb-drawer-lg-width: 560px;
+  --rssb-dialog-max-height: 640px;
   --rssb-table-row-comfortable-height: 56px;
   --rssb-table-row-compact-height: 44px;
   --rssb-sidenav-width: 272px;
   --rssb-sidenav-collapsed-width: 80px;
   --rssb-progress-sm-height: var(--rssb-space-4);
   --rssb-progress-md-height: var(--rssb-space-8);
+  --rssb-progress-circle-sm-size: var(--rssb-space-48);
+  --rssb-progress-circle-md-size: 80px;
+  --rssb-progress-circle-lg-size: 160px;
   --rssb-logo-height: var(--rssb-space-40);
 
   /* RSSB radius (scale, then component tokens) */
@@ -532,7 +551,8 @@
   --rssb-bg-success-subtle: var(--rssb-success-900);
   --rssb-bg-info-subtle: var(--rssb-primary-900);
   --rssb-bg-scrim: #000000b3;
-  --rssb-bg-avatar: var(--rssb-neutral-600);
+  --rssb-bg-avatar: var(--rssb-primary-800);
+  --rssb-text-avatar: var(--rssb-primary-200);
   --rssb-bg-progress: var(--rssb-primary-300);
   --rssb-border-default: var(--rssb-neutral-600);
   --rssb-border-strong: var(--rssb-neutral-400);
@@ -625,7 +645,8 @@
     --rssb-bg-success-subtle: var(--rssb-success-900);
     --rssb-bg-info-subtle: var(--rssb-primary-900);
     --rssb-bg-scrim: #000000b3;
-    --rssb-bg-avatar: var(--rssb-neutral-600);
+    --rssb-bg-avatar: var(--rssb-primary-800);
+    --rssb-text-avatar: var(--rssb-primary-200);
     --rssb-bg-progress: var(--rssb-primary-300);
     --rssb-border-default: var(--rssb-neutral-600);
     --rssb-border-strong: var(--rssb-neutral-400);

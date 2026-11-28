@@ -1,4 +1,5 @@
 "use client";
+import { NoClaimsIllustration } from "@/registry/illustrations";
 
 import * as React from "react";
 import { Button } from "@/registry/ui/button";
@@ -41,7 +42,7 @@ export function ClaimsInThreeLanguages() {
         ))}
       </div>
       <div lang={lang}>
-        <EmptyState icon="receipt-text" title={t.title} description={t.description} actions={<Button leadingIcon="add">{t.action}</Button>} />
+        <EmptyState media={<NoClaimsIllustration />} icon="receipt-text" title={t.title} description={t.description} actions={<Button leadingIcon="add">{t.action}</Button>} />
       </div>
     </div>
   );

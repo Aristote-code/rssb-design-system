@@ -59,6 +59,8 @@ module.exports = {
       "error-subtle": "var(--rssb-bg-error-subtle)",
       "error-subtle-pressed": "var(--rssb-bg-error-subtle-pressed)",
       "warning-subtle": "var(--rssb-bg-warning-subtle)",
+      "warning": "var(--rssb-bg-warning)",
+      "success": "var(--rssb-bg-success)",
       "success-subtle": "var(--rssb-bg-success-subtle)",
       "info-subtle": "var(--rssb-bg-info-subtle)",
       "scrim": "var(--rssb-bg-scrim)",
@@ -89,6 +91,9 @@ module.exports = {
       "warning": "var(--rssb-text-warning)",
       "success": "var(--rssb-text-success)",
       "info": "var(--rssb-text-info)",
+      "on-warning": "var(--rssb-text-on-warning)",
+      "on-success": "var(--rssb-text-on-success)",
+      "avatar": "var(--rssb-text-avatar)",
       "icon-default": "var(--rssb-icon-default)",
       "icon-strong": "var(--rssb-icon-strong)",
       "icon-brand": "var(--rssb-icon-brand)",
@@ -212,6 +217,8 @@ module.exports = {
       "error-subtle": "var(--rssb-bg-error-subtle)",
       "error-subtle-pressed": "var(--rssb-bg-error-subtle-pressed)",
       "warning-subtle": "var(--rssb-bg-warning-subtle)",
+      "warning": "var(--rssb-bg-warning)",
+      "success": "var(--rssb-bg-success)",
       "success-subtle": "var(--rssb-bg-success-subtle)",
       "info-subtle": "var(--rssb-bg-info-subtle)",
       "scrim": "var(--rssb-bg-scrim)",
@@ -241,7 +248,10 @@ module.exports = {
       "error-disabled": "var(--rssb-text-error-disabled)",
       "warning": "var(--rssb-text-warning)",
       "success": "var(--rssb-text-success)",
-      "info": "var(--rssb-text-info)"
+      "info": "var(--rssb-text-info)",
+      "on-warning": "var(--rssb-text-on-warning)",
+      "on-success": "var(--rssb-text-on-success)",
+      "avatar": "var(--rssb-text-avatar)"
     },
     "fill": {
       "none": "none",
@@ -294,7 +304,8 @@ module.exports = {
     },
     "fontFamily": {
       "sans": "var(--rssb-font-sans)",
-      "mono": "var(--rssb-font-mono)"
+      "mono": "var(--rssb-font-mono)",
+      "monogram": "var(--rssb-font-monogram)"
     },
     "fontSize": {
       "display-1": [
@@ -423,6 +434,13 @@ module.exports = {
           "fontWeight": "var(--rssb-type-label-xs-weight)"
         }
       ],
+      "label-sm": [
+        "var(--rssb-type-label-sm-size)",
+        {
+          "lineHeight": "var(--rssb-type-label-sm-line-height)",
+          "fontWeight": "var(--rssb-type-label-sm-weight)"
+        }
+      ],
       "button-sm-label": [
         "var(--rssb-type-button-sm-label-size)",
         {
@@ -510,6 +528,9 @@ module.exports = {
         "table-row-compact-height": "var(--rssb-table-row-compact-height)",
         "progress-sm-height": "var(--rssb-progress-sm-height)",
         "progress-md-height": "var(--rssb-progress-md-height)",
+        "progress-circle-sm-size": "var(--rssb-progress-circle-sm-size)",
+        "progress-circle-md-size": "var(--rssb-progress-circle-md-size)",
+        "progress-circle-lg-size": "var(--rssb-progress-circle-lg-size)",
         "logo-height": "var(--rssb-logo-height)"
       },
       "minHeight": {
@@ -528,7 +549,8 @@ module.exports = {
         "logo-height": "var(--rssb-logo-height)"
       },
       "maxHeight": {
-        "menu-max-height": "var(--rssb-menu-max-height)"
+        "menu-max-height": "var(--rssb-menu-max-height)",
+        "dialog-max-height": "var(--rssb-dialog-max-height)"
       },
       "width": {
         "control-sm-height": "var(--rssb-control-sm-height)",
@@ -560,12 +582,19 @@ module.exports = {
         "dialog-sm-width": "var(--rssb-dialog-sm-width)",
         "dialog-md-width": "var(--rssb-dialog-md-width)",
         "dialog-lg-width": "var(--rssb-dialog-lg-width)",
+        "dialog-xl-width": "var(--rssb-dialog-xl-width)",
+        "drawer-sm-width": "var(--rssb-drawer-sm-width)",
+        "drawer-md-width": "var(--rssb-drawer-md-width)",
+        "drawer-lg-width": "var(--rssb-drawer-lg-width)",
         "table-row-comfortable-height": "var(--rssb-table-row-comfortable-height)",
         "table-row-compact-height": "var(--rssb-table-row-compact-height)",
         "sidenav-width": "var(--rssb-sidenav-width)",
         "sidenav-collapsed-width": "var(--rssb-sidenav-collapsed-width)",
         "progress-sm-height": "var(--rssb-progress-sm-height)",
         "progress-md-height": "var(--rssb-progress-md-height)",
+        "progress-circle-sm-size": "var(--rssb-progress-circle-sm-size)",
+        "progress-circle-md-size": "var(--rssb-progress-circle-md-size)",
+        "progress-circle-lg-size": "var(--rssb-progress-circle-lg-size)",
         "logo-height": "var(--rssb-logo-height)"
       },
       "minWidth": {
@@ -584,6 +613,10 @@ module.exports = {
         "dialog-sm-width": "var(--rssb-dialog-sm-width)",
         "dialog-md-width": "var(--rssb-dialog-md-width)",
         "dialog-lg-width": "var(--rssb-dialog-lg-width)",
+        "dialog-xl-width": "var(--rssb-dialog-xl-width)",
+        "drawer-sm-width": "var(--rssb-drawer-sm-width)",
+        "drawer-md-width": "var(--rssb-drawer-md-width)",
+        "drawer-lg-width": "var(--rssb-drawer-lg-width)",
         "table-row-comfortable-height": "var(--rssb-table-row-comfortable-height)",
         "table-row-compact-height": "var(--rssb-table-row-compact-height)",
         "sidenav-width": "var(--rssb-sidenav-width)",
@@ -596,10 +629,15 @@ module.exports = {
         "switch-sm-width": "var(--rssb-switch-sm-width)",
         "switch-md-width": "var(--rssb-switch-md-width)",
         "menu-max-width": "var(--rssb-menu-max-width)",
+        "top-bar-search-max-width": "var(--rssb-top-bar-search-max-width)",
         "measure-narrow": "var(--rssb-measure-narrow)",
         "dialog-sm-width": "var(--rssb-dialog-sm-width)",
         "dialog-md-width": "var(--rssb-dialog-md-width)",
         "dialog-lg-width": "var(--rssb-dialog-lg-width)",
+        "dialog-xl-width": "var(--rssb-dialog-xl-width)",
+        "drawer-sm-width": "var(--rssb-drawer-sm-width)",
+        "drawer-md-width": "var(--rssb-drawer-md-width)",
+        "drawer-lg-width": "var(--rssb-drawer-lg-width)",
         "sidenav-width": "var(--rssb-sidenav-width)",
         "sidenav-collapsed-width": "var(--rssb-sidenav-collapsed-width)"
       },
@@ -632,6 +670,9 @@ module.exports = {
         "table-row-compact-height": "var(--rssb-table-row-compact-height)",
         "progress-sm-height": "var(--rssb-progress-sm-height)",
         "progress-md-height": "var(--rssb-progress-md-height)",
+        "progress-circle-sm-size": "var(--rssb-progress-circle-sm-size)",
+        "progress-circle-md-size": "var(--rssb-progress-circle-md-size)",
+        "progress-circle-lg-size": "var(--rssb-progress-circle-lg-size)",
         "logo-height": "var(--rssb-logo-height)"
       },
       "padding": {
@@ -672,6 +713,19 @@ module.exports = {
           "outline-color": "var(--rssb-border-focus-error)",
         },
       });
+    },
+    // Corner smoothing (Figma "corner smoothing", the iOS look): rounded corners ease into the
+    // straight edge instead of meeting it at a visible join. corner-shape is progressive: browsers
+    // without it draw the same radius as a plain round corner. rounded-full stays a true circle.
+    function rssbCornerSmoothing({ addUtilities }) {
+      const smooth = { "@supports (corner-shape: superellipse(1.5))": { "corner-shape": "superellipse(1.5)" } };
+      addUtilities(
+        Object.fromEntries(
+          ["sm","md","lg","xl","button-radius"].flatMap((k) =>
+            ["", "-t", "-b", "-s", "-e", "-l", "-r"].map((side) => [`.rounded${side}-${k}`, smooth]),
+          ),
+        ),
+      );
     },
   ],
 };

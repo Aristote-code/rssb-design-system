@@ -23,9 +23,18 @@
  * jumps to the next item that starts with it, Enter / Space choose, Escape closes and returns focus
  * to the trigger, Tab closes and moves focus to the next control after the trigger (Shift+Tab: the
  * one before it). Disabled items are skipped by the arrows and announced as unavailable.
+ *
+ * Context menu: DropdownMenuContextTrigger opens the same menu at the pointer when people right-click
+ * an area (a table row, a document card), as Untitled UI's context menus reuse its dropdown with only
+ * the trigger changed. It is a shortcut: the area always also has a visible more Button (a
+ * DropdownMenuTrigger in the same DropdownMenu) that opens the same items, because a right-click is
+ * hidden on touch screens and on keyboards without a menu key. Shift+F10 or the menu key on a focused
+ * element inside the area opens it too. A right-click on a link, a text field or selected text keeps
+ * the browser's own menu (Open in new tab, Copy, Paste).
  */
 import * as React from "react";
 import * as Menu from "@radix-ui/react-dropdown-menu";
+import { createPortal } from "react-dom";
 import { Slottable } from "@radix-ui/react-slot";
 import { cn } from "@/lib/cn";
 import { Icon, type IconName } from "./icon";
@@ -91,6 +100,8 @@ const RADIX_VARS: Record<string, string> = {
 /* Radix positions the menu with numbers in px, so these mirror tokens: space-4 between the trigger and
    the menu, space-8 kept clear between the menu and the viewport edge. */
 const SIDE_OFFSET = 4;
+/* A context menu sits space-2 off the pointer, so the pointer does not land on its first item. */
+const CONTEXT_OFFSET = 2;
 const COLLISION_PADDING = 8;
 
 /* Content: bg-raised + shadow-float (DESIGN.md elevation), border-default edge, radius-md (controls and
@@ -144,7 +155,14 @@ type MenuState = {
   focusLast: React.MutableRefObject<boolean>;
   /** Tab (1) or Shift+Tab (-1) closed the menu: move on from the trigger instead of returning to it. */
   tabOut: React.MutableRefObject<0 | 1 | -1>;
+  /** Where a context menu opened (viewport px), or null while the menu is closed or opened from its Button. */
+  point: ContextPoint | null;
+  /** Opens the menu at a point (a right-click), remembering what had focus to give it back on close. */
+  openAt: (point: ContextPoint, returnFocus: HTMLElement | null) => void;
+  /** What had focus when the context menu opened; "trigger" when it was the menu's own more Button (which remounts while the context menu is open). */
+  contextReturn: React.MutableRefObject<HTMLElement | "trigger" | null>;
 };
+type ContextPoint = { x: number; y: number };
 const MenuStateContext = React.createContext<MenuState | null>(null);
 function useMenuState(part: string) {
   const state = React.useContext(MenuStateContext);
@@ -229,10 +247,31 @@ export function DropdownMenu({ children, open: openProp, defaultOpen = false, on
   const modality = React.useRef<Modality>("pointer");
   const focusLast = React.useRef(false);
   const tabOut = React.useRef<0 | 1 | -1>(0);
-  const state = React.useMemo(() => ({ setOpen, triggerRef, modality, focusLast, tabOut }), [setOpen]);
+  const [point, setPoint] = React.useState<ContextPoint | null>(null);
+  const contextReturn = React.useRef<HTMLElement | "trigger" | null>(null);
+  const setOpenAndPoint = React.useCallback(
+    (next: boolean) => {
+      // Closing ends the context mode: the more Button is the trigger again.
+      if (!next) setPoint(null);
+      setOpen(next);
+    },
+    [setOpen],
+  );
+  const openAt = React.useCallback(
+    (at: ContextPoint, returnFocus: HTMLElement | null) => {
+      contextReturn.current = returnFocus && returnFocus === triggerRef.current ? "trigger" : returnFocus;
+      setPoint(at);
+      setOpen(true);
+    },
+    [setOpen],
+  );
+  const state = React.useMemo(
+    () => ({ setOpen: setOpenAndPoint, triggerRef, modality, focusLast, tabOut, point, openAt, contextReturn }),
+    [setOpenAndPoint, point, openAt],
+  );
   return (
     <MenuStateContext.Provider value={state}>
-      <Menu.Root open={open} onOpenChange={setOpen} modal={modal}>
+      <Menu.Root open={open} onOpenChange={setOpenAndPoint} modal={modal}>
         {children}
       </Menu.Root>
     </MenuStateContext.Provider>
@@ -259,6 +298,8 @@ export const DropdownMenuTrigger = React.forwardRef<HTMLButtonElement, DropdownM
     const el = state.triggerRef.current;
     if (el && el.dataset.rssb !== "button" && el.dataset.rssb !== "user-chip") console.warn("DropdownMenuTrigger: the trigger must be one RSSB Button (<Button> from @/components/ui/button) or the RSSB UserChip, not another element.");
   }, [state.triggerRef]);
+  // While a context menu is open the anchor at the pointer is the menu's trigger; the Button stays as it is.
+  if (state.point) return child;
   return (
     <Menu.Trigger
       asChild
@@ -283,6 +324,122 @@ export const DropdownMenuTrigger = React.forwardRef<HTMLButtonElement, DropdownM
   );
 });
 
+// ---- Context trigger -----------------------------------------------------------------------------
+
+export type DropdownMenuContextTriggerProps = {
+  /** The area people right-click: one element (a card, a list item). It gets the context menu handler. Leave out and pass targetRef to listen on an element rendered elsewhere, such as a table row. */
+  children?: React.ReactElement;
+  /** The element to listen on instead of children (TableRowActions passes its row). */
+  targetRef?: React.RefObject<HTMLElement | null>;
+  /** Names the menu for screen readers, as the more Button's aria-label does: "More actions for claim CLM-0142". */
+  label: string;
+  /** Turns the context menu off: a right-click shows the browser's menu. Turn it off with the more Button. */
+  disabled?: boolean;
+};
+
+/* A right-click on these keeps the browser's own menu: Open in new tab on a link, Copy and Paste in a field. */
+const NATIVE_MENU = 'a[href],input,textarea,select,[contenteditable=""],[contenteditable="true"]';
+
+/** Opens the menu at the pointer on a right-click in its area (or Shift+F10 / the menu key on a focused element inside), with the same items as the more Button. */
+export function DropdownMenuContextTrigger({ children, targetRef, label, disabled = false }: DropdownMenuContextTriggerProps) {
+  const state = useMenuState("DropdownMenuContextTrigger");
+  const area = React.useRef<HTMLElement | null>(null);
+  const keyboard = React.useRef(false);
+  const { openAt, modality } = state;
+  const open = state.point !== null;
+
+  const onContextMenu = React.useCallback(
+    (event: MouseEvent) => {
+      if (disabled || event.defaultPrevented) return;
+      const target = event.target as Element | null;
+      if (target?.closest(NATIVE_MENU)) return;
+      const selection = window.getSelection();
+      if (selection && !selection.isCollapsed && area.current && selection.containsNode(area.current, true)) return;
+      event.preventDefault();
+      const focused = document.activeElement as HTMLElement | null;
+      // Shift+F10 and the menu key fire contextmenu on the focused element, sometimes at (0, 0): open at its start edge instead.
+      let x = event.clientX;
+      let y = event.clientY;
+      if (keyboard.current || (x === 0 && y === 0)) {
+        const rect = (focused && area.current?.contains(focused) ? focused : (area.current ?? focused))?.getBoundingClientRect();
+        if (rect) {
+          x = rect.left;
+          y = rect.bottom;
+        }
+      }
+      modality.current = keyboard.current ? "keyboard" : "pointer";
+      openAt({ x, y }, focused);
+    },
+    [disabled, openAt, modality],
+  );
+
+  // Listen on the area: the child element, or the element targetRef points at.
+  React.useEffect(() => {
+    const el = targetRef ? targetRef.current : area.current;
+    if (!el) return;
+    if (targetRef) area.current = el;
+    const onKey = () => {
+      keyboard.current = true;
+    };
+    const onPointer = () => {
+      keyboard.current = false;
+    };
+    el.addEventListener("contextmenu", onContextMenu);
+    el.addEventListener("keydown", onKey);
+    el.addEventListener("pointerdown", onPointer);
+    return () => {
+      el.removeEventListener("contextmenu", onContextMenu);
+      el.removeEventListener("keydown", onKey);
+      el.removeEventListener("pointerdown", onPointer);
+    };
+  }, [targetRef, onContextMenu]);
+
+  // The area shows that its menu is open (a table row keeps its hover fill).
+  React.useEffect(() => {
+    const el = area.current;
+    if (!el) return;
+    if (open) el.setAttribute("data-context-menu-open", "");
+    else el.removeAttribute("data-context-menu-open");
+  }, [open]);
+
+  // While open, a zero-size anchor at the pointer is the menu's trigger: Radix places the menu beside it.
+  const anchor =
+    state.point && typeof document !== "undefined"
+      ? createPortal(
+          <Menu.Trigger asChild>
+            <span
+              ref={state.triggerRef as React.Ref<HTMLSpanElement>}
+              aria-hidden="true"
+              data-part="context-anchor"
+              className="pointer-events-none fixed size-0 overflow-hidden whitespace-nowrap"
+              style={{ left: state.point.x, top: state.point.y }}
+            >
+              {label}
+            </span>
+          </Menu.Trigger>,
+          document.body,
+        )
+      : null;
+
+  const child = children ? React.cloneElement(children as React.ReactElement<{ ref?: React.Ref<HTMLElement> }>, { ref: mergeChildRef(children, area) }) : null;
+  return (
+    <>
+      {child}
+      {anchor}
+    </>
+  );
+}
+
+/** Keeps the child's own ref working beside ours. */
+function mergeChildRef(child: React.ReactElement, own: React.MutableRefObject<HTMLElement | null>) {
+  const theirs = (child.props as { ref?: React.Ref<HTMLElement> }).ref;
+  return (node: HTMLElement | null) => {
+    own.current = node;
+    if (typeof theirs === "function") theirs(node);
+    else if (theirs && typeof theirs === "object") (theirs as React.MutableRefObject<HTMLElement | null>).current = node;
+  };
+}
+
 // ---- Content -----------------------------------------------------------------------------------
 
 export type DropdownMenuContentProps = {
@@ -295,8 +452,12 @@ export type DropdownMenuContentProps = {
 };
 
 /** The menu panel, in a portal above the page (z-popover). Kept on screen: it flips, shifts and scrolls. */
-export const DropdownMenuContent = React.forwardRef<HTMLDivElement, DropdownMenuContentProps>(function DropdownMenuContent({ children, align = "start", side = "bottom" }, ref) {
+export const DropdownMenuContent = React.forwardRef<HTMLDivElement, DropdownMenuContentProps>(function DropdownMenuContent({ children, align: alignProp = "start", side: sideProp = "bottom" }, ref) {
   const state = useMenuState("DropdownMenuContent");
+  // A context menu opens to the end of the pointer, its first item level with it (flipping when there is no room).
+  const context = state.point !== null;
+  const align = context ? "start" : alignProp;
+  const side = context ? "right" : sideProp;
   const local = React.useRef<HTMLDivElement | null>(null);
   const mergedRef = useMergedRef(ref, local, (node: HTMLDivElement | null) => {
     if (!node) return;
@@ -314,7 +475,7 @@ export const DropdownMenuContent = React.forwardRef<HTMLDivElement, DropdownMenu
         data-rssb="dropdown-menu"
         align={align}
         side={side}
-        sideOffset={SIDE_OFFSET}
+        sideOffset={context ? CONTEXT_OFFSET : SIDE_OFFSET}
         collisionPadding={COLLISION_PADDING}
         loop
         className={contentBase}
@@ -344,6 +505,17 @@ export const DropdownMenuContent = React.forwardRef<HTMLDivElement, DropdownMenu
           event.currentTarget.dataset.modality = "pointer";
         }}
         onCloseAutoFocus={(event) => {
+          // A context menu gives focus back to what had it when it opened (the anchor at the pointer is not focusable).
+          const back = state.contextReturn.current;
+          if (back !== null || state.triggerRef.current?.dataset.part === "context-anchor") {
+            state.contextReturn.current = null;
+            state.tabOut.current = 0;
+            event.preventDefault();
+            // The more Button is back as the trigger once the menu has closed: focus it on the next frame.
+            if (back === "trigger") requestAnimationFrame(() => state.triggerRef.current?.focus({ preventScroll: true }));
+            else if (back && back.isConnected && back !== document.body) back.focus({ preventScroll: true });
+            return;
+          }
           const direction = state.tabOut.current;
           if (!direction) return; // Radix returns focus to the trigger
           state.tabOut.current = 0;

@@ -364,7 +364,7 @@
     },
     {
       "name": "FieldBox",
-      "description": "The field box: bg-surface, 1px border-strong, radius-md, control height by size. Hover border-primary; focus border-primary plus the focus-ring outline 2px away; error border-error (also on hover and focus); disabled bg-subtle + border-strong-disabled; read-only no fill + border-default. A press on the box outside the control focuses the control.",
+      "description": "The field box: bg-surface, 1px border-soft, shadow-control, radius-md, control height by size. Hover border-primary; focus border-primary plus the focus-ring outline 2px away; error border-error (also on hover and focus); disabled bg-subtle + border-soft-disabled, no shadow; read-only no fill + border-default, no shadow. A press on the box outside the control focuses the control.",
       "propsType": "FieldBoxProps",
       "extends": [
         "Omit<React.HTMLAttributes<HTMLDivElement>, \"children\">"

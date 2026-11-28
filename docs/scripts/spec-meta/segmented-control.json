@@ -1,0 +1,125 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/segmented-control.spec.json. Only judgement lives here; props, values, defaults, tokens and sizes are read from registry/ui/segmented-control.tsx and tokens/tokens.json. The spec's top-level props describe SegmentedControl (the track, which holds the value and the size); SegmentedControlItem, one option, is generated into the spec's \"parts\" from its props type, and lint:usage checks both. The colour tokens per part and state are the `colours` table in the source (checked by npm run check:contrast).",
+  "name": "SegmentedControl",
+  "title": "Segmented control",
+  "status": "approved",
+  "summary": "Two to five options side by side in one track that switch how a view is shown, such as Month and Year on a contributions chart. One option is always chosen and the view changes at once.",
+  "group": "navigation",
+  "page": "/components/segmented-control",
+  "keywords": [
+    "segmented control",
+    "segmented",
+    "segmented button",
+    "button group",
+    "toggle group",
+    "view switcher",
+    "switcher",
+    "pill tabs",
+    "toggle buttons"
+  ],
+  "element": "div",
+  "importPath": "@/components/ui/segmented-control",
+  "dependencies": [
+    "@/lib/cn (docs/lib/cn.ts)",
+    "icon.tsx beside it (docs/registry/ui/icon.tsx with icon-data.ts)",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)"
+  ],
+  "replacesElements": [],
+  "sizes": {
+    "sm": {
+      "use": "36 tall (control-sm-height). Beside sm Buttons and fields in a dense desktop toolbar used with a pointer, such as an officer's claims table."
+    },
+    "md": {
+      "use": "40 tall (control-md-height). The default: over a chart or a list, in a page header, and on every touch screen."
+    }
+  },
+  "states": {
+    "default": {
+      "trigger": "An option that is not chosen, at rest.",
+      "behaviour": "Label (and icon) in text-secondary on the bg-subtle track, whose border-soft edge outlines the control."
+    },
+    "checked": {
+      "trigger": "The option whose value is the control's value (chosen by click, the arrow keys, or by value / defaultValue). There is always one.",
+      "behaviour": "A bg-raised tile 2 inside the track with a border-soft edge and a text-primary label."
+    },
+    "hover": {
+      "trigger": "Pointer over an option that is not chosen.",
+      "behaviour": "The label turns text-primary. None on the chosen option or a disabled one."
+    },
+    "focus-visible": {
+      "trigger": "Keyboard focus (Tab into the control, or the arrow keys inside it).",
+      "behaviour": "The focus-ring-width outline in border-focus, focus-ring-offset outside the tile of the focused option."
+    },
+    "disabled": {
+      "trigger": "disabled on a SegmentedControlItem (one option) or on the SegmentedControl (all).",
+      "behaviour": "Label text-disabled; a chosen tile keeps bg-raised with a faded border-soft-disabled edge. Not-allowed pointer, no hover, skipped by the arrow keys."
+    }
+  },
+  "slots": {
+    "children": "Two to five SegmentedControlItem elements, each with a short label and, optionally, an icon."
+  },
+  "inheritedProps": {
+    "id": {
+      "description": "Id of the track."
+    },
+    "className": {
+      "description": "Layout only (margin, w-full to fill the row on a phone, grid placement). Never colour, height, padding or radius."
+    },
+    "ref": {
+      "type": "Ref<HTMLDivElement>",
+      "description": "Forwarded to the track <div>."
+    }
+  },
+  "accessibility": [
+    "Radio-group semantics: the track is role=\"radiogroup\", named by aria-label (or aria-labelledby on a visible label or heading); each option is a native <input type=\"radio\"> sharing one name, named by its label.",
+    "Keyboard (the browser's own radios): the control is one Tab stop, on the chosen option. The arrow keys move to and choose the next or previous option, wrapping and skipping disabled ones.",
+    "One option is always chosen. The choice changes the view at once and never submits or navigates; if the change loads data, say so in a role=\"status\" line.",
+    "The chosen option is told by a raised tile with a border-soft edge as well as its stronger label colour (text-primary against text-secondary), never the fill alone. Under forced colours only the chosen tile draws an edge.",
+    "The whole cell is the target: 40 tall at md, 36 at sm, as the Buttons beside it. Use md on touch screens.",
+    "Focus shows the focus-ring-width outline in border-focus, focus-ring-offset outside the chosen or focused tile. Never remove it.",
+    "Labels come from the translation files and wrap rather than truncate; give the control className=\"w-full\" on a phone so each option gets an equal share of the row."
+  ],
+  "related": [
+    {
+      "id": "tabs",
+      "relation": "Different content in each view (the overview, contributions and documents of a record): Tabs. One view drawn differently: a Segmented control."
+    },
+    {
+      "id": "radio",
+      "relation": "An answer to a question in a form, sent with Submit: a RadioGroup. A Segmented control changes the view at once."
+    },
+    {
+      "id": "select",
+      "relation": "Six or more options, or options with long names: a Select."
+    },
+    {
+      "id": "switch",
+      "relation": "One setting that is on or off: a Switch."
+    }
+  ],
+  "propAliases": {
+    "label": "aria-label (the name of the control); the visible label of an option is the SegmentedControlItem's children",
+    "selected": "value",
+    "selectedValue": "value",
+    "activeValue": "value",
+    "defaultSelected": "defaultValue",
+    "onChange": "onValueChange (receives the chosen option's value)",
+    "onSelect": "onValueChange",
+    "onSelectionChange": "onValueChange",
+    "options": "nothing: write one SegmentedControlItem per option",
+    "items": "nothing: write one SegmentedControlItem per option",
+    "fullWidth": "className=\"w-full\"",
+    "block": "className=\"w-full\"",
+    "variant": "nothing: the control has one look",
+    "type": "nothing: one option is always chosen"
+  },
+  "valueAliases": {
+    "size": {
+      "small": "sm",
+      "medium": "md",
+      "default": "md",
+      "lg": "md (the control has sm and md)",
+      "large": "md"
+    }
+  }
+}

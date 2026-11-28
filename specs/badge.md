@@ -13,15 +13,16 @@ export function Example() {
 ## Rules
 
 1. **Variant by meaning, one meaning per variant, the same everywhere.** `success`: done, approved, active ("Paid", "Approved", "Active", "Verified"). `warning`: needs attention soon ("Due soon", "Suspended", "Expiring", "Incomplete"). `error`: failed, refused, overdue ("Overdue", "Rejected", "Failed"). `primary`: in progress, submitted, new ("In review", "Submitted", "Processing", "New"). `neutral` (the default): a category or a state with no urgency ("Dependant", "Not sent", "Private sector"). The claims list, the claim page and the notification all use the same word and variant for one state.
-2. **The word is the status.** One to three words, sentence case, no full stop, an adjective or a state. Never an action ("Pay now" is a Button), never a date (write "Due 15 December" as text), never colour alone (no empty badge, no dot).
+2. **The word is the status.** One to three words, sentence case, no full stop, an adjective or a state. Never an action ("Pay now" is a Button), never a date (write "Due 15 December" as text), never colour alone (no empty badge, no dot without its word).
 3. **Size:** `sm` (the default, 24 tall) in table cells, list rows, for counts and inline after a name or an amount; `md` (28 tall) beside a record's title, in card headers and summaries. Both have a 14px label (`caption-medium`) and a 16 icon; never make a badge bigger to make it stand out (use `showIcon`).
 4. **Where:** in a Status column every row has a badge. Inline, after a name or an amount, badge only the states that need attention: a list where every row says "Paid" hides the one "Overdue". A record's page shows one `md` badge beside its title; the history of a status is a timeline, not more badges.
 5. **Icon:** `showIcon` draws the variant's own icon before the label (`status-success`, `status-warning`, `status-error`, `clock` for `primary`; `neutral` has none). Use it where a status must stand out, or on a record page. Leave it off for "New" and for counts, which are not in progress. There is no free icon prop: the same status always has the same icon.
-6. **Counts:** a count of new or pending items is `primary` at `sm`; `error` only for a count of failed or overdue items, with its noun ("2 overdue"). A number alone gets its noun for screen readers: `3<span className="sr-only"> new</span>`, or the count goes in the accessible name of the link it sits in.
-7. **Read-only.** A badge is a `<span>`: never a link, a button or a click target, never removable. An action is a Button; a removable filter is a future Tag. No `aria-label` on a badge: its word is what is read.
-8. **Inline after text, put a space before it** (`{name}{" "}<Badge …>`), so screen readers do not run the two words together ("Mugisha Eric Suspended", not "Mugisha EricSuspended"). In a flex row the space takes no room.
-9. **Never restyle.** No colour, height, padding, radius or font classes; `className` is for layout only (margin, alignment). Never set a badge's width or truncate it: it hugs its label on one line, and the row around it wraps (`flex flex-wrap`).
-10. **Labels** come from the translation files (Kinyarwanda, English, French) and can be twice as long in French. Set `lang` on a label, or its container, in another language.
+6. **Case statuses and the dot.** Applications, claims and benefit payments use six statuses, each with one variant from the badgeStatusVariants map: pending neutral, in-review primary, changes-requested warning, approved success, rejected error, paid success. Pick the variant from the map (`variant={badgeStatusVariants[status]}`), never by eye. In a Status column, a queue row or a record header add `showDot`: a 6 dot before the word, in the label colour. A badge has a dot or an icon, never both.
+7. **Counts:** a count of new or pending items is `primary` at `sm`; `error` only for a count of failed or overdue items, with its noun ("2 overdue"). A number alone gets its noun for screen readers: `3<span className="sr-only"> new</span>`, or the count goes in the accessible name of the link it sits in.
+8. **Read-only.** A badge is a `<span>`: never a link, a button or a click target, never removable. An action is a Button; a removable filter is a future Tag. No `aria-label` on a badge: its word is what is read.
+9. **Inline after text, put a space before it** (`{name}{" "}<Badge …>`), so screen readers do not run the two words together ("Mugisha Eric Suspended", not "Mugisha EricSuspended"). In a flex row the space takes no room.
+10. **Never restyle.** No colour, height, padding, radius or font classes; `className` is for layout only (margin, alignment). Never set a badge's width or truncate it: it hugs its label on one line, and the row around it wraps (`flex flex-wrap`).
+11. **Labels** come from the translation files (Kinyarwanda, English, French) and can be twice as long in French. Set `lang` on a label, or its container, in another language.
 
 ## Good examples
 
@@ -62,6 +63,22 @@ export function MonthlyContributions() {
         ))}
       </tbody>
     </table>
+  );
+}
+```
+
+### Case statuses in a claims queue
+
+The variant comes from the status map; the dot helps the eye run down the column, the word says the status.
+
+```tsx
+import { Badge, badgeStatusVariants, type BadgeStatus } from "@/components/ui/badge";
+
+export function ClaimStatus({ status, label }: { status: BadgeStatus; label: string }) {
+  return (
+    <Badge variant={badgeStatusVariants[status]} showDot>
+      {label}
+    </Badge>
   );
 }
 ```
@@ -227,6 +244,22 @@ export function Verified() {
 ```
 
 Fix: `showIcon`. Each variant has one icon, so the same status never gets two.
+
+### A dot and an icon together (review only)
+
+```tsx bad
+import { Badge } from "@/components/ui/badge";
+
+export function Approved() {
+  return (
+    <Badge variant="success" showIcon showDot>
+      Approved
+    </Badge>
+  );
+}
+```
+
+Fix: one or the other: `<Badge variant="success" showDot>Approved</Badge>` in a list, `showIcon` where the status must stand out. The badge warns and leaves the dot out.
 
 ### A badge used as a button (review only)
 

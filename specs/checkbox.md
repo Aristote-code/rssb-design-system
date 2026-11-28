@@ -277,7 +277,7 @@ export function FakeCheckbox({ on, toggle }: { on: boolean; toggle: () => void }
 }
 ```
 
-Fix: `<Checkbox label="Old-age pension" />`. It is a real checkbox with a label, a 40-tall target, the focus ring, the indeterminate state and 3:1 edges in both themes; the drawing above has none of them.
+Fix: `<Checkbox label="Old-age pension" />`. It is a real checkbox with a label, a 40-tall target, the focus ring, the indeterminate state and 3:1 hover, error and checked edges in both themes; the drawing above has none of them.
 
 ### Props from another library
 

@@ -1,4 +1,5 @@
 "use client";
+import { CouldNotLoadIllustration } from "@/registry/illustrations";
 
 import * as React from "react";
 import { Button } from "@/registry/ui/button";
@@ -44,9 +45,8 @@ export function MembersRetry() {
           ))}
         </ul>
       ) : (
-        <EmptyState
+        <EmptyState media={<CouldNotLoadIllustration />}
           size="sm"
-          align="start"
           variant="error"
           titleAs="h3"
           title="Members could not load"

@@ -126,6 +126,16 @@
       "utility": "background-color"
     },
     {
+      "class": "bg-warning",
+      "token": "bg-warning",
+      "utility": "background-color"
+    },
+    {
+      "class": "bg-success",
+      "token": "bg-success",
+      "utility": "background-color"
+    },
+    {
       "class": "bg-success-subtle",
       "token": "bg-success-subtle",
       "utility": "background-color"
@@ -248,6 +258,21 @@
     {
       "class": "text-info",
       "token": "text-info",
+      "utility": "color"
+    },
+    {
+      "class": "text-on-warning",
+      "token": "text-on-warning",
+      "utility": "color"
+    },
+    {
+      "class": "text-on-success",
+      "token": "text-on-success",
+      "utility": "color"
+    },
+    {
+      "class": "text-avatar",
+      "token": "text-avatar",
       "utility": "color"
     },
     {
@@ -571,6 +596,11 @@
       "utility": "component size: minWidth"
     },
     {
+      "class": "max-w-top-bar-search-max-width",
+      "token": "top-bar-search-max-width",
+      "utility": "component size: maxWidth"
+    },
+    {
       "class": "size-avatar-16",
       "token": "avatar-16",
       "utility": "component size: size, width, height"
@@ -631,6 +661,31 @@
       "utility": "component size: width, minWidth, maxWidth"
     },
     {
+      "class": "w-dialog-xl-width",
+      "token": "dialog-xl-width",
+      "utility": "component size: width, minWidth, maxWidth"
+    },
+    {
+      "class": "w-drawer-sm-width",
+      "token": "drawer-sm-width",
+      "utility": "component size: width, minWidth, maxWidth"
+    },
+    {
+      "class": "w-drawer-md-width",
+      "token": "drawer-md-width",
+      "utility": "component size: width, minWidth, maxWidth"
+    },
+    {
+      "class": "w-drawer-lg-width",
+      "token": "drawer-lg-width",
+      "utility": "component size: width, minWidth, maxWidth"
+    },
+    {
+      "class": "max-h-dialog-max-height",
+      "token": "dialog-max-height",
+      "utility": "component size: maxHeight"
+    },
+    {
       "class": "h-table-row-comfortable-height",
       "token": "table-row-comfortable-height",
       "utility": "component size: height, minHeight, width, minWidth, size"
@@ -659,6 +714,21 @@
       "class": "h-progress-md-height",
       "token": "progress-md-height",
       "utility": "component size: height, minHeight, width, minWidth, size"
+    },
+    {
+      "class": "size-progress-circle-sm-size",
+      "token": "progress-circle-sm-size",
+      "utility": "component size: size, width, height"
+    },
+    {
+      "class": "size-progress-circle-md-size",
+      "token": "progress-circle-md-size",
+      "utility": "component size: size, width, height"
+    },
+    {
+      "class": "size-progress-circle-lg-size",
+      "token": "progress-circle-lg-size",
+      "utility": "component size: size, width, height"
     },
     {
       "class": "h-logo-height",
@@ -806,6 +876,11 @@
       "utility": "font-size, line-height and font-weight"
     },
     {
+      "class": "text-label-sm",
+      "token": "label-sm",
+      "utility": "font-size, line-height and font-weight"
+    },
+    {
       "class": "text-button-sm-label",
       "token": "button-sm-label",
       "utility": "font-size, line-height and font-weight"
@@ -828,6 +903,11 @@
     {
       "class": "font-mono",
       "token": "font-mono",
+      "utility": "font-family"
+    },
+    {
+      "class": "font-monogram",
+      "token": "font-monogram",
       "utility": "font-family"
     },
     {

@@ -1,0 +1,154 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/page-header.spec.json. Only judgement lives here; props, values, defaults, tokens and sizes are read from registry/ui/page-header.tsx and tokens/tokens.json. The part colours are the `colours` table in the source (checked by npm run check:contrast). Set status to \"approved\" when the component is reviewed.",
+  "name": "PageHeader",
+  "title": "Page header",
+  "status": "approved",
+  "summary": "The top of a product screen: an optional back link or breadcrumbs, the page's title (its h1), a line about it and the page's actions at the end. With an avatar, a status badge and a meta line it is the header of one record, such as a member, an employer or an application.",
+  "group": "display",
+  "page": "/components/page-header",
+  "keywords": [
+    "page header",
+    "page title",
+    "header",
+    "heading",
+    "title bar",
+    "page heading",
+    "record header",
+    "entity header",
+    "profile header",
+    "detail header",
+    "back link",
+    "back button",
+    "page actions",
+    "section header",
+    "hero",
+    "case header"
+  ],
+  "element": "div",
+  "importPath": "@/components/ui/page-header",
+  "dependencies": [
+    "@/lib/cn (docs/lib/cn.ts)",
+    "link.tsx beside it (docs/registry/ui/link.tsx, the back link), with icon.tsx and icon-data.ts",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)"
+  ],
+  "sizes": {},
+  "states": {
+    "default": {
+      "trigger": "At rest.",
+      "behaviour": "Title feature-bold in text-primary; description content-regular and meta caption-regular in text-secondary; a border-default divider 16 under the title row. The header itself has no hover, focus or disabled state: the back link, Breadcrumbs, Buttons and menu inside it have their own."
+    },
+    "record": {
+      "trigger": "avatar is set (with badge and meta as needed).",
+      "behaviour": "The Avatar (xl, 64) sits 16 before the text, centred on it; the Badge sits 12 after the title on its line and drops under it when it does not fit; the meta items follow the title 4 below it, separated by middle dots."
+    },
+    "stacked": {
+      "trigger": "Below the md breakpoint (768).",
+      "behaviour": "The actions move under the text, 16 below it, and wrap; the title, description and meta wrap. Nothing is truncated."
+    },
+    "back-button": {
+      "trigger": "onBack without backHref.",
+      "behaviour": "The back link is a <button> with the back link's look (the RSSB Link, standalone sm, arrow-left), for a step back without an address (router.back(), the previous step of a phone flow)."
+    }
+  },
+  "slots": {
+    "breadcrumbs": "The RSSB Breadcrumbs above the title, or a router Link (variant=\"standalone\" arrow=\"back\" asChild) in place of backHref.",
+    "avatar": "One RSSB Avatar at size xl with the record's name, decorative (the title says the name); kind=\"organisation\" for an employer.",
+    "badge": "One RSSB Badge at size md: the record's status, with showIcon for success, warning and error.",
+    "actions": "RSSB Buttons at md (sm inside a panel), the main action last, at most one primary; further actions in a Dropdown menu behind an outline icon Button.",
+    "icon": "A record header for a claim, an application or a case: an RSSB icon name (document-text, health, briefcase), drawn bulk at 24 on a 64 round bg-primary-subtle holder (icon-brand), 16 before the text, in place of the avatar. Decorative."
+  },
+  "inheritedProps": {
+    "id": {
+      "description": "Id of the header element."
+    },
+    "lang": {
+      "description": "The language of the header's words when it differs from the page's (lang=\"rw\", lang=\"fr\")."
+    },
+    "className": {
+      "description": "Layout only (margin, width, grid placement). Never colour, type, padding or the divider."
+    },
+    "ref": {
+      "type": "Ref<HTMLDivElement>",
+      "description": "Forwarded to the header element."
+    }
+  },
+  "accessibility": [
+    "The title is the page's h1 (titleAs=\"h2\" when the header tops a tab panel, a drawer or a section, so the page keeps one h1). Its words match the navigation item or link that opened the page.",
+    "The header sits inside main, first; it is not a landmark of its own.",
+    "The back link is a real link named by the parent page's name; its arrow is decorative. Breadcrumbs are a nav named \"Breadcrumb\".",
+    "A record header's Avatar is decorative (the title already says the name). The status is a Badge with words (and its icon), never a colour alone.",
+    "The meta items are read in order with a pause between them; the middle dots that separate them on screen are hidden from screen readers.",
+    "Icon-only action Buttons have an aria-label that names what they act on (\"More actions for application APP-2026-00871\"). Actions keep the Button's 40 height (36 inside a panel); tap targets stay at least 40 on touch.",
+    "Every word comes from the translation files and wraps at 390; nothing is truncated.",
+    "The back link is a link when it has an address (backHref, rendered by backAs for a router) and a button when it only steps back (onBack); either way it is named by its words, the place it goes back to."
+  ],
+  "related": [
+    {
+      "id": "breadcrumbs",
+      "relation": "The way back from a page two or more levels down, in the breadcrumbs slot, above the title."
+    },
+    {
+      "id": "link",
+      "relation": "backHref draws the RSSB Link (standalone, sm, arrow back) with the parent page's name."
+    },
+    {
+      "id": "avatar",
+      "relation": "A record header's Avatar at xl, decorative beside the name."
+    },
+    {
+      "id": "badge",
+      "relation": "The record's status, one md Badge after the title."
+    },
+    {
+      "id": "button",
+      "relation": "The page's actions: md Buttons, the main one last, at most one primary on the page."
+    },
+    {
+      "id": "dropdown-menu",
+      "relation": "Actions beyond two go in a Dropdown menu behind an outline icon Button."
+    },
+    {
+      "id": "tabs",
+      "relation": "Tabs under a page header: set divider={false} so the tab list's line is the only one."
+    },
+    {
+      "id": "description-list",
+      "relation": "The record's details under a record header."
+    }
+  ],
+  "propAliases": {
+    "heading": "title",
+    "subtitle": "description",
+    "subheading": "description",
+    "supportingText": "description",
+    "back": "backHref and backLabel (onBack for a step back without an address)",
+    "backUrl": "backHref",
+    "backText": "backLabel",
+    "breadcrumb": "breadcrumbs",
+    "image": "avatar",
+    "status": "badge",
+    "tag": "badge",
+    "metadata": "meta",
+    "details": "meta",
+    "buttons": "actions",
+    "extra": "actions",
+    "children": "actions (the header has no free content)",
+    "level": "titleAs",
+    "headingLevel": "titleAs",
+    "as": "titleAs (the heading element)",
+    "border": "divider",
+    "bordered": "divider",
+    "separator": "divider",
+    "variant": "nothing: a record header is the same component with avatar, badge and meta",
+    "size": "nothing: the title is always feature-bold",
+    "backComponent": "backAs",
+    "linkComponent": "backAs",
+    "onBackClick": "onBack",
+    "backAction": "onBack"
+  },
+  "valueAliases": {
+    "titleAs": {
+      "h3": "h2 (a page header is the page's h1, or h2 inside a panel)"
+    }
+  }
+}

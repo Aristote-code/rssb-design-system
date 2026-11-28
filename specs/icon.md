@@ -1,6 +1,6 @@
 # Icon: rules for agents
 
-Draws one RSSB icon by name, in one of two styles of the same drawing: `linear` (the default, one tone of strokes) and `bulk` (two-tone: the drawing filled, its back shape at 0.4 of the colour). Facts (every name, sizes, props, the Figma set each name comes from) are in [icon.spec.json](icon.spec.json), generated from the code; this file says how to use them. Copy `docs/registry/ui/icon.tsx` and the generated `docs/registry/ui/icon-data.ts` to `components/ui/` unchanged, then:
+Draws one RSSB icon by name, in one of three styles of the same drawing: `linear` (the default, one tone of strokes), `bulk` (two-tone: the drawing filled, its back shape at 0.4 of the colour) and `bold` (solid: the drawing filled in one tone). Facts (every name, sizes, props, the Figma set each name comes from) are in [icon.spec.json](icon.spec.json), generated from the code; this file says how to use them. Copy `docs/registry/ui/icon.tsx` and the generated `docs/registry/ui/icon-data.ts` to `components/ui/` unchanged, then:
 
 ```tsx
 import { Icon } from "@/components/ui/icon";
@@ -17,13 +17,21 @@ export function Example() {
 3. **A status icon has a status name.** One icon per meaning (`statusNames` in the spec): `status-success` (tick in a circle: paid, approved, done), `status-warning` (triangle: needs attention, due soon), `status-error` (octagon: failed, overdue, rejected), `status-info` (i in a circle: a neutral notice). Never `danger` or `warning`: Iconsax names read backwards (`danger` is the triangle, `warning` the octagon). They are kept only as aliases, and `npm run lint:usage` flags them (`icon-alias`). `tick-circle` and `info-circle` stay for actions and help (a Submit button, a details link).
 4. **Size by context: 16, 20 or 24.** `size` is a number: 20 (default) beside body text, inputs and list rows; 16 beside caption text and in dense rows; 24 for a standalone icon that is the action, empty states and feature lists. Never another number and never a width or height class.
 5. **In a Button, name the icon; never size it.** `leadingIcon="add"` and `trailingIcon="arrow-right"` take a name and the button draws it at 16 (`sm`) or 20 (`md`, `lg`). An `iconOnly` button takes `<Icon name="…" />` as its child, without `size`.
-6. **Linear inside controls, bulk (two-tone) when the icon stands alone.** Leave `variant` out (linear) for every icon in or on a control: Button (labelled or `iconOnly`), Input, Select, menu items, field actions, and icons beside text in rows, chips and messages. One crisp stroke stays legible at 16 and 20. Use `variant="bulk"` for an icon that stands on its own and illustrates: a feature or benefit, a category or service list, a card, an empty state, an onboarding step, usually at 24, on `bg-page`, `bg-surface`, `bg-subtle` or `bg-primary-subtle`. `npm run lint:usage` flags bulk inside a control (`icon-bulk-in-control`). There are only these two styles: write `bulk`, never twotone, duotone or filled (lint maps them to `bulk`).
+6. **Pick the style by job.** Three styles of one drawing, each with one job:
+
+   | Style | Use it for | Never |
+   |---|---|---|
+   | `linear` (default: leave `variant` out) | Every icon in a control and in text: Button (labelled or `iconOnly`), Input, Select, menu items, field actions, icons beside text in rows, chips and messages. One crisp stroke stays legible at 16 and 20. | |
+   | `bulk` (two-tone) | Decoration where the icon stands alone and illustrates: a feature or benefit, a category or service list, a card, an empty state, an onboarding step, usually at 24 in `text-icon-brand`, on `bg-page`, `bg-surface`, `bg-subtle` or `bg-primary-subtle`. | Inside a control (`icon-bulk-in-control`) |
+   | `bold` (solid) | A selected or active state, where the linear icon is the resting state: the active bottom-nav tab, a filled (selected) star, a saved bookmark. And solid marks: the Avatar's fallback person, the 16 icon in a Modal or Drawer icon shell. | As the resting look of a control (`icon-bold-in-control`) |
+
+   In a control, bold follows the state: `variant={active ? "bold" : "linear"}`, with the state also on the control (aria-current, aria-selected, aria-pressed) so the solid shape is never the only sign. `npm run lint:usage` flags a bold icon in a control that states no state. Write the three names only: twotone and duotone map to `bulk`, solid and filled to `bold`, outline to `linear`.
 7. **Colour comes from the text.** The icon draws in currentColor, so beside text it already has the right colour (a `status-error` icon in an error message is `text-error`). To set it apart, put `text-icon-default` (supports text: chevrons, field icons) or `text-icon-strong` (the icon is the action) in `className`. A standalone bulk icon is `text-icon-brand`, the RSSB indigo; its faded back shape follows at 0.4. A bulk status icon keeps its status colour (`text-success`). Never `text-icon-brand` inside a control, a literal colour or a primitive.
 8. **`className` is for layout and an icon colour class only.** Margin, `shrink-0`, flex alignment. Never stroke width, width, height, opacity or a transform.
 9. **Decorative by default.** The component hides an icon from screen readers, because the words beside it carry the meaning. Do not add `aria-label` to an icon that repeats its text.
 10. **Meaningful on its own: add `aria-label`.** A status icon with no word beside it gets `aria-label` ("Paid"). Better still, add the word: status is never colour or an icon alone, and never the faded part of a bulk icon alone.
 11. **The icon is the whole control: label the control.** `Button iconOnly` with `aria-label`; a link that holds only an icon gets `aria-label` on the link.
-12. **Some names have no bulk drawing.** A few icons (the chevrons, `close`, `import`, `arrow-down`, `task-square`, `wallet-money`; `bulkFallbacks` in the spec) draw the linear icon when asked for bulk. Use them as they are; do not fake a fill.
+12. **Some names have no bulk or bold drawing.** A few icons (the chevrons, `close`, `import`, `arrow-down`, `task-square`, `wallet-money`; `bulkFallbacks` in the spec) draw the linear icon when asked for bulk. In bold, the chevrons, `close`, `arrow-down` and `wallet-money` draw the linear icon and `wallet` the bulk one (`boldFallbacks` in the spec). Use them as they are; do not fake a fill.
 
 ## Good examples
 
@@ -167,6 +175,54 @@ export function Services() {
         </li>
       ))}
     </ul>
+  );
+}
+```
+
+### A tab bar: bold marks the active tab
+
+The active tab draws its icon bold and says so with aria-current; the other tabs stay linear.
+
+```tsx
+import Link from "next/link";
+import { Icon, type IconName } from "@/components/ui/icon";
+
+const tabs: { icon: IconName; label: string; href: string }[] = [
+  { icon: "home-3", label: "Home", href: "/" },
+  { icon: "receipt-text", label: "Claims", href: "/claims" },
+  { icon: "profile-circle", label: "Profile", href: "/profile" },
+];
+
+export function TabBar({ current }: { current: string }) {
+  return (
+    <nav aria-label="Main" className="flex justify-around border-t border-default bg-surface py-8">
+      {tabs.map((t) => {
+        const active = t.href === current;
+        return (
+          <Link key={t.href} href={t.href} aria-current={active ? "page" : undefined} className={`grid justify-items-center gap-4 text-caption-medium ${active ? "text-primary" : "text-secondary"}`}>
+            <Icon name={t.icon} variant={active ? "bold" : "linear"} size={24} />
+            {t.label}
+          </Link>
+        );
+      })}
+    </nav>
+  );
+}
+```
+
+### A favourite toggle
+
+The star is linear at rest and bold once pressed; aria-pressed carries the state.
+
+```tsx
+import { Button } from "@/components/ui/button";
+import { Icon } from "@/components/ui/icon";
+
+export function Favourite({ on, onToggle }: { on: boolean; onToggle: () => void }) {
+  return (
+    <Button iconOnly variant="ghost" aria-label="Favourite" aria-pressed={on} onClick={onToggle}>
+      <Icon name="star" variant={on ? "bold" : "linear"} />
+    </Button>
   );
 }
 ```
@@ -348,6 +404,36 @@ export function EditClaim({ onEdit }: { onEdit: () => void }) {
   return (
     <Button iconOnly variant="ghost" aria-label="Edit claim" onClick={onEdit}>
       <Icon name="edit" />
+    </Button>
+  );
+}
+```
+
+### A bold icon as a control's resting look
+
+```tsx bad icon-bold-in-control
+import { Button } from "@/components/ui/button";
+import { Icon } from "@/components/ui/icon";
+
+export function SaveClaim({ onSave }: { onSave: () => void }) {
+  return (
+    <Button iconOnly variant="ghost" aria-label="Save claim" onClick={onSave}>
+      <Icon name="save-2" variant="bold" />
+    </Button>
+  );
+}
+```
+
+Fix: bold in a control means "selected" or "active", so a resting control that draws it says something false. Keep it linear, or tie bold to the state and state it on the control.
+
+```tsx
+import { Button } from "@/components/ui/button";
+import { Icon } from "@/components/ui/icon";
+
+export function SaveClaim({ saved, onSave }: { saved: boolean; onSave: () => void }) {
+  return (
+    <Button iconOnly variant="ghost" aria-label="Save claim" aria-pressed={saved} onClick={onSave}>
+      <Icon name="save-2" variant={saved ? "bold" : "linear"} />
     </Button>
   );
 }

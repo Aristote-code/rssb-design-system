@@ -11,9 +11,9 @@
  *     <DropdownMenuItem leadingIcon="logout" onSelect={signOut}>Sign out</DropdownMenuItem>
  *   </UserChip>
  *
- * One size, 48 tall (control-lg-height): space-4 around a 40 Avatar, space-12 at the end; name in
+ * One size, 48 tall (control-lg-height): space-8 around a 32 Avatar (concentric with the round end), space-16 at the end; name in
  * caption-bold text-primary over the role in caption-regular text-secondary, both cut with an
- * ellipsis when the layout narrows the chip (the menu shows them whole); a 20 chevron-down in
+ * ellipsis when the layout narrows the chip (the menu shows them whole); a 16 chevron-down in
  * icon-default. Drawn as the Outline Button: bg-surface, a border-soft edge, shadow-control,
  * radius-md; bg-muted on hover and while the menu is open, so the bg-avatar circle keeps its edge. Below
  * breakpoint-sm (640) the chip shows the avatar and the chevron; the name stays its accessible name.
@@ -58,14 +58,16 @@ const colours: Record<
   },
 };
 
-/* 48 tall (control-lg-height) with a border-width edge: the avatar is centred, space-4 from the outer
-   edge on every side (the padding takes the edge off: space-4 minus border-width at the start,
-   space-12 minus border-width at the end); space-8 between avatar, text and chevron. radius-md, as
-   the Outline Button and the references' account button. max-w-full + min-w-0 let a narrow layout
+/* 48 tall (control-lg-height) with a border-width edge: a 32 avatar is centred, space-8 from the outer
+   edge on every side, so it is concentric with the pill's round end (Untitled insets 7-9) (the padding
+   takes the edge off: space-8 minus border-width at the start,
+   space-16 minus border-width at the end, so the chevron clears the round end); space-8 between
+   avatar, text and chevron. Fully round (radius-full, a pill), with the Outline Button's fill, edge
+   and shadow; the avatar sits concentric in the round start. max-w-full + min-w-0 let a narrow layout
    squeeze the text, which then ends in an ellipsis; the avatar and the chevron never shrink. */
 const base = [
-  "group/chip inline-flex max-w-full min-w-0 cursor-pointer items-center gap-8 rounded-md border text-left font-sans",
-  "h-control-lg-height py-0 pl-[calc(var(--rssb-space-4)_-_var(--rssb-border-width))] pr-[calc(var(--rssb-space-12)_-_var(--rssb-border-width))]",
+  "group/chip inline-flex max-w-full min-w-0 cursor-pointer items-center gap-8 rounded-full border text-left font-sans",
+  "h-control-lg-height py-0 pl-[calc(var(--rssb-space-8)_-_var(--rssb-border-width))] pr-[calc(var(--rssb-space-16)_-_var(--rssb-border-width))]",
   "transition-colors duration-fast ease-standard motion-reduce:transition-none",
   "focus-visible:focus-ring outline-none",
 ].join(" ");
@@ -113,7 +115,7 @@ const ChipButton = React.forwardRef<HTMLButtonElement, ChipButtonProps>(function
       {...props}
       className={cn(base, c.bg, c.fg, c.border, c.shadow, c.bgHover, c.fgHover, c.bgPressed, c.fgPressed, className)}
     >
-      <Avatar size="md" name={name} src={src} decorative />
+      <Avatar size="sm" name={name} src={src} decorative />
       {/* Below breakpoint-sm the text is visually hidden: the chip shows the avatar and the chevron. */}
       <span data-part="text" className="sr-only flex-col sm:not-sr-only sm:flex sm:min-w-0 sm:flex-1">
         <span id={nameId} data-part="name" className="truncate text-caption-bold text-primary">
@@ -131,7 +133,7 @@ const ChipButton = React.forwardRef<HTMLButtonElement, ChipButtonProps>(function
         </span>
       ) : null}
       <span aria-hidden="true" data-part="chevron" className="flex shrink-0 text-icon-default">
-        <Icon name="chevron-down" size={20} />
+        <Icon name="chevron-down" size={16} />
       </span>
     </button>
   );

@@ -409,7 +409,7 @@
     {
       "name": "default",
       "trigger": "At rest, unchecked (checked false).",
-      "behaviour": "Box bg-surface with a border-strong edge, no mark. Label text-primary, description text-muted."
+      "behaviour": "Box bg-surface with a border-soft edge, no mark. Label text-primary, description text-muted."
     },
     {
       "name": "checked",
@@ -439,7 +439,7 @@
     {
       "name": "disabled",
       "trigger": "disabled prop, or a disabled CheckboxGroup.",
-      "behaviour": "Unchecked: bg-subtle box, border-strong-disabled edge. Checked: bg-primary-disabled box, border-selection-on-disabled edge (transparent in light, disabled-grey in dark), text-on-primary-disabled tick. Label text-neutral-disabled; the description stays text-muted, because it says why. Not focusable, not sent with the form, ignores presses, not-allowed pointer, no hover. Checked and unchecked stay apart by the fill and the tick."
+      "behaviour": "Unchecked: bg-subtle box, border-soft-disabled edge. Checked: bg-primary-disabled box, border-selection-on-disabled edge (transparent in light, disabled-grey in dark), text-on-primary-disabled tick. Label text-neutral-disabled; the description stays text-muted, because it says why. Not focusable, not sent with the form, ignores presses, not-allowed pointer, no hover. Checked and unchecked stay apart by the fill and the tick."
     }
   ],
   "slots": [
@@ -476,7 +476,7 @@
     "The input is named by the visible label (aria-labelledby) and described by the description (aria-describedby); a single checkbox's error is read first. Without a label, aria-label names it (\"Select Uwase Aline\").",
     "Indeterminate uses the native indeterminate property, announced as mixed. Use it only on a \"select all\" whose rows are partly ticked.",
     "The state shows by fill and mark, never colour alone: an empty box, a box with a tick, a box with a bar.",
-    "Edges: unchecked border-strong and checked bg-primary (light) or border-selection-on (dark) are at least 3:1 against the surface; the tick and bar at least 4.5:1 on the fill.",
+    "Edges: the unchecked box rests on the light control edge (border-soft); its hover (border-primary) and error (border-error) edges and the checked bg-primary (light) or border-selection-on (dark) are at least 3:1 against the surface; the tick and bar at least 4.5:1 on the fill.",
     "The focus ring (focus-ring-width in border-focus, focus-ring-offset gap) goes around the box. Never remove it.",
     "CheckboxGroup is a native fieldset and legend: the legend (the question, drawn as a field label) names the group; the hint (under the legend) and the group's error (under the options) are linked with aria-describedby on the fieldset, hint first, and every option gets aria-invalid while the group is in error. An optional group's legend ends with \"(Optional)\", read with it. A required group shows no mark; because no checkbox in a group can carry required (any one ticked answers it), its legend ends with a visually hidden \"(Required)\" (FieldText.required), so screen readers name it \"Which benefits are you applying for? (Required)\". The form checks it on submit.",
     "A single required checkbox (a declaration) sets required and aria-required, with no mark on its label; a required group means at least one ticked, checked by the form on submit.",

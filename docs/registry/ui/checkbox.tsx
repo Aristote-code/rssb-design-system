@@ -48,7 +48,8 @@ export type CheckboxGroupOrientation = "vertical" | "horizontal";
  * checkbox.test.mjs, which checks the rendered colours against it). Values are token names; bg = the
  * fill a part sits on, fg = the part drawn on it, null = transparent (the surface behind). The
  * classes that draw them are in `classes` below.
- *   unchecked    the empty box: fill and edge, hover edge, disabled fill and edge
+ *   unchecked    the empty box: fill and the light control edge (border-soft, as every control),
+ *                hover edge, disabled fill and edge
  *   checked      the ticked or indeterminate box: fill and the mark on it (tick or bar), hover and
  *                disabled. One "on" look with the radio and the switch: bg-primary with a white mark
  *   checkedEdge  the edge of a ticked box, shared with the radio and the switch: border-selection-on,
@@ -65,9 +66,9 @@ export type CheckboxGroupOrientation = "vertical" | "horizontal";
 const colours = {
   unchecked: {
     bg: "bg-surface",
-    border: "border-strong",
+    border: "border-soft",
     bgDisabled: "bg-subtle",
-    borderDisabled: "border-strong-disabled",
+    borderDisabled: "border-soft-disabled",
   },
   uncheckedHover: {
     bg: "bg-surface",
@@ -107,13 +108,13 @@ const colours = {
 const classes = {
   box: {
     unchecked: "bg-surface",
-    uncheckedEdge: "border-strong",
+    uncheckedEdge: "border-soft",
     uncheckedHover: "group-hover/checkbox:border-primary",
     checked: "bg-primary text-on-primary",
     checkedEdge: "border-selection-on",
     checkedHover: "group-hover/checkbox:bg-primary-hover",
     error: "border-error",
-    uncheckedDisabled: "bg-subtle border-strong-disabled",
+    uncheckedDisabled: "bg-subtle border-soft-disabled",
     checkedDisabled: "bg-primary-disabled border-selection-on-disabled text-on-primary-disabled",
   },
   label: { enabled: "text-primary", disabled: "text-neutral-disabled" },

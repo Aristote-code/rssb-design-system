@@ -55,7 +55,7 @@ export function SubmitFixture() {
         placeholder="Select a month"
         name="month"
         value={controlled}
-        onChange={(event) => setControlled(event.target.value)}
+        onValueChange={setControlled}
       >
         {["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"].map((m, i) => (
           <SelectItem key={m} value={String(i + 1)}>

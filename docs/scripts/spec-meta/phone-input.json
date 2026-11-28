@@ -1,0 +1,127 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/phone-input.spec.json (scaffolded by npm run new:component). Only judgement lives here; props, values, defaults, tokens and sizes are read from registry/ui/phone-input.tsx and tokens/tokens.json. Set status to \"approved\" when the component is reviewed.",
+  "name": "PhoneInput",
+  "title": "Phone input",
+  "status": "approved",
+  "summary": "A labelled phone number with its country code: a +250 button at the start of the box opens the list of countries, and the number is grouped as people type. The value is the whole number in international form.",
+  "group": "forms",
+  "page": "/components/phone-input",
+  "keywords": [
+    "phone",
+    "phone number",
+    "telephone",
+    "mobile number",
+    "country code",
+    "dial code",
+    "+250",
+    "tel",
+    "mobile money",
+    "MSISDN"
+  ],
+  "element": "input",
+  "importPath": "@/components/ui/phone-input",
+  "dependencies": [
+    "@/lib/cn (docs/lib/cn.ts)",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)",
+    "@/components/ui/field, select and icon (docs/registry/ui/)",
+    "@radix-ui/react-select"
+  ],
+  "variants": {},
+  "sizes": {
+    "sm": {
+      "use": "36 tall (control-sm-height), caption-regular value. Dense desktop toolbars and filters only."
+    },
+    "md": {
+      "use": "40 tall (control-md-height), content-regular value. The default in forms."
+    },
+    "lg": {
+      "use": "48 tall (control-lg-height), content-regular value. Mobile forms and touch-first screens."
+    }
+  },
+  "states": {
+    "default": {
+      "trigger": "At rest, empty or filled.",
+      "behaviour": "The field box: bg-surface, border-soft edge with shadow-control, the country code button (+250 and a 16 chevron) at its start and the number in text-primary."
+    },
+    "hover": {
+      "trigger": "Pointer over the box (enabled, editable, no error).",
+      "behaviour": "Edge turns border-primary."
+    },
+    "focus": {
+      "trigger": "The input has focus.",
+      "behaviour": "Edge border-primary plus the focus ring; with an error the edge stays border-error."
+    },
+    "error": {
+      "trigger": "The field's own check when focus leaves a filled box, or the product's error prop.",
+      "behaviour": "border-error and the message under the box (FieldError), named by aria-describedby; aria-invalid. Checked again on every change and cleared as soon as it is right. The message is also the input's custom validity."
+    },
+    "disabled": {
+      "trigger": "disabled, or inside a disabled Fieldset.",
+      "behaviour": "bg-subtle fill, faded value, not focusable, not submitted."
+    },
+    "readOnly": {
+      "trigger": "readOnly.",
+      "behaviour": "No fill, border-default; focusable and submitted, not editable."
+    },
+    "open": {
+      "trigger": "The country code button is pressed (or Enter, Space, ArrowDown on it).",
+      "behaviour": "The RSSB Select list of countries opens 4 under the box, lined up with its start; the chosen country is ticked. Choosing one moves focus back to the number."
+    }
+  },
+  "slots": {
+    "label": "The question: \"Mobile number\", \"Next of kin's phone number\".",
+    "hint": "What the number is for: \"We send payment updates by SMS\". Not the format: the box groups the digits.",
+    "error": "What to do: \"Enter your mobile number\", \"Enter a phone number with 9 digits after +250, like 788 123 456\".",
+    "country": "The country code button at the start of the box: +250 in text-primary and a chevron in icon-default; a bg-muted square on hover; named \"Country code: Rwanda +250\"."
+  },
+  "inheritedProps": {
+    "id": {
+      "description": "The input's id; the label points at it. Generated when left out."
+    },
+    "className": {
+      "description": "Layout only (margin, width, grid placement). Never colour, height, padding or radius."
+    },
+    "ref": {
+      "type": "Ref<HTMLInputElement>",
+      "description": "Forwarded to the text input."
+    },
+    "name": {
+      "description": "A hidden input with this name submits the whole number, +250788123456."
+    },
+    "autoComplete": {
+      "description": "tel-national by default, so the browser fills the number without its code."
+    }
+  },
+  "accessibility": [
+    "The number input is labelled by the visible label and described by the hint or the error; aria-invalid while in error; required and aria-required when required.",
+    "The country code is a real button with role combobox (Radix Select), named \"Country code: Rwanda +250\"; its list is a listbox named \"Country codes\". The keyboard is Select's: Enter, Space or the arrows open it, typed letters jump, Escape closes.",
+    "type tel and inputMode tel bring up the phone keyboard.",
+    "Read-only shows the code as text, with the same name for screen readers."
+  ],
+  "related": [
+    {
+      "id": "input",
+      "relation": "Never an Input with a fixed +250: PhoneInput lets people abroad enter their number."
+    },
+    {
+      "id": "select",
+      "relation": "The country list is the RSSB Select list (its rows and panel)."
+    },
+    {
+      "id": "field",
+      "relation": "Label, hint, error and the box come from the Field parts."
+    }
+  ],
+  "propAliases": {
+    "onChange": "onValueChange",
+    "defaultCountryCode": "defaultCountry",
+    "countryCode": "country",
+    "onCountryCodeChange": "onCountryChange",
+    "dialCode": "country",
+    "helperText": "hint",
+    "errorMessage": "error",
+    "isRequired": "required",
+    "isDisabled": "disabled"
+  },
+  "valueAliases": {}
+}

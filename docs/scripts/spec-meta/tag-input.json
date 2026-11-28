@@ -1,0 +1,118 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/tag-input.spec.json. Only judgement lives here; props, values, defaults, tokens and sizes are read from registry/ui/tag-input.tsx and tokens/tokens.json.",
+  "name": "TagInput",
+  "title": "Tag input",
+  "status": "approved",
+  "summary": "A labelled field where people type several free values, each turned into a removable Tag in the box: email addresses, phone numbers, claim numbers. Each value is checked with validate. Values chosen from a list are a ComboboxMultiple.",
+  "group": "forms",
+  "page": "/components/tag-input",
+  "keywords": [
+    "tag input",
+    "tags input",
+    "chips input",
+    "token input",
+    "multiple emails",
+    "email list",
+    "input tags",
+    "InputTags",
+    "TagsInput",
+    "ChipInput"
+  ],
+  "element": "input",
+  "importPath": "@/components/ui/tag-input",
+  "dependencies": [
+    "RSSB Field, Tag and Icon (field.tsx, tag.tsx, icon.tsx, icon-data.ts in docs/registry/ui/), beside tag-input.tsx",
+    "@/lib/cn (docs/lib/cn.ts)",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)",
+    "Exports: TagInput, TagInputText, defaultTagInputText"
+  ],
+  "variants": {},
+  "sizes": {
+    "sm": {
+      "use": "36 tall (control-sm-height) at least, caption-regular text and options. Dense desktop toolbars and filters used with a pointer; never on touch screens."
+    },
+    "md": {
+      "use": "40 tall (control-md-height) at least, content-regular text and options. The default: forms, pages and dialogs."
+    },
+    "lg": {
+      "use": "48 tall (control-lg-height) at least, content-regular text and options. Mobile product forms."
+    }
+  },
+  "states": {
+    "default": {
+      "trigger": "At rest, no value.",
+      "behaviour": "The field box with the placeholder (one example value) in text-muted."
+    },
+    "filled": {
+      "trigger": "Values added.",
+      "behaviour": "A removable sm Tag per value before the text input; the box grows a row at a time, space-4 between rows."
+    },
+    "focus": {
+      "trigger": "The text input has focus.",
+      "behaviour": "border-primary edge and the focus ring; a Tag's remove button has its own ring."
+    },
+    "error": {
+      "trigger": "error is set, or validate rejected the typed value.",
+      "behaviour": "border-error edge and the message under the box; a rejected value stays in the box to be corrected."
+    },
+    "disabled": {
+      "trigger": "disabled.",
+      "behaviour": "bg-subtle, Tags faded, remove buttons off, not focusable, not sent."
+    }
+  },
+  "slots": {
+    "label": "What the values are (Email addresses, Send the statement to).",
+    "hint": "How to add several (Press Enter after each address), and the limit when there is one.",
+    "placeholder": "One example value (For example, finance@akagera.rw), never instructions."
+  },
+  "inheritedProps": {
+    "id": {
+      "description": "The id of the text input; the label points at it. Generated when left out."
+    },
+    "aria-describedby": {
+      "description": "Extra ids to describe the field, added after its own error and hint ids."
+    },
+    "className": {
+      "description": "Layout only, on the field (label, box, message): margin, grid placement, width. Never colour, height, padding, radius or font."
+    },
+    "style": {
+      "description": "Inline styles on the field. Do not restyle it."
+    },
+    "ref": {
+      "type": "Ref<HTMLInputElement>",
+      "description": "Forwarded to the text input: call focus() on it to move focus to the field (after a failed submit)."
+    }
+  },
+  "accessibility": [
+    "The text input is labelled by the label and described by the hint or error; it carries aria-required and aria-invalid.",
+    "The Tags are a group named by text.added (\"Added\"); each remove button is named \"Remove <value>\" and is in the tab order.",
+    "Enter, a comma or a semicolon adds the typed value; Backspace in the empty box moves focus to the last remove button; Backspace or Delete there removes it and focus moves to the next Tag, or back to the input.",
+    "Additions and removals are announced (polite). A rejected value's error is read with the input (aria-describedby).",
+    "Text left in the box is added when focus leaves, so nothing typed is lost on submit."
+  ],
+  "related": [
+    {
+      "id": "combobox",
+      "relation": "Values chosen from a list are a ComboboxMultiple."
+    },
+    {
+      "id": "tag",
+      "relation": "Each value is a removable sm Tag in a TagGroup."
+    },
+    {
+      "id": "input",
+      "relation": "One free value is an Input."
+    }
+  ],
+  "propAliases": {
+    "tags": "value",
+    "onChange": "onValueChange",
+    "onTagsChange": "onValueChange",
+    "maxTags": "max",
+    "helperText": "hint",
+    "errorMessage": "error",
+    "isRequired": "required",
+    "isDisabled": "disabled"
+  },
+  "valueAliases": {}
+}

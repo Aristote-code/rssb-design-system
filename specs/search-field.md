@@ -270,7 +270,7 @@ export function EmployerSearch() {
 }
 ```
 
-Fix: one field look for every field (`bg-surface` with a `border-strong` edge, `radius-md`); the height comes from `size`.
+Fix: one field look for every field (`bg-surface` with a `border-soft` edge and `shadow-control`, `radius-md`); the height comes from `size`.
 
 ```tsx
 import { SearchField } from "@/components/ui/search-field";

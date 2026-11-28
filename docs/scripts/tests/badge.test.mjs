@@ -128,6 +128,28 @@ section("ICON (showIcon: the variant's own icon, aria-hidden, 16 at both sizes, 
   await ctx.close();
 }
 
+section("DOT (showDot: a 6 dot in an 8 box, label colour, text-muted for neutral, aria-hidden; the case statuses)");
+{
+  const { ctx, page } = await open(browser, FIX);
+  const muted = await page.evaluate(() => { const e = document.createElement("span"); e.style.color = "var(--rssb-text-muted)"; document.body.append(e); const c = getComputedStyle(e).color; e.remove(); return c; });
+  for (const size of Object.keys(SIZES))
+    for (const v of VARIANTS) {
+      const d = await badge(page, `${v}-${size}-dot`).evaluate((el) => {
+        const box = el.querySelector('[data-part="dot"]');
+        const dot = box?.firstElementChild;
+        const b = box?.getBoundingClientRect();
+        const r = dot?.getBoundingClientRect();
+        return box ? { first: el.firstElementChild === box, hidden: box.getAttribute("aria-hidden"), box: Math.round(b.width), dot: [Math.round(r.width), Math.round(r.height)], round: getComputedStyle(dot).borderTopLeftRadius, colour: getComputedStyle(dot).backgroundColor, fg: getComputedStyle(el).color, h: Math.round(el.getBoundingClientRect().height), icon: el.querySelector("svg") !== null } : null;
+      });
+      const want = v === "neutral" ? muted : d?.fg;
+      check(d && d.first && d.hidden === "true" && d.box === 8 && d.dot.join() === "6,6" && d.colour === want && d.h === SIZES[size].h && !d.icon, `${v} ${size}: a 6 dot in an 8 box, first, aria-hidden, ${v === "neutral" ? "text-muted" : "label colour"}, height kept`, [JSON.stringify(d)]);
+    }
+  const statuses = await page.evaluate(() => Object.fromEntries([...document.querySelectorAll('[data-case^="status-"] [data-rssb="badge"]')].map((b) => [b.textContent, b.getAttribute("data-variant") + (b.querySelector('[data-part="dot"]') ? "+dot" : "")])));
+  const want = { pending: "neutral+dot", "in-review": "primary+dot", "changes-requested": "warning+dot", approved: "success+dot", rejected: "error+dot", paid: "success+dot" };
+  check(JSON.stringify(statuses) === JSON.stringify(want), `case statuses take their variant from badgeStatusVariants (${JSON.stringify(statuses)})`);
+  await ctx.close();
+}
+
 section("COLOURS (rendered against the colour table, light and dark)");
 for (const colorScheme of ["light", "dark"]) {
   const { ctx, page } = await open(browser, FIX, { colorScheme });

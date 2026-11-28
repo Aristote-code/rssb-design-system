@@ -7,15 +7,16 @@ import { copyText } from "./CopyButton";
 
 export type IconEntry = { name: IconName; category: string; keywords: string[]; figma?: string };
 
-const usage = (name: string, style: IconVariant = "linear") => (style === "bulk" ? `<Icon name="${name}" variant="bulk" />` : `<Icon name="${name}" />`);
+const usage = (name: string, style: IconVariant = "linear") => (style === "linear" ? `<Icon name="${name}" />` : `<Icon name="${name}" variant="${style}" />`);
 const STYLES: { id: IconVariant; label: string }[] = [
   { id: "linear", label: "Linear" },
   { id: "bulk", label: "Bulk" },
+  { id: "bold", label: "Bold" },
 ];
 
 /**
  * Searchable grid of the RSSB icons (docs chrome). Each card draws the icon with the RSSB
- * Icon component, in the style the switch picks (linear, or bulk in icon-brand), and offers
+ * Icon component, in the style the switch picks (linear, bulk in icon-brand, or bold), and offers
  * its usage snippet in that style to copy. It never shows or copies SVG source:
  * the icons are integrated into the component, not distributed as files (ICONS-LICENSE.md).
  * The markdown twin prints the names only (lib/md/render.ts).

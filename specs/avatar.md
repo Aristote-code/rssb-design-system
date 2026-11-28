@@ -12,11 +12,11 @@ export function Example() {
 
 ## Rules
 
-1. **Pass the full name as stored.** The avatar takes the initials from the first two words (Niyonshuti Kagaba Etienne gives NK; one initial at `xs`); never pass the letters yourself. With no name it shows the `user` icon (`building` for an organisation).
+1. **Pass the full name as stored.** The avatar shows the first letter of the name, in the monogram face (Cloister Black, else UnifrakturMaguntia): Niyonshuti Kagaba Etienne gives N. Never pass the letter yourself. With no name it shows the `user` icon (`building` for an organisation).
 2. **Shape by kind.** `kind="organisation"` for employers, health facilities and banks; people stay round.
 3. **`decorative` when the name is printed beside it**, which is most of the time, so the name is read once. A lone avatar keeps its name as `role="img"` and `aria-label`.
 4. **One size per list.** `xs` (24) beside one line of text, `sm` (32) or `md` (40, default) beside two, `lg` (48) for the subject of a section, `xl` (64) in a profile header. `2xs` (16) shows the icon only.
-5. **Initials first.** RSSB shows initials, then the icon. Pass `src` only where a photo source is approved; it covers the initials once it loads and falls back if it fails.
+5. **The letter first.** RSSB shows the letter, then the icon. Pass `src` only where a photo source is approved; it covers the letter once it loads and falls back if it fails.
 6. **Not a control and not a status.** No `onClick`, no tooltip, no status dot, no colour per person. Make the name a link to open a profile; show a status as a Badge with words. For the signed-in person's menu, use the User chip.
 7. **Never restyle.** `className` is for layout only (margin, flex); size, shape and colour come from `size` and `kind`.
 
@@ -155,7 +155,7 @@ export function Letters() {
 }
 ```
 
-Fix: pass `name="Uwase Mutoni"`; the avatar takes the initials and uses the name as its accessible name.
+Fix: pass `name="Uwase Mutoni"`; the avatar takes its first letter and uses the name as its accessible name.
 
 ### A size off the scale
 

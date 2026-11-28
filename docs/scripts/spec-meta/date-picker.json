@@ -1,0 +1,158 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/date-picker.spec.json (scaffolded by npm run new:component). Only judgement lives here; props, values, defaults, tokens and sizes are read from registry/ui/date-picker.tsx and tokens/tokens.json. Set status to \"approved\" when the component is reviewed.",
+  "name": "DatePicker",
+  "title": "Date picker",
+  "status": "approved",
+  "summary": "A labelled date field: people type the date as DD/MM/YYYY or pick it from a calendar that opens from the button at the end of the box. With a range picker (and its presets), a month picker, an inline calendar and time slots for appointments.",
+  "group": "forms",
+  "page": "/components/date-picker",
+  "keywords": [
+    "date",
+    "date picker",
+    "datepicker",
+    "calendar",
+    "date input",
+    "date field",
+    "date of birth",
+    "range",
+    "date range",
+    "period",
+    "time slot",
+    "appointment",
+    "schedule",
+    "month",
+    "month picker",
+    "month and year",
+    "contribution period",
+    "presets",
+    "date range presets",
+    "quick ranges"
+  ],
+  "element": "input",
+  "importPath": "@/components/ui/date-picker",
+  "dependencies": [
+    "@/lib/cn (docs/lib/cn.ts)",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)",
+    "@/components/ui/field, button, popover and icon (docs/registry/ui/)",
+    "@radix-ui/react-popover"
+  ],
+  "sizes": {
+    "sm": {
+      "use": "36 tall (control-sm-height). Dense desktop toolbars and filters only."
+    },
+    "md": {
+      "use": "40 tall (control-md-height). The default in forms."
+    },
+    "lg": {
+      "use": "48 tall (control-lg-height). Mobile forms and touch-first screens."
+    }
+  },
+  "states": {
+    "default": {
+      "trigger": "At rest, empty.",
+      "behaviour": "The field box with the DD/MM/YYYY placeholder in text-muted and the calendar button (icon-strong) at its end."
+    },
+    "filled": {
+      "trigger": "A valid date was typed or picked.",
+      "behaviour": "The date as DD/MM/YYYY; the calendar button's name says it (\"Change date, Thursday 26 November 2026\")."
+    },
+    "open": {
+      "trigger": "The calendar button is pressed.",
+      "behaviour": "The calendar panel (bg-raised, border-default, radius-lg, shadow-float, padding 16) opens 8 under the box, lined up with its start. Focus moves to the selected day, else today, else the first day of the month shown. Today is bold with a dot; the selected day is bg-primary."
+    },
+    "error": {
+      "trigger": "A filled box that is not a date, or outside min / max, or unavailable, when focus leaves it; or the product's error prop.",
+      "behaviour": "border-error and the message under the box (FieldError). Checked again on every change and cleared as soon as it is right. The message is also the input's custom validity."
+    },
+    "disabled": {
+      "trigger": "disabled, or inside a disabled Fieldset.",
+      "behaviour": "bg-subtle fill, faded value, the calendar button disabled; not focusable, not submitted."
+    },
+    "readOnly": {
+      "trigger": "readOnly.",
+      "behaviour": "No fill, border-default, no calendar button; focusable and submitted."
+    }
+  },
+  "slots": {
+    "label": "The question, a noun phrase in sentence case, above the box: \"Date of birth\", \"Date of the incident\".",
+    "hint": "One short sentence under the box: an example (\"For example, 27/03/1985\") or where to find the date. Say why some days cannot be chosen (\"Our offices are open Monday to Friday\").",
+    "error": "What to do: \"Enter your date of birth\", \"Enter a date on or before 27/11/2026\". Never \"Invalid date\"."
+  },
+  "inheritedProps": {
+    "id": {
+      "description": "The input's id; the label points at it. Generated when left out."
+    },
+    "className": {
+      "description": "Layout only (margin, width, grid placement). Never colour, height, padding or radius."
+    },
+    "ref": {
+      "type": "Ref<HTMLInputElement>",
+      "description": "Forwarded to the text input."
+    }
+  },
+  "accessibility": [
+    "The text input is labelled by the visible label and described by the hint or the error (aria-describedby); aria-invalid while in error; required and aria-required when required.",
+    "Typing always works: the calendar is an extra, never the only way to enter a date.",
+    "The calendar button is a real button inside the box, named \"Choose date\", or \"Change date, <the date in words>\" once there is one; aria-haspopup=\"dialog\" and aria-expanded.",
+    "The panel is role=\"dialog\" (aria-modal). The month heading is a polite live region, so changing month is announced. Tab cycles through the previous and next month Buttons, the day and Today; Escape closes it and returns focus to the calendar button, as does choosing a day.",
+    "The days are a grid (WAI-ARIA APG date picker): one day is in the tab order; arrow keys move a day or a week, Home and End to the ends of the week, Page Up and Page Down a month, with Shift a year; Enter or Space chooses.",
+    "Each day is named in full (\"Thursday 26 November 2026\"); today has aria-current=\"date\"; the chosen day and a range's days have aria-selected. Unavailable days stay reachable, are aria-disabled and read as \"not available\".",
+    "Weekday initials are column headers whose abbr gives the full name.",
+    "DateRangePicker: both boxes sit in a fieldset named by its legend; the message under them names which date (\"Start date: …\").",
+    "TimeSlotGroup: a native radio group in a fieldset; booked times are disabled radios, crossed out and faded, never shown by colour alone.",
+    "Day cells are 40 by 40, at least the 40 target on touch.",
+    "DateRangePicker presets: buttons in a group named \"Quick choices\"; the preset matching the chosen range has aria-pressed=\"true\". A preset sets both dates and closes the panel.",
+    "MonthPicker: the months are a grid of 3 by 4 (WAI-ARIA APG grid): arrow keys move a month or a row, Home and End to the row's ends, Page Up and Page Down a year; Enter or Space chooses. Each month is named in full (\"March 2026\"); the current month has aria-current=\"date\"."
+  ],
+  "related": [
+    {
+      "id": "input",
+      "relation": "Input has no date type: dates are a DatePicker."
+    },
+    {
+      "id": "field",
+      "relation": "Label, hint and error come from the Field parts; a DateRangePicker and a TimeSlotGroup are Fieldsets."
+    },
+    {
+      "id": "popover",
+      "relation": "The calendar opens in the popover surface, anchored to the box."
+    },
+    {
+      "id": "modal",
+      "relation": "Scheduling an appointment is a Modal lg with the Calendar beside a TimeSlotGroup."
+    },
+    {
+      "id": "time-input",
+      "relation": "A time someone recalls (an accident) is a TimeInput beside the DatePicker; appointment times are a TimeSlotGroup."
+    }
+  ],
+  "propAliases": {
+    "selected": "value",
+    "date": "value",
+    "onSelect": "onChange",
+    "onDateChange": "onChange",
+    "minDate": "min",
+    "maxDate": "max",
+    "fromDate": "min",
+    "toDate": "max",
+    "disabledDates": "isDateUnavailable",
+    "isDateDisabled": "isDateUnavailable",
+    "disabledDays": "isDateUnavailable",
+    "format": "nothing: the format is always DD/MM/YYYY (text.placeholder translates its letters)",
+    "locale": "text",
+    "firstDayOfWeek": "weekStartsOn",
+    "placeholder": "nothing: the box shows DD/MM/YYYY (text.placeholder)",
+    "initialMonth": "defaultMonth",
+    "helperText": "hint",
+    "errorMessage": "error",
+    "isRequired": "required",
+    "isDisabled": "disabled",
+    "quickRanges": "presets",
+    "ranges": "presets"
+  },
+  "valueAliases": {},
+  "replacesElements": [
+    "input[type=date]",
+    "input[type=datetime-local]"
+  ]
+}

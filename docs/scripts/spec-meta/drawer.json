@@ -1,0 +1,170 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/drawer.spec.json. Only judgement lives here; props, values, defaults and tokens are read from registry/ui/drawer.tsx and tokens/tokens.json. The spec's top-level props describe DrawerContent (name and propsType below); every other exported part (Drawer, DrawerTrigger, DrawerClose, DrawerHeader, DrawerTitle, DrawerDescription, DrawerBody, DrawerDetails, DrawerDetail, DrawerSection, DrawerFooter) is generated into the spec's \"parts\".",
+  "name": "DrawerContent",
+  "title": "Drawer",
+  "propsType": "DrawerContentProps",
+  "status": "approved",
+  "summary": "A panel that slides in from the end edge over the page, for the details of a record, the filters of a list or a short task while the page it came from stays in view: a claim from a table row, the filters of a list, an employee's details. It floats inside the screen edges with rounded corners from breakpoint-sm and is a bottom sheet on phones. A modal dialog with the same behaviour as Modal (WAI-ARIA APG Dialog). Not the app's navigation (SideNavigation) and not for long multi-step tasks (those are pages).",
+  "group": "overlay",
+  "page": "/components/drawer",
+  "keywords": [
+    "drawer",
+    "side sheet",
+    "sheet",
+    "side panel",
+    "slide-over",
+    "slideout",
+    "slideout menu",
+    "flyout",
+    "off-canvas",
+    "panel",
+    "detail panel",
+    "filter panel",
+    "Sheet",
+    "SheetContent",
+    "Slideover",
+    "bottom sheet",
+    "sheet on mobile",
+    "details panel",
+    "filters drawer",
+    "Drawer.Header icon"
+  ],
+  "element": "div",
+  "importPath": "@/components/ui/drawer",
+  "dependencies": [
+    "@radix-ui/react-dialog",
+    "@/lib/cn (docs/lib/cn.ts)",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)",
+    "RSSB Button (docs/registry/ui/button.tsx) for the close button, the trigger and the footer actions",
+    "RSSB Icon: icon.tsx and icon-data.ts (docs/registry/ui/), beside drawer.tsx",
+    "RSSB FeaturedIcon (docs/registry/ui/featured-icon.tsx) for the header icon, beside drawer.tsx",
+    "Exports: Drawer, DrawerTrigger, DrawerClose, DrawerContent, DrawerHeader, DrawerTitle, DrawerDescription, DrawerBody, DrawerDetails, DrawerDetail, DrawerSection, DrawerFooter"
+  ],
+  "variants": {},
+  "sizes": {
+    "sm": {
+      "use": "400 wide (drawer-sm-width): a short list such as notifications, settings that save as they change, a one-column form."
+    },
+    "md": {
+      "use": "480 wide (drawer-md-width), the default: the details of a record as icon, label and value rows, filters, a short form."
+    },
+    "lg": {
+      "use": "560 wide (drawer-lg-width): long values, an Avatar list, a form with a two-column row. Anything wider is a page."
+    }
+  },
+  "states": {
+    "default": {
+      "trigger": "Open.",
+      "behaviour": "From breakpoint-sm: a full-height bg-raised panel with shadow-float and radius-xl on every corner, space-12 inside the screen edges at the end edge, on the bg-scrim layer (z-overlay); it slides in from the end edge while it fades in over duration-fast. Below breakpoint-sm: a bottom sheet the width of the screen with radius-xl top corners, a drag handle, the safe area kept clear, as tall as its content and at most the screen minus space-64; it slides up. Under reduced motion it only fades. Focus moves inside, the page behind is inert and does not scroll."
+    },
+    "scrolling": {
+      "trigger": "The body is taller than the room between header and footer.",
+      "behaviour": "DrawerBody scrolls on its own between the header's and the footer's border-default lines while they stay; it becomes a focusable region (tabindex 0) so the keyboard can scroll it."
+    },
+    "dragging": {
+      "trigger": "Below breakpoint-sm, the sheet's handle or header is pressed and moved down.",
+      "behaviour": "The sheet follows the pointer; let go more than 96 down and it closes through the Escape path (dismissible and onEscapeKeyDown apply), otherwise it springs back. The close button stays the named way to close."
+    },
+    "busy": {
+      "trigger": "The primary action runs: its Button has loading, and DrawerContent has dismissible={false}.",
+      "behaviour": "Escape, scrim clicks and dragging the sheet do nothing and the close button is disabled until the action settles."
+    }
+  },
+  "slots": {
+    "children": "DrawerHeader (optional icon, DrawerTitle, DrawerDescription), DrawerBody (DrawerDetails rows, DrawerSection groups, fields or a list), then an optional DrawerFooter with the actions."
+  },
+  "inheritedProps": {
+    "id": {
+      "description": "The dialog element's id."
+    },
+    "className": {
+      "description": "Layout only. Never colour, width, side, padding or radius: size and the parts set them."
+    },
+    "aria-label": {
+      "description": "Only when the drawer has no visible DrawerTitle, which it always should."
+    }
+  },
+  "accessibility": [
+    "role=\"dialog\" with aria-modal=\"true\", named by DrawerTitle (aria-labelledby) and described by DrawerDescription (aria-describedby, left out when there is no description). The trigger gets aria-haspopup=\"dialog\", aria-expanded and aria-controls.",
+    "The header icon is decorative (aria-hidden): the title says what the drawer is.",
+    "Opening moves focus to the first focusable element inside (the first field, or the first action); the close button is last in the focus order.",
+    "Tab and Shift+Tab cycle inside the drawer; the page behind is hidden from assistive tech and inert (Radix aria-hidden on siblings: never remove it) and does not scroll.",
+    "Escape closes the drawer; a Select, menu or calendar open inside closes first. A click on the scrim closes it only when it holds no form field; a drawer with fields and one with dismissible={false} ignore it. Ask \"Discard changes?\" before closing a form with changes.",
+    "Focus returns to the element that opened the drawer (the row's View button).",
+    "The close button is an RSSB Button ghost iconOnly md (40) with aria-label \"Close\" (translated with closeLabel), space-16 from the top-end corner as in Modal.",
+    "DrawerDetails is a <dl>: each DrawerDetail is a <dt> label and a <dd> value; its icon is decorative. DrawerSection is a group named by its h3 heading.",
+    "The drawer comes from the end edge: the right in Kinyarwanda, English and French, the left in a right-to-left language.",
+    "On phones it is a bottom sheet; the drag handle is decorative and dragging is never the only way to close (the close button, Escape). Every word comes from the translation files and wraps."
+  ],
+  "related": [
+    {
+      "id": "modal",
+      "relation": "A decision or a short task that needs full attention: a confirmation, a one-field form. Use a Modal instead of a drawer."
+    },
+    {
+      "id": "button",
+      "relation": "The trigger (View on a table row, Filters in a toolbar), the footer actions and the close button."
+    },
+    {
+      "id": "field",
+      "relation": "Filters and short forms in the body follow the form rules; a drawer with fields ignores scrim clicks."
+    },
+    {
+      "id": "badge",
+      "relation": "The status of the record: in the header under the title, or as a DrawerDetail value."
+    },
+    {
+      "id": "description-list",
+      "relation": "Label and value pairs on a page or in a card. Inside a drawer use DrawerDetails, which adds the icon and the long-text row."
+    },
+    {
+      "id": "tag",
+      "relation": "Selectable Tags are the chips of a filters drawer (date presets, statuses)."
+    },
+    {
+      "id": "date-picker",
+      "relation": "From and To dates in a filters drawer; the calendar opens inside the drawer."
+    },
+    {
+      "id": "side-navigation",
+      "relation": "Below 1024 the app navigation is a Drawer with side=\"start\"; no other drawer uses that side."
+    }
+  ],
+  "propAliases": {
+    "closable": "hideClose",
+    "showClose": "hideClose",
+    "showCloseButton": "hideClose",
+    "withCloseButton": "hideClose",
+    "hideCloseButton": "hideClose",
+    "closeOnEscape": "dismissible",
+    "closeOnOverlayClick": "dismissible",
+    "closeOnOutsideClick": "dismissible",
+    "preventClose": "dismissible",
+    "isDismissable": "dismissible",
+    "persistent": "dismissible",
+    "closeButtonLabel": "closeLabel",
+    "closeText": "closeLabel",
+    "isOpen": "open",
+    "visible": "open",
+    "show": "open",
+    "onClose": "onOpenChange",
+    "onDismiss": "onOpenChange",
+    "width": "size",
+    "placement": "side",
+    "position": "side",
+    "anchor": "side",
+    "direction": "side"
+  },
+  "valueAliases": {
+    "side": {
+      "right": "end",
+      "left": "start"
+    },
+    "size": {
+      "small": "sm",
+      "medium": "md",
+      "large": "lg",
+      "default": "md"
+    }
+  }
+}

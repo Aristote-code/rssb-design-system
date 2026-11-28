@@ -1,0 +1,160 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/combobox.spec.json. Only judgement lives here; props, values, defaults, tokens and sizes are read from registry/ui/combobox.tsx and tokens/tokens.json. ComboboxMultiple is generated into the spec's \"parts\".",
+  "name": "Combobox",
+  "title": "Combobox",
+  "status": "approved",
+  "summary": "A labelled field that picks a value from a list too long to scan by typing to narrow it: a sector in a district, a bank, an employer from a server search. ComboboxMultiple picks several, each a removable Tag in the box. The Select's panel and rows with the WAI-ARIA APG editable combobox. A list people scan and know is a Select; free values are a TagInput.",
+  "group": "forms",
+  "page": "/components/combobox",
+  "keywords": [
+    "combobox",
+    "autocomplete",
+    "typeahead",
+    "searchable select",
+    "select with search",
+    "async select",
+    "lookup",
+    "multi-select",
+    "multiselect",
+    "tag select",
+    "chips select",
+    "MultiSelect",
+    "Autocomplete",
+    "ComboBox"
+  ],
+  "element": "input",
+  "importPath": "@/components/ui/combobox",
+  "dependencies": [
+    "@radix-ui/react-popover (positioning, collisions, outside presses)",
+    "RSSB Field, Select, Tag, Spinner and Icon (field.tsx, select.tsx, tag.tsx, spinner.tsx, icon.tsx, icon-data.ts in docs/registry/ui/), beside combobox.tsx",
+    "@/lib/cn (docs/lib/cn.ts)",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)",
+    "Exports: Combobox, ComboboxMultiple, ComboboxOption, ComboboxText, defaultComboboxText"
+  ],
+  "variants": {},
+  "sizes": {
+    "sm": {
+      "use": "36 tall (control-sm-height) at least, caption-regular text and options. Dense desktop toolbars and filters used with a pointer; never on touch screens."
+    },
+    "md": {
+      "use": "40 tall (control-md-height) at least, content-regular text and options. The default: forms, pages and dialogs."
+    },
+    "lg": {
+      "use": "48 tall (control-lg-height) at least, content-regular text and options. Mobile product forms."
+    }
+  },
+  "states": {
+    "default": {
+      "trigger": "At rest, empty.",
+      "behaviour": "The field box (bg-surface, border-soft, shadow-control, radius-md) with the placeholder in text-muted and a 16 chevron-down at the end."
+    },
+    "filled": {
+      "trigger": "An option is chosen.",
+      "behaviour": "Its label in text-primary (Combobox), or a removable sm Tag per option before the text (ComboboxMultiple; the box grows a row at a time)."
+    },
+    "hover": {
+      "trigger": "Pointer over the box.",
+      "behaviour": "border-primary edge."
+    },
+    "focus": {
+      "trigger": "The text input has focus.",
+      "behaviour": "border-primary edge and the focus ring, kept while the list is open."
+    },
+    "open": {
+      "trigger": "Typing, Down / Up, or a press on the box.",
+      "behaviour": "The Select's panel 4 below the box, as wide as it: rows 40 tall (48 on touch), the highlighted row bg-primary-subtle with text-link (and the focus ring inside from the keyboard), chosen rows ending in a 16 tick-circle, group headings caption-bold text-muted, second lines text-muted."
+    },
+    "loading": {
+      "trigger": "loading is true.",
+      "behaviour": "A row with a Spinner 16 and \"Searching\"; aria-busy on the input; \"Searching\" announced."
+    },
+    "empty": {
+      "trigger": "No option matches, or none was passed.",
+      "behaviour": "One row in text-secondary: \"No results for …\", or emptyMessage while nothing is typed."
+    },
+    "error": {
+      "trigger": "error is set (or invalid).",
+      "behaviour": "border-error edge, the error under the box with the status-error icon, aria-invalid."
+    },
+    "disabled": {
+      "trigger": "disabled.",
+      "behaviour": "bg-subtle, border-soft-disabled, faded text and chevron; not focusable, not sent; Tags faded with their remove buttons off."
+    }
+  },
+  "slots": {
+    "label": "The thing chosen, a noun phrase (Sector, Employer). Always visible above the box.",
+    "hint": "What can be typed (Type the employer's name, TIN or RSSB employer number).",
+    "error": "What to choose (Select the sector you live in).",
+    "placeholder": "\"Search\" + what (Search sectors), shown while the box is empty.",
+    "options": "The options as data: value, label, description (a second line, searched too), group (a heading), disabled."
+  },
+  "inheritedProps": {
+    "id": {
+      "description": "The id of the text input; the label points at it. Generated when left out."
+    },
+    "aria-describedby": {
+      "description": "Extra ids to describe the field, added after its own error and hint ids."
+    },
+    "className": {
+      "description": "Layout only, on the field (label, box, message): margin, grid placement, width. Never colour, height, padding, radius or font."
+    },
+    "style": {
+      "description": "Inline styles on the field. Do not restyle it."
+    },
+    "ref": {
+      "type": "Ref<HTMLInputElement>",
+      "description": "Forwarded to the text input: call focus() on it to move focus to the field (after a failed submit)."
+    }
+  },
+  "accessibility": [
+    "WAI-ARIA APG combobox (editable, list autocomplete, listbox popup): the input is role=\"combobox\" with aria-expanded, aria-controls the listbox, aria-autocomplete=\"list\" and aria-activedescendant the highlighted option; focus never leaves the input.",
+    "The listbox is named by the label (aria-labelledby); options are role=\"option\" with aria-selected; ComboboxMultiple's listbox is aria-multiselectable. Disabled options have aria-disabled and are skipped.",
+    "Keyboard: typing opens and filters with the first match highlighted; Down / Up open and move and wrap (Alt+Down opens only); Enter chooses; Escape closes and puts back the chosen label; Tab moves on and closes.",
+    "ComboboxMultiple: Enter adds or removes the highlighted option and keeps the list open; each Tag's remove button is named \"Remove <label>\"; Backspace in the empty box moves focus to the last remove button.",
+    "The number of results is announced (polite) while the list is open, \"Searching\" while loading, and additions and removals in ComboboxMultiple.",
+    "Group headings are presentation; the option's own label and second line say what it is. The list takes the lang of the field around it.",
+    "Rows are at least 40 tall (48 under a coarse pointer); labels wrap, never cut."
+  ],
+  "related": [
+    {
+      "id": "select",
+      "relation": "A list people scan and know (8 to about 30 options) is a Select; the Combobox reuses its panel and rows."
+    },
+    {
+      "id": "tag-input",
+      "relation": "Free values that are not in a list (email addresses, phone numbers) are a TagInput."
+    },
+    {
+      "id": "tag",
+      "relation": "ComboboxMultiple shows each chosen option as a removable sm Tag in a TagGroup."
+    },
+    {
+      "id": "radio",
+      "relation": "2 to 7 options people compare are a RadioGroup."
+    },
+    {
+      "id": "checkbox",
+      "relation": "Several values from a short list are a CheckboxGroup."
+    },
+    {
+      "id": "command-menu",
+      "relation": "Search across the product is the Command menu, which shares the APG combobox keyboard."
+    }
+  ],
+  "propAliases": {
+    "items": "options",
+    "data": "options",
+    "onChange": "onValueChange",
+    "onSelect": "onValueChange",
+    "onInputChange": "onQueryChange",
+    "onSearch": "onQueryChange",
+    "isLoading": "loading",
+    "isMulti": "ComboboxMultiple",
+    "multiple": "ComboboxMultiple",
+    "helperText": "hint",
+    "errorMessage": "error",
+    "isRequired": "required",
+    "isDisabled": "disabled"
+  },
+  "valueAliases": {}
+}

@@ -12,12 +12,20 @@
  * label, the description and the switch are one target. The button is named by the label text
  * (aria-labelledby) and described by the description (aria-describedby).
  *
- * Needs: the RSSB tokens (tokens.css) and Tailwind preset (rssb-preset.cjs), Tailwind CSS 3.4+ and
- * the cn helper. Every class is an RSSB preset class or, where the preset has none (the thumb
- * size, its travel and the tick colour), an arbitrary value built from RSSB tokens.
+ * SwitchGroup is a settings list: the RSSB Fieldset (field.tsx) with a label-style legend naming
+ * the group ("Reminders", "How we use your information"), the hint under it, and its switches
+ * stacked with no rule between rows (each row at least 40 tall, so rows sit 16 apart, as Untitled
+ * UI's notification settings). It gives every switch its size and label position, and disables
+ * them all when it is disabled. It never shows "(Optional)": a switch has no answer to require.
+ *
+ * Needs: the RSSB tokens (tokens.css) and Tailwind preset (rssb-preset.cjs), Tailwind CSS 3.4+,
+ * the cn helper and, for SwitchGroup, field.tsx beside this file. Every class is an RSSB preset
+ * class or, where the preset has none (the thumb size, its travel and the tick colour), an
+ * arbitrary value built from RSSB tokens.
  */
 import * as React from "react";
 import { cn } from "@/lib/cn";
+import { Fieldset, useFieldset } from "./field";
 
 export type SwitchSize = "sm" | "md";
 export type SwitchLabelPosition = "start" | "end";
@@ -27,7 +35,8 @@ export type SwitchLabelPosition = "start" | "end";
  * checks the rendered colours against it). Values are token names; bg = the fill a part sits on,
  * fg = the part drawn on it, null = transparent (the surface behind). The classes that draw them
  * are in `classes` below.
- *   off          track fill, thumb and edge, and the same when disabled
+ *   off          track fill, thumb and the light control edge (border-soft, as every control; the
+ *                icon-default thumb is the 3:1 cue), and the same when disabled
  *   offHover     the off edge on hover (row hover): border-primary
  *   on           track fill and thumb, hover and disabled
  *   onEdge       the on track edge: transparent in light (the fill shows edge to edge and is the
@@ -43,10 +52,10 @@ const colours = {
   off: {
     bg: "bg-surface",
     fg: "icon-default",
-    border: "border-strong",
+    border: "border-soft",
     bgDisabled: "bg-subtle",
     fgDisabled: "icon-disabled",
-    borderDisabled: "border-strong-disabled",
+    borderDisabled: "border-soft-disabled",
   },
   offHover: {
     bg: "bg-surface",
@@ -90,11 +99,11 @@ const colours = {
  */
 const classes = {
   track: {
-    off: "bg-surface border-strong",
+    off: "bg-surface border-soft",
     offHover: "group-hover/switch:border-primary",
     on: "bg-primary border-selection-on",
     onHover: "group-hover/switch:bg-primary-hover",
-    offDisabled: "bg-subtle border-strong-disabled",
+    offDisabled: "bg-subtle border-soft-disabled",
     onDisabled: "bg-primary-disabled border-selection-on-disabled",
   },
   thumb: {
@@ -167,14 +176,19 @@ function Tick({ className }: { className: string }) {
   );
 }
 
+/* ---- Group context ------------------------------------------------------------------------------ */
+
+type SwitchGroupState = { size: SwitchSize; labelPosition: SwitchLabelPosition };
+const SwitchGroupContext = React.createContext<SwitchGroupState | null>(null);
+
 export type SwitchProps = Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "value" | "defaultValue" | "onChange" | "children" | "type" | "role"> & {
   /** What the switch turns on, in sentence case: "SMS reminders before each contribution is due". Names the setting, never the state ("On", "Enable"). Stays the same when the switch changes. */
   label: React.ReactNode;
   /** Optional line under the label that says what changes, such as where the reminder is sent. Linked to the switch with aria-describedby. */
   description?: React.ReactNode;
-  /** sm (32 x 16 track, caption-medium label) or md (40 x 20 track, content-accent label, the default). The row is at least 40 tall at both. */
+  /** sm (32 x 16 track, caption-medium label) or md (40 x 20 track, content-accent label, the default). The row is at least 40 tall at both. Inside a SwitchGroup the group's size applies. */
   size?: SwitchSize;
-  /** "end" (the default): switch first, label after it, as a checkbox. "start": label first, switch at the end of a full-width row, for a settings list where the switches line up in one column at the end. */
+  /** "end" (the default): switch first, label after it, as a checkbox. "start": label first, switch at the end of a full-width row, for a settings list where the switches line up in one column at the end. Inside a SwitchGroup the group's position applies. */
   labelPosition?: SwitchLabelPosition;
   /** Controlled state. Pair with onCheckedChange. */
   checked?: boolean;
@@ -196,12 +210,12 @@ export const Switch = React.forwardRef<HTMLButtonElement, SwitchProps>(function 
   {
     label,
     description,
-    size = "md",
-    labelPosition = "end",
+    size: sizeProp,
+    labelPosition: labelPositionProp,
     checked: checkedProp,
     defaultChecked = false,
     onCheckedChange,
-    disabled = false,
+    disabled: disabledProp = false,
     loading = false,
     name,
     value = "on",
@@ -215,6 +229,11 @@ export const Switch = React.forwardRef<HTMLButtonElement, SwitchProps>(function 
   },
   ref,
 ) {
+  const group = React.useContext(SwitchGroupContext);
+  const fieldset = useFieldset();
+  const size = group?.size ?? sizeProp ?? "md";
+  const labelPosition = group?.labelPosition ?? labelPositionProp ?? "end";
+  const disabled = disabledProp || Boolean(fieldset?.disabled);
   const autoId = React.useId();
   const id = idProp ?? `switch-${autoId.replace(/:/g, "")}`;
   const labelId = `${id}-label`;
@@ -305,5 +324,54 @@ export const Switch = React.forwardRef<HTMLButtonElement, SwitchProps>(function 
       )}
       {name !== undefined && checked && !disabled ? <input type="hidden" name={name} value={value} form={form} /> : null}
     </label>
+  );
+});
+
+/* ---- SwitchGroup -------------------------------------------------------------------------------- */
+
+export type SwitchGroupProps = Omit<React.FieldsetHTMLAttributes<HTMLFieldSetElement>, "children" | "disabled" | "onChange"> & {
+  /** What the switches have in common, in sentence case, as a short noun phrase: "Reminders", "How we use your information". Pass a heading element when it heads a section of the page. */
+  legend: React.ReactNode;
+  /** One short sentence under the legend, read before the switches: "Changes are saved as you make them". */
+  hint?: React.ReactNode;
+  /** Size of every switch: sm or md (default). */
+  size?: SwitchSize;
+  /** Where the label sits on every row: "end" (default: switch first, as the RSSB forms rule), or "start" (label first, the switches lined up at the end of full-width rows, for a wide settings panel). */
+  labelPosition?: SwitchLabelPosition;
+  /** Disables every switch (native fieldset disabled) and draws them faded. Say why in the hint. */
+  disabled?: boolean;
+  /** The Switch rows. */
+  children: React.ReactNode;
+};
+
+/**
+ * A settings list: a legend, an optional hint and the switches stacked under it, with no rule
+ * between rows. Every switch keeps its own state and applies at once.
+ */
+export const SwitchGroup = React.forwardRef<HTMLFieldSetElement, SwitchGroupProps>(function SwitchGroup(
+  { legend, hint, size = "md", labelPosition = "end", disabled = false, className, children, ...props },
+  ref,
+) {
+  const context = React.useMemo<SwitchGroupState>(() => ({ size, labelPosition }), [size, labelPosition]);
+  return (
+    <SwitchGroupContext.Provider value={context}>
+      <Fieldset
+        ref={ref}
+        {...props}
+        legend={legend}
+        legendStyle="label"
+        hint={hint}
+        hideNecessity
+        disabled={disabled}
+        data-rssb-group="switch"
+        data-size={size}
+        data-label-position={labelPosition}
+        className={className}
+      >
+        <div data-part="options" className={cn("flex min-w-0 flex-col", labelPosition === "end" && "items-start")}>
+          {children}
+        </div>
+      </Fieldset>
+    </SwitchGroupContext.Provider>
   );
 });

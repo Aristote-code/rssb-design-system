@@ -1,0 +1,784 @@
+{
+  "name": "Link",
+  "title": "Link",
+  "id": "link",
+  "status": "approved",
+  "summary": "An underlined text link that takes the reader to another page, a file or another site: inline in a sentence, or standalone with an optional arrow.",
+  "group": "navigation",
+  "page": "/components/link",
+  "generated": {
+    "by": "docs/scripts/build-specs.mjs",
+    "from": [
+      "docs/registry/ui/link.tsx",
+      "tokens/tokens.json",
+      "docs/scripts/spec-meta/link.json",
+      "docs/node_modules/@types/react/index.d.ts"
+    ],
+    "regenerate": "cd docs && npm run specs",
+    "note": "Generated file. Do not edit by hand; change the sources and regenerate."
+  },
+  "themes": {
+    "light": "Values from the RSSB Figma file (exceptions in tokens/PROPOSALS.md).",
+    "dark": "PROPOSAL, not yet in Figma (tokens/PROPOSALS.md section 1). Use the semantic tokens; never hard-code a dark value."
+  },
+  "import": {
+    "statement": "import { Link } from \"@/components/ui/link\";",
+    "path": "@/components/ui/link",
+    "registry": "docs/registry/ui/link.tsx",
+    "howToInstall": "Copy docs/registry/ui/link.tsx to components/ui/link.tsx unchanged.",
+    "dependencies": [
+      "@/lib/cn (docs/lib/cn.ts)",
+      "@radix-ui/react-slot (asChild)",
+      "the RSSB Icon (icon.tsx + icon-data.ts), for the arrow and external icons",
+      "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)"
+    ]
+  },
+  "element": "a",
+  "replacesElements": [],
+  "extends": [
+    "React.AnchorHTMLAttributes<HTMLAnchorElement>"
+  ],
+  "props": [
+    {
+      "name": "variant",
+      "type": "\"inline\" | \"standalone\"",
+      "values": [
+        "inline",
+        "standalone"
+      ],
+      "default": "inline",
+      "required": false,
+      "source": "own",
+      "description": "\"inline\" (default) inside a sentence: takes the text's size and weight. \"standalone\" on its own line, at the end of a card or a row, or as a back link: its own size, optional arrow."
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\"",
+      "values": [
+        "sm",
+        "md"
+      ],
+      "default": "md",
+      "required": false,
+      "source": "own",
+      "description": "Standalone only: \"sm\" (14/20 bold, 16 icons) beside caption text and in card footers, \"md\" (16/24 bold, 20 icons, the default) beside body copy. An inline link takes the size of its sentence."
+    },
+    {
+      "name": "arrow",
+      "type": "\"forward\" | \"back\"",
+      "values": [
+        "forward",
+        "back"
+      ],
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "Standalone only. \"forward\" draws arrow-right after the label (View all claims →); \"back\" draws arrow-left before it (← Claims). Decorative."
+    },
+    {
+      "name": "external",
+      "type": "boolean",
+      "default": false,
+      "required": false,
+      "source": "own",
+      "description": "Opens the page in a new tab: target=\"_blank\", rel=\"noopener noreferrer\", a trailing export icon and the visually hidden words from newTabLabel. Only for another site or a file the member keeps open beside the form."
+    },
+    {
+      "name": "newTabLabel",
+      "type": "string",
+      "default": "(opens in a new tab)",
+      "required": false,
+      "source": "own",
+      "description": "The visually hidden words read after the label of an external link, from the translation files. Default \"(opens in a new tab)\"."
+    },
+    {
+      "name": "asChild",
+      "type": "boolean",
+      "default": false,
+      "required": false,
+      "source": "own",
+      "description": "Renders the single child (next/link's <Link>, a router link) with the link's styles. The child carries the href."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "default": null,
+      "required": true,
+      "source": "own",
+      "description": "The words of the link: where it goes (\"View all claims\", \"contribution rates\"), never \"click here\"."
+    },
+    {
+      "name": "href",
+      "type": "string",
+      "default": null,
+      "required": true,
+      "source": "inherited",
+      "description": "Where the link goes. Required (or on the asChild child). A link without one is plain text."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "source": "inherited",
+      "description": "Layout only (margin, flex). Never colour, type, underline or padding."
+    },
+    {
+      "name": "download",
+      "type": "any",
+      "default": null,
+      "required": false,
+      "source": "inherited",
+      "description": "Downloads the file instead of opening it; say the file type and size in the label (\"2026 rates (PDF, 240 KB)\")."
+    },
+    {
+      "name": "hrefLang",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "source": "inherited",
+      "description": "Language of the target page when it differs from this one."
+    },
+    {
+      "name": "lang",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "source": "inherited",
+      "description": "Language of the label when it differs from the page."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLAnchorElement>",
+      "default": null,
+      "required": false,
+      "source": "inherited",
+      "description": "Forwarded to the <a>."
+    }
+  ],
+  "parts": [],
+  "variants": [
+    {
+      "name": "inline",
+      "default": true,
+      "intent": "A link inside a sentence: the text's own size and weight, text-link, underlined. The default.",
+      "use": "\"Read the contribution rates before you declare.\", \"See how pensions are calculated.\"",
+      "avoid": "A link on its own line or at the end of a card (use standalone); an action on this page (use a Button, variant=\"link\" inside text).",
+      "tokens": {
+        "default": {
+          "background": {
+            "token": null,
+            "value": "transparent"
+          },
+          "label": {
+            "token": "text-link",
+            "var": "--rssb-text-link",
+            "light": "#3725c7",
+            "dark": "#afa8e9"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          }
+        },
+        "hover": {
+          "background": {
+            "token": null,
+            "value": "transparent"
+          },
+          "label": {
+            "token": "text-link-hover",
+            "var": "--rssb-text-link-hover",
+            "light": "#2c1e9f",
+            "dark": "#c3beee"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          }
+        },
+        "pressed": {
+          "background": {
+            "token": null,
+            "value": "transparent"
+          },
+          "label": {
+            "token": "text-link-hover",
+            "var": "--rssb-text-link-hover",
+            "light": "#2c1e9f",
+            "dark": "#c3beee"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          }
+        },
+        "focus-visible": {
+          "background": {
+            "token": null,
+            "value": "transparent"
+          },
+          "label": {
+            "token": "text-link",
+            "var": "--rssb-text-link",
+            "light": "#3725c7",
+            "dark": "#afa8e9"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          },
+          "outline": {
+            "token": "border-focus",
+            "var": "--rssb-border-focus",
+            "light": "#3725c7",
+            "dark": "#afa8e9"
+          }
+        }
+      }
+    },
+    {
+      "name": "standalone",
+      "default": false,
+      "intent": "A link on its own: at the end of a card, a row or a list, or a back link. Its own size (sm 14/20 or md 16/24, bold), text-link, underlined, optional arrow.",
+      "use": "\"View all claims →\", \"← Claims\", \"Download the 2026 rates (PDF)\".",
+      "avoid": "Inside a sentence (use inline); the main action of a page (use a Button).",
+      "tokens": {
+        "default": {
+          "background": {
+            "token": null,
+            "value": "transparent"
+          },
+          "label": {
+            "token": "text-link",
+            "var": "--rssb-text-link",
+            "light": "#3725c7",
+            "dark": "#afa8e9"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          }
+        },
+        "hover": {
+          "background": {
+            "token": null,
+            "value": "transparent"
+          },
+          "label": {
+            "token": "text-link-hover",
+            "var": "--rssb-text-link-hover",
+            "light": "#2c1e9f",
+            "dark": "#c3beee"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          }
+        },
+        "pressed": {
+          "background": {
+            "token": null,
+            "value": "transparent"
+          },
+          "label": {
+            "token": "text-link-hover",
+            "var": "--rssb-text-link-hover",
+            "light": "#2c1e9f",
+            "dark": "#c3beee"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          }
+        },
+        "focus-visible": {
+          "background": {
+            "token": null,
+            "value": "transparent"
+          },
+          "label": {
+            "token": "text-link",
+            "var": "--rssb-text-link",
+            "light": "#3725c7",
+            "dark": "#afa8e9"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          },
+          "outline": {
+            "token": "border-focus",
+            "var": "--rssb-border-focus",
+            "light": "#3725c7",
+            "dark": "#afa8e9"
+          }
+        }
+      }
+    }
+  ],
+  "sizes": [
+    {
+      "name": "sm",
+      "default": false,
+      "use": "Standalone only. caption-bold (14/20), 16 icons; the target reaches 24 tall. Beside caption text, in card footers and table rows, as a back link.",
+      "label": {
+        "style": "caption-bold",
+        "fontSize": "14px",
+        "lineHeight": "20px",
+        "fontWeight": 700
+      },
+      "tokens": [
+        "space-4"
+      ]
+    },
+    {
+      "name": "md",
+      "default": true,
+      "use": "Standalone only, the default. content-bold (16/24), 20 icons. Beside body copy and under a section.",
+      "label": {
+        "style": "content-bold",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "fontWeight": 700
+      },
+      "tokens": [
+        "space-4"
+      ]
+    }
+  ],
+  "states": [
+    {
+      "name": "default",
+      "trigger": "At rest.",
+      "behaviour": "text-link, underlined 4 below the baseline. No visited colour."
+    },
+    {
+      "name": "hover",
+      "trigger": "Pointer over the link.",
+      "behaviour": "text-link-hover (one step darker); the underline follows the colour."
+    },
+    {
+      "name": "pressed",
+      "trigger": "While the link is pressed.",
+      "behaviour": "text-link-hover."
+    },
+    {
+      "name": "focus-visible",
+      "trigger": "Keyboard focus.",
+      "behaviour": "The RSSB focus ring (border-focus, 2px, offset 2), radius-sm."
+    }
+  ],
+  "slots": [
+    {
+      "name": "children",
+      "description": "The words of the link: where it goes (\"View all claims\", \"contribution rates\"), never \"click here\" or \"read more\" alone. From the translation files."
+    },
+    {
+      "name": "arrow",
+      "description": "Standalone only: arrow-right after the label (forward) or arrow-left before it (back), 16 at sm and 20 at md, 4 from the label, decorative."
+    },
+    {
+      "name": "external",
+      "description": "The export icon after the label (16 inline and at sm, 20 at md) and the visually hidden newTabLabel, read after the label."
+    }
+  ],
+  "sharedTokens": [
+    {
+      "token": "radius-sm",
+      "var": "--rssb-radius-sm",
+      "value": "4px"
+    },
+    {
+      "token": "font-sans",
+      "var": "--rssb-font-sans",
+      "value": "\"DM Sans\", system-ui, sans-serif"
+    },
+    {
+      "token": "focus-ring-width",
+      "var": "--rssb-focus-ring-width",
+      "value": "2px"
+    },
+    {
+      "token": "focus-ring-offset",
+      "var": "--rssb-focus-ring-offset",
+      "value": "2px"
+    },
+    {
+      "token": "border-focus",
+      "var": "--rssb-border-focus",
+      "light": "#3725c7",
+      "dark": "#afa8e9"
+    },
+    {
+      "token": "duration-fast",
+      "var": "--rssb-duration-fast",
+      "value": "150ms"
+    },
+    {
+      "token": "ease-standard",
+      "var": "--rssb-ease-standard",
+      "value": "cubic-bezier(0.4, 0, 0.2, 1)"
+    }
+  ],
+  "accessibility": [
+    "A real <a href>: Enter follows it, it is in the tab order, and its name is its text. Never a link without href, never onClick on an <a> for an action (use a Button).",
+    "Underlined in every state, so it is told apart from the text around it by more than colour (WCAG 1.4.1). text-link is at least 4.5:1 on the page and card in both themes.",
+    "Link text says where it goes and makes sense alone (screen readers list links out of context): \"View all claims\", not \"click here\".",
+    "external adds target=\"_blank\" rel=\"noopener noreferrer\", the export icon (aria-hidden) and the visually hidden words \"(opens in a new tab)\" (newTabLabel, from the translation files), so the change of context is announced.",
+    "Arrows and icons are decorative (aria-hidden); the words carry the meaning.",
+    "Visited links are not styled differently: no colour change after a click.",
+    "A standalone sm link's target reaches 24 tall (a transparent area 2 above and below its 20 line, WCAG 2.5.8). Inline links take the line of their sentence (exempt)."
+  ],
+  "devWarnings": [
+    "Link: arrow is for variant=\"standalone\"; an inline link is part of its sentence.",
+    "Link: an external link shows the export icon; leave arrow out."
+  ],
+  "related": [
+    {
+      "id": "button",
+      "relation": "An action on this page (Remove, Show more, Resend code) is a Button; variant=\"link\" when it must sit in a line of text. A Link only goes somewhere.",
+      "available": true
+    },
+    {
+      "id": "breadcrumbs",
+      "relation": "The trail above a page title; its compact layout is a standalone back Link.",
+      "available": true
+    },
+    {
+      "id": "icon",
+      "relation": "The arrow and export icons are RSSB icons at 16 or 20.",
+      "available": true
+    }
+  ],
+  "propAliases": {
+    "to": "href",
+    "url": "href",
+    "newTab": "external",
+    "openInNewTab": "external",
+    "isExternal": "external",
+    "target": "external (sets target and rel)",
+    "icon": "arrow or external (no free icon)",
+    "trailingIcon": "arrow=\"forward\"",
+    "leadingIcon": "arrow=\"back\"",
+    "underline": "nothing: a link is always underlined",
+    "color": "nothing: a link is always text-link",
+    "colour": "nothing: a link is always text-link",
+    "tone": "nothing: a link is always text-link",
+    "disabled": "nothing: a link that cannot be followed is plain text",
+    "onClick": "a Button (a Link only navigates)",
+    "as": "asChild"
+  },
+  "valueAliases": {
+    "variant": {
+      "default": "inline",
+      "text": "inline",
+      "block": "standalone",
+      "cta": "standalone",
+      "primary": "inline",
+      "subtle": "inline"
+    },
+    "size": {
+      "small": "sm",
+      "medium": "md",
+      "default": "md",
+      "lg": "md",
+      "large": "md",
+      "xs": "sm"
+    },
+    "arrow": {
+      "right": "forward",
+      "next": "forward",
+      "left": "back",
+      "previous": "back"
+    }
+  },
+  "htmlAttributes": [
+    "about",
+    "accessKey",
+    "aria-activedescendant",
+    "aria-atomic",
+    "aria-autocomplete",
+    "aria-braillelabel",
+    "aria-brailleroledescription",
+    "aria-busy",
+    "aria-checked",
+    "aria-colcount",
+    "aria-colindex",
+    "aria-colindextext",
+    "aria-colspan",
+    "aria-controls",
+    "aria-current",
+    "aria-describedby",
+    "aria-description",
+    "aria-details",
+    "aria-disabled",
+    "aria-dropeffect",
+    "aria-errormessage",
+    "aria-expanded",
+    "aria-flowto",
+    "aria-grabbed",
+    "aria-haspopup",
+    "aria-hidden",
+    "aria-invalid",
+    "aria-keyshortcuts",
+    "aria-label",
+    "aria-labelledby",
+    "aria-level",
+    "aria-live",
+    "aria-modal",
+    "aria-multiline",
+    "aria-multiselectable",
+    "aria-orientation",
+    "aria-owns",
+    "aria-placeholder",
+    "aria-posinset",
+    "aria-pressed",
+    "aria-readonly",
+    "aria-relevant",
+    "aria-required",
+    "aria-roledescription",
+    "aria-rowcount",
+    "aria-rowindex",
+    "aria-rowindextext",
+    "aria-rowspan",
+    "aria-selected",
+    "aria-setsize",
+    "aria-sort",
+    "aria-valuemax",
+    "aria-valuemin",
+    "aria-valuenow",
+    "aria-valuetext",
+    "autoCapitalize",
+    "autoCorrect",
+    "autoFocus",
+    "autoSave",
+    "className",
+    "color",
+    "content",
+    "contentEditable",
+    "contextMenu",
+    "dangerouslySetInnerHTML",
+    "datatype",
+    "defaultChecked",
+    "defaultValue",
+    "dir",
+    "download",
+    "draggable",
+    "enterKeyHint",
+    "exportparts",
+    "hidden",
+    "href",
+    "hrefLang",
+    "id",
+    "inert",
+    "inlist",
+    "inputMode",
+    "is",
+    "itemID",
+    "itemProp",
+    "itemRef",
+    "itemScope",
+    "itemType",
+    "lang",
+    "media",
+    "nonce",
+    "onAbort",
+    "onAbortCapture",
+    "onAnimationEnd",
+    "onAnimationEndCapture",
+    "onAnimationIteration",
+    "onAnimationIterationCapture",
+    "onAnimationStart",
+    "onAnimationStartCapture",
+    "onAuxClick",
+    "onAuxClickCapture",
+    "onBeforeInput",
+    "onBeforeInputCapture",
+    "onBeforeToggle",
+    "onBlur",
+    "onBlurCapture",
+    "onCanPlay",
+    "onCanPlayCapture",
+    "onCanPlayThrough",
+    "onCanPlayThroughCapture",
+    "onChange",
+    "onChangeCapture",
+    "onClick",
+    "onClickCapture",
+    "onCompositionEnd",
+    "onCompositionEndCapture",
+    "onCompositionStart",
+    "onCompositionStartCapture",
+    "onCompositionUpdate",
+    "onCompositionUpdateCapture",
+    "onContextMenu",
+    "onContextMenuCapture",
+    "onCopy",
+    "onCopyCapture",
+    "onCut",
+    "onCutCapture",
+    "onDoubleClick",
+    "onDoubleClickCapture",
+    "onDrag",
+    "onDragCapture",
+    "onDragEnd",
+    "onDragEndCapture",
+    "onDragEnter",
+    "onDragEnterCapture",
+    "onDragExit",
+    "onDragExitCapture",
+    "onDragLeave",
+    "onDragLeaveCapture",
+    "onDragOver",
+    "onDragOverCapture",
+    "onDragStart",
+    "onDragStartCapture",
+    "onDrop",
+    "onDropCapture",
+    "onDurationChange",
+    "onDurationChangeCapture",
+    "onEmptied",
+    "onEmptiedCapture",
+    "onEncrypted",
+    "onEncryptedCapture",
+    "onEnded",
+    "onEndedCapture",
+    "onError",
+    "onErrorCapture",
+    "onFocus",
+    "onFocusCapture",
+    "onGotPointerCapture",
+    "onGotPointerCaptureCapture",
+    "onInput",
+    "onInputCapture",
+    "onInvalid",
+    "onInvalidCapture",
+    "onKeyDown",
+    "onKeyDownCapture",
+    "onKeyPress",
+    "onKeyPressCapture",
+    "onKeyUp",
+    "onKeyUpCapture",
+    "onLoad",
+    "onLoadCapture",
+    "onLoadStart",
+    "onLoadStartCapture",
+    "onLoadedData",
+    "onLoadedDataCapture",
+    "onLoadedMetadata",
+    "onLoadedMetadataCapture",
+    "onLostPointerCapture",
+    "onLostPointerCaptureCapture",
+    "onMouseDown",
+    "onMouseDownCapture",
+    "onMouseEnter",
+    "onMouseLeave",
+    "onMouseMove",
+    "onMouseMoveCapture",
+    "onMouseOut",
+    "onMouseOutCapture",
+    "onMouseOver",
+    "onMouseOverCapture",
+    "onMouseUp",
+    "onMouseUpCapture",
+    "onPaste",
+    "onPasteCapture",
+    "onPause",
+    "onPauseCapture",
+    "onPlay",
+    "onPlayCapture",
+    "onPlaying",
+    "onPlayingCapture",
+    "onPointerCancel",
+    "onPointerCancelCapture",
+    "onPointerDown",
+    "onPointerDownCapture",
+    "onPointerEnter",
+    "onPointerLeave",
+    "onPointerMove",
+    "onPointerMoveCapture",
+    "onPointerOut",
+    "onPointerOutCapture",
+    "onPointerOver",
+    "onPointerOverCapture",
+    "onPointerUp",
+    "onPointerUpCapture",
+    "onProgress",
+    "onProgressCapture",
+    "onRateChange",
+    "onRateChangeCapture",
+    "onReset",
+    "onResetCapture",
+    "onScroll",
+    "onScrollCapture",
+    "onScrollEnd",
+    "onScrollEndCapture",
+    "onSeeked",
+    "onSeekedCapture",
+    "onSeeking",
+    "onSeekingCapture",
+    "onSelect",
+    "onSelectCapture",
+    "onStalled",
+    "onStalledCapture",
+    "onSubmit",
+    "onSubmitCapture",
+    "onSuspend",
+    "onSuspendCapture",
+    "onTimeUpdate",
+    "onTimeUpdateCapture",
+    "onToggle",
+    "onTouchCancel",
+    "onTouchCancelCapture",
+    "onTouchEnd",
+    "onTouchEndCapture",
+    "onTouchMove",
+    "onTouchMoveCapture",
+    "onTouchStart",
+    "onTouchStartCapture",
+    "onTransitionCancel",
+    "onTransitionCancelCapture",
+    "onTransitionEnd",
+    "onTransitionEndCapture",
+    "onTransitionRun",
+    "onTransitionRunCapture",
+    "onTransitionStart",
+    "onTransitionStartCapture",
+    "onVolumeChange",
+    "onVolumeChangeCapture",
+    "onWaiting",
+    "onWaitingCapture",
+    "onWheel",
+    "onWheelCapture",
+    "part",
+    "ping",
+    "popover",
+    "popoverTarget",
+    "popoverTargetAction",
+    "prefix",
+    "property",
+    "radioGroup",
+    "referrerPolicy",
+    "rel",
+    "resource",
+    "results",
+    "rev",
+    "role",
+    "security",
+    "slot",
+    "spellCheck",
+    "style",
+    "suppressContentEditableWarning",
+    "suppressHydrationWarning",
+    "tabIndex",
+    "target",
+    "title",
+    "translate",
+    "type",
+    "typeof",
+    "unselectable",
+    "vocab"
+  ],
+  "htmlAttributeSets": {}
+}

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Switch, type SwitchSize } from "@/registry/ui/switch";
+import { Switch, SwitchGroup, type SwitchSize } from "@/registry/ui/switch";
 import { ControlledCase, FormCase, SavingCase } from "./cases";
 
 /**
@@ -57,6 +57,27 @@ export default function SwitchFixtures() {
             label="Rappels par SMS avant chaque échéance de cotisation, envoyés au numéro enregistré sur votre compte"
             description="Nous vous envoyons un SMS trois jours avant la date limite de chaque cotisation mensuelle"
           />
+        </div>
+      </section>
+      <section aria-label="Groups" className="grid max-w-measure-narrow gap-24">
+        <div data-case="group">
+          <SwitchGroup legend="Reminders" hint="Changes are saved as you make them">
+            <Switch label="SMS reminders" description="3 days before each due date" defaultChecked />
+            <Switch label="Email reminders" size="md" labelPosition="end" />
+            <Switch label="Reminders in the RSSB app" />
+          </SwitchGroup>
+        </div>
+        <div data-case="group-sm-start">
+          <SwitchGroup legend="Display (sm, start)" size="sm" labelPosition="start">
+            <Switch label="Show amounts in RWF" size="md" defaultChecked />
+            <Switch label="Larger text" />
+          </SwitchGroup>
+        </div>
+        <div data-case="group-disabled">
+          <SwitchGroup legend="Employer alerts" hint="Your employer manages these settings" disabled>
+            <Switch label="Declaration due" defaultChecked />
+            <Switch label="Payment received" />
+          </SwitchGroup>
         </div>
       </section>
       <section aria-label="Behaviour" className="grid max-w-measure-narrow gap-8">

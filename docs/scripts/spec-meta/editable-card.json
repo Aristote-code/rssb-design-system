@@ -1,0 +1,124 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/editable-card.spec.json. Only judgement lives here; props, values, defaults, tokens and sizes are read from registry/ui/editable-card.tsx and tokens/tokens.json. The colour tokens per part are the `colours` table in the source (checked by npm run check:contrast). Set status to \"approved\" when the component is reviewed.",
+  "name": "EditableCard",
+  "title": "Editable card",
+  "status": "approved",
+  "summary": "A card that shows saved details, such as contact details or a bank account, and changes them in place: Edit turns the values into fields, with Cancel and Save changes under them.",
+  "group": "forms",
+  "page": "/components/editable-card",
+  "keywords": [
+    "editable card",
+    "inline edit",
+    "edit in place",
+    "inline editing",
+    "edit section",
+    "editable section",
+    "profile section",
+    "read edit",
+    "view edit",
+    "edit mode",
+    "settings card",
+    "save cancel"
+  ],
+  "element": "div",
+  "importPath": "@/components/ui/editable-card",
+  "dependencies": [
+    "@/lib/cn (docs/lib/cn.ts)",
+    "card.tsx, button.tsx, field.tsx, icon.tsx and icon-data.ts beside it (docs/registry/ui/)",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)"
+  ],
+  "sizes": {},
+  "states": {
+    "default": {
+      "trigger": "At rest, or after Cancel or a finished save.",
+      "behaviour": "The Card (outline) with the title, the description and the saved values (view); Edit, a tertiary sm Button, at the end of the header."
+    },
+    "editing": {
+      "trigger": "Edit pressed, defaultEditing, or editing={true}.",
+      "behaviour": "The values give way to the fields in a <form>; Edit is hidden; Cancel (secondary) and Save changes (primary) sit at the end, space-24 under the fields. Focus moves to the first field."
+    },
+    "saving": {
+      "trigger": "onSave returned a promise that has not settled.",
+      "behaviour": "Save changes shows its spinner and ignores presses (loading); Cancel is disabled until the save ends."
+    },
+    "saved": {
+      "trigger": "onSave finished without returning false.",
+      "behaviour": "The values come back; a role=\"status\" line under them says \"Changes saved\" with the status-success icon in text-success; focus returns to Edit."
+    },
+    "failed": {
+      "trigger": "onSave threw or rejected.",
+      "behaviour": "Stays in editing with what was typed; a role=\"alert\" message (status-error icon, text-error) above the buttons says the change was not saved."
+    },
+    "read-only": {
+      "trigger": "readOnly.",
+      "behaviour": "No Edit Button. The description says why and where the details can change."
+    }
+  },
+  "slots": {
+    "view": "What is saved, shown while reading: a DescriptionList (layout=\"inline\" or stacked columns) with the same labels as the fields.",
+    "children": "The fields shown while editing, each with the saved value as its default (Input, Select, RadioGroup ...)."
+  },
+  "inheritedProps": {
+    "id": {
+      "description": "Id of the card's <section>; the title, form and message ids are built from it."
+    },
+    "className": {
+      "description": "Layout only (margin, width, grid placement), on the wrapper <div>. Never colour, padding or radius."
+    },
+    "ref": {
+      "type": "Ref<HTMLDivElement>",
+      "description": "Forwarded to the wrapper <div> around the card's <section>."
+    }
+  },
+  "accessibility": [
+    "A <section> named by its title, so it is listed among the page's regions; the title is a real heading (titleAs, h2 by default).",
+    "Edit is a <button> named \"Edit\" and described by the title (aria-describedby), so a list of cards reads \"Edit, Contact details\".",
+    "On Edit, focus moves to the first field; after Cancel or a save, back to Edit. Focus is never lost to the page.",
+    "The fields are a real <form> (noValidate): Enter saves; errors go under their fields, and the first wrong field takes focus.",
+    "\"Changes saved\" is announced from a role=\"status\" line that stays in the page; a failed save is a role=\"alert\" message that also describes the Save Button.",
+    "While saving, Save keeps focus and shows its spinner (aria-busy via the Button's loading); Cancel waits.",
+    "The words (Edit, Cancel, Save changes, the saved and failed lines) come from the translation files through text."
+  ],
+  "related": [
+    {
+      "id": "card",
+      "relation": "Built on the Card: as=\"section\", the CardHeader action for Edit."
+    },
+    {
+      "id": "description-list",
+      "relation": "The view is a DescriptionList with the same labels as the fields."
+    },
+    {
+      "id": "form-section",
+      "relation": "A long form of many sections that are filled in together is a page of FormSections with one submit, not a column of editable cards."
+    },
+    {
+      "id": "button",
+      "relation": "Edit is a tertiary sm Button; Cancel is secondary and Save changes primary, md, the safe action first."
+    },
+    {
+      "id": "modal",
+      "relation": "A change that needs a confirmation step or more room goes in a Modal; an editable card changes a few fields in place."
+    }
+  ],
+  "propAliases": {
+    "heading": "title",
+    "subtitle": "description",
+    "readValue": "view",
+    "display": "view",
+    "preview": "view",
+    "isEditing": "editing",
+    "edit": "editing",
+    "mode": "editing (true or false)",
+    "onEdit": "onEditingChange (receives true)",
+    "onSubmit": "onSave (receives the FormData)",
+    "onChange": "onSave",
+    "disabled": "readOnly",
+    "locked": "readOnly",
+    "labels": "text",
+    "translations": "text",
+    "headingLevel": "titleAs",
+    "as": "titleAs (the heading level); the card is always a section"
+  },
+  "valueAliases": {}
+}

@@ -1,0 +1,117 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/time-input.spec.json (scaffolded by npm run new:component). Only judgement lives here; props, values, defaults, tokens and sizes are read from registry/ui/time-input.tsx and tokens/tokens.json. Set status to \"approved\" when the component is reviewed.",
+  "name": "TimeInput",
+  "title": "Time input",
+  "status": "approved",
+  "summary": "A labelled time of day typed as HH:MM on the 24-hour clock, with a clock icon at the start of the box: the time of an accident, an admission, a payment.",
+  "group": "forms",
+  "page": "/components/time-input",
+  "keywords": [
+    "time",
+    "time input",
+    "time field",
+    "time picker",
+    "hour",
+    "HH:MM",
+    "24-hour",
+    "clock",
+    "time of accident"
+  ],
+  "element": "input",
+  "importPath": "@/components/ui/time-input",
+  "dependencies": [
+    "@/lib/cn (docs/lib/cn.ts)",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)",
+    "@/components/ui/field and icon (docs/registry/ui/)"
+  ],
+  "variants": {},
+  "sizes": {
+    "sm": {
+      "use": "36 tall (control-sm-height), caption-regular value. Dense desktop toolbars and filters only."
+    },
+    "md": {
+      "use": "40 tall (control-md-height), content-regular value. The default in forms."
+    },
+    "lg": {
+      "use": "48 tall (control-lg-height), content-regular value. Mobile forms and touch-first screens."
+    }
+  },
+  "states": {
+    "default": {
+      "trigger": "At rest, empty or filled.",
+      "behaviour": "The field box: bg-surface, border-soft edge with shadow-control, the clock icon (icon-default) at its start and HH:MM in text-muted while empty."
+    },
+    "hover": {
+      "trigger": "Pointer over the box (enabled, editable, no error).",
+      "behaviour": "Edge turns border-primary."
+    },
+    "focus": {
+      "trigger": "The input has focus.",
+      "behaviour": "Edge border-primary plus the focus ring; with an error the edge stays border-error."
+    },
+    "error": {
+      "trigger": "The field's own check when focus leaves a filled box, or the product's error prop.",
+      "behaviour": "border-error and the message under the box (FieldError), named by aria-describedby; aria-invalid. Checked again on every change and cleared as soon as it is right. The message is also the input's custom validity."
+    },
+    "disabled": {
+      "trigger": "disabled, or inside a disabled Fieldset.",
+      "behaviour": "bg-subtle fill, faded value, not focusable, not submitted."
+    },
+    "readOnly": {
+      "trigger": "readOnly.",
+      "behaviour": "No fill, border-default; focusable and submitted, not editable."
+    }
+  },
+  "slots": {
+    "label": "The question: \"Time of the accident\", \"Start of shift\".",
+    "hint": "\"Use the 24-hour clock, for example 14:30\", or the limits: \"Our branches are open from 07:00 to 17:00\".",
+    "error": "What to do: \"Enter the time of the accident\", \"Enter a time at or after 07:00\". Never \"Invalid time\"."
+  },
+  "inheritedProps": {
+    "id": {
+      "description": "The input's id; the label points at it. Generated when left out."
+    },
+    "className": {
+      "description": "Layout only (margin, width, grid placement). Never colour, height, padding or radius."
+    },
+    "ref": {
+      "type": "Ref<HTMLInputElement>",
+      "description": "Forwarded to the text input."
+    },
+    "name": {
+      "description": "A hidden input with this name submits the time as HH:MM (empty while it is not a valid time)."
+    }
+  },
+  "accessibility": [
+    "The text input is labelled by the visible label and described by the hint or the error; aria-invalid while in error; required and aria-required when required.",
+    "Typing is the only way in, so nothing depends on a pointer: HH:MM, H:MM, 9h30, 9.30, 930 or an hour alone are read, and rewritten as HH:MM on blur.",
+    "inputMode numeric brings up the number keyboard; the colon is optional.",
+    "The clock icon is decorative (aria-hidden)."
+  ],
+  "related": [
+    {
+      "id": "date-picker",
+      "relation": "A date and a time that belong together: a DatePicker beside a TimeInput. The free times of an appointment are a TimeSlotGroup."
+    },
+    {
+      "id": "field",
+      "relation": "Label, hint, error and the box come from the Field parts; two times under one question sit in a Fieldset."
+    }
+  ],
+  "propAliases": {
+    "onChange": "onValueChange",
+    "minTime": "min",
+    "maxTime": "max",
+    "format": "nothing: always HH:MM on the 24-hour clock",
+    "hourCycle": "nothing: always 24-hour",
+    "placeholder": "text.placeholder",
+    "helperText": "hint",
+    "errorMessage": "error",
+    "isRequired": "required",
+    "isDisabled": "disabled"
+  },
+  "valueAliases": {},
+  "replacesElements": [
+    "input[type=time]"
+  ]
+}

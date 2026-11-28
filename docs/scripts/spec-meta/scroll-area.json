@@ -1,0 +1,111 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/scroll-area.spec.json. Only judgement lives here; props, values, defaults, tokens and sizes are read from registry/ui/scroll-area.tsx and tokens/tokens.json. The colour tokens per part are the `colours` table in the source (checked by npm run check:contrast).",
+  "name": "ScrollArea",
+  "title": "Scroll area",
+  "status": "approved",
+  "summary": "A box of fixed height (or width) whose content scrolls inside it, with a thin scrollbar in the system colours and a soft fade where more is hidden. Keyboard-scrollable. For a long list in a card, terms in a consent step, a wide table on a phone.",
+  "group": "layout",
+  "page": "/components/scroll-area",
+  "keywords": [
+    "scroll area",
+    "scroll",
+    "scrollable",
+    "scroll container",
+    "scrollbar",
+    "overflow",
+    "scroll view",
+    "fade edges",
+    "scroll shadow",
+    "horizontal scroll"
+  ],
+  "element": "div",
+  "importPath": "@/components/ui/scroll-area",
+  "dependencies": [
+    "@/lib/cn (docs/lib/cn.ts)",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)",
+    "autoprefixer in the PostCSS config (the -webkit- mask for Safari)"
+  ],
+  "variants": {},
+  "sizes": {},
+  "states": {
+    "default": {
+      "trigger": "The content fits.",
+      "behaviour": "A plain box: no scrollbar, no fade, not a Tab stop."
+    },
+    "overflow": {
+      "trigger": "The content is larger than the box.",
+      "behaviour": "A thin scrollbar, the thumb border-strong on a clear track; the box becomes a named region and a Tab stop."
+    },
+    "faded": {
+      "trigger": "Content hidden past an edge (fade, the default).",
+      "behaviour": "The content fades out over space-24 at that edge; the fade goes as the edge is reached."
+    },
+    "focus-visible": {
+      "trigger": "Keyboard focus (Tab, while it overflows).",
+      "behaviour": "The focus-ring-width outline in border-focus round the box; the arrow keys, Page up, Page down, Home and End scroll it."
+    }
+  },
+  "slots": {
+    "children": "The content that scrolls: a list, a block of text, a wide table."
+  },
+  "inheritedProps": {
+    "aria-label": {
+      "description": "Names the region while it scrolls: \"Employees\", \"Terms of the pension scheme\". Required: it is a Tab stop when its content overflows."
+    },
+    "className": {
+      "description": "The height or width that makes it scroll, and layout: max-h-menu-max-height, h-full in a flex column, a grid place. Never colour or padding (pad the content inside)."
+    },
+    "ref": {
+      "type": "Ref<HTMLDivElement>",
+      "description": "Forwarded to the viewport, the <div> that scrolls (scrollTop, scrollTo)."
+    }
+  },
+  "accessibility": [
+    "While the content overflows, the viewport is role=\"region\" with tabIndex 0 and the aria-label: keyboard users reach it with Tab and scroll it with the arrow keys, Page up, Page down, Home and End (WCAG 2.1.1, axe scrollable-region-focusable).",
+    "When everything fits it is a plain <div>: no extra Tab stop and no landmark.",
+    "The focus ring is drawn round the whole box (the fade never clips it).",
+    "The fade is visual only; nothing is hidden from screen readers, which read all the content.",
+    "Never put a scroll area inside another on the same axis, and never make the whole page one: the page scrolls by itself."
+  ],
+  "related": [
+    {
+      "id": "table",
+      "relation": "A table wider than a phone scrolls sideways inside a ScrollArea orientation=\"horizontal\"."
+    },
+    {
+      "id": "modal",
+      "relation": "ModalBody already scrolls; no ScrollArea inside it."
+    },
+    {
+      "id": "drawer",
+      "relation": "DrawerBody already scrolls; no ScrollArea inside it."
+    },
+    {
+      "id": "document-viewer",
+      "relation": "The viewer's pages and thumbnails scroll in ScrollAreas."
+    },
+    {
+      "id": "pagination",
+      "relation": "Very long lists are paged (Pagination or Load more), not put in a tall scroll box."
+    }
+  ],
+  "propAliases": {
+    "direction": "orientation",
+    "axis": "orientation",
+    "horizontal": "orientation=\"horizontal\"",
+    "maxHeight": "className (max-h-menu-max-height, h-full)",
+    "height": "className",
+    "shadow": "fade",
+    "fadeEdges": "fade",
+    "scrollbars": "orientation"
+  },
+  "valueAliases": {
+    "orientation": {
+      "x": "horizontal",
+      "y": "vertical",
+      "row": "horizontal",
+      "column": "vertical",
+      "xy": "both"
+    }
+  }
+}

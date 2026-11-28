@@ -858,7 +858,7 @@ export default function ButtonPage() {
               <Code>border-soft</Code>, <Code>border-error-soft</Code>) and the faint <Code>shadow-control</Code> in every
               enabled state; disabled, the shadow goes and the edge fades to <Code>border-soft-disabled</Code> and{" "}
               <Code>border-error-disabled</Code>. Their label names the action, so the edge only needs to be visible,
-              not 3:1; an input or checkbox, whose edge is the only cue, keeps <Code>border-strong</Code>. The other
+              not 3:1, and inputs, checkboxes and the other controls rest on the same edge. The other
               variants have no border. Hover and press are small steps: a faint tint on the light variants (the outline
               and ghost label also darken to <Code>text-primary</Code>), one shade darker on primary and
               destructive-confirm, the same shade for hover and press. Enabled labels are at least 4.5:1 on their

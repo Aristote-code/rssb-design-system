@@ -1,0 +1,122 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/file-upload.spec.json (scaffolded by npm run new:component). Only judgement lives here; props, values, defaults, tokens and sizes are read from registry/ui/file-upload.tsx and tokens/tokens.json. Set status to \"approved\" when the component is reviewed.",
+  "name": "FileUpload",
+  "title": "File upload",
+  "status": "approved",
+  "summary": "Where people add the documents a form needs: a labelled drop zone with a Choose file Button and the accepted types and size, then one row per file with its progress, outcome and Remove.",
+  "group": "forms",
+  "page": "/components/file-upload",
+  "keywords": [
+    "file upload",
+    "upload",
+    "uploader",
+    "dropzone",
+    "drop zone",
+    "drag and drop",
+    "attachment",
+    "attach file",
+    "file input",
+    "document upload",
+    "progress"
+  ],
+  "element": "div",
+  "importPath": "@/components/ui/file-upload",
+  "dependencies": [
+    "@/lib/cn (docs/lib/cn.ts)",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)",
+    "@/components/ui/field, button, progress-bar, document-item (its DocumentFileType) and icon (docs/registry/ui/)"
+  ],
+  "sizes": {},
+  "states": {
+    "default": {
+      "trigger": "At rest.",
+      "behaviour": "Dashed border-soft zone on bg-surface, radius-lg, padding 32: the file tile, the title, the hint (types and size) and the Choose file Button (outline sm), centred."
+    },
+    "hover": {
+      "trigger": "Pointer over the zone.",
+      "behaviour": "bg-subtle fill. A press anywhere on the zone opens the file chooser."
+    },
+    "dragging": {
+      "trigger": "A file is dragged over the zone.",
+      "behaviour": "bg-primary-subtle fill, border-primary edge, title \"Drop to add\"."
+    },
+    "error": {
+      "trigger": "A file over maxSize or not in accept was chosen or dropped, or the product's error prop.",
+      "behaviour": "border-error edge and the message under the zone (FieldError); the Button is aria-invalid and described by it."
+    },
+    "disabled": {
+      "trigger": "disabled.",
+      "behaviour": "bg-subtle zone, border-soft-disabled edge, faded words, the Button disabled; drops ignored."
+    },
+    "uploading": {
+      "trigger": "A FileUploadItem with status \"uploading\".",
+      "behaviour": "The row's ProgressBar sm moves; \"1.2 MB of 2.4 MB\" and the time left under it; Cancel (close icon) at the end."
+    },
+    "complete": {
+      "trigger": "A FileUploadItem with status \"complete\".",
+      "behaviour": "The bar at 100 with the status-success icon and \"Uploaded, 2.4 MB\" in text-success, announced once; Remove (trash icon) at the end."
+    },
+    "failed": {
+      "trigger": "A FileUploadItem with status \"error\".",
+      "behaviour": "border-error row edge; the reason after the status-error icon in text-error, announced once; Try again (Button link sm) and Remove."
+    }
+  },
+  "slots": {
+    "label": "What to add, in sentence case, above the zone: \"Medical report\", \"Payslip file\".",
+    "hint": "The accepted types and the maximum size, inside the zone: \"PDF, JPG or PNG, up to 5 MB\". Always both.",
+    "error": "What to do: \"Add the medical report\", \"payslip.xlsx is larger than 10 MB. Choose a smaller file\".",
+    "children": "One FileUploadItem per file added, in the order added."
+  },
+  "inheritedProps": {
+    "id": {
+      "description": "The Choose Button's id; the label points at it. Generated when left out."
+    },
+    "className": {
+      "description": "Layout only (margin, width, grid placement). Never colour, padding or radius."
+    },
+    "ref": {
+      "type": "Ref<HTMLDivElement>",
+      "description": "Forwarded to the wrapper."
+    }
+  },
+  "accessibility": [
+    "The Choose file Button is the control: it is named by its words and the label (\"Choose file Medical report\") and described by the hint and the error. Enter or Space opens the file chooser. The native file input is hidden and out of the tab order.",
+    "Drag and drop is an extra: everything can be done with the Button.",
+    "Files added are announced once in a polite status (\"2 files added\").",
+    "Each row's progress is a ProgressBar named by the file name; its outcome (\"Uploaded\", or the reason) is announced once, never every percent.",
+    "Cancel and Remove are icon-only Buttons named with the file (\"Remove medical-report.pdf\"); Try again names the file too.",
+    "A refused file is never silently dropped: the zone says which file and why, and how to fix it.",
+    "Success and failure never rely on colour: icons and words say them."
+  ],
+  "related": [
+    {
+      "id": "document-item",
+      "relation": "Files already sent, or attached to a record, are a list of DocumentItems."
+    },
+    {
+      "id": "progress-bar",
+      "relation": "Each row's progress is a ProgressBar sm."
+    },
+    {
+      "id": "field",
+      "relation": "The label and the error under the zone are the Field parts."
+    }
+  ],
+  "propAliases": {
+    "onUpload": "onFilesChange",
+    "onChange": "onFilesChange",
+    "onDrop": "onFilesChange",
+    "onFilesSelected": "onFilesChange",
+    "maxFileSize": "maxSize",
+    "acceptedTypes": "accept",
+    "fileTypes": "accept",
+    "allowMultiple": "multiple",
+    "helperText": "hint",
+    "description": "hint",
+    "errorMessage": "error",
+    "isDisabled": "disabled",
+    "files": "children (one FileUploadItem per file)"
+  },
+  "valueAliases": {},
+  "replacesElements": []
+}

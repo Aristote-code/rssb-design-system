@@ -138,11 +138,13 @@ export function useFieldText(): FieldText {
 /**
  * Colour classes per part and state: each class is a semantic colour token of the same name
  * (bg-surface is --rssb-bg-surface); bg-transparent means no fill. npm run check:contrast reads
- * this table (scripts/lib/state-table.mjs): label on fill 4.5:1, border on fill and on the page,
- * surface and raised backgrounds 3:1, focus ring 3:1. The parts below use these exact classes.
+ * this table (scripts/lib/state-table.mjs): label on fill 4.5:1, focus ring 3:1; the resting edge
+ * is border-soft, the Button's light edge (one edge for every control, as AlignUI and Untitled):
+ * held to the visible minimum, not 3:1, since hover and focus (border-primary plus the ring) and
+ * error (border-error) carry the strong signal. The parts below use these exact classes.
  *
  * Not in the table, because the table's checks do not fit them (they are checked elsewhere):
- * - Disabled field: bg-subtle fill, border-strong-disabled edge, text-neutral-disabled value.
+ * - Disabled field: bg-subtle fill, border-soft-disabled edge, text-neutral-disabled value.
  *   check:contrast checks text-neutral-disabled on bg-subtle and bg-surface at 3:1 (its
  *   forced pairs); a disabled edge is exempt, as on Button.
  * - Read-only edge: border-default, decorative by design (the value, label and focus
@@ -150,15 +152,17 @@ export function useFieldText(): FieldText {
  * - Field icons: text-icon-default, and text-icon-strong for an icon action; their usage notes
  *   ("Shown on ...") are checked at 3:1.
  */
-type PartColours = { bg: string; fg: string; border?: string; bgHover?: string; fgHover?: string; fgDisabled?: string };
+type PartColours = { bg: string; fg: string; border?: string; shadow?: string; bgHover?: string; fgHover?: string; fgDisabled?: string };
 type FieldPart = "box" | "hover" | "focus" | "error" | "readOnly" | "placeholder" | "label" | "legend" | "optional" | "hint" | "message" | "action";
 
 const colours: Record<FieldPart, PartColours> = {
-  /* The field box at rest, empty or filled: value on the fill, the edge that identifies it. */
+  /* The field box at rest, empty or filled: value on the fill, the light edge and the faint lift
+     every control shares with the Outline Button. */
   box: {
     bg: "bg-surface",
     fg: "text-primary",
-    border: "border-strong",
+    border: "border-soft",
+    shadow: "shadow-control",
   },
   /* Pointer over an enabled, editable box: only the edge changes. */
   hover: {
@@ -559,10 +563,10 @@ const boxBase = [
 
 /** The classes of the box itself, by state. Exported for RSSB controls that draw the box on their own element. */
 export function fieldBoxClasses({ size = "md", invalid = false, disabled = false, readOnly = false }: { size?: ControlSize; invalid?: boolean; disabled?: boolean; readOnly?: boolean }) {
-  if (disabled) return cn(boxBase, boxSizes[size], "cursor-not-allowed bg-subtle border-strong-disabled text-neutral-disabled");
+  if (disabled) return cn(boxBase, boxSizes[size], "cursor-not-allowed bg-subtle border-soft-disabled text-neutral-disabled");
   if (readOnly) return cn(boxBase, boxSizes[size], colours.readOnly.bg, colours.readOnly.fg, "border-default");
-  if (invalid) return cn(boxBase, boxSizes[size], "cursor-text", colours.error.bg, colours.error.fg, colours.error.border);
-  return cn(boxBase, boxSizes[size], "cursor-text", colours.box.bg, colours.box.fg, colours.box.border, colours.hover.border);
+  if (invalid) return cn(boxBase, boxSizes[size], "cursor-text", colours.box.shadow, colours.error.bg, colours.error.fg, colours.error.border);
+  return cn(boxBase, boxSizes[size], "cursor-text", colours.box.shadow, colours.box.bg, colours.box.fg, colours.box.border, colours.hover.border);
 }
 
 /**
@@ -597,10 +601,10 @@ export type FieldBoxProps = Omit<React.HTMLAttributes<HTMLDivElement>, "children
 };
 
 /**
- * The field box: bg-surface, 1px border-strong, radius-md, control height by size. Hover
+ * The field box: bg-surface, 1px border-soft, shadow-control, radius-md, control height by size. Hover
  * border-primary; focus border-primary plus the focus-ring outline 2px away; error border-error
- * (also on hover and focus); disabled bg-subtle + border-strong-disabled; read-only no fill +
- * border-default. A press on the box outside the control focuses the control.
+ * (also on hover and focus); disabled bg-subtle + border-soft-disabled, no shadow; read-only no
+ * fill + border-default, no shadow. A press on the box outside the control focuses the control.
  */
 export const FieldBox = React.forwardRef<HTMLDivElement, FieldBoxProps>(function FieldBox(
   { size = "md", invalid = false, disabled = false, readOnly = false, start, end, action, className, onMouseDown, children, ...props },

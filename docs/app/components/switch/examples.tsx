@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Switch } from "@/registry/ui/switch";
+import { Switch, SwitchGroup } from "@/registry/ui/switch";
 
 /*
  * Live examples for the Switch page. page.tsx prints each function's own source as the example's
@@ -234,20 +234,14 @@ export function NotificationSettingsExample() {
       <h3 id="notification-settings-title" className="text-content-bold text-primary">
         Notifications
       </h3>
-      <div className="grid gap-4">
-        <h4 className="text-caption-medium text-secondary">By SMS</h4>
-        <div className="grid">
-          <Switch label="SMS reminders" description="3 days before each due date" defaultChecked />
-          <Switch label="SMS when a contribution is received" defaultChecked />
-        </div>
-      </div>
-      <div className="grid gap-4">
-        <h4 className="text-caption-medium text-secondary">By email</h4>
-        <div className="grid">
-          <Switch label="Email statements" description="On the first day of each month" defaultChecked />
-          <Switch label="Email when the yearly pension statement is ready" />
-        </div>
-      </div>
+      <SwitchGroup legend="By SMS">
+        <Switch label="SMS reminders" description="3 days before each due date" defaultChecked />
+        <Switch label="SMS when a contribution is received" defaultChecked />
+      </SwitchGroup>
+      <SwitchGroup legend="By email">
+        <Switch label="Email statements" description="On the first day of each month" defaultChecked />
+        <Switch label="Email when the yearly pension statement is ready" />
+      </SwitchGroup>
     </section>
   );
 }
@@ -356,5 +350,77 @@ export function AccessibilityExample() {
         Your next contribution is due on 15 December.
       </p>
     </section>
+  );
+}
+
+export function SwitchGroupExample() {
+  return (
+    <SwitchGroup legend="Reminders" hint="Changes are saved as you make them">
+      <Switch label="SMS reminders" description="We text you 3 days before each due date" defaultChecked />
+      <Switch label="Email reminders" description="Sent a week before each due date" />
+      <Switch label="Reminders in the RSSB app" description="On the morning of the due date" defaultChecked />
+    </SwitchGroup>
+  );
+}
+
+export function SwitchGroupStartExample() {
+  return (
+    <SwitchGroup legend="Display" labelPosition="start" className="w-full max-w-measure-narrow">
+      <Switch label="Show amounts in RWF" defaultChecked />
+      <Switch label="Hide amounts on screen" description="Amounts show as dots on every page" />
+      <Switch label="Larger text" />
+    </SwitchGroup>
+  );
+}
+
+export function ConsentExample() {
+  const [consents, setConsents] = React.useState([
+    { id: "facilities", label: "Share my medical history with health facilities", description: "Doctors at a facility you visit can see past visits and prescriptions", on: true },
+    { id: "employer", label: "Let my employer see my contribution history", description: "Your employer can check that each month was paid", on: false },
+    { id: "research", label: "Use my information for research", description: "With your name and ID removed, to plan health services", on: false },
+  ]);
+  const [saving, setSaving] = React.useState<string | null>(null);
+  const [message, setMessage] = React.useState("");
+
+  async function change(id: string, next: boolean) {
+    const consent = consents.find((c) => c.id === id)!;
+    const set = (on: boolean) => setConsents((all) => all.map((c) => (c.id === id ? { ...c, on } : c)));
+    set(next);
+    setSaving(id);
+    setMessage("Saving…");
+    try {
+      await saveSetting(id, next);
+      setMessage(next ? "Saved. You have given this consent." : "Saved. You have withdrawn this consent.");
+    } catch {
+      set(!next);
+      setMessage("Your choice was not saved. Try again.");
+    } finally {
+      setSaving(null);
+    }
+  }
+
+  return (
+    <div className="grid w-full gap-8">
+      <SwitchGroup legend="How we use your information" hint="You can change these at any time. Changes are saved as you make them.">
+        <Switch label="Run my RSSB account" description="Needed to pay contributions and benefits, so it cannot be turned off" checked disabled />
+        {consents.map((c) => (
+          <Switch key={c.id} label={c.label} description={c.description} checked={c.on} loading={saving === c.id} onCheckedChange={(next) => change(c.id, next)} />
+        ))}
+      </SwitchGroup>
+      <p role="status" className="min-h-24 text-caption-regular text-muted">
+        {message}
+      </p>
+    </div>
+  );
+}
+
+export function ConsentKinyarwandaExample() {
+  return (
+    <div lang="rw" className="w-full">
+      <SwitchGroup legend="Uko dukoresha amakuru yawe" hint="Ushobora guhindura ibi igihe icyo ari cyo cyose">
+        <Switch label="Gusangiza amavuriro amateka y'ubuvuzi bwanjye" description="Abaganga b'ivuriro ugiyeho babona inshuro wivurije n'imiti wahawe" defaultChecked />
+        <Switch label="Kwemerera umukoresha wanjye kubona amateka y'imisanzu yanjye" description="Umukoresha wawe ashobora kugenzura ko buri kwezi kwishyuwe" />
+      </SwitchGroup>
+    </div>
   );
 }

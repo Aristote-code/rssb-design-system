@@ -21,7 +21,10 @@
     "context menu",
     "MenuItem",
     "DropdownMenuItem",
-    "popover menu"
+    "popover menu",
+    "right-click menu",
+    "ContextMenu",
+    "DropdownMenuContextTrigger"
   ],
   "element": "div",
   "importPath": "@/components/ui/dropdown-menu",
@@ -67,6 +70,10 @@
     "checked": {
       "trigger": "DropdownMenuCheckboxItem with checked, or the chosen DropdownMenuRadioItem of a DropdownMenuRadioGroup.",
       "behaviour": "A tick-circle (icon-16, linear) in the leading slot before the label, in the label colour; aria-checked=\"true\". Unchecked items keep the empty slot, so the labels line up."
+    },
+    "context-open": {
+      "trigger": "A right-click on the area of a DropdownMenuContextTrigger, or Shift+F10 / the menu key on a focused element inside it.",
+      "behaviour": "The same menu opens at the pointer, to the end of it with its first item level with it (space-2 off), flipping where there is no room. The area carries data-context-menu-open while it is open; a table row keeps its hover fill. Escape or a choice closes it and focus goes back to what had it."
     }
   },
   "slots": {
@@ -100,7 +107,8 @@
     "Colour is never the only cue: a destructive item says what it deletes (Delete claim, not Delete), and its icon is trash.",
     "Item labels and the trigger's text come from the translation files (Kinyarwanda, English, French) and wrap; the menu grows up to menu-max-width, then labels wrap.",
     "Items are at least 40 tall with a mouse and 48 on touch screens (the references use 36; RSSB keeps a 40 target); the menu stays inside the viewport, flips above the trigger when there is no room below, and scrolls past menu-max-height.",
-    "A language menu writes each language in its own language with lang on the item: Kinyarwanda (rw), English (en), Français (fr)."
+    "A language menu writes each language in its own language with lang on the item: Kinyarwanda (rw), English (en), Français (fr).",
+    "A context menu (DropdownMenuContextTrigger) is a shortcut that repeats the area's more Button menu, never the only way to its actions: touch screens and keyboards without a menu key cannot right-click. Shift+F10 and the menu key open it on the first item; the menu is named by the label prop, as the more Button is by its aria-label. A right-click on a link, a field or selected text keeps the browser's own menu."
   ],
   "related": [
     {

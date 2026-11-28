@@ -1,3 +1,5 @@
+import { NoDependantsIllustration } from "@/registry/illustrations";
+import { NoStatementsIllustration } from "@/registry/illustrations";
 import { Button } from "@/registry/ui/button";
 import { Card, CardHeader, CardTitle } from "@/registry/ui/card";
 import { EmptyState } from "@/registry/ui/empty-state";
@@ -9,9 +11,8 @@ export function MemberDashboard() {
         <CardHeader>
           <CardTitle as="h2">Statements</CardTitle>
         </CardHeader>
-        <EmptyState
+        <EmptyState media={<NoStatementsIllustration />}
           size="sm"
-          align="start"
           titleAs="h3"
           icon="document-text"
           title="No statements for 2025"
@@ -27,9 +28,8 @@ export function MemberDashboard() {
         <CardHeader>
           <CardTitle as="h2">Dependants</CardTitle>
         </CardHeader>
-        <EmptyState
+        <EmptyState media={<NoDependantsIllustration />}
           size="sm"
-          align="start"
           titleAs="h3"
           icon="profile-2user"
           title="No dependants added"

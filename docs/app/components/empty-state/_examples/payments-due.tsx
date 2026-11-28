@@ -1,3 +1,4 @@
+import { NoPaymentsDueIllustration } from "@/registry/illustrations";
 import { Button } from "@/registry/ui/button";
 import { Card, CardHeader, CardTitle } from "@/registry/ui/card";
 import { EmptyState } from "@/registry/ui/empty-state";
@@ -8,9 +9,8 @@ export function PaymentsDue() {
       <CardHeader>
         <CardTitle as="h2">Payments due</CardTitle>
       </CardHeader>
-      <EmptyState
+      <EmptyState media={<NoPaymentsDueIllustration />}
         size="sm"
-        align="start"
         titleAs="h3"
         icon="empty-wallet"
         title="No payments due"

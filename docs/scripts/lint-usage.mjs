@@ -35,10 +35,18 @@
 //   icon-size               <Icon size> not 16, 20 or 24, or any size on an Icon inside a Button
 //                           (the Button sets it)
 //   icon-bulk-in-control    <Icon variant="bulk"> (or an alias of it: twotone, two-tone, duotone,
-//                           filled) inside a control: a Button (labelled or iconOnly), a raw
+//                           duotone) inside a control: a Button (labelled or iconOnly), a raw
 //                           <button>, a form component's slot (Input, Select, FieldBox
 //                           start/end/action ...) or a menu (DropdownMenuItem ...). Controls keep
 //                           the linear style, crisp at 16 and 20 (hint: drop variant)
+//   icon-bold-in-control    <Icon variant="bold"> (or an alias of it: solid, filled, fill) inside a
+//                           control as default decoration. Bold in a control only marks a selected
+//                           or active state: the variant follows the state (variant={active ?
+//                           "bold" : "linear"}, or the bold Icon sits in a state branch such as
+//                           {active ? <Icon variant="bold" /> : ...}), or the control carries its
+//                           state (aria-current, aria-selected, aria-pressed, aria-checked,
+//                           data-state, active, selected, checked, pressed). Hint: drop variant or
+//                           tie it to the state
 //   icon-label              a meaningful icon-only control without a name: an <Icon> that is the only
 //                           content of a link, <button> or Button with no aria-label on it or the control
 //   icon-import             icons imported from anywhere but the RSSB Icon (@/components/ui/icon): the
@@ -80,6 +88,7 @@ export const RULES = [
   "icon-alias",
   "icon-size",
   "icon-bulk-in-control",
+  "icon-bold-in-control",
   "icon-label",
   "icon-import",
   "raw-svg",
@@ -478,6 +487,8 @@ function lintScript(ctx, text, file, add) {
   const attrsOf = (el) => (ts.isJsxElement(el) ? el.openingElement : el).attributes.properties;
   const hasAttr = (el, names) => attrsOf(el).some((a) => ts.isJsxSpreadAttribute(a) || names.includes(attrName(a)));
   const LABELS = ["aria-label", "aria-labelledby", "title"];
+  /** Attributes that state a control's selected or active state (a bold Icon may mark it). */
+  const STATE_ATTRS = ["aria-current", "aria-selected", "aria-pressed", "aria-checked", "aria-expanded", "data-state", "data-active", "data-selected", "active", "selected", "checked", "pressed", "isActive", "current"];
 
   function checkIconName(at, value, where) {
     const use = ctx.icon.oldNames.get(value);
@@ -539,6 +550,11 @@ function lintScript(ctx, text, file, add) {
       }
       const control = values.some(([, v]) => (ctx.icon.variantAliases[v] ?? v) === "bulk") && controlAround(node);
       if (control) add(variant.getStart(sf), "icon-bulk-in-control", `bulk (two-tone) Icon inside ${control}`, "remove variant: icons inside Button, Input, Select, menus and field actions use the linear style (the default); bulk is for standalone icons");
+      // Bold in a control: only as the selected or active state, never as its resting look.
+      if (values.some(([, v]) => (ctx.icon.variantAliases[v] ?? v) === "bold") && !stateDriven(variant, node)) {
+        const ctl = controlNode(node);
+        if (ctl && !hasAttr(ctl.node, STATE_ATTRS)) add(variant.getStart(sf), "icon-bold-in-control", `bold (solid) Icon inside ${ctl.label} as default decoration`, 'bold in a control marks a selected or active state only: tie it to the state (variant={active ? "bold" : "linear"} with aria-current, aria-selected or aria-pressed on the control), or remove variant (linear)');
+      }
     }
     // The only content of a control: the control (or the icon) needs a name.
     if (props.has("aria-label") || hasSpread) return;
@@ -565,17 +581,38 @@ function lintScript(ctx, text, file, add) {
    * action (group actions) or a menu (dropdown-menu). A link or a card is not a control here.
    */
   function controlAround(node) {
+    return controlNode(node)?.label ?? null;
+  }
+  /** The control element around a node and its label ("<Button>"), or null (see controlAround). */
+  function controlNode(node) {
     for (let p = node.parent, depth = 0; p && depth < 12; p = p.parent) {
       if (ts.isFunctionLike(p)) return null;
       if (!ts.isJsxElement(p) && !ts.isJsxSelfClosingElement(p)) continue;
       depth++;
       const tag = tagOf(p);
-      if (tag === "button" || (buttonName && tag === buttonName)) return `<${tag}>`;
+      const el = ts.isJsxElement(p) ? p.openingElement : p;
+      if (tag === "button" || (buttonName && tag === buttonName)) return { node: el, label: `<${tag}>` };
       const sp = componentTags.get(tag);
       const group = sp && specById.get(sp.id)?.group;
-      if (sp && (group === "actions" || group === "forms" || sp.id === "dropdown-menu")) return `<${tag}>`;
+      if (sp && (group === "actions" || group === "forms" || sp.id === "dropdown-menu")) return { node: el, label: `<${tag}>` };
     }
     return null;
+  }
+  /**
+   * A bold Icon that follows a state: its variant is a condition (variant={active ? "bold" : "linear"})
+   * or the Icon itself sits in a conditional branch ({active ? <Icon variant="bold" /> : ...},
+   * {active && <Icon variant="bold" />}) inside its control.
+   */
+  function stateDriven(variant, node) {
+    const init = variant.initializer && ts.isJsxExpression(variant.initializer) ? variant.initializer.expression : null;
+    let e = init;
+    while (e && (ts.isParenthesizedExpression(e) || ts.isAsExpression(e))) e = e.expression;
+    if (e && ts.isConditionalExpression(e)) return true;
+    for (let p = node.parent, depth = 0; p && depth < 6; p = p.parent, depth++) {
+      if (ts.isJsxElement(p) && p.openingElement !== node) break;
+      if (ts.isConditionalExpression(p) || (ts.isBinaryExpression(p) && p.operatorToken.kind === ts.SyntaxKind.AmpersandAmpersandToken)) return true;
+    }
+    return false;
   }
 
   /** A part as a spec checkComponent can read: its props, and the element attributes it accepts. */

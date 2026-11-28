@@ -27,10 +27,11 @@ export function Example() {
 5. **Actions.** A whole-card action ("Change", "View all") goes in `CardHeader action`, usually a `tertiary` `sm` Button. The forward action ("Pay contribution", "Download statement") goes in `CardFooter` as a `link` `sm` Button: it has no padding, so its label (or leading icon) lines up with the title and text above it. A footer action that goes to another page renders an `<a>` (`Button asChild`). One primary Button per view, across all cards. When cards repeat an action, name each with `aria-label` that starts with the visible words ("Change Uwase Diane").
 6. **A card that goes somewhere is a link card:** `CardTitle href`. The whole card becomes one link named by the title; the header ends with a chevron. Nothing else in it may be a link or a button. Never wrap a card in `<a>`, never put `onClick` on a card.
 7. **An option drawn as a card is `CardSelectable`** around one `Radio` (in a `RadioGroup`) or one `Checkbox` with a `value` (in a `CheckboxGroup`). The group is the question (legend, hint, cards, error) and owns the value. The control stays visible in every card. Use it when each option needs a line of explanation (payment methods, plans); short options are plain radios or checkboxes. A follow-up question goes in the Radio's reveal prop.
-8. **Spacing of selectable cards:** stacked straight inside the group they sit 12 apart on their own. Side by side, put your own grid inside the group (`grid gap-12 sm:grid-cols-2`).
-9. **Status is a word in a Badge inside the card,** never the colour of the card, its edge or a dot.
-10. **Lists of cards** go in a list (ul) with one item (li) per card. `as="section"` for a card that is a region of the page (named by its title), `as="article"` for a self-contained item in a feed.
-11. **Translations:** titles, eyebrows, descriptions and option labels come from the translation files (Kinyarwanda, English, French) and wrap; never truncate, never fix a card's width or height.
+8. **Icon and price on a selectable card.** `icon` (an RSSB icon name) draws a bulk icon in a 40 shell at the start and moves the control to the end, as Untitled UI's icon cards: use it when a picture tells the options apart (a bank and a mobile wallet; approve, send back, reject), and give every card in the group an icon or none. `price` puts a short figure inline after the label, one step lighter ("RWF 5,000 a month", "6% of gross salary"); it is part of the option's name. Put both on `CardSelectable`, never on the Radio or Checkbox, and never draw your own icon or price inside the label.
+9. **Spacing of selectable cards:** stacked straight inside the group they sit 12 apart on their own. Side by side, put your own grid inside the group (`grid gap-12 sm:grid-cols-2`).
+10. **Status is a word in a Badge inside the card,** never the colour of the card, its edge or a dot.
+11. **Lists of cards** go in a list (ul) with one item (li) per card. `as="section"` for a card that is a region of the page (named by its title), `as="article"` for a self-contained item in a feed.
+12. **Translations:** titles, eyebrows, descriptions and option labels come from the translation files (Kinyarwanda, English, French) and wrap; never truncate, never fix a card's width or height.
 
 ## Good examples
 
@@ -200,6 +201,72 @@ export function BenefitsApplied() {
 }
 ```
 
+### Bank accounts as icon cards
+
+```tsx
+import { CardSelectable } from "@/components/ui/card";
+import { Radio, RadioGroup } from "@/components/ui/radio";
+
+export function PensionAccount() {
+  return (
+    <RadioGroup legend="Where should we pay your pension?" hint="The account must be in your name" name="pensionAccount" required>
+      <CardSelectable icon="bank">
+        <Radio value="bk-4521" label="Bank of Kigali, account ending 4521" description="Current account, used for your last 12 payments" />
+      </CardSelectable>
+      <CardSelectable icon="wallet-money">
+        <Radio value="momo" label="MTN Mobile Money, 078 812 3456" description="Paid the same day" />
+      </CardSelectable>
+    </RadioGroup>
+  );
+}
+```
+
+### Plans with a price
+
+```tsx
+import { CardSelectable } from "@/components/ui/card";
+import { Radio, RadioGroup } from "@/components/ui/radio";
+
+export function EjoHezaPlan() {
+  return (
+    <RadioGroup legend="Which Ejo Heza plan do you want?" name="ejoHezaPlan" required>
+      <CardSelectable icon="wallet" price="RWF 1,000 a month">
+        <Radio value="starter" label="Starter" description="Long-term savings, paid out from the age of 55" />
+      </CardSelectable>
+      <CardSelectable icon="wallet-add" price="RWF 5,000 a month">
+        <Radio value="standard" label="Standard" description="Savings and life cover for your family" />
+      </CardSelectable>
+    </RadioGroup>
+  );
+}
+```
+
+### A checker's decision, with the reason inside the card
+
+```tsx
+import { CardSelectable } from "@/components/ui/card";
+import { Radio, RadioGroup } from "@/components/ui/radio";
+import { Textarea } from "@/components/ui/textarea";
+
+export function CheckerDecision() {
+  return (
+    <RadioGroup legend="Your decision on claim CLM-2026-0142" hint="Prepared by Mugisha Eric" name="decision" required>
+      <CardSelectable icon="tick-circle">
+        <Radio value="approve" label="Approve" description="The claim goes to payment" />
+      </CardSelectable>
+      <CardSelectable icon="close-circle">
+        <Radio
+          value="reject"
+          label="Reject"
+          description="The member is told why, and can appeal"
+          reveal={<Textarea label="Reason for rejecting" name="rejectReason" rows={3} required />}
+        />
+      </CardSelectable>
+    </RadioGroup>
+  );
+}
+```
+
 ## Bad examples, with the fix
 
 ### A padded footer action
@@ -319,3 +386,23 @@ export function PlanChoice() {
 ```
 
 Fix: a `RadioGroup` with a legend and one `CardSelectable` around a `Radio` per plan. Buttons give no question, no chosen state for screen readers, no radio to see, no arrow keys and no error.
+
+### An icon and a price drawn inside the label
+
+```tsx bad unknown-prop
+import { CardSelectable } from "@/components/ui/card";
+import { Icon } from "@/components/ui/icon";
+import { Radio, RadioGroup } from "@/components/ui/radio";
+
+export function PlanChoice() {
+  return (
+    <RadioGroup legend="Which plan do you want?" name="plan" required>
+      <CardSelectable>
+        <Radio value="standard" icon="wallet" label={<><Icon name="wallet" /> Standard RWF 5,000 a month</>} />
+      </CardSelectable>
+    </RadioGroup>
+  );
+}
+```
+
+Fix: `<CardSelectable icon="wallet" price="RWF 5,000 a month">` around `<Radio value="standard" label="Standard" />`. The card draws the shell and moves the radio to the end, and the price takes its lighter style and stays in the option's name.

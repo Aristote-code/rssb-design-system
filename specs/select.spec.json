@@ -3,7 +3,7 @@
   "title": "Select",
   "id": "select",
   "status": "approved",
-  "summary": "A labelled field that picks one value from a known list of 8 or more: district, month, year, bank, document type. The browser's own select in the RSSB field box, so phones open their own picker.",
+  "summary": "A labelled field that picks one value from a known list of 8 or more: district, month, year, bank, document type. The RSSB field box opening an RSSB listbox (the Dropdown menu's panel), the same in every browser and both themes.",
   "group": "forms",
   "page": "/components/select",
   "generated": {
@@ -27,20 +27,21 @@
     "registry": "docs/registry/ui/select.tsx",
     "howToInstall": "Copy docs/registry/ui/select.tsx to components/ui/select.tsx unchanged.",
     "dependencies": [
+      "@radix-ui/react-select (2.4.1): the APG select-only combobox, listbox keyboard, type-ahead, hidden native select for forms",
       "@/lib/cn (docs/lib/cn.ts)",
       "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)",
       "RSSB Field: field.tsx (docs/registry/ui/), beside select.tsx",
       "RSSB Icon: icon.tsx and icon-data.ts (docs/registry/ui/), beside select.tsx"
     ]
   },
-  "element": "select",
+  "element": "button",
   "replacesElements": [
     "select",
     "option",
     "optgroup"
   ],
   "extends": [
-    "Omit<\n  React.SelectHTMLAttributes<HTMLSelectElement>,\n  \"size\" | \"multiple\" | \"value\" | \"defaultValue\" | \"required\" | \"disabled\" | \"children\"\n>"
+    "TriggerAttributes"
   ],
   "props": [
     {
@@ -73,7 +74,7 @@
       "default": null,
       "required": false,
       "source": "own",
-      "description": "The first, disabled option shown while nothing is chosen: \"Select a\" + the noun (\"Select a district\"), from the translation files. Never a valid answer and never sent. Give one for every question; leave it out only for a setting with a sensible default."
+      "description": "Shown in the box, in text-muted, while nothing is chosen: \"Select a\" + the noun (\"Select a district\"), from the translation files. Never a valid answer and never sent. Give one for every question; leave it out only for a setting with a sensible default."
     },
     {
       "name": "size",
@@ -135,7 +136,7 @@
       "default": null,
       "required": false,
       "source": "own",
-      "description": "Controlled value: the chosen option's value, or \"\" for the placeholder. Pair with onChange."
+      "description": "Controlled value: the chosen option's value, or \"\" for the placeholder. Pair with onValueChange."
     },
     {
       "name": "defaultValue",
@@ -143,7 +144,63 @@
       "default": null,
       "required": false,
       "source": "own",
-      "description": "Starting value of an uncontrolled select. With a placeholder and no defaultValue, the placeholder shows."
+      "description": "Starting value of an uncontrolled select. With a placeholder and no defaultValue, the placeholder shows; with neither, the first option."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: string) => void",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "Called with the chosen option's value (also on a form reset)."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "Field name in the submitted form data. Nothing is sent while the placeholder shows or when disabled."
+    },
+    {
+      "name": "form",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "The id of the form the select belongs to, when it sits outside it."
+    },
+    {
+      "name": "autoComplete",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "What the browser may fill: address-level1 (province), address-level2 (district), country-name, bday-month, sex. Required by WCAG 1.3.5 for personal data."
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "Controlled open state of the list. Leave out to let the select manage it."
+    },
+    {
+      "name": "defaultOpen",
+      "type": "boolean",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "Open the list on first render (uncontrolled). For documentation pictures; never in a product form."
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "Called with true when the list opens and false when it closes."
     },
     {
       "name": "children",
@@ -151,7 +208,7 @@
       "default": null,
       "required": true,
       "source": "own",
-      "description": "SelectItem and SelectGroup elements."
+      "description": "SelectItem, SelectGroup and SelectSeparator elements."
     },
     {
       "name": "id",
@@ -159,23 +216,7 @@
       "default": null,
       "required": false,
       "source": "inherited",
-      "description": "The select's id; the label points at it. Generated when left out."
-    },
-    {
-      "name": "name",
-      "type": "string",
-      "default": null,
-      "required": false,
-      "source": "inherited",
-      "description": "Field name in the submitted form data. Nothing is sent while the placeholder shows or when disabled."
-    },
-    {
-      "name": "onChange",
-      "type": "ChangeEventHandler<HTMLButtonElement>",
-      "default": null,
-      "required": false,
-      "source": "inherited",
-      "description": "Runs when the person chooses an option; event.target.value is the option's value. Once the select shows an error, clear it here."
+      "description": "The id of the box's button (role=\"combobox\"); the label points at it. Generated when left out."
     },
     {
       "name": "onBlur",
@@ -184,22 +225,6 @@
       "required": false,
       "source": "inherited",
       "description": "Runs when focus leaves. A choice has no format to check: never flag an empty required select on blur, only on submit."
-    },
-    {
-      "name": "autoComplete",
-      "type": "string",
-      "default": null,
-      "required": false,
-      "source": "inherited",
-      "description": "What the browser may fill: address-level1 (province), address-level2 (district), country-name, bday-month, sex. Required by WCAG 1.3.5 for personal data."
-    },
-    {
-      "name": "form",
-      "type": "string",
-      "default": null,
-      "required": false,
-      "source": "inherited",
-      "description": "The id of the form the select belongs to, when it sits outside it."
     },
     {
       "name": "aria-describedby",
@@ -227,20 +252,20 @@
     },
     {
       "name": "ref",
-      "type": "Ref<HTMLSelectElement>",
+      "type": "Ref<HTMLButtonElement>",
       "default": null,
       "required": false,
       "source": "inherited",
-      "description": "Forwarded to the native select element."
+      "description": "Forwarded to the box's button (role=\"combobox\"): call focus() on it to move focus to the select."
     }
   ],
   "parts": [
     {
       "name": "SelectItem",
-      "description": "One option: a native <option>. Text only. Inside Select or SelectGroup.",
+      "description": "One option (role=\"option\"). The chosen one shows a tick-circle at the end of its row. Inside Select or SelectGroup.",
       "propsType": "SelectItemProps",
       "extends": [
-        "Omit<React.OptionHTMLAttributes<HTMLOptionElement>, \"value\" | \"selected\">"
+        "Omit<React.HTMLAttributes<HTMLDivElement>, \"children\">"
       ],
       "props": [
         {
@@ -249,7 +274,7 @@
           "default": null,
           "required": true,
           "source": "own",
-          "description": "The value sent with the form and given to onChange. Never an empty string: that is the placeholder."
+          "description": "The value sent with the form and given to onValueChange. Never an empty string: that is the placeholder."
         },
         {
           "name": "children",
@@ -257,32 +282,40 @@
           "default": null,
           "required": true,
           "source": "own",
-          "description": "The text people see, in sentence case and from the translation files. Text only: no icon or second line."
+          "description": "The text people see, in sentence case and from the translation files. Shown in the box once chosen."
         },
         {
           "name": "disabled",
           "type": "boolean",
+          "default": false,
+          "required": false,
+          "source": "own",
+          "description": "Shown faded, skipped by the arrow keys and typed letters, cannot be chosen. Prefer leaving the option out."
+        },
+        {
+          "name": "leadingIcon",
+          "type": "IconName",
+          "valuesFrom": "icon.spec.json#/names",
           "default": null,
           "required": false,
           "source": "own",
-          "description": "Shown but cannot be chosen. Prefer leaving the option out."
+          "description": "RSSB icon name drawn at 16 before the text, in the list only. Decorative. Give every option an icon, or none."
         }
       ],
       "htmlAttributes": {
-        "element": "option",
-        "from": "OptionHTMLAttributes",
+        "element": "div",
+        "from": "HTMLAttributes",
         "omit": [
-          "selected",
-          "value"
+          "children"
         ]
       }
     },
     {
       "name": "SelectGroup",
-      "description": "A labelled group of options: a native <optgroup>. One level only.",
+      "description": "A labelled group of options (role=\"group\", named by its heading): caption-bold text-muted, as the Dropdown menu's label. One level only.",
       "propsType": "SelectGroupProps",
       "extends": [
-        "Omit<React.OptgroupHTMLAttributes<HTMLOptGroupElement>, \"label\">"
+        "Omit<React.HTMLAttributes<HTMLDivElement>, \"children\">"
       ],
       "props": [
         {
@@ -291,15 +324,15 @@
           "default": null,
           "required": true,
           "source": "own",
-          "description": "The heading of the group, shown in the list and not selectable (\"Commercial banks\")."
+          "description": "The heading of the group, shown in the list and not selectable (\"Commercial banks\"). It names the group for screen readers."
         },
         {
           "name": "disabled",
           "type": "boolean",
-          "default": null,
+          "default": false,
           "required": false,
           "source": "own",
-          "description": "Every option in the group is shown but cannot be chosen."
+          "description": "Every option in the group is shown faded and cannot be chosen."
         },
         {
           "name": "children",
@@ -311,12 +344,20 @@
         }
       ],
       "htmlAttributes": {
-        "element": "optgroup",
-        "from": "OptgroupHTMLAttributes",
+        "element": "div",
+        "from": "HTMLAttributes",
         "omit": [
-          "label"
+          "children"
         ]
       }
+    },
+    {
+      "name": "SelectSeparator",
+      "description": "A 1px border-default rule across the list between two groups (the Dropdown menu's separator). Not announced.",
+      "propsType": null,
+      "extends": [],
+      "props": [],
+      "htmlAttributes": null
     }
   ],
   "variants": [],
@@ -324,7 +365,7 @@
     {
       "name": "sm",
       "default": false,
-      "use": "36 tall (control-sm-height), caption-regular value, 16 chevron. Dense desktop toolbars and tables used with a pointer, beside sm Buttons; never on touch screens (14px text makes iOS zoom in).",
+      "use": "36 tall (control-sm-height), caption-regular value and options, 16 chevron. Dense desktop toolbars and tables used with a pointer, beside sm Buttons; never on touch screens (14px text makes iOS zoom in).",
       "height": {
         "token": "control-sm-height",
         "var": "--rssb-control-sm-height",
@@ -337,7 +378,7 @@
     {
       "name": "md",
       "default": true,
-      "use": "40 tall (control-md-height), content-regular value, 20 chevron. The default: forms, pages and dialogs, beside md Buttons.",
+      "use": "40 tall (control-md-height), content-regular value and options, 16 chevron. The default: forms, pages and dialogs, beside md Buttons.",
       "height": {
         "token": "control-md-height",
         "var": "--rssb-control-md-height",
@@ -351,7 +392,7 @@
     {
       "name": "lg",
       "default": false,
-      "use": "48 tall (control-lg-height), content-regular value, 20 chevron. Mobile product forms, beside lg Buttons.",
+      "use": "48 tall (control-lg-height), content-regular value and options, 16 chevron. Mobile product forms, beside lg Buttons.",
       "height": {
         "token": "control-lg-height",
         "var": "--rssb-control-lg-height",
@@ -367,7 +408,7 @@
     {
       "name": "default",
       "trigger": "At rest with nothing chosen.",
-      "behaviour": "bg-surface fill, 1px border-strong edge, the placeholder (\"Select a district\") in text-muted, chevron-down in icon-default at the end."
+      "behaviour": "bg-surface fill, 1px border-soft edge with shadow-control, the placeholder (\"Select a district\") in text-muted, a 16 chevron-down in icon-default at the end."
     },
     {
       "name": "filled",
@@ -381,8 +422,13 @@
     },
     {
       "name": "focus",
-      "trigger": "The select has focus, from the keyboard or a click.",
-      "behaviour": "Edge border-primary plus the focus-ring outline (2px border-focus, 2px away). With an error the edge stays border-error. The open list is the browser's or the phone's own."
+      "trigger": "The box has focus from the keyboard or a click, or its list is open.",
+      "behaviour": "Edge border-primary plus the focus-ring outline (2px border-focus, 2px away), kept while the list is open. With an error the edge stays border-error."
+    },
+    {
+      "name": "open",
+      "trigger": "A press on the box, or Enter, Space, ArrowDown or ArrowUp on it.",
+      "behaviour": "The list opens 4 below the box (above it when there is no room), as wide as the box: bg-raised, border-default edge, shadow-float, radius-md, space-4 inside, at most menu-max-height then it scrolls. Rows 40 tall (48 on touch); the highlighted row bg-primary-subtle with text-link (and the focus ring inside it from the keyboard); the chosen row ends in a 16 tick-circle; disabled rows text-neutral-disabled; group headings caption-bold text-muted."
     },
     {
       "name": "error",
@@ -392,7 +438,7 @@
     {
       "name": "disabled",
       "trigger": "disabled prop, or a disabled Fieldset.",
-      "behaviour": "bg-subtle fill, border-strong-disabled edge, value, placeholder, chevron and icon text-neutral-disabled; not focusable, not submitted. The label stays text-secondary."
+      "behaviour": "bg-subtle fill, border-soft-disabled edge, no shadow, value, placeholder, chevron and icon text-neutral-disabled; not focusable, not submitted. The label stays text-secondary."
     }
   ],
   "slots": [
@@ -410,7 +456,7 @@
     },
     {
       "name": "placeholder",
-      "description": "The first, disabled option with an empty value, shown in text-muted while nothing is chosen: \"Select a\" + the noun (Select a district). Never a valid answer, fails required, never sent."
+      "description": "Shown in the box in text-muted while the value is empty: \"Select a\" + the noun (Select a district). Never a valid answer, fails required, never sent."
     },
     {
       "name": "leadingIcon",
@@ -418,27 +464,28 @@
     },
     {
       "name": "children",
-      "description": "SelectItem (an option: value and text) and SelectGroup (an optgroup with a label). Text only."
+      "description": "SelectItem (an option: value, text, optional 16 leadingIcon), SelectGroup (a labelled group) and SelectSeparator (a rule between groups)."
     }
   ],
   "sharedTokens": [],
   "accessibility": [
-    "Select is the native select element: its role, keyboard, type-to-select, screen-reader support and the phone's own picker come from the browser and the operating system. Never replace it with a custom list for a form value.",
-    "Every Select has a visible label above the box, linked with for and id; never a placeholder or a floating label in its place.",
+    "Select is the WAI-ARIA APG select-only combobox (Radix Select): the box is a button with role=\"combobox\", aria-expanded and aria-controls, named by the label; the list is a listbox of options, aria-selected on the chosen one. Never build another custom list for a form value.",
+    "Keyboard: Enter, Space, ArrowDown or ArrowUp open the list on the chosen option; ArrowDown / ArrowUp move, Home / End jump, typed letters jump to a matching option, Enter or Space chooses, Escape closes without a change; Tab does nothing while the list is open. On the closed box typed letters choose the next matching option. Focus returns to the box when the list closes.",
+    "Every Select has a visible label above the box, linked with for and id and aria-labelledby; never a placeholder or a floating label in its place. A press on the label focuses the box without opening the list.",
     "Only optional selects are marked: \"(Optional)\" after the label, read as part of it. required shows no mark and sets required and aria-required. Selects inside a Fieldset show no mark.",
     "The hint sits under the box; the error takes its place (label, box, message). aria-describedby names the message that shows.",
     "An error sets aria-invalid and border-error, and its message starts with a visually hidden \"Error:\" (translated) and the decorative status-error icon; colour is never the only cue.",
-    "The placeholder is a disabled first option with an empty value: a required select on it fails validation, and it is never sent. Never pre-select an answer to a question.",
-    "The chevron and a leading icon are decorative (aria-hidden); the whole box opens the list, the chevron included.",
-    "Disabled selects are not focusable and are not submitted. There is no read-only Select (a native select cannot be read-only): show a value that cannot be changed as text, or in a read-only Input with the chosen option's label.",
-    "Group options with SelectGroup (optgroup): its label belongs to the native list, so assistive technology can announce it with the options; never repeat the group name in each option.",
+    "Inside a form a hidden native select carries the name, value, required and disabled: the empty placeholder value fails required and is never sent; reset returns to the starting value. Never pre-select an answer to a question.",
+    "The chevron, a leading icon, option icons and the tick are decorative (aria-hidden); the whole box opens the list, the chevron included.",
+    "Disabled selects are not focusable and are not submitted; disabled options are skipped and announced as unavailable. There is no read-only Select: show a value that cannot be changed as text, or in a read-only Input with the chosen option's label.",
+    "Group options with SelectGroup: role=\"group\" named by its heading, so screen readers announce it with the options; never repeat the group name in each option.",
     "Use autoComplete for personal data (WCAG 1.3.5): address-level1, address-level2, bday-month.",
-    "Labels, hints, errors, placeholders and options come from the translation files (Kinyarwanda, English, French); set lang on the content. Labels wrap; a long option ends in an ellipsis in the box and shows in full in the list."
+    "Labels, hints, errors, placeholders and options come from the translation files (Kinyarwanda, English, French); set lang on the content. Labels wrap; a long option ends in an ellipsis in the box and wraps in the list."
   ],
   "devWarnings": [
     "Select: no placeholder and no value, so the first option is chosen for the person. Give a question a placeholder (\"Select a district\"); only a setting starts on a default value.",
     "Select: fewer than 3 options. Use a RadioGroup: people see every choice at once.",
-    "Select: more than 100 options. A list this long needs search (a Combobox, not in the system yet: report the gap), or a first question that narrows it."
+    "Select: more than 100 options. A list this long needs search: use a Combobox, or a first question that narrows the list."
   ],
   "related": [
     {
@@ -454,7 +501,7 @@
     {
       "id": "combobox",
       "relation": "For hundreds of options or options people search for (administrative sectors, health facilities, member names). Not in the system yet: report the gap.",
-      "available": false
+      "available": true
     },
     {
       "id": "field",
@@ -468,7 +515,7 @@
     },
     {
       "id": "dropdown-menu",
-      "relation": "For a menu of actions on a button. Never for choosing a form value.",
+      "relation": "For a menu of actions on a button, never for choosing a form value. Select's list uses the same panel, rows and tick, so the two look like one family.",
       "available": true
     },
     {
@@ -500,8 +547,6 @@
     "prompt": "placeholder",
     "hideLabel": "nothing: a Select label is always visible (hideNecessity drops only \"(Optional)\" in a toolbar)",
     "floatingLabel": "nothing: the label sits above the box",
-    "onValueChange": "onChange (event.target.value)",
-    "onSelect": "onChange (event.target.value)",
     "selected": "value or defaultValue on Select, never selected on an option",
     "selectedKey": "value",
     "defaultSelectedKey": "defaultValue",
@@ -511,15 +556,17 @@
     "trailingIcon": "nothing: the end of the box is the chevron",
     "multiple": "nothing: one value only. Use a checkbox group for several choices",
     "isMulti": "nothing: one value only. Use a checkbox group for several choices",
-    "searchable": "nothing: a list people search is a Combobox, not in the system yet (report the gap)",
-    "isSearchable": "nothing: a list people search is a Combobox, not in the system yet (report the gap)",
+    "searchable": "nothing: a list people search is a Combobox",
+    "isSearchable": "nothing: a list people search is a Combobox",
     "clearable": "nothing: choose the placeholder state with value=\"\" from your own reset",
-    "native": "nothing: Select is always the native select",
+    "native": "nothing: Select always opens the RSSB list; a hidden native select carries the form value",
     "variant": "nothing: there is one field look",
     "fullWidth": "nothing: the field fills its container by default",
     "width": "className with a layout width class",
     "loading": "nothing: load the options before showing the select",
-    "maxHeight": "nothing: the browser draws the list"
+    "maxHeight": "nothing: the list is at most menu-max-height, then it scrolls",
+    "onChange": "onValueChange (called with the value)",
+    "onSelect": "onValueChange (called with the value)"
   },
   "valueAliases": {
     "size": {
@@ -588,7 +635,6 @@
     "aria-valuenow",
     "aria-valuetext",
     "autoCapitalize",
-    "autoComplete",
     "autoCorrect",
     "autoFocus",
     "autoSave",
@@ -604,7 +650,11 @@
     "draggable",
     "enterKeyHint",
     "exportparts",
-    "form",
+    "formAction",
+    "formEncType",
+    "formMethod",
+    "formNoValidate",
+    "formTarget",
     "hidden",
     "id",
     "inert",
@@ -617,8 +667,6 @@
     "itemScope",
     "itemType",
     "lang",
-    "multiple",
-    "name",
     "nonce",
     "onAbort",
     "onAbortCapture",
@@ -809,12 +857,13 @@
     "tabIndex",
     "title",
     "translate",
+    "type",
     "typeof",
     "unselectable",
     "vocab"
   ],
   "htmlAttributeSets": {
-    "OptgroupHTMLAttributes": [
+    "HTMLAttributes": [
       "about",
       "accessKey",
       "aria-activedescendant",
@@ -885,7 +934,6 @@
       "defaultChecked",
       "defaultValue",
       "dir",
-      "disabled",
       "draggable",
       "enterKeyHint",
       "exportparts",
@@ -900,7 +948,6 @@
       "itemRef",
       "itemScope",
       "itemType",
-      "label",
       "lang",
       "nonce",
       "onAbort",
@@ -1094,290 +1141,6 @@
       "translate",
       "typeof",
       "unselectable",
-      "vocab"
-    ],
-    "OptionHTMLAttributes": [
-      "about",
-      "accessKey",
-      "aria-activedescendant",
-      "aria-atomic",
-      "aria-autocomplete",
-      "aria-braillelabel",
-      "aria-brailleroledescription",
-      "aria-busy",
-      "aria-checked",
-      "aria-colcount",
-      "aria-colindex",
-      "aria-colindextext",
-      "aria-colspan",
-      "aria-controls",
-      "aria-current",
-      "aria-describedby",
-      "aria-description",
-      "aria-details",
-      "aria-disabled",
-      "aria-dropeffect",
-      "aria-errormessage",
-      "aria-expanded",
-      "aria-flowto",
-      "aria-grabbed",
-      "aria-haspopup",
-      "aria-hidden",
-      "aria-invalid",
-      "aria-keyshortcuts",
-      "aria-label",
-      "aria-labelledby",
-      "aria-level",
-      "aria-live",
-      "aria-modal",
-      "aria-multiline",
-      "aria-multiselectable",
-      "aria-orientation",
-      "aria-owns",
-      "aria-placeholder",
-      "aria-posinset",
-      "aria-pressed",
-      "aria-readonly",
-      "aria-relevant",
-      "aria-required",
-      "aria-roledescription",
-      "aria-rowcount",
-      "aria-rowindex",
-      "aria-rowindextext",
-      "aria-rowspan",
-      "aria-selected",
-      "aria-setsize",
-      "aria-sort",
-      "aria-valuemax",
-      "aria-valuemin",
-      "aria-valuenow",
-      "aria-valuetext",
-      "autoCapitalize",
-      "autoCorrect",
-      "autoFocus",
-      "autoSave",
-      "children",
-      "className",
-      "color",
-      "content",
-      "contentEditable",
-      "contextMenu",
-      "dangerouslySetInnerHTML",
-      "datatype",
-      "defaultChecked",
-      "defaultValue",
-      "dir",
-      "disabled",
-      "draggable",
-      "enterKeyHint",
-      "exportparts",
-      "hidden",
-      "id",
-      "inert",
-      "inlist",
-      "inputMode",
-      "is",
-      "itemID",
-      "itemProp",
-      "itemRef",
-      "itemScope",
-      "itemType",
-      "label",
-      "lang",
-      "nonce",
-      "onAbort",
-      "onAbortCapture",
-      "onAnimationEnd",
-      "onAnimationEndCapture",
-      "onAnimationIteration",
-      "onAnimationIterationCapture",
-      "onAnimationStart",
-      "onAnimationStartCapture",
-      "onAuxClick",
-      "onAuxClickCapture",
-      "onBeforeInput",
-      "onBeforeInputCapture",
-      "onBeforeToggle",
-      "onBlur",
-      "onBlurCapture",
-      "onCanPlay",
-      "onCanPlayCapture",
-      "onCanPlayThrough",
-      "onCanPlayThroughCapture",
-      "onChange",
-      "onChangeCapture",
-      "onClick",
-      "onClickCapture",
-      "onCompositionEnd",
-      "onCompositionEndCapture",
-      "onCompositionStart",
-      "onCompositionStartCapture",
-      "onCompositionUpdate",
-      "onCompositionUpdateCapture",
-      "onContextMenu",
-      "onContextMenuCapture",
-      "onCopy",
-      "onCopyCapture",
-      "onCut",
-      "onCutCapture",
-      "onDoubleClick",
-      "onDoubleClickCapture",
-      "onDrag",
-      "onDragCapture",
-      "onDragEnd",
-      "onDragEndCapture",
-      "onDragEnter",
-      "onDragEnterCapture",
-      "onDragExit",
-      "onDragExitCapture",
-      "onDragLeave",
-      "onDragLeaveCapture",
-      "onDragOver",
-      "onDragOverCapture",
-      "onDragStart",
-      "onDragStartCapture",
-      "onDrop",
-      "onDropCapture",
-      "onDurationChange",
-      "onDurationChangeCapture",
-      "onEmptied",
-      "onEmptiedCapture",
-      "onEncrypted",
-      "onEncryptedCapture",
-      "onEnded",
-      "onEndedCapture",
-      "onError",
-      "onErrorCapture",
-      "onFocus",
-      "onFocusCapture",
-      "onGotPointerCapture",
-      "onGotPointerCaptureCapture",
-      "onInput",
-      "onInputCapture",
-      "onInvalid",
-      "onInvalidCapture",
-      "onKeyDown",
-      "onKeyDownCapture",
-      "onKeyPress",
-      "onKeyPressCapture",
-      "onKeyUp",
-      "onKeyUpCapture",
-      "onLoad",
-      "onLoadCapture",
-      "onLoadStart",
-      "onLoadStartCapture",
-      "onLoadedData",
-      "onLoadedDataCapture",
-      "onLoadedMetadata",
-      "onLoadedMetadataCapture",
-      "onLostPointerCapture",
-      "onLostPointerCaptureCapture",
-      "onMouseDown",
-      "onMouseDownCapture",
-      "onMouseEnter",
-      "onMouseLeave",
-      "onMouseMove",
-      "onMouseMoveCapture",
-      "onMouseOut",
-      "onMouseOutCapture",
-      "onMouseOver",
-      "onMouseOverCapture",
-      "onMouseUp",
-      "onMouseUpCapture",
-      "onPaste",
-      "onPasteCapture",
-      "onPause",
-      "onPauseCapture",
-      "onPlay",
-      "onPlayCapture",
-      "onPlaying",
-      "onPlayingCapture",
-      "onPointerCancel",
-      "onPointerCancelCapture",
-      "onPointerDown",
-      "onPointerDownCapture",
-      "onPointerEnter",
-      "onPointerLeave",
-      "onPointerMove",
-      "onPointerMoveCapture",
-      "onPointerOut",
-      "onPointerOutCapture",
-      "onPointerOver",
-      "onPointerOverCapture",
-      "onPointerUp",
-      "onPointerUpCapture",
-      "onProgress",
-      "onProgressCapture",
-      "onRateChange",
-      "onRateChangeCapture",
-      "onReset",
-      "onResetCapture",
-      "onScroll",
-      "onScrollCapture",
-      "onScrollEnd",
-      "onScrollEndCapture",
-      "onSeeked",
-      "onSeekedCapture",
-      "onSeeking",
-      "onSeekingCapture",
-      "onSelect",
-      "onSelectCapture",
-      "onStalled",
-      "onStalledCapture",
-      "onSubmit",
-      "onSubmitCapture",
-      "onSuspend",
-      "onSuspendCapture",
-      "onTimeUpdate",
-      "onTimeUpdateCapture",
-      "onToggle",
-      "onTouchCancel",
-      "onTouchCancelCapture",
-      "onTouchEnd",
-      "onTouchEndCapture",
-      "onTouchMove",
-      "onTouchMoveCapture",
-      "onTouchStart",
-      "onTouchStartCapture",
-      "onTransitionCancel",
-      "onTransitionCancelCapture",
-      "onTransitionEnd",
-      "onTransitionEndCapture",
-      "onTransitionRun",
-      "onTransitionRunCapture",
-      "onTransitionStart",
-      "onTransitionStartCapture",
-      "onVolumeChange",
-      "onVolumeChangeCapture",
-      "onWaiting",
-      "onWaitingCapture",
-      "onWheel",
-      "onWheelCapture",
-      "part",
-      "popover",
-      "popoverTarget",
-      "popoverTargetAction",
-      "prefix",
-      "property",
-      "radioGroup",
-      "rel",
-      "resource",
-      "results",
-      "rev",
-      "role",
-      "security",
-      "selected",
-      "slot",
-      "spellCheck",
-      "style",
-      "suppressContentEditableWarning",
-      "suppressHydrationWarning",
-      "tabIndex",
-      "title",
-      "translate",
-      "typeof",
-      "unselectable",
-      "value",
       "vocab"
     ]
   }

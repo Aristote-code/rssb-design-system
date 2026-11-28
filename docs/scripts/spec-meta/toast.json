@@ -1,0 +1,135 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/toast.spec.json. Only judgement lives here; props, values, defaults, tokens and sizes are read from registry/ui/toast.tsx and tokens/tokens.json. Set status to \"approved\" when the component is reviewed.",
+  "name": "Toast",
+  "title": "Toast",
+  "status": "approved",
+  "summary": "A short notice in the corner of the screen that confirms what the person just did, closes on its own, and never carries the only copy of an error.",
+  "group": "feedback",
+  "page": "/components/toast",
+  "keywords": [
+    "toast",
+    "snackbar",
+    "notification",
+    "flash message",
+    "growl",
+    "sonner",
+    "notify",
+    "confirmation message"
+  ],
+  "element": "div",
+  "importPath": "@/components/ui/toast",
+  "dependencies": [
+    "@/lib/cn (docs/lib/cn.ts)",
+    "the RSSB Button (docs/registry/ui/button.tsx) and Icon (docs/registry/ui/icon.tsx + icon-data.ts)",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)"
+  ],
+  "variants": {
+    "info": {
+      "intent": "Something happened that is worth knowing: status-info icon in text-info. The default.",
+      "use": "Dependant removed (with Undo); draft saved; export started.",
+      "avoid": "News or promotions."
+    },
+    "success": {
+      "intent": "The action worked: status-success icon in text-success.",
+      "use": "Bank details saved; statement downloaded; payment reference copied.",
+      "avoid": "The end of a long task such as a claim (show a confirmation page)."
+    },
+    "warning": {
+      "intent": "It worked, with something to check: status-warning icon in text-warning. Stays 10 s.",
+      "use": "Saved, but the phone number is not verified yet.",
+      "avoid": "A warning that must be read before going on (use an Alert)."
+    },
+    "error": {
+      "intent": "The action failed: status-error icon in text-error. Announced with role=\"alert\" and stays until dismissed.",
+      "use": "Could not download the statement, try again (with Retry).",
+      "avoid": "Being the only report of the error: also show it where it happened (Alert, field error, Error summary)."
+    }
+  },
+  "sizes": {},
+  "states": {
+    "default": {
+      "trigger": "Shown by toast().",
+      "behaviour": "Slides up 8 and fades in over duration-fast (fade only under reduced motion) at the end of the Notifications region; announced once through the polite or assertive live region."
+    },
+    "paused": {
+      "trigger": "The pointer is over the region, focus is in it, or the tab is hidden.",
+      "behaviour": "Every timer stops and resumes with the time it had left."
+    },
+    "dismissed": {
+      "trigger": "Its timer ran out, the close button or its action was pressed, Escape in it, or dismiss(id).",
+      "behaviour": "Leaves the region. When focus was in it, focus moves to the next toast or back where it was before it entered the region."
+    }
+  },
+  "slots": {
+    "title": "What happened, a few words in sentence case, no full stop (caption-bold): \"Statement downloaded\".",
+    "description": "Optional: one sentence more (caption-regular, text-secondary).",
+    "action": "Optional: one Button variant=\"link\" size=\"sm\" (useToast: action { label, onClick }), such as Undo or Retry; the toast closes after it runs. The same action must also exist on the page.",
+    "onDismiss": "Draws the close button: a ghost icon-only Button (close) named by text.dismiss. useToast always sets it."
+  },
+  "inheritedProps": {
+    "className": {
+      "description": "Layout only, for a static Toast in a layout. Never colour, padding, radius or font."
+    },
+    "ref": {
+      "type": "Ref<HTMLDivElement>",
+      "description": "Forwarded to the root div."
+    }
+  },
+  "accessibility": [
+    "Announced through live regions that are always in the page: role=\"status\" (polite) for info, success and warning; role=\"alert\" (assertive) for error. The announcement is the hidden status word, the title and the description.",
+    "Toasts sit in a labelled region (\"Notifications\", a landmark); F8 moves focus to the newest toast; Tab reaches its action and close button; Escape closes it and focus returns to where it was.",
+    "Timers pause on hover, on focus and while the tab is hidden; an error never closes on its own; warnings and toasts with an action stay at least 10 s (WCAG 2.2.1).",
+    "A toast is never the only way to learn about an error or to do something: the error is also shown where it happened, and its action also exists on the page.",
+    "The status is never colour alone: status icon (D-C1) plus a visually hidden status word plus the title.",
+    "The enter motion is a fade only under prefers-reduced-motion."
+  ],
+  "related": [
+    {
+      "id": "alert",
+      "relation": "A message that must stay until it no longer applies, or that explains an error where it happened, is an Alert."
+    },
+    {
+      "id": "error-summary",
+      "relation": "Form errors after a submit go in the Error summary and next to the fields, never only in a toast."
+    },
+    {
+      "id": "button",
+      "relation": "The action is a Button variant=\"link\" size=\"sm\"; the close button a ghost icon-only Button."
+    }
+  ],
+  "propAliases": {
+    "status": "variant",
+    "type": "variant",
+    "tone": "variant",
+    "intent": "variant",
+    "severity": "variant",
+    "message": "title",
+    "heading": "title",
+    "body": "description",
+    "onClose": "onDismiss",
+    "closable": "onDismiss",
+    "dismissible": "onDismiss",
+    "timeout": "duration (in toast() options)",
+    "autoHideDuration": "duration (in toast() options)",
+    "position": "nothing: toasts are at the bottom right (bottom, full width, on phones)",
+    "icon": "nothing: each variant draws its own status icon"
+  },
+  "valueAliases": {
+    "variant": {
+      "default": "info",
+      "information": "info",
+      "neutral": "info",
+      "primary": "info",
+      "brand": "info",
+      "positive": "success",
+      "completed": "success",
+      "caution": "warning",
+      "attention": "warning",
+      "danger": "error",
+      "destructive": "error",
+      "critical": "error",
+      "negative": "error",
+      "failed": "error"
+    }
+  }
+}

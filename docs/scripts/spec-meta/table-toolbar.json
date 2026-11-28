@@ -1,0 +1,88 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/table-toolbar.spec.json. Only judgement lives here; props, values, defaults and tokens are read from registry/ui/table-toolbar.tsx and tokens/tokens.json. TableToolbarActions and TableColumnsMenu are generated into the spec's \"parts\".",
+  "name": "TableToolbar",
+  "title": "Table toolbar",
+  "status": "approved",
+  "summary": "The row above a Table's rows (its toolbar slot): title and count, a SearchField, filters, the columns menu and the table's actions; while rows are selected, the bulk bar with the count, the actions for them and Clear selection. Every control is sm.",
+  "group": "display",
+  "page": "/components/table-toolbar",
+  "keywords": [
+    "table toolbar",
+    "data table toolbar",
+    "bulk actions",
+    "bulk selection",
+    "selection bar",
+    "column visibility",
+    "columns menu",
+    "table header actions",
+    "table search",
+    "DataTableToolbar"
+  ],
+  "element": "div",
+  "importPath": "@/components/ui/table-toolbar",
+  "dependencies": [
+    "RSSB Button, Dropdown menu (@radix-ui/react-dropdown-menu) and Icon (docs/registry/ui/), beside table-toolbar.tsx",
+    "@/lib/cn (docs/lib/cn.ts)",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)",
+    "Exports: TableToolbar, TableToolbarActions, TableColumnsMenu, TableColumn, TableToolbarText, defaultTableToolbarText"
+  ],
+  "variants": {},
+  "sizes": {},
+  "states": {
+    "default": {
+      "trigger": "No row selected.",
+      "behaviour": "The title (feature-bold) with the count (caption-regular text-secondary), then the tools in a wrapping row of sm controls (gap space-8), TableToolbarActions at the end."
+    },
+    "bulk": {
+      "trigger": "selectedCount is more than 0.",
+      "behaviour": "The bulk bar in place of title and tools: \"3 selected\" (content-bold), the bulk actions (sm Buttons) and Clear selection (ghost sm) at the end; the count is announced."
+    }
+  },
+  "slots": {
+    "title": "The table's name (Claims), with count beside it (128 claims).",
+    "children": "SearchField size=\"sm\" landmark={false}, FilterMenu or FilterBar, then TableToolbarActions.",
+    "bulkActions": "sm Buttons that act on the selected rows; a destructive one last."
+  },
+  "inheritedProps": {
+    "className": {
+      "description": "Layout only. Never colour, height, padding or radius."
+    }
+  },
+  "accessibility": [
+    "The toolbar is role=\"group\" named by its label; the title is a heading (h2 by default, titleAs to change).",
+    "Tab moves through the tools in order; no arrow-key roving, so every control behaves as it does elsewhere.",
+    "The bulk bar's count is in a polite status that stays on the page, so each change is announced; after Clear selection focus moves to the first tool.",
+    "TableColumnsMenu is a Dropdown menu of menuitemcheckbox items; a required column and the last shown column are disabled, so the table never loses the column that names a row.",
+    "Row selection: a Checkbox per row named \"Select <row>\" and a select-all Checkbox in the header (indeterminate while some are ticked)."
+  ],
+  "related": [
+    {
+      "id": "table",
+      "relation": "Goes in the Table's toolbar slot; selected rows use TableRow selected."
+    },
+    {
+      "id": "search-field",
+      "relation": "The search is a SearchField size=\"sm\" with landmark={false}."
+    },
+    {
+      "id": "filter-bar",
+      "relation": "FilterMenu and FilterBar are the filters in the row."
+    },
+    {
+      "id": "checkbox",
+      "relation": "The selection column."
+    },
+    {
+      "id": "dropdown-menu",
+      "relation": "TableColumnsMenu is a Dropdown menu of checkbox items."
+    }
+  ],
+  "propAliases": {
+    "selected": "selectedCount",
+    "selectionCount": "selectedCount",
+    "actions": "bulkActions",
+    "onDeselectAll": "onClearSelection",
+    "heading": "title"
+  },
+  "valueAliases": {}
+}

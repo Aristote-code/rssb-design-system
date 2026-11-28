@@ -1,0 +1,118 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/list-row-card.spec.json. Only judgement lives here; props, values, defaults, tokens and sizes are read from registry/ui/list-row-card.tsx and tokens/tokens.json. Set status to \"approved\" when the component is reviewed.",
+  "name": "ListRowCard",
+  "title": "List row card",
+  "status": "approved",
+  "summary": "One bordered row of a short list a person owns or manages, such as a bank account, a dependant or a beneficiary, with its facts, a figure, one action and a selected state.",
+  "group": "display",
+  "page": "/components/list-row-card",
+  "keywords": [
+    "list row",
+    "list item",
+    "list card",
+    "row card",
+    "item card",
+    "bank account",
+    "dependant",
+    "beneficiary",
+    "selected row"
+  ],
+  "element": "div",
+  "importPath": "@/components/ui/list-row-card",
+  "dependencies": [
+    "RSSB Icon (docs/registry/ui/icon.tsx + icon-data.ts), beside list-row-card.tsx; Avatar, Badge and Button for the slots",
+    "@/lib/cn (docs/lib/cn.ts)",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)",
+    "Exports: ListRowCard, ListRowCardGroup, defaultListRowCardText"
+  ],
+  "variants": {},
+  "sizes": {},
+  "states": {
+    "default": {
+      "trigger": "At rest.",
+      "behaviour": "bg-surface with a border-default edge, radius-lg, padding 16."
+    },
+    "hover": {
+      "trigger": "The pointer over a link row (href).",
+      "behaviour": "The edge turns border-strong."
+    },
+    "focus-visible": {
+      "trigger": "Tab onto a link row's title link.",
+      "behaviour": "The focus ring round the whole row; the action is its own tab stop after it."
+    },
+    "selected": {
+      "trigger": "selected.",
+      "behaviour": "A bg-primary-subtle fill, a border-selected edge, the description in text-primary and a bold tick-circle in text-link at the end; aria-current=\"true\" on a link row, else a hidden \", Selected\" after the title."
+    }
+  },
+  "slots": {
+    "title": "The thing's name, as stored: \"Bank of Kigali\", \"Ishimwe Kevin\". caption-bold text-primary; wraps.",
+    "description": "Its key facts on one line: \"Account ending 4821 · Uwase Mutoni\", \"Son · Born 12 March 2015\". caption-regular text-secondary.",
+    "icon": "An RSSB icon name for the thing (bank, wallet-money, people), bulk 20 in a 40 shell (bg-surface, a border-default edge, radius-md). Decorative. Every row of a list or none.",
+    "avatar": "An Avatar (size md, 40, decorative) in place of the icon, for a person or an organisation.",
+    "badge": "One Badge after the title: a state of this row (\"Default\", \"Pending verification\").",
+    "value": "A figure at the end: \"50%\", \"RWF 412,300\". caption-medium text-primary, tabular figures.",
+    "valueLabel": "A short label above the value: \"Share\", \"Monthly\".",
+    "action": "One control at the end: a tertiary sm Button (\"Edit\") or a ghost sm icon Button with more that opens a Dropdown menu, named with the row (\"Edit Bank of Kigali\").",
+    "href": "Makes the whole row one link, named by the title (stretched over the row). The action stays its own target.",
+    "selected": "The selected row: one per list. A chosen option in a form is a CardSelectable, not a selected row.",
+    "titleAs": "\"p\" (default) or a heading level when the rows are sections of a page.",
+    "text": "The words, from the translation files: selected (\"Selected\")."
+  },
+  "inheritedProps": {
+    "className": {
+      "description": "Layout only (margin, width). Never colour, padding, radius or border."
+    },
+    "ref": {
+      "type": "Ref<HTMLDivElement>",
+      "description": "Forwarded to the row."
+    }
+  },
+  "accessibility": [
+    "Rows go in a ListRowCardGroup: a <ul> named by its section heading (aria-labelledby) or aria-label, one <li> per row.",
+    "A link row is one link named by its title; the row's ::after is the target, and the focus ring is drawn round the row. The action is a separate tab stop above it.",
+    "The selected row is never told by colour alone: a bold tick-circle shows it, a link row has aria-current=\"true\", any other row a hidden \", Selected\" after its title.",
+    "The action's name includes the row (\"Edit Bank of Kigali\", \"More actions for Ishimwe Kevin\"), so a list of Edit buttons can be told apart.",
+    "The leading icon is decorative; an Avatar beside the printed name is decorative."
+  ],
+  "related": [
+    {
+      "id": "card-selectable",
+      "relation": "Let people choose one account or option in a form: CardSelectable with a Radio."
+    },
+    {
+      "id": "document-item",
+      "relation": "A file attached to a record, with View, Download and Remove: DocumentItem."
+    },
+    {
+      "id": "description-list",
+      "relation": "The details of one record as label and value pairs: DescriptionList."
+    },
+    {
+      "id": "table",
+      "relation": "More than about ten items, or items people compare by column: Table."
+    },
+    {
+      "id": "editable-card",
+      "relation": "One section of a profile changed in place: EditableCard."
+    }
+  ],
+  "propAliases": {
+    "label": "title",
+    "name": "title",
+    "subtitle": "description",
+    "meta": "description",
+    "secondaryText": "description",
+    "leading": "icon or avatar",
+    "media": "icon or avatar",
+    "trailing": "value or action",
+    "amount": "value",
+    "actions": "action",
+    "isSelected": "selected",
+    "active": "selected",
+    "current": "selected",
+    "onClick": "href (navigation) or action (a Button)",
+    "variant": "nothing: selected sets the look"
+  },
+  "valueAliases": {}
+}

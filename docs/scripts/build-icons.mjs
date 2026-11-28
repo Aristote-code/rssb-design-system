@@ -8,11 +8,13 @@
 //                                  sha256 prefix, category, Figma set, optional transform) and its
 //                                  "bulk" twin (same category and name, with its own sha256 prefix),
 //                                  or a recorded fallback to linear when the free set has no usable
-//                                  twin (missing, cropped, another drawing)
+//                                  twin (missing, cropped, another drawing); and its "bold" twin (the
+//                                  same drawing solid, every shape filled in one tone: { source, sha256 }),
+//                                  or a recorded fallback to the bulk or the linear icon
 // Output: registry/ui/icon-data.ts the icon names (a typed union), the aliases (old names that draw
 //                                  their target; lint:usage flags them) and each icon's shapes as
-//                                  data in both styles (ICON_NODES linear, ICON_NODES_BULK), read
-//                                  by registry/ui/icon.tsx. Deterministic: names sorted, no dates, so
+//                                  data in three styles (ICON_NODES linear, ICON_NODES_BULK,
+//                                  ICON_NODES_BOLD), read by registry/ui/icon.tsx. Deterministic: names sorted, no dates, so
 //                                  --check is a plain text compare.
 //
 // Cleaning: drops the clip-path group, <defs> and ids, width and height; keeps viewBox 0 0 24 24;
@@ -21,7 +23,8 @@
 // geometry and any exception; a bulk icon's filled shapes carry fill="currentColor" and no stroke).
 // The faded part of a bulk icon (opacity on a shape or on a <g> around shapes) becomes
 // opacity="0.4" on each faded shape; the pack's few other fades (0.3991, 0.5, 0.6, 0.8) are drawn
-// at 0.4 too, so every bulk icon has the same two tones. Refuses a file whose hash, viewBox, colour,
+// at 0.4 too, so every bulk icon has the same two tones. A bold icon is one tone: every shape is
+// fill="currentColor" (a pack stroke on a filled shape is kept) and no shape is faded. Refuses a file whose hash, viewBox, colour,
 // opacity or element is unexpected.
 //
 // Licence (ICONS-LICENSE.md): the pack's files are never copied. Only the listed icons are
@@ -78,9 +81,22 @@ const isPackFade = (v) => /^0?\.\d+$/.test(v) && Number(v) >= 0.3 && Number(v) <
       if (!/^svg\/rounded\/[\w-]+\/bulk\/[\w-]+--[0-9a-f]{12}\.svg$/.test(t.source ?? "") || !t.source.startsWith(twin)) fail(`icon-list.json: ${i.name}: bulk.source must be the bulk twin of ${i.source} (${twin}<id>.svg)`);
       if (!/^[0-9a-f]{16}$/.test(t.sha256 ?? "")) fail(`icon-list.json: ${i.name}: bulk.sha256 must be the first 16 hex characters of the file's hash`);
     }
+    // The bold twin: the same category and name in the pack's bold folder, or a recorded fallback
+    // to the bulk icon (when it has a real bulk twin) or the linear icon.
+    const b = i.bold;
+    if (!b || typeof b !== "object") fail(`icon-list.json: ${i.name}: bold must be { source, sha256 } or { fallback: "bulk"|"linear", reason }`);
+    if ("fallback" in b) {
+      if (!["bulk", "linear"].includes(b.fallback) || typeof b.reason !== "string" || !b.reason.trim() || b.source) fail(`icon-list.json: ${i.name}: a bold fallback is { fallback: "bulk"|"linear", reason: "<why the free set has no usable twin>" }`);
+      if (b.fallback === "bulk" && t.fallback) fail(`icon-list.json: ${i.name}: bold falls back to bulk, but bulk itself falls back to linear; use { fallback: "linear" }`);
+    } else {
+      const twin = i.source.replace("/linear/", "/bold/").replace(/--[0-9a-f]{12}\.svg$/, "--");
+      if (!/^svg\/rounded\/[\w-]+\/bold\/[\w-]+--[0-9a-f]{12}\.svg$/.test(b.source ?? "") || !b.source.startsWith(twin)) fail(`icon-list.json: ${i.name}: bold.source must be the bold twin of ${i.source} (${twin}<id>.svg)`);
+      if (!/^[0-9a-f]{16}$/.test(b.sha256 ?? "")) fail(`icon-list.json: ${i.name}: bold.sha256 must be the first 16 hex characters of the file's hash`);
+    }
   }
   if (list.pack?.style !== "linear") fail("icon-list.json: pack.style must be linear (the 1.5px stroke style)");
   if (list.pack?.bulk !== "bulk") fail("icon-list.json: pack.bulk must be bulk (the filled two-tone twin of the linear style)");
+  if (list.pack?.bold !== "bold") fail("icon-list.json: pack.bold must be bold (the solid one-tone twin of the linear style)");
   // Aliases: old names that still draw (their target), flagged by lint:usage. Never a real name.
   for (const [alias, target] of Object.entries(list.aliases ?? {})) {
     if (alias.startsWith("$")) continue;
@@ -96,6 +112,9 @@ const isPackFade = (v) => /^0?\.\d+$/.test(v) && Number(v) >= 0.3 && Number(v) <
 }
 const names = list.icons.map((i) => i.name).sort();
 const fallbacks = list.icons.filter((i) => i.bulk.fallback).map((i) => i.name).sort();
+/** Bold fallbacks: name -> "bulk" | "linear", sorted by name. */
+const boldFallbacks = list.icons.filter((i) => i.bold.fallback).map((i) => [i.name, i.bold.fallback]).sort(([a], [b]) => a.localeCompare(b));
+const boldFallbackOf = new Map(boldFallbacks);
 const aliases = Object.entries(list.aliases ?? {}).filter(([k]) => !k.startsWith("$")).sort(([a], [b]) => a.localeCompare(b));
 
 // ---- SVG cleaning ------------------------------------------------------------------------
@@ -182,7 +201,7 @@ const shapeLines = (nodes) =>
     const attrs = Object.keys(a).sort().map((k) => `${/^[a-zA-Z]+$/.test(k) ? k : q(k)}: ${q(a[k])}`).join(", ");
     return `    [${q(tag)}, { ${attrs} }],`;
   });
-function render(byName, bulkByName) {
+function render(byName, bulkByName, boldByName) {
   const lines = [
     "/* =============================================================================",
     "   RSSB icon data. GENERATED FILE, DO NOT EDIT BY HAND.",
@@ -190,7 +209,7 @@ function render(byName, bulkByName) {
     "   (npm run icons). Drawn by registry/ui/icon.tsx: copy both files together.",
     `   List hash: ${listHash}`,
     "",
-    "   Geometry: Iconsax free icons, linear and bulk styles (https://iconsax.io),",
+    "   Geometry: Iconsax free icons, linear, bulk and bold styles (https://iconsax.io),",
     "   integrated into this component under the Iconsax licence. Part of the RSSB",
     "   product UI; not an icon pack. Do not extract, publish or redistribute these",
     "   icons as files or as a set. See ICONS-LICENSE.md at the project root.",
@@ -243,12 +262,38 @@ function render(byName, bulkByName) {
   for (const n of fallbacks) lines.push(`  ${q(n)}: NODES[${q(n)}],`);
   for (const [a, t] of aliases) lines.push(`  ${q(a)}: ${fallbacks.includes(t) ? `NODES[${q(t)}]` : `BULK[${q(t)}]`},`);
   lines.push("};", "");
+  // Bold: where a fallback draws from, as an expression.
+  const boldRef = (n) => {
+    const f = boldFallbackOf.get(n);
+    return f === "linear" ? `NODES[${q(n)}]` : f === "bulk" ? `BULK[${q(n)}]` : `BOLD[${q(n)}]`;
+  };
+  lines.push(
+    "/**",
+    " * Names whose bold variant draws another style: the free set has no usable bold twin (missing,",
+    " * cropped, or a different drawing), so it draws the bulk or the linear icon. Reasons are in",
+    " * icon-list.json.",
+    " */",
+    "export const ICON_BOLD_FALLBACKS = {",
+    ...boldFallbacks.map(([n, f]) => `  ${q(n)}: ${q(f)},`),
+    "} as const;",
+    "",
+    "/** Bold shapes: the same drawing solid, every shape filled in currentColor, one tone. */",
+    "const BOLD: Record<Exclude<(typeof ICON_NAMES)[number], keyof typeof ICON_BOLD_FALLBACKS>, readonly IconNode[]> = {",
+  );
+  for (const n of names) if (boldByName.has(n)) lines.push(`  ${q(n)}: [`, ...shapeLines(boldByName.get(n)), "  ],");
+  lines.push("};", "");
+  lines.push("/** Bold shapes per name, aliases included; a fallback name draws its bulk or linear shapes. */");
+  lines.push("export const ICON_NODES_BOLD: Record<IconName, readonly IconNode[]> = {");
+  lines.push("  ...BOLD,");
+  for (const [n] of boldFallbacks) lines.push(`  ${q(n)}: ${boldRef(n)},`);
+  for (const [a, t] of aliases) lines.push(`  ${q(a)}: ${boldRef(t)},`);
+  lines.push("};", "");
   return lines.join("\n");
 }
 
 /** Licence guard: no pack file may sit in a folder the site serves. */
 function guardServed() {
-  const hashes = new Set(list.icons.flatMap((i) => [i.sha256, i.bulk.sha256].filter(Boolean)));
+  const hashes = new Set(list.icons.flatMap((i) => [i.sha256, i.bulk.sha256, i.bold.sha256].filter(Boolean)));
   const bad = [];
   const walk = (dir) => {
     if (!existsSync(dir)) return;
@@ -286,15 +331,24 @@ function read(name, source, hash, transform) {
 }
 const byName = new Map();
 const bulkByName = new Map();
+const boldByName = new Map();
 for (const i of list.icons) {
   byName.set(i.name, read(i.name, i.source, i.sha256, i.transform));
+  if (!i.bold.fallback) {
+    const nodes = read(i.name, i.bold.source, i.bold.sha256, i.transform);
+    for (const [tag, a] of nodes) {
+      if (a.opacity) fail(`${i.name}: ${i.bold.source} has a faded <${tag}>; a bold icon is one tone (record a fallback in icon-list.json)`);
+      if (a.fill !== "currentColor") fail(`${i.name}: ${i.bold.source} has an unfilled <${tag}>; every bold shape is fill="currentColor" (record a fallback in icon-list.json)`);
+    }
+    boldByName.set(i.name, nodes);
+  }
   if (i.bulk.fallback) continue;
   const nodes = read(i.name, i.bulk.source, i.bulk.sha256, i.transform);
   if (!nodes.some(([, a]) => a.opacity === FADE)) fail(`${i.name}: ${i.bulk.source} has no faded part; record a fallback to linear in icon-list.json`);
   if (byName.get(i.name).some(([, a]) => a.opacity)) fail(`${i.name}: ${i.source} is a linear icon with a faded part`);
   bulkByName.set(i.name, nodes);
 }
-const ts = render(byName, bulkByName);
+const ts = render(byName, bulkByName, boldByName);
 
 if (CHECK) {
   const current = existsSync(OUT) ? readFileSync(OUT, "utf8") : "";
@@ -308,9 +362,9 @@ if (CHECK) {
     console.error("\nRun: npm run icons (from docs/).");
     process.exit(1);
   }
-  console.log(`ok     ${rel(OUT)} is up to date (${names.length} icons, ${bulkByName.size} with a bulk twin, ${fallbacks.length} draw linear in bulk)`);
+  console.log(`ok     ${rel(OUT)} is up to date (${names.length} icons, ${bulkByName.size} with a bulk twin, ${fallbacks.length} draw linear in bulk; ${boldByName.size} with a bold twin, ${boldFallbacks.length} draw bulk or linear in bold)`);
 } else {
   writeFileSync(OUT, ts);
   const shapes = (m) => [...m.values()].reduce((n, s) => n + s.length, 0);
-  console.log(`Wrote ${rel(OUT)}: ${names.length} icons, ${shapes(byName)} linear shapes; ${bulkByName.size} bulk twins, ${shapes(bulkByName)} shapes; bulk falls back to linear for ${fallbacks.join(", ")}`);
+  console.log(`Wrote ${rel(OUT)}: ${names.length} icons, ${shapes(byName)} linear shapes; ${bulkByName.size} bulk twins, ${shapes(bulkByName)} shapes; bulk falls back to linear for ${fallbacks.join(", ")}; ${boldByName.size} bold twins, ${shapes(boldByName)} shapes; bold falls back for ${boldFallbacks.map(([n, f]) => `${n} (${f})`).join(", ")}`);
 }

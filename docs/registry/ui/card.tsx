@@ -26,7 +26,9 @@
  *                    Radio or Checkbox, shown at the start in every state, and stretches that option's
  *                    <label> over the whole card, so a press anywhere chooses it. Chosen: the checked
  *                    control, a bg-primary-subtle fill and a border-selected edge, and the description
- *                    turns text-primary on the tint
+ *                    turns text-primary on the tint. Optional: an icon in a 40 shell at the start (the
+ *                    control then moves to the end, as Untitled UI's icon cards), and a price or
+ *                    figure inline after the label, inside the option's name
  *
  * Measured from the references (docs/_review/card/measurements.md): Untitled UI's card surfaces
  * (radius 12, a 1px edge, padding 16 to 24, parts 8 apart; radio cards 16 inside and 12 apart, the
@@ -40,7 +42,7 @@
  */
 import * as React from "react";
 import { cn } from "@/lib/cn";
-import { Icon } from "./icon";
+import { Icon, type IconName } from "./icon";
 
 /** outline (default): bg-surface with a border-default edge. subtle: a quiet fill (bg-subtle; bg-page in dark), no edge, for a group inside a card or panel. */
 export type CardVariant = "outline" | "subtle";
@@ -87,7 +89,10 @@ const colours: Record<CardVariant, { bg: string; bgDark?: string; fg: string; bo
  * rendered colours against them in both themes). Every pair is one a token's usage note names, so
  * npm run check:contrast covers it: text-secondary and text-muted on bg-surface and bg-subtle,
  * text-primary and border-selected on bg-primary-subtle, border-strong and icon-default on
- * bg-surface.
+ * bg-surface. A selectable card's icon shell keeps bg-surface in every state (the bulk icon-brand
+ * mark is read on bg-surface, never on the tint), with a border-default edge; its price is
+ * text-secondary at rest, text-primary on the tint (text-secondary is not read on
+ * bg-primary-subtle) and text-neutral-disabled with the faded label.
  */
 const parts = {
   eyebrow: "text-secondary",
@@ -101,6 +106,12 @@ const parts = {
   selectedEdge: "border-selected",
   selectedDescription: "text-primary",
   disabledFill: "bg-subtle",
+  price: "text-secondary",
+  selectedPrice: "text-primary",
+  disabledPrice: "text-neutral-disabled",
+  iconShellFill: "bg-surface",
+  iconShellEdge: "border-default",
+  icon: "text-icon-brand",
 };
 
 /* The classes that draw `colours`. subtle takes bg-page in dark under the same two conditions as
@@ -341,11 +352,33 @@ const selectable = [
   "[&_[data-part=reveal]]:relative",
   // Stacked straight inside a RadioGroup or CheckboxGroup: 12 apart. In a grid of your own, its gap decides.
   "[[data-part=options]>&+&]:mt-12",
+  // The price after the label: one step lighter than the label, text-primary on the tint, faded with the label.
+  "[&_[data-part=price]]:text-secondary [&>[data-size=sm]_[data-part=price]]:text-caption-regular [&>[data-size=md]_[data-part=price]]:text-content-regular",
+  "[&:has(>[data-state=checked]:not([data-disabled]))_[data-part=price]]:text-primary [&>[data-disabled]_[data-part=price]]:text-neutral-disabled",
 ].join(" ");
+
+/* With an icon (Untitled UI's icon cards): the shell at the start, the option filling the rest, and
+   the option's control moved to its end (its row becomes words | control). */
+const withIcon = [
+  "flex items-start gap-12",
+  "[&>[data-state]]:flex-1",
+  "[&>[data-state]>label]:w-full [&>[data-state]>label]:grid-cols-[minmax(0,1fr)_auto]",
+  "[&>[data-state]>label>:first-child]:order-last",
+  // A follow-up field starts where the words start: no line under a control that is now at the end.
+  "[&_[data-part=reveal]]:ms-0 [&_[data-part=reveal]]:border-s-0 [&_[data-part=reveal]]:ps-0",
+].join(" ");
+
+/* The icon shell: 40 square, radius-md, bg-surface with a border-default edge in every state, the
+   bulk 20 icon in icon-brand. space-8 from the top, level with the option's first line. */
+const iconShell = "mt-8 flex size-avatar-40 shrink-0 items-center justify-center rounded-md border border-solid border-default bg-surface text-icon-brand";
 
 export type CardSelectableProps = React.HTMLAttributes<HTMLDivElement> & {
   /** Exactly one option: a Radio (inside a RadioGroup, one choice) or a Checkbox with a value (inside a CheckboxGroup, several). Its label and description are the card's words. */
-  children: React.ReactElement;
+  children: React.ReactElement<{ label?: React.ReactNode }>;
+  /** An RSSB icon name that tells the options apart at a glance (bank, wallet-money, tick-circle), drawn bulk in a 40 shell at the start of the card. The control then moves to the end. Give every card in the group an icon, or none. Decorative: hidden from screen readers. */
+  icon?: IconName;
+  /** A price or figure shown inline after the label, one step lighter: "RWF 3,000 a month", "7.5% of salary". It is part of the option's name, so it is read with the label. */
+  price?: React.ReactNode;
 };
 
 /**
@@ -353,13 +386,33 @@ export type CardSelectableProps = React.HTMLAttributes<HTMLDivElement> & {
  * the real control (keyboard, focus ring, form data, errors); the card adds the surface, the tint
  * and edge when chosen, and makes the whole card the option's target.
  */
-export const CardSelectable = React.forwardRef<HTMLDivElement, CardSelectableProps>(function CardSelectable({ className, children, ...props }, ref) {
+export const CardSelectable = React.forwardRef<HTMLDivElement, CardSelectableProps>(function CardSelectable({ icon, price, className, children, ...props }, ref) {
   if (process.env.NODE_ENV !== "production" && React.Children.count(children) !== 1) {
     console.warn("CardSelectable: wrap exactly one Radio or Checkbox.");
   }
+  const hasPrice = price !== undefined && price !== null && price !== false && price !== "";
+  // The price goes inside the option's label, so it is part of the control's name.
+  const option =
+    hasPrice && React.isValidElement(children)
+      ? React.cloneElement(children, {
+          label: (
+            <>
+              {children.props.label}{" "}
+              <span data-part="price" className="break-words">
+                {price}
+              </span>
+            </>
+          ),
+        })
+      : children;
   return (
-    <div ref={ref} {...props} data-rssb="card-selectable" className={cn(selectable, className)}>
-      {children}
+    <div ref={ref} {...props} data-rssb="card-selectable" data-with-icon={icon ? "" : undefined} className={cn(selectable, icon && withIcon, className)}>
+      {icon ? (
+        <span aria-hidden="true" data-part="icon" className={iconShell}>
+          <Icon name={icon} size={20} variant="bulk" />
+        </span>
+      ) : null}
+      {option}
     </div>
   );
 });

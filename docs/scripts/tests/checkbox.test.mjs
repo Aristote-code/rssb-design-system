@@ -315,6 +315,8 @@ for (const colorScheme of ["light", "dark"]) {
     check(!bad.length, `${colorScheme} ${kase}: fill, edge, mark and text use the table's tokens`, bad);
   }
   // A ticked box is at least 3:1 against the page: its fill in light, its border-primary edge in dark.
+  // The empty box rests on the light control edge (border-soft): visible (1.15:1 light, 1.3:1 dark),
+  // not 3:1; its error edge carries 3:1.
   const edge = await page.evaluate(() => {
     const lum = (rgb) => {
       const [r, g, b] = rgb.match(/[\d.]+/g).slice(0, 3).map((v) => {
@@ -327,9 +329,11 @@ for (const colorScheme of ["light", "dark"]) {
     const pageBg = getComputedStyle(document.querySelector("main")).backgroundColor;
     const c = getComputedStyle(document.querySelector('[data-case="md-checked"] [data-part="box"]'));
     const u = getComputedStyle(document.querySelector('[data-case="md-unchecked"] [data-part="box"]'));
-    return { fill: ratio(c.backgroundColor, pageBg), edge: ratio(c.borderTopColor, pageBg), unchecked: ratio(u.borderTopColor, pageBg) };
+    const x = getComputedStyle(document.querySelector('[data-case="md-unchecked-invalid"] [data-part="box"]'));
+    return { fill: ratio(c.backgroundColor, pageBg), edge: ratio(c.borderTopColor, pageBg), unchecked: ratio(u.borderTopColor, pageBg), error: ratio(x.borderTopColor, pageBg) };
   });
-  check(Math.max(edge.fill, edge.edge) >= 3 && edge.unchecked >= 3, `${colorScheme}: a ticked box is ${Math.max(edge.fill, edge.edge).toFixed(2)}:1 and an empty box edge ${edge.unchecked.toFixed(2)}:1 against the page`, [JSON.stringify(edge)]);
+  const softMin = colorScheme === "dark" ? 1.3 : 1.15;
+  check(Math.max(edge.fill, edge.edge) >= 3 && edge.unchecked >= softMin && edge.error >= 3, `${colorScheme}: a ticked box is ${Math.max(edge.fill, edge.edge).toFixed(2)}:1, an empty box's light edge ${edge.unchecked.toFixed(2)}:1 (visible, min ${softMin}) and its error edge ${edge.error.toFixed(2)}:1 against the page`, [JSON.stringify(edge)]);
   // Hover anywhere on the row.
   await page.locator('[data-case="md-unchecked"] [data-part="description"]').hover();
   await page.waitForTimeout(200);

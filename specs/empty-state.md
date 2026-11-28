@@ -23,7 +23,7 @@ export function NoClaims() {
 | Part | What it is |
 |---|---|
 | Icon holder | A circle, `empty-state-media` (64) at `md` and `empty-state-media-sm` (48) at `sm`, around an RSSB icon at 24. `empty` and `no-results`: the icon bulk in `icon-brand` on `bg-primary-subtle` (`search-normal` stays linear). `error`: the `status-error` octagon, linear, in `text-error` on `bg-error-subtle`. Decorative. |
-| media | An RSSB illustration in place of the holder, `md` only, from the `sm:` breakpoint up. Decorative. |
+| media | A drawing from the RSSB illustration set (`components/illustrations`, 160 by 120) in place of the holder, at both sizes and every screen width. Decorative; it comes alive while the main action, the last in `actions`, is hovered or focused. |
 | title | A heading (`h2` by default, `titleAs` sets `h3` or `h4`): `feature-bold` at `md`, `content-bold` at `sm`, `text-primary`. |
 | description | One or two sentences: `content-regular` at `md`, `caption-regular` at `sm`, `text-secondary`. Title and description stay within `measure-narrow` (400). |
 | actions | At most one Button `primary` and one Button `secondary`, 8 apart; stacked full width below the `sm:` breakpoint. |
@@ -37,10 +37,10 @@ Spacing: icon to text 16, title to description 8 (`md`) or 4 (`sm`), text to act
 3. **Description: why, and what happens next,** in one or two sentences. For `no-results`, name the search or filters and how to widen them. For `error`, what to do, and that the data is safe when it is.
 4. **Actions: at most one primary and one secondary Button,** the secondary first in the DOM. No action when the person cannot change anything. A help route is a link, `<Button asChild variant="tertiary"><a href=…>`, never a second main button. `error`: Try again (primary, `loading` while it retries) and Contact RSSB support (link). `no-results`: Clear search or Clear filters (secondary); with two or three filters on, one `outline` "Remove …" Button per filter instead.
 5. **One primary Button per view.** An empty state inside a card next to other cards takes a secondary Button.
-6. **Size and alignment by place.** `md` (default) on a page, centred. `sm` in a table body (centred, in one row whose cell spans every column, header kept) and inside a Card, side panel or menu, where `align="start"` lines it up with the CardTitle.
+6. **Always centred; size by place.** `md` (default) on a page. `sm` in a table body (in one row whose cell spans every column, header kept, no card or extra border around it) and inside a Card, side panel or menu. There is no start alignment.
 7. **Action size follows the controls around it:** Button `md` on pages and member screens; `sm` only in a dense desktop table or panel used with a pointer.
-8. **Icon names the content:** `receipt-text` for claims, `people` for employees, `document-text` for statements. Only RSSB icons; never an emoji, a stock picture or art drawn in code. The defaults (`folder-open`, `search-normal`, `status-error`) are for when nothing fits better.
-9. **Media only for a page-level first use,** at `md`, with art from the RSSB illustration set. Until the set has a drawing for the page, keep the icon and leave a gap marker (`RSSB-GAP: illustration`) in a comment.
+8. **Icon names the content:** `receipt-text` for claims, `people` for employees, `document-text` for statements. Only RSSB icons; never an emoji or a stock picture. The defaults (`folder-open`, `search-normal`, `status-error`) are for when nothing fits better. The icon shows only when no illustration fits.
+9. **Use an illustration from the RSSB illustration set as media whenever one fits.** Every empty state, at `md` or `sm`, on a page, in a card or in a table body, takes the drawing for its scenario: nothing yet, no results, an error, a wait or a success. Never a drawing made for one screen. When the set has no drawing for the scenario, keep the icon and leave a gap marker (`RSSB-GAP: illustration`) in a comment.
 10. **Keep the context.** The search field with its query, the filters, the tabs, the toolbar and the section heading stay on screen above the empty state.
 11. **Announce, never move focus.** After a search or filter, a polite `role="status"` region says the count or the title. When Try again succeeds and the empty state goes, move focus to the region's heading.
 12. **Words come from the translation files.** The component has no words of its own; set `lang` on a passage in another language. Never fix the width of text or truncate a label.
@@ -138,12 +138,13 @@ export function HistoryFailed({ retrying, onRetry }: { retrying: boolean; onRetr
 }
 ```
 
-### Inside a card, aligned to the start
+### Inside a card, centred
 
 ```tsx
 import { Button } from "@/components/ui/button";
 import { Card, CardHeader, CardTitle } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty-state";
+import { NoBankAccountIllustration } from "@/components/illustrations/no-bank-account";
 
 export function BankAccountsCard() {
   return (
@@ -153,8 +154,8 @@ export function BankAccountsCard() {
       </CardHeader>
       <EmptyState
         size="sm"
-        align="start"
         titleAs="h3"
+        media={<NoBankAccountIllustration />}
         icon="card"
         title="No bank account added"
         description="Add the account in your name where RSSB pays your pension."
@@ -212,9 +213,10 @@ export function NoPensionPayments() {
 }
 ```
 
-### An employer's first declaration, with room for art
+### An employer's first declaration, with an illustration
 
 ```tsx
+import { NoContributionsIllustration } from "@/components/illustrations/no-contributions";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 
@@ -222,7 +224,7 @@ export function FirstDeclaration() {
   return (
     <EmptyState
       icon="receipt-add"
-      /* RSSB-GAP: illustration. Pass the RSSB drawing as media when the set has one. */
+      media={<NoContributionsIllustration />}
       title="No declarations yet"
       description="Declare your employees' salaries each month so RSSB can work out their contributions."
       actions={<Button leadingIcon="add">Declare salaries</Button>}
@@ -243,7 +245,7 @@ export function NoClaims() {
 }
 ```
 
-Fix: `title` for the words and `icon` for the picture (`icon="receipt-text"`); `media` only for an RSSB illustration on a page-level first use.
+Fix: `title` for the words and `icon` for the picture (`icon="receipt-text"`); `media` only for a drawing from the RSSB illustration set.
 
 ### A hand-built empty state with an emoji
 

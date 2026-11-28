@@ -1,0 +1,157 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/side-navigation.spec.json. Only judgement lives here; props, values, defaults, tokens and sizes are read from registry/ui/side-navigation.tsx and tokens/tokens.json.",
+  "name": "SideNavigation",
+  "title": "Side navigation",
+  "status": "approved",
+  "summary": "The main navigation of a signed-in product: logo and product name, its destinations as links with 20 linear icons, optional counts, collapsible groups of sub-pages and a footer for Settings and the User chip. A floating panel from 1024, a modal drawer opened by the top bar's Menu button below. Not for tabs inside a page or steps of a process.",
+  "group": "navigation",
+  "page": "/components/side-navigation",
+  "keywords": [
+    "side navigation",
+    "sidebar",
+    "side nav",
+    "sidenav",
+    "nav bar",
+    "navbar",
+    "app navigation",
+    "main menu",
+    "navigation drawer",
+    "hamburger menu",
+    "nav rail",
+    "collapsible sidebar",
+    "NavBar",
+    "Side_Menu",
+    "left menu"
+  ],
+  "element": "nav",
+  "importPath": "@/components/ui/side-navigation",
+  "dependencies": [
+    "RSSB Drawer (docs/registry/ui/drawer.tsx, and so @radix-ui/react-dialog): the panel below 1024",
+    "RSSB Tooltip (docs/registry/ui/tooltip.tsx): labels of the collapsed panel",
+    "RSSB Button, Badge and Icon (docs/registry/ui/button.tsx, badge.tsx, icon.tsx, icon-data.ts)",
+    "RSSB User chip (docs/registry/ui/user-chip.tsx) in the footer, by the product",
+    "@/lib/cn (docs/lib/cn.ts)",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)"
+  ],
+  "variants": {},
+  "sizes": {},
+  "states": {
+    "default": {
+      "trigger": "An item at rest.",
+      "behaviour": "No fill; label text-secondary in content-accent; icon icon-default."
+    },
+    "hover": {
+      "trigger": "The pointer over an item or a group button.",
+      "behaviour": "Fill bg-subtle; label text-primary; icon icon-strong (duration-fast, ease-standard; none under reduced motion)."
+    },
+    "current": {
+      "trigger": "current on the item for the page shown now.",
+      "behaviour": "Fill bg-primary-subtle; label and icon text-link; aria-current=\"page\"."
+    },
+    "focus-visible": {
+      "trigger": "Keyboard focus on an item, a group button or the header link.",
+      "behaviour": "The focus ring in border-focus around the item (radius-md)."
+    },
+    "group-open": {
+      "trigger": "A group's button pressed, or one of its items current.",
+      "behaviour": "Its sub-pages show under it, indented to the label; the chevron turns over; aria-expanded=\"true\"."
+    },
+    "collapsed": {
+      "trigger": "collapsible and the Collapse menu button pressed (or collapsed / defaultCollapsed).",
+      "behaviour": "The panel is w-sidenav-collapsed-width (80): icons only, each with its label as a tooltip on hover and focus; a count is a dot on the icon; the User chip shows its avatar."
+    },
+    "drawer": {
+      "trigger": "Below breakpoint-lg (1024) in mode auto, or mode drawer; opened by the Menu button.",
+      "behaviour": "The RSSB Drawer, at the start edge: slides in from the left over bg-scrim, flush, bg-raised, 272 wide at most (the window minus space-48), with the Drawer's close button. Escape, the scrim, the close button or following a link closes it."
+    },
+    "app-switcher": {
+      "trigger": "apps on SideNavigationHeader (two or more products).",
+      "behaviour": "A ghost icon Button md (category) at the end of the header, under the logo when collapsed, opening a Dropdown menu: appsLabel as the group heading, then each product as a link with its 16 icon, the current one with \"Current\" at the end."
+    }
+  },
+  "slots": {
+    "children": "SideNavigationHeader (logo 40 tall, title, subtitle, href), then one or more SideNavigationSection (optional label; SideNavigationItem and SideNavigationGroup), then SideNavigationFooter (Settings and Support in a SideNavigationSection, then the UserChip with align=\"start\" and className=\"w-full\"). The header and footer stay in place; the sections scroll between them."
+  },
+  "inheritedProps": {
+    "className": {
+      "description": "Layout only: shrink-0, sticky top and the height in the app shell (lg:sticky lg:top-16 lg:h-[calc(100dvh_-_var(--rssb-space-32))]). Never colour, width, padding or radius."
+    },
+    "lang": {
+      "description": "The language of the labels when it differs from the page's."
+    }
+  },
+  "accessibility": [
+    "A <nav> landmark named \"Main\" (aria-label) with the items in <ul> lists; a section label names its list (aria-labelledby). Links, not a menu: Tab moves through them, no arrow keys.",
+    "The current item has aria-current=\"page\"; its look differs from hover by fill (bg-primary-subtle vs bg-subtle) and by the text-link label, not by colour of the fill alone.",
+    "A count is part of the link's name: the link gets aria-label \"Declarations, 2 new\" (the visible label first, then the count and countLabel) and the Badge is aria-hidden.",
+    "A group is the WAI-ARIA APG Disclosure pattern: a <button> with aria-expanded and aria-controls; Enter or Space toggles it.",
+    "Below 1024 the navigation is a modal dialog (APG Dialog (Modal)): the Menu button has aria-expanded and aria-controls; opening moves focus into the drawer and traps it; Escape, the scrim, the close button (\"Close menu\") or following a link closes it; focus returns to the Menu button. The drawer is titled \"Menu\" for screen readers.",
+    "Collapsed: labels are visually hidden, not removed, so each link keeps its name (and count); a tooltip shows the label on hover and keyboard focus. The collapse button is named \"Collapse menu\" / \"Expand menu\" with aria-expanded and aria-controls, and keeps focus after it changes.",
+    "Items are at least 40 tall (control-md-height) and fill the panel's width; long Kinyarwanda and French labels wrap, never cut.",
+    "Motion (width change, drawer slide, chevron turn) is duration-fast with ease-standard and off under reduced motion.",
+    "The app switcher is an APG menu button named by appsLabel (\"Switch product\"); its items are links (role menuitem) to each product, the current one with aria-current=\"page\" and \"Current\" read as part of its name."
+  ],
+  "related": [
+    {
+      "id": "top-bar",
+      "relation": "The header beside the navigation; it draws the Menu button that opens the drawer below 1024."
+    },
+    {
+      "id": "user-chip",
+      "relation": "The signed-in person, in SideNavigationFooter or at the end of the TopBar."
+    },
+    {
+      "id": "badge",
+      "relation": "The count after an item's label (sm, primary or error)."
+    },
+    {
+      "id": "tabs",
+      "relation": "Views inside one page: use Tabs, not navigation items."
+    },
+    {
+      "id": "breadcrumbs",
+      "relation": "Where the page sits under the section the navigation marks current."
+    },
+    {
+      "id": "tooltip",
+      "relation": "Shows each label beside the collapsed panel's icons."
+    },
+    {
+      "id": "drawer",
+      "relation": "The navigation's panel below 1024 is the RSSB Drawer, opened from the start edge. Use Drawer itself for detail or a task from the end edge."
+    }
+  ],
+  "propAliases": {
+    "items": "children: SideNavigationSection with SideNavigationItem elements",
+    "navItems": "children: SideNavigationItem elements",
+    "active": "current (on SideNavigationItem)",
+    "isActive": "current (on SideNavigationItem)",
+    "selected": "current (on SideNavigationItem)",
+    "badge": "count (on SideNavigationItem)",
+    "notificationCount": "count (on SideNavigationItem)",
+    "isCollapsed": "collapsed",
+    "folded": "collapsed",
+    "size": "collapsed (full or folded)",
+    "variant": "mode",
+    "isOpen": "open (on SideNavigationProvider)",
+    "logo": "logo (on SideNavigationHeader)",
+    "brand": "SideNavigationHeader",
+    "productName": "title (on SideNavigationHeader)",
+    "organisation": "subtitle (on SideNavigationHeader)",
+    "organization": "subtitle (on SideNavigationHeader)",
+    "search": "nothing: search belongs in the TopBar (TopBarSearchTrigger)",
+    "appSwitcher": "apps (on SideNavigationHeader)",
+    "products": "apps (on SideNavigationHeader)",
+    "workspaces": "apps (on SideNavigationHeader)"
+  },
+  "valueAliases": {
+    "mode": {
+      "responsive": "auto",
+      "sidebar": "panel",
+      "static": "panel",
+      "mobile": "drawer",
+      "rail": "panel with collapsible",
+      "bottom": "drawer (there is no bottom navigation)"
+    }
+  }
+}

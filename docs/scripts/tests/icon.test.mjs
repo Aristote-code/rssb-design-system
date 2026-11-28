@@ -1,11 +1,13 @@
-// Icon checks: the source uses preset classes; the generated data holds both styles (linear with no
-// faded part; bulk, filled in currentColor with its faded part at opacity 0.4 only). On the fixture page each size draws
+// Icon checks: the source uses preset classes; the generated data holds three styles (linear with no
+// faded part; bulk, filled in currentColor with its faded part at opacity 0.4 only; bold, every shape
+// filled in currentColor, one tone). On the fixture page each size draws
 // its box (16 / 20 / 24, the icon-* tokens) with the stroke scaled from 1.5 on the 24 grid; a named
-// icon is role="img" with its label, the rest are hidden. On the Icons page both styles draw at 16,
-// 20 and 24 in currentColor, the bulk samples in icon-brand (light and dark), the grid's style
-// switch redraws every icon and its usage snippet, and the markdown twin lists names and usage only.
-// lint:usage flags a bulk icon (or an alias such as twotone) inside a control and passes a standalone one. Then console and
-// axe on the Icons page.
+// icon is role="img" with its label, the rest are hidden. On the Icons page the three styles draw at 16,
+// 20 and 24 in currentColor, the bulk samples in icon-brand (light and dark), the bold samples solid,
+// the grid's style switch redraws every icon and its usage snippet, and the markdown twin lists names
+// and usage only. lint:usage flags a bulk icon (or an alias such as twotone) inside a control and passes
+// a standalone one; it flags a bold icon (or solid, filled) as a control's resting look and passes bold
+// that follows a state. Then console and axe on the Icons page.
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
@@ -29,6 +31,16 @@ await registryUsesPreset("icon");
   check(!/#|white|black|rgb/i.test(bulk.replace(/"[a-z0-9-]+": \[/g, "")), "bulk shapes carry no colour of their own (currentColor)");
   const fills = [...bulk.matchAll(/fill: "([^"]+)"/g)].map((m) => m[1]);
   check(fills.length > 0 && fills.every((f) => f === "currentColor"), `bulk shapes are filled in currentColor (${fills.length} filled shapes)`);
+  // Bold: one tone, every shape filled in currentColor; fallbacks draw bulk or linear.
+  const bold = block("const BOLD:");
+  const boldShapes = [...bold.matchAll(/^ {4}\["[a-z]+", \{([^\n]*)\}\],$/gm)].map((m) => m[1]);
+  const boldEntries = [...bold.matchAll(/^ {2}"([a-z0-9-]+)": \[/gm)].map((m) => m[1]);
+  const boldFallbacks = [...(/ICON_BOLD_FALLBACKS = \{([\s\S]*?)\} as const/.exec(data)?.[1] ?? "").matchAll(/"([^"]+)": "(bulk|linear)"/g)].map((m) => m[1]);
+  check(boldShapes.length > 0 && boldShapes.every((a) => /fill: "currentColor"/.test(a)), `every bold shape is fill="currentColor" (${boldShapes.length} shapes)`);
+  check(!/opacity/.test(bold), "bold icons are one tone (no opacity in BOLD)");
+  check(!/#|white|black|rgb/i.test(bold.replace(/"[a-z0-9-]+": \[/g, "")), "bold shapes carry no colour of their own (currentColor)");
+  check(boldEntries.length + boldFallbacks.length === names.length && boldFallbacks.every((n) => names.includes(n) && !boldEntries.includes(n)), `every name draws in bold: ${boldEntries.length} twins + ${boldFallbacks.length} fallbacks = ${names.length}`);
+  check(/export const ICON_NODES_BOLD: Record<IconName/.test(data), "ICON_NODES_BOLD covers every name and alias");
 }
 
 const { chromium } = await loadPlaywright();
@@ -88,10 +100,14 @@ for (const colorScheme of ["light", "dark"]) {
   });
   const lin = res.samples.filter((s) => s.variant === "linear");
   const two = res.samples.filter((s) => s.variant === "bulk");
-  check(lin.map((s) => s.size).join() === "16,20,24" && two.map((s) => s.size).join() === "16,20,24", `${colorScheme}: both styles drawn at 16, 20 and 24`);
+  const sol = res.samples.filter((s) => s.variant === "bold");
+  check([lin, two, sol].every((g) => g.map((s) => s.size).join() === "16,20,24"), `${colorScheme}: the three styles drawn at 16, 20 and 24`);
+  const solIcons = sol.flatMap((s) => s.icons);
+  check(solIcons.length > 0 && solIcons.every((i) => i.variant === "bold" && i.faded === 0 && i.full > 0), `${colorScheme}: bold samples are solid, one tone (no faded part)`);
+  check(solIcons.every((i) => i.colour !== res.brand), `${colorScheme}: bold samples are not icon-brand (they take the text colour)`);
   const all = res.samples.flatMap((s) => s.icons.map((i) => ({ ...i, size: s.size })));
-  check(all.length > 0 && all.every((i) => i.w === i.size && i.h === i.size), `${colorScheme}: every sample draws its box (${all.length} icons at 16 / 20 / 24, both styles)`);
-  check(all.every((i) => i.stroke === "currentColor" && i.strokeWidth === "1.5"), `${colorScheme}: both styles draw in currentColor with the 1.5 stroke on the 24 grid`);
+  check(all.length > 0 && all.every((i) => i.w === i.size && i.h === i.size), `${colorScheme}: every sample draws its box (${all.length} icons at 16 / 20 / 24, three styles)`);
+  check(all.every((i) => i.stroke === "currentColor" && i.strokeWidth === "1.5"), `${colorScheme}: every style draws in currentColor with the 1.5 stroke on the 24 grid`);
   check(all.every((i) => i.hidden === "true"), `${colorScheme}: samples are decorative (aria-hidden)`);
   const linIcons = lin.flatMap((s) => s.icons);
   const twoIcons = two.flatMap((s) => s.icons);
@@ -112,6 +128,7 @@ section("GRID STYLE SWITCH");
       return {
         count: cards.length,
         bulk: cards.filter((li) => li.querySelector("svg[data-icon]")?.getAttribute("data-variant") === "bulk").length,
+        bold: cards.filter((li) => li.querySelector("svg[data-icon]")?.getAttribute("data-variant") === "bold").length,
         labels: cards.map((li) => li.querySelector("button")?.getAttribute("aria-label") ?? ""),
       };
     });
@@ -119,14 +136,19 @@ section("GRID STYLE SWITCH");
   const bulkButton = page.getByRole("button", { name: "Bulk", exact: true });
   const before = await grid();
   check((await linear.getAttribute("aria-pressed")) === "true" && (await bulkButton.getAttribute("aria-pressed")) === "false", "the grid starts linear (Linear pressed)");
-  check(before.count === 149 && before.bulk === 0 && before.labels.every((l) => !l.includes("variant")), `linear: ${before.count} cards, none bulk, usage without variant`);
+  const listed = JSON.parse(readFileSync(path.join(DOCS, "scripts", "icon-list.json"), "utf8")).icons.length;
+  check(before.count === listed && before.bulk === 0 && before.bold === 0 && before.labels.every((l) => !l.includes("variant")), `linear: ${before.count} cards, none bulk, usage without variant`);
   await bulkButton.click();
   const after = await grid();
   check((await bulkButton.getAttribute("aria-pressed")) === "true", "Bulk pressed after a click");
   check(after.bulk === after.count && after.labels.every((l) => l.includes('variant="bulk"')), `bulk: all ${after.bulk} cards redraw bulk and copy <Icon … variant="bulk" />`);
+  const boldButton = page.getByRole("button", { name: "Bold", exact: true });
+  await boldButton.click();
+  const solid = await grid();
+  check((await boldButton.getAttribute("aria-pressed")) === "true" && solid.bold === solid.count && solid.labels.every((l) => l.includes('variant="bold"')), `bold: all ${solid.bold} cards redraw bold and copy <Icon … variant="bold" />`);
   await linear.click();
   const back = await grid();
-  check(back.bulk === 0, "Linear switches every card back");
+  check(back.bulk === 0 && back.bold === 0, "Linear switches every card back");
   await ctx.close();
 }
 
@@ -137,7 +159,8 @@ section("MARKDOWN TWIN");
   check(res.ok && md.startsWith("# Icons"), `/foundations/icons.md answers (${res.status})`);
   check(!/<svg|<path|\bd="M|viewBox/.test(md), "the markdown twin carries no SVG drawing (names and usage only)");
   check(md.includes('variant="bulk"') && md.includes("text-icon-brand") && !/twotone/.test(md), "the markdown twin shows the bulk usage and its colour class, and no twotone");
-  check(/Linear and bulk/.test(md) && /`empty-wallet`/.test(md), "the markdown twin has the styles section and the icon names");
+  check(md.includes('variant="bold"'), "the markdown twin shows the bold usage");
+  check(/Linear, bulk and bold/.test(md) && /`empty-wallet`/.test(md), "the markdown twin has the styles section and the icon names");
 }
 
 section("LINT");
@@ -150,10 +173,20 @@ section("LINT");
   check(rules('<DropdownMenuItem><Icon name="eye" variant="bulk" /> View claim</DropdownMenuItem>').join() === "icon-bulk-in-control", "bulk Icon in a menu item: icon-bulk-in-control");
   check(rules('<Icon name="empty-wallet" variant="bulk" size={24} className="text-icon-brand" />').length === 0, "standalone bulk Icon in icon-brand: no finding");
   check(rules('<Button iconOnly variant="ghost" aria-label="Edit claim"><Icon name="edit" /></Button>').length === 0, "linear Icon in an icon-only Button: no finding");
-  for (const alias of ["twotone", "two-tone", "duotone", "filled"]) {
+  for (const alias of ["twotone", "two-tone", "duotone"]) {
     const f = lintText(`${head}export function X() {\n  return <Icon name="empty-wallet" variant="${alias}" size={24} />;\n}\n`, "alias.tsx");
     check(f.length === 1 && f[0].rule === "unknown-value" && f[0].hint.includes('variant="bulk"'), `variant="${alias}": unknown-value, hint names bulk`);
   }
+  for (const alias of ["solid", "filled", "fill"]) {
+    const f = lintText(`${head}export function X() {\n  return <Icon name="user" variant="${alias}" size={24} />;\n}\n`, "alias.tsx");
+    check(f.length === 1 && f[0].rule === "unknown-value" && f[0].hint.includes('variant="bold"'), `variant="${alias}": unknown-value, hint names bold`);
+  }
+  check(rules('<Button iconOnly variant="ghost" aria-label="Save claim"><Icon name="save-2" variant="bold" /></Button>').join() === "icon-bold-in-control", "bold Icon as a Button's resting look: icon-bold-in-control");
+  check(rules('<DropdownMenuItem><Icon name="eye" variant="bold" /> View claim</DropdownMenuItem>').join() === "icon-bold-in-control", "bold Icon in a menu item: icon-bold-in-control");
+  check(rules('<Button iconOnly variant="ghost" aria-label="Save claim" aria-pressed={saved}><Icon name="save-2" variant="bold" /></Button>').length === 0, "bold Icon in a Button that states aria-pressed: no finding");
+  check(rules('<Button iconOnly variant="ghost" aria-label="Save claim"><Icon name="save-2" variant={saved ? "bold" : "linear"} /></Button>').length === 0, "bold that follows a state (variant={saved ? ...}): no finding");
+  check(rules('<Button iconOnly variant="ghost" aria-label="Favourite">{on ? <Icon name="star" variant="bold" /> : <Icon name="star" />}</Button>').length === 0, "bold Icon in a state branch: no finding");
+  check(rules('<Icon name="user" variant="bold" size={24} />').length === 0, "standalone bold Icon (a solid mark): no finding");
   check(rules('<Button><Icon name="add" variant="twotone" /> Add</Button>').sort().join() === "icon-bulk-in-control,unknown-value", 'variant="twotone" in a Button: the alias counts as bulk (icon-bulk-in-control)');
 }
 

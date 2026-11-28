@@ -1,0 +1,145 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/accordion.spec.json. Only judgement lives here; props, values, defaults, tokens and sizes are read from registry/ui/accordion.tsx and tokens/tokens.json. The spec's top-level props describe Accordion (the stack, which holds the open sections and the variant); AccordionItem, AccordionTrigger and AccordionContent are generated into the spec's \"parts\" from their props types, and lint:usage checks them all. The colour tokens per variant and state are the `colours` table in the source (checked by npm run check:contrast).",
+  "name": "Accordion",
+  "title": "Accordion",
+  "status": "approved",
+  "summary": "A stack of headed sections that people open to read, such as answers to common questions or the details of a benefit. Every title stays visible; a section's body shows while it is open.",
+  "group": "display",
+  "page": "/components/accordion",
+  "keywords": [
+    "accordion",
+    "collapse",
+    "collapsible",
+    "expandable",
+    "expander",
+    "disclosure",
+    "faq",
+    "questions",
+    "show more",
+    "details"
+  ],
+  "element": "div",
+  "importPath": "@/components/ui/accordion",
+  "dependencies": [
+    "@/lib/cn (docs/lib/cn.ts)",
+    "button.tsx and icon.tsx beside it (docs/registry/ui/button.tsx, icon.tsx with icon-data.ts)",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)"
+  ],
+  "replacesElements": [
+    "details",
+    "summary"
+  ],
+  "variants": {
+    "separated": {
+      "intent": "Sections that stand on the page: each a bordered radius-lg box on bg-surface, 8 apart; the title row of an open section is tinted bg-primary-subtle.",
+      "use": "Questions on a benefit page, the parts of a claim to review, one section per contribution year.",
+      "avoid": "Inside a Card, a Dialog or a sheet: a box in a box. Use flush there."
+    },
+    "flush": {
+      "intent": "Sections divided by border-default lines, with no box, no radius and no tint, so they sit inside a container.",
+      "use": "Inside a Card, a Dialog or a bottom sheet: the questions in a help panel, the details of one payment.",
+      "avoid": "Straight on the page, where the sections need their own edges: use separated."
+    }
+  },
+  "sizes": {},
+  "states": {
+    "default": {
+      "trigger": "A closed section, at rest.",
+      "behaviour": "The title in content-accent text-primary, the chevron-down in icon-strong at the end of the row, level with the first line. Separated: the row on bg-surface inside a border-default box."
+    },
+    "hover": {
+      "trigger": "Pointer over a title row.",
+      "behaviour": "Separated: a closed row fills bg-subtle. Flush: the title is underlined. None while disabled."
+    },
+    "open": {
+      "trigger": "The section's value is in the Accordion's value (opened by click, Enter or Space, Show all sections, find in page, or value / defaultValue).",
+      "behaviour": "The chevron turns over (180 degrees, duration-fast, none under reduced motion) and the body shows under the title in content-regular text-secondary. Separated: the title row is tinted bg-primary-subtle (the title stays text-primary). aria-expanded=\"true\"."
+    },
+    "focus-visible": {
+      "trigger": "Keyboard focus on a title (Tab, or Down and Up Arrow between titles).",
+      "behaviour": "The focus-ring-width outline in border-focus, focus-ring-offset outside the title row. Never remove it."
+    },
+    "disabled": {
+      "trigger": "disabled on an AccordionItem.",
+      "behaviour": "Title text-disabled, chevron and icon icon-disabled, not-allowed pointer, no hover; the button ignores presses. Rare: prefer leaving the section out."
+    }
+  },
+  "slots": {
+    "children": "AccordionItem elements, each an AccordionTrigger (the title) then an AccordionContent (the body)."
+  },
+  "inheritedProps": {
+    "id": {
+      "description": "Id of the root. Generated when left out; the ids of the titles and bodies are derived from it."
+    },
+    "className": {
+      "description": "Layout only (margin, width, grid placement). Never colour, padding or radius."
+    },
+    "ref": {
+      "type": "Ref<HTMLDivElement>",
+      "description": "Forwarded to the root <div>."
+    }
+  },
+  "accessibility": [
+    "WAI-ARIA APG Accordion: each title is a <button> inside a heading (h3 by default; set headingLevel by the page outline), with aria-expanded and aria-controls naming its body; each body is role=\"region\" labelled by its title.",
+    "Keyboard: Enter and Space open and close the focused section; Tab moves through the titles and into open bodies; Down and Up Arrow move between titles, wrapping; Home and End go to the first and last.",
+    "A closed body is hidden: out of the tab order and the accessibility tree. Where the browser supports it, it is hidden=\"until-found\", so find in page still finds its words and opens the section.",
+    "The chevron is decorative; the state is read from aria-expanded. The leading icon is decorative too.",
+    "Show all sections (four or more sections, type=\"multiple\") is a ghost Button with aria-expanded: true once every section is open, when it reads Hide all sections.",
+    "Never put the only copy of something people must read to finish a task (eligibility, a deadline, a fee) in a closed section.",
+    "Titles come from the translation files and wrap; the chevron stays level with the first line. Set lang on a section in another language.",
+    "The title row is at least 56 tall (16 above and below a 24 line): an easy target on touch screens."
+  ],
+  "related": [
+    {
+      "id": "tabs",
+      "relation": "Views people switch between, one at a time: Tabs. Sections people may read together, or many sections on a phone: an Accordion."
+    },
+    {
+      "id": "card",
+      "relation": "Put a flush Accordion inside a Card; a separated one stands on the page."
+    },
+    {
+      "id": "button",
+      "relation": "Show all sections is a ghost Button sm. A link to the action inside a body, not a Button per section."
+    }
+  ],
+  "propAliases": {
+    "multiple": "type=\"multiple\" (the default)",
+    "allowMultiple": "type=\"multiple\"",
+    "allowMultipleExpanded": "type=\"multiple\"",
+    "single": "type=\"single\"",
+    "allowZeroExpanded": "collapsible",
+    "expanded": "value",
+    "open": "value",
+    "openItems": "value",
+    "defaultExpanded": "defaultValue",
+    "defaultOpen": "defaultValue",
+    "onChange": "onValueChange (receives the open values as an array)",
+    "onToggle": "onValueChange",
+    "onExpandedChange": "onValueChange",
+    "bordered": "variant=\"separated\"",
+    "showAll": "toggleAll",
+    "expandAll": "toggleAll",
+    "items": "nothing: write one AccordionItem per section",
+    "title": "the AccordionTrigger's children",
+    "header": "AccordionTrigger",
+    "panel": "AccordionContent",
+    "size": "nothing: the accordion has one size"
+  },
+  "valueAliases": {
+    "variant": {
+      "default": "separated",
+      "bordered": "separated",
+      "boxed": "separated",
+      "contained": "separated",
+      "ghost": "flush",
+      "plain": "flush",
+      "divided": "flush",
+      "borderless": "flush"
+    },
+    "type": {
+      "many": "multiple",
+      "one": "single"
+    }
+  }
+}

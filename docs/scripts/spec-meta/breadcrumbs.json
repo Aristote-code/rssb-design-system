@@ -1,0 +1,113 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/breadcrumbs.spec.json. Only judgement lives here; props, values, defaults, tokens and sizes are read from registry/ui/breadcrumbs.tsx and tokens/tokens.json. Set status to \"approved\" when the component is reviewed.",
+  "name": "Breadcrumbs",
+  "title": "Breadcrumbs",
+  "status": "approved",
+  "summary": "The trail of links from a section down to the current page, directly above the page title, so a person sees where they are and can go back up a level.",
+  "group": "navigation",
+  "page": "/components/breadcrumbs",
+  "keywords": [
+    "breadcrumb",
+    "breadcrumbs",
+    "trail",
+    "path",
+    "crumbs",
+    "hierarchy",
+    "back link",
+    "location",
+    "you are here"
+  ],
+  "element": "nav",
+  "importPath": "@/components/ui/breadcrumbs",
+  "dependencies": [
+    "@/lib/cn (docs/lib/cn.ts)",
+    "@radix-ui/react-slot (asChild)",
+    "the RSSB Icon (icon.tsx + icon-data.ts), Button, Dropdown menu (@radix-ui/react-dropdown-menu) and Link",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)"
+  ],
+  "states": {
+    "default": {
+      "trigger": "At rest.",
+      "behaviour": "Ancestor links text-secondary, no visible underline; current page text-primary as plain text; chevrons text-icon-default. caption-medium (14/20) throughout."
+    },
+    "hover": {
+      "trigger": "Pointer over an ancestor link.",
+      "behaviour": "The link turns text-primary and shows its underline. The current page has no hover."
+    },
+    "focus-visible": {
+      "trigger": "Keyboard focus on an ancestor link or the more Button.",
+      "behaviour": "The RSSB focus ring (border-focus, 2px, offset 2) around the link, radius-sm."
+    },
+    "collapsed": {
+      "trigger": "More items than maxItems (4).",
+      "behaviour": "First item, the more Button (ghost sm, icon more), the parent and the current page. The Button opens a Dropdown menu listing the hidden levels as links, in order."
+    },
+    "compact": {
+      "trigger": "layout=\"auto\" below 640, or layout=\"compact\".",
+      "behaviour": "One back link to the parent: arrow-left at 16 and the parent's title (the RSSB Link, standalone sm). Never the word Back."
+    }
+  },
+  "slots": {
+    "children": "BreadcrumbItem elements in order, from the section (Claims) to the current page. Each label is the exact title of that page, sentence case; a record is named by its reference (CLM-2026-0142), not Details."
+  },
+  "inheritedProps": {
+    "className": {
+      "description": "Layout only (margin, width). Never colour, type or gap."
+    },
+    "id": {
+      "description": "Id of the nav landmark."
+    },
+    "ref": {
+      "type": "Ref<HTMLElement>",
+      "description": "Forwarded to the <nav>."
+    }
+  },
+  "accessibility": [
+    "A <nav> landmark named \"Breadcrumb\" (label prop, from the translation files) holding an ordered list (<ol>): screen readers announce the landmark and the number of levels.",
+    "Every ancestor is a real link (<a href>). The current page is the last item, plain text with aria-current=\"page\", never a link to itself.",
+    "The chevrons are aria-hidden icons, so screen readers do not read \"chevron\" between levels.",
+    "Keyboard: Tab moves through the ancestor links and the more Button; Enter follows a link. The more Button is an APG menu button (aria-haspopup, aria-expanded): Enter, Space or ArrowDown open the menu of hidden levels, the arrows move, Enter follows, Escape closes and returns focus.",
+    "The more Button is named by the number it hides (\"Show 2 more levels\", moreLabel with {count}, from the translation files).",
+    "Ancestor links are text-secondary (at least 4.5:1 in both themes) and show an underline on hover; their target is 28 tall (a transparent area 4 above and below the 20 line).",
+    "Below 640 the trail becomes one back link to the parent with its title, never \"Back\": the link says where it goes.",
+    "Labels wrap, never truncate, on wider screens; the trail wraps to a second line with space-4 between lines."
+  ],
+  "related": [
+    {
+      "id": "link",
+      "relation": "The compact layout is a standalone Link with arrow=\"back\". A link inside a sentence is a Link, not a breadcrumb."
+    },
+    {
+      "id": "dropdown-menu",
+      "relation": "The more Button opens a Dropdown menu of the hidden levels."
+    },
+    {
+      "id": "button",
+      "relation": "The more Button is a ghost sm iconOnly Button."
+    }
+  ],
+  "propAliases": {
+    "items": "children (BreadcrumbItem elements)",
+    "separator": "nothing: the separator is always chevron-right",
+    "max": "maxItems",
+    "itemsBeforeCollapse": "maxItems",
+    "collapse": "maxItems",
+    "ariaLabel": "label",
+    "responsive": "layout",
+    "variant": "nothing: one look",
+    "size": "nothing: one size (caption-medium)",
+    "showHome": "nothing: write a Home item on public pages only",
+    "homeIcon": "nothing: no icons in the trail",
+    "active": "current (on BreadcrumbItem)",
+    "isCurrentPage": "current (on BreadcrumbItem)"
+  },
+  "valueAliases": {
+    "layout": {
+      "mobile": "compact",
+      "back": "compact",
+      "desktop": "full",
+      "responsive": "auto",
+      "default": "auto"
+    }
+  }
+}

@@ -214,6 +214,44 @@ export function CardCases() {
           </div>
         </FieldTextProvider>
       </div>
+      <div data-case="radio-icon">
+        <RadioGroup legend="Where should we pay your pension?" name="fx-radio-icon" defaultValue="bk" required>
+          <CardSelectable icon="bank" price="Current account">
+            <Radio value="bk" label="Bank of Kigali, account ending 4521" description="Used for your last 12 payments" />
+          </CardSelectable>
+          <CardSelectable icon="wallet-money">
+            <Radio
+              value="momo"
+              label="MTN Mobile Money"
+              description="Paid the same day"
+              reveal={<Input label="Mobile money number" name="fx-icon-momo" type="tel" required />}
+            />
+          </CardSelectable>
+          <CardSelectable icon="card">
+            <Radio value="card" label="Bank card" description="Not available for pensions" disabled />
+          </CardSelectable>
+        </RadioGroup>
+      </div>
+      <div data-case="radio-icon-sm">
+        <RadioGroup legend="Plan (sm)" name="fx-radio-icon-sm" size="sm" required>
+          <CardSelectable icon="wallet" price="RWF 1,000 a month">
+            <Radio value="starter" label="Starter" description="Long-term savings" />
+          </CardSelectable>
+        </RadioGroup>
+      </div>
+      <div data-case="checkbox-price">
+        <CheckboxGroup legend="Which schemes does this employee join?" name="fx-checkbox-price" defaultValue={["pension"]} required>
+          <CardSelectable price="6% of gross salary">
+            <Checkbox value="pension" label="Pension" description="3% from the employee and 3% from you" />
+          </CardSelectable>
+          <CardSelectable price="2% of gross salary">
+            <Checkbox value="occupational" label="Occupational hazards" />
+          </CardSelectable>
+          <CardSelectable icon="health" price="15% of basic salary">
+            <Checkbox value="medical" label="Medical scheme" disabled />
+          </CardSelectable>
+        </CheckboxGroup>
+      </div>
     </main>
   );
 }

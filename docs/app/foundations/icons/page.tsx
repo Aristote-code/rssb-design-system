@@ -8,7 +8,7 @@ import { SourceBlock } from "@/components/docs/SourceBlock";
 import { Code, P } from "@/components/docs/Typography";
 import { cssVar, rssb } from "@/lib/rssb";
 import { tokenExcerpt, tokenValue } from "@/lib/tokens";
-import { Icon, ICON_BULK_FALLBACKS, ICON_NAMES, type IconName } from "@/registry/ui/icon";
+import { Icon, ICON_BOLD_FALLBACKS, ICON_BULK_FALLBACKS, ICON_NAMES, type IconName, type IconVariant } from "@/registry/ui/icon";
 
 export const metadata: Metadata = { title: "Icons" };
 
@@ -29,20 +29,29 @@ const SIZE_USE: Record<string, string> = {
 };
 const STROKE: Record<string, string> = { "icon-16": "1px", "icon-20": "1.25px", "icon-24": "1.5px" };
 
-/* The two styles side by side: the same drawings at every size, linear in a control's grey, bulk in the brand indigo. */
+/* The three styles side by side: the same drawings at every size, linear in a control's grey, bulk in the brand indigo, bold in the text colour of a selected state. */
 const STYLE_SAMPLE: IconName[] = ["empty-wallet", "health", "people", "document-text", "calendar-tick", "security-safe"];
-const STYLES: { variant: "linear" | "bulk"; label: string; colour: string; use: string }[] = [
+const STYLES: { variant: IconVariant; label: string; colour: string; use: string; never: string }[] = [
   {
     variant: "linear",
     label: "Linear",
     colour: "text-icon-strong",
-    use: "The default. Every icon inside a control (Button, Input, Select, menu items, field actions) and beside text in rows, chips and messages: one crisp stroke at 16 and 20.",
+    use: "The default. Every icon in a control (Button, Input, Select, menu items, field actions) and in text: rows, chips and messages. One crisp stroke at 16 and 20.",
+    never: "",
   },
   {
     variant: "bulk",
     label: "Bulk (two-tone)",
     colour: "text-icon-brand",
-    use: "A standalone icon: feature and benefit icons, category and service lists, cards, empty states, onboarding. Usually 24, in icon-brand, on a page, surface, subtle or primary-subtle background.",
+    use: "Decoration where the icon stands alone: feature and benefit icons, category and service lists, cards, empty states, onboarding. Usually 24, in icon-brand.",
+    never: "Inside a control (icon-bulk-in-control).",
+  },
+  {
+    variant: "bold",
+    label: "Bold (solid)",
+    colour: "text-primary",
+    use: "A selected or active state, where linear is the resting state: the active bottom-nav tab, a filled star. And solid marks: the Avatar's fallback person, the icon in a Modal or Drawer icon shell.",
+    never: "As a control's resting look (icon-bold-in-control).",
   },
 ];
 
@@ -70,7 +79,12 @@ const colourCode = `{/* Takes the colour of its text: */}
 <Icon name="chevron-down" className="text-icon-default" />
 
 {/* A standalone bulk icon in the brand indigo: */}
-<Icon name="empty-wallet" variant="bulk" size={24} className="text-icon-brand" />`;
+<Icon name="empty-wallet" variant="bulk" size={24} className="text-icon-brand" />
+
+{/* A bold icon takes the colour of its selected state: */}
+<Link href="/claims" aria-current="page" className="text-primary">
+  <Icon name="receipt-text" variant="bold" /> Claims
+</Link>`;
 
 const styleCode = `import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -89,6 +103,35 @@ export function PensionCard() {
         Download statement
       </Button>
     </div>
+  );
+}`;
+
+const boldCode = `import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import { Icon, type IconName } from "@/components/ui/icon";
+
+const tabs: { icon: IconName; label: string; href: string }[] = [
+  { icon: "home-3", label: "Home", href: "/" },
+  { icon: "receipt-text", label: "Claims", href: "/claims" },
+];
+
+export function TabBar({ current, saved, onSave }: { current: string; saved: boolean; onSave: () => void }) {
+  return (
+    <nav aria-label="Main" className="flex items-center justify-around bg-surface py-8">
+      {tabs.map((t) => {
+        const active = t.href === current;
+        return (
+          <Link key={t.href} href={t.href} aria-current={active ? "page" : undefined} className={active ? "text-primary" : "text-secondary"}>
+            {/* Bold follows the state; the link states it with aria-current */}
+            <Icon name={t.icon} variant={active ? "bold" : "linear"} size={24} />
+            {t.label}
+          </Link>
+        );
+      })}
+      <Button iconOnly variant="ghost" aria-label="Save claim" aria-pressed={saved} onClick={onSave}>
+        <Icon name="save-2" variant={saved ? "bold" : "linear"} />
+      </Button>
+    </nav>
   );
 }`;
 
@@ -112,7 +155,7 @@ export default function IconsPage() {
     <FoundationPage
       href="/foundations/icons"
       title="Icons"
-      lead={`${ICON_NAMES.length} line icons drawn on a 24 grid with a 1.5 stroke, in two styles: linear inside controls and bulk (two-tone) for icons that stand alone. One Icon component draws them by name, in the colour of the text around them.`}
+      lead={`${ICON_NAMES.length} icons drawn on a 24 grid with a 1.5 stroke, in three styles: linear in controls and text, bulk (two-tone) for icons that stand alone, and bold (solid) for a selected or active state. One Icon component draws them by name, in the colour of the text around them.`}
       families={[
         {
           id: "set",
@@ -123,7 +166,7 @@ export default function IconsPage() {
               <a href="https://iconsax.io" className="prose-a">
                 Iconsax
               </a>{" "}
-              in the linear style and its bulk (two-tone) twin (the vuesax set), compiled into the RSSB <Code>Icon</Code> component. Every icon has a name from a typed list, so an
+              in the linear style and its bulk (two-tone) and bold (solid) twins (the vuesax set), compiled into the RSSB <Code>Icon</Code> component. Every icon has a name from a typed list, so an
               unknown name fails the type check and <Code>npm run lint:usage</Code>. Use only these icons: no other icon
               library, no hand-drawn SVG and no text glyphs (✕, →) as icons.
             </>
@@ -133,7 +176,7 @@ export default function IconsPage() {
               <P>
                 Install: copy <Code>docs/registry/ui/icon.tsx</Code> and the generated{" "}
                 <Code>docs/registry/ui/icon-data.ts</Code> into <Code>components/ui/</Code> unchanged. The data file holds
-                both styles, and the <Code>icon-brand</Code> colour comes with <Code>tokens.css</Code> and the preset. Both
+                all three styles, and the <Code>icon-brand</Code> colour comes with <Code>tokens.css</Code> and the preset. Both
                 files are part of the product UI; the icons are not a separate download.
               </P>
               <SourceBlock path="/components/payment-received.tsx" code={installCode} />
@@ -184,15 +227,17 @@ export default function IconsPage() {
         },
         {
           id: "styles",
-          title: "Linear and bulk",
+          title: "Linear, bulk and bold",
           description: (
             <>
-              Every icon comes in two styles of the same drawing, set with <Code>variant</Code>. Linear, the default, is
-              one tone of strokes: use it inside controls, where small sizes need one crisp stroke. Bulk (
-              <Code>variant=&quot;bulk&quot;</Code>) is two-tone: the drawing filled, its back shape at 0.4 of the colour and
-              the mark on it at full strength. Use it for an icon that stands on its own and illustrates, in{" "}
-              <Code>icon-brand</Code>, the RSSB indigo. Never put a bulk icon in a Button, Input, Select, menu or field
-              action; <Code>npm run lint:usage</Code> flags it.
+              Every icon comes in three styles of the same drawing, set with <Code>variant</Code>, each with one job.
+              Linear, the default, is one tone of strokes: use it in controls and text, where small sizes need one crisp
+              stroke. Bulk (<Code>variant=&quot;bulk&quot;</Code>) is two-tone, the drawing filled with its back shape at
+              0.4 of the colour: decoration for an icon that stands on its own, in <Code>icon-brand</Code>. Bold (
+              <Code>variant=&quot;bold&quot;</Code>) is the drawing solid in one tone: it marks a selected or active state,
+              where linear is the resting state, and draws solid marks such as the Avatar&apos;s fallback person and the icon
+              in a Modal or Drawer icon shell. <Code>npm run lint:usage</Code> flags bulk in a control, and bold in a control
+              that is not in a selected or active state.
             </>
           ),
           content: (
@@ -200,11 +245,12 @@ export default function IconsPage() {
               <DocTable
                 caption="Icon styles at each size"
                 columns={[
-                  { label: "Style", width: "14%" },
-                  { label: "16", width: "17%" },
-                  { label: "20", width: "19%" },
-                  { label: "24", width: "22%" },
-                  { label: "Use", width: "28%" },
+                  { label: "Style", width: "12%" },
+                  { label: "16", width: "14%" },
+                  { label: "20", width: "16%" },
+                  { label: "24", width: "18%" },
+                  { label: "Use", width: "26%" },
+                  { label: "Never", width: "14%" },
                 ]}
                 rows={STYLES.map((st) => ({
                   key: st.variant,
@@ -218,6 +264,7 @@ export default function IconsPage() {
                       </span>
                     )),
                     <CellText key="u">{st.use}</CellText>,
+                    <CellText key="n">{st.never || "\u2014"}</CellText>,
                   ],
                 }))}
               />
@@ -229,9 +276,22 @@ export default function IconsPage() {
                     <Code>{n}</Code>
                   </span>
                 ))}
+                . In bold,{" "}
+                {Object.entries(ICON_BOLD_FALLBACKS).map(([n, draws], i) => (
+                  <span key={n}>
+                    {i ? ", " : ""}
+                    <Code>{n}</Code> draws {draws}
+                  </span>
+                ))}
                 . Use them as they are; never fake a fill.
               </P>
               <SourceBlock path="/components/pension-card.tsx" code={styleCode} />
+              <P>
+                Bold in a control follows its state: <Code>variant=&#123;active ? &quot;bold&quot; : &quot;linear&quot;&#125;</Code>,
+                with the state also on the control (aria-current, aria-selected or aria-pressed), so the solid shape is never
+                the only sign.
+              </P>
+              <SourceBlock path="/components/tab-bar.tsx" code={boldCode} />
             </>
           ),
         },
@@ -244,7 +304,7 @@ export default function IconsPage() {
               always right (a <Code>status-error</Code> icon in an error message is <Code>text-error</Code>). To set an icon apart
               from its text, put an icon token on it: <Code>icon-default</Code> for icons that support text (chevrons,
               field icons), <Code>icon-strong</Code> for an icon that is the action and <Code>icon-brand</Code> for a
-              standalone bulk icon. Never a literal colour or a primitive.
+              standalone bulk icon. A bold icon takes the colour of its selected or active state. Never a literal colour or a primitive.
             </>
           ),
           content: <SourceBlock path="/components/colour.tsx" code={colourCode} />,
@@ -318,7 +378,7 @@ export default function IconsPage() {
                 Use only icons from this set. When the one you need is missing, use the closest icon whose meaning is right, or
                 none, and report the gap (AGENTS.md). The design system team adds icons to <Code>docs/scripts/icon-list.json</Code>{" "}
                 and compiles them with <Code>npm run icons</Code>, only from the Iconsax free linear style and its bulk
-                twin, so the set keeps one drawing per name and one licence.
+                and bold twins, so the set keeps one drawing per name and one licence.
               </li>
               <li>
                 The icons ship inside the RSSB <Code>Icon</Code> component and are never handed out as SVG files: the licence
@@ -341,7 +401,7 @@ export default function IconsPage() {
           title: "All icons",
           description: (
             <>
-              Search by name, use or design set name, and switch the style to see every icon linear or bulk. Copy usage
+              Search by name, use or design set name, and switch the style to see every icon linear, bulk or bold. Copy usage
               copies the JSX for the icon in that style; there is no SVG to copy or download.
             </>
           ),

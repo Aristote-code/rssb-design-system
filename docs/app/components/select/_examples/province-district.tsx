@@ -19,8 +19,8 @@ export function ProvinceAndDistrict() {
           name="province"
           autoComplete="address-level1"
           value={province}
-          onChange={(event) => {
-            setProvince(event.target.value as Province);
+          onValueChange={(next) => {
+            setProvince(next as Province);
             // A new province empties the district: the old one is not in the new list.
             setDistrict("");
           }}
@@ -38,7 +38,7 @@ export function ProvinceAndDistrict() {
           name="district"
           autoComplete="address-level2"
           value={district}
-          onChange={(event) => setDistrict(event.target.value)}
+          onValueChange={setDistrict}
         >
           {districts.map((d) => (
             <SelectItem key={d} value={d}>

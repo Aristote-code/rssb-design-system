@@ -1,0 +1,90 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/hover-card.spec.json. Only judgement lives here; props, values, defaults, tokens and sizes are read from registry/ui/hover-card.tsx and tokens/tokens.json.",
+  "name": "HoverCard",
+  "title": "Hover card",
+  "status": "approved",
+  "summary": "A short preview of the person or organisation behind a link (a member's name in a claims table, an employer, a health facility) that opens while the pointer rests on the link or keyboard focus is on it; everything in it is also on the linked page.",
+  "group": "overlay",
+  "page": "/components/hover-card",
+  "keywords": [
+    "hover card",
+    "hovercard",
+    "preview card",
+    "profile card",
+    "person card",
+    "user card",
+    "peek",
+    "link preview",
+    "rich tooltip"
+  ],
+  "element": "div",
+  "importPath": "@/components/ui/hover-card",
+  "dependencies": [
+    "@radix-ui/react-popover (1.3.1)",
+    "the RSSB Avatar and FeaturedIcon (docs/registry/ui/avatar.tsx, featured-icon.tsx) and Icon (icon.tsx + icon-data.ts)",
+    "@/lib/cn (docs/lib/cn.ts)",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)"
+  ],
+  "variants": {},
+  "sizes": {},
+  "states": {
+    "default": {
+      "trigger": "At rest.",
+      "behaviour": "Only the link shows. It keeps its own role and name: no aria-expanded, no aria-haspopup."
+    },
+    "open": {
+      "trigger": "The pointer rests on the link for openDelay (500 ms), or keyboard focus lands on it and stays that long.",
+      "behaviour": "bg-raised card, border-default edge, shadow-float, radius-lg, space-16 padding, 320 wide (or the room on screen), 8 from the link on the preferred side (it flips and shifts to stay on screen). Focus does not move."
+    },
+    "hovered-card": {
+      "trigger": "The pointer moves from the link onto the card.",
+      "behaviour": "It stays open while the pointer is over it (WCAG 1.4.13, hoverable)."
+    },
+    "dismissed": {
+      "trigger": "The pointer and focus leave the link and the card for closeDelay (300 ms), Escape, or the link is pressed.",
+      "behaviour": "Closes. Focus stays where it was; a pressed link goes on to its page."
+    }
+  },
+  "slots": {
+    "children": "HoverCardTrigger (one RSSB Link to the record), then HoverCardContent with HoverCardHeader (avatar, organisation or icon; title; description; badge) and optional HoverCardDetails of HoverCardDetail rows (label, value)."
+  },
+  "inheritedProps": {},
+  "accessibility": [
+    "A preview for sighted pointer and keyboard users: everything in it is also on the page the link opens, so touch screens (no hover) and screen readers (the card is not announced) lose nothing.",
+    "The trigger stays a plain link with its own name; pressing it goes to the record. The card is not a dialog and holds nothing focusable: Tab moves from the link to the next control.",
+    "Keyboard focus on the link opens it after the same delay as the pointer; focus never moves into it. Escape closes it (WCAG 1.4.13, dismissible).",
+    "It stays open while the pointer is over the link or the card and while focus is on the link (WCAG 1.4.13, hoverable and persistent).",
+    "Set lang on HoverCardContent when its words are in another language than the page."
+  ],
+  "related": [
+    {
+      "id": "tooltip",
+      "relation": "A short text label for an icon Button is a Tooltip."
+    },
+    {
+      "id": "popover",
+      "relation": "A panel with something to press or fill in, opened by a Button, is a Popover."
+    },
+    {
+      "id": "drawer",
+      "relation": "The full record beside a list, with actions, is a Drawer."
+    },
+    {
+      "id": "link",
+      "relation": "The trigger is an RSSB Link to the record."
+    },
+    {
+      "id": "avatar",
+      "relation": "The header shows the person's or organisation's Avatar."
+    }
+  ],
+  "propAliases": {
+    "delay": "openDelay",
+    "delayDuration": "openDelay",
+    "placement": "side (on HoverCardContent)",
+    "position": "side (on HoverCardContent)",
+    "isOpen": "open",
+    "onClose": "onOpenChange"
+  },
+  "valueAliases": {}
+}

@@ -1,0 +1,83 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/bottom-navigation.spec.json. Only judgement lives here; props, values, defaults, tokens and sizes are read from registry/ui/bottom-navigation.tsx and tokens/tokens.json. Set status to \"approved\" when the component is reviewed.",
+  "name": "BottomNavigation",
+  "title": "Bottom navigation",
+  "status": "approved",
+  "summary": "The main navigation of the member and pensioner apps on a phone: three to five destinations in a bar at the foot of the screen, each an icon over a short label, the current one marked by the bold icon.",
+  "group": "navigation",
+  "page": "/components/bottom-navigation",
+  "keywords": ["bottom navigation", "bottom nav", "tab bar", "bottom tabs", "navigation bar", "mobile navigation", "app navigation", "bottom bar", "nav bar", "footer navigation"],
+  "element": "nav",
+  "importPath": "@/components/ui/bottom-navigation",
+  "dependencies": [
+    "@/lib/cn (docs/lib/cn.ts)",
+    "the RSSB Icon (icon.tsx + icon-data.ts)",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)"
+  ],
+  "variants": {},
+  "sizes": {},
+  "states": {
+    "default": {
+      "trigger": "At rest.",
+      "behaviour": "bg-surface bar with a border-default line on top. Each item: a 24 linear icon in icon-default over a label-sm (12/16) label in text-secondary, 56 tall at least."
+    },
+    "hover": {
+      "trigger": "Pointer over an item that is not current.",
+      "behaviour": "The label turns text-primary."
+    },
+    "focus-visible": {
+      "trigger": "Keyboard focus on an item.",
+      "behaviour": "The RSSB focus ring around the item, radius-md, inside the bar."
+    },
+    "current": {
+      "trigger": "current on the item (aria-current=\"page\").",
+      "behaviour": "The bold icon and the label in text-link. No fill."
+    },
+    "count": {
+      "trigger": "count above 0, or dot.",
+      "behaviour": "A bg-error pill with the number (99+ above 99) in text-on-error label-xs on the icon's top end corner, or a bare 8 dot. Read as part of the item's name."
+    }
+  },
+  "slots": {
+    "children": "Three to five BottomNavigationItem elements. Each item's children: one word, sentence case."
+  },
+  "inheritedProps": {
+    "className": {
+      "description": "Layout only: lg:hidden (the Side navigation takes over from 1024), margin. Never colour, height or padding."
+    },
+    "id": {
+      "description": "Id of the nav landmark."
+    }
+  },
+  "accessibility": [
+    "A <nav> landmark (aria-label, default \"Main\") holding a list, so screen readers announce the number of destinations.",
+    "Each destination is a real link (<a href>, or the router link with asChild). The current one carries aria-current=\"page\".",
+    "The current item is marked by shape and colour: the bold icon and text-link, never colour alone.",
+    "Icons are decorative (aria-hidden); the visible label is the link's name. A count is read after the label: \"Claims, 1 new\" (countLabel); a dot reads dotLabel.",
+    "Every item is 56 tall at least and at least a fifth of the screen wide: far above the 24 minimum target (WCAG 2.5.8).",
+    "Labels wrap to a second line rather than being cut, for Kinyarwanda and French.",
+    "Tab moves through the items in order; Enter follows. It is a list of links, not a tablist: the arrow keys do nothing special.",
+    "The bar adds the phone's safe area (env(safe-area-inset-bottom)) under the items, so the home indicator never covers them."
+  ],
+  "related": [
+    { "id": "side-navigation", "relation": "The main navigation from 1024 up, and of the officer and employer tools at every width. A product uses one or the other at a given width, never both." },
+    { "id": "tabs", "relation": "Tabs switch panels inside one page; bottom navigation moves between the app's main pages." },
+    { "id": "segmented-control", "relation": "A Segmented control switches a view in place; never a substitute for the app's navigation." }
+  ],
+  "propAliases": {
+    "items": "children (BottomNavigationItem)",
+    "tabs": "children (BottomNavigationItem)",
+    "active": "current (on BottomNavigationItem)",
+    "selected": "current (on BottomNavigationItem)",
+    "isActive": "current (on BottomNavigationItem)",
+    "badge": "count (on BottomNavigationItem)",
+    "badgeCount": "count (on BottomNavigationItem)",
+    "notification": "dot (on BottomNavigationItem)",
+    "label": "children (on BottomNavigationItem)",
+    "fixed": "position",
+    "sticky": "position"
+  },
+  "valueAliases": {
+    "position": { "sticky": "fixed", "bottom": "fixed", "relative": "static", "inline": "static" }
+  }
+}

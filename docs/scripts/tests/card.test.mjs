@@ -3,7 +3,7 @@
 // title, description, body, header action, footer), title sizes, a section card, link cards, a link
 // card given an action, selectable radio cards per size x state (default, checked, error, disabled,
 // option-disabled), a follow-up field, a grid of selectable cards, checkbox cards and long French
-// labels. Covers: the colour table (edge, no shadow), rendered colours against the tokens in both
+// labels, icon cards (radio-icon, radio-icon-sm) and checkbox cards with a price. Covers: the colour table (edge, no shadow), rendered colours against the tokens in both
 // themes, radius, padding (24 / 16 by breakpoint, content measured from the outer edge), the 8 gap
 // and the 16 footer gap, type styles, heading levels, the section's name, the link card (one link
 // named by the title, described by the description, stretched over the card, chevron, hover edge,
@@ -389,6 +389,93 @@ for (const colorScheme of ["light", "dark"]) {
     };
   }, contrastFn);
   check(pairs.label >= 4.5 && pairs.description >= 4.5 && pairs.edge >= 3 && pairs.control >= 3, `${colorScheme}: on the chosen card's tint the label and description are at least 4.5:1, the border-selected edge and the checked radio at least 3:1`, [JSON.stringify(pairs)]);
+  await ctx.close();
+}
+
+section("ICON AND PRICE ON SELECTABLE CARDS");
+for (const colorScheme of ["light", "dark"]) {
+  const { ctx, page } = await open(browser, FIX, { colorScheme });
+  const t = await tokens(page, [...NAMES, "icon-brand", "text-neutral-disabled"]);
+  const cards = (k) => kase(page, k).locator('[data-rssb="card-selectable"]');
+  // Geometry: the shell at the start, 40 square, the control at the end of the card.
+  const geo = await cards("radio-icon").first().evaluate((c) => {
+    const r = c.getBoundingClientRect();
+    const shell = c.querySelector('[data-part="icon"]');
+    const s = shell.getBoundingClientRect();
+    const circle = c.querySelector('[data-part="circle"]').getBoundingClientRect();
+    const label = c.querySelector('[data-part="label"]').getBoundingClientRect();
+    const svg = shell.querySelector("svg");
+    return {
+      shell: [Math.round(s.width), Math.round(s.height)],
+      shellLeft: Math.round(s.left - r.left),
+      shellTop: Math.round(s.top - label.top),
+      controlEnd: Math.round(r.right - circle.right),
+      wordsAfterShell: Math.round(label.left - s.right),
+      controlAfterWords: circle.left > label.left,
+      hidden: shell.getAttribute("aria-hidden"),
+      bulk: svg?.getAttribute("data-variant"),
+      size: svg ? Math.round(svg.getBoundingClientRect().width) : 0,
+      shellBg: getComputedStyle(shell).backgroundColor,
+      shellEdge: getComputedStyle(shell).borderTopColor,
+      icon: getComputedStyle(shell).color,
+    };
+  });
+  check(
+    geo.shell.join() === "40,40" && geo.shellLeft === 16 && geo.shellTop === 0 && geo.controlEnd === 16 && geo.wordsAfterShell === 12 && geo.controlAfterWords,
+    `${colorScheme}: icon card: a 40 shell 16 from the start, level with the label; the words 12 after it; the radio moved to the end, 16 from the edge`,
+    [JSON.stringify(geo)],
+  );
+  check(geo.hidden === "true" && geo.bulk === "bulk" && geo.size === 20 && geo.shellBg === t["bg-surface"] && geo.shellEdge === t["border-default"] && geo.icon === t["icon-brand"], `${colorScheme}: the shell is decorative, bg-surface with a border-default edge, holding a bulk 20 icon in icon-brand`, [JSON.stringify(geo)]);
+  // The chosen icon card keeps the shell on bg-surface; the price is in the name and text-primary on the tint.
+  const chosen = await cards("radio-icon").first().evaluate((c) => {
+    const input = c.querySelector("input");
+    return {
+      checked: input.checked,
+      name: document.getElementById(input.getAttribute("aria-labelledby")).textContent,
+      price: getComputedStyle(c.querySelector('[data-part="price"]')).color,
+      shellBg: getComputedStyle(c.querySelector('[data-part="icon"]')).backgroundColor,
+    };
+  });
+  check(chosen.checked && chosen.name === "Bank of Kigali, account ending 4521 Current account" && chosen.price === t["text-primary"] && chosen.shellBg === t["bg-surface"], `${colorScheme}: chosen icon card: the price is part of the radio's name and text-primary on the tint; the shell stays bg-surface`, [JSON.stringify(chosen)]);
+  // Price at rest, sizes and disabled.
+  const prices = await kase(page, "checkbox-price").evaluate((el) =>
+    [...el.querySelectorAll('[data-rssb="card-selectable"]')].map((c) => {
+      const p = getComputedStyle(c.querySelector('[data-part="price"]'));
+      return { color: p.color, size: p.fontSize, weight: p.fontWeight, checked: c.querySelector("input").checked, disabled: c.querySelector("input").disabled };
+    }),
+  );
+  check(prices[0].checked && prices[0].color === t["text-primary"] && prices[1].color === t["text-secondary"] && prices[1].size === "16px" && prices[1].weight === "400" && prices[2].disabled && prices[2].color === t["text-neutral-disabled"], `${colorScheme}: checkbox cards: price text-secondary content-regular at rest, text-primary when ticked, text-neutral-disabled when disabled`, [JSON.stringify(prices)]);
+  const sm = await cards("radio-icon-sm").first().evaluate((c) => getComputedStyle(c.querySelector('[data-part="price"]')).fontSize);
+  check(sm === "14px", `${colorScheme}: at sm the price is caption-regular (14)`, [sm]);
+  if (colorScheme === "light") {
+    // A press on the shell chooses the option; the follow-up field starts with the words and can be typed in.
+    // The option's label covers the card, so a real press over the shell lands on it.
+    await cards("radio-icon").nth(1).scrollIntoViewIfNeeded();
+    const shellBox = await cards("radio-icon").nth(1).locator('[data-part="icon"]').boundingBox();
+    await page.mouse.click(shellBox.x + shellBox.width / 2, shellBox.y + shellBox.height / 2);
+    const momo = await cards("radio-icon").nth(1).locator("input[type=radio]").isChecked();
+    const reveal = await cards("radio-icon").nth(1).evaluate((c) => {
+      const r = c.querySelector('[data-part="reveal"]').getBoundingClientRect();
+      const label = c.querySelector('[data-part="label"]').getBoundingClientRect();
+      return Math.round(r.left - label.left);
+    });
+    await cards("radio-icon").nth(1).locator('input[type="tel"]').fill("0788123456");
+    const typed = await cards("radio-icon").nth(1).locator('input[type="tel"]').inputValue();
+    check(momo && reveal === 0 && typed === "0788123456", "a press on the icon shell chooses the card; its follow-up field starts where the words start and takes typing", [String(momo), String(reveal), typed]);
+    // Keyboard: arrow keys move between icon cards, skipping the disabled one.
+    await cards("radio-icon").first().locator("input").focus();
+    await page.keyboard.press("ArrowDown");
+    const focused = await page.evaluate(() => document.activeElement?.getAttribute("value"));
+    check(focused === "momo", "arrow keys move between icon cards as between radios", [String(focused)]);
+  }
+  await ctx.close();
+}
+{
+  const { ctx, page } = await open(browser, FIX, { width: 390 });
+  const fits = await kase(page, "radio-icon").evaluate((el) =>
+    [...el.querySelectorAll('[data-rssb="card-selectable"]')].every((c) => c.scrollWidth <= c.clientWidth + 1 && c.getBoundingClientRect().right <= window.innerWidth),
+  );
+  check(fits, "390: icon cards fit the screen, the words wrap");
   await ctx.close();
 }
 

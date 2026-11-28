@@ -1,0 +1,666 @@
+{
+  "name": "SummaryTotal",
+  "title": "Summary total",
+  "id": "summary-total",
+  "status": "approved",
+  "summary": "The amount a computation ends in, with the lines that make it up, such as a benefit computation ending in \"Total payable RWF 412,300\".",
+  "group": "display",
+  "page": "/components/summary-total",
+  "generated": {
+    "by": "docs/scripts/build-specs.mjs",
+    "from": [
+      "docs/registry/ui/summary-total.tsx",
+      "tokens/tokens.json",
+      "docs/scripts/spec-meta/summary-total.json",
+      "docs/node_modules/@types/react/index.d.ts"
+    ],
+    "regenerate": "cd docs && npm run specs",
+    "note": "Generated file. Do not edit by hand; change the sources and regenerate."
+  },
+  "themes": {
+    "light": "Values from the RSSB Figma file (exceptions in tokens/PROPOSALS.md).",
+    "dark": "PROPOSAL, not yet in Figma (tokens/PROPOSALS.md section 1). Use the semantic tokens; never hard-code a dark value."
+  },
+  "import": {
+    "statement": "import { SummaryTotal } from \"@/components/ui/summary-total\";",
+    "path": "@/components/ui/summary-total",
+    "registry": "docs/registry/ui/summary-total.tsx",
+    "howToInstall": "Copy docs/registry/ui/summary-total.tsx to components/ui/summary-total.tsx unchanged.",
+    "dependencies": [
+      "@/lib/cn (docs/lib/cn.ts)",
+      "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)"
+    ]
+  },
+  "element": "section",
+  "replacesElements": [],
+  "extends": [
+    "Omit<React.HTMLAttributes<HTMLElement>, \"title\">"
+  ],
+  "props": [
+    {
+      "name": "variant",
+      "type": "\"outline\" | \"highlight\"",
+      "values": [
+        "outline",
+        "highlight"
+      ],
+      "default": "outline",
+      "required": false,
+      "source": "own",
+      "description": "outline (default) or highlight (the one figure a screen is about)."
+    },
+    {
+      "name": "title",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "A heading over the lines: \"Benefit computation\", \"Invoice for November 2026\". Names the section."
+    },
+    {
+      "name": "titleAs",
+      "type": "\"h2\" | \"h3\" | \"h4\"",
+      "values": [
+        "h2",
+        "h3",
+        "h4"
+      ],
+      "default": "h3",
+      "required": false,
+      "source": "own",
+      "description": "The title's heading level, by the page outline: h2, h3 (default) or h4."
+    },
+    {
+      "name": "items",
+      "type": "SummaryTotalItem[]",
+      "default": "[]",
+      "required": false,
+      "source": "own",
+      "description": "The breakdown, in the order it is worked out: what is added, then what is taken away."
+    },
+    {
+      "name": "label",
+      "type": "ReactNode",
+      "default": null,
+      "required": true,
+      "source": "own",
+      "description": "The total's label: \"Total payable\", \"Amount due\", \"Net benefit\"."
+    },
+    {
+      "name": "value",
+      "type": "ReactNode",
+      "default": null,
+      "required": true,
+      "source": "own",
+      "description": "The total, formatted: \"RWF 412,300\"."
+    },
+    {
+      "name": "description",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "One line under the total: \"Paid on 25 December 2026 to Bank of Kigali, account ending 4821\"."
+    },
+    {
+      "name": "text",
+      "type": "Partial<SummaryTotalText>",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "The words, from the translation files."
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "source": "inherited",
+      "description": "Id of the section; the title's id is derived from it."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "source": "inherited",
+      "description": "Layout only (margin, width). Never colour, padding, radius or border."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLElement>",
+      "default": null,
+      "required": false,
+      "source": "inherited",
+      "description": "Forwarded to the <section>."
+    }
+  ],
+  "parts": [],
+  "words": {
+    "type": "SummaryTotalText",
+    "defaults": "defaultSummaryTotalText",
+    "provider": "SummaryTotalTextProvider",
+    "items": [
+      {
+        "name": "minus",
+        "type": "string",
+        "description": "Read before a deduction's amount: \"minus\".",
+        "default": "minus"
+      }
+    ]
+  },
+  "variants": [
+    {
+      "name": "outline",
+      "default": true,
+      "intent": "A Card surface: bg-surface with a border-default edge. The default.",
+      "use": "An invoice total, a claim settlement, the payment summary before confirming.",
+      "avoid": "Inside another card (put the lines straight in the card, or use the highlight variant once).",
+      "tokens": {
+        "default": {
+          "background": {
+            "token": "bg-surface",
+            "var": "--rssb-bg-surface",
+            "light": "#ffffff",
+            "dark": "#1a222c"
+          },
+          "label": {
+            "token": "text-primary",
+            "var": "--rssb-text-primary",
+            "light": "#10161d",
+            "dark": "#f9f9fb"
+          },
+          "border": {
+            "token": "border-default",
+            "var": "--rssb-border-default",
+            "light": "#e4e7ec",
+            "dark": "#414e62"
+          }
+        },
+        "focus-visible": {
+          "background": {
+            "token": "bg-surface",
+            "var": "--rssb-bg-surface",
+            "light": "#ffffff",
+            "dark": "#1a222c"
+          },
+          "label": {
+            "token": "text-primary",
+            "var": "--rssb-text-primary",
+            "light": "#10161d",
+            "dark": "#f9f9fb"
+          },
+          "border": {
+            "token": "border-default",
+            "var": "--rssb-border-default",
+            "light": "#e4e7ec",
+            "dark": "#414e62"
+          },
+          "outline": {
+            "token": "border-focus",
+            "var": "--rssb-border-focus",
+            "light": "#3725c7",
+            "dark": "#afa8e9"
+          }
+        }
+      }
+    },
+    {
+      "name": "highlight",
+      "default": false,
+      "intent": "Filled bg-primary-subtle with a border-selected edge; every line text-primary on the tint.",
+      "use": "The one figure a screen is about: the result of a benefit computation, the pension estimate.",
+      "avoid": "More than one per screen, or a figure that is not the outcome.",
+      "tokens": {
+        "default": {
+          "background": {
+            "token": "bg-primary-subtle",
+            "var": "--rssb-bg-primary-subtle",
+            "light": "#ebe9f9",
+            "dark": "#110b3c"
+          },
+          "label": {
+            "token": "text-primary",
+            "var": "--rssb-text-primary",
+            "light": "#10161d",
+            "dark": "#f9f9fb"
+          },
+          "border": {
+            "token": "border-selected",
+            "var": "--rssb-border-selected",
+            "light": "#3725c7",
+            "dark": "#afa8e9"
+          }
+        },
+        "focus-visible": {
+          "background": {
+            "token": "bg-primary-subtle",
+            "var": "--rssb-bg-primary-subtle",
+            "light": "#ebe9f9",
+            "dark": "#110b3c"
+          },
+          "label": {
+            "token": "text-primary",
+            "var": "--rssb-text-primary",
+            "light": "#10161d",
+            "dark": "#f9f9fb"
+          },
+          "border": {
+            "token": "border-selected",
+            "var": "--rssb-border-selected",
+            "light": "#3725c7",
+            "dark": "#afa8e9"
+          },
+          "outline": {
+            "token": "border-focus",
+            "var": "--rssb-border-focus",
+            "light": "#3725c7",
+            "dark": "#afa8e9"
+          }
+        }
+      }
+    }
+  ],
+  "sizes": [],
+  "states": [
+    {
+      "name": "default",
+      "trigger": "Always.",
+      "behaviour": "Read-only: the lines, a rule, the total and the description. No interactive state."
+    }
+  ],
+  "slots": [
+    {
+      "name": "title",
+      "description": "A heading over the lines: \"Benefit computation\", \"Invoice for November 2026\". content-bold text-primary; it names the section."
+    },
+    {
+      "name": "titleAs",
+      "description": "The heading level by the page outline: h2, h3 (default) or h4."
+    },
+    {
+      "name": "items",
+      "description": "The breakdown, in the order it is worked out (what is added, then what is taken away): { label, value, deduction? }. Label caption-regular at the start, amount caption-medium text-primary at the end, tabular figures. A deduction prints \"− \" before the amount and reads \"minus\"."
+    },
+    {
+      "name": "label",
+      "description": "The total's label: \"Total payable\", \"Amount due\", \"Net benefit\". content-bold."
+    },
+    {
+      "name": "value",
+      "description": "The total, formatted: \"RWF 412,300\". feature-bold (24/32), end-aligned, tabular figures."
+    },
+    {
+      "name": "description",
+      "description": "One line under the total: when and where it is paid, or how it was rounded. caption-regular."
+    },
+    {
+      "name": "text",
+      "description": "The words, from the translation files: minus (\"minus\")."
+    }
+  ],
+  "sharedTokens": [
+    {
+      "token": "space-16",
+      "var": "--rssb-space-16",
+      "value": "16px"
+    },
+    {
+      "token": "border-width",
+      "var": "--rssb-border-width",
+      "value": "1px"
+    },
+    {
+      "token": "space-24",
+      "var": "--rssb-space-24",
+      "value": "24px"
+    },
+    {
+      "token": "space-0",
+      "var": "--rssb-space-0",
+      "value": "0px"
+    },
+    {
+      "token": "radius-lg",
+      "var": "--rssb-radius-lg",
+      "value": "12px"
+    },
+    {
+      "token": "font-sans",
+      "var": "--rssb-font-sans",
+      "value": "\"DM Sans\", system-ui, sans-serif"
+    }
+  ],
+  "accessibility": [
+    "A <section> named by its title; the lines and the total are one <dl>, so each amount is read with its label and the total last.",
+    "A deduction reads \"minus RWF 27,700\": the minus sign is hidden and the word is said, never colour alone.",
+    "Amounts use tabular figures and are end-aligned, so the columns line up; they never wrap mid-number.",
+    "text-secondary labels on bg-surface and every text-primary line on bg-primary-subtle meet 4.5:1 in both themes."
+  ],
+  "devWarnings": [],
+  "related": [
+    {
+      "id": "description-list",
+      "relation": "Facts that are not added up (dates, IDs, names): DescriptionList.",
+      "available": true
+    },
+    {
+      "id": "stat-card",
+      "relation": "A dashboard figure with no breakdown, or the count at the top of a work page (banner): Stat card.",
+      "available": true
+    },
+    {
+      "id": "table",
+      "relation": "Many lines people sort or compare, such as a payment history: Table with a footer total.",
+      "available": true
+    },
+    {
+      "id": "card",
+      "relation": "The outline variant is the Card surface; never put it inside another Card.",
+      "available": true
+    }
+  ],
+  "propAliases": {
+    "lines": "items",
+    "rows": "items",
+    "breakdown": "items",
+    "total": "value",
+    "amount": "value",
+    "totalLabel": "label",
+    "heading": "title",
+    "caption": "description",
+    "footnote": "description",
+    "negative": "items[].deduction",
+    "tone": "variant"
+  },
+  "valueAliases": {
+    "variant": {
+      "default": "outline",
+      "card": "outline",
+      "primary": "highlight",
+      "emphasis": "highlight",
+      "brand": "highlight",
+      "accent": "highlight"
+    }
+  },
+  "htmlAttributes": [
+    "about",
+    "accessKey",
+    "aria-activedescendant",
+    "aria-atomic",
+    "aria-autocomplete",
+    "aria-braillelabel",
+    "aria-brailleroledescription",
+    "aria-busy",
+    "aria-checked",
+    "aria-colcount",
+    "aria-colindex",
+    "aria-colindextext",
+    "aria-colspan",
+    "aria-controls",
+    "aria-current",
+    "aria-describedby",
+    "aria-description",
+    "aria-details",
+    "aria-disabled",
+    "aria-dropeffect",
+    "aria-errormessage",
+    "aria-expanded",
+    "aria-flowto",
+    "aria-grabbed",
+    "aria-haspopup",
+    "aria-hidden",
+    "aria-invalid",
+    "aria-keyshortcuts",
+    "aria-label",
+    "aria-labelledby",
+    "aria-level",
+    "aria-live",
+    "aria-modal",
+    "aria-multiline",
+    "aria-multiselectable",
+    "aria-orientation",
+    "aria-owns",
+    "aria-placeholder",
+    "aria-posinset",
+    "aria-pressed",
+    "aria-readonly",
+    "aria-relevant",
+    "aria-required",
+    "aria-roledescription",
+    "aria-rowcount",
+    "aria-rowindex",
+    "aria-rowindextext",
+    "aria-rowspan",
+    "aria-selected",
+    "aria-setsize",
+    "aria-sort",
+    "aria-valuemax",
+    "aria-valuemin",
+    "aria-valuenow",
+    "aria-valuetext",
+    "autoCapitalize",
+    "autoCorrect",
+    "autoFocus",
+    "autoSave",
+    "children",
+    "className",
+    "color",
+    "content",
+    "contentEditable",
+    "contextMenu",
+    "dangerouslySetInnerHTML",
+    "datatype",
+    "defaultChecked",
+    "defaultValue",
+    "dir",
+    "draggable",
+    "enterKeyHint",
+    "exportparts",
+    "hidden",
+    "id",
+    "inert",
+    "inlist",
+    "inputMode",
+    "is",
+    "itemID",
+    "itemProp",
+    "itemRef",
+    "itemScope",
+    "itemType",
+    "lang",
+    "nonce",
+    "onAbort",
+    "onAbortCapture",
+    "onAnimationEnd",
+    "onAnimationEndCapture",
+    "onAnimationIteration",
+    "onAnimationIterationCapture",
+    "onAnimationStart",
+    "onAnimationStartCapture",
+    "onAuxClick",
+    "onAuxClickCapture",
+    "onBeforeInput",
+    "onBeforeInputCapture",
+    "onBeforeToggle",
+    "onBlur",
+    "onBlurCapture",
+    "onCanPlay",
+    "onCanPlayCapture",
+    "onCanPlayThrough",
+    "onCanPlayThroughCapture",
+    "onChange",
+    "onChangeCapture",
+    "onClick",
+    "onClickCapture",
+    "onCompositionEnd",
+    "onCompositionEndCapture",
+    "onCompositionStart",
+    "onCompositionStartCapture",
+    "onCompositionUpdate",
+    "onCompositionUpdateCapture",
+    "onContextMenu",
+    "onContextMenuCapture",
+    "onCopy",
+    "onCopyCapture",
+    "onCut",
+    "onCutCapture",
+    "onDoubleClick",
+    "onDoubleClickCapture",
+    "onDrag",
+    "onDragCapture",
+    "onDragEnd",
+    "onDragEndCapture",
+    "onDragEnter",
+    "onDragEnterCapture",
+    "onDragExit",
+    "onDragExitCapture",
+    "onDragLeave",
+    "onDragLeaveCapture",
+    "onDragOver",
+    "onDragOverCapture",
+    "onDragStart",
+    "onDragStartCapture",
+    "onDrop",
+    "onDropCapture",
+    "onDurationChange",
+    "onDurationChangeCapture",
+    "onEmptied",
+    "onEmptiedCapture",
+    "onEncrypted",
+    "onEncryptedCapture",
+    "onEnded",
+    "onEndedCapture",
+    "onError",
+    "onErrorCapture",
+    "onFocus",
+    "onFocusCapture",
+    "onGotPointerCapture",
+    "onGotPointerCaptureCapture",
+    "onInput",
+    "onInputCapture",
+    "onInvalid",
+    "onInvalidCapture",
+    "onKeyDown",
+    "onKeyDownCapture",
+    "onKeyPress",
+    "onKeyPressCapture",
+    "onKeyUp",
+    "onKeyUpCapture",
+    "onLoad",
+    "onLoadCapture",
+    "onLoadStart",
+    "onLoadStartCapture",
+    "onLoadedData",
+    "onLoadedDataCapture",
+    "onLoadedMetadata",
+    "onLoadedMetadataCapture",
+    "onLostPointerCapture",
+    "onLostPointerCaptureCapture",
+    "onMouseDown",
+    "onMouseDownCapture",
+    "onMouseEnter",
+    "onMouseLeave",
+    "onMouseMove",
+    "onMouseMoveCapture",
+    "onMouseOut",
+    "onMouseOutCapture",
+    "onMouseOver",
+    "onMouseOverCapture",
+    "onMouseUp",
+    "onMouseUpCapture",
+    "onPaste",
+    "onPasteCapture",
+    "onPause",
+    "onPauseCapture",
+    "onPlay",
+    "onPlayCapture",
+    "onPlaying",
+    "onPlayingCapture",
+    "onPointerCancel",
+    "onPointerCancelCapture",
+    "onPointerDown",
+    "onPointerDownCapture",
+    "onPointerEnter",
+    "onPointerLeave",
+    "onPointerMove",
+    "onPointerMoveCapture",
+    "onPointerOut",
+    "onPointerOutCapture",
+    "onPointerOver",
+    "onPointerOverCapture",
+    "onPointerUp",
+    "onPointerUpCapture",
+    "onProgress",
+    "onProgressCapture",
+    "onRateChange",
+    "onRateChangeCapture",
+    "onReset",
+    "onResetCapture",
+    "onScroll",
+    "onScrollCapture",
+    "onScrollEnd",
+    "onScrollEndCapture",
+    "onSeeked",
+    "onSeekedCapture",
+    "onSeeking",
+    "onSeekingCapture",
+    "onSelect",
+    "onSelectCapture",
+    "onStalled",
+    "onStalledCapture",
+    "onSubmit",
+    "onSubmitCapture",
+    "onSuspend",
+    "onSuspendCapture",
+    "onTimeUpdate",
+    "onTimeUpdateCapture",
+    "onToggle",
+    "onTouchCancel",
+    "onTouchCancelCapture",
+    "onTouchEnd",
+    "onTouchEndCapture",
+    "onTouchMove",
+    "onTouchMoveCapture",
+    "onTouchStart",
+    "onTouchStartCapture",
+    "onTransitionCancel",
+    "onTransitionCancelCapture",
+    "onTransitionEnd",
+    "onTransitionEndCapture",
+    "onTransitionRun",
+    "onTransitionRunCapture",
+    "onTransitionStart",
+    "onTransitionStartCapture",
+    "onVolumeChange",
+    "onVolumeChangeCapture",
+    "onWaiting",
+    "onWaitingCapture",
+    "onWheel",
+    "onWheelCapture",
+    "part",
+    "popover",
+    "popoverTarget",
+    "popoverTargetAction",
+    "prefix",
+    "property",
+    "radioGroup",
+    "rel",
+    "resource",
+    "results",
+    "rev",
+    "role",
+    "security",
+    "slot",
+    "spellCheck",
+    "style",
+    "suppressContentEditableWarning",
+    "suppressHydrationWarning",
+    "tabIndex",
+    "translate",
+    "typeof",
+    "unselectable",
+    "vocab"
+  ],
+  "htmlAttributeSets": {}
+}

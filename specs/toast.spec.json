@@ -1,0 +1,824 @@
+{
+  "name": "Toast",
+  "title": "Toast",
+  "id": "toast",
+  "status": "approved",
+  "summary": "A short notice in the corner of the screen that confirms what the person just did, closes on its own, and never carries the only copy of an error.",
+  "group": "feedback",
+  "page": "/components/toast",
+  "generated": {
+    "by": "docs/scripts/build-specs.mjs",
+    "from": [
+      "docs/registry/ui/toast.tsx",
+      "tokens/tokens.json",
+      "docs/scripts/spec-meta/toast.json",
+      "docs/node_modules/@types/react/index.d.ts"
+    ],
+    "regenerate": "cd docs && npm run specs",
+    "note": "Generated file. Do not edit by hand; change the sources and regenerate."
+  },
+  "themes": {
+    "light": "Values from the RSSB Figma file (exceptions in tokens/PROPOSALS.md).",
+    "dark": "PROPOSAL, not yet in Figma (tokens/PROPOSALS.md section 1). Use the semantic tokens; never hard-code a dark value."
+  },
+  "import": {
+    "statement": "import { Toast } from \"@/components/ui/toast\";",
+    "path": "@/components/ui/toast",
+    "registry": "docs/registry/ui/toast.tsx",
+    "howToInstall": "Copy docs/registry/ui/toast.tsx to components/ui/toast.tsx unchanged.",
+    "dependencies": [
+      "@/lib/cn (docs/lib/cn.ts)",
+      "the RSSB Button (docs/registry/ui/button.tsx) and Icon (docs/registry/ui/icon.tsx + icon-data.ts)",
+      "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)"
+    ]
+  },
+  "element": "div",
+  "replacesElements": [],
+  "extends": [
+    "Omit<React.HTMLAttributes<HTMLDivElement>, \"title\">"
+  ],
+  "props": [
+    {
+      "name": "variant",
+      "type": "\"info\" | \"success\" | \"warning\" | \"error\"",
+      "values": [
+        "info",
+        "success",
+        "warning",
+        "error"
+      ],
+      "default": "info",
+      "required": false,
+      "source": "own",
+      "description": "The meaning: info (default), success for something done, warning for something to check, error for something that failed (also shown where it happened)."
+    },
+    {
+      "name": "title",
+      "type": "ReactNode",
+      "default": null,
+      "required": true,
+      "source": "own",
+      "description": "What happened, in a few words, sentence case, no full stop (\"Statement downloaded\")."
+    },
+    {
+      "name": "description",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "One optional sentence more (\"Sent to your email, mugisha@example.rw\")."
+    },
+    {
+      "name": "action",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "One Button, variant=\"link\" size=\"sm\", to act on it at once (\"Undo\", \"View claim\"). The same action must exist elsewhere on the page."
+    },
+    {
+      "name": "onDismiss",
+      "type": "() => void",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "Shows the close button; called when it is pressed. useToast sets it for you."
+    },
+    {
+      "name": "text",
+      "type": "Partial<ToastText>",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "Words for the translation files: the hidden status word and the close button's name."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "source": "inherited",
+      "description": "Layout only, for a static Toast in a layout. Never colour, padding, radius or font."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLDivElement>",
+      "default": null,
+      "required": false,
+      "source": "inherited",
+      "description": "Forwarded to the root div."
+    }
+  ],
+  "parts": [
+    {
+      "name": "ToastProvider",
+      "description": "Holds the toasts of the app and draws them in a \"Notifications\" region. Put it once around the app.",
+      "propsType": "ToastProviderProps",
+      "extends": [],
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "default": null,
+          "required": true,
+          "source": "own",
+          "description": ""
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "default": null,
+          "required": false,
+          "source": "own",
+          "description": "Milliseconds an info or success toast stays (6000). Warnings and toasts with an action stay at least 10000; errors stay until dismissed."
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "default": null,
+          "required": false,
+          "source": "own",
+          "description": "Toasts shown at once (3). A new one past the limit closes the oldest that is not an error."
+        },
+        {
+          "name": "text",
+          "type": "Partial<ToastText>",
+          "default": null,
+          "required": false,
+          "source": "own",
+          "description": "Words for the translation files."
+        }
+      ],
+      "htmlAttributes": null
+    }
+  ],
+  "words": {
+    "type": "ToastText",
+    "defaults": "defaultToastText",
+    "provider": "ToastTextProvider",
+    "items": [
+      {
+        "name": "info",
+        "type": "string",
+        "description": "Read before an info toast (visually hidden, and in the announcement).",
+        "default": "Information"
+      },
+      {
+        "name": "success",
+        "type": "string",
+        "description": "Read before a success toast.",
+        "default": "Success"
+      },
+      {
+        "name": "warning",
+        "type": "string",
+        "description": "Read before a warning toast.",
+        "default": "Warning"
+      },
+      {
+        "name": "error",
+        "type": "string",
+        "description": "Read before an error toast.",
+        "default": "Error"
+      },
+      {
+        "name": "dismiss",
+        "type": "string",
+        "description": "The accessible name of each toast's close button.",
+        "default": "Dismiss"
+      },
+      {
+        "name": "region",
+        "type": "string",
+        "description": "The name of the region that holds the toasts (a landmark: F8 moves to it).",
+        "default": "Notifications"
+      }
+    ]
+  },
+  "variants": [
+    {
+      "name": "info",
+      "default": true,
+      "intent": "Something happened that is worth knowing: status-info icon in text-info. The default.",
+      "use": "Dependant removed (with Undo); draft saved; export started.",
+      "avoid": "News or promotions.",
+      "tokens": {
+        "default": {
+          "background": {
+            "token": "bg-raised",
+            "var": "--rssb-bg-raised",
+            "light": "#ffffff",
+            "dark": "#2a3442"
+          },
+          "label": {
+            "token": "text-primary",
+            "var": "--rssb-text-primary",
+            "light": "#10161d",
+            "dark": "#f9f9fb"
+          },
+          "border": {
+            "token": "border-default",
+            "var": "--rssb-border-default",
+            "light": "#e4e7ec",
+            "dark": "#414e62"
+          }
+        },
+        "focus-visible": {
+          "background": {
+            "token": "bg-raised",
+            "var": "--rssb-bg-raised",
+            "light": "#ffffff",
+            "dark": "#2a3442"
+          },
+          "label": {
+            "token": "text-primary",
+            "var": "--rssb-text-primary",
+            "light": "#10161d",
+            "dark": "#f9f9fb"
+          },
+          "border": {
+            "token": "border-default",
+            "var": "--rssb-border-default",
+            "light": "#e4e7ec",
+            "dark": "#414e62"
+          },
+          "outline": {
+            "token": "border-focus",
+            "var": "--rssb-border-focus",
+            "light": "#3725c7",
+            "dark": "#afa8e9"
+          }
+        }
+      }
+    },
+    {
+      "name": "success",
+      "default": false,
+      "intent": "The action worked: status-success icon in text-success.",
+      "use": "Bank details saved; statement downloaded; payment reference copied.",
+      "avoid": "The end of a long task such as a claim (show a confirmation page).",
+      "tokens": {
+        "default": {
+          "background": {
+            "token": "bg-raised",
+            "var": "--rssb-bg-raised",
+            "light": "#ffffff",
+            "dark": "#2a3442"
+          },
+          "label": {
+            "token": "text-primary",
+            "var": "--rssb-text-primary",
+            "light": "#10161d",
+            "dark": "#f9f9fb"
+          },
+          "border": {
+            "token": "border-default",
+            "var": "--rssb-border-default",
+            "light": "#e4e7ec",
+            "dark": "#414e62"
+          }
+        },
+        "focus-visible": {
+          "background": {
+            "token": "bg-raised",
+            "var": "--rssb-bg-raised",
+            "light": "#ffffff",
+            "dark": "#2a3442"
+          },
+          "label": {
+            "token": "text-primary",
+            "var": "--rssb-text-primary",
+            "light": "#10161d",
+            "dark": "#f9f9fb"
+          },
+          "border": {
+            "token": "border-default",
+            "var": "--rssb-border-default",
+            "light": "#e4e7ec",
+            "dark": "#414e62"
+          },
+          "outline": {
+            "token": "border-focus",
+            "var": "--rssb-border-focus",
+            "light": "#3725c7",
+            "dark": "#afa8e9"
+          }
+        }
+      }
+    },
+    {
+      "name": "warning",
+      "default": false,
+      "intent": "It worked, with something to check: status-warning icon in text-warning. Stays 10 s.",
+      "use": "Saved, but the phone number is not verified yet.",
+      "avoid": "A warning that must be read before going on (use an Alert).",
+      "tokens": {
+        "default": {
+          "background": {
+            "token": "bg-raised",
+            "var": "--rssb-bg-raised",
+            "light": "#ffffff",
+            "dark": "#2a3442"
+          },
+          "label": {
+            "token": "text-primary",
+            "var": "--rssb-text-primary",
+            "light": "#10161d",
+            "dark": "#f9f9fb"
+          },
+          "border": {
+            "token": "border-default",
+            "var": "--rssb-border-default",
+            "light": "#e4e7ec",
+            "dark": "#414e62"
+          }
+        },
+        "focus-visible": {
+          "background": {
+            "token": "bg-raised",
+            "var": "--rssb-bg-raised",
+            "light": "#ffffff",
+            "dark": "#2a3442"
+          },
+          "label": {
+            "token": "text-primary",
+            "var": "--rssb-text-primary",
+            "light": "#10161d",
+            "dark": "#f9f9fb"
+          },
+          "border": {
+            "token": "border-default",
+            "var": "--rssb-border-default",
+            "light": "#e4e7ec",
+            "dark": "#414e62"
+          },
+          "outline": {
+            "token": "border-focus",
+            "var": "--rssb-border-focus",
+            "light": "#3725c7",
+            "dark": "#afa8e9"
+          }
+        }
+      }
+    },
+    {
+      "name": "error",
+      "default": false,
+      "intent": "The action failed: status-error icon in text-error. Announced with role=\"alert\" and stays until dismissed.",
+      "use": "Could not download the statement, try again (with Retry).",
+      "avoid": "Being the only report of the error: also show it where it happened (Alert, field error, Error summary).",
+      "tokens": {
+        "default": {
+          "background": {
+            "token": "bg-raised",
+            "var": "--rssb-bg-raised",
+            "light": "#ffffff",
+            "dark": "#2a3442"
+          },
+          "label": {
+            "token": "text-primary",
+            "var": "--rssb-text-primary",
+            "light": "#10161d",
+            "dark": "#f9f9fb"
+          },
+          "border": {
+            "token": "border-default",
+            "var": "--rssb-border-default",
+            "light": "#e4e7ec",
+            "dark": "#414e62"
+          }
+        },
+        "focus-visible": {
+          "background": {
+            "token": "bg-raised",
+            "var": "--rssb-bg-raised",
+            "light": "#ffffff",
+            "dark": "#2a3442"
+          },
+          "label": {
+            "token": "text-primary",
+            "var": "--rssb-text-primary",
+            "light": "#10161d",
+            "dark": "#f9f9fb"
+          },
+          "border": {
+            "token": "border-default",
+            "var": "--rssb-border-default",
+            "light": "#e4e7ec",
+            "dark": "#414e62"
+          },
+          "outline": {
+            "token": "border-focus",
+            "var": "--rssb-border-focus",
+            "light": "#3725c7",
+            "dark": "#afa8e9"
+          }
+        }
+      }
+    }
+  ],
+  "sizes": [],
+  "states": [
+    {
+      "name": "default",
+      "trigger": "Shown by toast().",
+      "behaviour": "Slides up 8 and fades in over duration-fast (fade only under reduced motion) at the end of the Notifications region; announced once through the polite or assertive live region."
+    },
+    {
+      "name": "paused",
+      "trigger": "The pointer is over the region, focus is in it, or the tab is hidden.",
+      "behaviour": "Every timer stops and resumes with the time it had left."
+    },
+    {
+      "name": "dismissed",
+      "trigger": "Its timer ran out, the close button or its action was pressed, Escape in it, or dismiss(id).",
+      "behaviour": "Leaves the region. When focus was in it, focus moves to the next toast or back where it was before it entered the region."
+    }
+  ],
+  "slots": [
+    {
+      "name": "title",
+      "description": "What happened, a few words in sentence case, no full stop (caption-bold): \"Statement downloaded\"."
+    },
+    {
+      "name": "description",
+      "description": "Optional: one sentence more (caption-regular, text-secondary)."
+    },
+    {
+      "name": "action",
+      "description": "Optional: one Button variant=\"link\" size=\"sm\" (useToast: action { label, onClick }), such as Undo or Retry; the toast closes after it runs. The same action must also exist on the page."
+    },
+    {
+      "name": "onDismiss",
+      "description": "Draws the close button: a ghost icon-only Button (close) named by text.dismiss. useToast always sets it."
+    }
+  ],
+  "sharedTokens": [
+    {
+      "token": "space-12",
+      "var": "--rssb-space-12",
+      "value": "12px"
+    },
+    {
+      "token": "radius-lg",
+      "var": "--rssb-radius-lg",
+      "value": "12px"
+    },
+    {
+      "token": "border-width",
+      "var": "--rssb-border-width",
+      "value": "1px"
+    },
+    {
+      "token": "space-16",
+      "var": "--rssb-space-16",
+      "value": "16px"
+    },
+    {
+      "token": "font-sans",
+      "var": "--rssb-font-sans",
+      "value": "\"DM Sans\", system-ui, sans-serif"
+    }
+  ],
+  "accessibility": [
+    "Announced through live regions that are always in the page: role=\"status\" (polite) for info, success and warning; role=\"alert\" (assertive) for error. The announcement is the hidden status word, the title and the description.",
+    "Toasts sit in a labelled region (\"Notifications\", a landmark); F8 moves focus to the newest toast; Tab reaches its action and close button; Escape closes it and focus returns to where it was.",
+    "Timers pause on hover, on focus and while the tab is hidden; an error never closes on its own; warnings and toasts with an action stay at least 10 s (WCAG 2.2.1).",
+    "A toast is never the only way to learn about an error or to do something: the error is also shown where it happened, and its action also exists on the page.",
+    "The status is never colour alone: status icon (D-C1) plus a visually hidden status word plus the title.",
+    "The enter motion is a fade only under prefers-reduced-motion."
+  ],
+  "devWarnings": [],
+  "related": [
+    {
+      "id": "alert",
+      "relation": "A message that must stay until it no longer applies, or that explains an error where it happened, is an Alert.",
+      "available": true
+    },
+    {
+      "id": "error-summary",
+      "relation": "Form errors after a submit go in the Error summary and next to the fields, never only in a toast.",
+      "available": true
+    },
+    {
+      "id": "button",
+      "relation": "The action is a Button variant=\"link\" size=\"sm\"; the close button a ghost icon-only Button.",
+      "available": true
+    }
+  ],
+  "propAliases": {
+    "status": "variant",
+    "type": "variant",
+    "tone": "variant",
+    "intent": "variant",
+    "severity": "variant",
+    "message": "title",
+    "heading": "title",
+    "body": "description",
+    "onClose": "onDismiss",
+    "closable": "onDismiss",
+    "dismissible": "onDismiss",
+    "timeout": "duration (in toast() options)",
+    "autoHideDuration": "duration (in toast() options)",
+    "position": "nothing: toasts are at the bottom right (bottom, full width, on phones)",
+    "icon": "nothing: each variant draws its own status icon"
+  },
+  "valueAliases": {
+    "variant": {
+      "default": "info",
+      "information": "info",
+      "neutral": "info",
+      "primary": "info",
+      "brand": "info",
+      "positive": "success",
+      "completed": "success",
+      "caution": "warning",
+      "attention": "warning",
+      "danger": "error",
+      "destructive": "error",
+      "critical": "error",
+      "negative": "error",
+      "failed": "error"
+    }
+  },
+  "htmlAttributes": [
+    "about",
+    "accessKey",
+    "aria-activedescendant",
+    "aria-atomic",
+    "aria-autocomplete",
+    "aria-braillelabel",
+    "aria-brailleroledescription",
+    "aria-busy",
+    "aria-checked",
+    "aria-colcount",
+    "aria-colindex",
+    "aria-colindextext",
+    "aria-colspan",
+    "aria-controls",
+    "aria-current",
+    "aria-describedby",
+    "aria-description",
+    "aria-details",
+    "aria-disabled",
+    "aria-dropeffect",
+    "aria-errormessage",
+    "aria-expanded",
+    "aria-flowto",
+    "aria-grabbed",
+    "aria-haspopup",
+    "aria-hidden",
+    "aria-invalid",
+    "aria-keyshortcuts",
+    "aria-label",
+    "aria-labelledby",
+    "aria-level",
+    "aria-live",
+    "aria-modal",
+    "aria-multiline",
+    "aria-multiselectable",
+    "aria-orientation",
+    "aria-owns",
+    "aria-placeholder",
+    "aria-posinset",
+    "aria-pressed",
+    "aria-readonly",
+    "aria-relevant",
+    "aria-required",
+    "aria-roledescription",
+    "aria-rowcount",
+    "aria-rowindex",
+    "aria-rowindextext",
+    "aria-rowspan",
+    "aria-selected",
+    "aria-setsize",
+    "aria-sort",
+    "aria-valuemax",
+    "aria-valuemin",
+    "aria-valuenow",
+    "aria-valuetext",
+    "autoCapitalize",
+    "autoCorrect",
+    "autoFocus",
+    "autoSave",
+    "children",
+    "className",
+    "color",
+    "content",
+    "contentEditable",
+    "contextMenu",
+    "dangerouslySetInnerHTML",
+    "datatype",
+    "defaultChecked",
+    "defaultValue",
+    "dir",
+    "draggable",
+    "enterKeyHint",
+    "exportparts",
+    "hidden",
+    "id",
+    "inert",
+    "inlist",
+    "inputMode",
+    "is",
+    "itemID",
+    "itemProp",
+    "itemRef",
+    "itemScope",
+    "itemType",
+    "lang",
+    "nonce",
+    "onAbort",
+    "onAbortCapture",
+    "onAnimationEnd",
+    "onAnimationEndCapture",
+    "onAnimationIteration",
+    "onAnimationIterationCapture",
+    "onAnimationStart",
+    "onAnimationStartCapture",
+    "onAuxClick",
+    "onAuxClickCapture",
+    "onBeforeInput",
+    "onBeforeInputCapture",
+    "onBeforeToggle",
+    "onBlur",
+    "onBlurCapture",
+    "onCanPlay",
+    "onCanPlayCapture",
+    "onCanPlayThrough",
+    "onCanPlayThroughCapture",
+    "onChange",
+    "onChangeCapture",
+    "onClick",
+    "onClickCapture",
+    "onCompositionEnd",
+    "onCompositionEndCapture",
+    "onCompositionStart",
+    "onCompositionStartCapture",
+    "onCompositionUpdate",
+    "onCompositionUpdateCapture",
+    "onContextMenu",
+    "onContextMenuCapture",
+    "onCopy",
+    "onCopyCapture",
+    "onCut",
+    "onCutCapture",
+    "onDoubleClick",
+    "onDoubleClickCapture",
+    "onDrag",
+    "onDragCapture",
+    "onDragEnd",
+    "onDragEndCapture",
+    "onDragEnter",
+    "onDragEnterCapture",
+    "onDragExit",
+    "onDragExitCapture",
+    "onDragLeave",
+    "onDragLeaveCapture",
+    "onDragOver",
+    "onDragOverCapture",
+    "onDragStart",
+    "onDragStartCapture",
+    "onDrop",
+    "onDropCapture",
+    "onDurationChange",
+    "onDurationChangeCapture",
+    "onEmptied",
+    "onEmptiedCapture",
+    "onEncrypted",
+    "onEncryptedCapture",
+    "onEnded",
+    "onEndedCapture",
+    "onError",
+    "onErrorCapture",
+    "onFocus",
+    "onFocusCapture",
+    "onGotPointerCapture",
+    "onGotPointerCaptureCapture",
+    "onInput",
+    "onInputCapture",
+    "onInvalid",
+    "onInvalidCapture",
+    "onKeyDown",
+    "onKeyDownCapture",
+    "onKeyPress",
+    "onKeyPressCapture",
+    "onKeyUp",
+    "onKeyUpCapture",
+    "onLoad",
+    "onLoadCapture",
+    "onLoadStart",
+    "onLoadStartCapture",
+    "onLoadedData",
+    "onLoadedDataCapture",
+    "onLoadedMetadata",
+    "onLoadedMetadataCapture",
+    "onLostPointerCapture",
+    "onLostPointerCaptureCapture",
+    "onMouseDown",
+    "onMouseDownCapture",
+    "onMouseEnter",
+    "onMouseLeave",
+    "onMouseMove",
+    "onMouseMoveCapture",
+    "onMouseOut",
+    "onMouseOutCapture",
+    "onMouseOver",
+    "onMouseOverCapture",
+    "onMouseUp",
+    "onMouseUpCapture",
+    "onPaste",
+    "onPasteCapture",
+    "onPause",
+    "onPauseCapture",
+    "onPlay",
+    "onPlayCapture",
+    "onPlaying",
+    "onPlayingCapture",
+    "onPointerCancel",
+    "onPointerCancelCapture",
+    "onPointerDown",
+    "onPointerDownCapture",
+    "onPointerEnter",
+    "onPointerLeave",
+    "onPointerMove",
+    "onPointerMoveCapture",
+    "onPointerOut",
+    "onPointerOutCapture",
+    "onPointerOver",
+    "onPointerOverCapture",
+    "onPointerUp",
+    "onPointerUpCapture",
+    "onProgress",
+    "onProgressCapture",
+    "onRateChange",
+    "onRateChangeCapture",
+    "onReset",
+    "onResetCapture",
+    "onScroll",
+    "onScrollCapture",
+    "onScrollEnd",
+    "onScrollEndCapture",
+    "onSeeked",
+    "onSeekedCapture",
+    "onSeeking",
+    "onSeekingCapture",
+    "onSelect",
+    "onSelectCapture",
+    "onStalled",
+    "onStalledCapture",
+    "onSubmit",
+    "onSubmitCapture",
+    "onSuspend",
+    "onSuspendCapture",
+    "onTimeUpdate",
+    "onTimeUpdateCapture",
+    "onToggle",
+    "onTouchCancel",
+    "onTouchCancelCapture",
+    "onTouchEnd",
+    "onTouchEndCapture",
+    "onTouchMove",
+    "onTouchMoveCapture",
+    "onTouchStart",
+    "onTouchStartCapture",
+    "onTransitionCancel",
+    "onTransitionCancelCapture",
+    "onTransitionEnd",
+    "onTransitionEndCapture",
+    "onTransitionRun",
+    "onTransitionRunCapture",
+    "onTransitionStart",
+    "onTransitionStartCapture",
+    "onVolumeChange",
+    "onVolumeChangeCapture",
+    "onWaiting",
+    "onWaitingCapture",
+    "onWheel",
+    "onWheelCapture",
+    "part",
+    "popover",
+    "popoverTarget",
+    "popoverTargetAction",
+    "prefix",
+    "property",
+    "radioGroup",
+    "rel",
+    "resource",
+    "results",
+    "rev",
+    "role",
+    "security",
+    "slot",
+    "spellCheck",
+    "style",
+    "suppressContentEditableWarning",
+    "suppressHydrationWarning",
+    "tabIndex",
+    "translate",
+    "typeof",
+    "unselectable",
+    "vocab"
+  ],
+  "htmlAttributeSets": {}
+}

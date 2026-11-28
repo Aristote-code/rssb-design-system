@@ -213,7 +213,7 @@ export function buildPreset(json) {
   return { theme, classes, scale };
 }
 
-/** The .cjs source: plain data plus one plugin (the focus-ring utilities). */
+/** The .cjs source: plain data plus two plugins (the focus-ring utilities, corner smoothing). */
 export function presetSource(json) {
   const { theme } = buildPreset(json);
   return `// =============================================================================
@@ -255,6 +255,19 @@ module.exports = {
           "outline-color": "var(--rssb-border-focus-error)",
         },
       });
+    },
+    // Corner smoothing (Figma "corner smoothing", the iOS look): rounded corners ease into the
+    // straight edge instead of meeting it at a visible join. corner-shape is progressive: browsers
+    // without it draw the same radius as a plain round corner. rounded-full stays a true circle.
+    function rssbCornerSmoothing({ addUtilities }) {
+      const smooth = { "@supports (corner-shape: superellipse(1.5))": { "corner-shape": "superellipse(1.5)" } };
+      addUtilities(
+        Object.fromEntries(
+          ${JSON.stringify(Object.keys(theme.borderRadius).filter((k) => k !== "none" && k !== "full"))}.flatMap((k) =>
+            ["", "-t", "-b", "-s", "-e", "-l", "-r"].map((side) => [\`.rounded\${side}-\${k}\`, smooth]),
+          ),
+        ),
+      );
     },
   ],
 };

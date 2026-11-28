@@ -70,7 +70,7 @@ export function SearchTrigger() {
       onClick={open}
       aria-keyshortcuts="/ Meta+K Control+K"
       aria-label="Quick search documentation"
-      className="flex h-36 w-search-trigger max-w-full items-center gap-8 rounded-md border border-strong bg-surface pl-10 pr-8 text-left transition-colors duration-fast ease-standard hover:bg-subtle"
+      className="flex h-36 w-search-trigger max-w-full items-center gap-8 rounded-md border border-soft bg-surface shadow-control pl-10 pr-8 text-left transition-colors duration-fast ease-standard hover:bg-subtle"
     >
       <Icon name="search-normal" size={20} className="text-icon-strong" />
       <span className="flex-1 truncate text-caption-regular text-muted">Quick search…</span>

@@ -24,10 +24,10 @@ export function EmployerStep() {
   const [values, setValues] = React.useState<Values>({ sector: "", district: "" });
   const [errors, setErrors] = React.useState<Errors>({});
   const [status, setStatus] = React.useState("");
-  const refs = { sector: React.useRef<HTMLSelectElement>(null), district: React.useRef<HTMLSelectElement>(null) };
+  const refs = { sector: React.useRef<HTMLButtonElement>(null), district: React.useRef<HTMLButtonElement>(null) };
 
-  const change = (name: Name) => (event: React.ChangeEvent<HTMLSelectElement>) => {
-    const next = { ...values, [name]: event.target.value };
+  const change = (name: Name) => (value: string) => {
+    const next = { ...values, [name]: value };
     setValues(next);
     setStatus("");
     // Once a select shows an error, choosing an option clears it.
@@ -53,7 +53,7 @@ export function EmployerStep() {
         placeholder="Select a sector"
         name="sector"
         value={values.sector}
-        onChange={change("sector")}
+        onValueChange={change("sector")}
         error={errors.sector}
       >
         {SECTORS.map((s) => (
@@ -69,7 +69,7 @@ export function EmployerStep() {
         placeholder="Select a district"
         name="district"
         value={values.district}
-        onChange={change("district")}
+        onValueChange={change("district")}
         error={errors.district}
       >
         {DISTRICTS.map((d) => (

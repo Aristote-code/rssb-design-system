@@ -138,7 +138,7 @@
     {
       "name": "default",
       "default": false,
-      "intent": "The one look, the Outline Button's: bg-surface with a border-soft edge and shadow-control, radius-md, 48 tall (control-lg-height), with an md Avatar, the name in caption-bold text-primary over the role in caption-regular text-secondary, and a 20 chevron-down in icon-default.",
+      "intent": "The one look, the Outline Button's: bg-surface with a border-soft edge and shadow-control, fully round (radius-full, a pill), 48 tall (control-lg-height), with an sm Avatar (32, space-8 all round, concentric with the round end), the name in caption-bold text-primary over the role in caption-regular text-secondary, and a 16 chevron-down in icon-default.",
       "use": "The signed-in member, employer administrator, health facility officer or RSSB officer, at the end of the product header or at the foot of a side navigation.",
       "avoid": "Other people (an employee list, a reviewer): use Avatar beside the name. A sign-in link for someone not signed in: use a Button.",
       "tokens": {
@@ -303,9 +303,9 @@
   ],
   "sharedTokens": [
     {
-      "token": "space-4",
-      "var": "--rssb-space-4",
-      "value": "4px"
+      "token": "space-8",
+      "var": "--rssb-space-8",
+      "value": "8px"
     },
     {
       "token": "border-width",
@@ -313,9 +313,9 @@
       "value": "1px"
     },
     {
-      "token": "space-12",
-      "var": "--rssb-space-12",
-      "value": "12px"
+      "token": "space-16",
+      "var": "--rssb-space-16",
+      "value": "16px"
     },
     {
       "token": "space-0",
@@ -323,14 +323,9 @@
       "value": "0px"
     },
     {
-      "token": "space-8",
-      "var": "--rssb-space-8",
-      "value": "8px"
-    },
-    {
-      "token": "radius-md",
-      "var": "--rssb-radius-md",
-      "value": "8px"
+      "token": "radius-full",
+      "var": "--rssb-radius-full",
+      "value": "9999px"
     },
     {
       "token": "font-sans",
@@ -388,7 +383,7 @@
     },
     {
       "id": "avatar",
-      "relation": "The md Avatar inside the chip and in the menu's first block. Use Avatar on its own for anyone who is not the signed-in person.",
+      "relation": "The sm Avatar inside the chip and the md Avatar in the menu's first block. Use Avatar on its own for anyone who is not the signed-in person.",
       "available": true
     },
     {

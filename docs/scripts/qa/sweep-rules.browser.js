@@ -637,7 +637,8 @@
             return false;
           };
           let contentHeight = false;
-          if (component && r.height <= 64 && !el.matches("a[href]:not([data-rssb])") && !fillsBox()) {
+          // An inline element inside a sentence (a text Link) takes the line height of its text, not a box height.
+          if (component && r.height <= 64 && s.display !== "inline" && !el.matches("a[href]:not([data-rssb])") && !fillsBox()) {
             const inner = r.height - px(s.borderTopWidth) - px(s.borderBottomWidth);
             if (!onGrid(r.height) && !onGrid(inner)) {
               off.push(`height ${round(r.height)}`);
@@ -943,6 +944,9 @@
             const a = inter[i];
             const b = inter[j];
             if (a.contains(b) || b.contains(a)) continue;
+            // Two inline links in running text: a wrapped link's bounding box spans both lines, so the
+            // boxes overlap although the words never touch.
+            if (S(a).display === "inline" && S(b).display === "inline") continue;
             const o = inter2(R(a), R(b));
             if (!o || positionedBetween(a, b)) continue;
             add(scope, a, {

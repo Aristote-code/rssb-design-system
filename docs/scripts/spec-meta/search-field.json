@@ -44,7 +44,7 @@
   "states": {
     "default": {
       "trigger": "At rest and empty.",
-      "behaviour": "bg-surface fill, 1px border-strong edge, magnifier icon-default, placeholder text-muted. No Clear."
+      "behaviour": "bg-surface fill, 1px border-soft edge with shadow-control, magnifier icon-default, placeholder text-muted. No Clear."
     },
     "filled": {
       "trigger": "The box has a value (typed, pasted, or a value or defaultValue).",
@@ -64,7 +64,7 @@
     },
     "disabled": {
       "trigger": "disabled prop, or a disabled Fieldset.",
-      "behaviour": "bg-subtle fill, border-strong-disabled edge, value and magnifier text-neutral-disabled, no Clear, not focusable, not submitted; the submit Button is disabled too."
+      "behaviour": "bg-subtle fill, border-soft-disabled edge, no shadow, value and magnifier text-neutral-disabled, no Clear, not focusable, not submitted; the submit Button is disabled too."
     }
   },
   "slots": {

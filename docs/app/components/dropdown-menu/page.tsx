@@ -8,6 +8,7 @@ import {
   CardOverflowExample,
   CheckboxExample,
   ColumnVisibilityExample,
+  ContextMenuExample,
   DescriptionExample,
   DestructiveExample,
   DisabledItemsExample,
@@ -619,6 +620,35 @@ const cardCode = `{accounts.map((account) => (
   </section>
 ))}`;
 
+const contextCode = `{dependants.map((person) => (
+  <DropdownMenu key={person.id}>
+    {/* Right-click anywhere on the card opens the same menu as its more Button, at the pointer. */}
+    <DropdownMenuContextTrigger label={\`More actions for \${person.name}\`}>
+      <li className="flex min-w-0 items-center gap-12 rounded-lg border border-default bg-surface p-16 hover:bg-subtle data-[context-menu-open]:bg-subtle">
+        <Avatar size="md" name={person.name} decorative />
+        <div className="flex min-w-0 flex-1 flex-col gap-4">
+          <p className="text-content-bold text-primary">{person.name}</p>
+          <p className="text-caption-regular text-secondary">{person.detail}</p>
+        </div>
+        <DropdownMenuTrigger>
+          <Button variant="ghost" size="sm" iconOnly aria-label={\`More actions for \${person.name}\`}>
+            <Icon name="more" />
+          </Button>
+        </DropdownMenuTrigger>
+      </li>
+    </DropdownMenuContextTrigger>
+    <DropdownMenuContent align="end">
+      <DropdownMenuItem leadingIcon="eye" onSelect={() => viewCover(person.id)}>View cover</DropdownMenuItem>
+      <DropdownMenuItem leadingIcon="edit" onSelect={() => edit(person.id)}>Edit dependant</DropdownMenuItem>
+      <DropdownMenuItem leadingIcon="document-download" onSelect={() => downloadCard(person.id)}>Download member card</DropdownMenuItem>
+      <DropdownMenuSeparator />
+      <DropdownMenuItem variant="destructive" leadingIcon="trash" onSelect={() => confirmRemove(person.id)}>
+        Remove dependant
+      </DropdownMenuItem>
+    </DropdownMenuContent>
+  </DropdownMenu>
+))}`;
+
 /* The parts other than DropdownMenuItem (whose props the API reference lists from the spec). */
 const parts: { name: string; summary: string; rows: PropRow[] }[] = [
   {
@@ -638,6 +668,17 @@ const parts: { name: string; summary: string; rows: PropRow[] }[] = [
     rows: [
       { prop: "children", type: ["ReactElement"], required: true, description: "One RSSB Button: any variant and size, or iconOnly with an aria-label that names the menu and its object." },
       { prop: "asChild", type: ["boolean"], description: "Accepted for familiarity; the trigger always renders its child Button." },
+    ],
+  },
+  {
+    name: "DropdownMenuContextTrigger",
+    summary:
+      "Opens the same menu at the pointer when people right-click an area (or press Shift+F10 or the menu key on a focused element inside it). A shortcut beside the area's more Button, never instead of it. A right-click on a link, a text field or selected text keeps the browser's menu.",
+    rows: [
+      { prop: "children", type: ["ReactElement"], description: "The area: one element (a card, a list item). Leave out and pass targetRef for an element rendered elsewhere." },
+      { prop: "targetRef", type: ["RefObject<HTMLElement>"], description: "The element to listen on instead of children; TableRowActions contextMenu passes its row." },
+      { prop: "label", type: ["string"], required: true, description: "Names the menu, as the more Button's aria-label does: \"More actions for claim CLM-0142\"." },
+      { prop: "disabled", type: ["boolean"], default: "false", description: "A right-click shows the browser's menu. Turn it off together with the more Button." },
     ],
   },
   {
@@ -733,6 +774,10 @@ export default function DropdownMenuPage() {
             <Code>align=&quot;end&quot;</Code> for a trigger at the right edge; the default <Code>start</Code> under a left-aligned button.
           </>,
           "No sub-menus: group items under a DropdownMenuLabel, or move a long set of choices onto the page.",
+          <>
+            A context menu (<Code>DropdownMenuContextTrigger</Code>) repeats the more Button&apos;s menu on a right-click; the more Button always stays, for touch and
+            keyboards.
+          </>,
         ],
       }}
       examples={[
@@ -971,6 +1016,20 @@ export default function DropdownMenuPage() {
           notes: "Checkbox items show and hide columns at once and keep the menu open. Month is always shown: checked and disabled.",
           code: columnsCode,
           render: <ExampleWidth id="column-visibility" width="full"><ColumnVisibilityExample /></ExampleWidth>,
+        },
+        {
+          id: "context-menu",
+          title: "Context menu on right-click",
+          notes: (
+            <>
+              Wrap the area in <Code>DropdownMenuContextTrigger</Code> inside the same <Code>DropdownMenu</Code> as its more Button: a right-click opens the
+              same items at the pointer, to the end of it, flipping where there is no room. The card keeps its hover fill while its menu is open. Right-click
+              a card to try it.
+            </>
+          ),
+          a11y: "Shift+F10 or the menu key on the focused more Button opens it too, on the first item. Escape closes it and focus goes back to what had it. Touch and keyboard users use the more Button.",
+          code: contextCode,
+          render: <ExampleWidth id="context-menu" width="form"><ContextMenuExample /></ExampleWidth>,
         },
         {
           id: "card-overflow",

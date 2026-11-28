@@ -1,0 +1,83 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/language-switcher.spec.json. Only judgement lives here; props, values, defaults, tokens and sizes are read from registry/ui/language-switcher.tsx and tokens/tokens.json. Set status to \"approved\" when the component is reviewed.",
+  "name": "LanguageSwitcher",
+  "title": "Language switcher",
+  "status": "approved",
+  "summary": "Lets a person read the product in Kinyarwanda, English or Français: a menu Button in a header, or every language in a row on the sign-in page and the footer. Sets <html lang> when the person picks.",
+  "group": "navigation",
+  "page": "/components/language-switcher",
+  "keywords": ["language", "language switcher", "language picker", "language selector", "locale", "locale switcher", "i18n", "translation", "kinyarwanda", "english", "french", "français", "lang", "ururimi"],
+  "element": "nav",
+  "importPath": "@/components/ui/language-switcher",
+  "dependencies": [
+    "@/lib/cn (docs/lib/cn.ts)",
+    "the RSSB Dropdown menu (dropdown-menu.tsx, @radix-ui/react-dropdown-menu), Button and Icon (button.tsx, icon.tsx, icon-data.ts)",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)"
+  ],
+  "variants": {},
+  "sizes": {},
+  "states": {
+    "default": {
+      "trigger": "At rest.",
+      "behaviour": "Menu: a ghost (or outline) Button md with the global icon, the chosen language's name (its short form below 640) and a chevron. Inline: the languages in caption-medium text-secondary, the current one caption-bold text-primary, 16 apart with a border-default rule between them."
+    },
+    "hover": {
+      "trigger": "Pointer over the Button or an inline language.",
+      "behaviour": "Menu: Button ghost or outline hover. Inline: the language turns text-primary with an underline. The current one has no hover."
+    },
+    "focus-visible": {
+      "trigger": "Keyboard focus on the Button or an inline language.",
+      "behaviour": "The RSSB focus ring (border-focus, 2px, offset 2)."
+    },
+    "open": {
+      "trigger": "Menu: Enter, Space, ArrowDown or a click on the Button.",
+      "behaviour": "A Dropdown menu under the Button, aligned to its end: the label as the group heading, then one radio item per language, the chosen one ticked."
+    },
+    "changed": {
+      "trigger": "The person picks another language.",
+      "behaviour": "lang on <html> becomes the new code (unless setDocumentLang is false), onValueChange is called and the menu closes, focus back on the Button."
+    }
+  },
+  "slots": {},
+  "inheritedProps": {
+    "className": {
+      "description": "Layout only (margin, justify, width). Never colour or type."
+    },
+    "id": {
+      "description": "Id of the wrapper."
+    }
+  },
+  "accessibility": [
+    "Every language is named in its own language and carries lang, so a screen reader says \"Français\" in French and \"Kinyarwanda\" in Kinyarwanda.",
+    "Picking a language sets lang on <html> at once, so assistive technology changes voice before the new words load (setDocumentLang, default true).",
+    "Menu: the Button is named \"Language: English\" (label, then the chosen language) and is an APG menu button: Enter, Space or ArrowDown open the menu, ArrowUp opens it on the last item, the arrows move, Enter or Space choose, Escape closes and returns focus. Items are menuitemradio in a group named by label.",
+    "Below 640 the Button shows the two-letter short form; its name still says the full language.",
+    "Inline: a nav landmark named by label holding a list. Buttons carry aria-pressed; links (getHref) carry hreflang and aria-current=\"true\" on the current language. Each target is 28 tall (a transparent area 4 above and below the 20 line).",
+    "Never a flag: a flag names a country, not a language."
+  ],
+  "related": [
+    { "id": "top-bar", "relation": "TopBarLanguage is this switcher in its menu form, first of the top bar's actions." },
+    { "id": "dropdown-menu", "relation": "The menu is the RSSB Dropdown menu with a radio group." },
+    { "id": "segmented-control", "relation": "A Segmented control switches a view inside a page; the language switcher changes the language of the whole product." }
+  ],
+  "propAliases": {
+    "locale": "value",
+    "lang": "value",
+    "language": "value",
+    "defaultLocale": "defaultValue",
+    "defaultLanguage": "defaultValue",
+    "onChange": "onValueChange",
+    "onLocaleChange": "onValueChange",
+    "onLanguageChange": "onValueChange",
+    "options": "languages",
+    "locales": "languages",
+    "type": "variant",
+    "appearance": "variant",
+    "buttonVariant": "trigger",
+    "hrefFor": "getHref",
+    "updateHtmlLang": "setDocumentLang"
+  },
+  "valueAliases": {
+    "variant": { "dropdown": "menu", "select": "menu", "list": "inline", "links": "inline", "row": "inline" }
+  }
+}

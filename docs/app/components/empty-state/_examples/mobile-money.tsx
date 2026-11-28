@@ -1,3 +1,4 @@
+import { NoBankAccountIllustration } from "@/registry/illustrations";
 import { Button } from "@/registry/ui/button";
 import { EmptyState } from "@/registry/ui/empty-state";
 
@@ -10,9 +11,8 @@ export function MobileMoneySettings() {
         </h2>
         <p className="text-content-regular text-secondary">Where RSSB can send refunds and benefit payments.</p>
       </div>
-      <EmptyState
+      <EmptyState media={<NoBankAccountIllustration />}
         size="sm"
-        align="start"
         titleAs="h3"
         icon="wallet-add"
         title="No mobile money number added"

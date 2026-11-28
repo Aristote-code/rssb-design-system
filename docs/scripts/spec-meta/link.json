@@ -1,0 +1,159 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/link.spec.json. Only judgement lives here; props, values, defaults, tokens and sizes are read from registry/ui/link.tsx and tokens/tokens.json. Set status to \"approved\" when the component is reviewed.",
+  "name": "Link",
+  "title": "Link",
+  "status": "approved",
+  "summary": "An underlined text link that takes the reader to another page, a file or another site: inline in a sentence, or standalone with an optional arrow.",
+  "group": "navigation",
+  "page": "/components/link",
+  "keywords": [
+    "link",
+    "anchor",
+    "a",
+    "hyperlink",
+    "text link",
+    "inline link",
+    "external link",
+    "back link",
+    "view all",
+    "href"
+  ],
+  "element": "a",
+  "importPath": "@/components/ui/link",
+  "dependencies": [
+    "@/lib/cn (docs/lib/cn.ts)",
+    "@radix-ui/react-slot (asChild)",
+    "the RSSB Icon (icon.tsx + icon-data.ts), for the arrow and external icons",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)"
+  ],
+  "variants": {
+    "inline": {
+      "intent": "A link inside a sentence: the text's own size and weight, text-link, underlined. The default.",
+      "use": "\"Read the contribution rates before you declare.\", \"See how pensions are calculated.\"",
+      "avoid": "A link on its own line or at the end of a card (use standalone); an action on this page (use a Button, variant=\"link\" inside text)."
+    },
+    "standalone": {
+      "intent": "A link on its own: at the end of a card, a row or a list, or a back link. Its own size (sm 14/20 or md 16/24, bold), text-link, underlined, optional arrow.",
+      "use": "\"View all claims →\", \"← Claims\", \"Download the 2026 rates (PDF)\".",
+      "avoid": "Inside a sentence (use inline); the main action of a page (use a Button)."
+    }
+  },
+  "sizes": {
+    "sm": {
+      "use": "Standalone only. caption-bold (14/20), 16 icons; the target reaches 24 tall. Beside caption text, in card footers and table rows, as a back link."
+    },
+    "md": {
+      "use": "Standalone only, the default. content-bold (16/24), 20 icons. Beside body copy and under a section."
+    }
+  },
+  "states": {
+    "default": {
+      "trigger": "At rest.",
+      "behaviour": "text-link, underlined 4 below the baseline. No visited colour."
+    },
+    "hover": {
+      "trigger": "Pointer over the link.",
+      "behaviour": "text-link-hover (one step darker); the underline follows the colour."
+    },
+    "pressed": {
+      "trigger": "While the link is pressed.",
+      "behaviour": "text-link-hover."
+    },
+    "focus-visible": {
+      "trigger": "Keyboard focus.",
+      "behaviour": "The RSSB focus ring (border-focus, 2px, offset 2), radius-sm."
+    }
+  },
+  "slots": {
+    "children": "The words of the link: where it goes (\"View all claims\", \"contribution rates\"), never \"click here\" or \"read more\" alone. From the translation files.",
+    "arrow": "Standalone only: arrow-right after the label (forward) or arrow-left before it (back), 16 at sm and 20 at md, 4 from the label, decorative.",
+    "external": "The export icon after the label (16 inline and at sm, 20 at md) and the visually hidden newTabLabel, read after the label."
+  },
+  "inheritedProps": {
+    "href": {
+      "required": true,
+      "description": "Where the link goes. Required (or on the asChild child). A link without one is plain text."
+    },
+    "className": {
+      "description": "Layout only (margin, flex). Never colour, type, underline or padding."
+    },
+    "download": {
+      "description": "Downloads the file instead of opening it; say the file type and size in the label (\"2026 rates (PDF, 240 KB)\")."
+    },
+    "hrefLang": {
+      "description": "Language of the target page when it differs from this one."
+    },
+    "lang": {
+      "description": "Language of the label when it differs from the page."
+    },
+    "ref": {
+      "type": "Ref<HTMLAnchorElement>",
+      "description": "Forwarded to the <a>."
+    }
+  },
+  "accessibility": [
+    "A real <a href>: Enter follows it, it is in the tab order, and its name is its text. Never a link without href, never onClick on an <a> for an action (use a Button).",
+    "Underlined in every state, so it is told apart from the text around it by more than colour (WCAG 1.4.1). text-link is at least 4.5:1 on the page and card in both themes.",
+    "Link text says where it goes and makes sense alone (screen readers list links out of context): \"View all claims\", not \"click here\".",
+    "external adds target=\"_blank\" rel=\"noopener noreferrer\", the export icon (aria-hidden) and the visually hidden words \"(opens in a new tab)\" (newTabLabel, from the translation files), so the change of context is announced.",
+    "Arrows and icons are decorative (aria-hidden); the words carry the meaning.",
+    "Visited links are not styled differently: no colour change after a click.",
+    "A standalone sm link's target reaches 24 tall (a transparent area 2 above and below its 20 line, WCAG 2.5.8). Inline links take the line of their sentence (exempt)."
+  ],
+  "related": [
+    {
+      "id": "button",
+      "relation": "An action on this page (Remove, Show more, Resend code) is a Button; variant=\"link\" when it must sit in a line of text. A Link only goes somewhere."
+    },
+    {
+      "id": "breadcrumbs",
+      "relation": "The trail above a page title; its compact layout is a standalone back Link."
+    },
+    {
+      "id": "icon",
+      "relation": "The arrow and export icons are RSSB icons at 16 or 20."
+    }
+  ],
+  "propAliases": {
+    "to": "href",
+    "url": "href",
+    "newTab": "external",
+    "openInNewTab": "external",
+    "isExternal": "external",
+    "target": "external (sets target and rel)",
+    "icon": "arrow or external (no free icon)",
+    "trailingIcon": "arrow=\"forward\"",
+    "leadingIcon": "arrow=\"back\"",
+    "underline": "nothing: a link is always underlined",
+    "color": "nothing: a link is always text-link",
+    "colour": "nothing: a link is always text-link",
+    "tone": "nothing: a link is always text-link",
+    "disabled": "nothing: a link that cannot be followed is plain text",
+    "onClick": "a Button (a Link only navigates)",
+    "as": "asChild"
+  },
+  "valueAliases": {
+    "variant": {
+      "default": "inline",
+      "text": "inline",
+      "block": "standalone",
+      "cta": "standalone",
+      "primary": "inline",
+      "subtle": "inline"
+    },
+    "size": {
+      "small": "sm",
+      "medium": "md",
+      "default": "md",
+      "lg": "md",
+      "large": "md",
+      "xs": "sm"
+    },
+    "arrow": {
+      "right": "forward",
+      "next": "forward",
+      "left": "back",
+      "previous": "back"
+    }
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/avatar-group.spec.json. Only judgement lives here; props, values, defaults, tokens and sizes are read from registry/ui/avatar-group.tsx and tokens/tokens.json. Set status to \"approved\" when the component is reviewed.",
+  "name": "AvatarGroup",
+  "title": "Avatar group",
+  "status": "approved",
+  "summary": "The people or organisations on one thing as a row of overlapping avatars, with a +3 count for the rest and each name in a tooltip.",
+  "group": "display",
+  "page": "/components/avatar-group",
+  "keywords": [
+    "avatar group",
+    "avatar stack",
+    "stacked avatars",
+    "facepile",
+    "people",
+    "assignees",
+    "reviewers",
+    "overflow"
+  ],
+  "element": "ul",
+  "importPath": "@/components/ui/avatar-group",
+  "dependencies": [
+    "RSSB Avatar and Tooltip (docs/registry/ui/avatar.tsx, tooltip.tsx and its @radix-ui/react-tooltip), Icon (icon.tsx + icon-data.ts), beside avatar-group.tsx",
+    "@/lib/cn (docs/lib/cn.ts)",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)"
+  ],
+  "variants": {},
+  "sizes": {
+    "xs": {
+      "use": "24 avatars overlapping 4, the count in label-xs. Inline in a table cell or a list row."
+    },
+    "sm": {
+      "use": "32 avatars overlapping 8, the count in label-sm. The default: a card, a queue row, a record header."
+    },
+    "md": {
+      "use": "40 avatars overlapping 12, the count in caption-medium. A panel header or a team section."
+    },
+    "lg": {
+      "use": "48 avatars overlapping 12, the count in content-bold. The people of a record on its overview."
+    }
+  },
+  "states": {
+    "default": {
+      "trigger": "At rest.",
+      "behaviour": "The first max − 1 avatars, then \"+N\" on a bg-muted circle when there are more than max; a space-2 bg-surface ring round each."
+    },
+    "focus-visible": {
+      "trigger": "Tab onto an avatar or the count (with tooltips).",
+      "behaviour": "The focus ring round it and its tooltip: the name, or the names the count stands for."
+    },
+    "hover": {
+      "trigger": "The pointer rests on an avatar or the count (with tooltips).",
+      "behaviour": "Its tooltip after 400 ms; the next opens at once."
+    }
+  },
+  "slots": {
+    "people": "The people, in the order they matter (the assigned officer first): { name, src?, kind? }. name is the full name as stored and gives the initials, the accessible name and the tooltip.",
+    "label": "What the group is, sentence case: \"Reviewers\", \"Dependants\", \"Signatories\". Names the list.",
+    "max": "How many places show, the count included: 4 (default) shows 3 avatars and \"+N\" when there are more than 4; all of them when there are 4 or fewer.",
+    "tooltips": "true (default): each avatar and the count show their names in a Tooltip on hover and keyboard focus, and are tab stops. false when the names are printed beside the group.",
+    "text": "The words, from the translation files: more (\"{count} more\", Kinyarwanda \"abandi {count}\")."
+  },
+  "inheritedProps": {
+    "className": {
+      "description": "Layout only (margin, alignment). Never colour or size."
+    },
+    "ref": {
+      "type": "Ref<HTMLUListElement>",
+      "description": "Forwarded to the <ul>."
+    }
+  },
+  "accessibility": [
+    "A <ul> named by label, one <li> per avatar and one for the count: read as \"list, Reviewers, 4 items\".",
+    "Each avatar is role=\"img\" named by the person's name; the count reads \"3 more\" (the \"+3\" is hidden) and its tooltip lists the names it stands for.",
+    "With tooltips, each avatar and the count are tab stops that open their tooltip on focus (WAI-ARIA Tooltip pattern); Escape closes it. Without them, print the names elsewhere: never leave the hidden names unreachable.",
+    "The \"+3\" is text-secondary on bg-muted, 4.5:1 in both themes."
+  ],
+  "related": [
+    {
+      "id": "avatar",
+      "relation": "One person or organisation: Avatar."
+    },
+    {
+      "id": "user-chip",
+      "relation": "One person with their name printed: User chip."
+    },
+    {
+      "id": "tooltip",
+      "relation": "The names come from Tooltip, on hover and focus."
+    },
+    {
+      "id": "list-row-card",
+      "relation": "A list people manage (dependants, beneficiaries) with facts and actions: List row card."
+    }
+  ],
+  "propAliases": {
+    "avatars": "people",
+    "users": "people",
+    "items": "people",
+    "children": "people",
+    "limit": "max",
+    "maxCount": "max",
+    "total": "people (its length)",
+    "showTooltip": "tooltips",
+    "ariaLabel": "label",
+    "title": "label",
+    "spacing": "nothing: size sets the overlap"
+  },
+  "valueAliases": {
+    "size": {
+      "small": "sm",
+      "24": "xs",
+      "32": "sm",
+      "default": "sm",
+      "medium": "md",
+      "40": "md",
+      "large": "lg",
+      "48": "lg",
+      "xl": "lg"
+    }
+  }
+}

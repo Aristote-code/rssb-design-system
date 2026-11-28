@@ -251,11 +251,28 @@
       "props": [
         {
           "name": "children",
-          "type": "ReactElement",
+          "type": "ReactElement<{ label?: React.ReactNode }>",
           "default": null,
           "required": true,
           "source": "own",
           "description": "Exactly one option: a Radio (inside a RadioGroup, one choice) or a Checkbox with a value (inside a CheckboxGroup, several). Its label and description are the card's words."
+        },
+        {
+          "name": "icon",
+          "type": "IconName",
+          "valuesFrom": "icon.spec.json#/names",
+          "default": null,
+          "required": false,
+          "source": "own",
+          "description": "An RSSB icon name that tells the options apart at a glance (bank, wallet-money, tick-circle), drawn bulk in a 40 shell at the start of the card. The control then moves to the end. Give every card in the group an icon, or none. Decorative: hidden from screen readers."
+        },
+        {
+          "name": "price",
+          "type": "ReactNode",
+          "default": null,
+          "required": false,
+          "source": "own",
+          "description": "A price or figure shown inline after the label, one step lighter: \"RWF 3,000 a month\", \"7.5% of salary\". It is part of the option's name, so it is read with the label."
         }
       ],
       "htmlAttributes": {
@@ -393,12 +410,12 @@
     {
       "name": "selected",
       "trigger": "The Radio or Checkbox inside a CardSelectable is checked.",
-      "behaviour": "bg-primary-subtle fill, a 1px border-selected edge (no change of width), the checked control, and the description in text-primary on the tint. The checked control is the cue that does not rely on colour."
+      "behaviour": "bg-primary-subtle fill, a 1px border-selected edge (no change of width), the checked control, and the description in text-primary on the tint. The checked control is the cue that does not rely on colour. A price after the label turns text-primary; the icon shell keeps bg-surface with its border-default edge."
     },
     {
       "name": "disabled",
       "trigger": "disabled on the Radio or Checkbox inside a CardSelectable, or on its group.",
-      "behaviour": "bg-subtle fill, border-default edge, no hover; the control and label draw their disabled look and the description keeps text-muted, because it says why. A static or link card is never disabled."
+      "behaviour": "bg-subtle fill, border-default edge, no hover; the control and label draw their disabled look and the description keeps text-muted, because it says why. A static or link card is never disabled. A price after the label fades with it (text-neutral-disabled)."
     }
   ],
   "slots": [
@@ -475,7 +492,8 @@
     "A group of selectable cards is a Fieldset (RadioGroup or CheckboxGroup): legend, hint, the cards, then the error under them.",
     "Selected is shown by the checked control, not by the tint or the edge alone. The control is visible in every state.",
     "Status inside a card is a word (a Badge), never the edge colour or a dot.",
-    "Titles, eyebrows and descriptions come from the translation files and wrap; nothing is truncated, and the card grows."
+    "Titles, eyebrows and descriptions come from the translation files and wrap; nothing is truncated, and the card grows.",
+    "The icon of a selectable card (icon) is decorative (aria-hidden): the label names the option. The price (price) is placed inside the option's label, so it is part of the control's name (\"Standard RWF 5,000 a month\")."
   ],
   "devWarnings": [
     "CardHeader: a link card (CardTitle href) is one link; leave out action, or drop href and keep the action.",
@@ -539,7 +557,12 @@
     "actions": "action (on CardHeader) for a whole-card action, or CardFooter for the forward action",
     "extra": "action (on CardHeader)",
     "headingLevel": "as (on CardTitle)",
-    "level": "as (on CardTitle)"
+    "level": "as (on CardTitle)",
+    "leadingIcon": "icon (on CardSelectable)",
+    "media": "icon (on CardSelectable)",
+    "amount": "price (on CardSelectable)",
+    "cost": "price (on CardSelectable)",
+    "sublabel": "price (on CardSelectable), or the Radio or Checkbox description"
   },
   "valueAliases": {
     "variant": {

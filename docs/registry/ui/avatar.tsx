@@ -30,41 +30,43 @@ export type AvatarKind = "person" | "organisation";
 
 /**
  * Colour classes per kind, read by npm run check:contrast and npm run specs. Each class is a
- * semantic token of the same name. The avatar is not interactive: one state. The fill shows behind
- * the initials and the icon, and while an image loads.
+ * semantic token of the same name. The avatar is not interactive: one state. The lavender fill
+ * (bg-avatar, the RSSB Figma avatar) shows behind the letter and the bold (solid) icon (text-avatar), and
+ * while an image loads.
  */
 const colours: Record<AvatarKind, { bg: string; fg: string }> = {
   person: {
     bg: "bg-avatar",
-    fg: "text-secondary",
+    fg: "text-avatar",
   },
   organisation: {
     bg: "bg-avatar",
-    fg: "text-secondary",
+    fg: "text-avatar",
   },
 };
 
-/* Per size: the box (avatar-16 ... avatar-64) and the initials style (on the box; the letters inherit
-   it). No letters at 16. npm run specs reads this map. */
+/* Per size: the box (avatar-16 ... avatar-64) and the letter size, half the box (24 -> 12, as the RSSB
+   Figma avatar). One letter in the monogram family (Cloister Black, else UnifrakturMaguntia), weight
+   400. No letter at 16. npm run specs reads this map. */
 const sizes: Record<AvatarSize, string> = {
   "2xs": "size-avatar-16",
-  xs: "size-avatar-24 text-caption-bold",
-  sm: "size-avatar-32 text-caption-bold",
-  md: "size-avatar-40 text-content-bold",
-  lg: "size-avatar-48 text-content-bold",
-  xl: "size-avatar-64 text-feature-bold",
+  xs: "size-avatar-24 text-[length:calc(var(--rssb-avatar-24)/2)]",
+  sm: "size-avatar-32 text-[length:calc(var(--rssb-avatar-32)/2)]",
+  md: "size-avatar-40 text-[length:calc(var(--rssb-avatar-40)/2)]",
+  lg: "size-avatar-48 text-[length:calc(var(--rssb-avatar-48)/2)]",
+  xl: "size-avatar-64 text-[length:calc(var(--rssb-avatar-64)/2)]",
 };
 
 /* Per size: how many initials fit, the fallback icon (icon-16 at 16 to 32, icon-20 at 40, icon-24 at
-   48 and 64), and the organisation radius (radius-sm at 16 and 24, radius-md from 32). One initial at
-   24: two 14px letters do not fit a 24 circle and 10px letters are too small to read. */
+   48 and 64), and the organisation radius (radius-sm at 16 and 24, radius-md from 32). One letter at
+   every size (the first letter of the name), as the RSSB Figma avatar. */
 const content: Record<AvatarSize, { letters: 0 | 1 | 2; icon: IconSize; square: string }> = {
   "2xs": { letters: 0, icon: 16, square: "rounded-sm" },
   xs: { letters: 1, icon: 16, square: "rounded-sm" },
-  sm: { letters: 2, icon: 16, square: "rounded-md" },
-  md: { letters: 2, icon: 20, square: "rounded-md" },
-  lg: { letters: 2, icon: 24, square: "rounded-md" },
-  xl: { letters: 2, icon: 24, square: "rounded-md" },
+  sm: { letters: 1, icon: 16, square: "rounded-md" },
+  md: { letters: 1, icon: 20, square: "rounded-md" },
+  lg: { letters: 1, icon: 24, square: "rounded-md" },
+  xl: { letters: 1, icon: 24, square: "rounded-md" },
 };
 
 /* A fixed square that never shrinks in a flex row; the content is centred and clipped to the shape.
@@ -139,12 +141,12 @@ export const Avatar = React.forwardRef<HTMLSpanElement, AvatarProps>(function Av
       className={cn(base, box, kind === "organisation" ? s.square : "rounded-full", c.bg, c.fg, className)}
     >
       {initials ? (
-        <span aria-hidden="true" data-part="initials">
+        <span aria-hidden="true" data-part="initials" className="font-monogram [font-weight:400]">
           {initials}
         </span>
       ) : (
         <span aria-hidden="true" data-part="icon" className="flex">
-          <Icon name={kind === "organisation" ? "building" : "user"} size={s.icon} />
+          <Icon name={kind === "organisation" ? "building" : "user"} size={s.icon} variant="bold" />
         </span>
       )}
       {src && !failed ? (

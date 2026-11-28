@@ -129,6 +129,29 @@ export function BenefitCards() {
   );
 }
 
+// Bold (solid) marks a selected or active state in a control (the variant follows the state, or the
+// control states it) and solid marks outside controls (a filled rating star beside its words).
+export function SavedToggle({ saved, onToggle }: { saved: boolean; onToggle: () => void }) {
+  return (
+    <div className="flex items-center gap-8">
+      <Button iconOnly variant="ghost" aria-label="Save claim" aria-pressed={saved} onClick={onToggle}>
+        <Icon name="save-2" variant={saved ? "bold" : "linear"} />
+      </Button>
+      <Button iconOnly variant="ghost" aria-label="Mark as favourite" aria-pressed={saved} onClick={onToggle}>
+        {saved ? <Icon name="star" variant="bold" /> : <Icon name="star" />}
+      </Button>
+      <Link href="/home" aria-current="page" className="flex items-center gap-4 text-primary">
+        <Icon name="home" variant="bold" />
+        Home
+      </Link>
+      <p className="flex items-center gap-4 text-content-regular text-primary">
+        <Icon name="star" variant="bold" size={16} />
+        Rated 4 of 5
+      </p>
+    </div>
+  );
+}
+
 // Parts are checked against their own props; raw inputs that no component replaces are fine.
 export function ContactForm({ token, onDelete }: { token: string; onDelete: () => void }) {
   return (

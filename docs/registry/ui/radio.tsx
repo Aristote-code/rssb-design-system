@@ -40,7 +40,8 @@ export type RadioOrientation = "vertical" | "horizontal";
  * checks the rendered colours against it). Values are token classes; bg = the fill a part sits on,
  * fg = the part drawn on it, null = transparent (the surface behind). The classes that draw them
  * are in `classes` below.
- *   unchecked       the empty circle: fill and the edge that identifies it; faded when disabled
+ *   unchecked       the empty circle: fill and the light control edge (border-soft, as every
+ *                   control); faded when disabled
  *   uncheckedHover  the empty circle's edge while the pointer is over the row
  *   error           the empty circle's edge while the group shows an error
  *   checked         the chosen circle (fill) and its centre dot (fg); hover and disabled
@@ -56,9 +57,9 @@ export type RadioOrientation = "vertical" | "horizontal";
 const colours = {
   unchecked: {
     bg: "bg-surface",
-    border: "border-strong",
+    border: "border-soft",
     bgDisabled: "bg-subtle",
-    borderDisabled: "border-strong-disabled",
+    borderDisabled: "border-soft-disabled",
   },
   uncheckedHover: {
     bg: "bg-surface",
@@ -98,12 +99,12 @@ const colours = {
  */
 const classes = {
   circle: {
-    unchecked: "bg-surface border-strong",
+    unchecked: "bg-surface border-soft",
     uncheckedHover: "group-hover/radio:border-primary",
     error: "bg-surface border-error",
     checked: "bg-primary border-selection-on",
     checkedHover: "group-hover/radio:bg-primary-hover",
-    uncheckedDisabled: "bg-subtle border-strong-disabled",
+    uncheckedDisabled: "bg-subtle border-soft-disabled",
     checkedDisabled: "bg-primary-disabled border-selection-on-disabled",
   },
   dot: { enabled: "text-on-primary", disabled: "text-on-primary-disabled" },

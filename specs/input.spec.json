@@ -361,7 +361,7 @@
     {
       "name": "default",
       "trigger": "At rest, empty or filled.",
-      "behaviour": "bg-surface fill, 1px border-strong edge, value text-primary, placeholder text-muted."
+      "behaviour": "bg-surface fill, 1px border-soft edge with shadow-control, value text-primary, placeholder text-muted."
     },
     {
       "name": "hover",
@@ -381,7 +381,7 @@
     {
       "name": "disabled",
       "trigger": "disabled prop, or a disabled Fieldset.",
-      "behaviour": "bg-subtle fill, border-strong-disabled edge, value and affixes text-neutral-disabled (3:1 at least), not-allowed pointer; not focusable, not submitted. The label stays text-secondary."
+      "behaviour": "bg-subtle fill, border-soft-disabled edge, no shadow, value and affixes text-neutral-disabled (3:1 at least), not-allowed pointer; not focusable, not submitted. The label stays text-secondary."
     },
     {
       "name": "read-only",

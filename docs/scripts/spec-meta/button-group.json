@@ -1,0 +1,126 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/button-group.spec.json. Only judgement lives here; props, values, defaults, tokens and sizes are read from registry/ui/button-group.tsx and tokens/tokens.json. The spec's top-level props describe ButtonGroup (the bar, which holds the size); ButtonGroupItem, one action, is generated into the spec's \"parts\". The colour tokens per part are the `colours` table in the source (checked by npm run check:contrast).",
+  "name": "ButtonGroup",
+  "title": "Button group",
+  "status": "approved",
+  "summary": "Two to five related actions joined into one bar, such as Archive, Edit and Delete over a record, or Zoom out and Zoom in on a document. Each item acts at once; an item can also be a toggle that stays pressed.",
+  "group": "actions",
+  "page": "/components/button-group",
+  "keywords": [
+    "button group",
+    "buttons",
+    "toolbar",
+    "joined buttons",
+    "attached buttons",
+    "split actions",
+    "toggle buttons",
+    "toggle group",
+    "action bar",
+    "icon buttons"
+  ],
+  "element": "div",
+  "importPath": "@/components/ui/button-group",
+  "dependencies": [
+    "@/lib/cn (docs/lib/cn.ts)",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)",
+    "RSSB Icon: icon.tsx and icon-data.ts (docs/registry/ui/), beside button-group.tsx",
+    "Exports: ButtonGroup, ButtonGroupItem"
+  ],
+  "replacesElements": [],
+  "variants": {},
+  "sizes": {
+    "sm": {
+      "use": "36 tall (button-sm-height), 16 icons. In a dense toolbar: a table toolbar, a document viewer, beside sm Buttons."
+    },
+    "md": {
+      "use": "40 tall (button-md-height), 20 icons. The default: over a record or a list, beside md Buttons and fields."
+    },
+    "lg": {
+      "use": "48 tall (button-lg-height), 20 icons. Beside lg Buttons on a phone screen with large targets."
+    }
+  },
+  "states": {
+    "default": {
+      "trigger": "At rest.",
+      "behaviour": "Label and icon in text-secondary on bg-surface; the bar shares one border-soft edge and one shadow-control."
+    },
+    "hover": {
+      "trigger": "Pointer over an item.",
+      "behaviour": "The item's fill steps to bg-muted and its label to text-primary; pressing steps the fill to bg-muted-hover."
+    },
+    "focus-visible": {
+      "trigger": "Keyboard focus (Tab: every item is its own stop).",
+      "behaviour": "The focus-ring-width outline in border-focus, focus-ring-offset outside the item, drawn above its neighbours."
+    },
+    "pressed": {
+      "trigger": "pressed={true} on a toggle item (aria-pressed=\"true\").",
+      "behaviour": "The item stays bg-muted with a text-primary label; its leading icon turns bold."
+    },
+    "disabled": {
+      "trigger": "disabled on a ButtonGroupItem.",
+      "behaviour": "Label text-neutral-disabled with a border-soft-disabled edge, not-allowed pointer, no hover; skipped by Tab."
+    }
+  },
+  "slots": {
+    "children": "Two to five ButtonGroupItem elements: a verb (\"Archive\") with an optional leadingIcon, or an iconOnly item holding one <Icon> with aria-label."
+  },
+  "inheritedProps": {
+    "aria-label": {
+      "description": "Names the set of actions: \"Claim actions\", \"Zoom\". Required (or aria-labelledby)."
+    },
+    "className": {
+      "description": "Layout only (margin, self-end, a grid place). Never colour, height, padding or radius."
+    },
+    "ref": {
+      "type": "Ref<HTMLDivElement>",
+      "description": "Forwarded to the group <div>."
+    }
+  },
+  "accessibility": [
+    "role=\"group\" named with aria-label (\"Claim actions\"), so the set is announced as one thing.",
+    "Every item is a native <button>, its own Tab stop; Enter and Space press it. The focus ring is drawn above the neighbouring items.",
+    "An iconOnly item needs aria-label naming the action (\"Zoom in\", \"Next page\").",
+    "A toggle item (pressed) sets aria-pressed true or false, so its state is read; the pressed look is the fill, the label and the bold icon together, never colour alone.",
+    "Disabled items use the disabled attribute: skipped by Tab and not announced as actionable."
+  ],
+  "related": [
+    {
+      "id": "segmented-control",
+      "relation": "Choosing one view out of several (Month or Year, List or Map) is a SegmentedControl, with radio semantics; a ButtonGroup holds actions."
+    },
+    {
+      "id": "button",
+      "relation": "One or two separate actions are Buttons. A ButtonGroup items share one edge and the Outline Button's colours."
+    },
+    {
+      "id": "dropdown-menu",
+      "relation": "More than five actions, or rare ones: the last item opens a DropdownMenu (More)."
+    },
+    {
+      "id": "pagination",
+      "relation": "Pages of a table use Pagination; a ButtonGroup Previous | Next suits a document or a carousel."
+    },
+    {
+      "id": "action-footer",
+      "relation": "The Cancel and Submit at the end of a form are separate Buttons in an ActionFooter, never a ButtonGroup."
+    }
+  ],
+  "propAliases": {
+    "items": "one ButtonGroupItem per action",
+    "options": "one ButtonGroupItem per action",
+    "variant": "nothing: one look (the Outline Button's colours)",
+    "attached": "nothing: items always share one edge",
+    "selected": "pressed",
+    "active": "pressed",
+    "icon": "leadingIcon"
+  },
+  "valueAliases": {
+    "size": {
+      "small": "sm",
+      "medium": "md",
+      "large": "lg",
+      "xs": "sm",
+      "default": "md"
+    }
+  }
+}

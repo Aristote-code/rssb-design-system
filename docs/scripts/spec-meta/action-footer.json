@@ -1,0 +1,111 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/action-footer.spec.json. Only judgement lives here; props, values, defaults, tokens and sizes are read from registry/ui/action-footer.tsx and tokens/tokens.json. The colour tokens per part are the `colours` table in the source (checked by npm run check:contrast).",
+  "name": "ActionFooter",
+  "title": "Action footer",
+  "status": "approved",
+  "summary": "The row of buttons that ends a form or a page: the safe action, then the main one, with an optional quiet action or status at the start. Inline under the last field, or sticky at the bottom of a long form. Stacks on phones, the main action on top.",
+  "group": "layout",
+  "page": "/components/action-footer",
+  "keywords": [
+    "action footer",
+    "form footer",
+    "action bar",
+    "sticky footer",
+    "button bar",
+    "form actions",
+    "page actions",
+    "submit bar",
+    "bottom bar",
+    "save bar",
+    "footer buttons"
+  ],
+  "element": "div",
+  "importPath": "@/components/ui/action-footer",
+  "dependencies": [
+    "@/lib/cn (docs/lib/cn.ts)",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)",
+    "RSSB Button (docs/registry/ui/button.tsx) for the actions"
+  ],
+  "variants": {},
+  "sizes": {},
+  "states": {
+    "default": {
+      "trigger": "position=\"inline\" (default).",
+      "behaviour": "A border-default line above, space-24 over the buttons; the actions at the end, the start slot at the start."
+    },
+    "sticky": {
+      "trigger": "position=\"sticky\".",
+      "behaviour": "Pinned to the bottom of the scrolling page or panel (z-sticky) on bg-surface with the same line, space-16 round the buttons."
+    },
+    "stacked": {
+      "trigger": "Below the sm breakpoint (640).",
+      "behaviour": "Every Button takes the full width; the primary on top, the safe action under it, the start slot last."
+    }
+  },
+  "slots": {
+    "children": "The actions: the safe Button(s) first (outline: Cancel, Back), the primary Button last (Submit claim, Save changes). One primary at most.",
+    "start": "A quiet action (Button tertiary or link: Save draft) or a short status (\"Saved at 10:42\", \"Step 2 of 4\"), at the start."
+  },
+  "inheritedProps": {
+    "className": {
+      "description": "Layout only (margin, a grid place). Never colour, padding or position."
+    },
+    "ref": {
+      "type": "Ref<HTMLDivElement>",
+      "description": "Forwarded to the footer <div>."
+    }
+  },
+  "accessibility": [
+    "The DOM order is the safe action, then the main action, at every width: Tab reaches Cancel before Submit claim, as people read the row. Below 640 the main action is drawn on top (column-reverse) without changing that order.",
+    "A sticky footer covers the bottom of the page: give the scrolling container scroll-padding-bottom the footer's height (scroll-pb-*), so a focused field is never hidden under it (WCAG 2.4.11).",
+    "A status in the start slot that changes (\"Saved at 10:42\") is a polite live region (role=\"status\"), so it is read without moving focus.",
+    "The buttons keep their own names; never an icon-only Button in an action footer."
+  ],
+  "related": [
+    {
+      "id": "button",
+      "relation": "The actions are Buttons: outline for the safe action, primary for the main one, destructive for a removal."
+    },
+    {
+      "id": "form-section",
+      "relation": "A long settings form is FormSections, ended by one ActionFooter."
+    },
+    {
+      "id": "modal",
+      "relation": "A Modal ends with ModalFooter, which lays out its own buttons; use ActionFooter on pages and in panels."
+    },
+    {
+      "id": "drawer",
+      "relation": "A Drawer ends with DrawerFooter; use ActionFooter on pages."
+    },
+    {
+      "id": "stepper",
+      "relation": "A step of a wizard ends with an ActionFooter align=\"between\": Back at the start, Continue at the end."
+    },
+    {
+      "id": "button-group",
+      "relation": "Related actions that act at once on a record are a ButtonGroup; the actions that end a form are an ActionFooter."
+    }
+  ],
+  "propAliases": {
+    "sticky": "position=\"sticky\"",
+    "fixed": "position=\"sticky\"",
+    "primaryAction": "children (the last Button)",
+    "secondaryAction": "children (the first Button)",
+    "leading": "start",
+    "status": "start",
+    "justify": "align"
+  },
+  "valueAliases": {
+    "position": {
+      "fixed": "sticky",
+      "static": "inline",
+      "bottom": "sticky"
+    },
+    "align": {
+      "right": "end",
+      "space-between": "between",
+      "split": "between"
+    }
+  }
+}

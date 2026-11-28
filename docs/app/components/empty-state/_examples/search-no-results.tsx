@@ -1,4 +1,5 @@
 "use client";
+import { NoResultsIllustration } from "@/registry/illustrations";
 
 import * as React from "react";
 import { Button } from "@/registry/ui/button";
@@ -46,7 +47,7 @@ export function MemberSearch() {
           ))}
         </ul>
       ) : (
-        <EmptyState
+        <EmptyState media={<NoResultsIllustration />}
           size="sm"
           variant="no-results"
           title={`No members match “${query.trim()}”`}

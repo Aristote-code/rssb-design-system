@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 import { Button } from "@/registry/ui/button";
 import { Fieldset, FieldTextProvider } from "@/registry/ui/field";
 import { Input } from "@/registry/ui/input";
-import { Select, SelectGroup, SelectItem, type SelectProps } from "@/registry/ui/select";
+import { Select, SelectGroup, SelectItem, SelectSeparator, type SelectProps } from "@/registry/ui/select";
 import { DISTRICTS } from "../_examples/places";
 import { SubmitFixture } from "./submit";
 import "../states.css";
 
 /**
  * Test fixture (not in the nav, not indexed): every Select size x state x slot, one per [data-case]
- * cell, for tests/select.test.mjs and review screenshots. Hover and focus are driven by the test with
+ * cell (the groups slot with a SelectSeparator; the open list is checked on fx-district and fx-groups), for tests/select.test.mjs and review screenshots. Hover and focus are driven by the test with
  * a real pointer and keyboard; the "forced" row draws them statically for screenshots.
  */
 export const metadata: Metadata = { title: "Select fixtures", robots: { index: false } };
@@ -45,6 +45,7 @@ const grouped = (
         </SelectItem>
       ))}
     </SelectGroup>
+    <SelectSeparator />
     <SelectGroup label="Southern Province">
       {["Gisagara", "Huye", "Kamonyi", "Muhanga", "Nyamagabe", "Nyanza", "Nyaruguru", "Ruhango"].map((d) => (
         <SelectItem key={d} value={d}>

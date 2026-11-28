@@ -1,10 +1,10 @@
 {
-  "date": "2026-11-27T15:34:41.810Z",
-  "base": "http://localhost:3361",
-  "runs": 188,
-  "pages": 47,
-  "seconds": 779,
-  "partial": false,
+  "date": "2026-11-27T22:32:07.547Z",
+  "base": "http://localhost:3380",
+  "runs": 8,
+  "pages": 2,
+  "seconds": 36,
+  "partial": true,
   "failures": [],
   "rules": {
     "align-edge": {

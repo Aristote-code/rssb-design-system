@@ -1,0 +1,82 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/section-nav.spec.json. Only judgement lives here; props, values, defaults, tokens and sizes are read from registry/ui/section-nav.tsx and tokens/tokens.json. Set status to \"approved\" when the component is reviewed.",
+  "name": "SectionNav",
+  "title": "Section nav",
+  "status": "approved",
+  "summary": "The in-page links of a long page, such as a claims officer's case review: each jumps to its section, and the section in view is marked as the person scrolls.",
+  "group": "navigation",
+  "page": "/components/section-nav",
+  "keywords": ["section nav", "section navigation", "in-page navigation", "on this page", "table of contents", "toc", "scroll spy", "scrollspy", "anchor links", "jump links", "page outline", "vertical tabs", "tab menu vertical"],
+  "element": "nav",
+  "importPath": "@/components/ui/section-nav",
+  "dependencies": [
+    "@/lib/cn (docs/lib/cn.ts)",
+    "the RSSB Badge and Icon (badge.tsx, icon.tsx + icon-data.ts)",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)"
+  ],
+  "variants": {},
+  "sizes": {},
+  "states": {
+    "default": {
+      "trigger": "At rest.",
+      "behaviour": "fill: rows 36 tall (padding 8 12), radius-md, 4 apart, caption-medium text-secondary, no fill. line: links 12 from a border-default rule down the start edge."
+    },
+    "hover": {
+      "trigger": "Pointer over a link that is not current.",
+      "behaviour": "fill: bg-subtle and text-primary. line: text-primary."
+    },
+    "focus-visible": {
+      "trigger": "Keyboard focus on a link.",
+      "behaviour": "The RSSB focus ring around the link, radius-md."
+    },
+    "current": {
+      "trigger": "The section in view (scroll-spy), the section just pressed, or current.",
+      "behaviour": "aria-current=\"location\"; caption-bold text-link. fill: bg-primary-subtle and the icon bold. line: a 2 wide bg-primary bar over the rule."
+    },
+    "horizontal": {
+      "trigger": "layout=\"auto\" below 1024, or layout=\"horizontal\".",
+      "behaviour": "The links in one row that scrolls sideways, in the fill look; labels stay on one line; the current one is scrolled into view. The title is hidden (it still names the landmark)."
+    }
+  },
+  "slots": {},
+  "inheritedProps": {
+    "className": {
+      "description": "Layout only: lg:sticky lg:top-24 to keep the rail in view, width, margin. Never colour or type."
+    },
+    "id": {
+      "description": "Id of the nav landmark."
+    }
+  },
+  "accessibility": [
+    "A <nav> landmark named by title (aria-labelledby) or by label (default \"On this page\"), holding a list of links to #id: they work without script and can be opened or copied.",
+    "The section in view carries aria-current=\"location\"; marked by caption-bold and the fill or bar, not by colour alone.",
+    "Pressing a link scrolls to the section (instantly with prefers-reduced-motion), moves focus to it (tabindex=\"-1\" added) so the next Tab continues inside the section, and updates the address's hash.",
+    "Tab moves through the links in order; Enter follows. It is a list of links, not a tablist.",
+    "A count is a Badge after the label and part of the link's name (\"Documents 4\").",
+    "Every link is 36 tall at least; in the vertical rail long labels wrap, never cut."
+  ],
+  "related": [
+    { "id": "tabs", "relation": "Tabs show one panel at a time; the section nav moves through sections that are all on the page." },
+    { "id": "side-navigation", "relation": "The product's main navigation between pages; the section nav moves within one page." },
+    { "id": "stepper", "relation": "A Stepper shows progress through a process; the section nav has no order to complete." }
+  ],
+  "propAliases": {
+    "sections": "items",
+    "links": "items",
+    "activeId": "current",
+    "active": "current",
+    "value": "current",
+    "onChange": "onCurrentChange",
+    "onActiveChange": "onCurrentChange",
+    "scrollOffset": "offset",
+    "topOffset": "offset",
+    "container": "scrollRoot",
+    "heading": "title",
+    "orientation": "layout",
+    "type": "variant"
+  },
+  "valueAliases": {
+    "variant": { "default": "fill", "pills": "fill", "border": "line", "toc": "line" },
+    "layout": { "row": "horizontal", "column": "vertical", "responsive": "auto" }
+  }
+}

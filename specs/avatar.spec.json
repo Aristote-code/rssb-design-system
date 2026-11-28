@@ -3,7 +3,7 @@
   "title": "Avatar",
   "id": "avatar",
   "status": "approved",
-  "summary": "A person (a circle) or an organisation (a rounded square) shown as a small mark beside or in place of their name: the initials of the name, or an icon when there is no name. Not interactive and never a status.",
+  "summary": "A person (a circle) or an organisation (a rounded square) shown as a small mark beside or in place of their name: the first letter of the name in the monogram face (Cloister Black), or an icon when there is no name. Not interactive and never a status.",
   "group": "display",
   "page": "/components/avatar",
   "generated": {
@@ -122,12 +122,6 @@
       "name": "xs",
       "default": false,
       "use": "24 (avatar-24), one initial in caption-bold. Beside one line of text: table cells, activity history, a reviewer's name.",
-      "label": {
-        "style": "caption-bold",
-        "fontSize": "14px",
-        "lineHeight": "20px",
-        "fontWeight": 700
-      },
       "tokens": [
         "avatar-24"
       ]
@@ -135,13 +129,7 @@
     {
       "name": "sm",
       "default": false,
-      "use": "32 (avatar-32), two initials in caption-bold. Compact lists with a name and one line under it.",
-      "label": {
-        "style": "caption-bold",
-        "fontSize": "14px",
-        "lineHeight": "20px",
-        "fontWeight": 700
-      },
+      "use": "32 (avatar-32), a 16 monogram letter. Compact lists with a name and one line under it.",
       "tokens": [
         "avatar-32"
       ]
@@ -149,13 +137,7 @@
     {
       "name": "md",
       "default": true,
-      "use": "40 (avatar-40), two initials in content-bold. The default: list rows with a name and a second line, the User chip.",
-      "label": {
-        "style": "content-bold",
-        "fontSize": "16px",
-        "lineHeight": "24px",
-        "fontWeight": 700
-      },
+      "use": "40 (avatar-40), a 20 monogram letter. The default: list rows with a name and a second line, the User chip.",
       "tokens": [
         "avatar-40"
       ]
@@ -163,13 +145,7 @@
     {
       "name": "lg",
       "default": false,
-      "use": "48 (avatar-48), two initials in content-bold. The person or organisation a section is about: dependants, the bank a pension is paid to.",
-      "label": {
-        "style": "content-bold",
-        "fontSize": "16px",
-        "lineHeight": "24px",
-        "fontWeight": 700
-      },
+      "use": "48 (avatar-48), a 24 monogram letter. The person or organisation a section is about: dependants, the bank a pension is paid to.",
       "tokens": [
         "avatar-48"
       ]
@@ -177,13 +153,7 @@
     {
       "name": "xl",
       "default": false,
-      "use": "64 (avatar-64), two initials in feature-bold. The header of a member or employer profile.",
-      "label": {
-        "style": "feature-bold",
-        "fontSize": "24px",
-        "lineHeight": "32px",
-        "fontWeight": 700
-      },
+      "use": "64 (avatar-64), a 32 monogram letter. The header of a member or employer profile.",
       "tokens": [
         "avatar-64"
       ]

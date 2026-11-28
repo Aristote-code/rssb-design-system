@@ -1,0 +1,133 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/featured-icon.spec.json. Only judgement lives here; props, values, defaults, tokens and sizes are read from registry/ui/featured-icon.tsx and tokens/tokens.json. The colour tokens per part are the `colours` table in the source (checked by npm run check:contrast).",
+  "name": "FeaturedIcon",
+  "title": "Featured icon",
+  "status": "approved",
+  "summary": "One RSSB icon in a round or square holder that says what a surface is about at a glance: the icon in a Modal or Drawer header, on a card, a list row or a timeline event. Decorative; the title beside it carries the meaning.",
+  "group": "display",
+  "page": "/components/featured-icon",
+  "keywords": [
+    "featured icon",
+    "icon shell",
+    "icon holder",
+    "icon badge",
+    "icon circle",
+    "icon container",
+    "feature icon",
+    "modal icon",
+    "header icon",
+    "icon tile"
+  ],
+  "element": "span",
+  "importPath": "@/components/ui/featured-icon",
+  "dependencies": [
+    "@/lib/cn (docs/lib/cn.ts)",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)",
+    "RSSB Icon: icon.tsx and icon-data.ts (docs/registry/ui/), beside featured-icon.tsx"
+  ],
+  "variants": {},
+  "sizes": {
+    "sm": {
+      "use": "32 (avatar-32), a 16 icon. A timeline event or a list row in a side panel, beside one or two lines of caption text."
+    },
+    "md": {
+      "use": "40 (avatar-40), a 20 icon. The default: a card, a list row, a timeline event on a page, a short notice."
+    },
+    "lg": {
+      "use": "48 (avatar-48), a 24 icon. The Drawer header (ring); a feature tile."
+    },
+    "xl": {
+      "use": "64 (empty-state-media), a 24 icon. The Modal header (ring) and a centred notice."
+    }
+  },
+  "states": {
+    "default": {
+      "trigger": "Always.",
+      "behaviour": "Read-only: no hover, focus or disabled state. Hidden from screen readers (aria-hidden)."
+    }
+  },
+  "slots": {
+    "icon": "The RSSB icon that names the subject: receipt-text (a claim), wallet-money (a payment), trash (a removal), tick-circle (done). Drawn bulk in light and outline, bold in ring and solid.",
+    "variant": "light (default): a tinted circle. ring: a tinted circle around a solid circle (Modal and Drawer headers). solid: a solid square. outline: a white square with an edge (Card).",
+    "tone": "primary (default), success, warning, error or neutral: the meaning of the surface, matching its main action (error with a destructive confirmation)."
+  },
+  "inheritedProps": {
+    "className": {
+      "description": "Layout only (margin, self-start, a grid place). Never colour, size, padding or radius."
+    },
+    "ref": {
+      "type": "Ref<HTMLSpanElement>",
+      "description": "Forwarded to the holder <span>."
+    }
+  },
+  "accessibility": [
+    "Always decorative: aria-hidden on the holder, so nothing is read. The title or label beside it says what it means; never use a FeaturedIcon alone to carry a status or an action.",
+    "Never interactive: it takes no focus and no click. An icon that does something is an iconOnly Button.",
+    "Every tone's icon meets 3:1 on its fill in both themes (npm run check:contrast checks each pair in the colours table).",
+    "The tone repeats a meaning the words already give (a red icon above \"Remove dependant?\"); colour is never the only cue."
+  ],
+  "related": [
+    {
+      "id": "modal",
+      "relation": "ModalHeader draws its icon prop with FeaturedIcon (ring, xl)."
+    },
+    {
+      "id": "drawer",
+      "relation": "DrawerHeader draws its icon prop with FeaturedIcon (ring, lg)."
+    },
+    {
+      "id": "timeline",
+      "relation": "A TimelineItem with icon draws it as a FeaturedIcon (light), for an event done by the system or an organisation."
+    },
+    {
+      "id": "empty-state",
+      "relation": "An empty region uses EmptyState with an illustration; a FeaturedIcon is for a surface that has content."
+    },
+    {
+      "id": "avatar",
+      "relation": "A person or an organisation is an Avatar, never a FeaturedIcon."
+    },
+    {
+      "id": "badge",
+      "relation": "A status in words is a Badge; a FeaturedIcon only illustrates."
+    }
+  ],
+  "propAliases": {
+    "color": "tone",
+    "colour": "tone",
+    "theme": "variant",
+    "shape": "variant",
+    "name": "icon",
+    "iconName": "icon"
+  },
+  "valueAliases": {
+    "tone": {
+      "brand": "primary",
+      "gray": "neutral",
+      "grey": "neutral",
+      "danger": "error",
+      "destructive": "error",
+      "info": "primary",
+      "positive": "success"
+    },
+    "variant": {
+      "gradient": "ring",
+      "double": "ring",
+      "dark": "solid",
+      "filled": "solid",
+      "modern": "outline",
+      "bordered": "outline",
+      "subtle": "light",
+      "soft": "light",
+      "tinted": "light"
+    },
+    "size": {
+      "small": "sm",
+      "medium": "md",
+      "large": "lg",
+      "xlarge": "xl",
+      "xs": "sm",
+      "2xl": "xl"
+    }
+  }
+}

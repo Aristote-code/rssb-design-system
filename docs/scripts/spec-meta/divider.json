@@ -1,0 +1,87 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/divider.spec.json. Only judgement lives here; props, values, defaults, tokens and sizes are read from registry/ui/divider.tsx and tokens/tokens.json. Set status to \"approved\" when the component is reviewed.",
+  "name": "Divider",
+  "title": "Divider",
+  "status": "approved",
+  "summary": "A 1px rule that separates groups of content, horizontal or vertical, with an optional short centred label such as \"or\".",
+  "group": "display",
+  "page": "/components/divider",
+  "keywords": [
+    "divider",
+    "separator",
+    "rule",
+    "hr",
+    "horizontal rule",
+    "line",
+    "content divider",
+    "vertical divider",
+    "or divider"
+  ],
+  "element": "div",
+  "importPath": "@/components/ui/divider",
+  "dependencies": [
+    "@/lib/cn (docs/lib/cn.ts)",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)"
+  ],
+  "states": {
+    "default": {
+      "trigger": "Always.",
+      "behaviour": "A 1px border-default rule; a label is caption-medium in text-secondary, space-12 from each rule. Not interactive."
+    }
+  },
+  "slots": {
+    "label": "Optional, horizontal only: one to three words centred between two rules (\"or\", \"Earlier\", \"2025\"). From the translation files."
+  },
+  "inheritedProps": {
+    "className": {
+      "description": "Layout only: margin above and below (my-16, my-24), width. Never colour or thickness."
+    },
+    "id": {
+      "description": "Id of the divider."
+    },
+    "ref": {
+      "type": "Ref<HTMLDivElement>",
+      "description": "Forwarded to the root <div>."
+    }
+  },
+  "accessibility": [
+    "Decorative by default (aria-hidden): headings and space already structure the content, and screen readers should not announce a line.",
+    "decorative={false} makes it role=\"separator\" with aria-orientation, for a break the reader should hear; a labelled separator takes its label as its name.",
+    "A label on a decorative divider is plain text read in order (\"or\" between two ways to sign in); the two rules around it are hidden.",
+    "The rule is border-default, a soft decorative edge: never the only thing that tells two groups apart (keep space or a heading too).",
+    "Never use a divider as a focusable or clickable element."
+  ],
+  "related": [
+    {
+      "id": "card",
+      "relation": "Page sections are headings and dividers, not cards; inside a card, a divider separates groups."
+    },
+    {
+      "id": "dropdown-menu",
+      "relation": "Menus use DropdownMenuSeparator, not a Divider."
+    }
+  ],
+  "propAliases": {
+    "direction": "orientation",
+    "vertical": "orientation=\"vertical\"",
+    "text": "label",
+    "children": "label",
+    "title": "label",
+    "variant": "nothing: one look (label is optional)",
+    "color": "nothing: always border-default",
+    "colour": "nothing: always border-default",
+    "thickness": "nothing: always 1px",
+    "spacing": "className (my-16, my-24)",
+    "role": "decorative={false}"
+  },
+  "valueAliases": {
+    "orientation": {
+      "row": "vertical",
+      "column": "horizontal",
+      "x": "horizontal",
+      "y": "vertical",
+      "h": "horizontal",
+      "v": "vertical"
+    }
+  }
+}

@@ -31,6 +31,11 @@ import { StatementDelivery } from "./_examples/selectable-chosen";
 import { PensionStart } from "./_examples/selectable-disabled";
 import { CoverLevel } from "./_examples/selectable-error";
 import { SavingsPlan } from "./_examples/selectable-grid";
+import { CheckerDecision } from "./_examples/selectable-decision";
+import { PensionAccount } from "./_examples/selectable-icon";
+import { PensionAccountKinyarwanda } from "./_examples/selectable-icon-translated";
+import { EjoHezaPlan } from "./_examples/selectable-price";
+import { SchemesDeclared } from "./_examples/selectable-price-checkbox";
 import { ContributionFrequency } from "./_examples/selectable-radio";
 import { RefundMethod } from "./_examples/selectable-reveal";
 import { Statements } from "./_examples/statements";
@@ -75,6 +80,12 @@ const PART_NAMES: Record<string, string> = {
   selectedEdge: "Selected card edge",
   selectedDescription: "Selected card description",
   disabledFill: "Disabled option fill",
+  price: "Selectable card price",
+  selectedPrice: "Selected card price",
+  disabledPrice: "Disabled option price",
+  iconShellFill: "Selectable card icon shell fill",
+  iconShellEdge: "Selectable card icon shell edge",
+  icon: "Selectable card icon",
 };
 
 function ColourTable() {
@@ -514,6 +525,71 @@ export default function CardPage() {
       render: (
         <ExampleWidth id="selectable-error" width="form">
           <CoverLevel />
+        </ExampleWidth>
+      ),
+    },
+    {
+      id: "selectable-icon",
+      title: "With an icon",
+      notes: [
+        "icon draws a bulk icon in a 40 shell at the start of the card, and the radio moves to the end, as Untitled UI's icon cards. Use it when a picture tells the options apart at a glance: a bank and a mobile wallet. Give every card in the group an icon, or none.",
+      ],
+      a11y: "The icon is decorative (aria-hidden); the label names the option.",
+      code: source("selectable-icon"),
+      render: (
+        <ExampleWidth id="selectable-icon" width="form">
+          <PensionAccount />
+        </ExampleWidth>
+      ),
+    },
+    {
+      id: "selectable-price",
+      title: "With a price",
+      notes: [
+        "price sits inline after the label, one step lighter (content-regular in text-secondary, text-primary on the selected tint). Keep it short: the amount and the period.",
+      ],
+      a11y: "The price is inside the option's label, so it is read with it: \"Standard RWF 5,000 a month\".",
+      code: source("selectable-price"),
+      render: (
+        <ExampleWidth id="selectable-price" width="form">
+          <EjoHezaPlan />
+        </ExampleWidth>
+      ),
+    },
+    {
+      id: "selectable-price-checkbox",
+      title: "Checkbox cards with a figure",
+      notes: ["price works the same on Checkbox cards. An employer chooses the schemes a new employee joins, each with its contribution rate."],
+      code: source("selectable-price-checkbox"),
+      render: (
+        <ExampleWidth id="selectable-price-checkbox" width="form">
+          <SchemesDeclared />
+        </ExampleWidth>
+      ),
+    },
+    {
+      id: "checker-decision",
+      title: "Claims officer: maker-checker decision",
+      notes: [
+        "The checker approves, sends back or rejects a claim a colleague prepared. Each decision has an icon; Request changes and Reject ask for the reason inside their card, starting where the words start.",
+        "Try it: press Submit decision with nothing chosen, then choose Reject.",
+      ],
+      a11y: "On submit with nothing chosen, focus moves to the first radio, which reads the legend, the hint and the error.",
+      code: source("selectable-decision"),
+      render: (
+        <ExampleWidth id="checker-decision" width="form">
+          <CheckerDecision />
+        </ExampleWidth>
+      ),
+    },
+    {
+      id: "selectable-icon-translated",
+      title: "Icon cards in Kinyarwanda",
+      notes: ["Longer labels and descriptions wrap; the icon shell stays at the top and the radio stays level with the first line."],
+      code: source("selectable-icon-translated"),
+      render: (
+        <ExampleWidth id="selectable-icon-translated" width="form">
+          <PensionAccountKinyarwanda />
         </ExampleWidth>
       ),
     },

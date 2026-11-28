@@ -217,7 +217,7 @@ section("COLOURS (rendered, against the colour table, light and dark)");
 for (const colorScheme of ["light", "dark"]) {
   const { ctx, page } = await open(browser, FIX, { colorScheme });
   const tk = {};
-  for (const t of new Set(["bg-surface", "bg-subtle", "border-strong", "border-strong-disabled", "border-primary", "icon-default", "text-neutral-disabled", "text-primary", "text-secondary", ...Object.values(table).flatMap((c) => Object.values(c)).filter(Boolean)])) tk[t] = await tokenColour(page, t);
+  for (const t of new Set(["bg-surface", "bg-subtle", "border-soft", "border-soft-disabled", "border-primary", "icon-default", "text-neutral-disabled", "text-primary", "text-secondary", ...Object.values(table).flatMap((c) => Object.values(c)).filter(Boolean)])) tk[t] = await tokenColour(page, t);
   const expect = {
     "md-off": { track: table.off.bg, edge: table.off.border, thumb: table.off.fg, mark: null, label: table.label.fg, description: table.description.fg },
     "md-on": { track: table.on.bg, edge: table.onEdge.border, thumb: table.on.fg, mark: table.mark.fg, label: table.label.fg },
@@ -302,6 +302,62 @@ section("DOCS PAGE");
   await page.waitForTimeout(1400);
   const msg = await demo.locator('[role="status"]').textContent();
   check(/Email statements every month: on\. Saved\./.test(msg ?? ""), "settings demo: the result is announced in the status line", [msg]);
+  await ctx.close();
+}
+
+section("SWITCHGROUP (settings list)");
+{
+  const { ctx, page } = await open(browser, FIX);
+  const g = await page.locator('[data-case="group"] fieldset').evaluate((f) => {
+    const legend = f.querySelector("legend");
+    const hint = f.querySelector('[data-part="hint"]');
+    const rows = [...f.querySelectorAll('[data-rssb="switch"]')].map((r) => r.getBoundingClientRect());
+    const tracks = [...f.querySelectorAll('[role="switch"]')].map((b) => b.getBoundingClientRect());
+    const labels = [...f.querySelectorAll('[data-part="label"]')].map((l) => l.getBoundingClientRect());
+    return {
+      legend: legend.textContent,
+      optional: /Optional/.test(legend.textContent),
+      described: (f.getAttribute("aria-describedby") ?? "").split(" ").includes(hint?.id ?? "-"),
+      gaps: rows.slice(1).map((r, i) => Math.round(r.top - rows[i].bottom)),
+      heights: rows.map((r) => Math.round(r.height)),
+      tracksFirst: tracks.every((t, i) => t.left < labels[i].left),
+      widths: rows.map((r) => Math.round(r.width)),
+      rules: [...f.querySelectorAll('[data-rssb="switch"]')].map((r) => getComputedStyle(r).borderTopWidth),
+    };
+  });
+  check(g.legend === "Reminders" && !g.optional && g.described, "SwitchGroup: a fieldset with the legend, no \"(Optional)\", the hint linked with aria-describedby", [JSON.stringify(g)]);
+  check(g.gaps.every((x) => x === 0) && g.heights.every((h) => h >= 40) && g.rules.every((w) => w === "0px"), "SwitchGroup: rows stacked with no gap and no rule, each at least 40 tall", [JSON.stringify(g)]);
+  check(g.tracksFirst && new Set(g.widths).size > 1, "SwitchGroup (end): switch first, each row as wide as its content", [JSON.stringify(g.widths)]);
+  const start = await page.locator('[data-case="group-sm-start"] fieldset').evaluate((f) => {
+    const rows = [...f.querySelectorAll('[data-rssb="switch"]')];
+    return {
+      sizes: rows.map((r) => r.getAttribute("data-size")),
+      full: rows.every((r) => Math.round(r.getBoundingClientRect().width) === Math.round(f.querySelector('[data-part="options"]').getBoundingClientRect().width)),
+      trackEnd: rows.every((r) => r.querySelector('[role="switch"]').getBoundingClientRect().right === r.getBoundingClientRect().right),
+    };
+  });
+  check(start.sizes.every((x) => x === "sm") && start.full && start.trackEnd, "SwitchGroup size and labelPosition apply to every switch (a switch's own size is overridden): sm, full-width rows, switches at the end", [JSON.stringify(start)]);
+  const dis = await page.locator('[data-case="group-disabled"]').evaluate((el) => [...el.querySelectorAll('[role="switch"]')].map((b) => [b.disabled, b.closest("[data-rssb=switch]").hasAttribute("data-disabled")]));
+  check(dis.every(([d, look]) => d && look), "SwitchGroup disabled: every switch is disabled and drawn faded", [JSON.stringify(dis)]);
+  // Keyboard: Tab goes from switch to switch in the group, Space toggles.
+  await page.locator('[data-case="group"] [role="switch"]').first().focus();
+  await page.keyboard.press("Tab");
+  const second = page.locator('[data-case="group"] [role="switch"]').nth(1);
+  const focusedSecond = await second.evaluate((b) => b === document.activeElement);
+  await page.keyboard.press("Space");
+  check(focusedSecond && (await second.getAttribute("aria-checked")) === "true", "SwitchGroup: Tab moves to the next switch; Space toggles it");
+  await ctx.close();
+}
+{
+  const { ctx, page } = await open(browser, "/components/switch", { width: 390 });
+  const fits = await page.locator("#consent").locator("xpath=..").evaluate((el) => el.scrollWidth <= el.clientWidth + 1);
+  const consent = page.locator("#consent").locator("xpath=..").getByRole("switch", { name: "Use my information for research" });
+  await consent.scrollIntoViewIfNeeded();
+  await consent.click();
+  const busy = await consent.getAttribute("aria-busy");
+  await page.waitForTimeout(1400);
+  const msg = await page.locator("#consent").locator("xpath=..").locator('[role="status"]').last().textContent();
+  check(fits && busy === "true" && /given this consent/.test(msg ?? ""), "390: the consent demo fits, saves with loading and announces the result", [String(fits), String(busy), String(msg)]);
   await ctx.close();
 }
 

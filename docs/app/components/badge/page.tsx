@@ -24,6 +24,9 @@ import { Paid } from "./_examples/variant-success";
 import { StatusesInThreeLanguages } from "./_examples/translated";
 import { DueSoon } from "./_examples/variant-warning";
 import { BadgesWithIcons } from "./_examples/with-icon";
+import { BadgesWithDots } from "./_examples/with-dot";
+import { CaseStatuses } from "./_examples/case-statuses";
+import { ClaimsQueue } from "./_examples/claims-queue";
 
 export const metadata: Metadata = { title: "Badge" };
 
@@ -215,6 +218,39 @@ export default function BadgePage() {
       ),
     },
     {
+      id: "with-dot",
+      title: "With dot",
+      notes: [
+        "showDot draws a 6 dot before the label, in the label colour (text-muted for neutral), as the status badge of a list, a table or a record header. The word still says the status: the dot only helps the eye run down a column.",
+        "A badge has a dot or an icon, never both.",
+      ],
+      a11y: "The dot is decorative (aria-hidden): the word is what is read.",
+      code: source("with-dot"),
+      render: (
+        <ExampleWidth id="with-dot">
+          <BadgesWithDots />
+        </ExampleWidth>
+      ),
+    },
+    {
+      id: "case-statuses",
+      title: "Case statuses",
+      notes: [
+        <>
+          Applications, claims and benefit payments share six statuses, and each always takes the same variant from <Code>badgeStatusVariants</Code>: Pending
+          neutral (received, nobody has picked it up), In review primary, Changes requested warning (the member or employer must act), Approved and Paid
+          success, Rejected error.
+        </>,
+        "Pick the variant from the map, never by eye, so the list, the case page and the notification agree.",
+      ],
+      code: source("case-statuses"),
+      render: (
+        <ExampleWidth id="case-statuses">
+          <CaseStatuses />
+        </ExampleWidth>
+      ),
+    },
+    {
       id: "count",
       title: "Count",
       notes: [
@@ -254,6 +290,17 @@ export default function BadgePage() {
       render: (
         <ExampleWidth id="contributions-table" width="wide">
           <MonthlyContributions />
+        </ExampleWidth>
+      ),
+    },
+    {
+      id: "claims-queue",
+      title: "Claims officer: claims queue",
+      notes: ["The Status column of a claims queue: every row has a dot badge, the variant from badgeStatusVariants."],
+      code: source("claims-queue"),
+      render: (
+        <ExampleWidth id="claims-queue" width="full">
+          <ClaimsQueue />
         </ExampleWidth>
       ),
     },

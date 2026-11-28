@@ -1,0 +1,117 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/document-viewer.spec.json. Only judgement lives here; props, values, defaults, tokens and sizes are read from registry/ui/document-viewer.tsx and tokens/tokens.json. The colour tokens per part are the `colours` table in the source (checked by npm run check:contrast).",
+  "name": "DocumentViewer",
+  "title": "Document viewer",
+  "status": "approved",
+  "summary": "Shows the pages of a document in the product: a contribution statement, a medical report sent with a claim, a scanned ID. Previous and Next page with the page count, zoom, thumbnails on wide screens, Print and Download.",
+  "group": "display",
+  "page": "/components/document-viewer",
+  "keywords": [
+    "document viewer",
+    "pdf viewer",
+    "pdf",
+    "file viewer",
+    "document preview",
+    "image viewer",
+    "page viewer",
+    "statement viewer",
+    "attachment preview",
+    "zoom",
+    "thumbnails"
+  ],
+  "element": "div",
+  "importPath": "@/components/ui/document-viewer",
+  "dependencies": [
+    "@/lib/cn (docs/lib/cn.ts)",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)",
+    "RSSB Button, ButtonGroup, ScrollArea and Skeleton (button.tsx, button-group.tsx, scroll-area.tsx, skeleton.tsx in docs/registry/ui/), beside document-viewer.tsx",
+    "RSSB Icon: icon.tsx and icon-data.ts (docs/registry/ui/)",
+    "Exports: DocumentViewer, defaultDocumentViewerText"
+  ],
+  "variants": {},
+  "sizes": {},
+  "states": {
+    "default": {
+      "trigger": "The pages are shown.",
+      "behaviour": "The toolbar on bg-surface, the pages on bg-muted as bg-surface sheets with shadow-subtle, the current page in the count."
+    },
+    "thumbnails": {
+      "trigger": "The viewer is 640 or more wide (breakpoint-sm), with more than one page (thumbnails, the default).",
+      "behaviour": "A rail of page thumbnails at the start; the current one on bg-primary-subtle with a border-primary edge."
+    },
+    "loading": {
+      "trigger": "loading.",
+      "behaviour": "Two Skeleton sheets; \"Loading document\" read once; the toolbar's buttons disabled."
+    },
+    "error": {
+      "trigger": "error (an EmptyState).",
+      "behaviour": "The EmptyState in place of the pages; page and zoom buttons disabled; Download stays."
+    },
+    "phone": {
+      "trigger": "Below the sm breakpoint (640).",
+      "behaviour": "No rail; the toolbar wraps; Print and Download become icon-only Buttons with their names."
+    }
+  },
+  "slots": {
+    "pages": "The pages in order: { src, alt } images (a PDF rendered to images by the server, a scan) or { content } React pages.",
+    "error": "An EmptyState (variant=\"error\", the CouldNotLoad illustration) with a way forward, such as Download.",
+    "text": "The words, from the translation files: Kinyarwanda \"Ipaji ya 2 kuri 5\", French \"Page 2 sur 5\", \"Miniatures des pages\"."
+  },
+  "inheritedProps": {
+    "className": {
+      "description": "Layout only (margin, width, a grid place). Height: fill to take the parent's height, otherwise up to dialog-max-height."
+    },
+    "ref": {
+      "type": "Ref<HTMLDivElement>",
+      "description": "Forwarded to the viewer <div>."
+    }
+  },
+  "accessibility": [
+    "A group named by label (the document's title); the pages scroll in a ScrollArea region of the same name, a Tab stop the arrow keys and Page up / Page down scroll. The thumbnails scroll in a region named \"Page thumbnails, <label>\", so several viewers on one screen keep distinct landmarks.",
+    "Every image page has alt text that says what is on it; each page is a group named \"Page 2 of 5\".",
+    "Previous, Next, Zoom out and Zoom in are icon-only items with names; the page count and the zoom level are polite live regions, read when they change.",
+    "The thumbnail rail is one Tab stop: the arrow keys, Home and End move between pages and go there; the current thumbnail has aria-current=\"page\".",
+    "Scrolling to a page is instant when the person prefers reduced motion.",
+    "Download is a link with the download attribute and the file name; Print is a button. Below 640 both keep their names as icon-only Buttons."
+  ],
+  "related": [
+    {
+      "id": "modal",
+      "relation": "Document preview: a Modal size=\"xl\" with a DocumentViewer in its body, Download and Print in the footer."
+    },
+    {
+      "id": "drawer",
+      "relation": "A claim's evidence: the viewer fills a Drawer body (fill)."
+    },
+    {
+      "id": "document-item",
+      "relation": "A file in a list is a DocumentItem; its View opens the DocumentViewer."
+    },
+    {
+      "id": "file-upload",
+      "relation": "Uploading files is FileUpload; the viewer shows a file once it is there."
+    },
+    {
+      "id": "scroll-area",
+      "relation": "The pages and the thumbnails scroll in ScrollAreas."
+    },
+    {
+      "id": "button-group",
+      "relation": "Page and zoom controls are ButtonGroups."
+    }
+  ],
+  "propAliases": {
+    "src": "pages ([{ src, alt }])",
+    "file": "pages",
+    "url": "pages, downloadHref",
+    "title": "label",
+    "name": "label",
+    "onDownload": "downloadHref",
+    "showThumbnails": "thumbnails",
+    "zoom": "defaultZoom",
+    "page": "defaultPage",
+    "initialPage": "defaultPage",
+    "height": "fill or className"
+  },
+  "valueAliases": {}
+}

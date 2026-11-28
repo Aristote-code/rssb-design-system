@@ -1,0 +1,175 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/modal.spec.json. Only judgement lives here; props, values, defaults, tokens and sizes are read from registry/ui/modal.tsx and tokens/tokens.json. The spec's top-level props describe ModalContent (name and propsType below), the part that carries size, align, role and dismissal; every other exported part (Modal, ModalTrigger, ModalClose, ModalHeader, ModalTitle, ModalDescription, ModalBody, ModalFooter) is generated into the spec's \"parts\".",
+  "name": "ModalContent",
+  "title": "Modal",
+  "propsType": "ModalContentProps",
+  "status": "approved",
+  "summary": "A window above the page that asks for a decision or a short task the person started, and blocks the page until it closes: confirmations, a short form, a blocking choice. Built on the WAI-ARIA APG Dialog (Modal) pattern; role=\"alertdialog\" for destructive confirmations. Not for registration, claims with attachments or payments (those are pages), and never one modal on top of another.",
+  "group": "overlay",
+  "page": "/components/modal",
+  "keywords": [
+    "modal",
+    "dialog",
+    "alert dialog",
+    "alertdialog",
+    "confirmation",
+    "confirm dialog",
+    "popup",
+    "pop-up",
+    "lightbox",
+    "overlay",
+    "modal window",
+    "prompt",
+    "Dialog",
+    "DialogContent",
+    "AlertDialog"
+  ],
+  "element": "div",
+  "importPath": "@/components/ui/modal",
+  "dependencies": [
+    "@radix-ui/react-dialog",
+    "@/lib/cn (docs/lib/cn.ts)",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)",
+    "RSSB Button (docs/registry/ui/button.tsx) for the close button, the trigger and the footer actions",
+    "RSSB Icon: icon.tsx and icon-data.ts (docs/registry/ui/), beside modal.tsx",
+    "RSSB FeaturedIcon (docs/registry/ui/featured-icon.tsx) for the header icon, beside modal.tsx",
+    "Exports: Modal, ModalTrigger, ModalClose, ModalContent, ModalHeader, ModalTitle, ModalDescription, ModalBody, ModalFooter"
+  ],
+  "variants": {},
+  "sizes": {
+    "sm": {
+      "use": "440 wide (dialog-sm-width), the default: confirmations, alertdialogs, notices. Centred by default: icon in two shells, title, text, full-width stacked buttons (safe first, main action last)."
+    },
+    "md": {
+      "use": "576 wide (dialog-md-width): a short form, member details with a Badge, a summary before a decision. Footer buttons line up at the end."
+    },
+    "lg": {
+      "use": "640 wide (dialog-lg-width): a small table, longer terms to accept. Anything bigger is a page."
+    },
+    "xl": {
+      "use": "800 wide (dialog-xl-width): long reading such as terms or a policy, so the text uses the width instead of making the modal tall."
+    }
+  },
+  "states": {
+    "default": {
+      "trigger": "Open.",
+      "behaviour": "bg-raised panel with shadow-float and radius-xl on the bg-scrim layer (z-overlay), centred from breakpoint-sm, docked to the bottom below it. Opening fades in over duration-fast (and slides up space-16 on phones); under reduced motion it only fades. Focus moves inside, the page behind is inert and does not scroll."
+    },
+    "scrolling": {
+      "trigger": "The body is taller than the room left (max height: the viewport minus space-32 above and below; space-16 on phones).",
+      "behaviour": "ModalBody scrolls on its own between border-default lines while the header and footer stay; it becomes a focusable region (tabindex 0) so the keyboard can scroll it."
+    },
+    "busy": {
+      "trigger": "The primary action runs: its Button has loading, and ModalContent has dismissible={false}.",
+      "behaviour": "Escape and scrim clicks do nothing, the close button is disabled, the Cancel button is disabled; the modal stays until the action settles."
+    },
+    "error": {
+      "trigger": "The action failed.",
+      "behaviour": "The modal stays open with what was entered; a message in text-error with the status-error icon, in a role=\"alert\" region, sits above the footer and says what to do. Field errors go under their fields (Field error)."
+    }
+  },
+  "slots": {
+    "children": "ModalHeader (icon or media, ModalTitle, ModalDescription), an optional ModalBody, then ModalFooter with the actions."
+  },
+  "inheritedProps": {
+    "id": {
+      "description": "The dialog element's id."
+    },
+    "className": {
+      "description": "Layout only. Never colour, width, padding or radius: size and the parts set them."
+    },
+    "aria-label": {
+      "description": "Only when the modal has no visible ModalTitle, which it always should."
+    }
+  },
+  "accessibility": [
+    "role=\"dialog\" with aria-modal=\"true\", named by ModalTitle (aria-labelledby) and described by ModalDescription (aria-describedby, left out when there is no description). role=\"alertdialog\" for a destructive or irreversible confirmation (APG Alert Dialog).",
+    "Opening moves focus to the first focusable element inside: the first field of a form; in an alertdialog the first footer button, which is the safe choice (Keep dependant), so Enter never confirms a destructive action by default. The close button is last in the focus order.",
+    "Tab and Shift+Tab cycle inside the modal; the page behind is hidden from assistive tech and inert (Radix aria-hidden on siblings: never remove it) and does not scroll.",
+    "Escape closes a dialog; in an alertdialog Escape is the safe choice. A click on the scrim closes a dialog only when it holds no form field: a dialog with fields, an alertdialog and a modal with dismissible={false} ignore it. Ask \"Discard changes?\" before closing a form with changes.",
+    "Focus returns to the element that opened the modal; if that element is gone (the row was deleted), move focus to the next logical place, such as the list it was in.",
+    "The close button is an RSSB Button ghost iconOnly md (40) with aria-label \"Close\" (translated with closeLabel); an alertdialog has none.",
+    "One modal at a time: a second step replaces the content of the first; never open a modal on top of a modal. A Dropdown menu or Select opened inside shows above it (z-popover above z-overlay).",
+    "Below breakpoint-sm (640) the modal docks to the bottom, full width minus space-16 a side, and its footer buttons stack full width (a centred modal: the safe one on top, the main action last). Every word comes from the translation files and wraps."
+  ],
+  "related": [
+    {
+      "id": "button",
+      "relation": "The trigger, the footer actions and the close button. A destructive confirmation ends with Button destructive-confirm, repeating the title's verb."
+    },
+    {
+      "id": "drawer",
+      "relation": "Detail or a task that keeps the page in view (a member from a table row, filters) slides in from the end edge instead."
+    },
+    {
+      "id": "dropdown-menu",
+      "relation": "A destructive menu item (Delete claim) opens an alertdialog that confirms it."
+    },
+    {
+      "id": "field",
+      "relation": "Fields inside a modal follow the form rules; a modal with fields ignores scrim clicks."
+    },
+    {
+      "id": "empty-state",
+      "relation": "A related icon holder: EmptyState draws a bulk icon in its soft circle; Modal draws a bold (solid) icon in a solid circle inside a tinted one."
+    }
+  ],
+  "propAliases": {
+    "variant": "role",
+    "type": "role",
+    "kind": "role",
+    "alert": "role",
+    "destructive": "role",
+    "width": "size",
+    "maxWidth": "size",
+    "centered": "align",
+    "alignment": "align",
+    "textAlign": "align",
+    "closable": "hideClose",
+    "showClose": "hideClose",
+    "showCloseButton": "hideClose",
+    "withCloseButton": "hideClose",
+    "hideCloseButton": "hideClose",
+    "closeOnEscape": "dismissible",
+    "closeOnOverlayClick": "dismissible",
+    "closeOnOutsideClick": "dismissible",
+    "preventClose": "dismissible",
+    "isDismissable": "dismissible",
+    "persistent": "dismissible",
+    "static": "dismissible",
+    "closeButtonLabel": "closeLabel",
+    "closeText": "closeLabel",
+    "isOpen": "open",
+    "visible": "open",
+    "show": "open",
+    "onClose": "onOpenChange",
+    "onDismiss": "onOpenChange",
+    "onOpenChanged": "onOpenChange",
+    "initialFocus": "onOpenAutoFocus"
+  },
+  "valueAliases": {
+    "role": {
+      "alert": "alertdialog",
+      "confirm": "alertdialog",
+      "destructive": "alertdialog",
+      "danger": "alertdialog",
+      "default": "dialog",
+      "modal": "dialog"
+    },
+    "size": {
+      "small": "sm",
+      "medium": "md",
+      "large": "lg",
+      "default": "sm",
+      "xs": "sm",
+      "xl": "lg",
+      "full": "lg"
+    },
+    "align": {
+      "left": "start",
+      "centre": "center",
+      "middle": "center",
+      "default": "start"
+    }
+  }
+}

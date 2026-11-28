@@ -1,0 +1,154 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/description-list.spec.json. Only judgement lives here; props, values, defaults, tokens and words are read from registry/ui/description-list.tsx (DescriptionList, and DescriptionItem as a part) and tokens/tokens.json. The part colours are the `colours` table in the source (checked by npm run check:contrast). Set status to \"approved\" when the component is reviewed.",
+  "name": "DescriptionList",
+  "title": "Description list",
+  "status": "approved",
+  "summary": "The read-only details of one record as label and value pairs (National ID, Date of death, Monthly pension), in a semantic <dl>: stacked in one to four columns, inline with the label beside the value, or as one horizontal row. Values can be amounts in RWF, dates, Badges or links; an empty value shows an em dash; a value can be copied.",
+  "group": "display",
+  "page": "/components/description-list",
+  "keywords": [
+    "description list",
+    "definition list",
+    "dl",
+    "key value",
+    "key-value",
+    "label value",
+    "details",
+    "detail list",
+    "property list",
+    "attributes",
+    "summary list",
+    "data list",
+    "read only",
+    "review details",
+    "copy to clipboard",
+    "info grid"
+  ],
+  "element": "dl",
+  "importPath": "@/components/ui/description-list",
+  "dependencies": [
+    "@/lib/cn (docs/lib/cn.ts)",
+    "button.tsx beside it (docs/registry/ui/button.tsx, the copy Button), with icon.tsx and icon-data.ts",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)"
+  ],
+  "sizes": {},
+  "states": {
+    "default": {
+      "trigger": "At rest.",
+      "behaviour": "Label caption-medium in text-secondary, value content-regular in text-primary, label to value 4. inline rows and horizontal pairs are divided by border-default lines."
+    },
+    "empty": {
+      "trigger": "A DescriptionItem with no value (no children, amount or date, or an empty string).",
+      "behaviour": "An em dash in text-muted, read by screen readers as text.empty (\"Not provided\"). No copy Button."
+    },
+    "copied": {
+      "trigger": "The copy Button of a copyable item is pressed and the clipboard takes the value.",
+      "behaviour": "The Button's icon turns from copy to tick-circle and its name to \"<label> copied\" for two seconds; a polite status line announces \"<label> copied\". Focus stays on the Button. If the clipboard is not available, nothing changes and the value stays selectable."
+    },
+    "stacked-below-sm": {
+      "trigger": "Below the sm breakpoint (640).",
+      "behaviour": "Every layout is one column: stacked and horizontal pairs stack 16 apart; inline rows put the label over the value."
+    }
+  },
+  "slots": {
+    "children": "DescriptionItem elements, in reading order (DescriptionList); the value: text, a Badge, a Link (DescriptionItem)."
+  },
+  "inheritedProps": {
+    "id": {
+      "description": "Id of the <dl>."
+    },
+    "aria-label": {
+      "description": "Names the list when no heading right above it does (aria-labelledby that heading is better)."
+    },
+    "lang": {
+      "description": "The language of the labels and values when it differs from the page's."
+    },
+    "className": {
+      "description": "Layout only (margin, width, grid placement). Never colour, type, gap or dividers."
+    },
+    "ref": {
+      "type": "Ref<HTMLDListElement>",
+      "description": "Forwarded to the <dl>."
+    }
+  },
+  "accessibility": [
+    "A real <dl>: each DescriptionItem is a <div> with one <dt> (the label) and one <dd> (the value), so screen readers announce the list, the number of items and each term with its definition. Never build the pairs from divs or a table.",
+    "Put a heading (or a CardTitle) right above the list, and name the list with aria-labelledby when the page has several.",
+    "Labels are the words of the matching form field, so a member who filled the form recognises them.",
+    "An empty value shows an em dash and is read as \"Not provided\" (text.empty), never as \"dash\" or silence.",
+    "Amounts are written \"RWF 694,842\" in tabular figures; dates are a <time datetime=\"2026-06-20\"> element, written \"20 Jun 2026\" in the list's locale and Kigali's time zone.",
+    "The copy Button is a real button named \"Copy <label>\"; once pressed its name becomes \"<label> copied\" and a polite status line says the same, without moving focus. Its 36 square sits on the value's line without making the row taller.",
+    "Status values are Badges with words; links in values are real links named by their words.",
+    "Labels and values come from the translation files and wrap at 390; nothing is truncated."
+  ],
+  "related": [
+    {
+      "id": "card",
+      "relation": "A group of details sits in a Card with a CardTitle (and a \"Change\" or \"Edit\" action in its header); a group inside a card is a subtle Card."
+    },
+    {
+      "id": "page-header",
+      "relation": "A record header names the record; its details follow in description lists."
+    },
+    {
+      "id": "badge",
+      "relation": "A status value is a Badge inside the DescriptionItem."
+    },
+    {
+      "id": "table",
+      "relation": "Many records with the same fields are a table; one record's fields are a description list."
+    },
+    {
+      "id": "stat-card",
+      "relation": "A figure that matters on a dashboard is a stat card, not a description item."
+    },
+    {
+      "id": "button",
+      "relation": "The copy action is a ghost sm icon Button; an Edit action for the whole group goes in the card header."
+    }
+  ],
+  "propAliases": {
+    "variant": "layout",
+    "orientation": "layout",
+    "direction": "layout",
+    "type": "layout",
+    "cols": "columns",
+    "grid": "layout=\"stacked\" with columns",
+    "items": "children (DescriptionItem elements)",
+    "data": "children (DescriptionItem elements)",
+    "term": "label (on DescriptionItem)",
+    "title": "label (on DescriptionItem)",
+    "key": "label (on DescriptionItem)",
+    "name": "label (on DescriptionItem)",
+    "value": "children (on DescriptionItem), or amount or date",
+    "description": "children (on DescriptionItem)",
+    "copy": "copyable (on DescriptionItem)",
+    "copyText": "copyValue (on DescriptionItem)",
+    "currency": "amount (on DescriptionItem) and text.currency",
+    "money": "amount (on DescriptionItem)",
+    "placeholder": "text.empty (an empty value shows an em dash)",
+    "emptyText": "text.empty",
+    "fallback": "text.empty",
+    "divided": "layout=\"inline\" (rows divided) or layout=\"horizontal\""
+  },
+  "valueAliases": {
+    "layout": {
+      "vertical": "stacked",
+      "stack": "stacked",
+      "column": "stacked",
+      "grid": "stacked",
+      "horizontal-list": "inline",
+      "side-by-side": "inline",
+      "row": "inline",
+      "table": "inline",
+      "split": "inline",
+      "strip": "horizontal",
+      "bar": "horizontal",
+      "summary": "horizontal"
+    },
+    "columns": {
+      "5": "4 (or a table)",
+      "6": "4 (or a table)"
+    }
+  }
+}

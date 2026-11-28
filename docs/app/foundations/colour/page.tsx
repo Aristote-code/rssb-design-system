@@ -126,9 +126,9 @@ const families: Family[] = [
     title: "Contrast",
     description: (
       <>
-        Every text token is at least 4.5:1, and every focus ring, icon and border that is the only cue to a control at
-        least 3:1, on each surface its usage names, in both themes. Decorative edges (<Code>border-default</Code>) and the
-        soft edges of labelled Buttons (<Code>border-soft</Code>, <Code>border-error-soft</Code>) only need to stay
+        Every text token is at least 4.5:1, and every focus ring, icon and state edge (hover, focus, error) at least 3:1,
+        on each surface its usage names, in both themes. Decorative edges (<Code>border-default</Code>) and the light
+        resting edge every control shares (<Code>border-soft</Code>, <Code>border-error-soft</Code>) only need to stay
         visible. The table shows the lowest pair; <Code>npm run check:contrast</Code> lists them all.
       </>
     ),

@@ -8,13 +8,12 @@
 //    text-secondary; text within measure-narrow (400).
 // 2. Spacing: md padding 64 (32 at 390), sm 32 above and below and 0 at the sides; icon to text 16;
 //    title to description 8 / 4; text to actions 32 / 24; actions 8 apart.
-// 3. Alignment: center centres every part; start puts the holder, the text and the actions on the
-//    start edge.
+// 3. Alignment: every empty state is centred at both sizes; there is no start alignment.
 // 4. Actions: DOM order secondary then primary, side by side at 1440 (Button md 40), stacked full
 //    width at 390 with the primary last; Tab moves link then Try again, each with the focus ring;
 //    the empty state itself is never a tab stop and has no live role.
-// 5. Slots: titleAs h3 / h4; media shows from the sm breakpoint at md (holder hidden) and gives way
-//    to the holder at 390; at sm media is not drawn; id, className and aria-* pass through.
+// 5. Slots: titleAs h3 / h4; media replaces the holder at md and sm and at 390; id, className and
+//    aria-* pass through.
 // 6. Long French text at 390: wraps, nothing overflows.
 // 7. Page behaviour: the member search shows no-results, Clear search empties the box and keeps
 //    focus there; Try again shows loading, then the list and focus on the region's heading.
@@ -147,12 +146,10 @@ for (const colorScheme of ["light", "dark"]) {
   check(sm.padTop === 32 && sm.padLeft === 0, `sm padding 32 above and below, 0 at the sides (${sm.padTop}/${sm.padLeft})`);
   check(sm.gaps.iconToTitle === 16 && sm.gaps.titleToDesc === 4 && sm.gaps.textToActions === 24 && sm.gaps.betweenActions === 8, `sm gaps: icon 16, title 4, actions 24, between actions 8 (${JSON.stringify(sm.gaps)})`);
 
-  const st = await measure(page, "fx-empty-sm-start");
-  const a = st.starts;
-  check([a.holder, a.title, a.firstButton].every((v) => Math.abs(v - a.content) <= 1), `start: holder, title and first action on the start edge (${JSON.stringify(a)})`);
-  check(st.heading.align === "start" || st.heading.align === "left", `start: text aligned to the start (${st.heading.align})`);
-  const mdStart = await measure(page, "fx-error-md-start");
-  check(Math.abs(mdStart.starts.holder - mdStart.starts.content) <= 1, "start at md: the holder on the start edge too");
+  const sc = sm.centres;
+  check([sc.holder, sc.title, sc.actions].every((v) => Math.abs(v - sc.root) <= 1), `sm is centred too (${JSON.stringify(sc)})`);
+  check(sm.heading.align === "center", "sm: text centred");
+  check((await page.locator('[data-rssb="empty-state"][data-align]').count()) === 0, "no start alignment exists");
   await ctx.close();
 }
 
@@ -181,9 +178,9 @@ for (const colorScheme of ["light", "dark"]) {
 
   const media = await page.evaluate(() => {
     const el = document.getElementById("fx-media-md");
-    return { media: el.querySelector('[data-slot="media"]').checkVisibility(), holder: el.querySelector('[data-slot="icon"]').checkVisibility() };
+    return { media: el.querySelector('[data-slot="media"]').checkVisibility(), holder: el.querySelector('[data-slot="icon"]') };
   });
-  check(!media.media && media.holder, "media hidden below the sm breakpoint; the icon holder shows instead");
+  check(media.media && media.holder === null, "media shows at 390 too, in place of the icon holder");
   await ctx.close();
 }
 
@@ -199,17 +196,17 @@ for (const colorScheme of ["light", "dark"]) {
       h4: document.getElementById("fx-h4").querySelector("h4")?.textContent,
       mediaShown: md.querySelector('[data-slot="media"]').checkVisibility(),
       mediaHidden: md.querySelector('[data-slot="media"]').getAttribute("aria-hidden"),
-      holderShown: md.querySelector('[data-slot="icon"]').checkVisibility(),
-      smMedia: sm.querySelector('[data-slot="media"]'),
-      smHolder: sm.querySelector('[data-slot="icon"]').checkVisibility(),
+      holderShown: md.querySelector('[data-slot="icon"]') !== null,
+      smMedia: sm.querySelector('[data-slot="media"]')?.checkVisibility() ?? false,
+      smHolder: sm.querySelector('[data-slot="icon"]') !== null,
       titleOnly: { desc: document.getElementById("fx-title-only").querySelector("p"), actions: document.getElementById("fx-title-only").querySelector('[data-slot="actions"]') },
       icon: document.getElementById("fx-icon").querySelector("svg").dataset.icon,
       attrs: { testid: attrs.dataset.testid, described: attrs.getAttribute("aria-describedby"), margin: getComputedStyle(attrs).marginTop },
     };
   });
   check(r.h3 === "Heading three" && r.h4 === "Heading four", "titleAs h3 and h4 set the heading element");
-  check(r.mediaShown && !r.holderShown && r.mediaHidden === "true", "md media shows from the sm breakpoint in place of the holder, aria-hidden");
-  check(r.smMedia === null && r.smHolder, "sm: media is not drawn; the holder shows");
+  check(r.mediaShown && !r.holderShown && r.mediaHidden === "true", "md: media shows in place of the holder, aria-hidden");
+  check(r.smMedia && !r.smHolder, "sm: media shows in place of the holder");
   check(r.titleOnly.desc === null && r.titleOnly.actions === null, "title only: no empty description or actions row");
   check(r.icon === "receipt-text", "icon replaces the variant's default");
   check(r.attrs.testid === "attrs" && r.attrs.described === "fx-attrs-note" && r.attrs.margin === "16px", "id, className (layout), data-* and aria-* pass through");
@@ -223,7 +220,7 @@ for (const colorScheme of ["light", "dark"]) {
   const rootFocused = await page.evaluate(() => document.activeElement?.id === "fx-error-md-center");
   check(!rootFocused, "the empty state takes no focus of its own");
   await page.evaluate(() => {
-    const h = document.querySelector("#fx-no-results-sm-start [data-slot=actions] > :last-child");
+    const h = document.querySelector("#fx-no-results-sm-center [data-slot=actions] > :last-child");
     h.focus();
   });
   await page.keyboard.press("Tab");

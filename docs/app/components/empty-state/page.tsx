@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import { ComponentDocPage, type ComponentExample } from "@/components/docs/ComponentDocPage";
 import { ExampleWidth } from "@/components/docs/ExampleWidth";
 import { Code } from "@/components/docs/Typography";
-import { BankAccountsPanel } from "./_examples/align-start";
+import { BankAccountsPanel } from "./_examples/in-a-panel";
 import { ClaimsQueue } from "./_examples/claims-queue";
 import { ContributionFilters } from "./_examples/contributions-filters";
 import { NoStatements } from "./_examples/custom-icon";
@@ -12,7 +12,8 @@ import { RecentPayments } from "./_examples/heading-level";
 import { NoClaims } from "./_examples/hero";
 import { ContributionHistoryFailed } from "./_examples/history-error";
 import { StatementsFailedInFrench } from "./_examples/long-labels";
-import { FirstDeclaration } from "./_examples/media-slot";
+import { NoMatchingEmployees } from "./_examples/media-no-results";
+import { FirstClaim } from "./_examples/media-slot";
 import { MemberDashboard } from "./_examples/member-dashboard";
 import { MobileMoneySettings } from "./_examples/mobile-money";
 import { PaymentsDue } from "./_examples/payments-due";
@@ -35,7 +36,7 @@ export const metadata: Metadata = { title: "Empty state" };
 const EXAMPLES = path.join(process.cwd(), "app", "components", "empty-state", "_examples");
 function source(file: string) {
   return readFileSync(path.join(EXAMPLES, `${file}.tsx`), "utf8")
-    .replace(/@\/registry\/ui\//g, "@/components/ui/")
+    .replace(/@\/registry\/(ui|illustrations)\//g, "@/components/$1/")
     .trimEnd();
 }
 
@@ -107,6 +108,7 @@ export default function EmptyStatePage() {
       title: "Medium",
       notes: [
         'size="md" (the default) on a page or a large panel: a 64 icon holder, the title in feature-bold, the description in content-regular, padding 64 (32 below the sm breakpoint), actions 32 below the text.',
+        "Here the no-dependants illustration takes the holder's place from the sm breakpoint up; hover Add dependant to see it come alive.",
       ],
       code: source("size-md"),
       render: (
@@ -119,7 +121,7 @@ export default function EmptyStatePage() {
       id: "size-sm",
       title: "Small",
       notes: [
-        'size="sm" in a table body and inside a card, a side panel or a menu: a 48 icon holder, the title in content-bold, the description in caption-regular, 32 above and below and no padding at the sides, actions 24 below the text. Inside a Card it sits under the CardHeader, aligned to the start; the action is secondary: one primary Button per view.',
+        'size="sm" in a table body and inside a card, a side panel or a menu: a 48 icon holder, the title in content-bold, the description in caption-regular, 32 above and below and no padding at the sides, actions 24 below the text. Inside a Card it sits under the CardHeader, centred like every empty state; the action is secondary: one primary Button per view.',
       ],
       code: source("size-sm"),
       render: (
@@ -129,14 +131,14 @@ export default function EmptyStatePage() {
       ),
     },
     {
-      id: "align-start",
-      title: "Aligned to the start",
+      id: "in-a-panel",
+      title: "In a card or side panel",
       notes: [
-        'align="start" inside a Card or a side panel: the icon, the text and the actions line up under the CardTitle instead of floating in the middle. Pages and table bodies stay centred.',
+        'Inside a Card or a side panel the empty state is centred, like on a page and in a table: the illustration, the text and the actions in one centred column under the CardHeader.',
       ],
-      code: source("align-start"),
+      code: source("in-a-panel"),
       render: (
-        <ExampleWidth id="align-start" width="form">
+        <ExampleWidth id="in-a-panel" width="form">
           <BankAccountsPanel />
         </ExampleWidth>
       ),
@@ -187,6 +189,7 @@ export default function EmptyStatePage() {
       title: "Two actions",
       notes: [
         "At most one primary and one secondary Button, side by side 8 apart, the secondary first. Two primaries or a row of equal buttons leave people unsure where to start.",
+        "The illustration follows the primary, the last Button: hover Add employee and employee rows slide into the drawing.",
       ],
       code: source("two-actions"),
       render: (
@@ -211,15 +214,28 @@ export default function EmptyStatePage() {
     },
     {
       id: "media",
-      title: "First use on a page",
+      title: "Illustration",
       notes: [
-        "A page-level empty state the first time someone arrives can take an RSSB illustration in media, in place of the icon holder, at size md only. It shows from the sm breakpoint up; below it the icon holder takes its place, so the message stays above the fold. Media is decorative and hidden from screen readers.",
-        "Until the RSSB illustration set has a drawing for the page, keep the icon and leave an RSSB-GAP: illustration marker, as here.",
+        "Every empty state takes the drawing from the RSSB illustration set that fits its scenario, in media, in place of the icon holder, at both sizes and on every screen. Media is decorative and hidden from screen readers; the icon holder shows only when the set has no drawing.",
+        "Hover or focus Start a claim: the illustration comes alive, the claim's receipt slot fills and the card rises. It follows the last action in actions, the main one; under reduced motion it changes at once, without moving.",
       ],
       code: source("media-slot"),
       render: (
         <ExampleWidth id="media" width="wide">
-          <FirstDeclaration />
+          <FirstClaim />
+        </ExampleWidth>
+      ),
+    },
+    {
+      id: "media-no-results",
+      title: "Illustration for no results",
+      notes: [
+        "A full-page search that found nothing can take the no-results illustration. Hover or focus Clear search: the query in the drawing clears and rows come back into the list.",
+      ],
+      code: source("media-no-results"),
+      render: (
+        <ExampleWidth id="media-no-results" width="wide">
+          <NoMatchingEmployees />
         </ExampleWidth>
       ),
     },
@@ -298,7 +314,7 @@ export default function EmptyStatePage() {
       id: "member-dashboard",
       title: "Member dashboard cards",
       notes: [
-        "Two cards on a member's dashboard, each with its own empty state at size sm, aligned to the start. Each card's action is secondary: the page keeps its one primary Button elsewhere.",
+        "Two cards on a member's dashboard, each with its own empty state at size sm, centred. Each card's action is secondary: the page keeps its one primary Button elsewhere.",
       ],
       code: source("member-dashboard"),
       render: (
@@ -338,6 +354,7 @@ export default function EmptyStatePage() {
       title: "Contribution history could not load",
       notes: [
         "A member's contribution history fails to load. The description reassures first (the contributions are safe), then says what to do; Try again is the primary Button and Contact RSSB support is the link to people.",
+        "The could-not-load illustration shows the failure; hover Try again and its red mark turns into a green tick as the rows come back.",
       ],
       code: source("history-error"),
       render: (
@@ -350,7 +367,7 @@ export default function EmptyStatePage() {
       id: "mobile-money",
       title: "Settings: mobile money numbers",
       notes: [
-        "A settings section with no mobile money number yet. The section's heading and sentence stay; the empty state sits under them at size sm, aligned to the start, with Add number as a secondary Button.",
+        "A settings section with no mobile money number yet. The section's heading and sentence stay; the empty state sits under them at size sm, centred, with Add number as a secondary Button.",
       ],
       code: source("mobile-money"),
       render: (
@@ -388,8 +405,8 @@ export default function EmptyStatePage() {
           "Description: one or two sentences on why and what happens next. For no-results, name the search or filters.",
           "At most one Button primary and one Button secondary, secondary first. A help route is a link (Button tertiary asChild), never a second main button. With two or three filters on, one outline \"Remove …\" Button per filter is allowed.",
           "Actions follow the controls around them: Button md on pages and member screens; sm only in a dense desktop table or panel used with a pointer.",
-          "Size md on a page, centred. Size sm in a table body (centred) and inside a card, a side panel or a menu (align start in cards and side panels).",
-          "Pick an icon that names the content (receipt-text for claims, people for employees). Never an emoji, a stock picture or a drawing made in code.",
+          "Always centred. Size md on a page; size sm in a table body and inside a card, a side panel or a menu.",
+          "Pick an icon that names the content (receipt-text for claims, people for employees). Never an emoji or a stock picture; art only from the RSSB illustration set, in media.",
           "Keep the search field with its query, the filters, tabs and toolbar on screen above a no-results state.",
           "Show a Skeleton while loading. Never show an empty state before the data has arrived.",
           "In a table, keep the header and put the empty state in one row whose cell spans every column, at size sm.",

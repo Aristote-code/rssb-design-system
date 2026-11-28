@@ -142,7 +142,7 @@ const tokenColour = (page, token) =>
   const focusColour = await tokenColour(page, "border-focus");
   const primary = await tokenColour(page, "border-primary");
   const errorColour = await tokenColour(page, "border-error");
-  const strong = await tokenColour(page, "border-strong");
+  const soft = await tokenColour(page, "border-soft");
   const look = (id) =>
     page.evaluate((i) => {
       const box = document.getElementById(i).closest("[data-rssb='field-box']");
@@ -167,7 +167,17 @@ const tokenColour = (page, token) =>
   await page.hover("#fx-optional");
   await page.waitForTimeout(250);
   const hovered = await page.evaluate(() => getComputedStyle(document.getElementById("fx-optional").closest("[data-rssb='field-box']")).borderTopColor);
-  check(rest === strong && hovered === primary, `hover turns the edge from border-strong (${rest}) to border-primary (${hovered})`);
+  check(rest === soft && hovered === primary, `hover turns the edge from border-soft, the light control edge (${rest}), to border-primary (${hovered})`);
+  const shadows = await page.evaluate(() => {
+    const probe = document.createElement("div");
+    probe.style.boxShadow = "var(--rssb-shadow-control)";
+    document.body.append(probe);
+    const token = getComputedStyle(probe).boxShadow;
+    probe.remove();
+    const of = (i) => getComputedStyle(document.getElementById(i).closest("[data-rssb='field-box']")).boxShadow;
+    return { token, rest: of("fx-optional"), error: of("fx-error"), disabled: of("fx-disabled"), readOnly: of("fx-readonly") };
+  });
+  check(shadows.rest.includes(shadows.token) && shadows.error.includes(shadows.token) && shadows.disabled === "none" && shadows.readOnly === "none", `the box has shadow-control at rest and in error (as the Outline Button), none when disabled or read-only (${JSON.stringify(shadows)})`);
   await page.hover("#fx-error");
   await page.waitForTimeout(250);
   const errHover = await page.evaluate(() => getComputedStyle(document.getElementById("fx-error").closest("[data-rssb='field-box']")).borderTopColor);

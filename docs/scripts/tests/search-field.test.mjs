@@ -165,7 +165,7 @@ const active = (page) => page.evaluate(() => document.activeElement?.id || docum
   const { ctx, page } = await open(browser, FIXTURES);
   const focusColour = await tokenColour(page, "border-focus");
   const primary = await tokenColour(page, "border-primary");
-  const strong = await tokenColour(page, "border-strong");
+  const soft = await tokenColour(page, "border-soft");
   const muted = await tokenColour(page, "bg-muted");
   const look = (sel) =>
     page.evaluate((s) => {
@@ -182,7 +182,7 @@ const active = (page) => page.evaluate(() => document.activeElement?.id || docum
   await page.hover(sel);
   await page.waitForTimeout(250);
   const hovered = await page.evaluate((s) => getComputedStyle(document.querySelector(s).closest("[data-rssb='field-box']")).borderTopColor, sel);
-  check(rest === strong && hovered === primary, `hover turns the edge from border-strong to border-primary`);
+  check(rest === soft && hovered === primary, `hover turns the edge from border-soft, the light control edge, to border-primary`);
   const clear = page.locator('[data-case="md-filled-plain"] [data-rssb="field-action"]');
   await clear.hover();
   await page.waitForTimeout(250);

@@ -200,7 +200,7 @@ export default function RadioPage() {
       id: "nothing-chosen",
       title: "Nothing chosen",
       notes: [
-        "A question starts with nothing chosen: an empty circle with a border-strong edge for each option. Choosing for the person hides the question and invites the wrong answer, so leave value and defaultValue out.",
+        "A question starts with nothing chosen: an empty circle with a border-soft edge for each option. Choosing for the person hides the question and invites the wrong answer, so leave value and defaultValue out.",
         "Stacked is the default: one option per row, the circle at the start of each label, so the options are read top to bottom and the circles line up.",
       ],
       code: source("nothing-chosen"),

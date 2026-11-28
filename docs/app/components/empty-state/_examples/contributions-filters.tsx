@@ -1,4 +1,5 @@
 "use client";
+import { NoResultsIllustration } from "@/registry/illustrations";
 
 import * as React from "react";
 import { Button } from "@/registry/ui/button";
@@ -28,7 +29,7 @@ export function ContributionFilters() {
         {shown.length === 0 ? "No payments match these filters" : shown.length === 1 ? "1 payment" : `${shown.length} payments`}
       </p>
       {shown.length === 0 ? (
-        <EmptyState
+        <EmptyState media={<NoResultsIllustration />}
           variant="no-results"
           title="No payments match these filters"
           description="There is no pending payment for March 2025. Remove a filter to see more."

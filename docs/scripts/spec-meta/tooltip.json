@@ -1,0 +1,89 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/tooltip.spec.json. Only judgement lives here; props, values, defaults, tokens and sizes are read from registry/ui/tooltip.tsx and tokens/tokens.json. Set status to \"approved\" when the component is reviewed.",
+  "name": "Tooltip",
+  "title": "Tooltip",
+  "status": "approved",
+  "summary": "A short text label that appears when a control is hovered or focused, such as the name of an icon-only button. Never interactive and never the only place something essential is said.",
+  "group": "overlay",
+  "page": "/components/tooltip",
+  "keywords": [
+    "tooltip",
+    "tip",
+    "hint",
+    "title",
+    "hover text",
+    "info tip",
+    "label on hover"
+  ],
+  "element": "div",
+  "importPath": "@/components/ui/tooltip",
+  "dependencies": [
+    "@radix-ui/react-tooltip (1.4.1)",
+    "@/lib/cn (docs/lib/cn.ts)",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)"
+  ],
+  "variants": {},
+  "sizes": {},
+  "states": {
+    "default": {
+      "trigger": "At rest.",
+      "behaviour": "Nothing shown; the trigger looks as it always does."
+    },
+    "open": {
+      "trigger": "Keyboard focus on the trigger (at once), or the pointer resting on it for 400 ms (at once when moving from another tooltip).",
+      "behaviour": "bg-raised panel with a border-default edge and shadow-float, caption-regular text-primary, 4 from the trigger, on the preferred side (it flips when there is no room); stays while the pointer is over the trigger or the tooltip."
+    },
+    "dismissed": {
+      "trigger": "Escape, blur, the pointer leaving the trigger and the tooltip, or a press on the trigger.",
+      "behaviour": "Closes; focus stays on the trigger."
+    }
+  },
+  "slots": {
+    "content": "The label: a few words, sentence case, no full stop, plain text from the translation files. Wraps at 320.",
+    "children": "One focusable trigger: an RSSB Button (often iconOnly with the same words as aria-label) or a link."
+  },
+  "inheritedProps": {},
+  "accessibility": [
+    "APG Tooltip: opens on keyboard focus and on hover, closes on Escape and blur; focus never moves into it; the tooltip has role=\"tooltip\".",
+    "It describes its trigger (aria-describedby). When its text is the trigger's own name (an icon-only Button whose aria-label is the same words), it is not added as a description, so it is not read twice.",
+    "The trigger is focusable and has its own accessible name; the tooltip never replaces aria-label on an icon-only Button.",
+    "Hoverable and persistent (WCAG 1.4.13): the pointer can move onto the tooltip without it closing; Escape dismisses it without moving focus.",
+    "Never interactive: no link, button or field inside (use a Popover). Plain text only.",
+    "Touch screens do not show tooltips: never put the only copy of essential information in one (write it on the page or in the field hint)."
+  ],
+  "related": [
+    {
+      "id": "popover",
+      "relation": "Content with a link, a button or a field, or more than a sentence, is a Popover."
+    },
+    {
+      "id": "button",
+      "relation": "Every icon-only Button needs aria-label; a tooltip shows the same words to sighted pointer users."
+    },
+    {
+      "id": "field",
+      "relation": "Help for a form field is its hint, always visible, not a tooltip."
+    }
+  ],
+  "propAliases": {
+    "title": "content",
+    "label": "content",
+    "text": "content",
+    "tip": "content",
+    "placement": "side",
+    "position": "side",
+    "delay": "nothing: 400 ms, shared by TooltipProvider",
+    "delayDuration": "nothing: 400 ms, shared by TooltipProvider",
+    "arrow": "nothing: the tooltip has no arrow",
+    "variant": "nothing: one look",
+    "size": "nothing: one size"
+  },
+  "valueAliases": {
+    "side": {
+      "above": "top",
+      "below": "bottom",
+      "start": "left",
+      "end": "right"
+    }
+  }
+}

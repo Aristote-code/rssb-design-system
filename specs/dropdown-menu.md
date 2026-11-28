@@ -35,6 +35,7 @@ export function ClaimActions() {
 |---|---|---|
 | DropdownMenu | The root; holds the open state | open, defaultOpen, onOpenChange, modal (default true) |
 | DropdownMenuTrigger | Wraps one RSSB Button; adds aria-haspopup, aria-expanded, aria-controls; adds no element | children: one Button |
+| DropdownMenuContextTrigger | Opens the same menu at the pointer on a right-click of an area (or Shift+F10 / the menu key inside it); a shortcut beside the more Button | children: one element, or targetRef; label; disabled |
 | DropdownMenuContent | The menu panel, in a portal at `z-popover` | align: "start" (default) or "end"; side: "bottom" (default) or "top" |
 | DropdownMenuItem | One action (menuitem) | `variant`, `leadingIcon`, `description`, `trailingText`, `disabled`, `onSelect`, `textValue`, `asChild` (spec) |
 | DropdownMenuCheckboxItem | A view setting turned on and off at once (menuitemcheckbox) | checked, onCheckedChange, description, disabled, onSelect |
@@ -44,7 +45,7 @@ export function ClaimActions() {
 | DropdownMenuLabel | A heading for the items under it; names its group | children |
 | DropdownMenuSeparator | A rule between groups; always before a destructive item | none |
 
-There is no DropdownMenuShortcut (use `trailingText`), no sub-menu part and no `size`: items are 40 tall with a mouse and 48 on touch screens.
+There is no separate ContextMenu component: a context menu is this menu opened from DropdownMenuContextTrigger, with the same items. There is no DropdownMenuShortcut (use `trailingText`), no sub-menu part and no `size`: items are 40 tall with a mouse and 48 on touch screens.
 
 ## Rules
 
@@ -57,7 +58,8 @@ There is no DropdownMenuShortcut (use `trailingText`), no sub-menu part and no `
 7. **Placement:** `align="end"` for a trigger at the right edge (table rows, cards, the account menu); the default start under a left-aligned button. The menu flips above the trigger and scrolls past eight items by itself: never position it by hand.
 8. **Short menus.** About eight items; group related ones under a DropdownMenuLabel. No sub-menus. A menu taller than `menu-max-height` (352) scrolls, so keep the account menu within it: Sign out must stay in view without scrolling.
 9. **Language menus** write each language in its own language with `lang` on the item: Kinyarwanda (rw), English (en), Français (fr).
-10. **Never restyle.** `className` on an item is for layout only; colours, height, padding, radius and type come from the component.
+10. **Context menus repeat a visible menu.** `DropdownMenuContextTrigger` goes in the same `DropdownMenu` as the area's more Button, so a right-click opens the same items at the pointer. Never a right-click-only menu: touch screens and keyboards without a menu key cannot reach it. In a table use `TableRowActions contextMenu`. A right-click on a link, a field or selected text keeps the browser's menu.
+11. **Never restyle.** `className` on an item is for layout only; colours, height, padding, radius and type come from the component.
 
 ## Good examples
 
@@ -167,6 +169,43 @@ export function DependantActions({ onEdit, onRemove }: { onEdit: () => void; onR
         <DropdownMenuItem>View cover</DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem variant="destructive" onSelect={onRemove}>Remove Keza</DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
+```
+
+### Right-click on a document card, beside its more Button
+
+```tsx
+import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuContextTrigger,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { Icon } from "@/components/ui/icon";
+
+export function MedicalReport({ onDownload, onDelete }: { onDownload: () => void; onDelete: () => void }) {
+  return (
+    <DropdownMenu>
+      <DropdownMenuContextTrigger label="More actions for Medical report">
+        <div className="flex items-center gap-12 rounded-lg border border-default bg-surface p-16 hover:bg-subtle data-[context-menu-open]:bg-subtle">
+          <p className="flex-1 text-content-bold text-primary">Medical report</p>
+          <DropdownMenuTrigger>
+            <Button variant="ghost" size="sm" iconOnly aria-label="More actions for Medical report">
+              <Icon name="more" />
+            </Button>
+          </DropdownMenuTrigger>
+        </div>
+      </DropdownMenuContextTrigger>
+      <DropdownMenuContent align="end">
+        <DropdownMenuItem leadingIcon="document-download" onSelect={onDownload}>Download</DropdownMenuItem>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem variant="destructive" leadingIcon="trash" onSelect={onDelete}>Delete document</DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   );
@@ -495,6 +534,25 @@ export function RowMenu() {
 ```
 
 Fix: `aria-label="More actions for claim CLM-0142"`: the action and its object.
+
+### A separate ContextMenu component
+
+The linter cannot catch this; review does. The import names a component RSSB does not have.
+
+```tsx bad
+import { ContextMenu, ContextMenuItem, ContextMenuTrigger } from "@/components/ui/context-menu";
+
+export function DocumentCard() {
+  return (
+    <ContextMenu>
+      <ContextMenuTrigger>Medical report</ContextMenuTrigger>
+      <ContextMenuItem>Download</ContextMenuItem>
+    </ContextMenu>
+  );
+}
+```
+
+Fix: RSSB has no context-menu component. Put `DropdownMenuContextTrigger` around the card inside a `DropdownMenu` that also has the card's more Button, and use `DropdownMenuItem`.
 
 ### Guessed names: a danger variant and onClick
 

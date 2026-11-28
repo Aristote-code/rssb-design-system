@@ -19,6 +19,9 @@
 // 6. Viewport: at 390 wide every menu stays inside the viewport; a long menu stops at menu-max-height
 //    and scrolls (End brings the last item into view); a menu at the bottom flips above its trigger.
 // 7. Reduced motion: item colour transitions stop.
+// 7b. Context menu (DropdownMenuContextTrigger): a right-click on the area opens the same menu at the
+//     pointer, named by label; the area is marked open; Escape closes; the more Button still opens it
+//     below itself; at 390 the context menu stays inside the viewport.
 // 8. No console errors or component warnings on the page and fixtures; axe on the page and on open
 //    menus (AXE_PATH), light and dark, 1440 and 390.
 import { existsSync } from "node:fs";
@@ -487,6 +490,48 @@ for (const colorScheme of ["light", "dark"]) {
     const fast = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--rssb-duration-fast").trim());
     const ok = reducedMotion === "reduce" ? t.property === "none" : t.property.includes("color") && parseFloat(t.duration) * 1000 === parseFloat(fast);
     check(ok, `${reducedMotion}: item colour transition ${t.property} ${t.duration} (${reducedMotion === "reduce" ? "none" : `duration-fast ${fast}`})`);
+    await ctx.close();
+  }
+}
+
+// ---- 7b. Context menu -----------------------------------------------------------------------------------
+{
+  section("CONTEXT MENU");
+  for (const width of [1440, 390]) {
+    const { ctx, page } = await open(browser, PAGE, { width });
+    const ex = page.locator('[data-example="context-menu"]');
+    await ex.scrollIntoViewIfNeeded();
+    await page.waitForFunction(() => Object.keys(document.querySelector('[data-example="context-menu"] li') ?? {}).some((k) => k.startsWith("__react")), null, { timeout: 60000 });
+    const card = ex.locator("li").first();
+    const box = await card.boundingBox();
+    const at = { x: box.x + box.width - 60, y: box.y + 12 };
+    await page.mouse.click(at.x, at.y, { button: "right" });
+    await page.waitForTimeout(200);
+    const menu = page.locator(MENU);
+    check((await menu.count()) === 1, `${width}: a right-click on the card opens its menu`);
+    const m = await menu.boundingBox();
+    const items = await menu.locator(ITEMS).allTextContents();
+    check(items.length === 4 && items[0] === "View cover", `${width}: the same items as the more Button (${items.join(", ")})`);
+    const name = await page.evaluate((sel) => document.getElementById(document.querySelector(sel).getAttribute("aria-labelledby"))?.textContent, MENU);
+    check(name === "More actions for Keza Uwase", `${width}: the menu is named by label ("${name}")`);
+    if (width === 1440) check(Math.abs(m.x - at.x) <= 4 && Math.abs(m.y - at.y) <= 4, `the menu opens at the pointer, to its end (${Math.round(m.x)}, ${Math.round(m.y)} vs ${Math.round(at.x)}, ${Math.round(at.y)})`);
+    else check(m.x >= 0 && m.x + m.width <= width && m.y >= 0, `390: the context menu stays inside the viewport (${Math.round(m.x)}–${Math.round(m.x + m.width)})`);
+    check((await card.getAttribute("data-context-menu-open")) === "", `${width}: the card is marked open while its menu is`);
+    await page.keyboard.press("Escape");
+    await page.waitForTimeout(150);
+    check((await menu.count()) === 0 && (await card.getAttribute("data-context-menu-open")) === null, `${width}: Escape closes it`);
+    if (width === 1440) {
+      // Located by its label attribute: while the modal menu is open the rest of the page is aria-hidden.
+      const more = ex.locator('[aria-label="More actions for Keza Uwase"]');
+      const tb = await more.boundingBox();
+      await more.click();
+      await page.waitForTimeout(150);
+      const mb = await menu.boundingBox();
+      check((await menu.count()) === 1 && mb.y >= tb.y + tb.height && (await more.getAttribute("aria-expanded")) === "true", "the more Button still opens the menu under itself (aria-expanded true)");
+      await page.keyboard.press("Escape");
+      await page.waitForTimeout(150);
+      check(await more.evaluate((el) => document.activeElement === el), "Escape returns focus to the more Button");
+    }
     await ctx.close();
   }
 }

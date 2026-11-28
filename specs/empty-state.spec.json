@@ -65,18 +65,6 @@
       "description": "\"md\" (default) on a page or in a table body; \"sm\" inside a card, side panel or menu."
     },
     {
-      "name": "align",
-      "type": "\"center\" | \"start\"",
-      "values": [
-        "center",
-        "start"
-      ],
-      "default": "center",
-      "required": false,
-      "source": "own",
-      "description": "\"center\" (default) on a page and in a table; \"start\" inside a card or side panel, in line with its title."
-    },
-    {
       "name": "icon",
       "type": "IconName",
       "valuesFrom": "icon.spec.json#/names",
@@ -91,7 +79,7 @@
       "default": null,
       "required": false,
       "source": "own",
-      "description": "An RSSB illustration in place of the icon holder, size md only, on a page-level first use. Hidden below the sm breakpoint, where the icon shows. Decorative: hidden from screen readers."
+      "description": "An RSSB illustration in place of the icon holder (NoClaimsIllustration ...), at every size and screen width; the preferred picture. It sizes itself and comes alive while the main action is hovered or focused. Decorative: hidden from screen readers. Without media the icon holder shows."
     },
     {
       "name": "title",
@@ -351,7 +339,7 @@
     {
       "name": "default",
       "trigger": "Static: the variant is the state of the region it replaces.",
-      "behaviour": "The icon holder (or the illustration), the title, the description and the actions in one column, centred or at the start."
+      "behaviour": "The icon holder (or the illustration), the title, the description and the actions in one column, centred."
     }
   ],
   "slots": [
@@ -361,7 +349,7 @@
     },
     {
       "name": "media",
-      "description": "An RSSB illustration in place of the icon holder: size md, page-level first use only, hidden below the sm breakpoint (the icon shows there). Decorative."
+      "description": "A drawing from the RSSB illustration set in place of the icon holder, at both sizes and every screen width; use one whenever it fits (the icon shows only without media). Decorative; it comes alive while the main action is hovered or focused."
     },
     {
       "name": "title",
@@ -392,9 +380,7 @@
     "Show a Skeleton while loading; never an empty state before the data has arrived.",
     "Actions stack full width below the sm breakpoint in DOM order, so reading order and visual order match. Words come from the translation files."
   ],
-  "devWarnings": [
-    "EmptyState: media shows at size md only; at sm the icon holder is drawn instead."
-  ],
+  "devWarnings": [],
   "related": [
     {
       "id": "button",
@@ -413,7 +399,7 @@
     },
     {
       "id": "card",
-      "relation": "Inside a card use size sm, align start.",
+      "relation": "Inside a card use size sm; it stays centred.",
       "available": true
     }
   ],
@@ -440,9 +426,7 @@
     "action": "actions",
     "buttons": "actions",
     "footer": "actions",
-    "iconName": "icon",
-    "alignment": "align",
-    "position": "align"
+    "iconName": "icon"
   },
   "valueAliases": {
     "variant": {
@@ -468,11 +452,6 @@
       "default": "md",
       "large": "md",
       "lg": "md"
-    },
-    "align": {
-      "left": "start",
-      "middle": "center",
-      "centre": "center"
     },
     "titleAs": {
       "h1": "h2",

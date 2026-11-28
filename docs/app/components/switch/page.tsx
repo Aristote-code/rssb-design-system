@@ -10,6 +10,8 @@ import { VariantMatrix } from "@/components/docs/VariantMatrix";
 import { Switch, type SwitchSize } from "@/registry/ui/switch";
 import {
   AccessibilityExample,
+  ConsentExample,
+  ConsentKinyarwandaExample,
   ControlledExample,
   DescriptionExample,
   DisabledOffExample,
@@ -31,6 +33,8 @@ import {
   SecurityExample,
   SettingsCardExample,
   SmallExample,
+  SwitchGroupExample,
+  SwitchGroupStartExample,
 } from "./examples";
 
 export const metadata: Metadata = { title: "Switch" };
@@ -63,7 +67,8 @@ function topLevel(name: string) {
 function exampleCode(name: string) {
   const main = topLevel(name);
   const body = main.includes("saveSetting(") ? `${topLevel("saveSetting")}\n\n${main}` : main;
-  const imports = [body.includes("React.") ? 'import * as React from "react";' : null, 'import { Switch } from "@/components/ui/switch";'];
+  const names = body.includes("<SwitchGroup") ? "Switch, SwitchGroup" : "Switch";
+  const imports = [body.includes("React.") ? 'import * as React from "react";' : null, `import { ${names} } from "@/components/ui/switch";`];
   return `${imports.filter(Boolean).join("\n")}\n\n${body}\n`;
 }
 
@@ -214,7 +219,7 @@ export default function SwitchPage() {
         {
           id: "off",
           title: "Off (default)",
-          notes: "A switch starts off: an empty track with a border-strong edge, the thumb at the start.",
+          notes: "A switch starts off: an empty track with a border-soft edge, the thumb at the start.",
           code: exampleCode("OffExample"),
           render: <ExampleWidth id="off" width="fit"><OffExample /></ExampleWidth>,
         },
@@ -292,6 +297,30 @@ export default function SwitchPage() {
           notes: "Stack related switches with no rule between them. Each row is at least 40 tall, so the labels sit 16 apart.",
           code: exampleCode("GroupExample"),
           render: <ExampleWidth id="group" width="fit"><GroupExample /></ExampleWidth>,
+        },
+        {
+          id: "switch-group",
+          title: "Settings list (SwitchGroup)",
+          notes: [
+            <>
+              <Code>SwitchGroup</Code> names a list of related settings with a legend and an optional hint, and stacks its switches with no rule between
+              rows. It sets the size and label position of every switch in it, and never shows &quot;(Optional)&quot;.
+            </>,
+          ],
+          a11y: "The group is a fieldset: a screen reader reads the legend and the hint when focus enters the first switch.",
+          code: exampleCode("SwitchGroupExample"),
+          render: <ExampleWidth id="switch-group" width="fit"><SwitchGroupExample /></ExampleWidth>,
+        },
+        {
+          id: "switch-group-start",
+          title: "Settings list, label first",
+          notes: (
+            <>
+              <Code>labelPosition=&quot;start&quot;</Code> on the group lines every switch up at the end of a full-width row, for a wide settings panel.
+            </>
+          ),
+          code: exampleCode("SwitchGroupStartExample"),
+          render: <ExampleWidth id="switch-group-start" width="form"><SwitchGroupStartExample /></ExampleWidth>,
         },
         {
           id: "label-start",
@@ -434,9 +463,31 @@ export default function SwitchPage() {
         {
           id: "notification-settings",
           title: "Notification settings",
-          notes: "Grouped by channel under small headings. Each label still names its channel, as a screen reader may skip the heading.",
+          notes: "Grouped by channel, one SwitchGroup each. Each label still names its channel, so it reads well on its own.",
           code: exampleCode("NotificationSettingsExample"),
           render: <ExampleWidth id="notification-settings" width="form"><NotificationSettingsExample /></ExampleWidth>,
+        },
+        {
+          id: "consent",
+          title: "Consent management",
+          notes: [
+            "A member decides who may use their information. Each consent saves the moment it changes, with Saving… and the result in one status line. The consent the account cannot run without is on and disabled, and its description says why.",
+            "Try it: turn on Use my information for research.",
+          ],
+          a11y: "The legend names the list; the disabled switch is skipped by Tab, so its reason is visible text linked to it.",
+          code: exampleCode("ConsentExample"),
+          render: (
+            <ExampleWidth id="consent" width="form">
+              <ConsentExample />
+            </ExampleWidth>
+          ),
+        },
+        {
+          id: "consent-kinyarwanda",
+          title: "Consent in Kinyarwanda",
+          notes: "Long labels and descriptions wrap; each switch stays level with the first line of its label.",
+          code: exampleCode("ConsentKinyarwandaExample"),
+          render: <ExampleWidth id="consent-kinyarwanda" width="form"><ConsentKinyarwandaExample /></ExampleWidth>,
         },
         {
           id: "privacy",

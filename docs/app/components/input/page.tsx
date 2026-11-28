@@ -134,7 +134,7 @@ export default function InputPage() {
     {
       id: "small",
       title: "Small",
-      notes: [sizeNote("sm", "The Show / Hide action in caption-medium. Every size: a 1px border-strong edge, radius-md (8), content 12 from the edge, 8 between an icon or affix and the value.")],
+      notes: [sizeNote("sm", "The Show / Hide action in caption-medium. Every size: a 1px border-soft edge with shadow-control, radius-md (8), content 12 from the edge, 8 between an icon or affix and the value.")],
       code: source("size-sm"),
       render: <ExampleWidth id="small" width="field"><MemberIdSmall /></ExampleWidth>,
     },

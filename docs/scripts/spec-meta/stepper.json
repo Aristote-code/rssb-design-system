@@ -1,0 +1,144 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/stepper.spec.json. Only judgement lives here; props, values, defaults, tokens and sizes are read from registry/ui/stepper.tsx and tokens/tokens.json. Set status to \"approved\" when the component is reviewed.",
+  "name": "Stepper",
+  "title": "Stepper",
+  "status": "approved",
+  "summary": "Shows where someone is in a form of a few steps, such as a pension application, which steps are done, and lets them go back to a complete step.",
+  "group": "navigation",
+  "page": "/components/stepper",
+  "keywords": [
+    "stepper",
+    "steps",
+    "progress steps",
+    "wizard",
+    "multi-step form",
+    "step indicator",
+    "vertical stepper",
+    "horizontal stepper",
+    "step list",
+    "section navigation",
+    "step 2 of 5"
+  ],
+  "element": "nav",
+  "importPath": "@/components/ui/stepper",
+  "dependencies": [
+    "@/lib/cn (docs/lib/cn.ts)",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)",
+    "@/components/ui/icon (docs/registry/ui/icon.tsx + icon-data.ts)"
+  ],
+  "sizes": {},
+  "states": {
+    "default": {
+      "trigger": "At rest: steps before current complete, the step at current current, steps after it upcoming.",
+      "behaviour": "A nav with an ordered list of steps, each drawn by its status below."
+    },
+    "complete": {
+      "trigger": "A step before current, or status \"complete\".",
+      "behaviour": "The status-success check (bulk, text-success) in place of the number; label caption-medium text-secondary; \"Completed\" read after the label. A link (href) or button (onStepSelect): bg-muted fill and text-primary on hover, focus ring on focus."
+    },
+    "current": {
+      "trigger": "The step at current (1-based).",
+      "behaviour": "Number on bg-primary in text-on-primary; label caption-bold text-primary; the vertical row on bg-primary-subtle. aria-current=\"step\". Never interactive."
+    },
+    "upcoming": {
+      "trigger": "A step after current, or status \"upcoming\".",
+      "behaviour": "Number on bg-muted in text-secondary; label and description in text-muted; \"Not started\" read after the label. Never interactive."
+    },
+    "compact": {
+      "trigger": "layout \"compact\", or \"auto\" below the sm breakpoint (640).",
+      "behaviour": "\"Step 2 of 5\" (caption-medium text-secondary), the current label (content-bold) and description, and one 4-tall segment per step: bg-progress up to the current step, bg-muted after."
+    },
+    "dots": {
+      "trigger": "variant=\"dots\".",
+      "behaviour": "A row of 8 round dots in 24 square targets (16 apart): the current one a 24 wide bar in bg-primary, the others bg-muted-hover. Labels are read, not shown (\"Welcome, step 1 of 4\"). With onStepSelect every dot but the current one is a button; hover turns it bg-primary-subtle-pressed."
+    }
+  },
+  "slots": {
+    "steps": "Each step: label (one to four words, sentence case), optional description (a few words: what the step asks for), optional href (a complete step's address) and optional status (for sections done out of order)."
+  },
+  "inheritedProps": {
+    "className": {
+      "description": "Layout only (width, margin, flex). The vertical rail fills its column: give the column its width (about 220 to 240)."
+    },
+    "lang": {
+      "description": "The language of the step labels, when it differs from the page."
+    },
+    "ref": {
+      "type": "Ref<HTMLElement>",
+      "description": "Forwarded to the nav."
+    }
+  },
+  "accessibility": [
+    "A nav landmark named by text.label (default \"Steps\"; name the process: \"Pension application steps\") around an ordered list, so the position is read (\"3 of 5\").",
+    "The current step has aria-current=\"step\" and is never a link or button.",
+    "Complete and upcoming steps say their state after the label for screen readers (text.complete \"Completed\", text.upcoming \"Not started\"); the indicator is hidden, the list gives the number.",
+    "Complete steps with href are links, with onStepSelect buttons: in the tab order, Enter (and Space for buttons) activates, the focus ring shows on the row. Upcoming steps are never interactive.",
+    "State never relies on colour alone: the check, the number, the weight of the current label and the words change too.",
+    "The compact form is one element with aria-current=\"step\" saying \"Step 2 of 5\" and the label; the segmented bar is hidden.",
+    "Rows are 40 tall (vertical), so complete steps meet the 40 touch target; hover and focus transitions stop under reduced motion.",
+    "variant=\"dots\": the nav landmark and an ordered list; the current dot carries aria-current=\"step\" and every dot is named by its step and position (\"Your benefits, step 3 of 4\"). The current step is shape (a 24 wide bar) as well as colour. Dot buttons have 24 square targets (WCAG 2.5.8)."
+  ],
+  "related": [
+    {
+      "id": "progress-bar",
+      "relation": "Progress you can measure in percent (an upload) is a ProgressBar, not a stepper."
+    },
+    {
+      "id": "tabs",
+      "relation": "Views of one record that can be visited in any order are Tabs, not steps."
+    },
+    {
+      "id": "breadcrumbs",
+      "relation": "Breadcrumbs show where a page sits in the site; progress through a process is a Stepper."
+    },
+    {
+      "id": "badge",
+      "relation": "A process that takes days (a claim in review) is a status Badge, not a stepper."
+    },
+    {
+      "id": "button",
+      "relation": "Moving forward is the form's Next button (Button primary); the stepper only goes back."
+    }
+  ],
+  "propAliases": {
+    "activeStep": "current",
+    "activeIndex": "current (1-based)",
+    "step": "current",
+    "currentStep": "current",
+    "value": "current",
+    "items": "steps",
+    "direction": "orientation",
+    "vertical": "orientation=\"vertical\"",
+    "onChange": "onStepSelect",
+    "onStepClick": "onStepSelect",
+    "onSelect": "onStepSelect",
+    "labels": "text",
+    "ariaLabel": "text.label",
+    "size": "nothing: one size",
+    "compact": "layout=\"compact\"",
+    "mobile": "layout",
+    "type": "variant",
+    "dotted": "variant",
+    "carousel": "variant"
+  },
+  "valueAliases": {
+    "orientation": {
+      "column": "vertical",
+      "row": "horizontal",
+      "rail": "vertical"
+    },
+    "layout": {
+      "responsive": "auto",
+      "default": "auto",
+      "mobile": "compact",
+      "condensed": "compact",
+      "always": "full"
+    },
+    "variant": {
+      "dot": "dots",
+      "dotted": "dots",
+      "pagination-dot": "dots",
+      "numbered": "default"
+    }
+  }
+}

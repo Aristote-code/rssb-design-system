@@ -307,7 +307,7 @@
     {
       "name": "default",
       "trigger": "At rest, not chosen.",
-      "behaviour": "Empty circle: bg-surface fill with a border-strong edge. Label text-primary, description text-muted."
+      "behaviour": "Empty circle: bg-surface fill with a border-soft edge. Label text-primary, description text-muted."
     },
     {
       "name": "checked",
@@ -332,7 +332,7 @@
     {
       "name": "disabled",
       "trigger": "disabled on a Radio (one option) or on the RadioGroup (every option).",
-      "behaviour": "Not chosen: bg-subtle fill, border-strong-disabled edge. Chosen: bg-primary-disabled fill, border-selection-on-disabled edge (transparent in light, disabled-grey in dark), text-on-primary-disabled dot. Label text-neutral-disabled; the description stays text-muted, because it says why. Skipped by Tab and arrow keys, ignores presses, not-allowed pointer, no hover."
+      "behaviour": "Not chosen: bg-subtle fill, border-soft-disabled edge. Chosen: bg-primary-disabled fill, border-selection-on-disabled edge (transparent in light, disabled-grey in dark), text-on-primary-disabled dot. Label text-neutral-disabled; the description stays text-muted, because it says why. Skipped by Tab and arrow keys, ignores presses, not-allowed pointer, no hover."
     }
   ],
   "slots": [
@@ -371,7 +371,7 @@
     "Native radios with one shared name inside a fieldset with role=\"radiogroup\", named by its legend (WAI-ARIA APG Radio Group). The browser gives the keyboard: Tab enters the group on the chosen option (the first when none is chosen) and leaves it in one stop; arrow keys move to and choose the next or previous option, wrapping and skipping disabled ones; Space chooses the focused option when none is chosen.",
     "Each radio is named by its label (aria-labelledby) and described by its description (aria-describedby). The group's hint (under the legend) and its error (under the options) are linked to the fieldset (aria-describedby, hint then error) and read when focus enters the group.",
     "The whole row is a <label> for its radio: circle, label and description are one target, at least 40 tall (control-md-height), so a press on the words chooses the option.",
-    "The chosen state shows as a filled circle with a white dot, not colour alone. The empty circle edge (border-strong), the chosen fill (light) and its edge (dark) are at least 3:1 against the surfaces; the dot at least 4.5:1 on the fill.",
+    "The chosen state shows as a filled circle with a white dot, not colour alone. The empty circle rests on the light control edge (border-soft); its hover (border-primary) and error (border-error) edges, the chosen fill (light) and its edge (dark) are at least 3:1 against the surfaces; the dot at least 4.5:1 on the fill.",
     "Focus shows a focus-ring-width outline in border-focus, focus-ring-offset from the circle. Never remove it.",
     "required sets the native required on the radios, so screen readers say \"required\"; the legend shows no mark. \"(Optional)\" on an optional legend is read with it.",
     "In error, every radio gets aria-invalid, the empty circles draw border-error, and the message (with a hidden \"Error:\" prefix) is read when focus enters the group. The error is not a live region: on submit, move focus to the first radio, or to the error summary in forms of more than three fields.",

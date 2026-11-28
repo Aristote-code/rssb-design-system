@@ -247,7 +247,13 @@ One batch for the form, display and overlay/navigation waves, so component worke
 |---|---|---|---|---|---|
 | `border-primary` | primary-600 `#3725c7` | primary-300 `#afa8e9` | Field edge on hover and focus, open Select; unchecked control edge on hover; in dark the edge of a checked checkbox, radio and on switch | F D-F7, D-F12, D-W1 (README-forms proposal). `border-focus` has the same values but is the focus ring only | 8.87:1 on neutral-50; 5.75:1 on neutral-700 |
 | `border-selected` | primary-600 `#3725c7` | primary-300 `#afa8e9` | 1px edge of a selected selectable Card | D D-CA7. Same values as `border-focus`, which stays the focus ring only | 7.80:1 on primary-50; 5.75:1 on neutral-700 |
-| `bg-avatar` | neutral-200 `#e4e7ec` | neutral-600 `#414e62` | Avatar fallback fill (initials, icon) | D D-AV3: one neutral fill, distinct from the `bg-muted` UserChip | initials `text-secondary` 6.80:1 / 5.56:1 |
+| `bg-avatar` | primary-75 `#e6e7f7` | primary-800 `#1c1364` | Avatar fill (letter, filled icon) | User 2026-11-28: the RSSB Figma avatar (lavender circle, indigo icon) | letter `text-avatar` |
+| `text-avatar` | primary-600 `#3725c7` | primary-200 `#c3beee` | Avatar letter and filled icon | User 2026-11-28: the inner colour a step darker than Figma's `#4b3ed3` | on `bg-avatar` |
+| `primary-75` | `#e6e7f7` | `#e6e7f7` | Primitive for the avatar fill | User 2026-11-28: exact Figma avatar fill | — |
+| `bg-warning` | warning-600 `#ffa204` | warning-600 | Inner circle of a warning Modal icon | User 2026-11-28: session warning icon amber | `text-on-warning` |
+| `text-on-warning` | warning-900 `#4d3101` | warning-900 | Icon on `bg-warning` | User 2026-11-28 | on `bg-warning` |
+| `bg-success` | success-600 `#1adf7d` | success-600 | Inner circle of a success Modal icon | 2026-11-28: success shell must match the other tones (T23 review) | `text-on-success` |
+| `text-on-success` | success-900 `#084326` | success-900 | Icon on `bg-success` | 2026-11-28 | on `bg-success` |
 | `bg-progress` | primary-600 `#3725c7` | primary-300 `#afa8e9` | ProgressBar indicator, brand Spinner arc | D D-L3: 3:1 against the `bg-muted` track; `bg-primary` is 1.35:1 on the dark track | 8.46:1 on neutral-100; 5.75:1 on neutral-700 |
 | `bg-error` | error-700 `#c20a0a` | error-800 `#790707` | destructive-confirm Button fill | B. Light: error-600 (Figma Error) gives white 4.34:1, so the next step. Dark: error-700 leaves the focus ring at 2.87:1 on the fill and the page gap at 2.89:1, so one step darker (ring 5.20:1) | white 6.28:1 / 11.37:1 |
 | `bg-error-hover` | error-800 `#790707` | error-900 `#490404` | its Hover fill | B. Darker on hover in both themes: no lighter red keeps white at 4.5:1 and the dark focus ring at 3:1 | white 11.37:1 / 16.12:1 |
@@ -278,6 +284,7 @@ New primitive (same value in both themes; only the dark `bg-error-disabled` poin
 | `table-row-comfortable-height`, `table-row-compact-height` | 56 / 44px | Table row minimum heights | O D-T1 |
 | `sidenav-width`, `sidenav-collapsed-width` | 272 / 80px | SideNav panel and drawer; collapsed rail | O D-S1, D-S3 |
 | `progress-sm-height`, `progress-md-height` | 4 / 8px | ProgressBar track | D D-L3 |
+| `progress-circle-sm-size`, `progress-circle-md-size`, `progress-circle-lg-size` | 48 / 80 / 160px | ProgressCircle gauge (ring 4 / 8 / 16) | D6: AlignUI ProgressCircle 48 and 80, Untitled circle progress 160 (xs); no size token between avatar-64 and the dialog widths |
 | `logo-height` | 40px | RSSB logo in the SideNav header and top bar | O E2 |
 
 ### 12.3 Stroke, breakpoints, stacking
@@ -393,3 +400,29 @@ The RSSB file draws its standalone icons in the primary indigo in the Iconsax bu
 | `icon-brand` | primary-600 `#3725c7` | primary-300 `#afa8e9` | A standalone bulk icon: feature, category and card icons, empty states, onboarding. Never inside a control, never text | The colour on the surface: light 9.33 on white, 8.87 on `bg-subtle`, 7.80 on `bg-primary-subtle`; dark 8.32 / 7.33 on page / surface, 8.44 on `bg-primary-subtle`. The full-strength mark on its own 0.4 fill: light 4.26 / 4.08 / 3.72, dark 3.53 / 3.13 / 3.64 |
 
 The faded back shape is decorative (light 2.19:1 on white, dark 2.33:1 on `bg-surface`); the mark drawn on it at full strength carries the meaning and keeps 3:1 against that fill (`npm run check:contrast`, section 1a). On `bg-raised` and `bg-muted` that mark drops to 2.68:1 in dark, so the note leaves them out: a bulk icon does not go on a menu, dialog or chip surface. Dark uses the same primary-300 as `border-focus` and `text-link` in dark, since primary-600 is under 3:1 on the dark surfaces.
+
+## 15. Announcement stage gradient (T22)
+
+The Announcement ("What's new") window shows the new screen on a soft brand gradient, as the user asked ("a gradient close to our branding"). No gradient token exists, so the component composes it from existing semantic tokens in an arbitrary `background-image` (marked `RSSB-GAP` in `docs/registry/ui/announcement.tsx`). Proposed: one token so the gradient becomes a preset class (`bg-stage`) and a product can reuse it for other brand stages (onboarding, empty marketing panels).
+
+| Token | Light | Dark (proposed) | Used for | Contrast |
+|---|---|---|---|---|
+| `gradient-stage` | `radial-gradient(120% 90% at 100% 100%, bg-primary 0%, transparent 70%), linear-gradient(160deg, bg-primary-subtle 0%, bg-primary-subtle-pressed 100%)`: primary-50 into primary-100, deepening into primary-600 off the bottom-right corner | The same recipe on the dark semantic values: primary-900 into primary-800, into primary-600 | The Announcement stage behind the browser frame; never behind text | Decorative. What sits on it keeps its own surface: the frame is `bg-surface` with `border-default`, the pause button an outline Button (`bg-surface`), the progress track `bg-surface` with a `bg-progress` fill (primary-600 on white light, primary-300 on neutral-800 dark); the segments are decorative and the footer's step count ("2 of 3") carries the progress as text |
+
+## 16. Drawer widths (T24)
+
+The Drawer was redrawn as a floating panel inset space-12 from the screen edges, with three widths (the user's Health Connect reference and the Untitled UI and AlignUI drawers, which are 400 wide). The dialog widths (440 / 576 / 640) are tuned for centred dialogs and are too wide for a side panel that keeps the page in view, so the drawer gets its own three sizes.
+
+| Token | Value | Used for | Reason |
+|---|---|---|---|
+| `drawer-sm-width` | 400px | Drawer `size="sm"`: a short list, notifications, a one-column form | AlignUI and Untitled UI drawer width |
+| `drawer-md-width` | 480px | Drawer `size="md"` (default): record details in label and value rows, filters, a short form | Room for the label and value columns and for Kinyarwanda and French labels (the previous single width was 440) |
+| `drawer-lg-width` | 560px | Drawer `size="lg"`: long values, an Avatar list, a two-column form row | The user's Health Connect reference panel (about 540) |
+
+Below `breakpoint-sm` (640) every size is a bottom sheet the width of the screen, so none of the three applies there.
+
+## 17. Navigation (D5)
+
+| Token | Value | Used for | Reason |
+|---|---|---|---|
+| `label-sm` | 12 / 16 / 500 | Bottom navigation tab labels in the member and pensioner apps | Five tabs share 375 wide, so 14/20 labels wrap mid-word; 10/16 (`label-xs`) is too small for pensioners. 12/16 medium is the Material 3 navigation-bar label (label-medium) and sits between Untitled UI's 12 and iOS's 10 tab labels. |

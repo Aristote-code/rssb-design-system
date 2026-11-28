@@ -1,0 +1,123 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/top-bar.spec.json. Only judgement lives here; props, values, defaults, tokens and sizes are read from registry/ui/top-bar.tsx and tokens/tokens.json.",
+  "name": "TopBar",
+  "title": "Top bar",
+  "status": "approved",
+  "summary": "The header of a signed-in product page: the page title or a search (a ⌘K search trigger or a Search field), then the language menu, the notifications button and the User chip; below 1024 it starts with the Menu button that opens the Side navigation drawer. Not for a marketing site's navigation links.",
+  "group": "navigation",
+  "page": "/components/top-bar",
+  "keywords": [
+    "top bar",
+    "topbar",
+    "header",
+    "app header",
+    "header navigation",
+    "navbar",
+    "app bar",
+    "toolbar",
+    "command k",
+    "cmd k",
+    "search bar",
+    "language switcher",
+    "language selector",
+    "notification bell",
+    "hamburger"
+  ],
+  "element": "header",
+  "importPath": "@/components/ui/top-bar",
+  "dependencies": [
+    "RSSB Side navigation (docs/registry/ui/side-navigation.tsx): the Menu button",
+    "RSSB Dropdown menu (docs/registry/ui/dropdown-menu.tsx) and so @radix-ui/react-dropdown-menu: the language menu",
+    "RSSB Button and Icon (docs/registry/ui/button.tsx, icon.tsx, icon-data.ts)",
+    "RSSB Kbd (docs/registry/ui/kbd.tsx): the search shortcut chip",
+    "RSSB User chip (docs/registry/ui/user-chip.tsx), by the product",
+    "@/lib/cn (docs/lib/cn.ts)",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)"
+  ],
+  "variants": {},
+  "sizes": {},
+  "states": {
+    "default": {
+      "trigger": "At rest.",
+      "behaviour": "bg-surface with a border-default line under it; space-8 above and below the 48 User chip, space-16 across (space-32 from breakpoint-lg)."
+    },
+    "narrow": {
+      "trigger": "Below breakpoint-sm (640).",
+      "behaviour": "The search trigger becomes a 40 search icon button; the language button shows its short form (EN); the User chip shows its avatar; the title wraps."
+    },
+    "menu": {
+      "trigger": "Inside a SideNavigationProvider, below breakpoint-lg (mode auto) or always (mode drawer).",
+      "behaviour": "A ghost Button md with the menu icon and the word \"Menu\" starts the bar and opens the Side navigation drawer."
+    },
+    "search-hover": {
+      "trigger": "The pointer over the search trigger.",
+      "behaviour": "Fill bg-subtle."
+    },
+    "focus-visible": {
+      "trigger": "Keyboard focus on any control.",
+      "behaviour": "The focus ring in border-focus."
+    },
+    "unread": {
+      "trigger": "TopBarNotifications with count above 0.",
+      "behaviour": "A bg-error dot on the bell; the count joins the button's name."
+    }
+  },
+  "slots": {
+    "title": "The page's <h1>, sentence case, highlight-medium.",
+    "logo": "The product's logo, for a product without a Side navigation.",
+    "search": "TopBarSearchTrigger (label says what can be found; shortcut letter for ⌘/Ctrl, default k), or a SearchField with hideLabel.",
+    "children": "The actions at the end, in order: TopBarLanguage (value/defaultValue/onValueChange, languages, label), TopBarNotifications (count, label, countLabel), then the UserChip."
+  },
+  "inheritedProps": {
+    "className": {
+      "description": "Layout only (sticky top-0 z-sticky in the app shell). Never colour, height or padding."
+    },
+    "lang": {
+      "description": "The language of the bar's words when it differs from the page's."
+    }
+  },
+  "accessibility": [
+    "A <header>: the banner landmark when it is not inside <main> or another sectioning element. The title is the page's <h1>.",
+    "Controls in tab order: Menu button, search, language, notifications, User chip. All are 40 tall (Button md) except the 48 chip.",
+    "TopBarSearchTrigger is a <button> named by its words (aria-label, so the name stays when the words are hidden below 640 or cut with an ellipsis), with aria-keyshortcuts=\"Meta+K Control+K\"; the visible shortcut hint is aria-hidden. ⌘K / Ctrl K anywhere on the page activates it; Escape in the search it opens is that search's job.",
+    "TopBarLanguage is the APG Menu Button (from the Dropdown menu): named \"Language: English\"; the items are a radio group, each language named in its own language with lang on it.",
+    "TopBarNotifications is an icon Button named \"Notifications\", or \"Notifications, 3 new\" with unread ones; the dot is decorative (aria-hidden).",
+    "The Menu button has aria-expanded and aria-controls (the Side navigation drawer) and keeps its visible word \"Menu\"; focus returns to it when the drawer closes."
+  ],
+  "related": [
+    {
+      "id": "side-navigation",
+      "relation": "The main navigation beside the bar; wrap both in SideNavigationProvider so the bar's Menu button opens its drawer."
+    },
+    {
+      "id": "user-chip",
+      "relation": "The signed-in person at the end of the bar."
+    },
+    {
+      "id": "dropdown-menu",
+      "relation": "The language menu."
+    },
+    {
+      "id": "search-field",
+      "relation": "Search that filters one list on the page, placed in the bar's search slot."
+    }
+  ],
+  "propAliases": {
+    "heading": "title",
+    "pageTitle": "title",
+    "actions": "children",
+    "right": "children",
+    "endContent": "children",
+    "brand": "logo",
+    "showMenuButton": "menuButton",
+    "hamburger": "menuButton",
+    "onMenuClick": "nothing: SideNavigationProvider wires the Menu button to the drawer",
+    "searchPlaceholder": "label (on TopBarSearchTrigger)",
+    "placeholder": "label (on TopBarSearchTrigger)",
+    "hotkey": "shortcut (on TopBarSearchTrigger)",
+    "locale": "value (on TopBarLanguage)",
+    "badge": "count (on TopBarNotifications)",
+    "unread": "count (on TopBarNotifications)"
+  },
+  "valueAliases": {}
+}

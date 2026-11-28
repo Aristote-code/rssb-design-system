@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
-import type { CSSProperties, ReactNode } from "react";
+import { Fragment, type CSSProperties, type ReactNode } from "react";
 import { Callout } from "./Callout";
 import { ComponentPreview } from "./ComponentPreview";
 import { Chip, CellText, DocTable } from "./DocTable";
@@ -45,6 +45,8 @@ type Spec = {
 export type ComponentExample = {
   id: string;
   title: string;
+  /** Groups the examples under a heading of their own (an h2 after the plain examples): the first example of a section starts it. */
+  section?: { id: string; title: string };
   notes?: ReactNode | ReactNode[];
   a11y?: ReactNode;
   code: string;
@@ -112,7 +114,10 @@ export function ComponentDocPage({
     { id: "installation", title: "Installation", level: 2 },
     { id: "usage", title: "Usage", level: 2 },
     ...(examples.length || (cell && (sizes.length || states.length)) ? [{ id: "examples", title: "Examples", level: 2 as const }] : []),
-    ...examples.map((e) => ({ id: e.id, title: e.title, level: 3 as const })),
+    ...examples.flatMap((e, i) => [
+      ...(e.section && e.section.id !== examples[i - 1]?.section?.id ? [{ id: e.section.id, title: e.section.title, level: 2 as const }] : []),
+      { id: e.id, title: e.title, level: 3 as const },
+    ]),
     ...(cell && sizes.length ? [{ id: "sizes", title: "Sizes", level: 3 as const }] : []),
     ...(cell && states.length > 1 ? [{ id: "states", title: "States", level: 3 as const }] : []),
     ...(spec.accessibility.length ? [{ id: "accessibility", title: "Accessibility", level: 2 as const }] : []),
@@ -146,10 +151,13 @@ export function ComponentDocPage({
       ) : null}
 
       {(examples.length > 0 || (cell && (sizes.length > 0 || states.length > 1))) && <H2 id="examples">Examples</H2>}
-      {examples.map((e) => (
-        <Example key={e.id} id={e.id} title={e.title} notes={e.notes} a11y={e.a11y} code={e.code} label={e.title}>
-          {e.render}
-        </Example>
+      {examples.map((e, i) => (
+        <Fragment key={e.id}>
+          {e.section && e.section.id !== examples[i - 1]?.section?.id ? <H2 id={e.section.id}>{e.section.title}</H2> : null}
+          <Example id={e.id} title={e.title} notes={e.notes} a11y={e.a11y} code={e.code} label={e.title}>
+            {e.render}
+          </Example>
+        </Fragment>
       ))}
 
       {cell && sizes.length > 0 && (

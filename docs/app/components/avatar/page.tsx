@@ -60,7 +60,7 @@ export default function AvatarPage() {
     /* ---- Content ---- */
     {
       id: "initials",
-      title: "Initials",
+      title: "Letter",
       notes: [
         "With a name, the avatar shows the first letter of its first two words, as the name is stored: Uwase Mutoni is UM. One neutral fill for everyone, so no colour suggests a status.",
       ],
@@ -96,7 +96,7 @@ export default function AvatarPage() {
       id: "names",
       title: "Names as stored",
       notes: [
-        "The initials come from the name in the order it is stored, often family name first: Niyonshuti Kagaba Etienne is NK. A one-word name gives one letter.",
+        "The letter is the first letter of the name as it is stored, often the family name: Niyonshuti Kagaba Etienne is N.",
         "Letters are upper-cased for the language in lang, so accented letters keep their accent: Élise Ndayisaba is ÉN.",
       ],
       code: source("names"),
@@ -122,21 +122,21 @@ export default function AvatarPage() {
     {
       id: "size-xs",
       title: "Size xs",
-      notes: ["24, with one initial: two letters do not fit. Beside one line of text: table cells, activity history, a reviewer's name."],
+      notes: ["24, a 12 letter. Beside one line of text: table cells, activity history, a reviewer's name."],
       code: source("size-xs"),
       render: <ExampleWidth id="size-xs"><SizeXs /></ExampleWidth>,
     },
     {
       id: "size-sm",
       title: "Size sm",
-      notes: ["32, two initials in caption-bold. Compact lists with a name and one line under it."],
+      notes: ["32, a 16 letter. Compact lists with a name and one line under it."],
       code: source("size-sm"),
       render: <ExampleWidth id="size-sm"><SizeSm /></ExampleWidth>,
     },
     {
       id: "size-md",
       title: "Size md",
-      notes: ["40, the default, two initials in content-bold. List rows with a name and a second line, and the User chip."],
+      notes: ["40, the default, a 20 letter. List rows with a name and a second line, and the User chip."],
       code: source("size-md"),
       render: <ExampleWidth id="size-md"><SizeMd /></ExampleWidth>,
     },
@@ -150,7 +150,7 @@ export default function AvatarPage() {
     {
       id: "size-xl",
       title: "Size xl",
-      notes: ["64, two initials in feature-bold. The header of a member or employer profile."],
+      notes: ["64, a 32 letter. The header of a member or employer profile."],
       code: source("size-xl"),
       render: <ExampleWidth id="size-xl"><SizeXl /></ExampleWidth>,
     },
@@ -235,8 +235,8 @@ export default function AvatarPage() {
     },
     {
       id: "add-dependant",
-      title: "Initials while a name is typed",
-      notes: ["Type a name: the avatar shows the user icon until there is a name, then its initials. It sits at md, the height of the md field beside it."],
+      title: "Letter while a name is typed",
+      notes: ["Type a name: the avatar shows the user icon until there is a name, then its first letter. It sits at md, the height of the md field beside it."],
       code: source("add-dependant"),
       render: <ExampleWidth id="add-dependant" width="form"><AddDependant /></ExampleWidth>,
     },
@@ -254,12 +254,12 @@ export default function AvatarPage() {
         code: usageCode,
         intro: (
           <>
-            An avatar marks a person or an organisation beside its name. RSSB avatars show initials, or an icon when there is no name; pass{" "}
+            An avatar marks a person or an organisation beside its name. RSSB avatars show one letter in the Cloister Black monogram face, or an icon when there is no name; pass{" "}
             <Code>src</Code> only where a photo is approved.
           </>
         ),
         guidance: [
-          "Give the full name as stored; the avatar takes the initials from it.",
+          "Give the full name as stored; the avatar takes its first letter.",
           'Use kind="organisation" for employers, health facilities and banks.',
           "Set decorative whenever the name is printed beside the avatar.",
           "One size per list: xs beside one line of text, md beside two, lg for the subject of a section, xl in a profile header.",

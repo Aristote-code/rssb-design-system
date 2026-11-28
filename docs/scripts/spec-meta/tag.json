@@ -1,0 +1,140 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/tag.spec.json. Only judgement lives here; props, values, defaults, tokens and sizes are read from registry/ui/tag.tsx and tokens/tokens.json. Set status to \"approved\" when the component is reviewed.",
+  "name": "Tag",
+  "title": "Tag",
+  "status": "approved",
+  "summary": "A chip a person acts on: a removable value with an × button (active filters, chosen districts) or a selectable filter chip that toggles on and off.",
+  "group": "display",
+  "page": "/components/tag",
+  "keywords": [
+    "tag",
+    "chip",
+    "filter chip",
+    "pill",
+    "token",
+    "removable",
+    "dismissible",
+    "selectable",
+    "toggle",
+    "multi-select value",
+    "input chip",
+    "active filters"
+  ],
+  "element": "span",
+  "importPath": "@/components/ui/tag",
+  "dependencies": [
+    "@/lib/cn (docs/lib/cn.ts)",
+    "the RSSB Icon (icon.tsx + icon-data.ts)",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)"
+  ],
+  "sizes": {
+    "sm": {
+      "use": "28 tall: caption-medium label (14/20), space-4 above and below, space-8 at the sides, icons 16, × button 20 (target 28). Dense lists, table toolbars, values inside a field."
+    },
+    "md": {
+      "use": "36 tall (the control-sm height): caption-medium label, space-8 / space-12, icons 16, × button 24 (target 40). The default: filter bars beside sm Buttons and Selects; selectable chips reach 40 on touch."
+    }
+  },
+  "states": {
+    "default": {
+      "trigger": "At rest (removable, or selectable and off).",
+      "behaviour": "Fill bg-surface, edge border-soft, label text-primary, radius-md."
+    },
+    "hover": {
+      "trigger": "Pointer over a selectable tag, or over the × button.",
+      "behaviour": "Selectable: fill bg-subtle (off) or bg-primary-subtle-pressed (on). × button: bg-muted square, icon text-icon-strong."
+    },
+    "selected": {
+      "trigger": "A selectable tag that is on (aria-pressed=\"true\").",
+      "behaviour": "Fill bg-primary-subtle, edge border-selected, label text-primary, and a tick-circle icon before the label, so the state is never colour alone."
+    },
+    "focus-visible": {
+      "trigger": "Keyboard focus on a selectable tag or on the × button.",
+      "behaviour": "The RSSB focus ring around the tag (selectable) or around the × button (removable)."
+    },
+    "disabled": {
+      "trigger": "disabled.",
+      "behaviour": "Label text-disabled, edge border-soft-disabled, fill bg-subtle (a selected tag keeps bg-primary-subtle and its tick); the × button or the toggle does nothing and is skipped by Tab."
+    }
+  },
+  "slots": {
+    "children": "The label: the value or filter in one to four words, sentence case (\"Overdue\", \"Gasabo\", \"Status: Overdue\"). From the translation files; it wraps in a narrow column, never truncates.",
+    "leadingIcon": "Optional RSSB icon at 16 before the label, linear, decorative. A selected tag shows tick-circle in its place."
+  },
+  "inheritedProps": {
+    "className": {
+      "description": "Layout only (margin, flex). Never colour, height, padding, radius or font."
+    },
+    "id": {
+      "description": "Id of the tag."
+    },
+    "lang": {
+      "description": "Language of the label when it differs from the page."
+    },
+    "ref": {
+      "type": "Ref<HTMLElement>",
+      "description": "Forwarded to the root: the <span> of a removable tag, the <button> of a selectable one."
+    }
+  },
+  "accessibility": [
+    "A tag is removable or selectable, never both and never neither: a read-only status or category is a Badge.",
+    "Removable: the tag is a <span>; its × is a real <button> named \"Remove <label>\" (removeLabel, from the translation files), so each one says what it removes. Enter, Space, Delete or Backspace on it removes the tag.",
+    "Selectable: the tag is a toggle <button> with aria-pressed; the tick and the tinted fill both show the on state, so it is never colour alone.",
+    "Put tags in a TagGroup: role=\"group\" with an aria-label (\"Active filters\") names the set, and a list says how many there are.",
+    "When a tag is removed, focus moves to the × button of the tag that took its place, else the one before it, else the group itself (which announces its name), so keyboard users never lose their place.",
+    "Targets: md tags and their × buttons reach 40 tall on touch (transparent areas around them); sm × buttons reach 28. Use md where people tap.",
+    "Labels and the × name come from the translation files; French and Kinyarwanda labels can be twice as long: the tag wraps its label in a narrow column."
+  ],
+  "related": [
+    {
+      "id": "badge",
+      "relation": "A read-only status or category (Paid, Dependant) is a Badge: no ×, no toggle."
+    },
+    {
+      "id": "button",
+      "relation": "\"Clear all filters\" next to a TagGroup is a ghost sm Button."
+    },
+    {
+      "id": "checkbox",
+      "relation": "A long list of options to choose from (more than about 8) is a Checkbox group, not chips."
+    }
+  ],
+  "propAliases": {
+    "onClose": "onRemove",
+    "onDismiss": "onRemove",
+    "onDelete": "onRemove",
+    "dismissible": "onRemove",
+    "removable": "onRemove",
+    "closable": "onRemove",
+    "isSelected": "selected",
+    "checked": "selected",
+    "pressed": "selected",
+    "active": "selected",
+    "onChange": "onSelectedChange",
+    "onToggle": "onSelectedChange",
+    "onCheckedChange": "onSelectedChange",
+    "icon": "leadingIcon",
+    "startIcon": "leadingIcon",
+    "label": "children",
+    "text": "children",
+    "variant": "nothing: one look (selected is a state)",
+    "color": "nothing: one look",
+    "colour": "nothing: one look",
+    "closeLabel": "removeLabel",
+    "dismissLabel": "removeLabel",
+    "avatar": "nothing: label and optional leadingIcon only",
+    "dot": "nothing: use leadingIcon",
+    "count": "nothing: put the count in the label (\"Overdue (3)\")"
+  },
+  "valueAliases": {
+    "size": {
+      "small": "sm",
+      "medium": "md",
+      "default": "md",
+      "xs": "sm",
+      "lg": "md",
+      "large": "md"
+    }
+  },
+  "propsType": "TagProps"
+}

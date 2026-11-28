@@ -39,18 +39,20 @@ export type OtpCharset = "numeric" | "alphanumeric";
 
 /**
  * Colour classes of a cell per state: each class is a semantic colour token of the same name.
- * npm run check:contrast reads this table: the digit on the fill 4.5:1, the edge on the fill and on
- * the surfaces around it 3:1, the focus ring 3:1. The cells use these exact classes.
+ * npm run check:contrast reads this table: the digit on the fill 4.5:1, the focus ring 3:1; the
+ * resting edge is border-soft, the light edge every control shares (held to the visible minimum,
+ * not 3:1: hover and focus border-primary and error border-error carry the strong signal), with
+ * the field box's shadow-control lift. The cells use these exact classes.
  *
  * Not in the table, because its checks do not fit them (they are checked elsewhere):
- * - Disabled cells: bg-subtle fill, border-strong-disabled edge, text-neutral-disabled digit
+ * - Disabled cells: bg-subtle fill, border-soft-disabled edge, text-neutral-disabled digit
  *   (the field box's disabled look; check:contrast checks text-neutral-disabled on bg-subtle at
  *   3:1 as a forced pair; a disabled edge is exempt, as on Button and Input).
  * - Verifying cells: the same bg-subtle fill and text-neutral-disabled digit (the busy look: the
- *   code is being checked and cannot be typed over), border-strong edge kept.
+ *   code is being checked and cannot be typed over), border-soft edge kept, no shadow.
  * - The caret bar: bg-current, so it takes the cell's text-primary.
  */
-type CellColours = { bg: string; fg: string; border: string };
+type CellColours = { bg: string; fg: string; border: string; shadow?: string };
 type CellPart = "cell" | "hover" | "active" | "error" | "selected";
 
 const colours: Record<CellPart, CellColours> = {
@@ -58,7 +60,8 @@ const colours: Record<CellPart, CellColours> = {
   cell: {
     bg: "bg-surface",
     fg: "text-primary",
-    border: "border-strong",
+    border: "border-soft",
+    shadow: "shadow-control",
   },
   /* Pointer over the code (enabled, not verifying, no error): every cell's edge turns primary. */
   hover: {
@@ -316,12 +319,12 @@ export const OtpInput = React.forwardRef<HTMLInputElement, OtpInputProps>(functi
     const isActive = index === active && !off;
     const selected = allSelected && typing && ch !== undefined;
     const look = off
-      ? "bg-subtle border-strong-disabled text-neutral-disabled"
+      ? "bg-subtle border-soft-disabled text-neutral-disabled"
       : busy
-        ? "bg-subtle border-strong text-neutral-disabled"
+        ? "bg-subtle border-soft text-neutral-disabled"
         : invalid
-          ? cn(colours.error.bg, colours.error.fg, colours.error.border)
-          : cn(colours.cell.bg, colours.cell.fg, colours.cell.border, colours.hover.border, isActive && colours.active.border);
+          ? cn(colours.cell.shadow, colours.error.bg, colours.error.fg, colours.error.border)
+          : cn(colours.cell.shadow, colours.cell.bg, colours.cell.fg, colours.cell.border, colours.hover.border, isActive && colours.active.border);
     return (
       <span
         key={index}

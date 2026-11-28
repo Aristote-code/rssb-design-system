@@ -1,0 +1,123 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/progress-circle.spec.json. Only judgement lives here; props, values, defaults, tokens and sizes are read from registry/ui/progress-circle.tsx and tokens/tokens.json. Set status to \"approved\" when the component is reviewed.",
+  "name": "ProgressCircle",
+  "title": "Progress circle",
+  "status": "approved",
+  "summary": "A ring gauge with the value in the middle, for a figure people come back to, such as a profile 60% complete or 156 of 180 months of contributions.",
+  "group": "display",
+  "page": "/components/progress-circle",
+  "keywords": [
+    "progress circle",
+    "circular progress",
+    "progress ring",
+    "ring",
+    "gauge",
+    "donut",
+    "radial progress",
+    "completion",
+    "percentage"
+  ],
+  "element": "div",
+  "importPath": "@/components/ui/progress-circle",
+  "dependencies": [
+    "@/lib/cn (docs/lib/cn.ts)",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)"
+  ],
+  "variants": {},
+  "sizes": {
+    "sm": {
+      "use": "48 (progress-circle-sm-size), a 4 ring, the value in label-sm (12/16). In a list row or a card header, often with labelPosition=\"end\"."
+    },
+    "md": {
+      "use": "80 (progress-circle-md-size), an 8 ring, the value in caption-bold (14/20). The default: on a card, the label under it."
+    },
+    "lg": {
+      "use": "160 (progress-circle-lg-size), a 16 ring, the label (caption-medium) and the value (hero-bold, 28/36) inside it. The one figure of a summary panel; keep valueText short (\"156/180\")."
+    }
+  },
+  "states": {
+    "default": {
+      "trigger": "value from 0 to max.",
+      "behaviour": "A bg-progress arc with round ends on a bg-muted track, from the top, clockwise, its length the share of max; at 0 the track alone. The arc moves in duration-fast, at once under reduced motion."
+    }
+  },
+  "slots": {
+    "label": "What the gauge measures, sentence case: \"Profile complete\", \"Months contributed\". Names the progressbar. caption-medium text-secondary under the ring (sm, md), beside it with labelPosition=\"end\", inside above the value at lg.",
+    "valueText": "The value in the middle, formatted: \"156 of 180\" (md), \"156/180\" (lg), \"7/9\". Default: the rounded percent, \"64%\". Also the aria-valuetext.",
+    "max": "The whole: 100 (default) for a percent, or a count (180 months, 9 documents). aria-valuenow is always the percent.",
+    "labelPosition": "\"bottom\" (default) or \"end\" for sm and md in a row. lg puts the label inside the ring.",
+    "hideLabel": "Keeps the label for screen readers only, when a heading or card title beside the gauge already says it."
+  },
+  "inheritedProps": {
+    "id": {
+      "description": "Id of the wrapper; the label's id is derived from it. Generated when left out."
+    },
+    "className": {
+      "description": "Layout only (margin, alignment). Never colour, size or stroke."
+    },
+    "ref": {
+      "type": "Ref<HTMLDivElement>",
+      "description": "Forwarded to the wrapper."
+    }
+  },
+  "accessibility": [
+    "The ring is one role=\"progressbar\" named by the label (aria-labelledby), with aria-valuemin 0, aria-valuemax 100, aria-valuenow (the rounded percent) and aria-valuetext (the value as shown, \"156 of 180\").",
+    "The drawing and the printed value are aria-hidden, so the figure is read once, as the progressbar's value text.",
+    "The value is always printed: the ring is never the only way to read it. The bg-progress arc is 3:1 against the bg-muted track in both themes.",
+    "A gauge is not announced as it changes. A running task with time left is a ProgressBar, which announces its outcome.",
+    "The arc's movement stops under prefers-reduced-motion."
+  ],
+  "related": [
+    {
+      "id": "progress-bar",
+      "relation": "A task running now (an upload, a batch) with time left and an outcome: ProgressBar."
+    },
+    {
+      "id": "stat-card",
+      "relation": "A figure with no whole to measure against (128 to review) is a Stat card."
+    },
+    {
+      "id": "spinner",
+      "relation": "Progress that cannot be measured: Spinner."
+    },
+    {
+      "id": "stepper",
+      "relation": "The steps of a form or a process, with names: Stepper."
+    }
+  ],
+  "propAliases": {
+    "percent": "value",
+    "progress": "value",
+    "total": "max",
+    "children": "valueText",
+    "formattedValue": "valueText",
+    "valueFormatter": "valueText (a string)",
+    "title": "label",
+    "caption": "label",
+    "color": "nothing: one colour, bg-progress",
+    "strokeWidth": "nothing: size sets the ring",
+    "variant": "nothing: one look",
+    "showLabel": "hideLabel (inverted)",
+    "indeterminate": "nothing: use Spinner"
+  },
+  "valueAliases": {
+    "size": {
+      "small": "sm",
+      "xs": "sm",
+      "48": "sm",
+      "medium": "md",
+      "default": "md",
+      "80": "md",
+      "large": "lg",
+      "xl": "lg",
+      "160": "lg"
+    },
+    "labelPosition": {
+      "right": "end",
+      "side": "end",
+      "inline": "end",
+      "below": "bottom",
+      "under": "bottom"
+    }
+  }
+}

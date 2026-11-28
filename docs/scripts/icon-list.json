@@ -1,11 +1,12 @@
 {
-  "$comment": "Curated RSSB icon set. Each entry maps an RSSB icon name to one Iconsax free 'linear' SVG and its 'bulk' twin (same category and name: filled shapes, the back one faded, drawn at 0.4 opacity). A twin that is missing, cropped or a different drawing is recorded as a fallback: the bulk variant then draws the linear icon. Read by docs/scripts/build-icons.mjs (npm run icons), which compiles the geometry into docs/registry/ui/icon-data.ts. Licence: see ICONS-LICENSE.md at the project root. Do not add the whole pack; add only icons RSSB screens use. Status icons have semantic names (statusNames); the old Iconsax names danger and warning are aliases (aliases), flagged by lint:usage.",
+  "$comment": "Curated RSSB icon set. Each entry maps an RSSB icon name to one Iconsax free 'linear' SVG and its 'bulk' twin (same category and name: filled shapes, the back one faded, drawn at 0.4 opacity) and its 'bold' twin (the same drawing solid: every shape filled in one tone). A twin that is missing, cropped or a different drawing is recorded as a fallback: the bulk variant then draws the linear icon, the bold variant the bulk or the linear icon. Read by docs/scripts/build-icons.mjs (npm run icons), which compiles the geometry into docs/registry/ui/icon-data.ts. Licence: see ICONS-LICENSE.md at the project root. Do not add the whole pack; add only icons RSSB screens use. Status icons have semantic names (statusNames); the old Iconsax names danger and warning are aliases (aliases), flagged by lint:usage.",
   "pack": {
     "name": "Iconsax (free tier)",
     "style": "linear",
     "licence": "https://docs.iconsax.io/license-and-terms/usage-manifesto",
     "defaultDir": "~/Downloads/iconsax-free",
-    "bulk": "bulk"
+    "bulk": "bulk",
+    "bold": "bold"
   },
   "transforms": {
     "flip-x": "Mirrored left to right (the free set has no left stem arrow).",
@@ -47,6 +48,10 @@
         "source": "svg/rounded/essential/bulk/add--8d5333bee858.svg",
         "sha256": "fb935e038bde038e"
       },
+      "bold": {
+        "source": "svg/rounded/essential/bold/add--75a817d0f21d.svg",
+        "sha256": "06f2c9a5cdcc0b07"
+      },
       "category": "action",
       "keywords": [
         "plus",
@@ -61,6 +66,10 @@
       "bulk": {
         "source": "svg/rounded/essential/bulk/add-square--27eeb15de2b5.svg",
         "sha256": "df3b34c19b9350c3"
+      },
+      "bold": {
+        "source": "svg/rounded/essential/bold/add-square--8da9a9c51bd1.svg",
+        "sha256": "55159c3414355adb"
       },
       "category": "action",
       "figma": "Add",
@@ -77,6 +86,10 @@
         "source": "svg/rounded/essential/bulk/add-circle--e85dd60695bf.svg",
         "sha256": "e7d0c87e0cdfe0be"
       },
+      "bold": {
+        "source": "svg/rounded/essential/bold/add-circle--2450159fb2a5.svg",
+        "sha256": "e20b2ac3b68ccaf7"
+      },
       "category": "action",
       "keywords": [
         "plus",
@@ -90,6 +103,10 @@
       "bulk": {
         "source": "svg/rounded/essential/bulk/minus--0573bd1b776e.svg",
         "sha256": "a7fb58297811f22b"
+      },
+      "bold": {
+        "source": "svg/rounded/essential/bold/minus--d58422131205.svg",
+        "sha256": "c1e18f9a0cc6ac51"
       },
       "category": "action",
       "keywords": [
@@ -105,6 +122,10 @@
         "source": "svg/rounded/essential/bulk/minus-square--01b58d576a22.svg",
         "sha256": "0f66e58045613d78"
       },
+      "bold": {
+        "source": "svg/rounded/essential/bold/minus-square--8db3c2a7447f.svg",
+        "sha256": "3bec23f91de291a2"
+      },
       "category": "action",
       "figma": "Minus",
       "keywords": [
@@ -119,6 +140,10 @@
         "source": "svg/rounded/essential/bulk/minus-circle--5f15065fd508.svg",
         "sha256": "791d3e8ff982fb41"
       },
+      "bold": {
+        "source": "svg/rounded/essential/bold/minus-circle--384b3906e48e.svg",
+        "sha256": "242568397314c8af"
+      },
       "category": "action",
       "keywords": [
         "remove"
@@ -131,6 +156,10 @@
       "bulk": {
         "fallback": "linear",
         "reason": "close is the add icon turned 45 degrees; the bulk add sits on a square plate, which would turn into a diamond."
+      },
+      "bold": {
+        "fallback": "linear",
+        "reason": "close is the add icon turned 45 degrees; the bold add sits on a solid square plate, which would turn into a diamond."
       },
       "category": "action",
       "transform": "rotate-45",
@@ -149,6 +178,10 @@
         "source": "svg/rounded/essential/bulk/close-square--374539a53073.svg",
         "sha256": "88b9141f60a3b4eb"
       },
+      "bold": {
+        "source": "svg/rounded/essential/bold/close-square--93f9fba63aae.svg",
+        "sha256": "da4e134bfab28e26"
+      },
       "category": "action",
       "figma": "Close",
       "keywords": [
@@ -164,6 +197,10 @@
         "source": "svg/rounded/essential/bulk/close-circle--c9de19ed2cb8.svg",
         "sha256": "63725dd4c9a365bc"
       },
+      "bold": {
+        "source": "svg/rounded/essential/bold/close-circle--eac6fc8ac6fe.svg",
+        "sha256": "1624e8b1f5a9ddf7"
+      },
       "category": "action",
       "keywords": [
         "x",
@@ -178,6 +215,10 @@
       "bulk": {
         "source": "svg/rounded/content-edit/bulk/edit-2--1dc6a8fd4ac3.svg",
         "sha256": "48c84f8ffc242a52"
+      },
+      "bold": {
+        "source": "svg/rounded/content-edit/bold/edit-2--de0c11e1a66c.svg",
+        "sha256": "7a74f6c1c44385dd"
       },
       "category": "action",
       "figma": "Edit",
@@ -195,6 +236,10 @@
         "source": "svg/rounded/essential/bulk/trash--11a7b1726d42.svg",
         "sha256": "b2a6426db93ca69c"
       },
+      "bold": {
+        "source": "svg/rounded/essential/bold/trash--3c56b3129c96.svg",
+        "sha256": "730daeefbd55c0af"
+      },
       "category": "action",
       "figma": "Delete",
       "keywords": [
@@ -210,6 +255,10 @@
       "bulk": {
         "source": "svg/rounded/search/bulk/search--b48773173af2.svg",
         "sha256": "baec852980079f48"
+      },
+      "bold": {
+        "source": "svg/rounded/search/bold/search--a9f5a75a86ca.svg",
+        "sha256": "9c11321f0b5e9419"
       },
       "category": "action",
       "figma": "search icon",
@@ -227,6 +276,10 @@
         "source": "svg/rounded/essential/bulk/filter--2e4b68bfbfa8.svg",
         "sha256": "9f3b0eb27e2273bc"
       },
+      "bold": {
+        "source": "svg/rounded/essential/bold/filter--fe0b34edb9e5.svg",
+        "sha256": "e9bf5a3df35ff864"
+      },
       "category": "action",
       "figma": "Search_Filter",
       "keywords": [
@@ -241,6 +294,10 @@
       "bulk": {
         "source": "svg/rounded/essential/bulk/filter-search--d502a8fbed33.svg",
         "sha256": "65c241d9987cf87c"
+      },
+      "bold": {
+        "source": "svg/rounded/essential/bold/filter-search--9df63c36a5c6.svg",
+        "sha256": "3e120f6c443d7a1d"
       },
       "category": "action",
       "keywords": [
@@ -257,6 +314,10 @@
         "source": "svg/rounded/settings/bulk/setting-4--f243e70255d5.svg",
         "sha256": "8a8706230abb5a25"
       },
+      "bold": {
+        "source": "svg/rounded/settings/bold/setting-4--0627505fde05.svg",
+        "sha256": "4dc20658f689e855"
+      },
       "category": "action",
       "keywords": [
         "sliders",
@@ -272,6 +333,10 @@
         "source": "svg/rounded/essential/bulk/sort--76591450b6df.svg",
         "sha256": "d4d91d905f3b7697"
       },
+      "bold": {
+        "source": "svg/rounded/essential/bold/sort--2aec2279e9bf.svg",
+        "sha256": "4792a6d7a7b2013b"
+      },
       "category": "action",
       "keywords": [
         "order",
@@ -286,6 +351,10 @@
         "source": "svg/rounded/design-tools/bulk/copy--10aa23d94a5b.svg",
         "sha256": "abe9f18a880c5e60"
       },
+      "bold": {
+        "source": "svg/rounded/design-tools/bold/copy--1e3983e776e5.svg",
+        "sha256": "d9ec48fecec2c70b"
+      },
       "category": "action",
       "keywords": [
         "duplicate"
@@ -298,6 +367,10 @@
       "bulk": {
         "source": "svg/rounded/content-edit/bulk/document-copy--cce9f92990eb.svg",
         "sha256": "4b8a6917bf24b911"
+      },
+      "bold": {
+        "source": "svg/rounded/content-edit/bold/document-copy--67cd1d5d9b39.svg",
+        "sha256": "3881ed0c43740298"
       },
       "category": "action",
       "figma": "Copy",
@@ -312,6 +385,10 @@
       "bulk": {
         "source": "svg/rounded/content-edit/bulk/document-normal--e04373062a8e.svg",
         "sha256": "cd3c0782ea718b6c"
+      },
+      "bold": {
+        "source": "svg/rounded/content-edit/bold/document-normal--db0457780b93.svg",
+        "sha256": "b839dd8392e2ad97"
       },
       "category": "action",
       "figma": "Paste",
@@ -328,6 +405,10 @@
         "source": "svg/rounded/archive/bulk/save--a6d629bdef7e.svg",
         "sha256": "97732a1da3d80465"
       },
+      "bold": {
+        "source": "svg/rounded/archive/bold/save--3847a91aa8c2.svg",
+        "sha256": "de0a4e7a2ecfcd5c"
+      },
       "category": "action",
       "figma": "Save/Bookmark",
       "keywords": [
@@ -343,6 +424,10 @@
         "fallback": "linear",
         "reason": "The free bulk file with this name is a different drawing (a diagonal arrow in a square, not the download tray)."
       },
+      "bold": {
+        "source": "svg/rounded/arrow/bold/import-arrow--f341601c51a3.svg",
+        "sha256": "45748597a4f7ee1e"
+      },
       "category": "action",
       "keywords": [
         "download",
@@ -356,6 +441,10 @@
       "bulk": {
         "source": "svg/rounded/arrow/bulk/export-arrow--1790c6bdd5b4.svg",
         "sha256": "f7b01615b2ae91c8"
+      },
+      "bold": {
+        "source": "svg/rounded/arrow/bold/export-arrow--1bc21b7e3f73.svg",
+        "sha256": "88fb2d9f6f6d44b2"
       },
       "category": "action",
       "keywords": [
@@ -371,6 +460,10 @@
         "source": "svg/rounded/computers-devices-electronics/bulk/printer--1286404a689f.svg",
         "sha256": "1ca74d6f2e40f21f"
       },
+      "bold": {
+        "source": "svg/rounded/computers-devices-electronics/bold/printer--1880e5092000.svg",
+        "sha256": "92da36038d81a567"
+      },
       "category": "action",
       "keywords": [
         "print"
@@ -383,6 +476,10 @@
       "bulk": {
         "source": "svg/rounded/type-paragraph-character/bulk/link--bb2ec8451bb9.svg",
         "sha256": "262f16d302326d8f"
+      },
+      "bold": {
+        "source": "svg/rounded/type-paragraph-character/bold/link--f1f33eec98c0.svg",
+        "sha256": "60d5c195ebf278c1"
       },
       "category": "action",
       "keywords": [
@@ -397,6 +494,10 @@
       "bulk": {
         "source": "svg/rounded/arrow/bulk/refresh-arrow2--3f67b499ce93.svg",
         "sha256": "7519b1ae285a782a"
+      },
+      "bold": {
+        "source": "svg/rounded/arrow/bold/refresh-arrow2--3e58ee779a2b.svg",
+        "sha256": "1ac64b2eea56be55"
       },
       "category": "action",
       "keywords": [
@@ -413,6 +514,10 @@
         "source": "svg/rounded/arrow/bulk/refresh-square--cbddd6c36a75.svg",
         "sha256": "b54d0a32cb1603fb"
       },
+      "bold": {
+        "source": "svg/rounded/arrow/bold/refresh-square--f49cf6f24a2c.svg",
+        "sha256": "43b1d5cbe3fc8c96"
+      },
       "category": "action",
       "figma": "Reload",
       "keywords": [
@@ -426,6 +531,10 @@
       "bulk": {
         "source": "svg/rounded/arrow/bulk/refresh-right--167a5aafebef.svg",
         "sha256": "6808165d61774c95"
+      },
+      "bold": {
+        "source": "svg/rounded/arrow/bold/refresh-right--f748d89a37aa.svg",
+        "sha256": "59e5386b31a60b4d"
       },
       "category": "action",
       "figma": "Refresh_Right",
@@ -442,6 +551,10 @@
         "source": "svg/rounded/arrow/bulk/login--79c7752ffe51.svg",
         "sha256": "8e816c212d971a07"
       },
+      "bold": {
+        "source": "svg/rounded/arrow/bold/login--b2c55237500e.svg",
+        "sha256": "6b727ea41273c1ef"
+      },
       "category": "action",
       "keywords": [
         "sign in",
@@ -455,6 +568,10 @@
       "bulk": {
         "source": "svg/rounded/arrow/bulk/logout--3d03e10c9a13.svg",
         "sha256": "b6c53bc9ab8c2806"
+      },
+      "bold": {
+        "source": "svg/rounded/arrow/bold/logout--71d24f3c2293.svg",
+        "sha256": "bbb91f7b1d991106"
       },
       "category": "action",
       "keywords": [
@@ -470,6 +587,10 @@
       "bulk": {
         "source": "svg/rounded/arrow/bulk/arrow-right3--4ce39c78bbbd.svg",
         "sha256": "48fae41c0a48ced6"
+      },
+      "bold": {
+        "source": "svg/rounded/arrow/bold/arrow-right3--647f28e52057.svg",
+        "sha256": "dc98a9eb1a86884d"
       },
       "category": "arrow",
       "figma": "arrow_right",
@@ -487,6 +608,10 @@
         "source": "svg/rounded/arrow/bulk/arrow-right3--4ce39c78bbbd.svg",
         "sha256": "48fae41c0a48ced6"
       },
+      "bold": {
+        "source": "svg/rounded/arrow/bold/arrow-right3--647f28e52057.svg",
+        "sha256": "dc98a9eb1a86884d"
+      },
       "category": "arrow",
       "figma": "arrow_Left",
       "transform": "flip-x",
@@ -503,6 +628,10 @@
         "source": "svg/rounded/arrow/bulk/arrow-up2--bf3c635e8cb8.svg",
         "sha256": "f9cd259033690b54"
       },
+      "bold": {
+        "source": "svg/rounded/arrow/bold/arrow-up2--ae0ae6da9b37.svg",
+        "sha256": "b6eda436c6e4fc8e"
+      },
       "category": "arrow",
       "figma": "arrow_up",
       "keywords": [
@@ -517,6 +646,10 @@
         "fallback": "linear",
         "reason": "The free bulk file with this name puts the arrow in a circle, while the other bulk arrows sit in a rounded square."
       },
+      "bold": {
+        "fallback": "linear",
+        "reason": "The free bold file with this name puts the arrow in a circle, while the other bold arrows sit in a rounded square."
+      },
       "category": "arrow",
       "figma": "Arrow_Down",
       "keywords": [
@@ -530,6 +663,10 @@
       "bulk": {
         "fallback": "linear",
         "reason": "The free bulk file with this name is a different drawing (an arrow in a square, not a chevron)."
+      },
+      "bold": {
+        "fallback": "linear",
+        "reason": "The free bold file with this name is a different drawing (a filled tab shape, not a chevron)."
       },
       "category": "arrow",
       "keywords": [
@@ -547,6 +684,10 @@
         "fallback": "linear",
         "reason": "The free bulk file with this name is a different drawing (a half-filled tab, not a chevron)."
       },
+      "bold": {
+        "fallback": "linear",
+        "reason": "The free bold file with this name is a different drawing (a filled tab shape, not a chevron)."
+      },
       "category": "arrow",
       "keywords": [
         "caret",
@@ -561,6 +702,10 @@
       "bulk": {
         "fallback": "linear",
         "reason": "The free bulk file with this name is a different drawing (a filled wedge, not a chevron)."
+      },
+      "bold": {
+        "fallback": "linear",
+        "reason": "The free bold file with this name is a different drawing (a filled wedge, not a chevron)."
       },
       "category": "arrow",
       "keywords": [
@@ -577,6 +722,10 @@
         "fallback": "linear",
         "reason": "The free bulk file with this name is a different drawing (a filled wedge, not a chevron)."
       },
+      "bold": {
+        "fallback": "linear",
+        "reason": "The free bold file with this name is a different drawing (a filled wedge, not a chevron)."
+      },
       "category": "arrow",
       "keywords": [
         "caret",
@@ -590,6 +739,10 @@
       "bulk": {
         "source": "svg/rounded/arrow/bulk/arrow-square-right--1a51b54d7fd0.svg",
         "sha256": "9898abc31698414d"
+      },
+      "bold": {
+        "source": "svg/rounded/arrow/bold/arrow-square-right--6f9a56fe4e4c.svg",
+        "sha256": "d654de8c28e7389f"
       },
       "category": "arrow",
       "figma": "Arrow_Square_Right",
@@ -605,6 +758,10 @@
         "source": "svg/rounded/arrow/bulk/arrow-square-left--a17a71932f55.svg",
         "sha256": "235046fff39ee82f"
       },
+      "bold": {
+        "source": "svg/rounded/arrow/bold/arrow-square-left--7b8fa6583e8e.svg",
+        "sha256": "283522127d5041c0"
+      },
       "category": "arrow",
       "figma": "Arrow_Square_Left",
       "keywords": [
@@ -618,6 +775,10 @@
       "bulk": {
         "source": "svg/rounded/arrow/bulk/arrow-square-up--a6999ff7faa9.svg",
         "sha256": "e62c282ec9bf2924"
+      },
+      "bold": {
+        "source": "svg/rounded/arrow/bold/arrow-square-up--76d75587741b.svg",
+        "sha256": "a5a8621f71857bbf"
       },
       "category": "arrow",
       "figma": "Arrow_Square_Up",
@@ -634,6 +795,10 @@
         "source": "svg/rounded/arrow/bulk/arrow-square-down--e722cd199f4a.svg",
         "sha256": "72adbabe421f5669"
       },
+      "bold": {
+        "source": "svg/rounded/arrow/bold/arrow-square-down--d537ba8be5cf.svg",
+        "sha256": "3ca015a77819c1cc"
+      },
       "category": "arrow",
       "figma": "Arrow_Square_Down",
       "keywords": [
@@ -648,6 +813,10 @@
       "bulk": {
         "source": "svg/rounded/arrow/bulk/swap-horizontal2--c08b8f37d628.svg",
         "sha256": "f5c8e88301e3b702"
+      },
+      "bold": {
+        "source": "svg/rounded/arrow/bold/swap-horizontal2--556ec44ca1ba.svg",
+        "sha256": "1abdb733ed36bfd8"
       },
       "category": "arrow",
       "figma": "Arrange02",
@@ -665,6 +834,10 @@
         "source": "svg/rounded/arrow/bulk/arrow-swap3--a22514c68163.svg",
         "sha256": "9cb6349f32d8a1fe"
       },
+      "bold": {
+        "source": "svg/rounded/arrow/bold/arrow-swap3--bd4d78597922.svg",
+        "sha256": "c3b39bc9bcc03904"
+      },
       "category": "arrow",
       "figma": "Arrange",
       "keywords": [
@@ -681,6 +854,10 @@
         "source": "svg/rounded/arrow/bulk/receive-square2--4a5bdd2ea539.svg",
         "sha256": "96b849a271872055"
       },
+      "bold": {
+        "source": "svg/rounded/arrow/bold/receive-square2--3d4fa7acd118.svg",
+        "sha256": "43fa1bb0fee4a547"
+      },
       "category": "arrow",
       "figma": "Download",
       "keywords": [
@@ -695,6 +872,10 @@
       "bulk": {
         "source": "svg/rounded/essential/bulk/tick-circle--d2158257fdde.svg",
         "sha256": "7f03de6a699abdf4"
+      },
+      "bold": {
+        "source": "svg/rounded/essential/bold/tick-circle--205ded26f477.svg",
+        "sha256": "1bdc94af25b58116"
       },
       "category": "status",
       "keywords": [
@@ -713,6 +894,10 @@
         "source": "svg/rounded/essential/bulk/tick-circle--d2158257fdde.svg",
         "sha256": "7f03de6a699abdf4"
       },
+      "bold": {
+        "source": "svg/rounded/essential/bold/tick-circle--205ded26f477.svg",
+        "sha256": "1bdc94af25b58116"
+      },
       "category": "status",
       "keywords": [
         "success",
@@ -730,6 +915,10 @@
         "source": "svg/rounded/essential/bulk/tick-square--433f5eb8a363.svg",
         "sha256": "34380eb077fd85a3"
       },
+      "bold": {
+        "source": "svg/rounded/essential/bold/tick-square--0cbb8f78bbaf.svg",
+        "sha256": "452147eaa0d5cc3d"
+      },
       "category": "status",
       "figma": "Tick",
       "keywords": [
@@ -745,6 +934,10 @@
       "bulk": {
         "source": "svg/rounded/essential/bulk/info-circle--125b73b56219.svg",
         "sha256": "6e008cf01332db3f"
+      },
+      "bold": {
+        "source": "svg/rounded/essential/bold/info-circle--40c2a8b50195.svg",
+        "sha256": "ff98c7d8a2fe5b5a"
       },
       "category": "status",
       "figma": "Info_Circle",
@@ -763,6 +956,10 @@
         "source": "svg/rounded/essential/bulk/info-circle--125b73b56219.svg",
         "sha256": "6e008cf01332db3f"
       },
+      "bold": {
+        "source": "svg/rounded/essential/bold/info-circle--40c2a8b50195.svg",
+        "sha256": "ff98c7d8a2fe5b5a"
+      },
       "category": "status",
       "keywords": [
         "information",
@@ -777,6 +974,10 @@
       "bulk": {
         "source": "svg/rounded/essential/bulk/danger--eb51d6c8e31b.svg",
         "sha256": "c4bfdcf677d9e611"
+      },
+      "bold": {
+        "source": "svg/rounded/essential/bold/danger--9dadd4b39d90.svg",
+        "sha256": "d9e2c61238551409"
       },
       "category": "status",
       "figma": "Danger",
@@ -796,6 +997,10 @@
         "source": "svg/rounded/essential/bulk/warning--eb2afe86fc63.svg",
         "sha256": "1a1b3fa7a9e91680"
       },
+      "bold": {
+        "source": "svg/rounded/essential/bold/warning--2914e57d69c2.svg",
+        "sha256": "e8c63097f25c6197"
+      },
       "category": "status",
       "keywords": [
         "error",
@@ -813,6 +1018,10 @@
         "source": "svg/rounded/essential/bulk/verify--2184d4bd838e.svg",
         "sha256": "93f614e2ba2d636b"
       },
+      "bold": {
+        "source": "svg/rounded/essential/bold/verify--34f6596c2f05.svg",
+        "sha256": "c9b5ad7b0aed2599"
+      },
       "category": "status",
       "keywords": [
         "verified",
@@ -827,6 +1036,10 @@
       "bulk": {
         "source": "svg/rounded/security/bulk/shield-tick--11e52bdd9cab.svg",
         "sha256": "675894ada751fe1a"
+      },
+      "bold": {
+        "source": "svg/rounded/security/bold/shield-tick--fc00888c7df3.svg",
+        "sha256": "2244923cda5cfb60"
       },
       "category": "status",
       "keywords": [
@@ -843,6 +1056,10 @@
         "source": "svg/rounded/essential/bulk/home--b276631e77ec.svg",
         "sha256": "729eaeb9b4cd174e"
       },
+      "bold": {
+        "source": "svg/rounded/essential/bold/home--8a7cfd10d025.svg",
+        "sha256": "74751c33e4c802c0"
+      },
       "category": "interface",
       "figma": "Home",
       "keywords": [
@@ -857,6 +1074,10 @@
       "bulk": {
         "source": "svg/rounded/essential/bulk/home-3--cafb8d79a0f5.svg",
         "sha256": "c3c96b3f38fc13cb"
+      },
+      "bold": {
+        "source": "svg/rounded/essential/bold/home-3--5d327124ff84.svg",
+        "sha256": "2f2c6c160a35aff8"
       },
       "category": "interface",
       "figma": "Home",
@@ -873,6 +1094,10 @@
         "source": "svg/rounded/essential/bulk/menu--080174364b8f.svg",
         "sha256": "4e1eefea97586a59"
       },
+      "bold": {
+        "source": "svg/rounded/essential/bold/menu--61488719d124.svg",
+        "sha256": "e0fb5851a9346db1"
+      },
       "category": "interface",
       "figma": "Menu",
       "keywords": [
@@ -887,6 +1112,10 @@
       "bulk": {
         "source": "svg/rounded/settings/bulk/3-dots-more--ee00f50987d9.svg",
         "sha256": "108c6a5a0c5f64f1"
+      },
+      "bold": {
+        "source": "svg/rounded/settings/bold/3-dots-more--c4e9fb0b987d.svg",
+        "sha256": "eba757e753d6dccf"
       },
       "category": "interface",
       "keywords": [
@@ -903,6 +1132,10 @@
         "source": "svg/rounded/essential/bulk/more-circle--1cbb64a026e2.svg",
         "sha256": "58a7bdbd89cb2942"
       },
+      "bold": {
+        "source": "svg/rounded/essential/bold/more-circle--ff8d4cddebb3.svg",
+        "sha256": "ac32555d465824e2"
+      },
       "category": "interface",
       "keywords": [
         "options",
@@ -917,6 +1150,10 @@
       "bulk": {
         "source": "svg/rounded/essential/bulk/more-square--b39fd5627481.svg",
         "sha256": "e6b96c75d299224d"
+      },
+      "bold": {
+        "source": "svg/rounded/essential/bold/more-square--79e32dd60ca5.svg",
+        "sha256": "54223cb6e7c31245"
       },
       "category": "interface",
       "figma": "More",
@@ -934,6 +1171,10 @@
         "source": "svg/rounded/settings/bulk/category--2cd587562d47.svg",
         "sha256": "42e27a7562ff2634"
       },
+      "bold": {
+        "source": "svg/rounded/settings/bold/category--3062144a521e.svg",
+        "sha256": "dc7a79d126f9e6aa"
+      },
       "category": "interface",
       "figma": "Category",
       "keywords": [
@@ -949,6 +1190,10 @@
       "bulk": {
         "source": "svg/rounded/settings/bulk/setting--ba720b9d5ea4.svg",
         "sha256": "d04274934bb9e8de"
+      },
+      "bold": {
+        "source": "svg/rounded/settings/bold/setting--37b2d403c52e.svg",
+        "sha256": "ac1c4e5627d09bf1"
       },
       "category": "interface",
       "figma": "Settings",
@@ -967,6 +1212,10 @@
         "source": "svg/rounded/notifications/bulk/notification-2--e8cd6fcb3c9c.svg",
         "sha256": "980a6f412841b2c7"
       },
+      "bold": {
+        "source": "svg/rounded/notifications/bold/notification-2--cb95c3d315b4.svg",
+        "sha256": "dcf45b8e7c6566e0"
+      },
       "category": "interface",
       "figma": "Notification",
       "keywords": [
@@ -981,6 +1230,10 @@
       "bulk": {
         "source": "svg/rounded/essential/bulk/flag--67bfa82a94bf.svg",
         "sha256": "6f40012024a1fa3e"
+      },
+      "bold": {
+        "source": "svg/rounded/essential/bold/flag--765e7531a8c1.svg",
+        "sha256": "5266245c2e91b99b"
       },
       "category": "interface",
       "figma": "Flag",
@@ -997,6 +1250,10 @@
         "source": "svg/rounded/support-like-question/bulk/star--bd8de168536d.svg",
         "sha256": "59a919d43cfb3fc5"
       },
+      "bold": {
+        "source": "svg/rounded/support-like-question/bold/star--6bf9027839de.svg",
+        "sha256": "0c98c5ea985d7e52"
+      },
       "category": "interface",
       "figma": "Star",
       "keywords": [
@@ -1011,6 +1268,10 @@
       "bulk": {
         "source": "svg/rounded/support-like-question/bulk/heart--498f8631eff0.svg",
         "sha256": "fde80bea8db13b72"
+      },
+      "bold": {
+        "source": "svg/rounded/support-like-question/bold/heart--f032c4ca1f61.svg",
+        "sha256": "a4057b905f9cddce"
       },
       "category": "interface",
       "figma": "Heart",
@@ -1027,6 +1288,10 @@
         "source": "svg/rounded/support-like-question/bulk/like--b57c9b88ef56.svg",
         "sha256": "be4184ca3b3bf88c"
       },
+      "bold": {
+        "source": "svg/rounded/support-like-question/bold/like--8dbd73c71f03.svg",
+        "sha256": "1f6e9cab7246d4fc"
+      },
       "category": "interface",
       "figma": "Like",
       "keywords": [
@@ -1041,6 +1306,10 @@
       "bulk": {
         "source": "svg/rounded/support-like-question/bulk/dislike--5ab8c8ca99b8.svg",
         "sha256": "09dd19e98412f97f"
+      },
+      "bold": {
+        "source": "svg/rounded/support-like-question/bold/dislike--3fad11a0f085.svg",
+        "sha256": "35e493b2799db838"
       },
       "category": "interface",
       "figma": "Dislike",
@@ -1057,6 +1326,10 @@
         "source": "svg/rounded/support-like-question/bulk/medal--3a48095c40df.svg",
         "sha256": "f47d17103943414d"
       },
+      "bold": {
+        "source": "svg/rounded/support-like-question/bold/medal--d0c1aa30ea50.svg",
+        "sha256": "9109ec442bdb6566"
+      },
       "category": "interface",
       "figma": "Medal",
       "keywords": [
@@ -1070,6 +1343,10 @@
       "bulk": {
         "source": "svg/rounded/support-like-question/bulk/medal-star--134f5952bbf3.svg",
         "sha256": "c032261ad3f4c930"
+      },
+      "bold": {
+        "source": "svg/rounded/support-like-question/bold/medal-star--a2c12ef9ed73.svg",
+        "sha256": "0b8850ff45cfbefd"
       },
       "category": "interface",
       "figma": "Medal_Star",
@@ -1086,6 +1363,10 @@
         "source": "svg/rounded/essential/bulk/cake--b7b49b1818ff.svg",
         "sha256": "bfb6f34980879f94"
       },
+      "bold": {
+        "source": "svg/rounded/essential/bold/cake--e34d8b3bb2b9.svg",
+        "sha256": "189e8527c122b2e8"
+      },
       "category": "interface",
       "figma": "Cake",
       "keywords": [
@@ -1100,6 +1381,10 @@
       "bulk": {
         "source": "svg/rounded/security/bulk/eye--b6b0acfda7ff.svg",
         "sha256": "d6b8e3a36be9a5f9"
+      },
+      "bold": {
+        "source": "svg/rounded/security/bold/eye--ee79ce828450.svg",
+        "sha256": "b46419e94adde912"
       },
       "category": "security",
       "figma": "Eye",
@@ -1117,6 +1402,10 @@
         "source": "svg/rounded/security/bulk/eye-slash--31fa3f3e26cd.svg",
         "sha256": "97f425092cd04836"
       },
+      "bold": {
+        "source": "svg/rounded/security/bold/eye-slash--21c43d31ade1.svg",
+        "sha256": "8c4842262c845944"
+      },
       "category": "security",
       "figma": "Eye_Slash",
       "keywords": [
@@ -1131,6 +1420,10 @@
       "bulk": {
         "source": "svg/rounded/security/bulk/lock--2dac262d5360.svg",
         "sha256": "7a01810279e40d87"
+      },
+      "bold": {
+        "source": "svg/rounded/security/bold/lock--5ad4eef23b15.svg",
+        "sha256": "fe703d196d70cece"
       },
       "category": "security",
       "figma": "Lock",
@@ -1148,6 +1441,10 @@
         "source": "svg/rounded/security/bulk/unlock--b1f184167746.svg",
         "sha256": "a590263180be33c2"
       },
+      "bold": {
+        "source": "svg/rounded/security/bold/unlock--130daae311ad.svg",
+        "sha256": "7310319c48f48d5c"
+      },
       "category": "security",
       "keywords": [
         "unlocked",
@@ -1161,6 +1458,10 @@
       "bulk": {
         "source": "svg/rounded/security/bulk/key--5dec6d7a66d8.svg",
         "sha256": "bafe4c48946e621a"
+      },
+      "bold": {
+        "source": "svg/rounded/security/bold/key--acf4dcdf8483.svg",
+        "sha256": "9942178e6ba8a13c"
       },
       "category": "security",
       "figma": "Key",
@@ -1177,6 +1478,10 @@
         "source": "svg/rounded/security/bulk/password-check--ee72e9906b0f.svg",
         "sha256": "f6b495acd95427fd"
       },
+      "bold": {
+        "source": "svg/rounded/security/bold/password-check--836dd09dfa3f.svg",
+        "sha256": "f0c7e33d176c738b"
+      },
       "category": "security",
       "figma": "Password",
       "keywords": [
@@ -1191,6 +1496,10 @@
       "bulk": {
         "source": "svg/rounded/security/bulk/security-safe--acd6b497bbfe.svg",
         "sha256": "9d8fe03b67503d6a"
+      },
+      "bold": {
+        "source": "svg/rounded/security/bold/security-safe--0ea2f5820930.svg",
+        "sha256": "2581f85d6496e5e6"
       },
       "category": "security",
       "figma": "Security/Safe",
@@ -1207,6 +1516,10 @@
         "source": "svg/rounded/security/bulk/finger-scan--96a7e7f10581.svg",
         "sha256": "8c2f8f2ef67a0dcb"
       },
+      "bold": {
+        "source": "svg/rounded/security/bold/finger-scan--0a24727a5e7d.svg",
+        "sha256": "4d16561eaeb473b1"
+      },
       "category": "security",
       "keywords": [
         "fingerprint",
@@ -1221,6 +1534,10 @@
         "source": "svg/rounded/security/bulk/scan-barcode--195f789fff3f.svg",
         "sha256": "a804edd43d05cc7c"
       },
+      "bold": {
+        "source": "svg/rounded/security/bold/scan-barcode--a9a6dddf9656.svg",
+        "sha256": "5239c264799cf168"
+      },
       "category": "security",
       "keywords": [
         "scan",
@@ -1234,6 +1551,10 @@
       "bulk": {
         "source": "svg/rounded/users/bulk/profile--e4b7cc938b8e.svg",
         "sha256": "841ac1f953ebbb11"
+      },
+      "bold": {
+        "source": "svg/rounded/users/bold/profile--7378915daf72.svg",
+        "sha256": "aceef09e29bbe96a"
       },
       "category": "people",
       "figma": "Profile",
@@ -1252,6 +1573,10 @@
         "source": "svg/rounded/users/bulk/user--87613a89b603.svg",
         "sha256": "4f0a868c9b6873a7"
       },
+      "bold": {
+        "source": "svg/rounded/users/bold/user--3cf892c194e4.svg",
+        "sha256": "5e03a5840db4e8e6"
+      },
       "category": "people",
       "keywords": [
         "person",
@@ -1266,6 +1591,10 @@
       "bulk": {
         "source": "svg/rounded/users/bulk/user-square--6e8c05b76501.svg",
         "sha256": "3ba8330487747fa8"
+      },
+      "bold": {
+        "source": "svg/rounded/users/bold/user-square--73f46516929d.svg",
+        "sha256": "46e2aa04df664377"
       },
       "category": "people",
       "figma": "User",
@@ -1283,6 +1612,10 @@
         "source": "svg/rounded/users/bulk/profile-circle--5a0f9713d4ab.svg",
         "sha256": "f51acb36d48b93cc"
       },
+      "bold": {
+        "source": "svg/rounded/users/bold/profile-circle--f71550a60abe.svg",
+        "sha256": "1887b63d61f7e149"
+      },
       "category": "people",
       "keywords": [
         "person",
@@ -1298,6 +1631,10 @@
         "source": "svg/rounded/users/bulk/user-add--5c8d72fb8cc4.svg",
         "sha256": "85b7143d7c7265bb"
       },
+      "bold": {
+        "source": "svg/rounded/users/bold/user-add--c9fa0d980f5f.svg",
+        "sha256": "af3920ba5824d998"
+      },
       "category": "people",
       "keywords": [
         "add member",
@@ -1311,6 +1648,10 @@
       "bulk": {
         "source": "svg/rounded/users/bulk/user-edit--79292211359c.svg",
         "sha256": "a999135559a6a01c"
+      },
+      "bold": {
+        "source": "svg/rounded/users/bold/user-edit--ceffcf5fa897.svg",
+        "sha256": "3cf3815e96d76e64"
       },
       "category": "people",
       "figma": "User_Edit",
@@ -1326,6 +1667,10 @@
         "source": "svg/rounded/users/bulk/user-tick--e06b7017f2d1.svg",
         "sha256": "b51c43e36162356c"
       },
+      "bold": {
+        "source": "svg/rounded/users/bold/user-tick--e4eb893a32ee.svg",
+        "sha256": "b393dd76c38cca85"
+      },
       "category": "people",
       "keywords": [
         "verified member",
@@ -1340,6 +1685,10 @@
         "source": "svg/rounded/users/bulk/user-remove--f41147e983a2.svg",
         "sha256": "e64604b97149d478"
       },
+      "bold": {
+        "source": "svg/rounded/users/bold/user-remove--eeec7ee551a3.svg",
+        "sha256": "ed4768543ba67a09"
+      },
       "category": "people",
       "keywords": [
         "remove member",
@@ -1353,6 +1702,10 @@
       "bulk": {
         "source": "svg/rounded/users/bulk/profile-2user--039568c82179.svg",
         "sha256": "201e66fd012d89e1"
+      },
+      "bold": {
+        "source": "svg/rounded/users/bold/profile-2user--bdeb1e163889.svg",
+        "sha256": "a310c6cfa7b839a8"
       },
       "category": "people",
       "figma": "2users",
@@ -1370,6 +1723,10 @@
         "source": "svg/rounded/users/bulk/people--bad3ef9034fb.svg",
         "sha256": "ff0178cb8e30ff01"
       },
+      "bold": {
+        "source": "svg/rounded/users/bold/people--dba10585d903.svg",
+        "sha256": "e4dc46b58c39328a"
+      },
       "category": "people",
       "figma": "People",
       "keywords": [
@@ -1386,6 +1743,10 @@
         "source": "svg/rounded/business/bulk/personalcard--b86d6ea0127d.svg",
         "sha256": "fc5bfab02a637e83"
       },
+      "bold": {
+        "source": "svg/rounded/business/bold/personalcard--b6c14c2d4bfa.svg",
+        "sha256": "da5be3d5153cdb83"
+      },
       "category": "people",
       "keywords": [
         "ID card",
@@ -1401,6 +1762,10 @@
         "source": "svg/rounded/money/bulk/money--469ef0176df1.svg",
         "sha256": "a55002514cdf367a"
       },
+      "bold": {
+        "source": "svg/rounded/money/bold/money--06a228417080.svg",
+        "sha256": "3f18e12943ec5475"
+      },
       "category": "money",
       "keywords": [
         "cash",
@@ -1415,6 +1780,10 @@
       "bulk": {
         "source": "svg/rounded/money/bulk/card-send--e8a588f36593.svg",
         "sha256": "9bbb6b6b392ea04f"
+      },
+      "bold": {
+        "source": "svg/rounded/money/bold/card-send--f37f6cd3d7ff.svg",
+        "sha256": "e1c1e78208be2d29"
       },
       "category": "money",
       "keywords": [
@@ -1433,6 +1802,10 @@
         "source": "svg/rounded/money/bulk/card-receive--6f8be3d5d6b1.svg",
         "sha256": "a609c2b437238bb5"
       },
+      "bold": {
+        "source": "svg/rounded/money/bold/card-receive--3359d46a7781.svg",
+        "sha256": "c9fa4d64925be25b"
+      },
       "category": "money",
       "keywords": [
         "receive",
@@ -1450,6 +1823,10 @@
         "source": "svg/rounded/money/bulk/money-tick--1ee2558990a9.svg",
         "sha256": "a8dd070e434ce292"
       },
+      "bold": {
+        "source": "svg/rounded/money/bold/money-tick--d79aee5a30b6.svg",
+        "sha256": "17bde8066adb9460"
+      },
       "category": "money",
       "keywords": [
         "paid",
@@ -1464,6 +1841,10 @@
         "source": "svg/rounded/money/bulk/wallet--763f9a65e833.svg",
         "sha256": "c902f4d65a69c0c0"
       },
+      "bold": {
+        "fallback": "bulk",
+        "reason": "The free bold file with this name is a different drawing (a money bag with a dollar sign, not the wallet), so the bold variant draws the bulk wallet."
+      },
       "category": "money",
       "keywords": [
         "balance",
@@ -1477,6 +1858,10 @@
       "bulk": {
         "source": "svg/rounded/money/bulk/wallet-add--00bcddd38081.svg",
         "sha256": "65bf87bca3a2a333"
+      },
+      "bold": {
+        "source": "svg/rounded/money/bold/wallet-add--87f32fe644a7.svg",
+        "sha256": "5ef004c4e1b84e5d"
       },
       "category": "money",
       "figma": "Wallet Add",
@@ -1493,6 +1878,10 @@
         "fallback": "linear",
         "reason": "The free bulk file with this name drops the coins and draws a plain wallet, so it would lose the meaning."
       },
+      "bold": {
+        "fallback": "linear",
+        "reason": "The free bold file with this name drops the coins and draws a plain wallet, so it would lose the meaning."
+      },
       "category": "money",
       "keywords": [
         "balance",
@@ -1506,6 +1895,10 @@
       "bulk": {
         "source": "svg/rounded/money/bulk/empty-wallet--14bc842e504e.svg",
         "sha256": "934af5d44ecd553e"
+      },
+      "bold": {
+        "source": "svg/rounded/money/bold/empty-wallet--2a6eae4cf5cf.svg",
+        "sha256": "82abf9e3f2e1d49a"
       },
       "category": "money",
       "figma": "Wallet",
@@ -1522,6 +1915,10 @@
         "source": "svg/rounded/money/bulk/card--7007581d1d11.svg",
         "sha256": "039231d59a56c4fb"
       },
+      "bold": {
+        "source": "svg/rounded/money/bold/card--6c0663261bf9.svg",
+        "sha256": "62129dfa8ea7946a"
+      },
       "category": "money",
       "keywords": [
         "payment card",
@@ -1536,6 +1933,10 @@
         "source": "svg/rounded/money/bulk/card-add--f2adab999f1f.svg",
         "sha256": "7a4d91a337cd3bdf"
       },
+      "bold": {
+        "source": "svg/rounded/money/bold/card-add--b0620f8ce1fe.svg",
+        "sha256": "53c00434cb12b3c5"
+      },
       "category": "money",
       "keywords": [
         "add card"
@@ -1548,6 +1949,10 @@
       "bulk": {
         "source": "svg/rounded/money/bulk/card-tick--e4a59dd29547.svg",
         "sha256": "a5ccf70fb6764436"
+      },
+      "bold": {
+        "source": "svg/rounded/money/bold/card-tick--48a471b92e72.svg",
+        "sha256": "4052930a1d159470"
       },
       "category": "money",
       "keywords": [
@@ -1563,6 +1968,10 @@
         "source": "svg/rounded/building/bulk/bank--3fbf13f53738.svg",
         "sha256": "aff78525f8a7611b"
       },
+      "bold": {
+        "source": "svg/rounded/building/bold/bank--63a78934bffa.svg",
+        "sha256": "d66effcd3cf546d1"
+      },
       "category": "money",
       "keywords": [
         "bank",
@@ -1576,6 +1985,10 @@
       "bulk": {
         "source": "svg/rounded/money/bulk/percentage-square--2006115c2cdc.svg",
         "sha256": "59598d46a5c6a5fa"
+      },
+      "bold": {
+        "source": "svg/rounded/money/bold/percentage-square--0361d2bfec6a.svg",
+        "sha256": "fa79f207d3ea53ae"
       },
       "category": "money",
       "figma": "Percentage",
@@ -1593,6 +2006,10 @@
         "source": "svg/rounded/school-learning/bulk/calculator--85daebed10d6.svg",
         "sha256": "1471a1508d5c135e"
       },
+      "bold": {
+        "source": "svg/rounded/school-learning/bold/calculator--f410e1119bae.svg",
+        "sha256": "75878dcb31751395"
+      },
       "category": "money",
       "keywords": [
         "calculate",
@@ -1606,6 +2023,10 @@
       "bulk": {
         "source": "svg/rounded/money/bulk/receipt--dced89f130fa.svg",
         "sha256": "dfb83ce03bc360d2"
+      },
+      "bold": {
+        "source": "svg/rounded/money/bold/receipt--83666380c9f0.svg",
+        "sha256": "dd56ee8dd50a6f9d"
       },
       "category": "money",
       "keywords": [
@@ -1622,6 +2043,10 @@
         "source": "svg/rounded/money/bulk/receipt-text--0e8ae3fecebb.svg",
         "sha256": "6dab9f587b5d53e9"
       },
+      "bold": {
+        "source": "svg/rounded/money/bold/receipt-text--aa2d1fa2fed9.svg",
+        "sha256": "5b558d3cce8e80f7"
+      },
       "category": "money",
       "keywords": [
         "statement",
@@ -1635,6 +2060,10 @@
       "bulk": {
         "source": "svg/rounded/money/bulk/receipt-add--7b0137b6133a.svg",
         "sha256": "8b82254695ee2834"
+      },
+      "bold": {
+        "source": "svg/rounded/money/bold/receipt-add--ec89f8e70634.svg",
+        "sha256": "82bf20f60de4ebe8"
       },
       "category": "money",
       "keywords": [
@@ -1650,6 +2079,10 @@
         "source": "svg/rounded/money/bulk/receipt-edit--d1622c70a532.svg",
         "sha256": "f29d0e7de970dd49"
       },
+      "bold": {
+        "source": "svg/rounded/money/bold/receipt-edit--12135c72d7f2.svg",
+        "sha256": "d72c6a609f2eb169"
+      },
       "category": "money",
       "figma": "Receipt",
       "keywords": [
@@ -1663,6 +2096,10 @@
       "bulk": {
         "source": "svg/rounded/business/bulk/chart--506d1f23193a.svg",
         "sha256": "c98b92bb64866f58"
+      },
+      "bold": {
+        "source": "svg/rounded/business/bold/chart--eb82bd5c56ba.svg",
+        "sha256": "a479719afa517ea4"
       },
       "category": "money",
       "keywords": [
@@ -1679,6 +2116,10 @@
         "source": "svg/rounded/business/bulk/graph--409504bba46b.svg",
         "sha256": "65d9931bcae93915"
       },
+      "bold": {
+        "source": "svg/rounded/business/bold/graph--fc2a70795e13.svg",
+        "sha256": "ee914a4a61db3e9b"
+      },
       "category": "money",
       "keywords": [
         "pie chart",
@@ -1693,6 +2134,10 @@
       "bulk": {
         "source": "svg/rounded/business/bulk/status-up--5812b9209d4d.svg",
         "sha256": "fecffdbcbaf61418"
+      },
+      "bold": {
+        "source": "svg/rounded/business/bold/status-up--9fcf7e9e34b9.svg",
+        "sha256": "63400967a20a954d"
       },
       "category": "money",
       "keywords": [
@@ -1711,6 +2156,10 @@
         "source": "svg/rounded/content-edit/bulk/document--4839efab3147.svg",
         "sha256": "b3bc8a62036a83ca"
       },
+      "bold": {
+        "source": "svg/rounded/content-edit/bold/document--b79319409b06.svg",
+        "sha256": "98ec85b1b2b5ac86"
+      },
       "category": "document",
       "figma": "Document",
       "keywords": [
@@ -1725,6 +2174,10 @@
       "bulk": {
         "source": "svg/rounded/content-edit/bulk/document-text--22bab3478d9a.svg",
         "sha256": "8b1720c7592dfa84"
+      },
+      "bold": {
+        "source": "svg/rounded/content-edit/bold/document-text--73560de018d9.svg",
+        "sha256": "73f28f946ea07744"
       },
       "category": "document",
       "figma": "Document_Text",
@@ -1743,6 +2196,10 @@
         "source": "svg/rounded/content-edit/bulk/document-download--c83430aeda6c.svg",
         "sha256": "85d84cb4d03d6283"
       },
+      "bold": {
+        "source": "svg/rounded/content-edit/bold/document-download--60b135be505f.svg",
+        "sha256": "e76553c9bb9c655f"
+      },
       "category": "document",
       "keywords": [
         "download file",
@@ -1757,6 +2214,10 @@
         "source": "svg/rounded/content-edit/bulk/document-upload--f1c661243117.svg",
         "sha256": "1d0a406730d1f68f"
       },
+      "bold": {
+        "source": "svg/rounded/content-edit/bold/document-upload--7faea2f340a1.svg",
+        "sha256": "bf36dc9f769da211"
+      },
       "category": "document",
       "keywords": [
         "upload file",
@@ -1770,6 +2231,10 @@
       "bulk": {
         "source": "svg/rounded/content-edit/bulk/clipboard-text--b882e18376e5.svg",
         "sha256": "d607b2c72cc2813f"
+      },
+      "bold": {
+        "source": "svg/rounded/content-edit/bold/clipboard-text--1b6ad74fb4dc.svg",
+        "sha256": "238efcd26fe82f39"
       },
       "category": "document",
       "keywords": [
@@ -1786,6 +2251,10 @@
         "source": "svg/rounded/content-edit/bulk/clipboard-tick--98bd0b5f5f71.svg",
         "sha256": "e587347265d21d64"
       },
+      "bold": {
+        "source": "svg/rounded/content-edit/bold/clipboard-tick--573020b74f29.svg",
+        "sha256": "bc229149a72fe4ae"
+      },
       "category": "document",
       "keywords": [
         "approved form",
@@ -1799,6 +2268,10 @@
       "bulk": {
         "fallback": "linear",
         "reason": "The free bulk twin is a cropped export (viewBox 0 0 20 21), so it would not line up with the linear icon."
+      },
+      "bold": {
+        "source": "svg/rounded/content-edit/bold/task-square--7ce9ce6e8e3f.svg",
+        "sha256": "ce7c44b7909ad48b"
       },
       "category": "document",
       "keywords": [
@@ -1815,6 +2288,10 @@
         "source": "svg/rounded/files/bulk/folder--dc3390b7c5b7.svg",
         "sha256": "82516d19a7bde923"
       },
+      "bold": {
+        "source": "svg/rounded/files/bold/folder--0056ced93d0d.svg",
+        "sha256": "83224dd21f5449bd"
+      },
       "category": "document",
       "figma": "Folder",
       "keywords": [
@@ -1830,6 +2307,10 @@
         "source": "svg/rounded/files/bulk/folder-open--e233607b12b8.svg",
         "sha256": "17744ee24744eb08"
       },
+      "bold": {
+        "source": "svg/rounded/files/bold/folder-open--957efab1db10.svg",
+        "sha256": "a25e9c53c6b834c0"
+      },
       "category": "document",
       "keywords": [
         "files",
@@ -1844,6 +2325,10 @@
         "source": "svg/rounded/files/bulk/folder-add--06150b70ef02.svg",
         "sha256": "ebe9602364baf4d8"
       },
+      "bold": {
+        "source": "svg/rounded/files/bold/folder-add--0730bc504f4a.svg",
+        "sha256": "8152c63c8d70e6de"
+      },
       "category": "document",
       "keywords": [
         "new folder"
@@ -1856,6 +2341,10 @@
       "bulk": {
         "source": "svg/rounded/video-audio-image/bulk/gallery--c88fc3eea187.svg",
         "sha256": "0bd0c89cdbd11f83"
+      },
+      "bold": {
+        "source": "svg/rounded/video-audio-image/bold/gallery--18e79cfa5fb4.svg",
+        "sha256": "79ee3d72e4314ff7"
       },
       "category": "document",
       "keywords": [
@@ -1872,6 +2361,10 @@
         "source": "svg/rounded/video-audio-image/bulk/camera--20ba1bc803b1.svg",
         "sha256": "61e864b249966611"
       },
+      "bold": {
+        "source": "svg/rounded/video-audio-image/bold/camera--921d80035850.svg",
+        "sha256": "41386207a6f5ee5e"
+      },
       "category": "document",
       "keywords": [
         "photo",
@@ -1886,6 +2379,10 @@
         "source": "svg/rounded/video-audio-image/bulk/play-circle--65c61e3020f6.svg",
         "sha256": "98f98670bd18097d"
       },
+      "bold": {
+        "source": "svg/rounded/video-audio-image/bold/play-circle--c312fd835d64.svg",
+        "sha256": "c670e4209b698336"
+      },
       "category": "document",
       "figma": "Play circle",
       "keywords": [
@@ -1895,12 +2392,58 @@
       ]
     },
     {
+      "name": "play",
+      "source": "svg/rounded/video-audio-image/linear/play--9804d8b3cde5.svg",
+      "sha256": "f702bb298cd4bcff",
+      "bulk": {
+        "source": "svg/rounded/video-audio-image/bulk/play--336ca8ca246b.svg",
+        "sha256": "aad1bf8bfd9153e4"
+      },
+      "bold": {
+        "source": "svg/rounded/video-audio-image/bold/play--e19e5865c3a7.svg",
+        "sha256": "76c0a284ba027cee"
+      },
+      "category": "action",
+      "figma": "Play",
+      "keywords": [
+        "play",
+        "resume",
+        "start",
+        "video"
+      ]
+    },
+    {
+      "name": "pause",
+      "source": "svg/rounded/video-audio-image/linear/pause--5e00b5e0ee00.svg",
+      "sha256": "79efb867a84d931a",
+      "bulk": {
+        "source": "svg/rounded/video-audio-image/bulk/pause--b71bf59c7231.svg",
+        "sha256": "ca4c7454e0d469c0"
+      },
+      "bold": {
+        "source": "svg/rounded/video-audio-image/bold/pause--30073bc37d31.svg",
+        "sha256": "37d0ea9ed8785497"
+      },
+      "category": "action",
+      "figma": "Pause",
+      "keywords": [
+        "pause",
+        "stop",
+        "hold",
+        "video"
+      ]
+    },
+    {
       "name": "calendar",
       "source": "svg/rounded/time/linear/calendar-2--06f0db5d8df3.svg",
       "sha256": "744380eca8c2dc66",
       "bulk": {
         "source": "svg/rounded/time/bulk/calendar-2--3e3bd54f8022.svg",
         "sha256": "ef68cb652d342ffa"
+      },
+      "bold": {
+        "source": "svg/rounded/time/bold/calendar-2--7491728cfbe7.svg",
+        "sha256": "3a83f099e703d3b0"
       },
       "category": "time",
       "figma": "Calendar",
@@ -1917,6 +2460,10 @@
         "source": "svg/rounded/time/bulk/calendar-tick--55fb846ba09b.svg",
         "sha256": "15505d4066a49967"
       },
+      "bold": {
+        "source": "svg/rounded/time/bold/calendar-tick--a30bf6ce25a9.svg",
+        "sha256": "1acc171db184c945"
+      },
       "category": "time",
       "figma": "Calendar_Tick",
       "keywords": [
@@ -1932,6 +2479,10 @@
         "source": "svg/rounded/time/bulk/calendar-add--9d32687cd72d.svg",
         "sha256": "d392f26f2d658896"
       },
+      "bold": {
+        "source": "svg/rounded/time/bold/calendar-add--3a3b25d8584c.svg",
+        "sha256": "72c4a74fa1202f93"
+      },
       "category": "time",
       "keywords": [
         "add date",
@@ -1945,6 +2496,10 @@
       "bulk": {
         "source": "svg/rounded/time/bulk/calendar-edit--dfaf18efd0a2.svg",
         "sha256": "77a857fd0b6f8004"
+      },
+      "bold": {
+        "source": "svg/rounded/time/bold/calendar-edit--4f6ab71e36d9.svg",
+        "sha256": "a224a8076c498eb0"
       },
       "category": "time",
       "keywords": [
@@ -1960,6 +2515,10 @@
         "source": "svg/rounded/time/bulk/clock--e6704c09fab6.svg",
         "sha256": "8ce0a7168c88d913"
       },
+      "bold": {
+        "source": "svg/rounded/time/bold/clock--b21de2d04cfb.svg",
+        "sha256": "c3289b0a37494b6f"
+      },
       "category": "time",
       "keywords": [
         "time",
@@ -1973,6 +2532,10 @@
       "bulk": {
         "source": "svg/rounded/time/bulk/hourglass--e249fb503137.svg",
         "sha256": "037b4b66cb1d0e39"
+      },
+      "bold": {
+        "source": "svg/rounded/time/bold/hourglass--1da97b6079ba.svg",
+        "sha256": "f96b9b9a31202bd7"
       },
       "category": "time",
       "figma": "Timer",
@@ -1989,6 +2552,10 @@
       "bulk": {
         "source": "svg/rounded/emails-messages/bulk/sms--82c112ef3e52.svg",
         "sha256": "7f356b2bca47a305"
+      },
+      "bold": {
+        "source": "svg/rounded/emails-messages/bold/sms--966ee070f748.svg",
+        "sha256": "660df5b7130adb91"
       },
       "category": "communication",
       "figma": "Mail",
@@ -2007,6 +2574,10 @@
         "source": "svg/rounded/emails-messages/bulk/sms-notification--6cea84dbd450.svg",
         "sha256": "d70c2d652d9d7825"
       },
+      "bold": {
+        "source": "svg/rounded/emails-messages/bold/sms-notification--70355761bf35.svg",
+        "sha256": "5fbba3a80c2c435a"
+      },
       "category": "communication",
       "figma": "Mail_Notification",
       "keywords": [
@@ -2021,6 +2592,10 @@
       "bulk": {
         "source": "svg/rounded/emails-messages/bulk/directbox-send--780e1b50186a.svg",
         "sha256": "589976ecec53aeac"
+      },
+      "bold": {
+        "source": "svg/rounded/emails-messages/bold/directbox-send--968ac644844b.svg",
+        "sha256": "c23c01371ed5c027"
       },
       "category": "communication",
       "figma": "Send",
@@ -2037,6 +2612,10 @@
         "source": "svg/rounded/emails-messages/bulk/messages-2--2b3a6635f210.svg",
         "sha256": "2ea2f48c7482c3e6"
       },
+      "bold": {
+        "source": "svg/rounded/emails-messages/bold/messages-2--3c69e79202a3.svg",
+        "sha256": "8b1f562c3b890d81"
+      },
       "category": "communication",
       "figma": "Message",
       "keywords": [
@@ -2051,6 +2630,10 @@
       "bulk": {
         "source": "svg/rounded/emails-messages/bulk/message-text--4acc44a41db2.svg",
         "sha256": "9d20a7e172074cf7"
+      },
+      "bold": {
+        "source": "svg/rounded/emails-messages/bold/message-text--c353718846e4.svg",
+        "sha256": "f0c1a9aca1646524"
       },
       "category": "communication",
       "keywords": [
@@ -2067,6 +2650,10 @@
         "source": "svg/rounded/support-like-question/bulk/message-question--b18a4a8d9596.svg",
         "sha256": "119d1dde7da7958c"
       },
+      "bold": {
+        "source": "svg/rounded/support-like-question/bold/message-question--efe1e30aabc8.svg",
+        "sha256": "d5b39dae82097f7d"
+      },
       "category": "communication",
       "keywords": [
         "help",
@@ -2081,6 +2668,10 @@
       "bulk": {
         "source": "svg/rounded/call/bulk/call--2ddbf200c2e9.svg",
         "sha256": "8bdc0e5c0228977a"
+      },
+      "bold": {
+        "source": "svg/rounded/call/bold/call--25407bdaf0c9.svg",
+        "sha256": "ffd8b59bc4fc7475"
       },
       "category": "communication",
       "keywords": [
@@ -2097,6 +2688,10 @@
         "source": "svg/rounded/type-paragraph-character/bulk/translate--f86c13859fdd.svg",
         "sha256": "22ff2dcfe3f2b1a0"
       },
+      "bold": {
+        "source": "svg/rounded/type-paragraph-character/bold/translate--a7b226906e72.svg",
+        "sha256": "6177a6c362668e3e"
+      },
       "category": "communication",
       "keywords": [
         "language",
@@ -2111,6 +2706,10 @@
         "source": "svg/rounded/type-paragraph-character/bulk/language-square--e13a907c796d.svg",
         "sha256": "bd63af12947db830"
       },
+      "bold": {
+        "source": "svg/rounded/type-paragraph-character/bold/language-square--366d37020243.svg",
+        "sha256": "ea67ecbbb45af2bd"
+      },
       "category": "communication",
       "keywords": [
         "language"
@@ -2123,6 +2722,10 @@
       "bulk": {
         "source": "svg/rounded/location/bulk/global--b185e69ba52c.svg",
         "sha256": "6eccd847d5ce7079"
+      },
+      "bold": {
+        "source": "svg/rounded/location/bold/global--bd592dc4e14a.svg",
+        "sha256": "f246ff5456d960d2"
       },
       "category": "location",
       "figma": "Globe",
@@ -2140,6 +2743,10 @@
         "source": "svg/rounded/location/bulk/location--40db449b6dca.svg",
         "sha256": "2cda9656ee3a671b"
       },
+      "bold": {
+        "source": "svg/rounded/location/bold/location--3ee642fb2586.svg",
+        "sha256": "5b8580427de04418"
+      },
       "category": "location",
       "figma": "Location",
       "keywords": [
@@ -2156,6 +2763,10 @@
         "source": "svg/rounded/location/bulk/location-slash--c224aa203c7a.svg",
         "sha256": "2578ecb10f1c5f13"
       },
+      "bold": {
+        "source": "svg/rounded/location/bold/location-slash--c31f95c0f86b.svg",
+        "sha256": "987f8b37025fa3f2"
+      },
       "category": "location",
       "figma": "Location_Slash",
       "keywords": [
@@ -2169,6 +2780,10 @@
       "bulk": {
         "source": "svg/rounded/location/bulk/map--45746b1fa97d.svg",
         "sha256": "2164f80dc96b3a04"
+      },
+      "bold": {
+        "source": "svg/rounded/location/bold/map--dd3fe02c22e3.svg",
+        "sha256": "53a107a85101006c"
       },
       "category": "location",
       "figma": "Map",
@@ -2185,6 +2800,10 @@
         "source": "svg/rounded/building/bulk/building--97c9257b2d15.svg",
         "sha256": "069a34a16039016b"
       },
+      "bold": {
+        "source": "svg/rounded/building/bold/building--339d7d9b62bf.svg",
+        "sha256": "9fdbe5657b0c59ab"
+      },
       "category": "organisation",
       "keywords": [
         "employer",
@@ -2199,6 +2818,10 @@
       "bulk": {
         "source": "svg/rounded/building/bulk/buildings--70faa635ee32.svg",
         "sha256": "79c24dad618c3bdf"
+      },
+      "bold": {
+        "source": "svg/rounded/building/bold/buildings--049aae1d36da.svg",
+        "sha256": "7cb7eb2574719305"
       },
       "category": "organisation",
       "keywords": [
@@ -2215,6 +2838,10 @@
         "source": "svg/rounded/building/bulk/hospital--2088b821d928.svg",
         "sha256": "b28c845e4cb9ac17"
       },
+      "bold": {
+        "source": "svg/rounded/building/bold/hospital--92380e3cdd17.svg",
+        "sha256": "3ab2c4f406ba630d"
+      },
       "category": "organisation",
       "keywords": [
         "medical",
@@ -2230,6 +2857,10 @@
         "source": "svg/rounded/business/bulk/health--553217c626e3.svg",
         "sha256": "3a6f975f558bb433"
       },
+      "bold": {
+        "source": "svg/rounded/business/bold/health--8bbfc3746f6b.svg",
+        "sha256": "02357bfd674ddea0"
+      },
       "category": "organisation",
       "keywords": [
         "medical",
@@ -2243,6 +2874,10 @@
       "bulk": {
         "source": "svg/rounded/school-learning/bulk/briefcase--38140daa5748.svg",
         "sha256": "e33b242c666c3663"
+      },
+      "bold": {
+        "source": "svg/rounded/school-learning/bold/briefcase--adff974383da.svg",
+        "sha256": "83d315bac4cf85be"
       },
       "category": "organisation",
       "keywords": [
@@ -2259,6 +2894,10 @@
       "bulk": {
         "source": "svg/rounded/essential/bulk/tag-cross--3fc9a0e53080.svg",
         "sha256": "b504d17995485924"
+      },
+      "bold": {
+        "source": "svg/rounded/essential/bold/tag-cross--53dc97bc05a8.svg",
+        "sha256": "46808a86b305536d"
       },
       "category": "interface",
       "figma": "Tag_Cross",

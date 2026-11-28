@@ -1,0 +1,128 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/tabs.spec.json. Only judgement lives here; props, values, defaults, tokens and sizes are read from registry/ui/tabs.tsx and tokens/tokens.json. The spec's top-level props describe Tabs (the root, which holds the value and the orientation); TabsList, TabsTrigger and TabsContent are generated into the spec's \"parts\" from their props types, and lint:usage checks them all. The colour tokens per part and state are the `colours` table in the source (checked by npm run check:contrast).",
+  "name": "Tabs",
+  "title": "Tabs",
+  "status": "approved",
+  "summary": "Views of one thing that people switch between without leaving the page, such as the overview, contributions and documents of a member record. One view shows at a time.",
+  "group": "navigation",
+  "page": "/components/tabs",
+  "keywords": [
+    "tabs",
+    "tab",
+    "tab bar",
+    "tab menu",
+    "tab list",
+    "tabpanel",
+    "underline tabs",
+    "vertical tabs",
+    "sections",
+    "views"
+  ],
+  "element": "div",
+  "importPath": "@/components/ui/tabs",
+  "dependencies": [
+    "@/lib/cn (docs/lib/cn.ts)",
+    "badge.tsx and icon.tsx beside it (docs/registry/ui/badge.tsx, icon.tsx with icon-data.ts)",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)"
+  ],
+  "replacesElements": [],
+  "sizes": {},
+  "states": {
+    "default": {
+      "trigger": "A tab that is not chosen, at rest.",
+      "behaviour": "Horizontal: label (and icon) in text-secondary, no bar. Vertical: no fill, label text-secondary. A count shows as a neutral Badge."
+    },
+    "selected": {
+      "trigger": "The tab whose value is the Tabs value (chosen by click, the arrow keys with automatic activation, Enter or Space, or by value / defaultValue).",
+      "behaviour": "Horizontal: label and icon text-link, and a 2px border-selected bar under the tab, over the list's border-default line. Vertical: the row bg-primary-subtle with a text-link label, as the current item of the side navigation. A count turns into a primary Badge. aria-selected=\"true\"; the tab is the list's Tab stop."
+    },
+    "hover": {
+      "trigger": "Pointer over a tab that is not chosen.",
+      "behaviour": "Horizontal: the label turns text-primary. Vertical: the row fills bg-subtle and the label turns text-primary. None on the chosen tab or a disabled one."
+    },
+    "focus-visible": {
+      "trigger": "Keyboard focus (Tab into the list, or the arrow keys inside it).",
+      "behaviour": "Keeps the state's colours and adds the focus-ring-width outline in border-focus, focus-ring-offset outside the tab. The scrolling list leaves room for it, so it is never cut off."
+    },
+    "disabled": {
+      "trigger": "disabled on a TabsTrigger.",
+      "behaviour": "Label text-disabled, not-allowed pointer, no hover; skipped by the arrow keys and cannot be chosen. Prefer leaving the tab out."
+    }
+  },
+  "slots": {
+    "children": "TabsList (the tabs, named with aria-label) and one TabsContent per tab, in that order."
+  },
+  "inheritedProps": {
+    "id": {
+      "description": "Id of the root. Generated when left out; the ids of the tabs and panels are derived from it."
+    },
+    "className": {
+      "description": "Layout of the whole tabs block only (margin, width, grid placement). Never colour, size, padding or radius."
+    },
+    "ref": {
+      "type": "Ref<HTMLDivElement>",
+      "description": "Forwarded to the root <div>."
+    }
+  },
+  "accessibility": [
+    "WAI-ARIA APG Tabs: TabsList is role=\"tablist\" with aria-orientation, named by aria-label (or aria-labelledby on a visible heading); each TabsTrigger is a <button role=\"tab\"> with aria-selected and aria-controls naming its panel; each TabsContent is role=\"tabpanel\" labelled by its tab.",
+    "Keyboard: the list is one Tab stop, on the chosen tab. Left and Right Arrow (Up and Down when vertical) move to the next or previous tab, wrapping and skipping disabled tabs; Home and End go to the first and last. With activation=\"automatic\" (the default) moving also chooses; with activation=\"manual\" Enter or Space chooses. Tab from the list moves into the panel.",
+    "The panel takes focus (tabindex=\"0\") so its content is reached in one Tab even when it holds nothing focusable. Panels that are not chosen are hidden, kept on the page, so what was typed in them stays.",
+    "The chosen tab is told by more than colour: the 2px bar under it (horizontal, border-selected, 3:1 on every surface in both themes) or the tinted row (vertical), and aria-selected.",
+    "A count is part of the tab's name: \"Claims, 3\", or the countLabel (\"Claims, 3 new\"); the Badge itself is hidden from screen readers.",
+    "Focus shows the focus-ring-width outline in border-focus, focus-ring-offset outside the tab. Never remove it.",
+    "On a phone a horizontal list that does not fit scrolls sideways (swipe, or the arrow keys), and the chosen tab is scrolled into view. A vertical list sits above its panel below the sm breakpoint.",
+    "Labels come from the translation files and do not truncate: horizontal tabs keep one line and the list scrolls; vertical tabs wrap."
+  ],
+  "related": [
+    {
+      "id": "segmented-control",
+      "relation": "Two to five options that change how one view is drawn (Month or Year, List or Map): a Segmented control. Different content in each view: Tabs."
+    },
+    {
+      "id": "side-nav",
+      "relation": "Pages of the product are the side navigation (links that change the URL). Tabs switch views inside one page."
+    },
+    {
+      "id": "accordion",
+      "relation": "Sections people may want to read together, or on a phone with many sections: an Accordion. Tabs show one view at a time."
+    },
+    {
+      "id": "badge",
+      "relation": "The count after a tab's label is a Badge sm: primary on the chosen tab, neutral on the others."
+    }
+  ],
+  "propAliases": {
+    "selected": "value",
+    "selectedTab": "value",
+    "activeTab": "value",
+    "activeKey": "value",
+    "defaultSelected": "defaultValue",
+    "defaultActiveKey": "defaultValue",
+    "initialTab": "defaultValue",
+    "onChange": "onValueChange (receives the chosen tab's value)",
+    "onSelectionChange": "onValueChange",
+    "onTabChange": "onValueChange",
+    "direction": "orientation",
+    "vertical": "orientation=\"vertical\"",
+    "keyboardActivation": "activation",
+    "variant": "nothing: horizontal tabs are underlined, vertical tabs are rows; choose with orientation",
+    "type": "nothing: choose the look with orientation",
+    "size": "nothing: horizontal tabs are 48 tall, vertical rows 40",
+    "items": "nothing: write a TabsTrigger and a TabsContent per tab",
+    "badge": "count (on TabsTrigger)",
+    "label": "children (on TabsTrigger)"
+  },
+  "valueAliases": {
+    "orientation": {
+      "row": "horizontal",
+      "column": "vertical",
+      "side": "vertical"
+    },
+    "activation": {
+      "auto": "automatic",
+      "focus": "automatic",
+      "click": "manual"
+    }
+  }
+}

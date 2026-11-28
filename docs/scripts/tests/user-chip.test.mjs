@@ -70,14 +70,14 @@ for (const scheme of ["light", "dark"]) {
   const iconDefault = await token(page, "color", "icon-default");
   check(m.tag === "BUTTON" && m.type === "button", `a <button type="button"> (${m.tag} ${m.type})`);
   check(m.h === 48, `48 tall, control-lg-height (${m.h})`);
-  check(m.radius === 8, `radius-md 8, as the Outline Button (${m.radius})`);
+  check(m.radius >= 24, `fully round (radius-full, a pill) (${m.radius})`);
   check(m.bg === surface, `rest: fill bg-surface (${m.bg})`);
   check(m.edge[0] === "1px" && m.edge[2] === "1px" && m.edge[1] === soft, `rest: 1px border-soft edge (${m.edge.join(" ")})`);
   check(m.shadow.includes(shadow), `rest: shadow-control (${shadow})`);
-  check(m.outer.join() === "4,12,4,4", `from the outer edge: avatar 4 top, bottom and start; chevron 12 from the end (${m.outer.join()})`);
-  check(m.avatar.join() === "40,4,4", `avatar md 40, 4 from the start and the top (${m.avatar.join()})`);
+  check(m.outer.join() === "8,16,8,8", `from the outer edge: avatar 8 top, bottom and start; chevron 16 from the end (${m.outer.join()})`);
+  check(m.avatar.join() === "32,8,8", `avatar sm 32, 8 from the start and the top, concentric with the round end (${m.avatar.join()})`);
   check(m.gapText === 8 && m.gapChevron === 8, `avatar to text 8, text to chevron 8 (${m.gapText}, ${m.gapChevron})`);
-  check(m.chevron[0] === 20 && m.chevron[1] === "chevron-down" && m.chevron[2] === iconDefault && m.chevron[3] === 12, `chevron-down 20 in icon-default, 12 from the end (${m.chevron.join(" ")})`);
+  check(m.chevron[0] === 16 && m.chevron[1] === "chevron-down" && m.chevron[2] === iconDefault && m.chevron[3] === 16, `chevron-down 16 in icon-default, 16 from the end (${m.chevron.join(" ")})`);
   check(m.name.slice(0, 3).join() === "14,20,700" && m.name[3] === primary, `name caption-bold text-primary (${m.name.join(" ")})`);
   check(m.role.slice(0, 3).join() === "14,20,400" && m.role[3] === secondary, `role caption-regular text-secondary (${m.role.join(" ")})`);
 
@@ -237,7 +237,7 @@ for (const scheme of ["light", "dark"]) {
       return { w: r.width, h: r.height, hidden: tr.width <= 1 && tr.height <= 1, over: document.documentElement.scrollWidth - document.documentElement.clientWidth };
     });
     const named = await phone.page.getByRole("button", { name: "Uwase Mutoni", exact: true }).count();
-    check(p.hidden && p.w === 84 && p.h === 48, `390 ${scheme}: avatar and chevron only, 84 x 48 (${p.w} x ${p.h})`);
+    check(p.hidden && p.w === 80 && p.h === 48, `390 ${scheme}: avatar and chevron only, 80 x 48 (${p.w} x ${p.h})`);
     check(named === 1, `390 ${scheme}: still named "Uwase Mutoni"`);
     check(p.over <= 0, `390 ${scheme}: no sideways scroll (${p.over})`);
     await phone.page.getByTestId("chip").click();

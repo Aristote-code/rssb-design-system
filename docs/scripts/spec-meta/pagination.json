@@ -1,0 +1,126 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/pagination.spec.json (scaffolded by npm run new:component). Only judgement lives here; props, values, defaults, tokens and sizes are read from registry/ui/pagination.tsx and tokens/tokens.json. Set status to \"approved\" when the component is reviewed.",
+  "name": "Pagination",
+  "title": "Pagination",
+  "status": "approved",
+  "summary": "Moves between the pages of a long list or table: Previous, page numbers with an ellipsis, Next, with a \"Page 3 of 10\" form on phones, a \"1–10 of 248\" summary and a rows-per-page menu.",
+  "group": "navigation",
+  "page": "/components/pagination",
+  "keywords": [
+    "pagination",
+    "pager",
+    "paging",
+    "pages",
+    "page numbers",
+    "next page",
+    "previous page",
+    "page size",
+    "rows per page",
+    "results per page"
+  ],
+  "element": "nav",
+  "importPath": "@/components/ui/pagination",
+  "dependencies": [
+    "@/lib/cn (docs/lib/cn.ts)",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)",
+    "@/components/ui/button, @/components/ui/dropdown-menu and @/components/ui/icon (docs/registry/ui/)"
+  ],
+  "sizes": {
+    "sm": {
+      "use": "36: under a dense desktop table whose toolbar uses sm controls, and in a card (with layout=\"compact\")."
+    },
+    "md": {
+      "use": "40 (default): under every other list and table."
+    }
+  },
+  "states": {
+    "default": {
+      "trigger": "At rest.",
+      "behaviour": "Page numbers caption-medium text-secondary, no fill; Previous and Next are outline Buttons."
+    },
+    "hover": {
+      "trigger": "The pointer over a page number.",
+      "behaviour": "bg-muted fill, text-primary."
+    },
+    "current": {
+      "trigger": "The page shown now.",
+      "behaviour": "bg-primary-subtle, text-link, caption-bold, aria-current=\"page\"; not a link."
+    },
+    "focus-visible": {
+      "trigger": "Keyboard focus on a page number, Previous or Next.",
+      "behaviour": "The RSSB focus ring."
+    },
+    "disabled": {
+      "trigger": "Previous on the first page, Next on the last.",
+      "behaviour": "Button disabled look, not a link, out of the tab order."
+    },
+    "load-more": {
+      "trigger": "PaginationLoadMore.",
+      "behaviour": "\"Showing 20 of 248\" (caption-regular text-secondary, aria-live polite) over a Load more Button outline, centred, 12 apart. loading: the Button's spinner, busy. All shown: the Button goes and the line reads \"Showing all 248\"."
+    }
+  },
+  "slots": {},
+  "inheritedProps": {
+    "className": {
+      "description": "Layout only (width, margin, grid placement). Never colour, padding or type."
+    },
+    "ref": {
+      "type": "Ref<HTMLElement>",
+      "description": "Forwarded to the <nav>."
+    }
+  },
+  "accessibility": [
+    "A <nav> landmark named by label (\"Claims pages\") around a list.",
+    "Page numbers are links (getHref) or buttons (onPageChange alone); each is read as \"Page 3\" (text.page) while the number is drawn.",
+    "The current page is not a link and carries aria-current=\"page\"; it is told apart by fill, weight and colour together.",
+    "The ellipsis is aria-hidden and not focusable.",
+    "Previous and Next always show their word; on the first and last page they are disabled, not links, and out of the tab order.",
+    "Tab moves through Previous, the pages and Next; Enter activates. No arrow-key roving.",
+    "After a page change, move focus to the list's heading or caption; PaginationSummary (aria-live polite) announces the new rows.",
+    "PaginationPageSize's Button is named by \"Rows per page\" and its number; the choices are menuitemradio.",
+    "Page items are at least 36 square (WCAG 2.5.8 asks 24).",
+    "PaginationLoadMore: the count line is a polite live region, so the new count is announced after each load; focus stays on the Load more Button while loading and after. When everything is shown the Button is removed and the line says so."
+  ],
+  "related": [
+    {
+      "id": "table",
+      "relation": "Pagination sits in the Table footer with PaginationSummary and PaginationPageSize."
+    },
+    {
+      "id": "button",
+      "relation": "Previous, Next and the rows-per-page trigger are Button outline."
+    },
+    {
+      "id": "dropdown-menu",
+      "relation": "PaginationPageSize opens a Dropdown menu radio group."
+    }
+  ],
+  "propAliases": {
+    "current": "page",
+    "currentPage": "page",
+    "total": "pageCount",
+    "totalPages": "pageCount",
+    "pages": "pageCount",
+    "onChange": "onPageChange",
+    "href": "getHref",
+    "siblings": "siblingCount",
+    "variant": "layout",
+    "infinite": "PaginationLoadMore",
+    "loadMore": "PaginationLoadMore",
+    "showMore": "PaginationLoadMore"
+  },
+  "valueAliases": {
+    "layout": {
+      "mobile": "compact",
+      "simple": "compact",
+      "minimal": "compact",
+      "desktop": "full",
+      "default": "auto"
+    },
+    "size": {
+      "small": "sm",
+      "medium": "md",
+      "default": "md"
+    }
+  }
+}

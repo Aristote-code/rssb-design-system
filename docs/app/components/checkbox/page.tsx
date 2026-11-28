@@ -182,7 +182,7 @@ export default function CheckboxPage() {
       id: "unchecked",
       title: "Unchecked (default)",
       notes: [
-        "A checkbox starts empty unless you pass checked or defaultChecked: a bg-surface box with a border-strong edge. The label says what ticking it means, in sentence case and without a full stop.",
+        "A checkbox starts empty unless you pass checked or defaultChecked: a bg-surface box with a border-soft edge. The label says what ticking it means, in sentence case and without a full stop.",
       ],
       code: source("unchecked"),
       render: <ExampleWidth id="unchecked" width="fit"><StatementByEmail /></ExampleWidth>,

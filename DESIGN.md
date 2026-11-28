@@ -20,7 +20,7 @@ Tokens are CSS variables `--rssb-<token>` in `docs/app/tokens.css`. The RSSB Tai
 
 | Token | Class |
 |---|---|
-| Colour `bg-*`, `text-*`, `border-*` | the token name: `bg-surface`, `text-muted`, `border-strong` |
+| Colour `bg-*`, `text-*`, `border-*` | the token name: `bg-surface`, `text-muted`, `border-default` |
 | Icon colour `icon-default`, `icon-strong`, `icon-brand` | `text-icon-default`, `text-icon-strong`, `text-icon-brand` |
 | Spacing `space-N` | `p-N`, `gap-N`, `m-N` ...: the number is pixels (`p-16` is 16px, `p-4` is 4px) |
 | Radius `radius-*` | `rounded-sm`, `rounded-md`, `rounded-lg`, `rounded-xl`, `rounded-full` |
@@ -65,7 +65,7 @@ Use semantic tokens only. Primitives (`primary-600`, `neutral-500`, `error-700`,
 | Error, warning, success, info banners and badges | `bg-error-subtle`, `bg-warning-subtle`, `bg-success-subtle`, `bg-info-subtle` |
 | Behind a modal (the scrim) | `bg-scrim` |
 | Dividers, card and table outlines (decorative) | `border-default` |
-| Edges that identify a control (input, checkbox); soft edge of a labelled Button (Outline; Destructive in red), set by Button | `border-strong`; `border-soft`, `border-error-soft` |
+| Resting edge of every control (Button Outline, input, select, checkbox, radio, switch, tag), set by the component; Destructive Button in red; hover edge of a link or selectable Card | `border-soft`; `border-error-soft`; `border-strong` |
 | Field edge on hover and focus; selected card edge | `border-primary`; `border-selected` |
 | Avatar fallback fill; progress indicator | `bg-avatar`; `bg-progress` |
 | Input in error; callout edges | `border-error`; `border-warning`, `border-success`, `border-info` |
@@ -73,7 +73,7 @@ Use semantic tokens only. Primitives (`primary-600`, `neutral-500`, `error-700`,
 | Icon beside text; icon that is the action; standalone bulk icon | `icon-default`; `icon-strong`; `icon-brand` |
 
 - Put a text token only on the backgrounds its `usage` note in `tokens.json` names. `text-muted` on `bg-primary-subtle` is not checked: use `text-primary` there.
-- Button state tokens (`bg-secondary`, `bg-primary-hover`, `text-on-secondary`, `bg-error`, `text-on-error`, `border-soft`, `border-error-soft`, `border-focus-error`, `shadow-control`, every `*-hover`, `*-pressed` and `*-disabled` fill) belong to Button and the controls their usage notes name. Use the component; do not rebuild it from them. An edge needs 3:1 only when it is the only cue to a control: inputs, selects, checkboxes and radios use `border-strong`. A Button's label identifies it (WCAG 1.4.11 asks 3:1 only of what is needed to identify the control), so Outline and Destructive have a soft edge (`border-soft`, `border-error-soft`) that only has to stay visible. Never give a field a soft edge.
+- Button state tokens (`bg-secondary`, `bg-primary-hover`, `text-on-secondary`, `bg-error`, `text-on-error`, `border-soft`, `border-error-soft`, `border-focus-error`, `shadow-control`, every `*-hover`, `*-pressed` and `*-disabled` fill) belong to Button and the controls their usage notes name. Use the component; do not rebuild it from them. Every control rests on one light edge, `border-soft` (`border-error-soft` on Destructive), with `shadow-control` under field boxes and the Outline Button: it only has to stay visible. The states carry the strong signal at 3:1: hover and focus `border-primary` with the focus ring, error `border-error`, checked and on fills. Never give a control a `border-strong` or `border-default` resting edge (a read-only field, which is not editable, keeps `border-default`), and never drop a state edge to make it quieter.
 - A token whose note says "Fill only: never a text colour" is never text.
 - `brand-navy` is for the RSSB logo artwork only, never UI.
 - Status is never colour alone: always a word ("Paid", "Overdue"); an icon, if any, is its `status-*` icon beside the word.
@@ -142,14 +142,14 @@ Controls in the same row share one height: sm 36 (`control-sm-height`), md 40 (`
 
 ## Radius
 
-Container radius goes by size: controls 8, cards 12, modals and large panels 16.
+Container radius goes by size: controls 8, cards 12, modals and large panels 16. Corners are smoothed (Figma corner smoothing, the iOS look): the preset adds `corner-shape: superellipse(1.5)` to every `rounded-*` class except `rounded-full`, so use the classes and never a raw border radius.
 
 | Use | Token |
 |---|---|
 | Badges, checkboxes, tags, small chips | `radius-sm` (4) |
 | Controls: buttons, inputs, selects, dropdown menus | `radius-md` (8) |
 | Cards, callouts, empty states | `radius-lg` (12) |
-| Modals (dialog container), drawers, large panels | `radius-xl` (16) |
+| Modals (dialog container), drawers (every corner; the top corners of a bottom sheet), large panels | `radius-xl` (16) |
 | Pills, avatars, toggles, status dots | `radius-full` |
 
 - Do: `className="rounded-lg"`
@@ -164,9 +164,11 @@ Elevation is a background plus a shadow; there are three levels.
 |---|---|---|
 | Page | `bg-page` | none |
 | Card, panel | `bg-surface` | a `border-default` edge (the Card default), or `shadow-subtle` |
-| Dialog, menu, popover | `bg-raised` | `shadow-float` |
+| Dialog, drawer, menu, popover | `bg-raised` | `shadow-float` |
 
 A modal sits on a `bg-scrim` layer that covers the page. Stacking, low to high: `z-sticky` (sticky header), `z-overlay` (scrim, dialog, drawer), `z-popover` (menus, so one opened in a dialog shows), `z-toast`.
+
+A modal is centred, padded `space-32`, at most `dialog-max-height` tall with the body scrolling between `border-default` lines. Its icon sits in two shells (a 64 tinted circle, a 32 solid circle, a 16 icon) whose tone matches the main button: primary, `warning` for a time limit or a caution, `error` for a destructive confirmation; `success` is the one exception, a green icon over a primary button when something is done. Details to check sit in a subtle Card with a DescriptionList. Which modal for which task (upload, review, reject with a reason, assign, export, password, session, preview, search) is the table "Which modal pattern" in [specs/modal.md](specs/modal.md); search across the product is the Command menu.
 
 - Do: `box-shadow: var(--rssb-shadow-float);`
   Don't: `box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);`
@@ -175,7 +177,7 @@ A modal sits on a `bg-scrim` layer that covers the page. Stacking, low to high: 
 
 ## Iconography
 
-One icon set, one component: `<Icon name="…" />` from `@/components/ui/icon` ([specs/icon.md](specs/icon.md)). Names come from the `names` list in [specs/icon.spec.json](specs/icon.spec.json): 1.5 line icons on a 24 grid (Iconsax free), drawn in currentColor, in two styles of one drawing. Linear (the default) goes inside controls: Button, Input, Select, menus, field actions. Bulk (two-tone; the `bulk` variant: the drawing filled, its back shape at 0.4 of the colour) is for a standalone icon (a feature, category or card icon, an empty state, an onboarding step), in `text-icon-brand`; lint flags bulk inside a control. In a Button, pass the icon name; the button sizes it (16 at `sm`, 20 at `md` and `lg`). An `iconOnly` child is `<Icon name="…" />` without `size`.
+One icon set, one component: `<Icon name="…" />` from `@/components/ui/icon` ([specs/icon.md](specs/icon.md)). Names come from the `names` list in [specs/icon.spec.json](specs/icon.spec.json): 1.5 line icons on a 24 grid (Iconsax free), drawn in currentColor, in three styles of one drawing. Linear (the default) goes in controls and text: Button, Input, Select, menus, field actions. Bulk (two-tone; the `bulk` variant: the drawing filled, its back shape at 0.4 of the colour) is decoration for a standalone icon (a feature, category or card icon, an empty state, an onboarding step), in `text-icon-brand`; lint flags bulk inside a control. Bold (solid; the `bold` variant: the drawing filled in one tone) marks a selected or active state (the active bottom-nav tab, a filled star: `variant={active ? "bold" : "linear"}` with `aria-current` or `aria-pressed` on the control) and draws solid marks (the Avatar's fallback person, the icon in a Modal or Drawer icon shell); lint flags bold as a control's resting look. In a Button, pass the icon name; the button sizes it (16 at `sm`, 20 at `md` and `lg`). An `iconOnly` child is `<Icon name="…" />` without `size`.
 
 | Use | Size |
 |---|---|
@@ -187,17 +189,19 @@ One icon set, one component: `<Icon name="…" />` from `@/components/ui/icon` (
   Don't: `<Button leadingIcon={<Plus size={18} />}>Add dependant</Button>`
 - Do: `<Icon name="empty-wallet" variant="bulk" size={24} className="text-icon-brand" />`
   Don't: `<Button iconOnly variant="ghost" aria-label="Edit claim"><Icon name="edit" variant="bulk" /></Button>`
+- Do: `<Button iconOnly variant="ghost" aria-label="Favourite" aria-pressed={saved}><Icon name="star" variant={saved ? "bold" : "linear"} /></Button>`
+  Don't: `<Button iconOnly variant="ghost" aria-label="Save claim"><Icon name="save-2" variant="bold" /></Button>`
 - Colour comes from the text around the icon; to set it apart use `text-icon-default` or `text-icon-strong` (`text-icon-brand` for standalone bulk). Never another icon library, an `.svg` file, a hand-drawn `<svg>` or a text glyph (✕, →). Missing icon: report the gap. The icons are licensed for use inside the product only: never export them as files or a set ([ICONS-LICENSE.md](ICONS-LICENSE.md)).
 - Icons are decorative by default. An icon with meaning of its own gets `aria-label`; an icon that is the whole control is named on the control.
 - A status icon uses its status name: `status-success`, `status-warning` (triangle), `status-error` (octagon), `status-info`. Never Iconsax's `danger` or `warning`: they read backwards and lint flags them.
 
 ## Illustration
 
-An RSSB illustration set is planned; the art is not commissioned yet ([Illustration](docs/app/foundations/illustration/page.tsx)). Until it exists, an empty state shows an RSSB Icon at 24 in a soft circle (`empty-state-media`), never a drawing, stock art or emoji.
+The RSSB illustration set (`docs/registry/illustrations`, [Illustration](docs/app/foundations/illustration/page.tsx)) is small pictures of RSSB screens built from the system's parts: a back card, one lifted card, grey skeleton content and one accent in indigo or a status colour. Use only drawings from the set; never stock art, emoji or a drawing made for one screen.
 
-- Only in empty states, onboarding and success pages; never in dense tools (tables, forms, dashboards).
-- Sizes: `empty-state-media` (64) on a page, `empty-state-media-sm` (48) in a card; hidden below `sm:`.
-- RSSB palette only, works on light and dark, no text in the art. Decorative: empty `alt`, or `aria-hidden` on inline SVG.
+- Every EmptyState takes the drawing that fits its scenario as `media`, at both sizes, on pages, in cards and in table bodies: nothing yet, no results, an error, a wait or a success. Only when the set has no drawing does the icon in its soft circle (`empty-state-media`) show.
+- 160 by 120 at every screen width. Decorative (`aria-hidden`); no text in the art; light and dark from the tokens.
+- Motion follows the main action (hover or focus): steps of `duration-fast` on `ease-standard`, 600 to 750 ms in all; under reduced motion the state changes at once and nothing moves.
 
 ## Forms
 
@@ -212,7 +216,7 @@ An RSSB illustration set is planned; the art is not commissioned yet ([Illustrat
   Don't: `className="focus:outline-none"`
 - Actions are buttons or links, never a `div` with `onClick`. Navigation is a link (Button `asChild` when it must look like a button).
 - An icon-only control has an `aria-label` that names the action. Decorative icons are hidden from screen readers.
-- Text meets 4.5:1 and controls 3:1 only on the pairs the token notes name; do not invent pairs. A control's edge is held to 3:1 when it is the only cue (`border-strong`); a labelled Button's soft edge is not (see Colour).
+- Text meets 4.5:1 and controls 3:1 only on the pairs the token notes name; do not invent pairs. A control's resting edge (`border-soft`) is not held to 3:1; its hover, focus and error edges and the focus ring are (see Colour).
 - Link error and helper text to its field with `aria-describedby`; announce results in a `role="status"` region.
 - Transitions use `duration-fast` and `ease-standard` and stop under `prefers-reduced-motion` (`motion-reduce:transition-none`).
 - Set `lang` on the page (`rw`, `en`, `fr`) and on any passage in another language.
@@ -232,27 +236,80 @@ An RSSB illustration set is planned; the art is not commissioned yet ([Illustrat
 <!-- components:start (generated by npm run specs from docs/scripts/spec-meta/*.json; do not edit by hand) -->
 | Component | Group | Rules for agents | Machine spec | Code to copy |
 |---|---|---|---|---|
+| Accordion | display | [specs/accordion.md](specs/accordion.md) | [specs/accordion.spec.json](specs/accordion.spec.json) | `docs/registry/ui/accordion.tsx` |
+| Action footer | layout | [specs/action-footer.md](specs/action-footer.md) | [specs/action-footer.spec.json](specs/action-footer.spec.json) | `docs/registry/ui/action-footer.tsx` |
+| Alert | feedback | [specs/alert.md](specs/alert.md) | [specs/alert.spec.json](specs/alert.spec.json) | `docs/registry/ui/alert.tsx` |
+| Amount input | forms | [specs/amount-input.md](specs/amount-input.md) | [specs/amount-input.spec.json](specs/amount-input.spec.json) | `docs/registry/ui/amount-input.tsx` |
 | Avatar | display | [specs/avatar.md](specs/avatar.md) | [specs/avatar.spec.json](specs/avatar.spec.json) | `docs/registry/ui/avatar.tsx` |
+| Avatar group | display | [specs/avatar-group.md](specs/avatar-group.md) | [specs/avatar-group.spec.json](specs/avatar-group.spec.json) | `docs/registry/ui/avatar-group.tsx` |
 | Badge | display | [specs/badge.md](specs/badge.md) | [specs/badge.spec.json](specs/badge.spec.json) | `docs/registry/ui/badge.tsx` |
+| Bottom navigation | navigation | [specs/bottom-navigation.md](specs/bottom-navigation.md) | [specs/bottom-navigation.spec.json](specs/bottom-navigation.spec.json) | `docs/registry/ui/bottom-navigation.tsx` |
+| Breadcrumbs | navigation | [specs/breadcrumbs.md](specs/breadcrumbs.md) | [specs/breadcrumbs.spec.json](specs/breadcrumbs.spec.json) | `docs/registry/ui/breadcrumbs.tsx` |
 | Button | actions | [specs/button.md](specs/button.md) | [specs/button.spec.json](specs/button.spec.json) | `docs/registry/ui/button.tsx` |
+| Button group | actions | [specs/button-group.md](specs/button-group.md) | [specs/button-group.spec.json](specs/button-group.spec.json) | `docs/registry/ui/button-group.tsx` |
 | Card | display | [specs/card.md](specs/card.md) | [specs/card.spec.json](specs/card.spec.json) | `docs/registry/ui/card.tsx` |
 | Checkbox | forms | [specs/checkbox.md](specs/checkbox.md) | [specs/checkbox.spec.json](specs/checkbox.spec.json) | `docs/registry/ui/checkbox.tsx` |
+| Combobox | forms | [specs/combobox.md](specs/combobox.md) | [specs/combobox.spec.json](specs/combobox.spec.json) | `docs/registry/ui/combobox.tsx` |
+| Command menu | overlay | [specs/command-menu.md](specs/command-menu.md) | [specs/command-menu.spec.json](specs/command-menu.spec.json) | `docs/registry/ui/command-menu.tsx` |
+| Date picker | forms | [specs/date-picker.md](specs/date-picker.md) | [specs/date-picker.spec.json](specs/date-picker.spec.json) | `docs/registry/ui/date-picker.tsx` |
+| Description list | display | [specs/description-list.md](specs/description-list.md) | [specs/description-list.spec.json](specs/description-list.spec.json) | `docs/registry/ui/description-list.tsx` |
+| Divider | display | [specs/divider.md](specs/divider.md) | [specs/divider.spec.json](specs/divider.spec.json) | `docs/registry/ui/divider.tsx` |
+| Document item | display | [specs/document-item.md](specs/document-item.md) | [specs/document-item.spec.json](specs/document-item.spec.json) | `docs/registry/ui/document-item.tsx` |
+| Document viewer | display | [specs/document-viewer.md](specs/document-viewer.md) | [specs/document-viewer.spec.json](specs/document-viewer.spec.json) | `docs/registry/ui/document-viewer.tsx` |
+| Drawer | overlay | [specs/drawer.md](specs/drawer.md) | [specs/drawer.spec.json](specs/drawer.spec.json) | `docs/registry/ui/drawer.tsx` |
 | Dropdown menu | overlay | [specs/dropdown-menu.md](specs/dropdown-menu.md) | [specs/dropdown-menu.spec.json](specs/dropdown-menu.spec.json) | `docs/registry/ui/dropdown-menu.tsx` |
+| Editable card | forms | [specs/editable-card.md](specs/editable-card.md) | [specs/editable-card.spec.json](specs/editable-card.spec.json) | `docs/registry/ui/editable-card.tsx` |
 | Empty state | display | [specs/empty-state.md](specs/empty-state.md) | [specs/empty-state.spec.json](specs/empty-state.spec.json) | `docs/registry/ui/empty-state.tsx` |
 | Error summary | forms | [specs/error-summary.md](specs/error-summary.md) | [specs/error-summary.spec.json](specs/error-summary.spec.json) | `docs/registry/ui/error-summary.tsx` |
+| Featured icon | display | [specs/featured-icon.md](specs/featured-icon.md) | [specs/featured-icon.spec.json](specs/featured-icon.spec.json) | `docs/registry/ui/featured-icon.tsx` |
 | Field | forms | [specs/field.md](specs/field.md) | [specs/field.spec.json](specs/field.spec.json) | `docs/registry/ui/field.tsx` |
+| File upload | forms | [specs/file-upload.md](specs/file-upload.md) | [specs/file-upload.spec.json](specs/file-upload.spec.json) | `docs/registry/ui/file-upload.tsx` |
+| Filter bar | forms | [specs/filter-bar.md](specs/filter-bar.md) | [specs/filter-bar.spec.json](specs/filter-bar.spec.json) | `docs/registry/ui/filter-bar.tsx` |
+| Form section | forms | [specs/form-section.md](specs/form-section.md) | [specs/form-section.spec.json](specs/form-section.spec.json) | `docs/registry/ui/form-section.tsx` |
+| Hover card | overlay | [specs/hover-card.md](specs/hover-card.md) | [specs/hover-card.spec.json](specs/hover-card.spec.json) | `docs/registry/ui/hover-card.tsx` |
 | Input | forms | [specs/input.md](specs/input.md) | [specs/input.spec.json](specs/input.spec.json) | `docs/registry/ui/input.tsx` |
+| Kbd | display | [specs/kbd.md](specs/kbd.md) | [specs/kbd.spec.json](specs/kbd.spec.json) | `docs/registry/ui/kbd.tsx` |
+| Language switcher | navigation | [specs/language-switcher.md](specs/language-switcher.md) | [specs/language-switcher.spec.json](specs/language-switcher.spec.json) | `docs/registry/ui/language-switcher.tsx` |
+| Link | navigation | [specs/link.md](specs/link.md) | [specs/link.spec.json](specs/link.spec.json) | `docs/registry/ui/link.tsx` |
+| List row card | display | [specs/list-row-card.md](specs/list-row-card.md) | [specs/list-row-card.spec.json](specs/list-row-card.spec.json) | `docs/registry/ui/list-row-card.tsx` |
+| Modal | overlay | [specs/modal.md](specs/modal.md) | [specs/modal.spec.json](specs/modal.spec.json) | `docs/registry/ui/modal.tsx` |
+| Notification center | overlay | [specs/notification-center.md](specs/notification-center.md) | [specs/notification-center.spec.json](specs/notification-center.spec.json) | `docs/registry/ui/notification-center.tsx` |
 | OTP input | forms | [specs/otp-input.md](specs/otp-input.md) | [specs/otp-input.spec.json](specs/otp-input.spec.json) | `docs/registry/ui/otp-input.tsx` |
+| Page header | display | [specs/page-header.md](specs/page-header.md) | [specs/page-header.spec.json](specs/page-header.spec.json) | `docs/registry/ui/page-header.tsx` |
+| Pagination | navigation | [specs/pagination.md](specs/pagination.md) | [specs/pagination.spec.json](specs/pagination.spec.json) | `docs/registry/ui/pagination.tsx` |
+| Password strength | forms | [specs/password-strength.md](specs/password-strength.md) | [specs/password-strength.spec.json](specs/password-strength.spec.json) | `docs/registry/ui/password-strength.tsx` |
+| Phone input | forms | [specs/phone-input.md](specs/phone-input.md) | [specs/phone-input.spec.json](specs/phone-input.spec.json) | `docs/registry/ui/phone-input.tsx` |
+| Popover | overlay | [specs/popover.md](specs/popover.md) | [specs/popover.spec.json](specs/popover.spec.json) | `docs/registry/ui/popover.tsx` |
 | Progress bar | display | [specs/progress-bar.md](specs/progress-bar.md) | [specs/progress-bar.spec.json](specs/progress-bar.spec.json) | `docs/registry/ui/progress-bar.tsx` |
+| Progress circle | display | [specs/progress-circle.md](specs/progress-circle.md) | [specs/progress-circle.spec.json](specs/progress-circle.spec.json) | `docs/registry/ui/progress-circle.tsx` |
 | Radio | forms | [specs/radio.md](specs/radio.md) | [specs/radio.spec.json](specs/radio.spec.json) | `docs/registry/ui/radio.tsx` |
+| Scroll area | layout | [specs/scroll-area.md](specs/scroll-area.md) | [specs/scroll-area.spec.json](specs/scroll-area.spec.json) | `docs/registry/ui/scroll-area.tsx` |
 | Search field | forms | [specs/search-field.md](specs/search-field.md) | [specs/search-field.spec.json](specs/search-field.spec.json) | `docs/registry/ui/search-field.tsx` |
+| Section nav | navigation | [specs/section-nav.md](specs/section-nav.md) | [specs/section-nav.spec.json](specs/section-nav.spec.json) | `docs/registry/ui/section-nav.tsx` |
+| Segmented control | navigation | [specs/segmented-control.md](specs/segmented-control.md) | [specs/segmented-control.spec.json](specs/segmented-control.spec.json) | `docs/registry/ui/segmented-control.tsx` |
 | Select | forms | [specs/select.md](specs/select.md) | [specs/select.spec.json](specs/select.spec.json) | `docs/registry/ui/select.tsx` |
+| Side navigation | navigation | [specs/side-navigation.md](specs/side-navigation.md) | [specs/side-navigation.spec.json](specs/side-navigation.spec.json) | `docs/registry/ui/side-navigation.tsx` |
 | Skeleton | display | [specs/skeleton.md](specs/skeleton.md) | [specs/skeleton.spec.json](specs/skeleton.spec.json) | `docs/registry/ui/skeleton.tsx` |
 | Spinner | display | [specs/spinner.md](specs/spinner.md) | [specs/spinner.spec.json](specs/spinner.spec.json) | `docs/registry/ui/spinner.tsx` |
+| Stat card | display | [specs/stat-card.md](specs/stat-card.md) | [specs/stat-card.spec.json](specs/stat-card.spec.json) | `docs/registry/ui/stat-card.tsx` |
+| Stepper | navigation | [specs/stepper.md](specs/stepper.md) | [specs/stepper.spec.json](specs/stepper.spec.json) | `docs/registry/ui/stepper.tsx` |
+| Summary total | display | [specs/summary-total.md](specs/summary-total.md) | [specs/summary-total.spec.json](specs/summary-total.spec.json) | `docs/registry/ui/summary-total.tsx` |
 | Switch | forms | [specs/switch.md](specs/switch.md) | [specs/switch.spec.json](specs/switch.spec.json) | `docs/registry/ui/switch.tsx` |
+| Table | display | [specs/table.md](specs/table.md) | [specs/table.spec.json](specs/table.spec.json) | `docs/registry/ui/table.tsx` |
+| Table toolbar | display | [specs/table-toolbar.md](specs/table-toolbar.md) | [specs/table-toolbar.spec.json](specs/table-toolbar.spec.json) | `docs/registry/ui/table-toolbar.tsx` |
+| Tabs | navigation | [specs/tabs.md](specs/tabs.md) | [specs/tabs.spec.json](specs/tabs.spec.json) | `docs/registry/ui/tabs.tsx` |
+| Tag | display | [specs/tag.md](specs/tag.md) | [specs/tag.spec.json](specs/tag.spec.json) | `docs/registry/ui/tag.tsx` |
+| Tag input | forms | [specs/tag-input.md](specs/tag-input.md) | [specs/tag-input.spec.json](specs/tag-input.spec.json) | `docs/registry/ui/tag-input.tsx` |
 | Textarea | forms | [specs/textarea.md](specs/textarea.md) | [specs/textarea.spec.json](specs/textarea.spec.json) | `docs/registry/ui/textarea.tsx` |
+| Time input | forms | [specs/time-input.md](specs/time-input.md) | [specs/time-input.spec.json](specs/time-input.spec.json) | `docs/registry/ui/time-input.tsx` |
+| Timeline | display | [specs/timeline.md](specs/timeline.md) | [specs/timeline.spec.json](specs/timeline.spec.json) | `docs/registry/ui/timeline.tsx` |
+| Toast | feedback | [specs/toast.md](specs/toast.md) | [specs/toast.spec.json](specs/toast.spec.json) | `docs/registry/ui/toast.tsx` |
+| Tooltip | overlay | [specs/tooltip.md](specs/tooltip.md) | [specs/tooltip.spec.json](specs/tooltip.spec.json) | `docs/registry/ui/tooltip.tsx` |
+| Top bar | navigation | [specs/top-bar.md](specs/top-bar.md) | [specs/top-bar.spec.json](specs/top-bar.spec.json) | `docs/registry/ui/top-bar.tsx` |
 | User chip | display | [specs/user-chip.md](specs/user-chip.md) | [specs/user-chip.spec.json](specs/user-chip.spec.json) | `docs/registry/ui/user-chip.tsx` |
 | Icon | foundations | [specs/icon.md](specs/icon.md) | [specs/icon.spec.json](specs/icon.spec.json) | `docs/registry/ui/icon.tsx` + `docs/registry/ui/icon-data.ts` |
 
-Not in the system yet: Scroll area, Modal, Accordion, Pagination, Table, Side navigation, Breadcrumbs. Report the need; do not build them.
+In progress (draft, do not use yet): Announcement.
+
+Not in the system yet: none. Report the need; do not build them.
 <!-- components:end -->

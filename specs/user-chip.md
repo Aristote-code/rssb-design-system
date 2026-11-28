@@ -23,7 +23,7 @@ export function Example() {
 2. **The children are the menu items:** DropdownMenuItem, DropdownMenuSeparator and DropdownMenuRadioGroup with a DropdownMenuLabel. The chip adds the identity block (avatar, full name, role, organisation) at the top and a separator under it; never repeat the name as an item.
 3. **Order:** profile and settings first; a choice (language, employer) as a labelled radio group; Sign out last, after a separator, as a default item (never `variant="destructive"`). Keep the menu short enough that Sign out shows without scrolling.
 4. **Words:** `name` as stored; `role` in sentence case from the translation files (Member, Employer administrator, Claims officer, Pensioner); `organisation` only where the person acts for one. No email address in the chip.
-5. **One size, one look.** The chip is 48 tall (control-lg-height), in a row with lg controls, drawn as the Outline Button (bg-surface, a border-soft edge, radius-md). No `size` prop; never change its fill, edge or radius.
+5. **One size, one look.** The chip is 48 tall (control-lg-height), in a row with lg controls, drawn as the Outline Button (bg-surface, a border-soft edge, fully round: radius-full). No `size` prop; never change its fill, edge or radius.
 6. **Room, not width.** Never fix the chip's width; it cuts the name and the role with an ellipsis only when the layout narrows it, and below 640 it shows the avatar and the chevron. `className` is for layout only (margin, `w-full` in a side navigation).
 
 ## Good examples

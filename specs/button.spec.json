@@ -1514,7 +1514,7 @@
     {
       "id": "link",
       "relation": "Inline navigation in text. A link that must look like a button uses Button asChild.",
-      "available": false
+      "available": true
     },
     {
       "id": "input",
@@ -1529,7 +1529,7 @@
     {
       "id": "table",
       "relation": "Row actions use ghost (or iconOnly ghost) at sm.",
-      "available": false
+      "available": true
     },
     {
       "id": "empty-state",

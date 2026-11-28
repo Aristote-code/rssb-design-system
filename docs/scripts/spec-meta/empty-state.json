@@ -57,12 +57,12 @@
   "states": {
     "default": {
       "trigger": "Static: the variant is the state of the region it replaces.",
-      "behaviour": "The icon holder (or the illustration), the title, the description and the actions in one column, centred or at the start."
+      "behaviour": "The icon holder (or the illustration), the title, the description and the actions in one column, centred."
     }
   },
   "slots": {
     "icon": "The RSSB icon in the round holder, 24: bulk for empty and no-results (indigo on bg-primary-subtle), linear status-error for error (text-error on bg-error-subtle). search-normal is always linear: its bulk drawing fills the lens. Pick an icon that names the content.",
-    "media": "An RSSB illustration in place of the icon holder: size md, page-level first use only, hidden below the sm breakpoint (the icon shows there). Decorative.",
+    "media": "A drawing from the RSSB illustration set in place of the icon holder, at both sizes and every screen width; use one whenever it fits (the icon shows only without media). Decorative; it comes alive while the main action is hovered or focused.",
     "title": "What is, or is not, here, in the person's words. Sentence case, no full stop.",
     "description": "One or two sentences: why, and what happens next. For no-results, name the search or filters.",
     "actions": "At most one Button primary and one Button secondary (secondary first in the DOM); a help route is a link (Button tertiary asChild with an a). Stacked full width below the sm breakpoint, primary last."
@@ -103,7 +103,7 @@
     },
     {
       "id": "card",
-      "relation": "Inside a card use size sm, align start."
+      "relation": "Inside a card use size sm; it stays centred."
     }
   ],
   "propAliases": {
@@ -129,9 +129,7 @@
     "action": "actions",
     "buttons": "actions",
     "footer": "actions",
-    "iconName": "icon",
-    "alignment": "align",
-    "position": "align"
+    "iconName": "icon"
   },
   "valueAliases": {
     "variant": {
@@ -157,11 +155,6 @@
       "default": "md",
       "large": "md",
       "lg": "md"
-    },
-    "align": {
-      "left": "start",
-      "middle": "center",
-      "centre": "center"
     },
     "titleAs": {
       "h1": "h2",

@@ -171,7 +171,7 @@ const boxOf = (page, id) => page.evaluate((i) => {
   const focusColour = await tokenColour(page, "border-focus");
   const primary = await tokenColour(page, "border-primary");
   const errorColour = await tokenColour(page, "border-error");
-  const strong = await tokenColour(page, "border-strong");
+  const soft = await tokenColour(page, "border-soft");
   const look = (id) =>
     page.evaluate((i) => {
       const box = document.getElementById(i).closest("[data-rssb='field-box']");
@@ -197,7 +197,7 @@ const boxOf = (page, id) => page.evaluate((i) => {
   await page.hover("#fx-optional");
   await page.waitForTimeout(250);
   const hovered = await edge("fx-optional");
-  check(rest === strong && hovered === primary, `hover turns the edge from border-strong (${rest}) to border-primary (${hovered})`);
+  check(rest === soft && hovered === primary, `hover turns the edge from border-soft, the light control edge (${rest}), to border-primary (${hovered})`);
   await page.hover("#fx-error");
   await page.waitForTimeout(250);
   check((await edge("fx-error")) === errorColour, "hover keeps border-error on a field in error");

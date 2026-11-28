@@ -1,5 +1,5 @@
 {
-  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/switch.spec.json. Only judgement lives here; props, values, defaults, tokens and sizes are read from registry/ui/switch.tsx and tokens/tokens.json. The colour tokens per part and state are the `colours` table in the source (checked by npm run check:contrast); they are also written out in the states below. Set status to \"approved\" when the component is reviewed.",
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/switch.spec.json. Only judgement lives here; props, values, defaults, tokens and sizes are read from registry/ui/switch.tsx (Switch, and SwitchGroup as a part) and tokens/tokens.json. The colour tokens per part and state are the `colours` table in the source (checked by npm run check:contrast); they are also written out in the states below. Set status to \"approved\" when the component is reviewed.",
   "name": "Switch",
   "title": "Switch",
   "status": "approved",
@@ -12,12 +12,22 @@
     "on off",
     "setting",
     "preference",
-    "notifications"
+    "notifications",
+    "settings list",
+    "settings",
+    "switch group",
+    "switch list",
+    "toggle list",
+    "consent",
+    "consent management",
+    "privacy settings",
+    "notification settings"
   ],
   "element": "button",
   "importPath": "@/components/ui/switch",
   "dependencies": [
     "@/lib/cn (docs/lib/cn.ts)",
+    "field.tsx beside it (docs/registry/ui/field.tsx, the Fieldset of SwitchGroup) with icon.tsx and icon-data.ts that it imports",
     "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)"
   ],
   "sizes": {
@@ -31,7 +41,7 @@
   "states": {
     "default": {
       "trigger": "At rest, off (checked false).",
-      "behaviour": "Off: track bg-surface with a border-strong edge, thumb icon-default at the start, no tick."
+      "behaviour": "Off: track bg-surface with a border-soft edge, thumb icon-default at the start, no tick."
     },
     "on": {
       "trigger": "checked (or defaultChecked) true.",
@@ -51,7 +61,7 @@
     },
     "disabled": {
       "trigger": "disabled prop.",
-      "behaviour": "Off: track bg-subtle, edge border-strong-disabled, thumb icon-disabled. On: track bg-primary-disabled, edge border-selection-on-disabled (transparent in light, disabled-grey in dark), thumb text-on-primary-disabled with a bg-primary-disabled tick. Label text-neutral-disabled; the description stays text-muted, because it says why the switch is disabled. Not focusable, ignores presses, not-allowed pointer, no hover. Off and on stay apart by thumb position, fill and tick."
+      "behaviour": "Off: track bg-subtle, edge border-soft-disabled, thumb icon-disabled. On: track bg-primary-disabled, edge border-selection-on-disabled (transparent in light, disabled-grey in dark), thumb text-on-primary-disabled with a bg-primary-disabled tick. Label text-neutral-disabled; the description stays text-muted, because it says why the switch is disabled. Not focusable, ignores presses, not-allowed pointer, no hover. Off and on stay apart by thumb position, fill and tick."
     },
     "loading": {
       "trigger": "loading prop, while the change is saved.",
@@ -91,12 +101,14 @@
     "The whole row is a <label> for the button: the label, the description and the switch are one target, at least 40 tall.",
     "The button is named by the visible label (aria-labelledby) and described by the description (aria-describedby). The label names the setting and never changes with the state; the state is read from aria-checked.",
     "The state shows in three ways: thumb position, track fill and a tick in the thumb when on. Never colour alone; no On/Off words are printed beside it.",
-    "Off track edge border-strong and on track fill (light) or edge (dark) are at least 3:1 against the surface; the thumb at least 4.5:1 on its track; the tick at least 4.5:1 on the thumb.",
+    "The off track's edge is the light control edge (border-soft) and its icon-default thumb is at least 3:1 against the track; the on track fill (light) or edge (dark) is at least 3:1 against the surface; the thumb at least 4.5:1 on its track; the tick at least 4.5:1 on the thumb.",
     "The focus ring (focus-ring-width in border-focus, focus-ring-offset gap) goes around the track. Never remove it.",
     "A switch applies at once. While saving, set loading (aria-busy, focus kept, presses ignored); on failure set it back and announce the error in a role=\"status\" region.",
     "Never put a switch in a form that waits for Submit or Save: use a checkbox there.",
     "Disabled switches cannot be focused, so they cannot explain themselves: show the reason as visible text and point aria-describedby at it.",
-    "Labels come from the translation files (Kinyarwanda, English, French) and wrap; the switch stays aligned with the first line. Set lang on a label in another language."
+    "Labels come from the translation files (Kinyarwanda, English, French) and wrap; the switch stays aligned with the first line. Set lang on a label in another language.",
+    "A settings list is a SwitchGroup: a fieldset whose legend names the group and whose hint is read with it when focus enters the first switch. It never shows \"(Optional)\": a switch has no answer to require.",
+    "Stack switches with no rule between rows; a SwitchGroup does it. Sections of a settings page are divided by FormSection, not by rules between switches."
   ],
   "related": [
     {
@@ -114,6 +126,10 @@
     {
       "id": "field",
       "relation": "The label and description type styles match the Field label and hint; the Switch may reuse the Field parts later."
+    },
+    {
+      "id": "form-section",
+      "relation": "A settings page puts each SwitchGroup in a FormSection, the section's title and description beside the switches."
     }
   ],
   "propAliases": {
@@ -135,7 +151,10 @@
     "labelPlacement": "labelPosition",
     "labelSide": "labelPosition",
     "color": "nothing: the colours come from the state",
-    "variant": "nothing: the Switch has one look"
+    "variant": "nothing: the Switch has one look",
+    "group": "SwitchGroup around the switches",
+    "legend": "legend (on SwitchGroup)",
+    "title": "legend (on SwitchGroup), or label on a Switch"
   },
   "valueAliases": {
     "size": {

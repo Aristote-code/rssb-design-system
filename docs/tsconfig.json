@@ -38,7 +38,8 @@
     ".next-t7e/types/**/*.ts",
     ".next/types/**/*.ts",
     "next-env.d.ts",
-    "node_modules/.cache/rssb-t7e-dev/types/**/*.ts"
+    "node_modules/.cache/rssb-t7e-dev/types/**/*.ts",
+    ".next-d8/types/**/*.ts"
   ],
   "exclude": [
     "node_modules",

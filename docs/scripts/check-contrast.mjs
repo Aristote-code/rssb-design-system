@@ -17,9 +17,12 @@
 //    registry/ui/ (scripts/lib/state-table.mjs): label on fill per state (4.5:1; disabled 3:1),
 //    border on fill and on the surfaces around it (3:1), focus ring (border-focus, or the
 //    table's ring token) against the fill or separated from it by a 3:1 offset gap (3:1).
-//    A soft edge, a border token whose usage note says "Visible on" (border-soft,
-//    border-error-soft: the edge of a Button whose label identifies it, WCAG 1.4.11), is held to
-//    the decorative minimum on the surfaces instead of 3:1, and not checked against its own fill.
+//    A soft edge, a border token whose usage note says "Visible on" (border-soft, the resting
+//    edge of every control: Button, fields, checkbox, radio, switch, tag, segmented control;
+//    border-error-soft on the Destructive Button), is held to the decorative minimum on the
+//    surfaces instead of 3:1, and not checked against its own fill. The strong signal is the
+//    state edges, which stay 3:1: hover and focus (border-primary), the focus ring (border-focus)
+//    and error (border-error) must keep a "Shown on" note (section 1d fails otherwise).
 //    A new component is checked as soon as its source has the table; nothing here names a component.
 //    Both themes: every disabled label, border and fill is no more saturated (OKLCH
 //    chroma) and has less contrast than the enabled one, so disabled reads as faded.
@@ -188,6 +191,21 @@ for (const th of ["light", "dark"]) {
   }
 }
 
+// ---- 1d. The state edges carry the strong signal ------------------------------------------------
+// Every control rests on the light border-soft edge (decorative minimum), so the edges that tell a
+// state must stay 3:1 ("Shown on" in their note, checked in section 1): hover and focus edge,
+// focus ring, error edge. border-soft itself must stay a "Visible on" (soft) edge.
+for (const name of ["border-primary", "border-focus", "border-error"]) {
+  if (!pairs.some(([fg]) => fg === name)) {
+    failed++;
+    console.log(`FAIL  ${name}: a state edge of the light-edged controls; its usage note must name the surfaces it is shown on at 3:1 ("Shown on \`bg-page\`, ...")`);
+  }
+}
+if (!decorative.some(([fg]) => fg === "border-soft")) {
+  failed++;
+  console.log("FAIL  border-soft: the resting edge of every control; its usage note must name the surfaces it is visible on (\"Visible on `bg-page`, ...\")");
+}
+
 // ---- 1c. Semi-transparent tokens (informational) ------------------------------------------------
 // What each 8-digit-hex token looks like over the surfaces, composited as the browser paints it.
 console.log(`\nSEMI-TRANSPARENT TOKENS (informational; composited over each surface)`);
@@ -264,7 +282,8 @@ const STATES = [
 ];
 const tokenHex = (name, th) => resolve(name, th);
 // Soft edges: border tokens whose usage note names the surfaces they are "Visible on" (decorative,
-// section 1b) rather than "Shown on" (3:1). On a Button the label identifies the control.
+// section 1b) rather than "Shown on" (3:1): the light resting edge of every control (border-soft,
+// as AlignUI and Untitled). Hover, focus and error carry the 3:1 edge (section 1d).
 const softEdge = new Set(decorative.map(([fg]) => fg));
 const components = readStateTables();
 for (const comp of components) {
@@ -323,7 +342,7 @@ for (const comp of components) {
         const seen = composite(edge, behind);
         const r = ratio(seen, tokenHex(s, th));
         const min = softEdge.has(c.border) ? DECORATIVE_MIN[th] : 3;
-        line(r >= min, r, min, `${label} ${name}: border ${c.border} on ${s}${seen !== edge.toLowerCase() ? ` (seen as ${seen})` : ""}${softEdge.has(c.border) ? " (soft edge: the label identifies the control)" : ""}`);
+        line(r >= min, r, min, `${label} ${name}: border ${c.border} on ${s}${seen !== edge.toLowerCase() ? ` (seen as ${seen})` : ""}${softEdge.has(c.border) ? " (soft edge: the light resting edge; hover, focus and error edges are 3:1)" : ""}`);
       }
     }
   }
@@ -420,10 +439,10 @@ const figma = [
   ["Success badge white on Success700 (8.1 #13)", "#ffffff", "#15a65e", 4.5, "no white-on-success fill; tint + text-success"],
   ["Input error text Error/Error on white (8.1 #19)", "#f20d0d", "#ffffff", 4.5, "text-error = error-700"],
   ["Neutrals400 text on white (8.1 #21)", "#97a1af", "#ffffff", 4.5, "text-muted = neutral-500; 400 only for disabled"],
-  ["Checkbox border Neutrals300 on white (8.1 #36)", "#ced2da", "#ffffff", 3, "border-strong = neutral-500"],
+  ["Checkbox border Neutrals300 on white (8.1 #36)", "#ced2da", "#ffffff", 3, "border-soft = neutral-300, the light control edge (decorative minimum); hover border-primary, error border-error are 3:1"],
   ["Checkbox focused border Primary200 (8.1 #37)", "#c3beee", "#ffffff", 3, "border-focus = primary-600"],
-  ["Input border Neutrals200 on white (8.1 #38)", "#e4e7ec", "#ffffff", 3, "border-strong; neutral-200 is border-default (decorative)"],
-  ["Text area border Gray/300 on white (8.1 #39)", "#d0d5dd", "#ffffff", 3, "border-strong; Gray/* dropped"],
+  ["Input border Neutrals200 on white (8.1 #38)", "#e4e7ec", "#ffffff", 3, "border-soft = neutral-300, the light control edge; neutral-200 is border-default (decorative)"],
+  ["Text area border Gray/300 on white (8.1 #39)", "#d0d5dd", "#ffffff", 3, "border-soft = neutral-300; Gray/* dropped"],
   ["Input error border Error200 on white (8.1 #40)", "#fa9e9e", "#ffffff", 3, "border-error = error-600"],
   ["Outlined button border Neutrals200 (8.1 #41)", "#e4e7ec", "#ffffff", 3, "border-soft = neutral-300 (1.52:1): the label identifies the button, so 1.4.11 asks no 3:1 edge"],
   ["Selected ring #D7D3F4 (8.1 #42)", "#d7d3f4", "#ffffff", 3, "shadow-focus-ring / border-focus"],

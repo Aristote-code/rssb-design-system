@@ -691,6 +691,11 @@ function buildIcon({ id, source, propsType: propsTypeName, data, list: listPath 
   if (listedFallbacks.join() !== fallbackNames.join()) fail(`${rel(dataFile)} bulk fallbacks are out of step with ${rel(listFile)}: run npm run icons`);
   const variants = variantValues.map((v) => ({ name: v, default: defaults.get("variant") === v, ...meta.variants[v] }));
   const bulkFallbacks = list.icons.filter((i) => i.bulk?.fallback).sort((a, b) => a.name.localeCompare(b.name)).map((i) => ({ name: i.name, draws: "linear", reason: i.bulk.reason }));
+  // The names whose bold variant draws the bulk or the linear icon.
+  const boldOnDisk = [...(/ICON_BOLD_FALLBACKS = \{([\s\S]*?)\} as const/.exec(dataText)?.[1] ?? "").matchAll(/"([^"]+)": "([^"]+)"/g)].map((m) => `${m[1]}:${m[2]}`);
+  const boldListed = list.icons.filter((i) => i.bold?.fallback).sort((a, b) => a.name.localeCompare(b.name));
+  if (boldListed.map((i) => `${i.name}:${i.bold.fallback}`).join() !== boldOnDisk.join()) fail(`${rel(dataFile)} bold fallbacks are out of step with ${rel(listFile)}: run npm run icons`);
+  const boldFallbacks = boldListed.map((i) => ({ name: i.name, draws: i.bold.fallback, reason: i.bold.reason }));
 
   // Aliases must point at real names, and never shadow one (nor an icon-list alias).
   for (const [alias, target] of Object.entries(meta.nameAliases)) {
@@ -727,6 +732,7 @@ function buildIcon({ id, source, propsType: propsTypeName, data, list: listPath 
     sizes,
     variants,
     bulkFallbacks,
+    boldFallbacks,
     stroke: meta.stroke,
     colour: { ...meta.colour, tokens: [colourRef("icon-default"), colourRef("icon-strong"), colourRef("icon-brand")] },
     names,
@@ -741,7 +747,7 @@ function buildIcon({ id, source, propsType: propsTypeName, data, list: listPath 
     accessibility: meta.accessibility,
     related: meta.related.map((r) => ({ ...r, available: existsSync(path.join(DOCS, "registry", "ui", `${r.id}.tsx`)) })),
     licence: {
-      source: "Iconsax free icons, linear and bulk styles (https://iconsax.io)",
+      source: "Iconsax free icons, linear, bulk and bold styles (https://iconsax.io)",
       terms: list.pack.licence,
       rule: "Integrated into the Icon component only. Never copy the icons out as SVG files, publish them as a set or offer them for download. See ICONS-LICENSE.md.",
     },

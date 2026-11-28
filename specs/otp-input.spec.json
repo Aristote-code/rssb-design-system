@@ -347,7 +347,7 @@
     {
       "name": "default",
       "trigger": "At rest, empty.",
-      "behaviour": "One bg-surface cell per character with a 1px border-strong edge and radius-md; 6 cells drawn 3 + 3, 8 drawn 4 + 4, 16 between the groups and 8 between cells."
+      "behaviour": "One bg-surface cell per character with a 1px border-soft edge, shadow-control and radius-md; 6 cells drawn 3 + 3, 8 drawn 4 + 4, 16 between the groups and 8 between cells."
     },
     {
       "name": "hover",
@@ -377,7 +377,7 @@
     {
       "name": "disabled",
       "trigger": "disabled prop, or a disabled Fieldset (after too many tries).",
-      "behaviour": "Cells bg-subtle with a border-strong-disabled edge and text-neutral-disabled characters; not focusable, not submitted. The label and hint keep their colours: say in the hint why and when to try again."
+      "behaviour": "Cells bg-subtle with a border-soft-disabled edge and text-neutral-disabled characters; not focusable, not submitted. The label and hint keep their colours: say in the hint why and when to try again."
     }
   ],
   "slots": [

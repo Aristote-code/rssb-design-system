@@ -63,7 +63,12 @@ group(light, "RSSB type");
 for (const [fam, stack] of Object.entries(json.type.families)) {
   // The docs load DM Sans through next/font, which registers it under a hashed
   // family name held in a CSS variable; put that first, falling back to the stack.
-  const value = fam === "sans" ? `var(${loadedSansVar}, "DM Sans"), ${stack.replace(/^"DM Sans",\s*/, "")}` : stack;
+  const value =
+    fam === "sans"
+      ? `var(${loadedSansVar}, "DM Sans"), ${stack.replace(/^"DM Sans",\s*/, "")}`
+      : fam === "monogram"
+        ? stack.replace('"UnifrakturMaguntia"', 'var(--font-unifraktur, "UnifrakturMaguntia")')
+        : stack;
   light.push([`--rssb-font-${fam}`, value]);
 }
 for (const g of json.type.groups) {

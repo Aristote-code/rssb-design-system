@@ -13,6 +13,8 @@ import { BankWhenMobileMoney } from "./_examples/disabled";
 import { EmployerRegistration } from "./_examples/employer-sector";
 import { DistrictFilled } from "./_examples/filled";
 import { DocumentType } from "./_examples/groups";
+import { DeclarationMonth } from "./_examples/disabled-options";
+import { DistrictOpenList } from "./_examples/open-list";
 import { District as HeroDistrict } from "./_examples/hero";
 import { ContributionMonth } from "./_examples/hint";
 import { NearestBranch } from "./_examples/leading-icon";
@@ -117,7 +119,7 @@ const CHOICE: { options: string; use: string; why: string }[] = [
   { options: "2 options", use: "RadioGroup", why: "Both choices are visible at once and take one tap." },
   { options: "3 to 7 options people compare", use: "RadioGroup", why: "People read and compare them without opening anything." },
   { options: "8 or more known, scannable options", use: "Select", why: "Districts, months, years, banks, document types: people know the answer and find it in the list." },
-  { options: "Hundreds of options, or options people search for", use: "Combobox (not in the system yet)", why: "Administrative sectors, health facilities, member names. Ask a first question that narrows the list, and report the gap." },
+  { options: "Hundreds of options, or options people search for", use: "Combobox", why: "Administrative sectors, health facilities, employers, member names: people type a few letters to find theirs." },
   { options: "Several choices", use: "Checkbox group", why: "A select takes one value." },
 ];
 
@@ -141,11 +143,15 @@ function WhenToUse() {
 const PARTS: { name: string; what: string }[] = [
   {
     name: "SelectItem",
-    what: "One option, a native <option>. value (required, never empty: the empty value is the placeholder), children (the text, a string), disabled, plus option attributes. Text only: no icon, no second line.",
+    what: "One option (role=\"option\"). value (required, never empty: the empty value is the placeholder), children (the text, a string), disabled, leadingIcon (a 16 icon in the list; every option or none). The chosen one ends in a tick-circle.",
   },
   {
     name: "SelectGroup",
-    what: "A labelled group of options, a native <optgroup>. label (required, shown in the list, not selectable), disabled, children (SelectItems). One level only; no separators.",
+    what: "A labelled group of options (role=\"group\"). label (required, shown in the list as a caption-bold text-muted heading, not selectable), disabled, children (SelectItems). One level only.",
+  },
+  {
+    name: "SelectSeparator",
+    what: "A 1px border-default rule across the list between two groups. No props.",
   },
 ];
 
@@ -175,11 +181,22 @@ export default function SelectPage() {
   const examples: ComponentExample[] = [
     /* ---- One select ---- */
     {
+      id: "open-list",
+      title: "Open list",
+      notes: [
+        "Press the box (or focus it and press Enter, Space or an arrow key) to open the list: an RSSB panel 4 below the box, as wide as it, on bg-raised with a border-default edge, shadow-float and radius-md, the same panel as the Dropdown menu. It opens above the box when there is no room below, and scrolls after menu-max-height.",
+        "Rows are 40 tall (48 on a touch screen), the text lined up with the value in the box. The row under the pointer or the arrow keys turns bg-primary-subtle with text-link (with the focus ring inside it from the keyboard), and the chosen row ends in a 16 tick-circle. It looks the same in every browser and in the dark theme.",
+      ],
+      a11y: "The box is a combobox named by its label; the list is a listbox and the chosen option has aria-selected. Escape closes the list without a change, and focus is back on the box.",
+      code: source("open-list", "places.ts"),
+      render: <ExampleWidth id="open-list" width="field"><DistrictOpenList /></ExampleWidth>,
+    },
+    {
       id: "placeholder",
       title: "Placeholder",
       notes: [
-        'A question starts with nothing chosen: the box shows the placeholder, "Select a" and the noun, in text-muted. It is a first, disabled option with an empty value, so it is never a valid answer, a required select on it fails validation, and it is not sent with the form.',
-        "Without a placeholder the browser chooses the first option for the person, who may never notice. Leave it out only for a setting or filter that starts on a sensible value.",
+        'A question starts with nothing chosen: the box shows the placeholder, "Select a" and the noun, in text-muted. The value is empty, so it is never a valid answer, a required select on it fails validation, and nothing is sent with the form.',
+        "Without a placeholder the select starts on the first option for the person, who may never notice. Leave it out only for a setting or filter that starts on a sensible value.",
       ],
       code: source("placeholder"),
       render: <ExampleWidth id="placeholder" width="field"><BirthMonth /></ExampleWidth>,
@@ -187,7 +204,7 @@ export default function SelectPage() {
     {
       id: "filled",
       title: "Filled",
-      notes: ["Once an option is chosen its text shows in text-primary, like a typed value. The chevron stays: the choice can always be changed."],
+      notes: ["Once an option is chosen its text shows in text-primary, like a typed value. The chevron stays: the choice can always be changed, and the open list marks it with a tick."],
       code: source("filled"),
       render: <ExampleWidth id="filled" width="field"><DistrictFilled /></ExampleWidth>,
     },
@@ -195,7 +212,7 @@ export default function SelectPage() {
       id: "required",
       title: "Required",
       notes: [
-        'required shows no mark and sets required and aria-required on the select. With a placeholder, the browser and your own check both treat "nothing chosen" as missing.',
+        'required shows no mark and sets aria-required on the box and required on the hidden native select a form submits. With a placeholder, the browser and your own check both treat "nothing chosen" as missing.',
       ],
       a11y: 'Screen readers announce "required" from the attribute.',
       code: source("required"),
@@ -239,9 +256,9 @@ export default function SelectPage() {
       id: "focus",
       title: "Focus",
       notes: [
-        "A focused select has a border-primary edge and the focus ring, 2px of border-focus 2px away, from the keyboard or a click. Drawn statically here; tab to any select on the page to see it live. A select in error keeps its red edge inside the ring.",
+        "A focused select has a border-primary edge and the focus ring, 2px of border-focus 2px away, from the keyboard or a click, and keeps it while its list is open. Drawn statically here; tab to any select on the page to see it live. A select in error keeps its red edge inside the ring.",
       ],
-      a11y: "The keyboard is the platform's own, as on any native select: Space (and Alt + Down arrow on Windows) opens the list, the arrow keys move through it, typed letters jump to a matching option, Enter chooses and Escape closes without a change. On a phone, a tap opens the system picker.",
+      a11y: "Enter, Space, ArrowDown or ArrowUp open the list on the chosen option; the arrow keys move, Home and End jump, typed letters jump to a matching option, Enter or Space chooses and Escape closes without a change. On the closed box, typed letters choose the next matching option.",
       code: source("filled"),
       render: <ExampleWidth id="focus" width="field" forceField="focus"><DistrictFilled /></ExampleWidth>,
     },
@@ -258,7 +275,7 @@ export default function SelectPage() {
       id: "value-cannot-change",
       title: "When the value can't be changed",
       notes: [
-        "A select cannot be read-only, so Select has no readOnly. When a value comes from a record and cannot be changed here, show the chosen option's label in a read-only Input (no fill, a light edge, the value at full contrast, still focusable) and send the option's value in a hidden input. Its label shows neither \"(required)\" nor \"(optional)\", and the hint says how to change it.",
+        "Select has no read-only state, so it has no readOnly. When a value comes from a record and cannot be changed here, show the chosen option's label in a read-only Input (no fill, a light edge, the value at full contrast, still focusable) and send the option's value in a hidden input. Its label shows neither \"(required)\" nor \"(optional)\", and the hint says how to change it.",
         "On a page that only shows information, or to let people check their answers before sending, show the value as text in a summary of labels and values instead.",
       ],
       a11y: "The read-only Input stays in the tab order, so a screen reader reaches the label, the value and the hint.",
@@ -277,7 +294,7 @@ export default function SelectPage() {
       render: (
         <ExampleWidth id="states" width="wide">
           <div className="grid gap-24 sm:grid-cols-2">
-            {spec.states.map((s) => (
+            {spec.states.filter((s) => s.name !== "open").map((s) => (
               <StateCell key={s.name} state={s.name} />
             ))}
           </div>
@@ -289,7 +306,7 @@ export default function SelectPage() {
     {
       id: "leading-icon",
       title: "Leading icon",
-      notes: ["An RSSB icon name in leadingIcon, drawn at 16 (sm) or 20 (md, lg) in icon-default before the value. It is decorative; the label carries the meaning. Most selects need none."],
+      notes: ["An RSSB icon name in leadingIcon, drawn at 16 (sm) or 20 (md, lg) in icon-default before the value; the chevron stays 16. It is decorative; the label carries the meaning. Most selects need none."],
       code: source("leading-icon"),
       render: <ExampleWidth id="leading-icon" width="field"><NearestBranch /></ExampleWidth>,
     },
@@ -297,19 +314,29 @@ export default function SelectPage() {
       id: "groups",
       title: "Groups of options",
       notes: [
-        "SelectGroup puts options under a heading in the list (a native optgroup): the heading cannot be chosen, and the browser or phone indents the options under it. Group when the list has natural kinds people look for first; one level only, no separators.",
+        "SelectGroup puts options under a heading in the list, in caption-bold text-muted (the Dropdown menu's label): the heading cannot be chosen and the arrow keys pass over it. A SelectSeparator draws a rule between two groups. Group when the list has natural kinds people look for first; one level only. Open it to see the groups.",
       ],
-      a11y: "The group heading is part of the native list, so screen readers can announce it with the options under it; never repeat it in each option's text.",
+      a11y: "Each group is role=\"group\" named by its heading, so screen readers announce the heading with the options under it; never repeat it in each option's text.",
       code: source("groups"),
       render: <ExampleWidth id="groups" width="field"><DocumentType /></ExampleWidth>,
+    },
+    {
+      id: "disabled-options",
+      title: "Disabled options",
+      notes: [
+        "A disabled SelectItem shows in text-neutral-disabled and cannot be chosen: the arrow keys and typed letters pass over it. Use it when seeing the option helps, as here, where the months still to come show that they will open later; the hint says why. Otherwise leave the option out.",
+      ],
+      a11y: "Disabled options are announced as unavailable.",
+      code: source("disabled-options"),
+      render: <ExampleWidth id="disabled-options" width="field"><DeclarationMonth /></ExampleWidth>,
     },
     {
       id: "long-options",
       title: "Long option text",
       notes: [
-        "The closed box shows one line and ends a long choice with an ellipsis; the list shows each option in full. Keep options short, and when one must be long, put the words that tell it apart first: the box shows the start. Drawn here 400 wide, about a phone's width.",
+        "The closed box shows one line and ends a long choice with an ellipsis; open the list and each option wraps onto as many lines as it needs, the row growing downwards with the tick on its first line. Keep options short, and when one must be long, put the words that tell it apart first: the box shows the start. Drawn here 400 wide, about a phone's width.",
       ],
-      a11y: "The whole option text is the select's value for screen readers, however much of it the box shows.",
+      a11y: "The whole option text is the option's name and the box's value for screen readers, however much of it the box shows.",
       code: source("long-options"),
       render: (
         <ExampleWidth id="long-options" width="form">
@@ -323,7 +350,7 @@ export default function SelectPage() {
       id: "size-sm",
       title: "Small, in a toolbar",
       notes: [
-        "sm is 36 tall, the height of an sm Button, with 14px text and a 16 chevron. Only for dense desktop toolbars and tables used with a pointer; 14px text makes iOS zoom in. A filter starts on a sensible value, so it needs no placeholder, and hideNecessity drops \"(Optional)\".",
+        "sm is 36 tall, the height of an sm Button, with 14px text in the box and the list and a 16 chevron. Only for dense desktop toolbars and tables used with a pointer; 14px text makes iOS zoom in. A filter starts on a sensible value, so it needs no placeholder, and hideNecessity drops \"(Optional)\".",
       ],
       code: source("size-sm"),
       render: <ExampleWidth id="size-sm" width="fit"><StatementToolbar /></ExampleWidth>,
@@ -331,14 +358,14 @@ export default function SelectPage() {
     {
       id: "size-md",
       title: "Medium, the default",
-      notes: ["md is 40 tall, the height of an md Button, with 16px text and a 20 chevron: the size for forms, pages and dialogs. A select and the button beside it share one size and line up on the bottom edge."],
+      notes: ["md is 40 tall, the height of an md Button, with 16px text and a 16 chevron: the size for forms, pages and dialogs. A select and the button beside it share one size and line up on the bottom edge."],
       code: source("size-md"),
       render: <ExampleWidth id="size-md" width="fit"><ContributionsByYear /></ExampleWidth>,
     },
     {
       id: "size-lg",
       title: "Large, on a phone",
-      notes: ["lg is 48 tall, the height of an lg Button: the size for mobile product forms, where it is the easiest target. A tap opens the phone's own picker."],
+      notes: ["lg is 48 tall, the height of an lg Button, with a 16 chevron: the size for mobile product forms, where it is the easiest target. On a touch screen every row of the list is 48 tall too."],
       code: source("size-lg"),
       render: <ExampleWidth id="size-lg" width="fit"><FindBranch /></ExampleWidth>,
     },
@@ -439,25 +466,25 @@ export default function SelectPage() {
         code: usageCode,
         intro: (
           <>
-            Select is the browser&apos;s own <Code>select</Code> drawn in the RSSB field box: copy <a href="/components/field">field.tsx</a> beside select.tsx (with
-            icon.tsx and icon-data.ts). Give it a label, a placeholder that says &quot;Select a&quot; and the noun, and one <Code>SelectItem</Code> per option.
-            On a phone it opens the phone&apos;s own picker; on a computer, the browser&apos;s list.
+            Select is the RSSB field box opening an RSSB list, built on <Code>@radix-ui/react-select</Code>: install it, and copy <a href="/components/field">field.tsx</a> beside
+            select.tsx (with icon.tsx and icon-data.ts). Give it a label, a placeholder that says &quot;Select a&quot; and the noun, and one <Code>SelectItem</Code> per
+            option. The list is drawn from tokens, the same in every browser and in both themes; inside a form a hidden native select sends the value.
           </>
         ),
         guidance: [
           "Use a Select for one choice from 8 or more known options people can scan: districts, months, years, banks, document types.",
           "2 options, or 3 to 7 that people compare: use a RadioGroup, so every choice shows at once. Several choices: a checkbox group.",
-          "Hundreds of options, or options people search for (administrative sectors, health facilities, member names): a Combobox, which the system does not have yet. Report the gap, and meanwhile ask a first question that narrows the list (province, then district).",
+          "Hundreds of options, or options people search for (administrative sectors, health facilities, member names): a Combobox, or a first question that narrows the list (province, then district).",
           "Label: the thing, as a noun phrase in sentence case (\"District\"), not an instruction (\"Select district\").",
           "Placeholder: \"Select a\" and the noun (\"Select a district\"), from the translation files. Every question has one; never choose an answer for the person. A setting or filter may start on a sensible value instead.",
           "Order options the way people expect: closest relationship first, months in calendar order, recent years first; long neutral lists such as districts alphabetically.",
-          "Options are short text. Put the words that tell options apart first; no icons, descriptions or separators in the list. Group long lists with SelectGroup.",
+          "Options are short text. Put the words that tell options apart first; no descriptions. Group long lists with SelectGroup, with a SelectSeparator between groups.",
           "Mark only optional selects: without required the label ends with \"(Optional)\"; a required select shows no mark.",
           "Validate on submit with noValidate on the form; the error says what to choose (\"Select the district you live in\"). Once a select shows an error, clear it as soon as an option is chosen.",
           "Never disable the submit button to signal a missing choice.",
           "A dependent select (district after province) empties when its parent changes; a hint says why it is disabled until then.",
           "There is no read-only Select. For a value that cannot be changed, show it as text, or use a read-only Input with the chosen option's label. Disabled is for a choice that does not apply yet: grey, not focusable, not sent.",
-          "Never build a custom dropdown list for a form value: the native list works with every phone, screen reader and keyboard. An actions menu is a DropdownMenu, not a Select.",
+          "Never build another list for a form value: Select's list already has the listbox roles, keyboard, type-ahead and form value. An actions menu is a DropdownMenu, not a Select; the two share one panel.",
           "Size by context, and match the row: md for forms, lg for mobile forms, sm only in pointer-first toolbars; the Button beside it has the same size.",
         ],
       }}

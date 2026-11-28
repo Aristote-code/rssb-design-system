@@ -257,7 +257,7 @@
     {
       "name": "default",
       "trigger": "At rest, empty or filled, within any character limit.",
-      "behaviour": "bg-surface fill, 1px border-strong edge, text-primary text, placeholder text-muted. As tall as rows lines (4: 112); drag the bottom corner to make it taller, or it grows with the text when maxRows is set."
+      "behaviour": "bg-surface fill, 1px border-soft edge with shadow-control, text-primary text, placeholder text-muted. As tall as rows lines (4: 112); drag the bottom corner to make it taller, or it grows with the text when maxRows is set."
     },
     {
       "name": "hover",
@@ -282,7 +282,7 @@
     {
       "name": "disabled",
       "trigger": "disabled prop, or a disabled Fieldset.",
-      "behaviour": "bg-subtle fill, border-strong-disabled edge, text text-neutral-disabled, no resize handle, not-allowed pointer; not focusable, not submitted. The label stays text-secondary."
+      "behaviour": "bg-subtle fill, border-soft-disabled edge, no shadow, text text-neutral-disabled, no resize handle, not-allowed pointer; not focusable, not submitted. The label stays text-secondary."
     },
     {
       "name": "read-only",

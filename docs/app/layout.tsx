@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Sans } from "next/font/google";
+import { DM_Sans, UnifrakturMaguntia } from "next/font/google";
 import "./globals.css";
 import { Sidebar } from "@/components/shell/Sidebar";
 import { TopBar } from "@/components/shell/TopBar";
@@ -12,6 +12,9 @@ import { getNav } from "@/lib/nav-server";
 // variable font so every weight the tokens and the docs chrome use is present;
 // its family name lands in --font-dm-sans, which --rssb-font-sans reads first.
 const dmSans = DM_Sans({ subsets: ["latin"], variable: "--font-dm-sans", display: "swap" });
+// The Avatar letter: Cloister Black where it is installed, else this open-licence blackletter
+// (Cloister Black's licence restricts embedding, so it is never served). --rssb-font-monogram reads it.
+const monogram = UnifrakturMaguntia({ subsets: ["latin"], weight: "400", variable: "--font-unifraktur", display: "swap" });
 
 export const metadata: Metadata = {
   title: { default: "RSSB Design System", template: "%s · RSSB Design System" },
@@ -25,7 +28,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={dmSans.variable} suppressHydrationWarning>
+    <html lang="en" className={`${dmSans.variable} ${monogram.variable}`} suppressHydrationWarning>
       <body>
         {/* The stored theme and closed sidebar groups are applied by this blocking script, the first
             thing in <body>: it runs before any content is parsed (the stylesheets in <head> already

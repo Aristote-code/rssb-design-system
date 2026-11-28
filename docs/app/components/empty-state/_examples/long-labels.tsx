@@ -1,3 +1,4 @@
+import { CouldNotLoadIllustration } from "@/registry/illustrations";
 import { Button } from "@/registry/ui/button";
 import { Card, CardHeader, CardTitle } from "@/registry/ui/card";
 import { EmptyState } from "@/registry/ui/empty-state";
@@ -8,9 +9,8 @@ export function StatementsFailedInFrench() {
       <CardHeader>
         <CardTitle as="h2">Relevés de cotisations</CardTitle>
       </CardHeader>
-      <EmptyState
+      <EmptyState media={<CouldNotLoadIllustration />}
         size="sm"
-        align="start"
         variant="error"
         titleAs="h3"
         title="Les relevés de cotisations n'ont pas pu être chargés"

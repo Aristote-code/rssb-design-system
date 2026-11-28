@@ -15,13 +15,14 @@ export function Example() {
 1. **A switch acts at once.** Use it only for a setting that is saved the moment it changes: notifications, statements by email, how amounts are shown. If the choice waits for Save, Submit or Continue, or is consent ("I confirm these details are correct"), use a checkbox. Never put a switch above a Submit button.
 2. **One setting, two states.** Two named options (Monthly or Quarterly) are radios; an action that happens once (Download statement) is a Button.
 3. **The label names the setting, not the state.** Sentence case, plain words, the thing that is on when the switch is on: "SMS reminders". Never "On", "Off", "Enable SMS", "Disable statements", "Turn on…" or a question, and never change the label with the state. Print no On/Off word beside the switch: the thumb, the fill and the tick show the state. Details (when, where, how often) go in `description`, one short line.
-4. **Switch first, label after it** (`labelPosition="end"`, the default), as a checkbox. Stack related switches in a grid with no rule and no gap between them: each row is at least 40 tall, so the labels sit 16 apart. `labelPosition="start"` (label first, switch at the end of a full-width row) only for a settings list whose switches should line up in one column.
-5. **Save, show progress, and recover.** In `onCheckedChange`, move the switch at once (`checked` = the new value) and set `loading` while the change is saved. On failure set `checked` back and announce what happened in a `role="status"` region ("Could not turn on SMS reminders. Try again."). Never a dialog, never "Are you sure?" for a change that is easy to undo.
-6. **Size:** `md` (the default) on settings pages and every touch screen; `sm` only in dense desktop settings tables used with a pointer. Both rows are at least 40 tall and the whole row is the target.
-7. **Disabled only when the setting cannot change here,** with the reason in the description or in text linked with `aria-describedby` ("Add a phone number to your account to get SMS reminders."). A disabled switch is skipped by Tab.
-8. **Never restyle, never rebuild.** No colour, size or radius classes; `className` and `style` are for layout of the row only. Never draw a switch from a `<button>` or a checkbox: the state must show by position, fill and the tick, not colour alone, and the component already does it in both themes.
-9. **Labels and descriptions** come from the translation files (Kinyarwanda, English, French). They wrap; never fix their width or truncate them. Wrap a label in another language in `<span lang="…">`.
-10. **Form data:** with `name`, an on switch sends `name=value` (value "on" unless set), an off or disabled one sends nothing. That is for forms that save each change on their own, not for forms with a Submit button (rule 1).
+4. **Switch first, label after it** (`labelPosition="end"`, the default), as a checkbox. Stack related switches with no rule and no gap between them: each row is at least 40 tall, so the labels sit 16 apart. `labelPosition="start"` (label first, switch at the end of a full-width row) only for a settings list whose switches should line up in one column.
+5. **A settings list is a `SwitchGroup`.** Its `legend` names what the switches share ("Reminders", "How we use your information") and its `hint` says how changes apply ("Changes are saved as you make them"). It stacks the switches, sets `size` and `labelPosition` for all of them (put them on the group, not on each switch) and never shows "(Optional)". On a settings page, put each group in a `FormSection`; sections, not rules between switches, divide the page. Consent the account cannot run without is on and `disabled`, with the reason in its description.
+6. **Save, show progress, and recover.** In `onCheckedChange`, move the switch at once (`checked` = the new value) and set `loading` while the change is saved. On failure set `checked` back and announce what happened in a `role="status"` region ("Could not turn on SMS reminders. Try again."). Never a dialog, never "Are you sure?" for a change that is easy to undo.
+7. **Size:** `md` (the default) on settings pages and every touch screen; `sm` only in dense desktop settings tables used with a pointer. Both rows are at least 40 tall and the whole row is the target.
+8. **Disabled only when the setting cannot change here,** with the reason in the description or in text linked with `aria-describedby` ("Add a phone number to your account to get SMS reminders."). A disabled switch is skipped by Tab.
+9. **Never restyle, never rebuild.** No colour, size or radius classes; `className` and `style` are for layout of the row only. Never draw a switch from a `<button>` or a checkbox: the state must show by position, fill and the tick, not colour alone, and the component already does it in both themes.
+10. **Labels and descriptions** come from the translation files (Kinyarwanda, English, French). They wrap; never fix their width or truncate them. Wrap a label in another language in `<span lang="…">`.
+11. **Form data:** with `name`, an on switch sends `name=value` (value "on" unless set), an off or disabled one sends nothing. That is for forms that save each change on their own, not for forms with a Submit button (rule 1).
 
 ## Good examples
 
@@ -162,6 +163,22 @@ export function EmployerAlerts() {
 }
 ```
 
+### Consent management as a settings list
+
+```tsx
+import { Switch, SwitchGroup } from "@/components/ui/switch";
+
+export function Consents() {
+  return (
+    <SwitchGroup legend="How we use your information" hint="You can change these at any time. Changes are saved as you make them.">
+      <Switch label="Run my RSSB account" description="Needed to pay contributions and benefits, so it cannot be turned off" checked disabled />
+      <Switch label="Share my medical history with health facilities" description="Doctors at a facility you visit can see past visits" defaultChecked />
+      <Switch label="Use my information for research" description="With your name and ID removed" />
+    </SwitchGroup>
+  );
+}
+```
+
 ### A label in another language
 
 ```tsx
@@ -239,7 +256,7 @@ export function SmsToggle({ on, onToggle }: { on: boolean; onToggle: () => void 
 }
 ```
 
-Fix: use `<Switch label="SMS reminders before each contribution is due" />`. It has `role="switch"` and `aria-checked`, a label, a thumb that moves, a tick when on, 3:1 edges in both themes and the focus ring; the drawing above has none of them, and its pale off track is barely visible.
+Fix: use `<Switch label="SMS reminders before each contribution is due" />`. It has `role="switch"` and `aria-checked`, a label, a thumb that moves, a tick when on, a 3:1 thumb and on track in both themes and the focus ring; the drawing above has none of them, and its pale off track is barely visible.
 
 ### Props from another library
 
@@ -252,3 +269,21 @@ export function RwfSetting({ on, setOn }: { on: boolean; setOn: (on: boolean) =>
 ```
 
 Fix: `<Switch label="Show amounts in RWF" checked={on} onCheckedChange={setOn} />`. The state is `checked`, the handler `onCheckedChange` receives the new boolean, and the sizes are `sm` and `md`.
+
+### Switch rows divided by hand
+
+```tsx bad unknown-class
+import { Switch } from "@/components/ui/switch";
+
+export function Reminders() {
+  return (
+    <fieldset className="grid gap-6 divide-y border-default">
+      <legend>Reminders</legend>
+      <Switch label="SMS reminders" />
+      <Switch label="Email reminders" />
+    </fieldset>
+  );
+}
+```
+
+Fix: `<SwitchGroup legend="Reminders">` around the switches. It draws the legend and hint in the RSSB form style and stacks the rows with no rule between them.

@@ -1,0 +1,122 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/announcement.spec.json. Only judgement lives here; props, values, defaults, tokens and sizes are read from registry/ui/announcement.tsx and tokens/tokens.json. Set status to \"approved\" when the component is reviewed.",
+  "name": "Announcement",
+  "title": "Announcement",
+  "status": "draft",
+  "summary": "The What's new window shown once after a release: a Modal (800 wide, a full-height sheet on phones) with the new screen shrunk into a browser frame on the brand gradient, a title and one or two sentences, and a footer that steps through up to four features. Each step plays a short silent clip or a live demo with progress segments, pause and play. Not for messages that need an answer (Modal), for news that can wait on the page (Alert) or for confirmations (Toast).",
+  "group": "overlay",
+  "page": "/components/announcement",
+  "keywords": [
+    "announcement",
+    "what's new",
+    "whats new",
+    "release notes",
+    "changelog",
+    "new features",
+    "feature tour",
+    "product tour",
+    "onboarding modal",
+    "welcome modal",
+    "spotlight",
+    "feature announcement",
+    "update modal",
+    "carousel modal",
+    "story",
+    "WhatsNew",
+    "FeatureTour",
+    "ReleaseNotesModal"
+  ],
+  "element": "div",
+  "importPath": "@/components/ui/announcement",
+  "dependencies": [
+    "RSSB Modal (docs/registry/ui/modal.tsx) and its @radix-ui/react-dialog: the scrim, focus trap, close button, radius, shadow and type",
+    "RSSB Button and Icon (button.tsx, icon.tsx, icon-data.ts in docs/registry/ui/): play, pause, Back, Next and the action",
+    "@/lib/cn (docs/lib/cn.ts)",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)",
+    "Exports: Announcement, useAnnouncementPlayback (for live demos in the media slot), and the types AnnouncementStep, AnnouncementVideo, AnnouncementImage, AnnouncementLabels, AnnouncementPlayback"
+  ],
+  "variants": {},
+  "sizes": {},
+  "states": {
+    "default": {
+      "trigger": "Open.",
+      "behaviour": "bg-raised panel (the Modal at xl, 800) on the bg-scrim layer: the stage on top (brand gradient, radius-lg, inset space-16) with the browser frame, the progress segments and the pause / play button; the title and text centred below; the footer with the step count, Back and Next. A full-height sheet below 640."
+    },
+    "playing": {
+      "trigger": "Opened with motion allowed, or the play button pressed.",
+      "behaviour": "The current progress segment fills with the video's time, or over the step's duration (6 s) for an image or a live demo; at the end the next step starts. The small outline pause button sits at the stage's bottom start corner."
+    },
+    "paused": {
+      "trigger": "The pause button pressed, the last step finished, or autoplay refused by the browser.",
+      "behaviour": "The fill and the video stop where they are; the button becomes play. Before anything has played, a large primary play button sits in the middle of the stage."
+    },
+    "reduced-motion": {
+      "trigger": "prefers-reduced-motion: reduce, or the reducedMotion prop.",
+      "behaviour": "Nothing plays on its own: the poster (or the live demo's still frame) shows with the large play button. When the person plays a step, it never moves on by itself."
+    },
+    "last-step": {
+      "trigger": "The final step shows.",
+      "behaviour": "The main button reads Got it and closes the window; onSeen(release) fires."
+    }
+  },
+  "slots": {
+    "steps": "One to four { id, title, description, media, duration?, action? }. media: a video ({ type: \"video\", src, poster }: silent, wordless, 6 to 12 s, 16:10, MP4 or WebM), an image ({ type: \"image\", src, alt }) or any React node (a live demo from RSSB components, decorative and inert; read the clock with useAnnouncementPlayback). action: an optional link to the feature ({ label, href } or { label, onClick }), an outline Button in the footer before Back.",
+    "trigger": "An RSSB Button that opens it again (a What's new entry); usually the window is controlled and opened on sign-in."
+  },
+  "inheritedProps": {
+    "className": {
+      "description": "Layout only. Never colour, width, padding or radius: the component sets them."
+    },
+    "lang": {
+      "description": "The language of the steps when it differs from the page (with translated labels)."
+    }
+  },
+  "accessibility": [
+    "role=\"dialog\" with aria-modal=\"true\" (the RSSB Modal), named by the current step's title (h2) and described by its text. All words are in the window, never in the video, so every language reads and translates them.",
+    "Focus opens on Next (Got it on the last step), and returns to the element that opened the window. Tab and Shift+Tab cycle inside; the page behind is inert. Escape and the close button dismiss it at any step.",
+    "Left and Right arrows move to the previous and next step when focus is not in a text field (reversed in right-to-left text). Back is not shown on the first step; when it goes away, focus moves to Next.",
+    "Each step change is announced politely: \"Step 2 of 3: Download statements as PDF\" (aria-live=\"polite\", translated with labels.stepAnnouncement). The footer prints \"2 of 3\".",
+    "Motion longer than 5 seconds can be paused (WCAG 2.2.2): an icon-only Button named Pause or Play (labels.pause, labels.play). Under prefers-reduced-motion nothing starts or advances on its own.",
+    "The media is decorative: a video is muted, aria-hidden and out of the tab order; a live demo is aria-hidden and inert. An image has alt text that says what the screen shows.",
+    "Below 640 the window is a full-height sheet; the footer stacks: step count, Back and Next sharing the width, then the action."
+  ],
+  "related": [
+    {
+      "id": "modal",
+      "relation": "The Announcement is a Modal at xl. A decision or a short task is a plain Modal; never open an Announcement on top of another modal."
+    },
+    {
+      "id": "user-chip",
+      "relation": "A What's new item in the account menu reopens the latest announcement."
+    },
+    {
+      "id": "alert",
+      "relation": "News that can wait on the page (a new service, planned downtime) is a banner Alert, not a window."
+    },
+    {
+      "id": "button",
+      "relation": "Next, Back, the action, and the icon-only pause / play button."
+    }
+  ],
+  "propAliases": {
+    "items": "steps",
+    "slides": "steps",
+    "features": "steps",
+    "pages": "steps",
+    "version": "release",
+    "releaseId": "release",
+    "onDismiss": "onSeen",
+    "onComplete": "onSeen",
+    "onFinish": "onSeen",
+    "onClose": "onOpenChange",
+    "isOpen": "open",
+    "show": "open",
+    "visible": "open",
+    "translations": "labels",
+    "text": "labels",
+    "strings": "labels",
+    "disableAutoplay": "reducedMotion",
+    "autoplay": "reducedMotion"
+  },
+  "valueAliases": {}
+}

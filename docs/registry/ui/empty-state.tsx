@@ -2,14 +2,18 @@
  * RSSB Empty state: fills a region that has nothing to show yet, found no results, or could not
  * load, and says what to do next.
  *
- *   media       an RSSB Icon at 24 in a round holder (default), or an illustration in the media slot
+ *   media       an RSSB illustration in the media slot (preferred), or an RSSB Icon at 24 in a round holder when the set has no drawing
  *   title       a heading in the page outline (h2 by default): what is, or is not, here
  *   description one or two sentences: why, and what happens next
  *   actions     at most one primary and one secondary Button; a help route is a link
  *
  * Variants set the default icon and its colours: empty (folder-open), no-results (search-normal),
  * error (status-error). Sizes: md on a page; sm in a table body and inside a card, side panel or
- * menu. align start puts it on the start edge of a card or side panel.
+ * menu. Always centred.
+ *
+ * The root is group/empty-state: an RSSB illustration in media (registry/illustrations) comes alive
+ * while the main action, the last child of actions, is hovered or keyboard-focused. The empty state
+ * itself sets no state and needs no script.
  *
  * Not a landmark and not a live region: when it replaces results after a search or filter, the
  * parent's role="status" region announces it.
@@ -24,7 +28,6 @@ import { Icon, type IconName } from "./icon";
 
 export type EmptyStateVariant = "empty" | "no-results" | "error";
 export type EmptyStateSize = "sm" | "md";
-export type EmptyStateAlign = "center" | "start";
 
 /**
  * Colour tokens per variant, read by npm run check:contrast and npm run specs: bg is the round
@@ -68,8 +71,8 @@ const defaultIcon: Record<EmptyStateVariant, IconName> = {
 const linearOnly: ReadonlySet<IconName> = new Set<IconName>(["search-normal"]);
 
 /* Spacing, holder and type per size. md: padding 64 (32 below the sm breakpoint), 64 holder,
-   feature-bold title over content-regular. sm: 32 above and below and none at the sides, so a
-   start-aligned state lines up with its card's title; 48 holder, content-bold over caption-regular. */
+   feature-bold title over content-regular. sm: 32 above and below and none at the sides; 48 holder,
+   content-bold over caption-regular. Every size is centred. */
 const sizes: Record<EmptyStateSize, { root: string; media: string; text: string; title: string; description: string }> = {
   sm: {
     root: "gap-24 py-32",
@@ -87,23 +90,19 @@ const sizes: Record<EmptyStateSize, { root: string; media: string; text: string;
   },
 };
 
-const aligns: Record<EmptyStateAlign, { root: string; actions: string }> = {
-  center: { root: "items-center text-center", actions: "sm:justify-center" },
-  start: { root: "items-start text-start", actions: "sm:justify-start" },
-};
+const centred = { root: "items-center text-center", actions: "sm:justify-center" };
 
-const base = "flex w-full flex-col font-sans";
+/* group/empty-state lets an illustration in media react to the main action (see the header). */
+const base = "group/empty-state flex w-full flex-col font-sans";
 
 export type EmptyStateProps = Omit<React.HTMLAttributes<HTMLDivElement>, "title" | "children"> & {
   /** What the region shows: "empty" (nothing created yet, the default), "no-results" (a search or filter matched nothing) or "error" (it could not load). Sets the default icon and its colours. */
   variant?: EmptyStateVariant;
   /** "md" (default) on a page or in a table body; "sm" inside a card, side panel or menu. */
   size?: EmptyStateSize;
-  /** "center" (default) on a page and in a table; "start" inside a card or side panel, in line with its title. */
-  align?: EmptyStateAlign;
   /** The icon in the holder, in place of the variant's default; pick one that names the content (receipt-text for claims). Drawn at 24: bulk for empty and no-results (search-normal stays linear), linear for error. */
   icon?: IconName;
-  /** An RSSB illustration in place of the icon holder, size md only, on a page-level first use. Hidden below the sm breakpoint, where the icon shows. Decorative: hidden from screen readers. */
+  /** An RSSB illustration in place of the icon holder (NoClaimsIllustration ...), at every size and screen width; the preferred picture. It sizes itself and comes alive while the main action is hovered or focused. Decorative: hidden from screen readers. Without media the icon holder shows. */
   media?: React.ReactNode;
   /** What is, or is not, here, in the person's words: "No claims yet". Required. */
   title: React.ReactNode;
@@ -116,22 +115,19 @@ export type EmptyStateProps = Omit<React.HTMLAttributes<HTMLDivElement>, "title"
 };
 
 export const EmptyState = React.forwardRef<HTMLDivElement, EmptyStateProps>(function EmptyState(
-  { variant = "empty", size = "md", align = "center", icon, media, title, titleAs = "h2", description, actions, className, ...props },
+  { variant = "empty", size = "md", icon, media, title, titleAs = "h2", description, actions, className, ...props },
   ref,
 ) {
   const s = sizes[size];
-  const a = aligns[align];
+  const a = centred;
   const Heading = titleAs;
-  const showMedia = media != null && size === "md";
-  if (process.env.NODE_ENV !== "production" && media != null && size !== "md") {
-    console.warn("EmptyState: media shows at size md only; at sm the icon holder is drawn instead.");
-  }
+  const showMedia = media != null;
   const name = icon ?? defaultIcon[variant];
   const holder = (
     <div
       aria-hidden="true"
       data-slot="icon"
-      className={cn("flex shrink-0 items-center justify-center rounded-full", s.media, holderClasses[variant], showMedia && "sm:hidden")}
+      className={cn("flex shrink-0 items-center justify-center rounded-full", s.media, holderClasses[variant])}
     >
       <Icon name={name} size={24} variant={variant === "error" || linearOnly.has(name) ? "linear" : "bulk"} />
     </div>
@@ -143,17 +139,16 @@ export const EmptyState = React.forwardRef<HTMLDivElement, EmptyStateProps>(func
       data-rssb="empty-state"
       data-variant={variant}
       data-size={size}
-      data-align={align}
       className={cn(base, a.root, s.root, className)}
       {...props}
     >
       <div className={cn("flex flex-col gap-16", a.root)}>
         {showMedia && (
-          <div aria-hidden="true" data-slot="media" className={cn("hidden shrink-0 items-center justify-center sm:flex", s.media)}>
+          <div aria-hidden="true" data-slot="media" className="flex shrink-0 items-center justify-center">
             {media}
           </div>
         )}
-        {holder}
+        {!showMedia && holder}
         <div className={cn("flex max-w-measure-narrow flex-col", s.text)}>
           <Heading className={cn("text-primary", s.title)}>{title}</Heading>
           {description != null && <p className={cn("text-secondary", s.description)}>{description}</p>}

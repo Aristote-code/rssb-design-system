@@ -1,0 +1,68 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/command-menu.spec.json. Only judgement lives here; props, values, defaults, tokens and sizes are read from registry/ui/command-menu.tsx and tokens/tokens.json. The spec's top-level props describe CommandMenu; CommandMenuGroup, CommandMenuItem and CommandMenuEmpty are generated into the spec's \"parts\".",
+  "name": "CommandMenu",
+  "title": "Command menu",
+  "status": "approved",
+  "summary": "The product's search and quick actions in a dialog, opened from the Top bar search or with ⌘K / Ctrl K: a search box, results in named groups (Pages, Members, Claims, Actions), recent searches while the box is empty, the arrow keys and Enter. Built on the RSSB Modal with the WAI-ARIA APG combobox pattern. Not for filtering a table (SearchField) or choosing a value in a form (Select).",
+  "group": "overlay",
+  "page": "/components/command-menu",
+  "keywords": ["command menu", "command palette", "cmdk", "⌘K", "ctrl k", "quick search", "spotlight", "jump to", "search dialog", "global search", "omnibox", "CommandDialog", "Command"],
+  "element": "div",
+  "importPath": "@/components/ui/command-menu",
+  "dependencies": [
+    "RSSB Modal (docs/registry/ui/modal.tsx) and its @radix-ui/react-dialog",
+    "RSSB Button, Icon (icon.tsx and icon-data.ts), Spinner, EmptyState and Kbd (docs/registry/ui/), beside command-menu.tsx",
+    "@/lib/cn (docs/lib/cn.ts)",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)",
+    "Exports: CommandMenu, CommandMenuGroup, CommandMenuItem, CommandMenuEmpty, defaultCommandMenuText"
+  ],
+  "variants": {},
+  "sizes": {},
+  "states": {
+    "default": {
+      "trigger": "Open, the box empty.",
+      "behaviour": "A ModalContent lg (640) on the bg-scrim layer: the search row (search icon, the box, Close), then recent searches and the most used pages and actions, then the key bar (from breakpoint-sm). Focus is in the box; the first result is highlighted."
+    },
+    "results": {
+      "trigger": "The person types.",
+      "behaviour": "The product passes the matching results as groups; groups without results are left out. The first result is highlighted again, and the number of results is announced."
+    },
+    "highlighted": {
+      "trigger": "Down or Up, or the pointer over a result.",
+      "behaviour": "bg-primary-subtle with the label, icon and description in text-link; from the keyboard also the focus ring inside its edge. It scrolls into view. Enter or a press runs onSelect and closes the menu."
+    },
+    "loading": {
+      "trigger": "loading is true while results come from the server.",
+      "behaviour": "A Spinner 16 in the search row and \"Searching\" announced; the last results stay until the new ones arrive."
+    },
+    "empty": {
+      "trigger": "Nothing matches.",
+      "behaviour": "CommandMenuEmpty: an EmptyState sm (no-results) that quotes the query and says what to try."
+    },
+    "disabled": {
+      "trigger": "disabled on a CommandMenuItem.",
+      "behaviour": "text-neutral-disabled, no highlight, skipped by the arrow keys; its description says why."
+    }
+  },
+  "slots": {
+    "children": "CommandMenuGroup elements, each with CommandMenuItem elements, or CommandMenuEmpty when nothing matches."
+  },
+  "inheritedProps": {},
+  "accessibility": [
+    "The dialog is the Modal's: role=\"dialog\", aria-modal, named by the label (a visually hidden ModalTitle); focus is trapped, the page behind is hidden from screen readers and focus returns to the search button on close.",
+    "The search box is role=\"combobox\" with aria-expanded=\"true\", aria-controls the listbox and aria-activedescendant the highlighted result: focus stays in the box while Down and Up move the highlight (WAI-ARIA APG combobox with listbox popup).",
+    "Results are role=\"option\" in role=\"group\" sets named by their heading, inside a role=\"listbox\" named by the label; the highlighted one has aria-selected=\"true\". A disabled result has aria-disabled and is skipped.",
+    "A polite status announces the number of results after each change, and \"Searching\" while loading.",
+    "Shortcut chips are hidden from screen readers; the result carries aria-keyshortcuts instead. The key bar is decorative (aria-hidden) and hidden on touch screens below breakpoint-sm.",
+    "Every result is at least 40 tall (48 under a coarse pointer); labels wrap, never cut."
+  ],
+  "related": [
+    { "id": "top-bar", "relation": "TopBarSearchTrigger opens the command menu, on click and with ⌘K / Ctrl K anywhere on the page." },
+    { "id": "modal", "relation": "The dialog it is built on (ModalContent lg): scrim, focus trap, Escape and the return of focus." },
+    { "id": "search-field", "relation": "Search inside a page (a table toolbar, a list) stays a SearchField; the command menu searches the whole product." },
+    { "id": "dropdown-menu", "relation": "Shares the item anatomy and the highlight (bg-primary-subtle, text-link, the focus ring inside from the keyboard)." },
+    { "id": "empty-state", "relation": "CommandMenuEmpty is an EmptyState sm (no-results)." }
+  ],
+  "propAliases": { "isOpen": "open", "visible": "open", "value": "query", "search": "query", "onValueChange": "onQueryChange", "onSearchChange": "onQueryChange", "placeholder": "label", "isLoading": "loading" },
+  "valueAliases": {}
+}

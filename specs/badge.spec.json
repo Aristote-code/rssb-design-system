@@ -74,6 +74,14 @@
       "description": "Draws the variant's own icon before the label: status-success, status-warning, status-error, or clock for primary (leave it off for \"New\" and counts). neutral has no icon."
     },
     {
+      "name": "showDot",
+      "type": "boolean",
+      "default": false,
+      "required": false,
+      "source": "own",
+      "description": "Draws a 6 dot before the label, in the label colour (text-muted for neutral): the status badge of a list, table or record header. Not with showIcon."
+    },
+    {
       "name": "children",
       "type": "ReactNode",
       "default": null,
@@ -419,6 +427,10 @@
     {
       "name": "showIcon",
       "description": "Optional, with showIcon: the variant's own icon at 16, before the label and 4 from it (status-success, status-warning, status-error, or clock for primary; neutral has none). Decorative (aria-hidden) and drawn in the label colour. It repeats the word, never replaces it."
+    },
+    {
+      "name": "showDot",
+      "description": "Optional, with showDot: a 6 dot (half of space-12) centred in an 8 box before the label, so the word sits 5 after it; in the label colour, text-muted for neutral. Decorative (aria-hidden). The status badge of a list, a table or a record header. Not with showIcon."
     }
   ],
   "sharedTokens": [
@@ -447,7 +459,9 @@
     "Never put a Button, a link or a click handler on a badge. A removable or selectable chip is a different component (a future Tag).",
     "Labels come from the translation files (Kinyarwanda, English, French) and can be twice as long in French: the badge hugs its label and the row around it wraps. Set lang on a label in another language."
   ],
-  "devWarnings": [],
+  "devWarnings": [
+    "Badge: give showIcon or showDot, not both; the dot is left out."
+  ],
   "related": [
     {
       "id": "button",

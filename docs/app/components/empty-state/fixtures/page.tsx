@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import { Button } from "@/registry/ui/button";
-import { EmptyState, type EmptyStateAlign, type EmptyStateSize, type EmptyStateVariant } from "@/registry/ui/empty-state";
+import { EmptyState, type EmptyStateSize, type EmptyStateVariant } from "@/registry/ui/empty-state";
 
-/** Test fixture (not in the nav, not indexed): every variant x size x align, the slots and long text, one per [data-case] cell. */
+/** Test fixture (not in the nav, not indexed): every variant x size, the slots and long text, one per [data-case] cell. */
 export const metadata: Metadata = { title: "Empty state fixtures", robots: { index: false } };
 
 const VARIANTS: EmptyStateVariant[] = ["empty", "no-results", "error"];
 const SIZES: EmptyStateSize[] = ["md", "sm"];
-const ALIGNS: EmptyStateAlign[] = ["center", "start"];
+const ALIGNS = ["center"] as const;
 
 const WORDS: Record<EmptyStateVariant, { title: string; description: string; primary: string; secondary: string }> = {
   empty: { title: "No claims yet", description: "When you claim a medical or pension benefit, it appears here.", primary: "Start a claim", secondary: "Read about benefits" },
@@ -36,7 +36,6 @@ export default function EmptyStateFixtures() {
                   id={id}
                   variant={variant}
                   size={size}
-                  align={align}
                   title={w.title}
                   description={w.description}
                   actions={

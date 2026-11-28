@@ -30,15 +30,16 @@ const tokenBg = (page, token) =>
   }, token);
 
 const SIZES = { "2xs": 16, xs: 24, sm: 32, md: 40, lg: 48, xl: 64 };
-const LETTERS = { "2xs": 0, xs: 1, sm: 2, md: 2, lg: 2, xl: 2 };
-const STYLE = { xs: [14, 20, "700"], sm: [14, 20, "700"], md: [16, 24, "700"], lg: [16, 24, "700"], xl: [24, 32, "700"] };
+const LETTERS = { "2xs": 0, xs: 1, sm: 1, md: 1, lg: 1, xl: 1 };
+// One letter, half the box, in the monogram family (Cloister Black, else UnifrakturMaguntia), weight 400.
+const STYLE = { xs: [12, "400"], sm: [16, "400"], md: [20, "400"], lg: [24, "400"], xl: [32, "400"] };
 const ICON = { "2xs": 16, xs: 16, sm: 16, md: 20, lg: 24, xl: 24 };
 
 for (const scheme of ["light", "dark"]) {
   section(`FIXTURES (${scheme})`);
   const { ctx, page } = await open(browser, FIXTURES, { colorScheme: scheme });
   const fill = await tokenBg(page, "bg-avatar");
-  const fg = await tokenColour(page, "text-secondary");
+  const fg = await tokenColour(page, "text-avatar");
   const cells = await page.evaluate(() =>
     [...document.querySelectorAll("[data-case]")].filter((c) => c.querySelector('[data-rssb="avatar"]') && /^(person|organisation)-/.test(c.dataset.case)).map((c) => {
       const a = c.querySelector('[data-rssb="avatar"]');
@@ -55,8 +56,8 @@ for (const scheme of ["light", "dark"]) {
         bg: s.backgroundColor,
         color: s.color,
         text: ini?.textContent ?? "",
-        style: is ? [parseFloat(is.fontSize), parseFloat(is.lineHeight), is.fontWeight] : null,
-        icon: icon ? { name: icon.dataset.icon, w: icon.getBoundingClientRect().width } : null,
+        style: is ? [parseFloat(is.fontSize), is.fontWeight] : null,
+        icon: icon ? { name: icon.dataset.icon, w: icon.getBoundingClientRect().width, variant: icon.getAttribute("data-variant"), faded: icon.querySelectorAll("[opacity]").length } : null,
         parts: [...a.children].map((ch) => ch.dataset.part).join(),
       };
     }),
@@ -84,18 +85,19 @@ for (const scheme of ["light", "dark"]) {
       icons.every((c) => c.icon.name === (c.id.startsWith("organisation") ? "building" : "user")),
       `${size}: icon user for a person, building for an organisation (${icons.map((c) => c.icon.name).join(", ")})`,
     );
+    check(icons.every((c) => c.icon.variant === "bold" && c.icon.faded === 0), `${size}: the fallback icon is bold (solid, one tone, no faded part) (${icons.map((c) => `${c.icon.variant}/${c.icon.faded}`).join(", ")})`);
   }
-  check(cells.every((c) => c.bg === fill && c.color === fg), `one neutral fill: bg-avatar ${fill}, initials and icon text-secondary ${fg}`);
+  check(cells.every((c) => c.bg === fill && c.color === fg), `one lavender fill: bg-avatar ${fill}, letter and filled icon text-avatar ${fg}`);
   check(cells.every((c) => c.parts === "initials" || c.parts === "icon"), `no status dot or badge inside any avatar: one part, the initials or the icon (${[...new Set(cells.map((c) => c.parts))].join(" | ")})`);
 
   if (scheme === "light") {
     section("INITIALS RULE");
     const t = await page.evaluate(() => Object.fromEntries([...document.querySelectorAll("[data-case]")].map((c) => [c.dataset.case, c.querySelector('[data-part="initials"]')?.textContent ?? null])));
     check(t["one-word"] === "M", `one word gives one letter: Mukamana -> ${t["one-word"]}`);
-    check(t["three-words"] === "NK", `first two words, as stored: Niyonshuti Kagaba Etienne -> ${t["three-words"]}`);
-    check(t.accented === "ÉN", `upper-cased for lang, accent kept: élise Ndayisaba -> ${t.accented}`);
-    check(t.bracket === "RK", `skips a leading bracket: (RSSB) Kigali branch -> ${t.bracket}`);
-    check(t.spaces === "UM", `extra spaces ignored -> ${t.spaces}`);
+    check(t["three-words"] === "N", `the first letter of the name: Niyonshuti Kagaba Etienne -> ${t["three-words"]}`);
+    check(t.accented === "É", `upper-cased for lang, accent kept: élise Ndayisaba -> ${t.accented}`);
+    check(t.bracket === "R", `skips a leading bracket: (RSSB) Kigali branch -> ${t.bracket}`);
+    check(t.spaces === "U", `extra spaces ignored -> ${t.spaces}`);
     check(t.blank === null, "a blank name shows the icon");
 
     section("ACCESSIBILITY");
@@ -129,7 +131,7 @@ for (const scheme of ["light", "dark"]) {
       };
     });
     check(img.loads && img.loads[0] === "" && img.loads[1] === 40, `a loaded image fills the avatar, alt="" (the avatar carries the name) (${JSON.stringify(img.loads)})`);
-    check(img.fails[0] === null && img.fails[1] === "UM", `a failed image falls back to the initials (${img.fails[1]})`);
+    check(img.fails[0] === null && img.fails[1] === "U", `a failed image falls back to the letter (${img.fails[1]})`);
     check(img.failsNoName[0] === null && img.failsNoName[1] === "building", `a failed image with no name falls back to the icon (${img.failsNoName[1]})`);
   }
   await ctx.close();

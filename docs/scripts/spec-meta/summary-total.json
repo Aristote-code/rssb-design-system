@@ -1,0 +1,113 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/summary-total.spec.json. Only judgement lives here; props, values, defaults, tokens and sizes are read from registry/ui/summary-total.tsx and tokens/tokens.json. Set status to \"approved\" when the component is reviewed.",
+  "name": "SummaryTotal",
+  "title": "Summary total",
+  "status": "approved",
+  "summary": "The amount a computation ends in, with the lines that make it up, such as a benefit computation ending in \"Total payable RWF 412,300\".",
+  "group": "display",
+  "page": "/components/summary-total",
+  "keywords": [
+    "summary",
+    "total",
+    "order summary",
+    "breakdown",
+    "benefit computation",
+    "invoice total",
+    "amount due",
+    "net amount",
+    "calculation"
+  ],
+  "element": "section",
+  "importPath": "@/components/ui/summary-total",
+  "dependencies": [
+    "@/lib/cn (docs/lib/cn.ts)",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)"
+  ],
+  "variants": {
+    "outline": {
+      "intent": "A Card surface: bg-surface with a border-default edge. The default.",
+      "use": "An invoice total, a claim settlement, the payment summary before confirming.",
+      "avoid": "Inside another card (put the lines straight in the card, or use the highlight variant once)."
+    },
+    "highlight": {
+      "intent": "Filled bg-primary-subtle with a border-selected edge; every line text-primary on the tint.",
+      "use": "The one figure a screen is about: the result of a benefit computation, the pension estimate.",
+      "avoid": "More than one per screen, or a figure that is not the outcome."
+    }
+  },
+  "sizes": {},
+  "states": {
+    "default": {
+      "trigger": "Always.",
+      "behaviour": "Read-only: the lines, a rule, the total and the description. No interactive state."
+    }
+  },
+  "slots": {
+    "title": "A heading over the lines: \"Benefit computation\", \"Invoice for November 2026\". content-bold text-primary; it names the section.",
+    "titleAs": "The heading level by the page outline: h2, h3 (default) or h4.",
+    "items": "The breakdown, in the order it is worked out (what is added, then what is taken away): { label, value, deduction? }. Label caption-regular at the start, amount caption-medium text-primary at the end, tabular figures. A deduction prints \"− \" before the amount and reads \"minus\".",
+    "label": "The total's label: \"Total payable\", \"Amount due\", \"Net benefit\". content-bold.",
+    "value": "The total, formatted: \"RWF 412,300\". feature-bold (24/32), end-aligned, tabular figures.",
+    "description": "One line under the total: when and where it is paid, or how it was rounded. caption-regular.",
+    "text": "The words, from the translation files: minus (\"minus\")."
+  },
+  "inheritedProps": {
+    "id": {
+      "description": "Id of the section; the title's id is derived from it."
+    },
+    "className": {
+      "description": "Layout only (margin, width). Never colour, padding, radius or border."
+    },
+    "ref": {
+      "type": "Ref<HTMLElement>",
+      "description": "Forwarded to the <section>."
+    }
+  },
+  "accessibility": [
+    "A <section> named by its title; the lines and the total are one <dl>, so each amount is read with its label and the total last.",
+    "A deduction reads \"minus RWF 27,700\": the minus sign is hidden and the word is said, never colour alone.",
+    "Amounts use tabular figures and are end-aligned, so the columns line up; they never wrap mid-number.",
+    "text-secondary labels on bg-surface and every text-primary line on bg-primary-subtle meet 4.5:1 in both themes."
+  ],
+  "related": [
+    {
+      "id": "description-list",
+      "relation": "Facts that are not added up (dates, IDs, names): DescriptionList."
+    },
+    {
+      "id": "stat-card",
+      "relation": "A dashboard figure with no breakdown, or the count at the top of a work page (banner): Stat card."
+    },
+    {
+      "id": "table",
+      "relation": "Many lines people sort or compare, such as a payment history: Table with a footer total."
+    },
+    {
+      "id": "card",
+      "relation": "The outline variant is the Card surface; never put it inside another Card."
+    }
+  ],
+  "propAliases": {
+    "lines": "items",
+    "rows": "items",
+    "breakdown": "items",
+    "total": "value",
+    "amount": "value",
+    "totalLabel": "label",
+    "heading": "title",
+    "caption": "description",
+    "footnote": "description",
+    "negative": "items[].deduction",
+    "tone": "variant"
+  },
+  "valueAliases": {
+    "variant": {
+      "default": "outline",
+      "card": "outline",
+      "primary": "highlight",
+      "emphasis": "highlight",
+      "brand": "highlight",
+      "accent": "highlight"
+    }
+  }
+}

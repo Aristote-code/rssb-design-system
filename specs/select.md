@@ -1,6 +1,6 @@
 # Select: rules for agents
 
-A labelled field that picks one value from a known list of 8 or more: district, month, year, bank, document type, relationship of a dependant. It is the browser's own select element drawn in the RSSB field box, so a phone opens its own picker and a computer the browser's list. Facts (props, values, states) are in [select.spec.json](select.spec.json), generated from the code; this file says how to choose and use it. Copy `docs/registry/ui/select.tsx` and `docs/registry/ui/field.tsx` to `components/ui/` unchanged (with the Icon files and `lib/cn.ts`), then:
+A labelled field that picks one value from a known list of 8 or more: district, month, year, bank, document type, relationship of a dependant. It is the RSSB field box with a 16 chevron, and a press opens an RSSB list (the Dropdown menu's panel, rows and tick) drawn from tokens, the same in every browser and in both themes; never the browser's or the phone's own grey list. It is the WAI-ARIA select-only combobox (Radix Select), and inside a form a hidden native select carries the value. Facts (props, values, states) are in [select.spec.json](select.spec.json), generated from the code; this file says how to choose and use it. Copy `docs/registry/ui/select.tsx` and `docs/registry/ui/field.tsx` to `components/ui/` unchanged (with the Icon files and `lib/cn.ts`), install `@radix-ui/react-select` (2.4.1), then:
 
 ```tsx
 import { Select, SelectItem } from "@/components/ui/select";
@@ -22,18 +22,18 @@ export function HomeDistrict() {
 
 ## Rules
 
-1. **Choose the right control.** One choice from 8 or more known options people can scan (30 districts, 12 months, banks, document types): Select. 2 options, or 3 to 7 options people compare: a RadioGroup, so every choice shows at once. Several choices: a checkbox group. Hundreds of options, or options people search for (416 administrative sectors, health facilities, member names): a Combobox, which the system does not have yet; report the gap and meanwhile ask a first question that narrows the list (province, then district).
+1. **Choose the right control.** One choice from 8 or more known options people can scan (30 districts, 12 months, banks, document types): Select. 2 options, or 3 to 7 options people compare: a RadioGroup, so every choice shows at once. Several choices: a checkbox group. Hundreds of options, or options people search for (416 administrative sectors, health facilities, member names): a [Combobox](combobox.md), or a first question that narrows the list (province, then district).
 2. **Every Select has a visible `label`** above the box: the thing chosen, as a noun phrase in sentence case ("District"), never an instruction ("Select district") and never a placeholder in its place.
-3. **Every question has a `placeholder`:** "Select a" and the noun ("Select a district"), from the translation files. It is a first, disabled option with an empty value: never a valid answer, it fails `required`, and it is never sent. Never pre-select an answer to a question. Only a setting or a filter starts on a sensible value without a placeholder (`defaultValue`).
-4. **Options are `SelectItem`, text only.** `value` is never an empty string (that is the placeholder). Short text in sentence case; put the words that tell options apart first, because the box shows the start of a long one. No icons, descriptions or separators in the list. Group a long list under headings with `SelectGroup` (one level).
+3. **Every question has a `placeholder`:** "Select a" and the noun ("Select a district"), from the translation files. It shows in `text-muted` while the value is empty: never a valid answer, it fails `required`, and nothing is sent. Never pre-select an answer to a question. Only a setting or a filter starts on a sensible value without a placeholder (`defaultValue`).
+4. **Options are `SelectItem`, short text.** `value` is never an empty string (that is the placeholder). Sentence case; put the words that tell options apart first, because the box shows the start of a long one (the list wraps it in full). No descriptions. A `leadingIcon` (16) only when every option has one. Group a long list under headings with `SelectGroup` (one level), with a `SelectSeparator` between groups.
 5. **Order options the way people expect:** closest relationship first (Spouse, Child, Parent), months in calendar order, recent years first, long neutral lists such as districts alphabetically.
 6. **Order is label, box, then the hint or the error.** The `hint` sits under the box and says what the choice means or where to find it, in one short sentence. The `error` takes its place while there is one, in `text-error` with the status-error icon. The component links the message that shows with `aria-describedby`.
 7. **Mark only optional selects.** Without `required` the label ends with "(Optional)", lighter than the label. `required` shows no mark and sets `required` and `aria-required`. Selects inside a Fieldset show no mark. `hideNecessity` only for a filter in a toolbar or table header.
 8. **Errors say what to choose:** "Select the district you live in", never "Invalid selection", "This field is required", "Please" or "Sorry".
-9. **Validate on submit** with noValidate on the form; focus the error summary (more than three fields) or the first field in error. A choice has no format: never flag a select on blur. Once a select shows an error, clear it in `onChange` as soon as an option is chosen. Never disable the submit button to signal a missing choice.
+9. **Validate on submit** with noValidate on the form; focus the error summary (more than three fields) or the first field in error. A choice has no format: never flag a select on blur. Once a select shows an error, clear it in `onValueChange` as soon as an option is chosen. Never disable the submit button to signal a missing choice.
 10. **Dependent selects** (district after province) sit in one Fieldset. When the parent changes, set the child back to `value=""` (its placeholder) and replace its options; keep it `disabled` until the parent is chosen, with a hint that says so.
-11. **There is no read-only Select:** a native select cannot be read-only, and Select has no `readOnly`. For a value that cannot be changed here, show it as text, or use a read-only Input with the chosen option's label (and send the option's value in a hidden input if the form needs it). To let people check their answers, show a summary of labels and values. `disabled` is only for a choice that does not apply yet, with the reason in the hint: not focusable and not sent.
-12. **Never build a custom list** for a form value, and never use DropdownMenu to pick one: the native list works with every phone, screen reader, keyboard and switch. DropdownMenu is for actions.
+11. **There is no read-only Select:** Select has no `readOnly`. For a value that cannot be changed here, show it as text, or use a read-only Input with the chosen option's label (and send the option's value in a hidden input if the form needs it). To let people check their answers, show a summary of labels and values. `disabled` is only for a choice that does not apply yet, with the reason in the hint: not focusable and not sent.
+12. **Never build another list** for a form value, and never use DropdownMenu to pick one: Select's list already has the listbox roles, keyboard, type-ahead and form value. DropdownMenu is for actions; the two share one panel, so they look like one family.
 13. **Size by context, and match the row.** `md` (40, default) for forms, pages and dialogs; `lg` (48) for mobile forms; `sm` (36) only in dense desktop toolbars and tables used with a pointer. A Select and the Button beside it share one `size`.
 14. **Never restyle.** `className` is layout only, on the whole field: margin, grid placement, flex, width. Never colour, height, padding, radius or font.
 15. **Words come from the translation files:** label, hint, error, placeholder and options are your strings; "(Optional)" and "Error:" come from one FieldTextProvider per language. Set `lang` on the content; never fix the width of text.
@@ -67,8 +67,8 @@ export function ProvinceAndDistrict() {
           name="province"
           autoComplete="address-level1"
           value={province}
-          onChange={(event) => {
-            setProvince(event.target.value);
+          onValueChange={(next) => {
+            setProvince(next);
             setDistrict("");
           }}
         >
@@ -82,7 +82,7 @@ export function ProvinceAndDistrict() {
           name="district"
           autoComplete="address-level2"
           value={district}
-          onChange={(event) => setDistrict(event.target.value)}
+          onValueChange={setDistrict}
         >
           {(DISTRICTS[province] ?? []).map((d) => (
             <SelectItem key={d} value={d}>
@@ -171,7 +171,7 @@ import { Select, SelectItem } from "@/components/ui/select";
 export function DependantRelationship({ onAdd }: { onAdd: (relationship: string) => void }) {
   const [value, setValue] = React.useState("");
   const [error, setError] = React.useState<string | undefined>();
-  const ref = React.useRef<HTMLSelectElement>(null);
+  const ref = React.useRef<HTMLButtonElement>(null);
 
   function submit(event: React.FormEvent) {
     event.preventDefault();
@@ -191,8 +191,8 @@ export function DependantRelationship({ onAdd }: { onAdd: (relationship: string)
         placeholder="Select a relationship"
         name="relationship"
         value={value}
-        onChange={(event) => {
-          setValue(event.target.value);
+        onValueChange={(next) => {
+          setValue(next);
           if (error) setError(undefined);
         }}
         error={error}
@@ -357,7 +357,7 @@ export function Bank() {
 }
 ```
 
-Fix: one SelectItem per option, `hint`, `size` from [select.spec.json](select.spec.json). A list people search is a Combobox: report the gap.
+Fix: one SelectItem per option, `hint`, `size` from [select.spec.json](select.spec.json). A list people search is a [Combobox](combobox.md).
 
 ```tsx
 import { Select, SelectItem } from "@/components/ui/select";
@@ -397,7 +397,7 @@ export function SectorReadOnly({ sector }: { sector: string }) {
 }
 ```
 
-Fix: a native select cannot be read-only. Show the value as text, or use a read-only Input with the chosen option's label (example above, "A sector people can read but not change").
+Fix: Select has no read-only state. Show the value as text, or use a read-only Input with the chosen option's label (example above, "A sector people can read but not change").
 
 ### Two options in a select, with an instruction as the label
 

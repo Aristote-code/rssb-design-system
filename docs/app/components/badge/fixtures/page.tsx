@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Badge, type BadgeSize, type BadgeVariant } from "@/registry/ui/badge";
+import { Badge, badgeStatusVariants, type BadgeSize, type BadgeStatus, type BadgeVariant } from "@/registry/ui/badge";
 
 /**
  * Test fixture (not in the nav, not indexed): every Badge variant x size, with and without its icon,
@@ -42,8 +42,29 @@ export default function BadgeFixtures() {
               </div>
             ))}
           </div>
+          <div className="flex flex-wrap items-center gap-8">
+            {VARIANTS.map((v) => (
+              <div key={v.id} data-case={`${v.id}-${size}-dot`}>
+                <Badge variant={v.id} size={size} showDot>
+                  {v.label}
+                </Badge>
+              </div>
+            ))}
+          </div>
         </section>
       ))}
+      <section aria-label="Case statuses" className="grid gap-12">
+        <h2 className="text-content-bold">Case statuses</h2>
+        <div className="flex flex-wrap items-center gap-8">
+          {(Object.keys(badgeStatusVariants) as BadgeStatus[]).map((status) => (
+            <div key={status} data-case={`status-${status}`}>
+              <Badge variant={badgeStatusVariants[status]} showDot>
+                {status}
+              </Badge>
+            </div>
+          ))}
+        </div>
+      </section>
       <section aria-label="Default props" className="grid gap-12">
         <h2 className="text-content-bold">Defaults</h2>
         <div data-case="default">

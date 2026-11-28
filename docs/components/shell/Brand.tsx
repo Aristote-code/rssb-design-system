@@ -1,13 +1,15 @@
 import Link from "next/link";
 import { SITE } from "@/lib/nav";
 
-/** Logo slot: text only until the RSSB logo artwork is supplied. */
+/** The RSSB emblem, then the name. The emblem is decorative: the name beside it is the link's text. */
 export function Logo() {
   return (
     <Link
       href="/introduction"
-      className="inline-flex h-36 shrink-0 items-center rounded-xs text-sm font-semibold tracking-label text-text-strong"
+      className="inline-flex h-36 shrink-0 items-center gap-8 rounded-xs text-sm font-semibold tracking-label text-text-strong"
     >
+      {/* eslint-disable-next-line @next/next/no-img-element -- a static SVG; the static export has no image optimiser */}
+      <img src="/rssb-logo.svg" alt="" width={30} height={28} className="h-28 w-auto shrink-0" />
       {SITE.name}
     </Link>
   );

@@ -1,0 +1,146 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/timeline.spec.json. Only judgement lives here; props, values, defaults, tokens and sizes are read from registry/ui/timeline.tsx and tokens/tokens.json. The spec's top-level props describe Timeline (the list, which holds the size and the words); TimelineItem (one event or stage) and TimelineComment are generated into the spec's \"parts\". The colour tokens per part are the `colours` table in the source (checked by npm run check:contrast).",
+  "name": "Timeline",
+  "title": "Timeline",
+  "status": "approved",
+  "summary": "What happened to a record, in order, each event joined to the next by a line: a claim's history, an account's audit trail, an activity feed, or the stages of a case with their status. Who did it, what they did, when, with comments, attachments and status changes.",
+  "group": "display",
+  "page": "/components/timeline",
+  "keywords": [
+    "timeline",
+    "activity feed",
+    "activity",
+    "audit trail",
+    "audit log",
+    "history",
+    "case history",
+    "claim history",
+    "event log",
+    "feed",
+    "vertical timeline",
+    "progress timeline",
+    "changelog"
+  ],
+  "element": "ol",
+  "importPath": "@/components/ui/timeline",
+  "dependencies": [
+    "@/lib/cn (docs/lib/cn.ts)",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)",
+    "RSSB Avatar (docs/registry/ui/avatar.tsx) and FeaturedIcon (docs/registry/ui/featured-icon.tsx), beside timeline.tsx",
+    "RSSB Icon: icon.tsx and icon-data.ts (docs/registry/ui/)",
+    "Exports: Timeline, TimelineItem, TimelineComment, defaultTimelineText"
+  ],
+  "variants": {},
+  "sizes": {
+    "sm": {
+      "use": "32 indicators (Avatar sm, FeaturedIcon sm). In a Drawer, a side panel beside a record, or a phone. Stages keep their 24 mark in a 24 column at both sizes."
+    },
+    "md": {
+      "use": "40 indicators (Avatar md, FeaturedIcon md). The default: a history card or a full page."
+    }
+  },
+  "states": {
+    "default": {
+      "trigger": "An event with an avatar or an icon.",
+      "behaviour": "Title text-primary, time text-muted, what happened text-secondary; a border-default line to the next event."
+    },
+    "complete": {
+      "trigger": "status=\"complete\".",
+      "behaviour": "A status-success mark in text-success; the line after it border-primary."
+    },
+    "current": {
+      "trigger": "status=\"current\".",
+      "behaviour": "A border-primary ring round a bg-primary dot."
+    },
+    "upcoming": {
+      "trigger": "status=\"upcoming\".",
+      "behaviour": "An empty border-soft ring; the title text-muted."
+    },
+    "error": {
+      "trigger": "status=\"error\".",
+      "behaviour": "A status-error mark in text-error."
+    },
+    "unread": {
+      "trigger": "unread on a TimelineItem.",
+      "behaviour": "An 8 bg-primary dot at the end of the event, read as \"Unread\"."
+    }
+  },
+  "slots": {
+    "children": "TimelineItem elements, newest first in an activity feed, in order in a list of stages.",
+    "text": "The words read for the stage marks and the unread dot, from the translation files: Kinyarwanda \"Byarangiye\", French \"Terminé\"."
+  },
+  "inheritedProps": {
+    "aria-label": {
+      "description": "Names the list: \"Claim history\", \"Account activity\", \"Stages of your claim\"."
+    },
+    "className": {
+      "description": "Layout only (margin, width). Never colour, padding or gap."
+    },
+    "ref": {
+      "type": "Ref<HTMLOListElement>",
+      "description": "Forwarded to the <ol>."
+    }
+  },
+  "accessibility": [
+    "An ordered list (<ol>) named with aria-label; each event is a list item, so screen readers say how many events there are and where one is.",
+    "The indicator is decorative (the Avatar's name is printed as the title); a stage's mark is read in words (\"Completed\", \"In progress\", \"Not started\", \"Failed\") from text.",
+    "The time is a <time> element with dateTime, so it can be read and copied exactly.",
+    "Not interactive by itself: only links and buttons inside an event (a document's View) take focus. Never make a whole event a click target.",
+    "The status of a stage is never colour alone: the mark's shape (tick, ring, dot, cross) and its words carry it."
+  ],
+  "related": [
+    {
+      "id": "stepper",
+      "relation": "Where someone is in a form of a few steps they move through is a Stepper; a Timeline shows what has happened to a record and what comes next."
+    },
+    {
+      "id": "avatar",
+      "relation": "A person's event shows their Avatar."
+    },
+    {
+      "id": "featured-icon",
+      "relation": "An event done by the system or an organisation shows a FeaturedIcon (light)."
+    },
+    {
+      "id": "document-item",
+      "relation": "A file added in an event is a DocumentItem under it."
+    },
+    {
+      "id": "badge",
+      "relation": "A status change shows the old and new status as Badges."
+    },
+    {
+      "id": "table",
+      "relation": "A long audit log that people sort, filter or export is a Table."
+    }
+  ],
+  "propAliases": {
+    "items": "one TimelineItem per event",
+    "events": "one TimelineItem per event",
+    "actor": "avatar",
+    "user": "avatar",
+    "date": "time",
+    "timestamp": "time",
+    "description": "children",
+    "state": "status",
+    "variant": "nothing: the indicator follows avatar, icon or status"
+  },
+  "valueAliases": {
+    "status": {
+      "done": "complete",
+      "completed": "complete",
+      "active": "current",
+      "in-progress": "current",
+      "pending": "upcoming",
+      "todo": "upcoming",
+      "failed": "error",
+      "rejected": "error"
+    },
+    "size": {
+      "small": "sm",
+      "compact": "sm",
+      "medium": "md",
+      "default": "md"
+    }
+  }
+}

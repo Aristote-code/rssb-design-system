@@ -1,0 +1,99 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/kbd.spec.json. Only judgement lives here; props, values, defaults, tokens and sizes are read from registry/ui/kbd.tsx and tokens/tokens.json. Set status to \"approved\" when the component is reviewed.",
+  "name": "Kbd",
+  "title": "Kbd",
+  "status": "approved",
+  "summary": "One keyboard key drawn as a small chip, in a shortcut hint such as ⌘K in the search field or in help text such as \"Press Esc to close\".",
+  "group": "display",
+  "page": "/components/kbd",
+  "keywords": [
+    "kbd",
+    "key",
+    "keyboard",
+    "shortcut",
+    "hotkey",
+    "keycap",
+    "keyboard shortcut",
+    "command k",
+    "key hint"
+  ],
+  "element": "kbd",
+  "importPath": "@/components/ui/kbd",
+  "dependencies": [
+    "@/lib/cn (docs/lib/cn.ts)",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)"
+  ],
+  "variants": {},
+  "sizes": {
+    "sm": {
+      "use": "20 tall (icon-20): label-sm key (12/16), 4 across. In a dense row: a menu item, a tooltip, a table toolbar."
+    },
+    "md": {
+      "use": "24 tall (icon-24): caption-medium key (14/20), 4 across. The default: the search field's ⌘K, the command menu's results and footer, help text."
+    }
+  },
+  "states": {
+    "default": {
+      "trigger": "Always.",
+      "behaviour": "Read-only: no hover, focus, pressed or disabled state. text-secondary on a border-default chip with no fill of its own, so it sits on a highlighted menu row."
+    }
+  },
+  "slots": {
+    "children": "The key as printed on the keyboard: \"Esc\", \"Ctrl\", \"K\", \"Enter\", a symbol (⌘ ⇧ ⌥ ⌃ ↵ ⌫ ↑ ↓ ← →) or a chord the product always writes as one (\"⌘K\"). One key per chip; several keys are several chips, 4 apart.",
+    "text": "The words read for the key symbols, from the translation files: French \"Commande\", \"Maj\", \"Entrée\". Any left out stay English."
+  },
+  "inheritedProps": {
+    "className": {
+      "description": "Layout only (margin, display at a breakpoint: hidden sm:inline-flex). Never colour, height, padding, radius or font."
+    },
+    "aria-hidden": {
+      "description": "true when the chips sit inside a control that already says its shortcut with aria-keyshortcuts (the search button, a command menu item)."
+    },
+    "ref": {
+      "type": "Ref<HTMLElement>",
+      "description": "Forwarded to the <kbd>."
+    }
+  },
+  "accessibility": [
+    "A <kbd> element, read inline as text. Never focusable and never a button: a shortcut is done with the keyboard, the chip only names it.",
+    "A chip whose text is one key symbol shows the symbol and gives screen readers its word (\"Command\", \"Shift\"), from text.",
+    "Inside a control that already announces its shortcut (aria-keyshortcuts=\"Meta+K Control+K\" on the search button, a command menu item), the chips are aria-hidden so the keys are not read twice.",
+    "Show the key the person has: ⌘ on Apple devices, Ctrl elsewhere. A shortcut is always a second way to do something that also has a visible control.",
+    "text-secondary on the surfaces and highlighted rows it sits on meets 4.5:1 in both themes; the edge is decorative."
+  ],
+  "related": [
+    {
+      "id": "command-menu",
+      "relation": "Its results and footer draw their key hints with Kbd."
+    },
+    {
+      "id": "top-bar",
+      "relation": "The search field's ⌘K / Ctrl K shortcut is a Kbd, hidden below the sm breakpoint."
+    },
+    {
+      "id": "tooltip",
+      "relation": "A tooltip may name a control's shortcut after its label: \"Search (⌘K)\" as text, since a tooltip holds plain text."
+    },
+    {
+      "id": "badge",
+      "relation": "A status or a count is a Badge, never a Kbd."
+    }
+  ],
+  "propAliases": {
+    "keys": "one Kbd per key",
+    "shortcut": "one Kbd per key",
+    "label": "children",
+    "variant": "nothing: one look",
+    "small": "size=\"sm\""
+  },
+  "valueAliases": {
+    "size": {
+      "small": "sm",
+      "xs": "sm",
+      "medium": "md",
+      "default": "md",
+      "lg": "md",
+      "large": "md"
+    }
+  }
+}

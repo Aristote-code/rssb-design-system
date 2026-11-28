@@ -1,0 +1,782 @@
+{
+  "name": "StatCard",
+  "title": "Stat card",
+  "id": "stat-card",
+  "status": "approved",
+  "summary": "One figure that matters on a dashboard, with its label and, optionally, a featured icon, how it changed (an arrow, the amount and what it is compared with, never colour alone) and an action. The tile variant is a compact label and value for a row of counts or a breakdown inside a card.",
+  "group": "display",
+  "page": "/components/stat-card",
+  "generated": {
+    "by": "docs/scripts/build-specs.mjs",
+    "from": [
+      "docs/registry/ui/stat-card.tsx",
+      "tokens/tokens.json",
+      "docs/scripts/spec-meta/stat-card.json",
+      "docs/node_modules/@types/react/index.d.ts"
+    ],
+    "regenerate": "cd docs && npm run specs",
+    "note": "Generated file. Do not edit by hand; change the sources and regenerate."
+  },
+  "themes": {
+    "light": "Values from the RSSB Figma file (exceptions in tokens/PROPOSALS.md).",
+    "dark": "PROPOSAL, not yet in Figma (tokens/PROPOSALS.md section 1). Use the semantic tokens; never hard-code a dark value."
+  },
+  "import": {
+    "statement": "import { StatCard } from \"@/components/ui/stat-card\";",
+    "path": "@/components/ui/stat-card",
+    "registry": "docs/registry/ui/stat-card.tsx",
+    "howToInstall": "Copy docs/registry/ui/stat-card.tsx to components/ui/stat-card.tsx unchanged.",
+    "dependencies": [
+      "@/lib/cn (docs/lib/cn.ts)",
+      "card.tsx beside it (docs/registry/ui/card.tsx, the surface)",
+      "icon.tsx and icon-data.ts beside it (docs/registry/ui/icon.tsx, the featured icon and the change arrow)",
+      "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)"
+    ]
+  },
+  "element": "div",
+  "replacesElements": [],
+  "extends": [
+    "Omit<React.HTMLAttributes<HTMLDivElement>, \"children\">"
+  ],
+  "props": [
+    {
+      "name": "variant",
+      "type": "\"card\" | \"tile\" | \"banner\"",
+      "values": [
+        "card",
+        "tile",
+        "banner"
+      ],
+      "default": "card",
+      "required": false,
+      "source": "own",
+      "description": "card (default) for a dashboard figure; tile for a compact count in a row or a breakdown inside a card."
+    },
+    {
+      "name": "label",
+      "type": "ReactNode",
+      "default": null,
+      "required": true,
+      "source": "own",
+      "description": "What the figure counts, in sentence case: \"Applications to review\", \"Contributions received\"."
+    },
+    {
+      "name": "value",
+      "type": "ReactNode",
+      "default": null,
+      "required": true,
+      "source": "own",
+      "description": "The figure, formatted: \"128\", \"RWF 45.2M\", \"96%\"."
+    },
+    {
+      "name": "icon",
+      "type": "IconName",
+      "valuesFrom": "icon.spec.json#/names",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "card only: a featured icon that names the subject (document-text for applications, wallet-money for payments). Drawn bulk at 24 on a round bg-primary-subtle holder. Decorative."
+    },
+    {
+      "name": "change",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "card only: the amount of change, formatted: \"12%\", \"3\", \"RWF 1.2M\". Needs trend."
+    },
+    {
+      "name": "trend",
+      "type": "\"up\" | \"down\" | \"flat\"",
+      "values": [
+        "up",
+        "down",
+        "flat"
+      ],
+      "default": "flat",
+      "required": false,
+      "source": "own",
+      "description": "card only: the direction of the change: up, down or flat (default). Draws the arrow and the hidden word before the amount."
+    },
+    {
+      "name": "tone",
+      "type": "\"positive\" | \"negative\" | \"neutral\"",
+      "values": [
+        "positive",
+        "negative",
+        "neutral"
+      ],
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "card only: whether the change is good. Default: positive for up, negative for down, neutral for flat. Set it when down is good (fewer overdue declarations) or up is bad."
+    },
+    {
+      "name": "changeContext",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "card only: what the change is compared with, after it: \"vs last month\", \"from yesterday\"."
+    },
+    {
+      "name": "action",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "card: one action at the top end: a \"View all\" Link, or a ghost sm icon Button that opens a Dropdown menu. banner: the page's next step at the end, a Button (\"Start reviewing\")."
+    },
+    {
+      "name": "description",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "banner only: one line under the figure: \"12 have waited more than 30 days\"."
+    },
+    {
+      "name": "text",
+      "type": "Partial<StatCardText>",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "The hidden words read before the change, from the translation files: up (\"Up\"), down (\"Down\"), flat (\"No change\")."
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "source": "inherited",
+      "description": "Id of the card."
+    },
+    {
+      "name": "lang",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "source": "inherited",
+      "description": "The language of the label and context when it differs from the page's."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "source": "inherited",
+      "description": "Layout only (grid placement, width in a row). Never colour, padding, radius or type."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLDivElement>",
+      "default": null,
+      "required": false,
+      "source": "inherited",
+      "description": "Forwarded to the card."
+    }
+  ],
+  "parts": [],
+  "words": {
+    "type": "StatCardText",
+    "defaults": "defaultStatCardText",
+    "provider": "StatCardTextProvider",
+    "items": [
+      {
+        "name": "up",
+        "type": "string",
+        "description": "Read before the change when the trend is up: \"Up\" (\"Up 12% vs last month\").",
+        "default": "Up"
+      },
+      {
+        "name": "down",
+        "type": "string",
+        "description": "Read before the change when the trend is down: \"Down\".",
+        "default": "Down"
+      },
+      {
+        "name": "flat",
+        "type": "string",
+        "description": "Read before the change when the trend is flat: \"No change\".",
+        "default": "No change"
+      }
+    ]
+  },
+  "variants": [
+    {
+      "name": "card",
+      "default": true,
+      "intent": "The dashboard figure: a Card (outline, padding md) with an optional featured icon, the label, the value in hero-bold, an optional change and an optional action.",
+      "use": "Applications to review, contributions received this month, members with an active pension, claims paid: the four to six figures at the top of a dashboard.",
+      "avoid": "Details of one record (use a description list), a figure in a sentence, or more than six cards in a row.",
+      "tokens": {
+        "default": {
+          "background": {
+            "token": "bg-surface",
+            "var": "--rssb-bg-surface",
+            "light": "#ffffff",
+            "dark": "#1a222c"
+          },
+          "label": {
+            "token": "text-primary",
+            "var": "--rssb-text-primary",
+            "light": "#10161d",
+            "dark": "#f9f9fb"
+          },
+          "border": {
+            "token": "border-default",
+            "var": "--rssb-border-default",
+            "light": "#e4e7ec",
+            "dark": "#414e62"
+          }
+        },
+        "focus-visible": {
+          "background": {
+            "token": "bg-surface",
+            "var": "--rssb-bg-surface",
+            "light": "#ffffff",
+            "dark": "#1a222c"
+          },
+          "label": {
+            "token": "text-primary",
+            "var": "--rssb-text-primary",
+            "light": "#10161d",
+            "dark": "#f9f9fb"
+          },
+          "border": {
+            "token": "border-default",
+            "var": "--rssb-border-default",
+            "light": "#e4e7ec",
+            "dark": "#414e62"
+          },
+          "outline": {
+            "token": "border-focus",
+            "var": "--rssb-border-focus",
+            "light": "#3725c7",
+            "dark": "#afa8e9"
+          }
+        }
+      }
+    },
+    {
+      "name": "tile",
+      "default": false,
+      "intent": "A compact label over a value in content-bold on a subtle fill, no icon, no change, no action.",
+      "use": "A row of counts (Survivor 1, Funeral 1, Invalidity 3), the monthly salaries behind an average, the parts of a total, inside a card or a panel.",
+      "avoid": "The headline figures of a dashboard (use card), or a figure that needs its change shown.",
+      "tokens": {
+        "default": {
+          "background": {
+            "token": "bg-subtle",
+            "var": "--rssb-bg-subtle",
+            "light": "#f9f9fb",
+            "dark": "#1a222c"
+          },
+          "label": {
+            "token": "text-primary",
+            "var": "--rssb-text-primary",
+            "light": "#10161d",
+            "dark": "#f9f9fb"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          }
+        },
+        "focus-visible": {
+          "background": {
+            "token": "bg-subtle",
+            "var": "--rssb-bg-subtle",
+            "light": "#f9f9fb",
+            "dark": "#1a222c"
+          },
+          "label": {
+            "token": "text-primary",
+            "var": "--rssb-text-primary",
+            "light": "#10161d",
+            "dark": "#f9f9fb"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          },
+          "outline": {
+            "token": "border-focus",
+            "var": "--rssb-border-focus",
+            "light": "#3725c7",
+            "dark": "#afa8e9"
+          }
+        }
+      }
+    },
+    {
+      "name": "banner",
+      "default": false,
+      "intent": "The count at the top of a work page: a full-width band filled bg-primary-subtle with a border-selected edge; the featured icon on a bg-surface holder, the label and the value (hero-bold), a description under them and the page's next step at the end. Every word text-primary on the tint.",
+      "use": "\"Applications to review 128\" over a queue with Start reviewing; \"Declarations due this month 14\" on an employer's home.",
+      "avoid": "A row of dashboard figures (card), a change against last period (card), more than one banner on a page.",
+      "tokens": {
+        "default": {
+          "background": {
+            "token": "bg-primary-subtle",
+            "var": "--rssb-bg-primary-subtle",
+            "light": "#ebe9f9",
+            "dark": "#110b3c"
+          },
+          "label": {
+            "token": "text-primary",
+            "var": "--rssb-text-primary",
+            "light": "#10161d",
+            "dark": "#f9f9fb"
+          },
+          "border": {
+            "token": "border-selected",
+            "var": "--rssb-border-selected",
+            "light": "#3725c7",
+            "dark": "#afa8e9"
+          }
+        },
+        "focus-visible": {
+          "background": {
+            "token": "bg-primary-subtle",
+            "var": "--rssb-bg-primary-subtle",
+            "light": "#ebe9f9",
+            "dark": "#110b3c"
+          },
+          "label": {
+            "token": "text-primary",
+            "var": "--rssb-text-primary",
+            "light": "#10161d",
+            "dark": "#f9f9fb"
+          },
+          "border": {
+            "token": "border-selected",
+            "var": "--rssb-border-selected",
+            "light": "#3725c7",
+            "dark": "#afa8e9"
+          },
+          "outline": {
+            "token": "border-focus",
+            "var": "--rssb-border-focus",
+            "light": "#3725c7",
+            "dark": "#afa8e9"
+          }
+        }
+      }
+    }
+  ],
+  "sizes": [],
+  "states": [
+    {
+      "name": "default",
+      "trigger": "At rest.",
+      "behaviour": "card: bg-surface with a border-default edge; label caption-medium in text-secondary; value hero-bold in text-primary; featured icon icon-brand (bulk) on bg-primary-subtle. tile: bg-subtle (bg-page in dark), value content-bold. The card has no hover or focus of its own: its action has."
+    },
+    {
+      "name": "change-positive",
+      "trigger": "change with trend up (the default tone), or tone=\"positive\".",
+      "behaviour": "The arrow and the amount in text-success, the hidden word \"Up\" (or \"Down\" when tone is set by hand) before the amount, the context in text-secondary."
+    },
+    {
+      "name": "change-negative",
+      "trigger": "change with trend down (the default tone), or tone=\"negative\".",
+      "behaviour": "The arrow and the amount in text-error, the hidden word before the amount, the context in text-secondary."
+    },
+    {
+      "name": "change-neutral",
+      "trigger": "change with trend flat (the default), or tone=\"neutral\".",
+      "behaviour": "The minus icon and the amount in text-secondary, read as \"No change\"."
+    }
+  ],
+  "slots": [
+    {
+      "name": "action",
+      "description": "card only: one action at the top end: a standalone sm Link (\"View all\") or a ghost sm icon Button that opens a Dropdown menu, named for the figure."
+    },
+    {
+      "name": "description",
+      "description": "banner only: one line under the figure, caption-regular text-primary: \"12 have waited more than 30 days\"."
+    }
+  ],
+  "sharedTokens": [],
+  "accessibility": [
+    "The label and the value are a <dl> (<dt> and <dd>), so the figure is always read with its name: \"Applications to review, 128\".",
+    "Cards in a row go in a ul with one li per card, so screen readers say how many figures there are. The row has a heading above it, or an aria-label on the ul.",
+    "The change is never colour alone: the arrow (arrow-up, arrow-down or minus) shows the direction, the visually hidden word before the amount says it (\"Up 12% vs last month\"), and the context says what it is compared with. The colour only adds whether the change is good.",
+    "The featured icon is decorative; the label names the figure.",
+    "Write values as people read them: \"RWF 45.2M\" with the full amount in the details page, \"96%\", \"1,284\". Use the same unit across a row.",
+    "The action is a real link or button named for the figure (\"View all applications to review\", \"More actions for contributions received\").",
+    "Labels and context come from the translation files and wrap at 390; the value never shrinks or truncates."
+  ],
+  "devWarnings": [
+    "StatCard: a tile shows a label and a value only; icon, change and action are for the card variant.",
+    "StatCard: a banner has no change; give the context in description.",
+    "StatCard: description is for the banner variant."
+  ],
+  "related": [
+    {
+      "id": "card",
+      "relation": "The stat card is a Card (outline, padding md); the tile is a subtle Card.",
+      "available": true
+    },
+    {
+      "id": "description-list",
+      "relation": "The details of one record are a description list, not stat cards.",
+      "available": true
+    },
+    {
+      "id": "link",
+      "relation": "A \"View all\" action at the top end is a standalone sm Link.",
+      "available": true
+    },
+    {
+      "id": "dropdown-menu",
+      "relation": "Several actions on a figure go in a Dropdown menu behind a ghost sm icon Button.",
+      "available": true
+    },
+    {
+      "id": "skeleton",
+      "relation": "While figures load, a Skeleton the shape of the card stands in for each.",
+      "available": true
+    },
+    {
+      "id": "badge",
+      "relation": "A status is a Badge, not a stat card; a count of new items beside a label is a primary sm Badge.",
+      "available": true
+    }
+  ],
+  "propAliases": {
+    "title": "label",
+    "name": "label",
+    "heading": "label",
+    "metric": "value",
+    "count": "value",
+    "number": "value",
+    "amount": "value",
+    "delta": "change",
+    "diff": "change",
+    "percentage": "change",
+    "direction": "trend",
+    "changeType": "tone",
+    "sentiment": "tone",
+    "positive": "tone=\"positive\"",
+    "negative": "tone=\"negative\"",
+    "comparison": "changeContext",
+    "period": "changeContext",
+    "subtitle": "changeContext",
+    "featuredIcon": "icon",
+    "menu": "action",
+    "actions": "action",
+    "href": "action (a Link at the top end)",
+    "size": "variant (\"tile\" for the compact one)",
+    "compact": "variant=\"tile\"",
+    "mini": "variant=\"tile\""
+  },
+  "valueAliases": {
+    "variant": {
+      "default": "card",
+      "mini": "tile",
+      "compact": "tile",
+      "small": "tile",
+      "hero": "banner",
+      "count": "banner",
+      "highlight": "banner",
+      "callout": "banner"
+    },
+    "trend": {
+      "increase": "up",
+      "decrease": "down",
+      "none": "flat",
+      "neutral": "flat",
+      "same": "flat"
+    },
+    "tone": {
+      "success": "positive",
+      "good": "positive",
+      "error": "negative",
+      "bad": "negative",
+      "danger": "negative"
+    }
+  },
+  "htmlAttributes": [
+    "about",
+    "accessKey",
+    "aria-activedescendant",
+    "aria-atomic",
+    "aria-autocomplete",
+    "aria-braillelabel",
+    "aria-brailleroledescription",
+    "aria-busy",
+    "aria-checked",
+    "aria-colcount",
+    "aria-colindex",
+    "aria-colindextext",
+    "aria-colspan",
+    "aria-controls",
+    "aria-current",
+    "aria-describedby",
+    "aria-description",
+    "aria-details",
+    "aria-disabled",
+    "aria-dropeffect",
+    "aria-errormessage",
+    "aria-expanded",
+    "aria-flowto",
+    "aria-grabbed",
+    "aria-haspopup",
+    "aria-hidden",
+    "aria-invalid",
+    "aria-keyshortcuts",
+    "aria-label",
+    "aria-labelledby",
+    "aria-level",
+    "aria-live",
+    "aria-modal",
+    "aria-multiline",
+    "aria-multiselectable",
+    "aria-orientation",
+    "aria-owns",
+    "aria-placeholder",
+    "aria-posinset",
+    "aria-pressed",
+    "aria-readonly",
+    "aria-relevant",
+    "aria-required",
+    "aria-roledescription",
+    "aria-rowcount",
+    "aria-rowindex",
+    "aria-rowindextext",
+    "aria-rowspan",
+    "aria-selected",
+    "aria-setsize",
+    "aria-sort",
+    "aria-valuemax",
+    "aria-valuemin",
+    "aria-valuenow",
+    "aria-valuetext",
+    "autoCapitalize",
+    "autoCorrect",
+    "autoFocus",
+    "autoSave",
+    "children",
+    "className",
+    "color",
+    "content",
+    "contentEditable",
+    "contextMenu",
+    "dangerouslySetInnerHTML",
+    "datatype",
+    "defaultChecked",
+    "defaultValue",
+    "dir",
+    "draggable",
+    "enterKeyHint",
+    "exportparts",
+    "hidden",
+    "id",
+    "inert",
+    "inlist",
+    "inputMode",
+    "is",
+    "itemID",
+    "itemProp",
+    "itemRef",
+    "itemScope",
+    "itemType",
+    "lang",
+    "nonce",
+    "onAbort",
+    "onAbortCapture",
+    "onAnimationEnd",
+    "onAnimationEndCapture",
+    "onAnimationIteration",
+    "onAnimationIterationCapture",
+    "onAnimationStart",
+    "onAnimationStartCapture",
+    "onAuxClick",
+    "onAuxClickCapture",
+    "onBeforeInput",
+    "onBeforeInputCapture",
+    "onBeforeToggle",
+    "onBlur",
+    "onBlurCapture",
+    "onCanPlay",
+    "onCanPlayCapture",
+    "onCanPlayThrough",
+    "onCanPlayThroughCapture",
+    "onChange",
+    "onChangeCapture",
+    "onClick",
+    "onClickCapture",
+    "onCompositionEnd",
+    "onCompositionEndCapture",
+    "onCompositionStart",
+    "onCompositionStartCapture",
+    "onCompositionUpdate",
+    "onCompositionUpdateCapture",
+    "onContextMenu",
+    "onContextMenuCapture",
+    "onCopy",
+    "onCopyCapture",
+    "onCut",
+    "onCutCapture",
+    "onDoubleClick",
+    "onDoubleClickCapture",
+    "onDrag",
+    "onDragCapture",
+    "onDragEnd",
+    "onDragEndCapture",
+    "onDragEnter",
+    "onDragEnterCapture",
+    "onDragExit",
+    "onDragExitCapture",
+    "onDragLeave",
+    "onDragLeaveCapture",
+    "onDragOver",
+    "onDragOverCapture",
+    "onDragStart",
+    "onDragStartCapture",
+    "onDrop",
+    "onDropCapture",
+    "onDurationChange",
+    "onDurationChangeCapture",
+    "onEmptied",
+    "onEmptiedCapture",
+    "onEncrypted",
+    "onEncryptedCapture",
+    "onEnded",
+    "onEndedCapture",
+    "onError",
+    "onErrorCapture",
+    "onFocus",
+    "onFocusCapture",
+    "onGotPointerCapture",
+    "onGotPointerCaptureCapture",
+    "onInput",
+    "onInputCapture",
+    "onInvalid",
+    "onInvalidCapture",
+    "onKeyDown",
+    "onKeyDownCapture",
+    "onKeyPress",
+    "onKeyPressCapture",
+    "onKeyUp",
+    "onKeyUpCapture",
+    "onLoad",
+    "onLoadCapture",
+    "onLoadStart",
+    "onLoadStartCapture",
+    "onLoadedData",
+    "onLoadedDataCapture",
+    "onLoadedMetadata",
+    "onLoadedMetadataCapture",
+    "onLostPointerCapture",
+    "onLostPointerCaptureCapture",
+    "onMouseDown",
+    "onMouseDownCapture",
+    "onMouseEnter",
+    "onMouseLeave",
+    "onMouseMove",
+    "onMouseMoveCapture",
+    "onMouseOut",
+    "onMouseOutCapture",
+    "onMouseOver",
+    "onMouseOverCapture",
+    "onMouseUp",
+    "onMouseUpCapture",
+    "onPaste",
+    "onPasteCapture",
+    "onPause",
+    "onPauseCapture",
+    "onPlay",
+    "onPlayCapture",
+    "onPlaying",
+    "onPlayingCapture",
+    "onPointerCancel",
+    "onPointerCancelCapture",
+    "onPointerDown",
+    "onPointerDownCapture",
+    "onPointerEnter",
+    "onPointerLeave",
+    "onPointerMove",
+    "onPointerMoveCapture",
+    "onPointerOut",
+    "onPointerOutCapture",
+    "onPointerOver",
+    "onPointerOverCapture",
+    "onPointerUp",
+    "onPointerUpCapture",
+    "onProgress",
+    "onProgressCapture",
+    "onRateChange",
+    "onRateChangeCapture",
+    "onReset",
+    "onResetCapture",
+    "onScroll",
+    "onScrollCapture",
+    "onScrollEnd",
+    "onScrollEndCapture",
+    "onSeeked",
+    "onSeekedCapture",
+    "onSeeking",
+    "onSeekingCapture",
+    "onSelect",
+    "onSelectCapture",
+    "onStalled",
+    "onStalledCapture",
+    "onSubmit",
+    "onSubmitCapture",
+    "onSuspend",
+    "onSuspendCapture",
+    "onTimeUpdate",
+    "onTimeUpdateCapture",
+    "onToggle",
+    "onTouchCancel",
+    "onTouchCancelCapture",
+    "onTouchEnd",
+    "onTouchEndCapture",
+    "onTouchMove",
+    "onTouchMoveCapture",
+    "onTouchStart",
+    "onTouchStartCapture",
+    "onTransitionCancel",
+    "onTransitionCancelCapture",
+    "onTransitionEnd",
+    "onTransitionEndCapture",
+    "onTransitionRun",
+    "onTransitionRunCapture",
+    "onTransitionStart",
+    "onTransitionStartCapture",
+    "onVolumeChange",
+    "onVolumeChangeCapture",
+    "onWaiting",
+    "onWaitingCapture",
+    "onWheel",
+    "onWheelCapture",
+    "part",
+    "popover",
+    "popoverTarget",
+    "popoverTargetAction",
+    "prefix",
+    "property",
+    "radioGroup",
+    "rel",
+    "resource",
+    "results",
+    "rev",
+    "role",
+    "security",
+    "slot",
+    "spellCheck",
+    "style",
+    "suppressContentEditableWarning",
+    "suppressHydrationWarning",
+    "tabIndex",
+    "title",
+    "translate",
+    "typeof",
+    "unselectable",
+    "vocab"
+  ],
+  "htmlAttributeSets": {}
+}

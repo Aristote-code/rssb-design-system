@@ -1,0 +1,112 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/form-section.spec.json. Only judgement lives here; props, values, defaults, tokens and sizes are read from registry/ui/form-section.tsx and tokens/tokens.json. The colour tokens per part are the `colours` table in the source (checked by npm run check:contrast). Set status to \"approved\" when the component is reviewed.",
+  "name": "FormSection",
+  "title": "Form section",
+  "status": "approved",
+  "summary": "One titled part of a long form or settings page: the title and a one-sentence description beside the fields on wide screens (or above them), and the fields in a grid of one or two columns. Sections that follow each other are divided by a rule.",
+  "group": "forms",
+  "page": "/components/form-section",
+  "keywords": [
+    "form section",
+    "form layout",
+    "section layout",
+    "settings section",
+    "settings page",
+    "field grid",
+    "form group",
+    "two column form",
+    "fieldset layout",
+    "form header",
+    "section title",
+    "profile form"
+  ],
+  "element": "section",
+  "importPath": "@/components/ui/form-section",
+  "dependencies": [
+    "@/lib/cn (docs/lib/cn.ts)",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)"
+  ],
+  "sizes": {},
+  "states": {
+    "default": {
+      "trigger": "At rest.",
+      "behaviour": "Title content-bold in text-primary, description caption-regular in text-secondary. A section that follows another draws a border-default rule above it, space-24 on each side. The section itself has no fill and no edge."
+    }
+  },
+  "slots": {
+    "children": "The fields: Field, Input, Select, RadioGroup, CheckboxGroup, SwitchGroup and the like, laid out in the grid. A field that needs a whole row of a 2-column grid takes className=\"sm:col-span-2\"."
+  },
+  "inheritedProps": {
+    "id": {
+      "description": "Id of the section; the title and description ids are built from it."
+    },
+    "className": {
+      "description": "Layout only (margin, width, grid placement). Never colour, padding, gap or type."
+    },
+    "ref": {
+      "type": "Ref<HTMLElement>",
+      "description": "Forwarded to the <section>."
+    }
+  },
+  "accessibility": [
+    "A <section> named by its title (aria-labelledby) and described by its description (aria-describedby), so it is listed among the page's regions.",
+    "The title is a real heading (h2 by default): pick the level with as by the page outline, never by size.",
+    "The fields keep their own labels, hints and errors; the section title does not replace a field label.",
+    "Reading order follows the layout: the title and description come before the fields at every width.",
+    "Titles and descriptions come from the translation files and wrap; nothing is truncated."
+  ],
+  "related": [
+    {
+      "id": "field",
+      "relation": "The fields inside a section are Fields (Input, Select, Textarea), each with its own label, hint and error."
+    },
+    {
+      "id": "switch",
+      "relation": "A settings page puts a SwitchGroup in each section."
+    },
+    {
+      "id": "editable-card",
+      "relation": "A section that is read most of the time and saved on its own is an Editable card, not a form section."
+    },
+    {
+      "id": "card",
+      "relation": "A form section is not a card: it has no edge or fill. Put a stacked form section in a Card when the form sits beside other content."
+    },
+    {
+      "id": "divider",
+      "relation": "Sections draw their own rule; never add a Divider between them."
+    }
+  ],
+  "propAliases": {
+    "heading": "title",
+    "label": "title",
+    "legend": "title",
+    "subtitle": "description",
+    "helperText": "description",
+    "hint": "description",
+    "direction": "layout",
+    "orientation": "layout",
+    "variant": "layout",
+    "cols": "columns",
+    "grid": "columns",
+    "headingLevel": "as",
+    "level": "as",
+    "titleAs": "as",
+    "divider": "nothing: a section that follows another draws its own rule",
+    "separator": "nothing: a section that follows another draws its own rule"
+  },
+  "valueAliases": {
+    "layout": {
+      "horizontal": "side",
+      "inline": "side",
+      "aside": "side",
+      "beside": "side",
+      "vertical": "stacked",
+      "top": "stacked",
+      "above": "stacked"
+    },
+    "columns": {
+      "3": "2 (three fields to a row is too narrow for RSSB labels)"
+    }
+  }
+}

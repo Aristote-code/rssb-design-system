@@ -1,0 +1,90 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/filter-bar.spec.json. Only judgement lives here; props, values, defaults and tokens are read from registry/ui/filter-bar.tsx and tokens/tokens.json. FilterMenu and FilterBarMore are generated into the spec's \"parts\".",
+  "name": "FilterBar",
+  "title": "Filter bar",
+  "status": "approved",
+  "summary": "The filters above a list or a table: a row of sm filter menus (Status, Benefit, Period), \"More filters\" in a Popover for the rarer ones, and the active filters as removable Tags with Clear all. Built from Button, Dropdown menu, Popover and Tag; the product filters.",
+  "group": "forms",
+  "page": "/components/filter-bar",
+  "keywords": [
+    "filter bar",
+    "filters",
+    "filter chips",
+    "faceted filters",
+    "active filters",
+    "more filters",
+    "clear all",
+    "filter dropdown",
+    "FilterBar",
+    "Facets"
+  ],
+  "element": "div",
+  "importPath": "@/components/ui/filter-bar",
+  "dependencies": [
+    "RSSB Button, Dropdown menu (@radix-ui/react-dropdown-menu), Popover (@radix-ui/react-popover), Tag and Icon (docs/registry/ui/), beside filter-bar.tsx",
+    "@/lib/cn (docs/lib/cn.ts)",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)",
+    "Exports: FilterBar, FilterMenu, FilterBarMore, ActiveFilter, FilterOption, FilterSelection, FilterBarText, defaultFilterBarText"
+  ],
+  "variants": {},
+  "sizes": {},
+  "states": {
+    "default": {
+      "trigger": "No filter on.",
+      "behaviour": "A wrapping row of sm outline Buttons with a chevron-down, gap space-8; no Tags, no Clear all."
+    },
+    "active": {
+      "trigger": "A filter has values.",
+      "behaviour": "Its Button turns secondary and shows the count (\"Status (2)\"); a removable sm Tag per value under the row (\"Status: Paid\"), then Clear all (ghost sm)."
+    },
+    "open": {
+      "trigger": "A filter Button is pressed.",
+      "behaviour": "The Dropdown menu: checkbox items (stays open) or radio items (closes on choice), then Clear while any value is on. FilterBarMore opens a Popover titled More filters with the fields, Clear and Apply."
+    }
+  },
+  "slots": {
+    "children": "FilterMenu, FilterBarMore, selectable Tags, a SearchField size=\"sm\".",
+    "activeFilters": "The values on, each { key, label: \"Filter: Value\", onRemove }."
+  },
+  "inheritedProps": {
+    "className": {
+      "description": "Layout only (margin, width). Never colour, height, padding or radius."
+    }
+  },
+  "accessibility": [
+    "The bar is role=\"group\" named by its label (\"Filter claims\"); the active Tags are a group named \"Active filters\".",
+    "Each filter is an RSSB Button that opens a Dropdown menu (aria-haspopup, aria-expanded): menuitemcheckbox items (Space ticks and keeps it open) or menuitemradio items; Escape returns focus to the Button.",
+    "The Button's label carries the count (\"Status (2)\"), so the state is never colour alone.",
+    "Removing a Tag moves focus to the next Tag (TagGroup); the number of filters on is announced (polite) when it changes.",
+    "FilterBarMore is the RSSB Popover (a non-modal dialog named \"More filters\"): focus moves to its first field and returns to the Button."
+  ],
+  "related": [
+    {
+      "id": "table-toolbar",
+      "relation": "In a table, the filters sit in the TableToolbar beside the search."
+    },
+    {
+      "id": "dropdown-menu",
+      "relation": "Each FilterMenu is a Dropdown menu of checkbox or radio items."
+    },
+    {
+      "id": "popover",
+      "relation": "FilterBarMore opens a Popover with fields."
+    },
+    {
+      "id": "tag",
+      "relation": "Active filters are removable Tags; quick on-or-off filters can be selectable Tags in the row."
+    },
+    {
+      "id": "combobox",
+      "relation": "A filter with a long list (district, employer) goes in FilterBarMore as a Combobox."
+    }
+  ],
+  "propAliases": {
+    "filters": "activeFilters",
+    "chips": "activeFilters",
+    "onReset": "onClearAll",
+    "onClear": "onClearAll"
+  },
+  "valueAliases": {}
+}

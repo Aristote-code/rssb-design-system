@@ -1,11 +1,13 @@
 "use client";
 
 import * as React from "react";
+import { Avatar } from "@/registry/ui/avatar";
 import { Button } from "@/registry/ui/button";
 import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
   DropdownMenuContent,
+  DropdownMenuContextTrigger,
   DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
@@ -1080,6 +1082,58 @@ export function CardOverflowExample() {
           </section>
         ))}
       </div>
+      {status}
+    </Demo>
+  );
+}
+
+// ---- Context menu -----------------------------------------------------------------------------
+
+const DEPENDANTS = [
+  { id: "DEP-1", name: "Keza Uwase", detail: "Child · Born 4 Mar 2015 · Covered" },
+  { id: "DEP-2", name: "Uwimana Claudine", detail: "Spouse · Covered" },
+];
+
+export function ContextMenuExample() {
+  const { choose, status } = useChoice();
+  return (
+    <Demo align="stretch">
+      <ul className="grid gap-12">
+        {DEPENDANTS.map((d) => (
+          <DropdownMenu key={d.id}>
+            {/* Right-click anywhere on the card opens the same menu as its more Button, at the pointer. */}
+            <DropdownMenuContextTrigger label={`More actions for ${d.name}`}>
+              <li className="flex min-w-0 items-center gap-12 rounded-lg border border-default bg-surface p-16 transition-colors duration-fast ease-standard hover:bg-subtle data-[context-menu-open]:bg-subtle motion-reduce:transition-none">
+                <Avatar size="md" name={d.name} decorative />
+                <div className="flex min-w-0 flex-1 flex-col gap-4">
+                  <p className="text-content-bold text-primary">{d.name}</p>
+                  <p className="text-caption-regular text-secondary">{d.detail}</p>
+                </div>
+                <DropdownMenuTrigger>
+                  <Button variant="ghost" size="sm" iconOnly aria-label={`More actions for ${d.name}`}>
+                    <Icon name="more" />
+                  </Button>
+                </DropdownMenuTrigger>
+              </li>
+            </DropdownMenuContextTrigger>
+            <DropdownMenuContent align="end">
+              <DropdownMenuItem leadingIcon="eye" onSelect={choose(`View the cover of ${d.name}`)}>
+                View cover
+              </DropdownMenuItem>
+              <DropdownMenuItem leadingIcon="edit" onSelect={choose(`Edit ${d.name}`)}>
+                Edit dependant
+              </DropdownMenuItem>
+              <DropdownMenuItem leadingIcon="document-download" onSelect={choose(`Download the card of ${d.name}`)}>
+                Download member card
+              </DropdownMenuItem>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem variant="destructive" leadingIcon="trash" onSelect={choose(`Remove ${d.name} (opens the Remove dependant? confirmation)`)}>
+                Remove dependant
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        ))}
+      </ul>
       {status}
     </Demo>
   );

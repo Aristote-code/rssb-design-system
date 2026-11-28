@@ -1,0 +1,85 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/popover.spec.json. Only judgement lives here; props, values, defaults, tokens and sizes are read from registry/ui/popover.tsx and tokens/tokens.json. Set status to \"approved\" when the component is reviewed.",
+  "name": "Popover",
+  "title": "Popover",
+  "status": "approved",
+  "summary": "A small panel anchored to the button that opens it, holding interactive content such as a short filter or a quick edit; a non-modal dialog that closes on Escape or a press outside.",
+  "group": "overlay",
+  "page": "/components/popover",
+  "keywords": [
+    "popover",
+    "popup",
+    "flyout",
+    "dropdown panel",
+    "overlay",
+    "popper",
+    "floating panel",
+    "toggletip",
+    "inline dialog"
+  ],
+  "element": "div",
+  "importPath": "@/components/ui/popover",
+  "dependencies": [
+    "@radix-ui/react-popover (1.3.1)",
+    "@/lib/cn (docs/lib/cn.ts)",
+    "the RSSB Button (docs/registry/ui/button.tsx) and Icon (docs/registry/ui/icon.tsx + icon-data.ts)",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)"
+  ],
+  "variants": {},
+  "sizes": {},
+  "states": {
+    "default": {
+      "trigger": "At rest.",
+      "behaviour": "Only the trigger shows, aria-expanded=\"false\"."
+    },
+    "open": {
+      "trigger": "The trigger is pressed (click, Enter or Space).",
+      "behaviour": "bg-raised panel, border-default edge, shadow-float, radius-lg, 320 wide (or the room on screen), 8 from the trigger on the preferred side (it flips and shifts to stay on screen). Focus moves to the first control in the body or footer, else the panel. aria-expanded=\"true\"."
+    },
+    "dismissed": {
+      "trigger": "Escape, the close button, a PopoverClose button, a press outside, or Tab out of the panel.",
+      "behaviour": "Closes. Escape, the close button and PopoverClose return focus to the trigger; Tab out moves focus to the control after the trigger (Shift+Tab: before it); a press outside leaves focus where it was pressed."
+    }
+  },
+  "slots": {
+    "children": "PopoverTrigger (one RSSB Button), then PopoverContent: title (names the dialog, content-bold), optional description (caption-regular, text-secondary), the interactive body, an optional footer of sm Buttons (safe choice first, inside PopoverClose; main action last) and the close button (showClose, named by closeLabel)."
+  },
+  "inheritedProps": {},
+  "accessibility": [
+    "A non-modal dialog (APG): the panel is role=\"dialog\", named by its title (aria-labelledby) and described by its description (aria-describedby); the trigger has aria-haspopup=\"dialog\", aria-expanded and aria-controls.",
+    "Opening moves focus into the panel: the first control after the title row, or the panel itself. Tab moves through it in reading order and on out, which closes it. The page behind stays usable.",
+    "Escape, the close button and PopoverClose close it and return focus to the trigger.",
+    "The trigger is an RSSB Button whose label says what opens (\"Filter\"); an icon-only trigger needs aria-label.",
+    "For content that is only a label, use a Tooltip; for a list of actions, a Dropdown menu; for a task that must be finished or cancelled before going on, a Dialog."
+  ],
+  "related": [
+    {
+      "id": "tooltip",
+      "relation": "A plain text label on hover and focus, with nothing to press inside, is a Tooltip."
+    },
+    {
+      "id": "dropdown-menu",
+      "relation": "A list of actions or options opened from a button is a Dropdown menu."
+    },
+    {
+      "id": "button",
+      "relation": "The trigger and the footer actions are RSSB Buttons."
+    }
+  ],
+  "propAliases": {
+    "onClose": "onOpenChange",
+    "isOpen": "open",
+    "visible": "open",
+    "placement": "side (on PopoverContent)",
+    "position": "side (on PopoverContent)",
+    "header": "title (on PopoverContent)",
+    "heading": "title (on PopoverContent)",
+    "actions": "footer (on PopoverContent)",
+    "closable": "showClose (on PopoverContent)",
+    "hideClose": "showClose={false}",
+    "modal": "nothing: a popover is always non-modal (use a Dialog)",
+    "arrow": "nothing: the panel has no arrow",
+    "width": "nothing: 320, or the room on screen"
+  },
+  "valueAliases": {}
+}

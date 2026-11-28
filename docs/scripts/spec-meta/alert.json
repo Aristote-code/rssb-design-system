@@ -1,0 +1,161 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/alert.spec.json. Only judgement lives here; props, values, defaults, tokens and sizes are read from registry/ui/alert.tsx and tokens/tokens.json. Set status to \"approved\" when the component is reviewed.",
+  "name": "Alert",
+  "title": "Alert",
+  "status": "approved",
+  "summary": "A message that stays on the page while it applies: an inline callout beside the content it is about, or a full-width banner about the whole service or account.",
+  "group": "feedback",
+  "page": "/components/alert",
+  "keywords": [
+    "alert",
+    "callout",
+    "banner",
+    "notice",
+    "message",
+    "inline message",
+    "notification bar",
+    "announcement",
+    "info box",
+    "warning box",
+    "error message"
+  ],
+  "element": "div",
+  "importPath": "@/components/ui/alert",
+  "dependencies": [
+    "@/lib/cn (docs/lib/cn.ts)",
+    "the RSSB Button (docs/registry/ui/button.tsx) and Icon (docs/registry/ui/icon.tsx + icon-data.ts)",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)"
+  ],
+  "variants": {
+    "info": {
+      "intent": "Something to know: bg-info-subtle fill, status-info icon in text-info. The default.",
+      "use": "Statements for 2026 are ready; the office is closed on 4 July; how contributions are calculated.",
+      "avoid": "Marketing or decoration. A message nobody needs to act on rarely needs an alert at all."
+    },
+    "success": {
+      "intent": "Something finished: bg-success-subtle fill, status-success icon in text-success.",
+      "use": "Your claim was submitted (on the page you land on after submitting); employer registration approved.",
+      "avoid": "A passing confirmation of a small action (use a Toast)."
+    },
+    "warning": {
+      "intent": "Something to act on soon: bg-warning-subtle fill, status-warning icon (triangle) in text-warning.",
+      "use": "November contribution due in 3 days; bank details not verified; planned maintenance.",
+      "avoid": "Something that has already failed or is late (use error)."
+    },
+    "error": {
+      "intent": "Something failed or blocks the task: bg-error-subtle fill, status-error icon (octagon) in text-error.",
+      "use": "Payment failed; contribution overdue; the service is down.",
+      "avoid": "Field errors after a submit (use the field errors and the Error summary)."
+    }
+  },
+  "sizes": {},
+  "states": {
+    "default": {
+      "trigger": "On the page.",
+      "behaviour": "Tinted fill, status icon, title and message in text-primary. Static: no role, read in reading order."
+    },
+    "live": {
+      "trigger": "live=\"polite\" or live=\"assertive\", for an alert that appears or changes after an action.",
+      "behaviour": "role=\"status\" (polite) or role=\"alert\" (assertive, errors that block the task only), so the new message is announced. The alert element must be in the page before its message changes."
+    },
+    "dismissed": {
+      "trigger": "onDismiss is set and the dismiss button is pressed.",
+      "behaviour": "The alert leaves the page (or open=false when controlled), onDismiss runs, and focus moves to the next control on the page (the one before it when there is none after)."
+    }
+  },
+  "slots": {
+    "title": "Optional: a short summary in sentence case, no full stop (caption-bold). Inline: its own line above the message. Banner: runs into the message on one line.",
+    "children": "The message (caption-regular): what happened and what to do next, one or two sentences. May hold a link to the place to fix it.",
+    "actions": "Optional: one or two Buttons. Inline: variant=\"link\" size=\"sm\", 12 under the message. Banner: size=\"sm\" outline or secondary, at the end of the row (under the text on a phone).",
+    "onDismiss": "Optional: draws a ghost icon-only Button (close, 20) at the end, named by text.dismiss (\"Dismiss\")."
+  },
+  "inheritedProps": {
+    "className": {
+      "description": "Layout only (margin, width, grid placement). Never colour, padding, radius or font."
+    },
+    "id": {
+      "description": "Id of the alert, for aria-describedby on what it is about."
+    },
+    "lang": {
+      "description": "Language of the message when it differs from the page."
+    },
+    "ref": {
+      "type": "Ref<HTMLDivElement>",
+      "description": "Forwarded to the root div."
+    }
+  },
+  "accessibility": [
+    "The status is never colour alone: each variant has its own status icon (D-C1) and a visually hidden word before the message (\"Warning: \", from text), and the words say what happened.",
+    "Static by default: an alert on the page when it loads has no role and is read in reading order. Set live=\"polite\" (role=\"status\") for a result that appears after an action; live=\"assertive\" (role=\"alert\") only for an error that appears after an action and blocks the task. Render the alert first, then change its message, so it is announced.",
+    "The dismiss button is a ghost icon-only Button named \"Dismiss\" (text.dismiss). After it is pressed, focus moves to the next control on the page, never to the page body.",
+    "Title and message are text-primary on the subtle fill (4.5:1 or more); the icon is the status text colour on the same fill.",
+    "Actions are real Buttons or links with their own names; never make the whole alert clickable.",
+    "Never put the only copy of something the person needs in a dismissible alert."
+  ],
+  "related": [
+    {
+      "id": "toast",
+      "relation": "A short confirmation of what the person just did, that goes away on its own, is a Toast."
+    },
+    {
+      "id": "error-summary",
+      "relation": "Errors in a submitted form go in the Error summary and next to their fields, not in an alert."
+    },
+    {
+      "id": "badge",
+      "relation": "The status of one record (Paid, Overdue) is a Badge."
+    }
+  ],
+  "propAliases": {
+    "status": "variant",
+    "type": "variant",
+    "tone": "variant",
+    "intent": "variant",
+    "severity": "variant",
+    "color": "variant",
+    "colour": "variant",
+    "heading": "title",
+    "message": "children",
+    "description": "children",
+    "onClose": "onDismiss",
+    "closable": "onDismiss",
+    "dismissible": "onDismiss",
+    "variant=\"banner\"": "layout",
+    "banner": "layout=\"banner\"",
+    "fullWidth": "layout=\"banner\"",
+    "icon": "nothing: each variant draws its own status icon",
+    "role": "live",
+    "action": "actions"
+  },
+  "valueAliases": {
+    "variant": {
+      "default": "info",
+      "information": "info",
+      "neutral": "info",
+      "primary": "info",
+      "brand": "info",
+      "positive": "success",
+      "completed": "success",
+      "caution": "warning",
+      "attention": "warning",
+      "danger": "error",
+      "destructive": "error",
+      "critical": "error",
+      "negative": "error",
+      "failed": "error"
+    },
+    "layout": {
+      "callout": "inline",
+      "box": "inline",
+      "default": "inline",
+      "page": "banner",
+      "full-width": "banner",
+      "top": "banner"
+    },
+    "live": {
+      "none": "off",
+      "status": "polite",
+      "alert": "assertive"
+    }
+  }
+}
