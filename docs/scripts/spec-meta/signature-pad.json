@@ -1,0 +1,105 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/signature-pad.spec.json. Only judgement lives here; props, values, defaults, tokens and sizes are read from registry/ui/signature-pad.tsx and tokens/tokens.json.",
+  "name": "SignaturePad",
+  "title": "Signature pad",
+  "status": "approved",
+  "summary": "Where a person signs a claim or a declaration on screen: draw with a finger, pen or mouse, or type the full name (the accessible way), with Undo and Clear; the product gets a PNG in dark ink on white.",
+  "group": "forms",
+  "page": "/components/signature-pad",
+  "keywords": [
+    "signature",
+    "sign",
+    "signature pad",
+    "e-signature",
+    "draw signature",
+    "sign here",
+    "declaration",
+    "consent",
+    "typed signature",
+    "canvas"
+  ],
+  "element": "div",
+  "importPath": "@/components/ui/signature-pad",
+  "dependencies": [
+    "@/lib/cn (docs/lib/cn.ts)",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)",
+    "RSSB field.tsx, input.tsx, segmented-control.tsx, button.tsx and Icon (icon.tsx, icon-data.ts)",
+    "No signature library: a canvas with pointer events"
+  ],
+  "variants": {},
+  "sizes": {},
+  "states": {
+    "default": {
+      "trigger": "Nothing drawn or typed.",
+      "behaviour": "The baseline and \"Sign above the line\"; Undo and Clear unavailable."
+    },
+    "hover": {
+      "trigger": "Pointing at the pad in Draw.",
+      "behaviour": "border-primary edge, a crosshair cursor."
+    },
+    "signed": {
+      "trigger": "A stroke ends, or a name is typed.",
+      "behaviour": "The ink in text-primary; onSignatureChange gets the PNG; \"Signature added\" is announced."
+    },
+    "typed": {
+      "trigger": "Type chosen.",
+      "behaviour": "The full name field above the pad; the pad shows the name in heading-4."
+    },
+    "error": {
+      "trigger": "error is set.",
+      "behaviour": "border-error on the pad, the message under it, linked with aria-describedby."
+    },
+    "disabled": {
+      "trigger": "disabled.",
+      "behaviour": "bg-subtle pad, no drawing, the switch and buttons unavailable; the hint says why."
+    }
+  },
+  "slots": {
+    "label": "What the signature confirms: \"Your signature\", \"Signature of the treating doctor\".",
+    "hint": "What signing means, in one sentence."
+  },
+  "inheritedProps": {
+    "className": {
+      "description": "Layout only (margin, width, a grid place). Never colour, height, padding or radius."
+    }
+  },
+  "accessibility": [
+    "Type is on by default: a keyboard or screen reader user signs by typing the full name in a labelled Input (WCAG 2.5.1 and 2.1.1: drawing is never the only way).",
+    "The pad is role=\"img\" named \"Signature drawing area. To sign with the keyboard, choose Type\" (translated).",
+    "Each change is announced in a polite status: \"Signature added\", \"Signature cleared\".",
+    "The pad takes mouse, pen and touch (pointer events) with touch-action none, so a finger draws instead of scrolling.",
+    "The error is linked to the pad with aria-describedby and shown under it."
+  ],
+  "related": [
+    {
+      "id": "checkbox",
+      "relation": "The declaration statement to tick sits above the signature."
+    },
+    {
+      "id": "input",
+      "relation": "The typed name is an RSSB Input."
+    },
+    {
+      "id": "segmented-control",
+      "relation": "Draw / Type is a SegmentedControl sm."
+    },
+    {
+      "id": "print-document",
+      "relation": "The PNG goes into the printed or PDF declaration."
+    }
+  ],
+  "propAliases": {
+    "onChange": "onSignatureChange",
+    "onEnd": "onSignatureChange",
+    "mode": "defaultMode",
+    "typed": "allowTyped",
+    "allowType": "allowTyped"
+  },
+  "valueAliases": {
+    "defaultMode": {
+      "drawn": "draw",
+      "typed": "type",
+      "text": "type"
+    }
+  }
+}

@@ -250,10 +250,10 @@ One batch for the form, display and overlay/navigation waves, so component worke
 | `bg-avatar` | primary-75 `#e6e7f7` | primary-800 `#1c1364` | Avatar fill (letter, filled icon) | User 2026-11-28: the RSSB Figma avatar (lavender circle, indigo icon) | letter `text-avatar` |
 | `text-avatar` | primary-600 `#3725c7` | primary-200 `#c3beee` | Avatar letter and filled icon | User 2026-11-28: the inner colour a step darker than Figma's `#4b3ed3` | on `bg-avatar` |
 | `primary-75` | `#e6e7f7` | `#e6e7f7` | Primitive for the avatar fill | User 2026-11-28: exact Figma avatar fill | — |
-| `bg-warning` | warning-600 `#ffa204` | warning-600 | Inner circle of a warning Modal icon | User 2026-11-28: session warning icon amber | `text-on-warning` |
-| `text-on-warning` | warning-900 `#4d3101` | warning-900 | Icon on `bg-warning` | User 2026-11-28 | on `bg-warning` |
-| `bg-success` | success-600 `#1adf7d` | success-600 | Inner circle of a success Modal icon | 2026-11-28: success shell must match the other tones (T23 review) | `text-on-success` |
-| `text-on-success` | success-900 `#084326` | success-900 | Icon on `bg-success` | 2026-11-28 | on `bg-success` |
+| `bg-warning` | warning-700 `#cc8203` | warning-700 | Inner circle of a warning Modal icon | User 2026-11-28: session warning icon amber | `text-on-warning` |
+| `text-on-warning` | white `#ffffff` | white | White icon on `bg-warning` (3.11:1) | User 2026-11-28: shell icons white on every tone | on `bg-warning` |
+| `bg-success` | success-700 `#15a65e` | success-700 | Inner circle of a success Modal icon | 2026-11-28: success shell must match the other tones (T23 review) | `text-on-success` |
+| `text-on-success` | white `#ffffff` | white | White icon on `bg-success` (3.16:1) | User 2026-11-28: shell icons white on every tone | on `bg-success` |
 | `bg-progress` | primary-600 `#3725c7` | primary-300 `#afa8e9` | ProgressBar indicator, brand Spinner arc | D D-L3: 3:1 against the `bg-muted` track; `bg-primary` is 1.35:1 on the dark track | 8.46:1 on neutral-100; 5.75:1 on neutral-700 |
 | `bg-error` | error-700 `#c20a0a` | error-800 `#790707` | destructive-confirm Button fill | B. Light: error-600 (Figma Error) gives white 4.34:1, so the next step. Dark: error-700 leaves the focus ring at 2.87:1 on the fill and the page gap at 2.89:1, so one step darker (ring 5.20:1) | white 6.28:1 / 11.37:1 |
 | `bg-error-hover` | error-800 `#790707` | error-900 `#490404` | its Hover fill | B. Darker on hover in both themes: no lighter red keeps white at 4.5:1 and the dark focus ring at 3:1 | white 11.37:1 / 16.12:1 |
@@ -426,3 +426,56 @@ Below `breakpoint-sm` (640) every size is a bottom sheet the width of the screen
 | Token | Value | Used for | Reason |
 |---|---|---|---|
 | `label-sm` | 12 / 16 / 500 | Bottom navigation tab labels in the member and pensioner apps | Five tabs share 375 wide, so 14/20 labels wrap mid-word; 10/16 (`label-xs`) is too small for pensioners. 12/16 medium is the Material 3 navigation-bar label (label-medium) and sits between Untitled UI's 12 and iOS's 10 tab labels. |
+
+## 18. QR code plate (D9)
+
+A QR code has to be dark modules on a light ground in both themes: many phone scanners do not read a reversed (light on dark) code, and payment and member-card codes are scanned at counters with whatever phone is at hand. No semantic token stays white and near-black in dark, so the QrCode block gets its own pair.
+
+| Token | Light | Dark (proposed) | Used for | Contrast |
+|---|---|---|---|---|
+| `bg-qr` | white `#ffffff` | white `#ffffff` | The plate behind a QR code, quiet zone included; the paper of a SignaturePad PNG | fill |
+| `text-qr` | neutral-900 `#10161d` | neutral-900 `#10161d` | The dark modules of a QR code; the ink of a SignaturePad PNG | 18.19:1 on `bg-qr` in both themes |
+
+In dark the white plate sits on `bg-surface` with its own `border-default` edge, as payment apps show a code in dark mode.
+
+## 19. Data visualisation (D10)
+
+The RSSB Figma and the earlier token waves have no chart colours: the "for illustrations and charts" tints (primary-100, error-100 ...) are too pale to carry a series (1.2 to 1.5:1 on white). Charts need three jobs, each with its own rule: categorical (which series), sequential (how much, in order) and status (good, attention, bad). Validated with the data-visualisation palette checker (OKLab ΔE ×100 under Machado 2009 protan and deutan simulation, OKLCH lightness band, chroma floor, contrast) against `bg-surface` in both themes (white, and neutral-800 `#1a222c`).
+
+**Categorical**, in this fixed order. Slot 1 is the RSSB indigo, so a one-series chart is on brand; the other seven hues are new primitives with one value for both themes (each clears 3:1 on white and on the dark surface). The order was chosen by trying every order of slots 2 to 8 and keeping the one with the largest smallest neighbour difference in both themes whose first three also pass when every pair is compared.
+
+| Token | Light | Dark (proposed) | Contrast light / dark (`bg-surface`) |
+|---|---|---|---|
+| `bg-chart-1` | primary-500 `#4c3bcd` | primary-400 `#877cdd` | 7.46 / 4.55 |
+| `bg-chart-2` | `chart-amber` `#bd7f00` | same | 3.39 / 4.74 |
+| `bg-chart-3` | `chart-magenta` `#d64c88` | same | 4.00 / 4.01 |
+| `bg-chart-4` | `chart-green` `#5f8a00` | same | 4.10 / 3.91 |
+| `bg-chart-5` | `chart-violet` `#b25fb7` | same | 4.03 / 3.98 |
+| `bg-chart-6` | `chart-orange` `#e0601e` | same | 3.58 / 4.48 |
+| `bg-chart-7` | `chart-blue` `#2a78d6` | same | 4.42 / 3.63 |
+| `bg-chart-8` | `chart-teal` `#0e9467` | same | 3.85 / 4.16 |
+
+Checker results: neighbours (bars, stacks, lines, donut, including the 8 to 1 wrap) worst colour-blind ΔE 11.6 (green beside magenta, deutan; target 8) and worst normal-vision ΔE 20.4 (floor 15) in both themes; every pair of the first three: worst colour-blind ΔE 13.1, normal 18.9. All eight sit inside the lightness band (light 0.43 to 0.77, dark 0.48 to 0.67) with chroma above 0.1. Past three series in a chart where every pair can touch (scatter, map), fold into Other; the Chart component adds patterns past four series in stacked bars and donuts and dashes past four lines, so identity never rests on colour alone.
+
+**Sequential**, one indigo hue in five steps, all existing primitives. Light runs light to dark and dark runs dark to light, so "more" always stands further from the surface. Checked as an ordinal ramp: steps rise monotonically, each lightness step at least 0.06, the step nearest the surface at least 2:1 (light primary-300 2.19:1 on white; dark primary-500 2.15:1 on neutral-800).
+
+| Token | Light | Dark (proposed) |
+|---|---|---|
+| `bg-chart-sequential-1` | primary-300 `#afa8e9` | primary-500 `#4c3bcd` |
+| `bg-chart-sequential-2` | primary-400 `#877cdd` | primary-400 `#877cdd` |
+| `bg-chart-sequential-3` | primary-500 `#4c3bcd` | primary-300 `#afa8e9` |
+| `bg-chart-sequential-4` | primary-700 `#2c1e9f` | primary-200 `#c3beee` |
+| `bg-chart-sequential-5` | primary-800 `#1c1364` | primary-50 `#ebe9f9` |
+
+**Status**, the RSSB status hues at the step that clears 3:1 as a mark (the badge and banner steps are text or tint steps). Red beside amber is only ΔE 5.2 apart for deutan readers, so status series always carry their label, and the legend a status icon.
+
+| Token | Light | Dark (proposed) | Contrast light / dark |
+|---|---|---|---|
+| `bg-chart-success` | success-700 `#15a65e` | success-600 `#1adf7d` | 3.16 / 9.09 |
+| `bg-chart-warning` | warning-700 `#cc8203` | warning-600 `#ffa204` | 3.11 / 7.96 |
+| `bg-chart-error` | error-600 `#f20d0d` | error-400 `#f76e6e` | 4.34 / 5.66 |
+| `bg-chart-neutral` | neutral-500 `#637083` | neutral-500 `#637083` | 5.03 / 3.19 |
+
+**Plot heights** (component tokens, no Figma source): `chart-sm-height` 160px (under a StatCard figure), `chart-md-height` 240px (the default; Untitled UI's line, bar and pie charts are 240 tall), `chart-lg-height` 320px (the one chart of a report page).
+
+Gridlines and axes reuse `border-default` (gridlines) and `border-soft` (the baseline); tick labels `text-muted`; values and legend labels `text-secondary` and `text-primary`. Text never takes a series colour.

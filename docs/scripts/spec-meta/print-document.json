@@ -1,0 +1,97 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/print-document.spec.json. Only judgement lives here; props, values, defaults, tokens and sizes are read from registry/ui/print-document.tsx and tokens/tokens.json.",
+  "name": "PrintDocument",
+  "title": "Print layout",
+  "status": "approved",
+  "summary": "A document people print or save as PDF, such as a payment receipt or a contribution statement: an A4 sheet on screen that prints as the page itself, on A4 with RSSB's margins and page numbers, always light, with a PrintButton that prints it alone.",
+  "group": "patterns",
+  "page": "/components/print-document",
+  "keywords": [
+    "print",
+    "print layout",
+    "printable",
+    "receipt",
+    "payment receipt",
+    "statement",
+    "contribution statement",
+    "certificate",
+    "pdf",
+    "a4",
+    "print css",
+    "invoice"
+  ],
+  "element": "article",
+  "importPath": "@/components/ui/print-document",
+  "dependencies": [
+    "@/lib/cn (docs/lib/cn.ts)",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)",
+    "RSSB Button and Icon (PrintButton)",
+    "RSSB DescriptionList, Table, SummaryTotal and QrCode passed in"
+  ],
+  "variants": {},
+  "sizes": {},
+  "states": {
+    "default": {
+      "trigger": "On screen.",
+      "behaviour": "An A4 sheet (at most 210mm wide, at least 297mm tall from 640) with border-default, radius-lg and shadow-subtle."
+    },
+    "print": {
+      "trigger": "Printed or saved as PDF.",
+      "behaviour": "No edge, shadow or padding; @page A4, 16mm margins (20mm at the bottom) and \"1 / 2\" page numbers; rows never split; table headers repeat; data-print=\"hide\" left out; light theme."
+    },
+    "printing-alone": {
+      "trigger": "A PrintButton pressed.",
+      "behaviour": "Everything else on the page is hidden while the print dialog is open."
+    }
+  },
+  "slots": {
+    "title": "The document's name, its h1: \"Payment receipt\".",
+    "reference": "Its reference: \"Receipt RCT-2026-118734\".",
+    "issued": "When it was issued: \"Issued 28 November 2026\".",
+    "logo": "The RSSB logo <img> (alt \"RSSB\").",
+    "organisation": "The issuer's name and address, one line each.",
+    "meta": "A DescriptionList: member, employer, period, payment method.",
+    "footer": "The legal line and how to check the document.",
+    "qr": "A QrCode size=\"sm\" for the verification page.",
+    "children": "The lines: a Table, then a SummaryTotal."
+  },
+  "inheritedProps": {
+    "className": {
+      "description": "Layout only (margin, width, a grid place). Never colour, padding or radius."
+    },
+    "id": {
+      "description": "Set it when a PrintButton prints this document (documentId)."
+    }
+  },
+  "accessibility": [
+    "An <article> with the document's h1; the Table keeps its caption and header cells, so a screen reader reads the document as on paper.",
+    "PrintButton is a labelled Button (\"Print receipt\"); the browser's own print dialog does the rest.",
+    "The print uses the light tokens: text-primary on bg-surface, 18:1 on paper."
+  ],
+  "related": [
+    {
+      "id": "document-viewer",
+      "relation": "Shows a stored PDF; PrintDocument builds the document from data and prints it."
+    },
+    {
+      "id": "table",
+      "relation": "The lines of a statement."
+    },
+    {
+      "id": "summary-total",
+      "relation": "The total of a receipt or statement."
+    },
+    {
+      "id": "qr-code",
+      "relation": "The verification code in the footer."
+    }
+  ],
+  "propAliases": {
+    "heading": "title",
+    "number": "reference",
+    "date": "issued",
+    "issuer": "organisation",
+    "onPrint": "PrintButton"
+  },
+  "valueAliases": {}
+}

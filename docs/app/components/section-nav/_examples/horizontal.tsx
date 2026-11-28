@@ -5,7 +5,7 @@ export function HorizontalRow() {
     <SectionNav
       layout="horizontal"
       current="medical"
-      label="Case sections"
+      label="Review sections"
       items={[
         { id: "summary", label: "Summary" },
         { id: "member", label: "Member" },

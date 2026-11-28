@@ -156,8 +156,98 @@
       "utility": "background-color"
     },
     {
+      "class": "bg-qr",
+      "token": "bg-qr",
+      "utility": "background-color"
+    },
+    {
       "class": "bg-progress",
       "token": "bg-progress",
+      "utility": "background-color"
+    },
+    {
+      "class": "bg-chart-1",
+      "token": "bg-chart-1",
+      "utility": "background-color"
+    },
+    {
+      "class": "bg-chart-2",
+      "token": "bg-chart-2",
+      "utility": "background-color"
+    },
+    {
+      "class": "bg-chart-3",
+      "token": "bg-chart-3",
+      "utility": "background-color"
+    },
+    {
+      "class": "bg-chart-4",
+      "token": "bg-chart-4",
+      "utility": "background-color"
+    },
+    {
+      "class": "bg-chart-5",
+      "token": "bg-chart-5",
+      "utility": "background-color"
+    },
+    {
+      "class": "bg-chart-6",
+      "token": "bg-chart-6",
+      "utility": "background-color"
+    },
+    {
+      "class": "bg-chart-7",
+      "token": "bg-chart-7",
+      "utility": "background-color"
+    },
+    {
+      "class": "bg-chart-8",
+      "token": "bg-chart-8",
+      "utility": "background-color"
+    },
+    {
+      "class": "bg-chart-sequential-1",
+      "token": "bg-chart-sequential-1",
+      "utility": "background-color"
+    },
+    {
+      "class": "bg-chart-sequential-2",
+      "token": "bg-chart-sequential-2",
+      "utility": "background-color"
+    },
+    {
+      "class": "bg-chart-sequential-3",
+      "token": "bg-chart-sequential-3",
+      "utility": "background-color"
+    },
+    {
+      "class": "bg-chart-sequential-4",
+      "token": "bg-chart-sequential-4",
+      "utility": "background-color"
+    },
+    {
+      "class": "bg-chart-sequential-5",
+      "token": "bg-chart-sequential-5",
+      "utility": "background-color"
+    },
+    {
+      "class": "bg-chart-success",
+      "token": "bg-chart-success",
+      "utility": "background-color"
+    },
+    {
+      "class": "bg-chart-warning",
+      "token": "bg-chart-warning",
+      "utility": "background-color"
+    },
+    {
+      "class": "bg-chart-error",
+      "token": "bg-chart-error",
+      "utility": "background-color"
+    },
+    {
+      "class": "bg-chart-neutral",
+      "token": "bg-chart-neutral",
       "utility": "background-color"
     },
     {
@@ -273,6 +363,11 @@
     {
       "class": "text-avatar",
       "token": "text-avatar",
+      "utility": "color"
+    },
+    {
+      "class": "text-qr",
+      "token": "text-qr",
       "utility": "color"
     },
     {
@@ -729,6 +824,21 @@
       "class": "size-progress-circle-lg-size",
       "token": "progress-circle-lg-size",
       "utility": "component size: size, width, height"
+    },
+    {
+      "class": "h-chart-sm-height",
+      "token": "chart-sm-height",
+      "utility": "component size: height, minHeight, width, minWidth, size"
+    },
+    {
+      "class": "h-chart-md-height",
+      "token": "chart-md-height",
+      "utility": "component size: height, minHeight, width, minWidth, size"
+    },
+    {
+      "class": "h-chart-lg-height",
+      "token": "chart-lg-height",
+      "utility": "component size: height, minHeight, width, minWidth, size"
     },
     {
       "class": "h-logo-height",

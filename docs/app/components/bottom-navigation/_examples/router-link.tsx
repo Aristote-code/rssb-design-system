@@ -3,7 +3,7 @@ import { BottomNavigation, BottomNavigationItem } from "@/registry/ui/bottom-nav
 
 export function RouterNavigation() {
   return (
-    <BottomNavigation position="static">
+    <BottomNavigation position="static" aria-label="Member portal">
       <BottomNavigationItem asChild icon="home-3" current>
         <NextLink href="#home">Home</NextLink>
       </BottomNavigationItem>

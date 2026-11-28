@@ -92,7 +92,8 @@ for (const t of json.color.tokens) for (const th of themes) {
 }
 // Text tokens must say which surfaces they are read on (or that they are exempt).
 for (const t of json.color.tokens.filter((t) => t.name.startsWith("text-"))) {
-  if (!/Read on `/.test(t.usage) && !/Exempt/.test(t.usage)) err(`color/${t.name}: usage does not name the surfaces it is read on`);
+  // An on-colour that only ever draws an icon says "Shown on" (3:1, graphics) instead of "Read on" (4.5:1).
+  if (!/Read on `/.test(t.usage) && !/Exempt/.test(t.usage) && !/icon[^.]*\. Shown on `/.test(t.usage)) err(`color/${t.name}: usage does not name the surfaces it is read on`);
   for (const m of t.usage.matchAll(/`([^`]+)`/g)) if (!colour.has(m[1])) err(`color/${t.name}: usage names unknown token ${m[1]}`);
 }
 

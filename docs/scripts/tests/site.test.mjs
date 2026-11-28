@@ -108,7 +108,9 @@ section("GROUPED COMPONENT NAV");
   const { DOCS } = await import("./_lib.mjs");
   const live = built.filter((c) => existsSync(path.join(DOCS, "app", c.meta.page, "page.tsx")));
   const want = {};
-  for (const c of live) (want[TITLES[c.meta.group] ?? c.meta.group] ??= []).push(c.meta.title ?? c.meta.name);
+  // An unknown group shows its id, capitalised (lib/nav.ts groupTitle): "patterns" is "Patterns".
+  const title = (g) => TITLES[g] ?? g.charAt(0).toUpperCase() + g.slice(1);
+  for (const c of live) (want[title(c.meta.group)] ??= []).push(c.meta.title ?? c.meta.name);
   const { ctx, page } = await open(browser, "/components/button");
   const got = await page.evaluate(() =>
     Object.fromEntries(

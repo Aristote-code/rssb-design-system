@@ -1,0 +1,103 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/form-wizard.spec.json. Only judgement lives here; props, values, defaults, tokens and sizes are read from registry/ui/form-wizard.tsx and tokens/tokens.json.",
+  "name": "FormWizard",
+  "title": "Form wizard",
+  "status": "approved",
+  "summary": "The page layout of a long form in steps: the form's title and Save and exit, a Stepper rail beside the step (above it below 1024), the current step's heading and fields, and a sticky ActionFooter with Back and Continue. The last step is a review of every answer.",
+  "group": "patterns",
+  "page": "/components/form-wizard",
+  "keywords": [
+    "wizard",
+    "form wizard",
+    "multi-step form",
+    "multistep",
+    "stepped form",
+    "step form",
+    "application form",
+    "save and exit",
+    "review step",
+    "onboarding form",
+    "pension application",
+    "registration flow"
+  ],
+  "element": "div",
+  "importPath": "@/components/ui/form-wizard",
+  "dependencies": [
+    "@/lib/cn (docs/lib/cn.ts)",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)",
+    "RSSB Stepper (docs/registry/ui/stepper.tsx) and its Icon",
+    "RSSB ActionFooter and Button, passed in as footer and saveExit"
+  ],
+  "variants": {},
+  "sizes": {},
+  "states": {
+    "default": {
+      "trigger": "From the lg breakpoint (1024).",
+      "behaviour": "The vertical Stepper in a rail 256 wide at the start, sticky while the step scrolls; the step at most 640 wide beside it; the footer pinned to the bottom of the screen."
+    },
+    "stacked": {
+      "trigger": "Below 1024.",
+      "behaviour": "A horizontal Stepper above the step (from 640), its compact \"Step 2 of 5\" form below 640; the step full width."
+    },
+    "step-change": {
+      "trigger": "current changes.",
+      "behaviour": "Focus moves to the new step's heading (tabIndex -1, no focus ring on a mouse change), scrolled into view, so reading starts at the top of the new step."
+    }
+  },
+  "slots": {
+    "title": "The form's name, the page's h1: \"Pension application\".",
+    "description": "One line under the title: who it is for, or \"Saved 28 November\".",
+    "saveExit": "One tertiary Button: \"Save and exit\". It saves the answers so far and leaves; never a second primary.",
+    "stepTitle": "The current step's heading (h2): the step's label, or a question.",
+    "stepDescription": "One line under the step heading: what this step asks for.",
+    "footer": "An ActionFooter position=\"sticky\" align=\"between\": Back (outline) at the start and Continue (primary) at the end; on the first step only Continue, on the review step Submit application.",
+    "children": "The step's fields (FormSections, Fields) or, on the review step, one Card per section with an Edit button that calls onStepSelect."
+  },
+  "inheritedProps": {
+    "className": {
+      "description": "Layout only (margin, width, a grid place). Never colour, padding or radius."
+    },
+    "ref": {
+      "type": "Ref<HTMLDivElement>",
+      "description": "Forwarded to the wizard's root <div>."
+    }
+  },
+  "accessibility": [
+    "One h1 (the form's title) and one h2 (the step's heading); the Stepper is a nav landmark named by stepperText.label (\"Pension application steps\").",
+    "When the step changes, focus moves to the new step's heading, so keyboard and screen reader users start at its top; the browser's own scroll restores nothing.",
+    "Below 1024 the rail's Stepper is display:none and the top Stepper shows: only one Stepper is ever in the accessibility tree.",
+    "Errors on Continue go in an ErrorSummary at the top of the step, focused, as on any form; never advance with errors.",
+    "The sticky footer covers the bottom of the page: the page keeps scroll-padding-bottom its height so a focused field is never hidden under it."
+  ],
+  "related": [
+    {
+      "id": "stepper",
+      "relation": "The steps themselves; FormWizard places one in a rail (or above the step) and keeps it in step with current."
+    },
+    {
+      "id": "action-footer",
+      "relation": "The footer of every step: position=\"sticky\" align=\"between\"."
+    },
+    {
+      "id": "form-section",
+      "relation": "A step with several groups of fields is FormSections, stacked."
+    },
+    {
+      "id": "editable-card",
+      "relation": "The review step: one card per section with its answers and an Edit button."
+    },
+    {
+      "id": "error-summary",
+      "relation": "Errors found on Continue, at the top of the step."
+    }
+  ],
+  "propAliases": {
+    "currentStep": "current",
+    "activeStep": "current",
+    "onStepClick": "onStepSelect",
+    "heading": "title",
+    "actions": "footer",
+    "onSaveAndExit": "saveExit"
+  },
+  "valueAliases": {}
+}

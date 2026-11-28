@@ -1,0 +1,109 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/error-page.spec.json. Only judgement lives here; props, values, defaults, tokens and sizes are read from registry/ui/error-page.tsx and tokens/tokens.json.",
+  "name": "ErrorPage",
+  "title": "Error pages",
+  "status": "approved",
+  "summary": "The page shown when a page cannot be shown: not found (404), no access (403), a server error (500) or maintenance. The kind's illustration, a code, the title and description in plain words, a way back and the main action, and the reference to quote to support.",
+  "group": "patterns",
+  "page": "/components/error-page",
+  "keywords": [
+    "error page",
+    "404",
+    "403",
+    "500",
+    "503",
+    "not found",
+    "page not found",
+    "forbidden",
+    "access denied",
+    "no access",
+    "server error",
+    "something went wrong",
+    "maintenance",
+    "down for maintenance",
+    "oops"
+  ],
+  "element": "div",
+  "importPath": "@/components/ui/error-page",
+  "dependencies": [
+    "@/lib/cn (docs/lib/cn.ts)",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)",
+    "RSSB illustrations (docs/registry/illustrations: no-results, no-access, could-not-load, maintenance and parts.tsx) and Icon",
+    "RSSB Buttons passed in as actions"
+  ],
+  "variants": {},
+  "sizes": {},
+  "states": {
+    "default": {
+      "trigger": "kind=\"not-found\" (the first kind).",
+      "behaviour": "The no-results illustration, \"Error 404\", \"Page not found\"."
+    },
+    "forbidden": {
+      "trigger": "kind=\"forbidden\".",
+      "behaviour": "The no-access illustration, \"Error 403\", \"You do not have access to this page\"."
+    },
+    "server-error": {
+      "trigger": "kind=\"server-error\".",
+      "behaviour": "The could-not-load illustration, \"Error 500\", a reference for support."
+    },
+    "maintenance": {
+      "trigger": "kind=\"maintenance\".",
+      "behaviour": "The maintenance illustration, no code, when the service will be back."
+    },
+    "active": {
+      "trigger": "The main action (the last action) hovered or keyboard-focused.",
+      "behaviour": "The illustration plays its story, as in an EmptyState; nothing moves under reduced motion."
+    }
+  },
+  "slots": {
+    "title": "The title, in place of the kind's default: an h1, or an h2 (titleAs) inside an app shell whose TopBar holds the page's h1.",
+    "description": "One or two sentences in place of the default: when the service is back, what to do.",
+    "actions": "A safe way back (Button outline: Go back), then the main action (Button primary: Go to dashboard, Try again, Check status).",
+    "children": "A help line under the actions: the RSSB call centre number, a status page link."
+  },
+  "inheritedProps": {
+    "className": {
+      "description": "Layout only (margin, width, a grid place). Never colour, padding or radius."
+    }
+  },
+  "accessibility": [
+    "The title is the page's only h1 on a page of its own; inside an app shell whose TopBar already renders the h1, titleAs=\"h2\". The illustration is decorative (aria-hidden).",
+    "Say what happened and what to do in the person's words: no jokes, no \"Oops\", no blame, no stack trace.",
+    "Below 640 the actions stack full width with the main action on top; in the DOM the safe action stays first.",
+    "Send the right HTTP status with the page (404, 403, 500, 503 with Retry-After), so assistive tech and crawlers get it too."
+  ],
+  "related": [
+    {
+      "id": "empty-state",
+      "relation": "A region of a page that is empty or failed; ErrorPage is the whole page."
+    },
+    {
+      "id": "alert",
+      "relation": "A failed action on a page that still works."
+    },
+    {
+      "id": "button",
+      "relation": "The actions: outline for the way back, primary for the main action."
+    }
+  ],
+  "propAliases": {
+    "status": "kind",
+    "type": "kind",
+    "variant": "kind",
+    "heading": "title",
+    "errorCode": "code",
+    "requestId": "reference",
+    "traceId": "reference"
+  },
+  "valueAliases": {
+    "kind": {
+      "404": "not-found",
+      "403": "forbidden",
+      "500": "server-error",
+      "503": "maintenance",
+      "notFound": "not-found",
+      "unauthorized": "forbidden",
+      "error": "server-error"
+    }
+  }
+}

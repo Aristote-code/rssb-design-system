@@ -100,6 +100,10 @@
     {
       "id": "field",
       "relation": "The label and the error under the zone are the Field parts."
+    },
+    {
+      "id": "photo-capture",
+      "relation": "One photo taken with the camera or chosen from the device: PhotoCapture is this zone with Take photo in actions and the camera icon."
     }
   ],
   "propAliases": {

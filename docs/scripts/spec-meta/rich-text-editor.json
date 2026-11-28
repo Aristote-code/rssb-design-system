@@ -1,0 +1,57 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/rich-text-editor.spec.json. Only judgement lives here; props, values, defaults, tokens and sizes are read from registry/ui/rich-text-editor.tsx and tokens/tokens.json.",
+  "name": "RichTextEditor",
+  "title": "Rich text editor",
+  "status": "approved",
+  "summary": "A small editor for formatted notes (a claims officer's comment, a decision reason): bold, italic, bulleted and numbered lists and links, a soft character count, and clean HTML out. No editor library and no execCommand.",
+  "group": "forms",
+  "page": "/components/rich-text-editor",
+  "keywords": ["rich text", "editor", "wysiwyg", "text editor", "formatting", "bold", "italic", "list", "link", "comment", "notes", "html", "contenteditable"],
+  "element": "div",
+  "importPath": "@/components/ui/rich-text-editor",
+  "dependencies": [
+    "@/lib/cn (docs/lib/cn.ts)",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)",
+    "RSSB field.tsx, button.tsx, input.tsx and Icon (icon.tsx, icon-data.ts)",
+    "No editor library: contenteditable with formatting on the DOM in this file (document.execCommand is deprecated)"
+  ],
+  "variants": {},
+  "sizes": {},
+  "states": {
+    "default": { "trigger": "At rest.", "behaviour": "The toolbar above the field box (border-soft, shadow-control); the hint and the count under it." },
+    "hover": { "trigger": "Pointing at the box.", "behaviour": "border-primary edge." },
+    "focus": { "trigger": "The box gets focus.", "behaviour": "border-primary with the focus ring; the toolbar shows the formats at the caret (aria-pressed)." },
+    "pressed": { "trigger": "A format is on at the caret.", "behaviour": "Its button filled bg-muted, its icon bold." },
+    "link": { "trigger": "Link or Ctrl/Cmd + K.", "behaviour": "A row under the toolbar with the address field, Add link and Remove link or Cancel." },
+    "over-limit": { "trigger": "More text than characterLimit.", "behaviour": "The count in text-error, the box border-error; nothing is cut." },
+    "error": { "trigger": "error is set.", "behaviour": "border-error and the message under the box." },
+    "disabled": { "trigger": "disabled.", "behaviour": "Not editable, the toolbar unavailable, bg-subtle box." }
+  },
+  "slots": {
+    "label": "What to write: \"Officer's comment\".",
+    "hint": "What to write and what to leave out."
+  },
+  "inheritedProps": {
+    "className": { "description": "Layout only (margin, width, a grid place). Never colour, height, padding or radius." }
+  },
+  "accessibility": [
+    "The box is role=\"textbox\" aria-multiline, named by the label, described by the hint (or error) and the count.",
+    "The toolbar is role=\"toolbar\" with one tab stop; Left, Right, Home and End move along it (WAI-ARIA APG toolbar). Each button is named and has aria-pressed.",
+    "Shortcuts: Ctrl or Cmd + B, I and K; Ctrl or Cmd + Z and Shift + Z (or Y) undo and redo.",
+    "The list buttons show words (the free icon set has no list icons) and their names contain those words (WCAG 2.5.3).",
+    "The count reads in words for screen readers: \"You have 23 characters too many\"."
+  ],
+  "related": [
+    { "id": "textarea", "relation": "Plain text with no formatting: a reason, a description. Most notes are a Textarea." },
+    { "id": "input", "relation": "The link address field." },
+    { "id": "timeline", "relation": "Saved comments show in a Timeline with their author and time." }
+  ],
+  "propAliases": {
+    "value": "defaultValue",
+    "onChange": "onValueChange",
+    "maxLength": "characterLimit",
+    "limit": "characterLimit",
+    "minRows": "rows"
+  },
+  "valueAliases": {}
+}

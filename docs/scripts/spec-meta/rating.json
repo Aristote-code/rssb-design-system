@@ -1,0 +1,111 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/rating.spec.json. Only judgement lives here; props, values, defaults, tokens and sizes are read from registry/ui/rating.tsx and tokens/tokens.json.",
+  "name": "Rating",
+  "title": "Rating",
+  "status": "approved",
+  "summary": "Stars out of five: a question (how was the service at the facility?) as a radio group with a word for each value, or read-only, the average with its figure and count.",
+  "group": "forms",
+  "page": "/components/rating",
+  "keywords": [
+    "rating",
+    "stars",
+    "star rating",
+    "review",
+    "feedback",
+    "score",
+    "satisfaction",
+    "facility rating",
+    "service feedback",
+    "average rating"
+  ],
+  "element": "fieldset",
+  "importPath": "@/components/ui/rating",
+  "dependencies": [
+    "@/lib/cn (docs/lib/cn.ts)",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)",
+    "RSSB field.tsx (Fieldset) and Icon (icon.tsx, icon-data.ts): the star in linear and bold"
+  ],
+  "variants": {},
+  "sizes": {
+    "sm": {
+      "use": "16 stars 8 apart, 24 x 36 targets: read-only in a list row or a table; a question only on pointer screens."
+    },
+    "md": {
+      "use": "20 stars, 24 x 40 targets (default): the question in a form."
+    },
+    "lg": {
+      "use": "24 stars, 28 x 48 targets: the one question on a feedback screen, a mobile form."
+    }
+  },
+  "states": {
+    "default": {
+      "trigger": "At rest.",
+      "behaviour": "Chosen stars bold in icon-brand, the rest linear in icon-default; the value word beside them."
+    },
+    "hover": {
+      "trigger": "Pointing at a star.",
+      "behaviour": "Previews the fill and the word up to that star."
+    },
+    "focus": {
+      "trigger": "A star's radio gets keyboard focus.",
+      "behaviour": "The focus ring around the star's target."
+    },
+    "error": {
+      "trigger": "error is set.",
+      "behaviour": "The message under the stars, named by the fieldset; the radios get aria-invalid."
+    },
+    "disabled": {
+      "trigger": "disabled.",
+      "behaviour": "Stars in icon-disabled, every radio disabled; the hint stays."
+    },
+    "read-only": {
+      "trigger": "readOnly.",
+      "behaviour": "One image named \"4.5 out of 5 stars\", halves drawn, with the figure and the count."
+    }
+  },
+  "slots": {
+    "label": "The question (\"How was the service at the facility?\"), or what is rated when read-only.",
+    "labels": "One word per value: [\"Very poor\", \"Poor\", \"Okay\", \"Good\", \"Excellent\"]."
+  },
+  "inheritedProps": {
+    "className": {
+      "description": "Layout only (margin, width, a grid place). Never colour, height, padding or radius."
+    }
+  },
+  "accessibility": [
+    "The question is a fieldset and legend holding one native radio per star, named \"3 stars, Okay\" (translated): arrows move and choose, as any radio group.",
+    "The value word is shown beside the stars, so the meaning is never the star count or colour alone.",
+    "Each star's radio is a target as tall as a control of its size (36, 40, 48) and at least 24 wide (WCAG 2.5.8), without spacing the stars apart; the focus ring draws around it.",
+    "Read-only is role=\"img\" named \"Kibagabaga Hospital: 4.5 out of 5 stars\"; the figure beside it is hidden from screen readers so it is not read twice.",
+    "clearable lets the chosen star clear an optional answer; a required one is validated on submit."
+  ],
+  "related": [
+    {
+      "id": "radio",
+      "relation": "Named choices, or a scale whose points need words more than stars."
+    },
+    {
+      "id": "textarea",
+      "relation": "The follow-up \"What could be better?\" under the stars."
+    },
+    {
+      "id": "segmented-control",
+      "relation": "A short choice that changes a view, not an answer."
+    }
+  ],
+  "propAliases": {
+    "onChange": "onValueChange",
+    "total": "max",
+    "stars": "max",
+    "reviews": "count",
+    "words": "labels",
+    "allowClear": "clearable"
+  },
+  "valueAliases": {
+    "size": {
+      "small": "sm",
+      "medium": "md",
+      "large": "lg"
+    }
+  }
+}

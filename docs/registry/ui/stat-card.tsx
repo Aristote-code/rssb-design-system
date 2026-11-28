@@ -10,6 +10,8 @@
  *                   figures), and an optional change indicator after the value: an arrow, the
  *                   amount and the words that say what it is compared with ("vs last month"). An
  *                   optional action (a "View all" link, a menu) sits at the top end.
+ *                   With chart, a Chart sits 16 under the figure and fills the card: the figure is
+ *                   its header (Untitled UI's metric card with a chart).
  *   tile            a compact tile for a row of counts or a breakdown inside a card (a Card,
  *                   subtle, padding md): the label over the value in content-bold. No icon, no
  *                   change, no action.
@@ -136,13 +138,15 @@ export type StatCardProps = Omit<React.HTMLAttributes<HTMLDivElement>, "children
   action?: React.ReactNode;
   /** banner only: one line under the figure: "12 have waited more than 30 days". */
   description?: React.ReactNode;
+  /** card only: a Chart under the figure, 16 below it, filling the card (the figure is its header; give the Chart hideTitle). */
+  chart?: React.ReactNode;
   /** The hidden words read before the change, from the translation files: up ("Up"), down ("Down"), flat ("No change"). */
   text?: Partial<StatCardText>;
 };
 
 /** A dashboard figure with its label and, optionally, a featured icon, how it changed and an action. */
 export const StatCard = React.forwardRef<HTMLDivElement, StatCardProps>(function StatCard(
-  { variant = "card", label, value, icon, change, trend = "flat", tone, changeContext, action, description, text, className, ...props },
+  { variant = "card", label, value, icon, change, trend = "flat", tone, changeContext, action, description, chart, text, className, ...props },
   ref,
 ) {
   const words = { ...defaultStatCardText, ...text };
@@ -153,6 +157,9 @@ export const StatCard = React.forwardRef<HTMLDivElement, StatCardProps>(function
   }
   if (process.env.NODE_ENV !== "production" && banner && change !== undefined) {
     console.warn("StatCard: a banner has no change; give the context in description.");
+  }
+  if (process.env.NODE_ENV !== "production" && variant !== "card" && chart) {
+    console.warn("StatCard: chart is for the card variant.");
   }
   if (process.env.NODE_ENV !== "production" && !banner && description) {
     console.warn("StatCard: description is for the banner variant.");
@@ -244,6 +251,7 @@ export const StatCard = React.forwardRef<HTMLDivElement, StatCardProps>(function
   return (
     <div ref={ref} {...props} data-rssb="stat-card" data-variant="card" className={cn("grid min-w-0", className)}>
       <Card padding="md">
+      <div className={cn("flex min-w-0 flex-col", chart ? "gap-16" : undefined)}>
       {holder ? (
         <div className="flex min-w-0 flex-col gap-16">
           <div data-part="top" className="flex items-start justify-between gap-16">
@@ -258,6 +266,12 @@ export const StatCard = React.forwardRef<HTMLDivElement, StatCardProps>(function
           {actionSlot}
         </div>
       )}
+      {chart ? (
+        <div data-part="chart" className="min-w-0">
+          {chart}
+        </div>
+      ) : null}
+      </div>
       </Card>
     </div>
   );

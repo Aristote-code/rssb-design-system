@@ -1,0 +1,59 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/carousel.spec.json. Only judgement lives here; props, values, defaults, tokens and sizes are read from registry/ui/carousel.tsx and tokens/tokens.json.",
+  "name": "Carousel",
+  "title": "Carousel",
+  "status": "approved",
+  "summary": "One slide at a time from a short set (photos of evidence, a three-screen onboarding), moved with Previous and Next, dots, swipe or the arrow keys; never moves by itself unless autoplay is set, and then with Pause.",
+  "group": "display",
+  "page": "/components/carousel",
+  "keywords": ["carousel", "slider", "slideshow", "gallery", "image gallery", "photos", "onboarding", "swipe", "slides", "dots", "evidence photos"],
+  "element": "section",
+  "importPath": "@/components/ui/carousel",
+  "dependencies": [
+    "@/lib/cn (docs/lib/cn.ts)",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)",
+    "RSSB Button and Icon (icon.tsx, icon-data.ts)",
+    "No carousel library: CSS scroll snap for the swipe"
+  ],
+  "variants": {},
+  "sizes": {},
+  "states": {
+    "default": { "trigger": "At rest.", "behaviour": "The current slide; the others inert. Controls over (overlay) or under (below) the slides." },
+    "focus": { "trigger": "Keyboard focus on a control or the slides.", "behaviour": "The focus ring; Left and Right move, Home and End go to the ends." },
+    "swiping": { "trigger": "A swipe or a trackpad scroll.", "behaviour": "The track snaps to the next slide; the dots follow." },
+    "autoplay": { "trigger": "autoplay set.", "behaviour": "Moves every few seconds with a Pause button; pauses on hover or focus, starts paused under reduced motion; the live region is off while it plays." }
+  },
+  "slots": {
+    "children": "CarouselSlide elements, two to about seven.",
+    "label": "What the slides are: \"Photos of the accident scene\"."
+  },
+  "inheritedProps": {
+    "className": { "description": "Layout only (margin, width, a grid place). Never colour, height, padding or radius." }
+  },
+  "accessibility": [
+    "WAI-ARIA APG carousel: a section with aria-roledescription=\"carousel\" named by label; each slide a group with aria-roledescription=\"slide\" named \"2 of 5\" plus its label.",
+    "Slides out of view are inert: Tab and screen readers skip what cannot be seen.",
+    "Previous, Next and each dot (\"Go to slide 3\", aria-current) are buttons with 24 targets or more.",
+    "No autoplay by default. With autoplay: Pause is a button, the carousel pauses on hover and focus and starts paused under reduced motion (WCAG 2.2.2); the live region is polite only when not playing.",
+    "Swipe is native scrolling with snap, so it follows the platform's gestures and reduced motion."
+  ],
+  "related": [
+    { "id": "document-viewer", "relation": "Reading one document page by page with zoom is DocumentViewer." },
+    { "id": "tabs", "relation": "Named sections of content are Tabs, not slides." },
+    { "id": "empty-state", "relation": "Onboarding slides reuse the illustration set." }
+  ],
+  "propAliases": {
+    "items": "children",
+    "slides": "children",
+    "current": "index",
+    "activeIndex": "index",
+    "onChange": "onIndexChange",
+    "autoPlay": "autoplay",
+    "interval": "autoplay",
+    "ratio": "aspect"
+  },
+  "valueAliases": {
+    "controls": { "inside": "overlay", "outside": "below", "bottom": "below" },
+    "aspect": { "16:9": "video", "4:3": "photo", "1:1": "square" }
+  }
+}

@@ -18,7 +18,7 @@ export function PublicFooter() {
           </Link>
         </li>
       </ul>
-      <LanguageSwitcher variant="inline" value="fr" getHref={(language) => `#${language}/`} />
+      <LanguageSwitcher variant="inline" label="Site language" value="fr" getHref={(language) => `#${language}/`} />
     </footer>
   );
 }

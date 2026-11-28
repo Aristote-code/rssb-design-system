@@ -27,7 +27,8 @@ const START: TableColumn[] = [
   { id: "status", label: "Status", visible: true },
 ];
 
-export function ClaimsQueue() {
+/* caption names the table's scroll region; this example is drawn twice on the docs page, so the second drawing passes its own. */
+export function ClaimsQueue({ caption = "Claims waiting for a decision" }: { caption?: string }) {
   const [query, setQuery] = React.useState("");
   const [status, setStatus] = React.useState<string[]>([]);
   const [columns, setColumns] = React.useState(START);
@@ -69,7 +70,7 @@ export function ClaimsQueue() {
         </TableToolbar>
       }
     >
-      <TableCaption visuallyHidden>Claims waiting for a decision</TableCaption>
+      <TableCaption visuallyHidden>{caption}</TableCaption>
       <TableHeader>
         <TableRow>
           <TableHead>

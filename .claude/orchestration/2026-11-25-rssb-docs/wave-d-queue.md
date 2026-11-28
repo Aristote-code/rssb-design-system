@@ -21,3 +21,4 @@ The source is the researcher gap analysis (Untitled + AlignUI local extracts, th
 Skipped as already covered: confirm-with-reason and session timeout (T23), offline and table states (illustrations + Table states), mobile bottom sheet (added to T24), command menu (T23), announcement (T22).
 
 After the last batch: full `npm run verify`, commit, push (private repo), deploy to Netlify + Vercel, and a morning report for the user.
+| T30 RSSB checker + prototyping kit (MCP + skill + CLI) | after release; brief t30-rssb-checker-brief.md | tbd |

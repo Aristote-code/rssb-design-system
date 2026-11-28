@@ -1,0 +1,67 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/tree-view.spec.json. Only judgement lives here; props, values, defaults, tokens and sizes are read from registry/ui/tree-view.tsx and tokens/tokens.json.",
+  "name": "TreeView",
+  "title": "Tree view",
+  "status": "approved",
+  "summary": "A hierarchy people open level by level and choose from (province, district, sector, cell; a claim's folders), with single choice or tri-state checkboxes, the WAI-ARIA tree keyboard and children that load on first open.",
+  "group": "forms",
+  "page": "/components/tree-view",
+  "keywords": ["tree", "tree view", "treeview", "hierarchy", "nested list", "folders", "province", "district", "sector", "cell", "administrative areas", "location picker", "tri-state", "expand collapse", "lazy load"],
+  "element": "ul",
+  "importPath": "@/components/ui/tree-view",
+  "dependencies": [
+    "@/lib/cn (docs/lib/cn.ts)",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)",
+    "RSSB checkbox.tsx (CheckboxIndicator), spinner.tsx, button.tsx and Icon (icon.tsx, icon-data.ts)"
+  ],
+  "variants": {},
+  "sizes": {
+    "sm": { "use": "36 rows, caption-medium labels: a dense desktop side panel used with a pointer." },
+    "md": { "use": "40 rows, content-accent labels (default): forms, drawers, touch screens." }
+  },
+  "states": {
+    "default": { "trigger": "At rest.", "behaviour": "Rows on the surface; open parents show their children in a group with a border-default guide line." },
+    "hover": { "trigger": "Pointing at a row.", "behaviour": "bg-subtle fill." },
+    "focus": { "trigger": "A row gets keyboard focus.", "behaviour": "The focus ring around the row (one tab stop for the tree)." },
+    "selected": { "trigger": "selectionMode single, the chosen item.", "behaviour": "bg-primary-subtle fill, aria-selected." },
+    "checked": { "trigger": "selectionMode multiple.", "behaviour": "The Checkbox box ticked, empty or mixed; aria-checked true, false or mixed." },
+    "loading": { "trigger": "A parent with hasChildren opens for the first time.", "behaviour": "A Spinner row (\"Loading the items in Gasabo\") until onLoadChildren resolves." },
+    "load-error": { "trigger": "onLoadChildren rejects.", "behaviour": "The error and Try again in place of the children." },
+    "disabled": { "trigger": "An item with disabled.", "behaviour": "text-disabled label, a disabled box; skipped when its parent is ticked." }
+  },
+  "slots": {
+    "items": "[{ id, label, description?, icon?, children?, hasChildren?, disabled? }]",
+    "label": "The tree's name: \"Areas covered by the report\"."
+  },
+  "inheritedProps": {
+    "className": { "description": "Layout only (margin, width, a grid place). Never colour, height, padding or radius." }
+  },
+  "accessibility": [
+    "role=\"tree\" named by label; each row a treeitem with aria-level, aria-setsize, aria-posinset and aria-expanded on parents; children in a role=\"group\".",
+    "One tab stop (roving tabindex). Down and Up move, Right opens or enters, Left closes or goes up, Home and End, * opens siblings, a typed letter jumps to the next match.",
+    "Single choice sets aria-selected; multiple sets aria-checked true, false or mixed and aria-multiselectable on the tree; Enter and Space choose or tick.",
+    "Loading children sets aria-busy on the parent and announces the Spinner's words; a failure shows the reason and Try again.",
+    "The checkbox box in a row is drawing only: the row itself is the control and carries the state."
+  ],
+  "related": [
+    { "id": "checkbox", "relation": "One level of options is a CheckboxGroup; the tree reuses the Checkbox box." },
+    { "id": "combobox", "relation": "Picking one place from a long list by typing is faster than opening levels." },
+    { "id": "scroll-area", "relation": "A long tree sits in a bordered ScrollArea." },
+    { "id": "side-navigation", "relation": "Navigation between pages is SideNavigation, not a tree." }
+  ],
+  "propAliases": {
+    "data": "items",
+    "nodes": "items",
+    "multiple": "selectionMode",
+    "checkable": "selectionMode",
+    "value": "selected",
+    "onChange": "onSelectedChange",
+    "openIds": "expanded",
+    "loadChildren": "onLoadChildren",
+    "onLoad": "onLoadChildren"
+  },
+  "valueAliases": {
+    "selectionMode": { "checkbox": "multiple", "multi": "multiple", "one": "single" },
+    "size": { "small": "sm", "medium": "md" }
+  }
+}

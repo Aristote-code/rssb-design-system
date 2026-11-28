@@ -174,7 +174,7 @@ function SearchDialog({ open, onClose }: { open: boolean; onClose: () => void })
               setActive(0);
             }}
             onKeyDown={onKeyDown}
-            className="h-40 min-w-0 flex-1 rounded-docs-sm bg-transparent px-8 text-md text-text-strong placeholder:text-text-muted"
+            className="h-40 min-w-0 flex-1 rounded-docs-sm bg-transparent px-8 text-md text-text-strong outline-none placeholder:text-text-muted focus-visible:outline-none"
           />
           <Button variant="ghost" size="sm" iconOnly onClick={onClose} aria-label="Close search">
             <Icon name="close" />

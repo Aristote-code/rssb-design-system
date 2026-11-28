@@ -486,3 +486,29 @@ export const CheckboxGroup = React.forwardRef<HTMLFieldSetElement, CheckboxGroup
     </CheckboxGroupContext.Provider>
   );
 });
+
+/* ---- CheckboxIndicator -------------------------------------------------------------------------- */
+
+export type CheckboxIndicatorProps = {
+  /** Ticked, empty or mixed. */
+  checked: CheckedState;
+  /** sm 16, md 20 (default). */
+  size?: CheckboxSize;
+  disabled?: boolean;
+};
+
+/**
+ * The checkbox's box alone, with no input: for a composite widget whose row is the control and
+ * carries the state itself (a TreeView item with aria-checked). Hidden from screen readers; the
+ * same box, tick, bar and colours as Checkbox. Never use it as a control on its own.
+ */
+export function CheckboxIndicator({ checked, size = "md", disabled = false }: CheckboxIndicatorProps) {
+  const s = sizes[size];
+  const on = checked !== false;
+  const boxColours = disabled ? (on ? classes.box.checkedDisabled : classes.box.uncheckedDisabled) : on ? cn(classes.box.checked, classes.box.checkedEdge) : cn(classes.box.unchecked, classes.box.uncheckedEdge);
+  return (
+    <span aria-hidden="true" data-rssb="checkbox-indicator" data-state={checked === "indeterminate" ? "indeterminate" : on ? "checked" : "unchecked"} className={cn(box, s.box, boxColours)}>
+      {checked === "indeterminate" ? <Bar className={s.bar} /> : on ? <Tick className={s.tick} /> : null}
+    </span>
+  );
+}

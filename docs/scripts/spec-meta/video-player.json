@@ -1,0 +1,60 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/video-player.spec.json. Only judgement lives here; props, values, defaults, tokens and sizes are read from registry/ui/video-player.tsx and tokens/tokens.json.",
+  "name": "VideoPlayer",
+  "title": "Video player",
+  "status": "approved",
+  "summary": "A native video with RSSB controls for tutorials: play and pause, the time, a seek bar, mute, captions (required for speech) and full screen, with keyboard shortcuts; nothing plays by itself.",
+  "group": "display",
+  "page": "/components/video-player",
+  "keywords": ["video", "video player", "tutorial", "media player", "captions", "subtitles", "webvtt", "play", "full screen", "explainer"],
+  "element": "figure",
+  "importPath": "@/components/ui/video-player",
+  "dependencies": [
+    "@/lib/cn (docs/lib/cn.ts)",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)",
+    "RSSB Button, Spinner and Icon (icon.tsx, icon-data.ts: play, pause, volume-high, volume-slash, subtitle, maximize)",
+    "No player library: the browser's <video> and <track>"
+  ],
+  "variants": {},
+  "sizes": {},
+  "states": {
+    "default": { "trigger": "Before the first play.", "behaviour": "The poster with the big Play in the middle; the controls bar under the picture." },
+    "playing": { "trigger": "Play pressed.", "behaviour": "The bar's button reads Pause; the played part of the seek bar grows." },
+    "focus": { "trigger": "Keyboard focus on a control.", "behaviour": "The focus ring; the seek thumb shows." },
+    "loading": { "trigger": "The video waits for data while playing.", "behaviour": "A Spinner over the picture." },
+    "ended": { "trigger": "The end.", "behaviour": "The bar's button reads Play again." },
+    "error": { "trigger": "The file cannot load or play.", "behaviour": "The reason in the picture (role alert); Play unavailable." }
+  },
+  "slots": {
+    "title": "What the video is: \"How to filter your claims\".",
+    "captions": "[{ src, srclang, label, default }] WebVTT files, one per language."
+  },
+  "inheritedProps": {
+    "className": { "description": "Layout only (margin, width, a grid place). Never colour, height, padding or radius." }
+  },
+  "accessibility": [
+    "Captions are required for speech (WCAG 1.2.2): the player warns in development without captions or noSpeech, and turns the default track on.",
+    "Every control is a named button; Captions is a toggle with aria-pressed. The seek bar is role=\"slider\" with valuetext \"0:12 of 1:30\" and arrow, Page and Home / End keys.",
+    "Keyboard in the player: Space or K play and pause, Left and Right 5 seconds, M mute, C captions, F full screen.",
+    "Nothing plays by itself; there is no autoplay prop.",
+    "Offer a transcript beside a tutorial for people who cannot play video."
+  ],
+  "related": [
+    { "id": "announcement", "relation": "A short silent clip in a What's new announcement uses the Announcement's media, not a player." },
+    { "id": "accordion", "relation": "The transcript can sit in an Accordion under the video." },
+    { "id": "carousel", "relation": "A set of photos one at a time." }
+  ],
+  "propAliases": {
+    "source": "src",
+    "sources": "src",
+    "thumbnail": "poster",
+    "name": "title",
+    "subtitles": "captions",
+    "tracks": "captions",
+    "silent": "noSpeech",
+    "ratio": "aspect"
+  },
+  "valueAliases": {
+    "aspect": { "16:9": "video", "16:10": "screen", "1:1": "square" }
+  }
+}

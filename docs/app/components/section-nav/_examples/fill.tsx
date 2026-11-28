@@ -4,6 +4,7 @@ export function FillRail() {
   return (
     <SectionNav
       layout="vertical"
+      label="Claim sections"
       current="employer"
       items={[
         { id: "summary", label: "Summary" },

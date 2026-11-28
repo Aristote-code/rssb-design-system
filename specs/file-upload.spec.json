@@ -135,6 +135,23 @@
       "description": "The files added, one FileUploadItem each, listed under the zone."
     },
     {
+      "name": "actions",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "More ways to add a file, beside the Choose Button in the zone: outline sm Buttons (\"Take photo\", which PhotoCapture puts here)."
+    },
+    {
+      "name": "icon",
+      "type": "IconName",
+      "valuesFrom": "icon.spec.json#/names",
+      "default": "document-upload",
+      "required": false,
+      "source": "own",
+      "description": "The bulk icon in the zone's tile: document-upload (default), or what is added (camera for a photo)."
+    },
+    {
       "name": "text",
       "type": "Partial<FileUploadText>",
       "default": null,
@@ -441,6 +458,11 @@
     {
       "id": "field",
       "relation": "The label and the error under the zone are the Field parts.",
+      "available": true
+    },
+    {
+      "id": "photo-capture",
+      "relation": "One photo taken with the camera or chosen from the device: PhotoCapture is this zone with Take photo in actions and the camera icon.",
       "available": true
     }
   ],

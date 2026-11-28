@@ -9,6 +9,8 @@
 import { axe, check, done, loadPlaywright, noConsoleErrors, open, registryUsesPreset, section } from "./_lib.mjs";
 
 const FIX = "/components/hover-card/fixtures";
+// The Kinyarwanda card starts open (portalled outside the main landmark, so the axe run uses FIX).
+const FIX_OPEN = `${FIX}?open=1`;
 section("SOURCE");
 await registryUsesPreset("hover-card");
 
@@ -92,7 +94,7 @@ section("KEYBOARD");
 
 for (const scheme of ["light", "dark"]) {
   section(`ANATOMY (1440, ${scheme})`);
-  const { ctx, page } = await open(browser, FIX, { colorScheme: scheme });
+  const { ctx, page } = await open(browser, FIX_OPEN, { colorScheme: scheme });
   const card = page.locator('[data-rssb="hover-card"]').first();
   const m = await card.evaluate((el) => {
     const s = getComputedStyle(el);
@@ -141,7 +143,7 @@ section("FACILITY ICON");
 
 section("390");
 {
-  const { ctx, page } = await open(browser, FIX, { width: 390 });
+  const { ctx, page } = await open(browser, FIX_OPEN, { width: 390 });
   const m = await page.locator('[data-rssb="hover-card"]').first().evaluate((el) => {
     const r = el.getBoundingClientRect();
     return { left: Math.round(r.left), right: Math.round(r.right), vw: document.documentElement.clientWidth };

@@ -1,0 +1,98 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/auth-layout.spec.json. Only judgement lives here; props, values, defaults, tokens and sizes are read from registry/ui/auth-layout.tsx and tokens/tokens.json.",
+  "name": "AuthLayout",
+  "title": "Sign-in pages",
+  "status": "approved",
+  "summary": "The frame of every sign-in page: the logo and the language switcher on top, one centred card with a title and the form, and a line under it. Sign in with a National ID or phone and a password, or a one-time code; forgot password; verify the code; error and locked states.",
+  "group": "patterns",
+  "page": "/components/auth-layout",
+  "keywords": [
+    "auth",
+    "authentication",
+    "sign in",
+    "signin",
+    "log in",
+    "login",
+    "sign-in page",
+    "forgot password",
+    "reset password",
+    "verify code",
+    "otp page",
+    "two-factor",
+    "locked account",
+    "account locked"
+  ],
+  "element": "div",
+  "importPath": "@/components/ui/auth-layout",
+  "dependencies": [
+    "@/lib/cn (docs/lib/cn.ts)",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)",
+    "RSSB Input, PhoneInput, SegmentedControl, OtpInput, Alert, FeaturedIcon, LanguageSwitcher, Button and Link, passed in"
+  ],
+  "variants": {},
+  "sizes": {},
+  "states": {
+    "default": {
+      "trigger": "From the sm breakpoint (640).",
+      "behaviour": "The card, 440 wide, on bg-subtle: border-default, radius-xl, shadow-subtle, space-32 inside."
+    },
+    "phone": {
+      "trigger": "Below 640.",
+      "behaviour": "No card edge: the form fills the screen on bg-surface, space-16 at the sides."
+    },
+    "state-page": {
+      "trigger": "icon is set.",
+      "behaviour": "A FeaturedIcon over the title for a page that is a state (code sent, account locked, password changed)."
+    }
+  },
+  "slots": {
+    "logo": "The product's logo, an <img> with alt=\"RSSB\".",
+    "language": "A LanguageSwitcher (trigger=\"outline\") so people can change language before typing.",
+    "icon": "A FeaturedIcon (lg) for a state page: sms for a code sent, lock for a locked account (tone warning), tick-circle for a changed password (tone success).",
+    "title": "The page's h1: \"Sign in\", \"Reset your password\", \"Enter the code\". titleAs=\"h2\" only when the card sits under another h1.",
+    "description": "One line: what to do, or where the code went (\"the number ending 4512\").",
+    "footer": "One line under the card: \"New to RSSB? Register\", \"Back to sign in\".",
+    "children": "The form: fields 16 apart, an Alert for a failed sign-in or a locked account above the fields, then a full-width primary Button."
+  },
+  "inheritedProps": {
+    "className": {
+      "description": "Layout only (margin, width, a grid place). Never colour, padding or radius."
+    }
+  },
+  "accessibility": [
+    "Not a landmark: render it inside the page's <main>. The title is the page's only h1.",
+    "A failed sign-in is an Alert (error, live=\"assertive\") above the fields that never says which part was wrong (\"National ID or password is wrong\"), and the fields keep their values except the password.",
+    "A locked account says for how long and how to unlock it, in words; the form is replaced, not disabled.",
+    "Fields carry autocomplete: username for the ID or phone, current-password, one-time-code for the OtpInput.",
+    "The language switcher comes before the form in the DOM, so it is reached first."
+  ],
+  "related": [
+    {
+      "id": "otp-input",
+      "relation": "The verification code on the verify page, with OtpResend."
+    },
+    {
+      "id": "input",
+      "relation": "The ID and the password (type=\"password\" adds Show / Hide)."
+    },
+    {
+      "id": "segmented-control",
+      "relation": "Chooses National ID or phone number at the top of the form."
+    },
+    {
+      "id": "language-switcher",
+      "relation": "At the top end, before the form."
+    },
+    {
+      "id": "alert",
+      "relation": "A failed sign-in, a locked account, a code that expired."
+    }
+  ],
+  "propAliases": {
+    "heading": "title",
+    "subtitle": "description",
+    "brand": "logo",
+    "languageSwitcher": "language"
+  },
+  "valueAliases": {}
+}

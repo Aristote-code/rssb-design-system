@@ -10,7 +10,7 @@ export function DotStepsClickable() {
   return (
     <div className="flex flex-col items-center gap-12">
       <p className="m-0 text-content-bold text-primary">{STEPS[step - 1].label}</p>
-      <Stepper variant="dots" current={step} onStepSelect={setStep} text={{ label: "Welcome tour" }} steps={STEPS} />
+      <Stepper variant="dots" current={step} onStepSelect={setStep} text={{ label: "Member app tour" }} steps={STEPS} />
     </div>
   );
 }

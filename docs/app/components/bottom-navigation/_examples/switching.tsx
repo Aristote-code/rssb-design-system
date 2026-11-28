@@ -14,7 +14,7 @@ const ITEMS: { id: string; label: string; icon: IconName }[] = [
 export function CurrentFollowsThePage() {
   const [page, setPage] = useState("home");
   return (
-    <BottomNavigation position="static">
+    <BottomNavigation position="static" aria-label="Contributions app">
       {ITEMS.map((item) => (
         <BottomNavigationItem
           key={item.id}

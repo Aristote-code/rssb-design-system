@@ -3,7 +3,7 @@ import { BottomNavigation, BottomNavigationItem } from "@/registry/ui/bottom-nav
 export function MemberDashboard() {
   return (
     <div className="flex h-[calc(var(--rssb-space-64)_*_8)] w-full flex-col overflow-hidden rounded-xl border border-solid border-default bg-page">
-      <main className="flex flex-1 flex-col gap-16 overflow-y-auto p-16">
+      <div className="flex flex-1 flex-col gap-16 overflow-y-auto p-16">
         <div className="flex flex-col gap-4">
           <p className="m-0 text-caption-regular text-secondary">Muraho, Habimana</p>
           <h2 className="m-0 text-feature-bold text-primary">Your contributions</h2>
@@ -17,8 +17,8 @@ export function MemberDashboard() {
           <p className="m-0 text-content-bold text-primary">Maternity leave claim</p>
           <p className="m-0 text-caption-regular text-secondary">We need your child&apos;s birth certificate.</p>
         </div>
-      </main>
-      <BottomNavigation position="static">
+      </div>
+      <BottomNavigation position="static" aria-label="Member app home">
         <BottomNavigationItem href="#home" icon="home-3" current>
           Home
         </BottomNavigationItem>

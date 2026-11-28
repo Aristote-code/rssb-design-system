@@ -1,0 +1,603 @@
+{
+  "name": "TreeView",
+  "title": "Tree view",
+  "id": "tree-view",
+  "status": "approved",
+  "summary": "A hierarchy people open level by level and choose from (province, district, sector, cell; a claim's folders), with single choice or tri-state checkboxes, the WAI-ARIA tree keyboard and children that load on first open.",
+  "group": "forms",
+  "page": "/components/tree-view",
+  "generated": {
+    "by": "docs/scripts/build-specs.mjs",
+    "from": [
+      "docs/registry/ui/tree-view.tsx",
+      "tokens/tokens.json",
+      "docs/scripts/spec-meta/tree-view.json",
+      "docs/node_modules/@types/react/index.d.ts"
+    ],
+    "regenerate": "cd docs && npm run specs",
+    "note": "Generated file. Do not edit by hand; change the sources and regenerate."
+  },
+  "themes": {
+    "light": "Values from the RSSB Figma file (exceptions in tokens/PROPOSALS.md).",
+    "dark": "PROPOSAL, not yet in Figma (tokens/PROPOSALS.md section 1). Use the semantic tokens; never hard-code a dark value."
+  },
+  "import": {
+    "statement": "import { TreeView } from \"@/components/ui/tree-view\";",
+    "path": "@/components/ui/tree-view",
+    "registry": "docs/registry/ui/tree-view.tsx",
+    "howToInstall": "Copy docs/registry/ui/tree-view.tsx to components/ui/tree-view.tsx unchanged.",
+    "dependencies": [
+      "@/lib/cn (docs/lib/cn.ts)",
+      "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)",
+      "RSSB checkbox.tsx (CheckboxIndicator), spinner.tsx, button.tsx and Icon (icon.tsx, icon-data.ts)"
+    ]
+  },
+  "element": "ul",
+  "replacesElements": [],
+  "extends": [
+    "Omit<React.HTMLAttributes<HTMLUListElement>, \"children\" | \"defaultValue\" | \"onChange\">"
+  ],
+  "props": [
+    {
+      "name": "items",
+      "type": "TreeItem[]",
+      "default": null,
+      "required": true,
+      "source": "own",
+      "description": "The items at the top level."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": null,
+      "required": true,
+      "source": "own",
+      "description": "The tree's name, from the screen: \"Areas covered by the report\"."
+    },
+    {
+      "name": "selectionMode",
+      "type": "\"none\" | \"single\" | \"multiple\"",
+      "values": [
+        "none",
+        "single",
+        "multiple"
+      ],
+      "default": "none",
+      "required": false,
+      "source": "own",
+      "description": "\"none\" (default), \"single\" or \"multiple\" (checkboxes)."
+    },
+    {
+      "name": "selected",
+      "type": "string[]",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "The chosen ids (one for single). Controlled."
+    },
+    {
+      "name": "defaultSelected",
+      "type": "string[]",
+      "default": "[]",
+      "required": false,
+      "source": "own",
+      "description": ""
+    },
+    {
+      "name": "onSelectedChange",
+      "type": "(ids: string[]) => void",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "Called with every chosen id; for multiple, every fully ticked id, parents included."
+    },
+    {
+      "name": "expanded",
+      "type": "string[]",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "The open parents. Controlled."
+    },
+    {
+      "name": "defaultExpanded",
+      "type": "string[]",
+      "default": "[]",
+      "required": false,
+      "source": "own",
+      "description": ""
+    },
+    {
+      "name": "onExpandedChange",
+      "type": "(ids: string[]) => void",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": ""
+    },
+    {
+      "name": "onLoadChildren",
+      "type": "(item: TreeItem) => Promise<TreeItem[]>",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "Loads the children of an item with hasChildren, the first time it opens. Reject to show the error and Try again."
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\"",
+      "values": [
+        "sm",
+        "md"
+      ],
+      "default": "md",
+      "required": false,
+      "source": "own",
+      "description": "sm 36 rows, md 40 (default)."
+    },
+    {
+      "name": "text",
+      "type": "Partial<TreeViewText>",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "The words, from the translation files."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "source": "inherited",
+      "description": "Layout only (margin, width, a grid place). Never colour, height, padding or radius."
+    }
+  ],
+  "parts": [],
+  "words": {
+    "type": "TreeViewText",
+    "defaults": "defaultTreeViewText",
+    "provider": "TreeViewTextProvider",
+    "items": [
+      {
+        "name": "loading",
+        "type": "(parent: string) => string",
+        "description": "While children load: \"Loading districts in Kigali City\".",
+        "default": "(p) => `Loading the items in ${p}`"
+      },
+      {
+        "name": "loadError",
+        "type": "(parent: string) => string",
+        "description": "When they fail: \"Could not load the areas in Gasabo\".",
+        "default": "(p) => `Could not load the items in ${p}`"
+      },
+      {
+        "name": "retry",
+        "type": "string",
+        "description": "The retry Button.",
+        "default": "Try again"
+      },
+      {
+        "name": "empty",
+        "type": "string",
+        "description": "Under an open parent with no children.",
+        "default": "Nothing here"
+      }
+    ]
+  },
+  "variants": [],
+  "sizes": [
+    {
+      "name": "sm",
+      "default": false,
+      "use": "36 rows, caption-medium labels: a dense desktop side panel used with a pointer.",
+      "height": {
+        "token": "control-sm-height",
+        "var": "--rssb-control-sm-height",
+        "value": "36px"
+      },
+      "tokens": [
+        "control-sm-height"
+      ]
+    },
+    {
+      "name": "md",
+      "default": true,
+      "use": "40 rows, content-accent labels (default): forms, drawers, touch screens.",
+      "height": {
+        "token": "control-md-height",
+        "var": "--rssb-control-md-height",
+        "value": "40px",
+        "scaleStep": "space-40"
+      },
+      "tokens": [
+        "control-md-height"
+      ]
+    }
+  ],
+  "states": [
+    {
+      "name": "default",
+      "trigger": "At rest.",
+      "behaviour": "Rows on the surface; open parents show their children in a group with a border-default guide line."
+    },
+    {
+      "name": "hover",
+      "trigger": "Pointing at a row.",
+      "behaviour": "bg-subtle fill."
+    },
+    {
+      "name": "focus",
+      "trigger": "A row gets keyboard focus.",
+      "behaviour": "The focus ring around the row (one tab stop for the tree)."
+    },
+    {
+      "name": "selected",
+      "trigger": "selectionMode single, the chosen item.",
+      "behaviour": "bg-primary-subtle fill, aria-selected."
+    },
+    {
+      "name": "checked",
+      "trigger": "selectionMode multiple.",
+      "behaviour": "The Checkbox box ticked, empty or mixed; aria-checked true, false or mixed."
+    },
+    {
+      "name": "loading",
+      "trigger": "A parent with hasChildren opens for the first time.",
+      "behaviour": "A Spinner row (\"Loading the items in Gasabo\") until onLoadChildren resolves."
+    },
+    {
+      "name": "load-error",
+      "trigger": "onLoadChildren rejects.",
+      "behaviour": "The error and Try again in place of the children."
+    },
+    {
+      "name": "disabled",
+      "trigger": "An item with disabled.",
+      "behaviour": "text-disabled label, a disabled box; skipped when its parent is ticked."
+    }
+  ],
+  "slots": [
+    {
+      "name": "items",
+      "description": "[{ id, label, description?, icon?, children?, hasChildren?, disabled? }]"
+    },
+    {
+      "name": "label",
+      "description": "The tree's name: \"Areas covered by the report\"."
+    }
+  ],
+  "sharedTokens": [],
+  "accessibility": [
+    "role=\"tree\" named by label; each row a treeitem with aria-level, aria-setsize, aria-posinset and aria-expanded on parents; children in a role=\"group\".",
+    "One tab stop (roving tabindex). Down and Up move, Right opens or enters, Left closes or goes up, Home and End, * opens siblings, a typed letter jumps to the next match.",
+    "Single choice sets aria-selected; multiple sets aria-checked true, false or mixed and aria-multiselectable on the tree; Enter and Space choose or tick.",
+    "Loading children sets aria-busy on the parent and announces the Spinner's words; a failure shows the reason and Try again.",
+    "The checkbox box in a row is drawing only: the row itself is the control and carries the state."
+  ],
+  "devWarnings": [],
+  "related": [
+    {
+      "id": "checkbox",
+      "relation": "One level of options is a CheckboxGroup; the tree reuses the Checkbox box.",
+      "available": true
+    },
+    {
+      "id": "combobox",
+      "relation": "Picking one place from a long list by typing is faster than opening levels.",
+      "available": true
+    },
+    {
+      "id": "scroll-area",
+      "relation": "A long tree sits in a bordered ScrollArea.",
+      "available": true
+    },
+    {
+      "id": "side-navigation",
+      "relation": "Navigation between pages is SideNavigation, not a tree.",
+      "available": true
+    }
+  ],
+  "propAliases": {
+    "data": "items",
+    "nodes": "items",
+    "multiple": "selectionMode",
+    "checkable": "selectionMode",
+    "value": "selected",
+    "onChange": "onSelectedChange",
+    "openIds": "expanded",
+    "loadChildren": "onLoadChildren",
+    "onLoad": "onLoadChildren"
+  },
+  "valueAliases": {
+    "selectionMode": {
+      "checkbox": "multiple",
+      "multi": "multiple",
+      "one": "single"
+    },
+    "size": {
+      "small": "sm",
+      "medium": "md"
+    }
+  },
+  "htmlAttributes": [
+    "about",
+    "accessKey",
+    "aria-activedescendant",
+    "aria-atomic",
+    "aria-autocomplete",
+    "aria-braillelabel",
+    "aria-brailleroledescription",
+    "aria-busy",
+    "aria-checked",
+    "aria-colcount",
+    "aria-colindex",
+    "aria-colindextext",
+    "aria-colspan",
+    "aria-controls",
+    "aria-current",
+    "aria-describedby",
+    "aria-description",
+    "aria-details",
+    "aria-disabled",
+    "aria-dropeffect",
+    "aria-errormessage",
+    "aria-expanded",
+    "aria-flowto",
+    "aria-grabbed",
+    "aria-haspopup",
+    "aria-hidden",
+    "aria-invalid",
+    "aria-keyshortcuts",
+    "aria-label",
+    "aria-labelledby",
+    "aria-level",
+    "aria-live",
+    "aria-modal",
+    "aria-multiline",
+    "aria-multiselectable",
+    "aria-orientation",
+    "aria-owns",
+    "aria-placeholder",
+    "aria-posinset",
+    "aria-pressed",
+    "aria-readonly",
+    "aria-relevant",
+    "aria-required",
+    "aria-roledescription",
+    "aria-rowcount",
+    "aria-rowindex",
+    "aria-rowindextext",
+    "aria-rowspan",
+    "aria-selected",
+    "aria-setsize",
+    "aria-sort",
+    "aria-valuemax",
+    "aria-valuemin",
+    "aria-valuenow",
+    "aria-valuetext",
+    "autoCapitalize",
+    "autoCorrect",
+    "autoFocus",
+    "autoSave",
+    "children",
+    "className",
+    "color",
+    "content",
+    "contentEditable",
+    "contextMenu",
+    "dangerouslySetInnerHTML",
+    "datatype",
+    "defaultChecked",
+    "defaultValue",
+    "dir",
+    "draggable",
+    "enterKeyHint",
+    "exportparts",
+    "hidden",
+    "id",
+    "inert",
+    "inlist",
+    "inputMode",
+    "is",
+    "itemID",
+    "itemProp",
+    "itemRef",
+    "itemScope",
+    "itemType",
+    "lang",
+    "nonce",
+    "onAbort",
+    "onAbortCapture",
+    "onAnimationEnd",
+    "onAnimationEndCapture",
+    "onAnimationIteration",
+    "onAnimationIterationCapture",
+    "onAnimationStart",
+    "onAnimationStartCapture",
+    "onAuxClick",
+    "onAuxClickCapture",
+    "onBeforeInput",
+    "onBeforeInputCapture",
+    "onBeforeToggle",
+    "onBlur",
+    "onBlurCapture",
+    "onCanPlay",
+    "onCanPlayCapture",
+    "onCanPlayThrough",
+    "onCanPlayThroughCapture",
+    "onChange",
+    "onChangeCapture",
+    "onClick",
+    "onClickCapture",
+    "onCompositionEnd",
+    "onCompositionEndCapture",
+    "onCompositionStart",
+    "onCompositionStartCapture",
+    "onCompositionUpdate",
+    "onCompositionUpdateCapture",
+    "onContextMenu",
+    "onContextMenuCapture",
+    "onCopy",
+    "onCopyCapture",
+    "onCut",
+    "onCutCapture",
+    "onDoubleClick",
+    "onDoubleClickCapture",
+    "onDrag",
+    "onDragCapture",
+    "onDragEnd",
+    "onDragEndCapture",
+    "onDragEnter",
+    "onDragEnterCapture",
+    "onDragExit",
+    "onDragExitCapture",
+    "onDragLeave",
+    "onDragLeaveCapture",
+    "onDragOver",
+    "onDragOverCapture",
+    "onDragStart",
+    "onDragStartCapture",
+    "onDrop",
+    "onDropCapture",
+    "onDurationChange",
+    "onDurationChangeCapture",
+    "onEmptied",
+    "onEmptiedCapture",
+    "onEncrypted",
+    "onEncryptedCapture",
+    "onEnded",
+    "onEndedCapture",
+    "onError",
+    "onErrorCapture",
+    "onFocus",
+    "onFocusCapture",
+    "onGotPointerCapture",
+    "onGotPointerCaptureCapture",
+    "onInput",
+    "onInputCapture",
+    "onInvalid",
+    "onInvalidCapture",
+    "onKeyDown",
+    "onKeyDownCapture",
+    "onKeyPress",
+    "onKeyPressCapture",
+    "onKeyUp",
+    "onKeyUpCapture",
+    "onLoad",
+    "onLoadCapture",
+    "onLoadStart",
+    "onLoadStartCapture",
+    "onLoadedData",
+    "onLoadedDataCapture",
+    "onLoadedMetadata",
+    "onLoadedMetadataCapture",
+    "onLostPointerCapture",
+    "onLostPointerCaptureCapture",
+    "onMouseDown",
+    "onMouseDownCapture",
+    "onMouseEnter",
+    "onMouseLeave",
+    "onMouseMove",
+    "onMouseMoveCapture",
+    "onMouseOut",
+    "onMouseOutCapture",
+    "onMouseOver",
+    "onMouseOverCapture",
+    "onMouseUp",
+    "onMouseUpCapture",
+    "onPaste",
+    "onPasteCapture",
+    "onPause",
+    "onPauseCapture",
+    "onPlay",
+    "onPlayCapture",
+    "onPlaying",
+    "onPlayingCapture",
+    "onPointerCancel",
+    "onPointerCancelCapture",
+    "onPointerDown",
+    "onPointerDownCapture",
+    "onPointerEnter",
+    "onPointerLeave",
+    "onPointerMove",
+    "onPointerMoveCapture",
+    "onPointerOut",
+    "onPointerOutCapture",
+    "onPointerOver",
+    "onPointerOverCapture",
+    "onPointerUp",
+    "onPointerUpCapture",
+    "onProgress",
+    "onProgressCapture",
+    "onRateChange",
+    "onRateChangeCapture",
+    "onReset",
+    "onResetCapture",
+    "onScroll",
+    "onScrollCapture",
+    "onScrollEnd",
+    "onScrollEndCapture",
+    "onSeeked",
+    "onSeekedCapture",
+    "onSeeking",
+    "onSeekingCapture",
+    "onSelect",
+    "onSelectCapture",
+    "onStalled",
+    "onStalledCapture",
+    "onSubmit",
+    "onSubmitCapture",
+    "onSuspend",
+    "onSuspendCapture",
+    "onTimeUpdate",
+    "onTimeUpdateCapture",
+    "onToggle",
+    "onTouchCancel",
+    "onTouchCancelCapture",
+    "onTouchEnd",
+    "onTouchEndCapture",
+    "onTouchMove",
+    "onTouchMoveCapture",
+    "onTouchStart",
+    "onTouchStartCapture",
+    "onTransitionCancel",
+    "onTransitionCancelCapture",
+    "onTransitionEnd",
+    "onTransitionEndCapture",
+    "onTransitionRun",
+    "onTransitionRunCapture",
+    "onTransitionStart",
+    "onTransitionStartCapture",
+    "onVolumeChange",
+    "onVolumeChangeCapture",
+    "onWaiting",
+    "onWaitingCapture",
+    "onWheel",
+    "onWheelCapture",
+    "part",
+    "popover",
+    "popoverTarget",
+    "popoverTargetAction",
+    "prefix",
+    "property",
+    "radioGroup",
+    "rel",
+    "resource",
+    "results",
+    "rev",
+    "role",
+    "security",
+    "slot",
+    "spellCheck",
+    "style",
+    "suppressContentEditableWarning",
+    "suppressHydrationWarning",
+    "tabIndex",
+    "title",
+    "translate",
+    "typeof",
+    "unselectable",
+    "vocab"
+  ],
+  "htmlAttributeSets": {}
+}

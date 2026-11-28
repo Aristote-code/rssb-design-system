@@ -1,0 +1,113 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/photo-capture.spec.json. Only judgement lives here; props, values, defaults, tokens and sizes are read from registry/ui/photo-capture.tsx and tokens/tokens.json.",
+  "name": "PhotoCapture",
+  "title": "Photo capture",
+  "status": "approved",
+  "summary": "A FileUpload for one photo taken with the camera (an ID card, a document, a face): the phone's camera through capture, a viewfinder with a guide on a computer, choosing a file always; then the preview with Retake and Remove.",
+  "group": "forms",
+  "page": "/components/photo-capture",
+  "keywords": [
+    "camera",
+    "photo",
+    "take photo",
+    "capture",
+    "selfie",
+    "id card photo",
+    "document photo",
+    "scan document",
+    "getUserMedia",
+    "webcam",
+    "image upload",
+    "retake"
+  ],
+  "element": "div",
+  "importPath": "@/components/ui/photo-capture",
+  "dependencies": [
+    "@/lib/cn (docs/lib/cn.ts)",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)",
+    "RSSB file-upload.tsx (FileUpload with actions and icon), modal.tsx, button.tsx, spinner.tsx, field.tsx and Icon"
+  ],
+  "variants": {},
+  "sizes": {},
+  "states": {
+    "default": {
+      "trigger": "No photo.",
+      "behaviour": "The FileUpload zone with the camera tile, Choose photo and Take photo."
+    },
+    "camera": {
+      "trigger": "Take photo on a computer with a camera.",
+      "behaviour": "A Modal with the live picture, the guide for the frame, Cancel and Take photo; then the still with Retake and Use photo."
+    },
+    "camera-refused": {
+      "trigger": "The person refuses camera access, or no camera starts.",
+      "behaviour": "The reason and Choose a photo in the viewfinder."
+    },
+    "photo": {
+      "trigger": "A photo is taken or chosen.",
+      "behaviour": "The preview in the frame's shape, the name and size, Retake and Remove; \"Photo added\" is announced."
+    },
+    "error": {
+      "trigger": "error is set, or a file is not a photo or too large.",
+      "behaviour": "The zone in error with the message under it."
+    },
+    "disabled": {
+      "trigger": "disabled.",
+      "behaviour": "The zone and its Buttons unavailable; the hint says why."
+    }
+  },
+  "slots": {
+    "label": "What the photo is of: \"Photo of your national ID card\".",
+    "hint": "Types, size and what a good photo shows."
+  },
+  "inheritedProps": {
+    "className": {
+      "description": "Layout only (margin, width, a grid place). Never colour, height, padding or radius."
+    }
+  },
+  "accessibility": [
+    "Choose photo is always there: the camera is never the only way (a refused or missing camera falls back to it).",
+    "The viewfinder is an RSSB Modal: focus moves in, the description says how to hold the card, Escape and Cancel close it and the camera stops.",
+    "The live picture is named \"Camera picture\"; the preview has alt text (\"The photo you added\", translated).",
+    "Adding and removing are announced in a polite status; Remove names the file.",
+    "Errors name the file and the fix, under the zone, as FileUpload's."
+  ],
+  "related": [
+    {
+      "id": "file-upload",
+      "relation": "Several files, PDFs or any document: FileUpload. PhotoCapture is its zone with a camera."
+    },
+    {
+      "id": "modal",
+      "relation": "The viewfinder is a Modal md."
+    },
+    {
+      "id": "signature-pad",
+      "relation": "A signature drawn on screen rather than photographed."
+    }
+  ],
+  "propAliases": {
+    "onChange": "onPhotoChange",
+    "onCapture": "onPhotoChange",
+    "camera": "facing",
+    "aspect": "frame",
+    "guide": "frame",
+    "maxFileSize": "maxSize",
+    "name": "fileName"
+  },
+  "valueAliases": {
+    "facing": {
+      "back": "environment",
+      "rear": "environment",
+      "front": "user",
+      "selfie": "user"
+    },
+    "frame": {
+      "card": "id-card",
+      "id": "id-card",
+      "page": "document",
+      "a4": "document",
+      "selfie": "face",
+      "portrait": "face"
+    }
+  }
+}

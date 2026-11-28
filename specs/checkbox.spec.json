@@ -361,6 +361,43 @@
           "onChange"
         ]
       }
+    },
+    {
+      "name": "CheckboxIndicator",
+      "description": "The checkbox's box alone, with no input: for a composite widget whose row is the control and carries the state itself (a TreeView item with aria-checked). Hidden from screen readers; the same box, tick, bar and colours as Checkbox. Never use it as a control on its own.",
+      "propsType": "CheckboxIndicatorProps",
+      "extends": [],
+      "props": [
+        {
+          "name": "checked",
+          "type": "CheckedState",
+          "default": null,
+          "required": true,
+          "source": "own",
+          "description": "Ticked, empty or mixed."
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\"",
+          "values": [
+            "sm",
+            "md"
+          ],
+          "default": "md",
+          "required": false,
+          "source": "own",
+          "description": "sm 16, md 20 (default)."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": false,
+          "required": false,
+          "source": "own",
+          "description": ""
+        }
+      ],
+      "htmlAttributes": null
     }
   ],
   "variants": [],

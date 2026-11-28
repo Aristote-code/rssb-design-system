@@ -1,0 +1,683 @@
+{
+  "name": "QrCode",
+  "title": "QR code",
+  "id": "qr-code",
+  "status": "approved",
+  "summary": "A QR code for a payment reference, a member card or a verification link, on a white plate in both themes, with the value as text under it (the fallback when a camera cannot read the code), Copy and Download.",
+  "group": "display",
+  "page": "/components/qr-code",
+  "generated": {
+    "by": "docs/scripts/build-specs.mjs",
+    "from": [
+      "docs/registry/ui/qr-code.tsx",
+      "tokens/tokens.json",
+      "docs/scripts/spec-meta/qr-code.json",
+      "docs/node_modules/@types/react/index.d.ts"
+    ],
+    "regenerate": "cd docs && npm run specs",
+    "note": "Generated file. Do not edit by hand; change the sources and regenerate."
+  },
+  "themes": {
+    "light": "Values from the RSSB Figma file (exceptions in tokens/PROPOSALS.md).",
+    "dark": "PROPOSAL, not yet in Figma (tokens/PROPOSALS.md section 1). Use the semantic tokens; never hard-code a dark value."
+  },
+  "import": {
+    "statement": "import { QrCode } from \"@/components/ui/qr-code\";",
+    "path": "@/components/ui/qr-code",
+    "registry": "docs/registry/ui/qr-code.tsx",
+    "howToInstall": "Copy docs/registry/ui/qr-code.tsx to components/ui/qr-code.tsx unchanged.",
+    "dependencies": [
+      "@/lib/cn (docs/lib/cn.ts)",
+      "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)",
+      "RSSB Button and Icon (icon.tsx, icon-data.ts)",
+      "No QR library: the encoder is in the file"
+    ]
+  },
+  "element": "div",
+  "replacesElements": [],
+  "extends": [
+    "Omit<React.HTMLAttributes<HTMLDivElement>, \"children\">"
+  ],
+  "props": [
+    {
+      "name": "value",
+      "type": "string",
+      "default": null,
+      "required": true,
+      "source": "own",
+      "description": "What the code holds: a payment reference, a member number or a verification link. Also the text shown under it, unless displayValue is set."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": null,
+      "required": true,
+      "source": "own",
+      "description": "What the code is, shown above the value and used in its accessible name: \"Payment reference\", \"RSSB number\"."
+    },
+    {
+      "name": "displayValue",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "The text shown and copied, when it differs from the encoded value (a link encoded, the reference shown). Default: value."
+    },
+    {
+      "name": "description",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "One short line on how to use the code: \"Scan with MoMo or your bank app, or enter the reference.\""
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "values": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "default": "md",
+      "required": false,
+      "source": "own",
+      "description": "sm 128, md 160 (default), lg 200."
+    },
+    {
+      "name": "layout",
+      "type": "\"stacked\" | \"inline\"",
+      "values": [
+        "stacked",
+        "inline"
+      ],
+      "default": "stacked",
+      "required": false,
+      "source": "own",
+      "description": "stacked (default) or inline (the text beside the code from 640)."
+    },
+    {
+      "name": "errorCorrection",
+      "type": "\"L\" | \"M\" | \"Q\" | \"H\"",
+      "values": [
+        "L",
+        "M",
+        "Q",
+        "H"
+      ],
+      "default": "M",
+      "required": false,
+      "source": "own",
+      "description": "Error correction: M (default). H for a printed card that may get worn."
+    },
+    {
+      "name": "copyable",
+      "type": "boolean",
+      "default": true,
+      "required": false,
+      "source": "own",
+      "description": "Shows the Copy button (default true)."
+    },
+    {
+      "name": "downloadName",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "The PNG's file name, which turns the Download button on: \"rssb-payment-PAY-2026-118734.png\"."
+    },
+    {
+      "name": "actions",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "Your own Buttons in place of Copy and Download."
+    },
+    {
+      "name": "text",
+      "type": "Partial<QrCodeText>",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "The words the block prints and announces, from the translation files."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "source": "inherited",
+      "description": "Layout only (margin, width, a grid place). Never colour, padding or radius."
+    }
+  ],
+  "parts": [],
+  "words": {
+    "type": "QrCodeText",
+    "defaults": "defaultQrCodeText",
+    "provider": "QrCodeTextProvider",
+    "items": [
+      {
+        "name": "copy",
+        "type": "string",
+        "description": "The Copy button: \"Copy\".",
+        "default": "Copy"
+      },
+      {
+        "name": "copied",
+        "type": "string",
+        "description": "The Copy button's name for two seconds after a copy, announced: \"Copied\".",
+        "default": "Copied"
+      },
+      {
+        "name": "download",
+        "type": "string",
+        "description": "The Download button: \"Download\".",
+        "default": "Download"
+      },
+      {
+        "name": "imageLabel",
+        "type": "(label: string, value: string) => string",
+        "description": "The code's accessible name, from the label and the value: \"QR code for Payment reference PAY-2026-118734\".",
+        "default": "(label, value) => `QR code for ${label} ${value}`"
+      },
+      {
+        "name": "tooLong",
+        "type": "string",
+        "description": "Shown in place of the code when the value is too long for a QR code.",
+        "default": "This reference is too long for a QR code. Enter it by hand."
+      }
+    ]
+  },
+  "variants": [],
+  "sizes": [
+    {
+      "name": "sm",
+      "default": false,
+      "use": "128: in a receipt or statement footer, beside text on a card.",
+      "height": {
+        "token": "button-sm-height",
+        "var": "--rssb-button-sm-height",
+        "value": "36px",
+        "alias": "control-sm-height"
+      },
+      "paddingX": {
+        "token": "button-sm-padding-x",
+        "var": "--rssb-button-sm-padding-x",
+        "value": "16px",
+        "scaleStep": "space-16"
+      },
+      "paddingY": {
+        "token": "button-sm-padding-y",
+        "var": "--rssb-button-sm-padding-y",
+        "value": "0px",
+        "scaleStep": "space-0"
+      },
+      "gap": {
+        "token": "button-sm-gap",
+        "var": "--rssb-button-sm-gap",
+        "value": "8px",
+        "scaleStep": "space-8"
+      },
+      "icon": {
+        "token": "button-sm-icon",
+        "var": "--rssb-button-sm-icon",
+        "value": "16px",
+        "scaleStep": "icon-16"
+      },
+      "tokens": [
+        "button-sm-gap",
+        "button-sm-height",
+        "button-sm-icon",
+        "button-sm-padding-x",
+        "button-sm-padding-y"
+      ]
+    },
+    {
+      "name": "md",
+      "default": true,
+      "use": "160 (default): a payment reference on a page or in a dialog, a member card.",
+      "height": {
+        "token": "button-md-height",
+        "var": "--rssb-button-md-height",
+        "value": "40px",
+        "alias": "control-md-height",
+        "scaleStep": "space-40"
+      },
+      "paddingX": {
+        "token": "button-md-padding-x",
+        "var": "--rssb-button-md-padding-x",
+        "value": "16px",
+        "scaleStep": "space-16"
+      },
+      "paddingY": {
+        "token": "button-md-padding-y",
+        "var": "--rssb-button-md-padding-y",
+        "value": "0px",
+        "scaleStep": "space-0"
+      },
+      "gap": {
+        "token": "button-md-gap",
+        "var": "--rssb-button-md-gap",
+        "value": "8px",
+        "scaleStep": "space-8"
+      },
+      "icon": {
+        "token": "button-md-icon",
+        "var": "--rssb-button-md-icon",
+        "value": "20px",
+        "scaleStep": "icon-20"
+      },
+      "tokens": [
+        "button-md-gap",
+        "button-md-height",
+        "button-md-icon",
+        "button-md-padding-x",
+        "button-md-padding-y"
+      ]
+    },
+    {
+      "name": "lg",
+      "default": false,
+      "use": "200: the code is the page's point (scan to pay at a counter, a member card shown full screen).",
+      "height": {
+        "token": "button-lg-height",
+        "var": "--rssb-button-lg-height",
+        "value": "48px",
+        "alias": "control-lg-height",
+        "scaleStep": "space-48"
+      },
+      "paddingX": {
+        "token": "button-lg-padding-x",
+        "var": "--rssb-button-lg-padding-x",
+        "value": "16px",
+        "scaleStep": "space-16"
+      },
+      "paddingY": {
+        "token": "button-lg-padding-y",
+        "var": "--rssb-button-lg-padding-y",
+        "value": "0px",
+        "scaleStep": "space-0"
+      },
+      "gap": {
+        "token": "button-lg-gap",
+        "var": "--rssb-button-lg-gap",
+        "value": "8px",
+        "scaleStep": "space-8"
+      },
+      "icon": {
+        "token": "button-lg-icon",
+        "var": "--rssb-button-lg-icon",
+        "value": "20px",
+        "scaleStep": "icon-20"
+      },
+      "tokens": [
+        "button-lg-gap",
+        "button-lg-height",
+        "button-lg-icon",
+        "button-lg-padding-x",
+        "button-lg-padding-y"
+      ]
+    }
+  ],
+  "states": [
+    {
+      "name": "default",
+      "trigger": "At rest.",
+      "behaviour": "The plate (bg-qr, text-qr modules, border-default, radius-md), the label, the value and Copy / Download."
+    },
+    {
+      "name": "copied",
+      "trigger": "Copy pressed.",
+      "behaviour": "The Button reads Copied with tick-circle for two seconds; \"Payment reference copied\" is announced."
+    },
+    {
+      "name": "too-long",
+      "trigger": "The value does not fit a version 40 code at the chosen level.",
+      "behaviour": "A dashed note in place of the code (\"Enter it by hand\"); the value still shows and copies."
+    }
+  ],
+  "slots": [
+    {
+      "name": "label",
+      "description": "What the code is: \"Payment reference\", \"RSSB number\"."
+    },
+    {
+      "name": "description",
+      "description": "How to use it: \"Scan with MoMo or your bank app, or enter the reference.\""
+    },
+    {
+      "name": "actions",
+      "description": "Your own Buttons in place of Copy and Download."
+    }
+  ],
+  "sharedTokens": [],
+  "accessibility": [
+    "The code is an <svg role=\"img\"> named \"QR code for Payment reference PAY-2026-118734\"; the same value is printed as selectable text, so nobody depends on the camera.",
+    "Copy announces the copy in a polite status; its icon changes, its name stays in words.",
+    "The plate is dark on white in both themes (18:1): reversed codes are not read by every scanner.",
+    "Keep the 4-module quiet zone: never crop the plate or put content on it."
+  ],
+  "devWarnings": [],
+  "related": [
+    {
+      "id": "description-list",
+      "relation": "A reference among other details uses DescriptionItem copyable; QrCode when it should also be scanned.",
+      "available": true
+    },
+    {
+      "id": "print-document",
+      "relation": "A size=\"sm\" code in the footer of a receipt or statement.",
+      "available": true
+    },
+    {
+      "id": "button",
+      "relation": "Copy and Download are outline sm Buttons.",
+      "available": true
+    }
+  ],
+  "propAliases": {
+    "data": "value",
+    "content": "value",
+    "title": "label",
+    "level": "errorCorrection",
+    "ecc": "errorCorrection",
+    "fileName": "downloadName",
+    "download": "downloadName",
+    "copy": "copyable"
+  },
+  "valueAliases": {
+    "size": {
+      "small": "sm",
+      "medium": "md",
+      "large": "lg"
+    },
+    "errorCorrection": {
+      "low": "L",
+      "medium": "M",
+      "quartile": "Q",
+      "high": "H"
+    }
+  },
+  "htmlAttributes": [
+    "about",
+    "accessKey",
+    "aria-activedescendant",
+    "aria-atomic",
+    "aria-autocomplete",
+    "aria-braillelabel",
+    "aria-brailleroledescription",
+    "aria-busy",
+    "aria-checked",
+    "aria-colcount",
+    "aria-colindex",
+    "aria-colindextext",
+    "aria-colspan",
+    "aria-controls",
+    "aria-current",
+    "aria-describedby",
+    "aria-description",
+    "aria-details",
+    "aria-disabled",
+    "aria-dropeffect",
+    "aria-errormessage",
+    "aria-expanded",
+    "aria-flowto",
+    "aria-grabbed",
+    "aria-haspopup",
+    "aria-hidden",
+    "aria-invalid",
+    "aria-keyshortcuts",
+    "aria-label",
+    "aria-labelledby",
+    "aria-level",
+    "aria-live",
+    "aria-modal",
+    "aria-multiline",
+    "aria-multiselectable",
+    "aria-orientation",
+    "aria-owns",
+    "aria-placeholder",
+    "aria-posinset",
+    "aria-pressed",
+    "aria-readonly",
+    "aria-relevant",
+    "aria-required",
+    "aria-roledescription",
+    "aria-rowcount",
+    "aria-rowindex",
+    "aria-rowindextext",
+    "aria-rowspan",
+    "aria-selected",
+    "aria-setsize",
+    "aria-sort",
+    "aria-valuemax",
+    "aria-valuemin",
+    "aria-valuenow",
+    "aria-valuetext",
+    "autoCapitalize",
+    "autoCorrect",
+    "autoFocus",
+    "autoSave",
+    "children",
+    "className",
+    "color",
+    "content",
+    "contentEditable",
+    "contextMenu",
+    "dangerouslySetInnerHTML",
+    "datatype",
+    "defaultChecked",
+    "defaultValue",
+    "dir",
+    "draggable",
+    "enterKeyHint",
+    "exportparts",
+    "hidden",
+    "id",
+    "inert",
+    "inlist",
+    "inputMode",
+    "is",
+    "itemID",
+    "itemProp",
+    "itemRef",
+    "itemScope",
+    "itemType",
+    "lang",
+    "nonce",
+    "onAbort",
+    "onAbortCapture",
+    "onAnimationEnd",
+    "onAnimationEndCapture",
+    "onAnimationIteration",
+    "onAnimationIterationCapture",
+    "onAnimationStart",
+    "onAnimationStartCapture",
+    "onAuxClick",
+    "onAuxClickCapture",
+    "onBeforeInput",
+    "onBeforeInputCapture",
+    "onBeforeToggle",
+    "onBlur",
+    "onBlurCapture",
+    "onCanPlay",
+    "onCanPlayCapture",
+    "onCanPlayThrough",
+    "onCanPlayThroughCapture",
+    "onChange",
+    "onChangeCapture",
+    "onClick",
+    "onClickCapture",
+    "onCompositionEnd",
+    "onCompositionEndCapture",
+    "onCompositionStart",
+    "onCompositionStartCapture",
+    "onCompositionUpdate",
+    "onCompositionUpdateCapture",
+    "onContextMenu",
+    "onContextMenuCapture",
+    "onCopy",
+    "onCopyCapture",
+    "onCut",
+    "onCutCapture",
+    "onDoubleClick",
+    "onDoubleClickCapture",
+    "onDrag",
+    "onDragCapture",
+    "onDragEnd",
+    "onDragEndCapture",
+    "onDragEnter",
+    "onDragEnterCapture",
+    "onDragExit",
+    "onDragExitCapture",
+    "onDragLeave",
+    "onDragLeaveCapture",
+    "onDragOver",
+    "onDragOverCapture",
+    "onDragStart",
+    "onDragStartCapture",
+    "onDrop",
+    "onDropCapture",
+    "onDurationChange",
+    "onDurationChangeCapture",
+    "onEmptied",
+    "onEmptiedCapture",
+    "onEncrypted",
+    "onEncryptedCapture",
+    "onEnded",
+    "onEndedCapture",
+    "onError",
+    "onErrorCapture",
+    "onFocus",
+    "onFocusCapture",
+    "onGotPointerCapture",
+    "onGotPointerCaptureCapture",
+    "onInput",
+    "onInputCapture",
+    "onInvalid",
+    "onInvalidCapture",
+    "onKeyDown",
+    "onKeyDownCapture",
+    "onKeyPress",
+    "onKeyPressCapture",
+    "onKeyUp",
+    "onKeyUpCapture",
+    "onLoad",
+    "onLoadCapture",
+    "onLoadStart",
+    "onLoadStartCapture",
+    "onLoadedData",
+    "onLoadedDataCapture",
+    "onLoadedMetadata",
+    "onLoadedMetadataCapture",
+    "onLostPointerCapture",
+    "onLostPointerCaptureCapture",
+    "onMouseDown",
+    "onMouseDownCapture",
+    "onMouseEnter",
+    "onMouseLeave",
+    "onMouseMove",
+    "onMouseMoveCapture",
+    "onMouseOut",
+    "onMouseOutCapture",
+    "onMouseOver",
+    "onMouseOverCapture",
+    "onMouseUp",
+    "onMouseUpCapture",
+    "onPaste",
+    "onPasteCapture",
+    "onPause",
+    "onPauseCapture",
+    "onPlay",
+    "onPlayCapture",
+    "onPlaying",
+    "onPlayingCapture",
+    "onPointerCancel",
+    "onPointerCancelCapture",
+    "onPointerDown",
+    "onPointerDownCapture",
+    "onPointerEnter",
+    "onPointerLeave",
+    "onPointerMove",
+    "onPointerMoveCapture",
+    "onPointerOut",
+    "onPointerOutCapture",
+    "onPointerOver",
+    "onPointerOverCapture",
+    "onPointerUp",
+    "onPointerUpCapture",
+    "onProgress",
+    "onProgressCapture",
+    "onRateChange",
+    "onRateChangeCapture",
+    "onReset",
+    "onResetCapture",
+    "onScroll",
+    "onScrollCapture",
+    "onScrollEnd",
+    "onScrollEndCapture",
+    "onSeeked",
+    "onSeekedCapture",
+    "onSeeking",
+    "onSeekingCapture",
+    "onSelect",
+    "onSelectCapture",
+    "onStalled",
+    "onStalledCapture",
+    "onSubmit",
+    "onSubmitCapture",
+    "onSuspend",
+    "onSuspendCapture",
+    "onTimeUpdate",
+    "onTimeUpdateCapture",
+    "onToggle",
+    "onTouchCancel",
+    "onTouchCancelCapture",
+    "onTouchEnd",
+    "onTouchEndCapture",
+    "onTouchMove",
+    "onTouchMoveCapture",
+    "onTouchStart",
+    "onTouchStartCapture",
+    "onTransitionCancel",
+    "onTransitionCancelCapture",
+    "onTransitionEnd",
+    "onTransitionEndCapture",
+    "onTransitionRun",
+    "onTransitionRunCapture",
+    "onTransitionStart",
+    "onTransitionStartCapture",
+    "onVolumeChange",
+    "onVolumeChangeCapture",
+    "onWaiting",
+    "onWaitingCapture",
+    "onWheel",
+    "onWheelCapture",
+    "part",
+    "popover",
+    "popoverTarget",
+    "popoverTargetAction",
+    "prefix",
+    "property",
+    "radioGroup",
+    "rel",
+    "resource",
+    "results",
+    "rev",
+    "role",
+    "security",
+    "slot",
+    "spellCheck",
+    "style",
+    "suppressContentEditableWarning",
+    "suppressHydrationWarning",
+    "tabIndex",
+    "title",
+    "translate",
+    "typeof",
+    "unselectable",
+    "vocab"
+  ],
+  "htmlAttributeSets": {}
+}

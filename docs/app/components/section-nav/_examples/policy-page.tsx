@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import { ScrollArea } from "@/registry/ui/scroll-area";
 import { SectionNav } from "@/registry/ui/section-nav";
 
 const SECTIONS = [
@@ -14,15 +15,17 @@ export function PensionGuide() {
   const scroller = useRef<HTMLDivElement>(null);
   return (
     <div className="grid w-full gap-32 lg:grid-cols-[1fr_auto]">
-      <div ref={scroller} className="flex max-h-[calc(var(--rssb-space-64)_*_5)] flex-col gap-24 overflow-y-auto">
-        {SECTIONS.map((s) => (
-          <section key={s.id} id={s.id} className="flex flex-col gap-8 pb-64">
-            <h3 className="m-0 text-highlight-medium text-primary">{s.label}</h3>
-            <p className="m-0 text-content-regular text-secondary">{s.body}</p>
-          </section>
-        ))}
-      </div>
-      <SectionNav variant="line" title="On this page" items={SECTIONS} scrollRoot={scroller} offset={8} className="lg:w-sidenav-width" />
+      <ScrollArea ref={scroller} role="region" tabIndex={0} aria-label="Old-age pension guide" fade={false} className="max-h-[calc(var(--rssb-space-64)_*_5)]">
+        <div className="flex flex-col gap-24">
+          {SECTIONS.map((s) => (
+            <section key={s.id} id={s.id} className="flex flex-col gap-8 pb-64">
+              <h3 className="m-0 text-highlight-medium text-primary">{s.label}</h3>
+              <p className="m-0 text-content-regular text-secondary">{s.body}</p>
+            </section>
+          ))}
+        </div>
+      </ScrollArea>
+      <SectionNav variant="line" title="In this guide" items={SECTIONS} scrollRoot={scroller} offset={8} className="lg:w-sidenav-width" />
     </div>
   );
 }

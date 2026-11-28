@@ -8,5 +8,5 @@ const LANGUAGES = [
 ];
 
 export function TwoLanguages() {
-  return <LanguageSwitcher variant="inline" languages={LANGUAGES} defaultValue="rw" />;
+  return <LanguageSwitcher variant="inline" label="Display language" languages={LANGUAGES} defaultValue="rw" />;
 }

@@ -98,6 +98,8 @@ section("BELL AND PANEL (1440)");
   const row = panel.locator('[role="tabpanel"]:not([hidden]) [data-part="item"]').nth(2);
   await row.hover();
   await wait(200);
+  // Under load the 200 ms can land mid-transition (duration-fast): let the colour transition finish first.
+  await row.evaluate((e) => Promise.all(e.getAnimations().map((a) => a.finished)));
   check((await row.evaluate((e) => getComputedStyle(e).backgroundColor)) === (await colourOf(page, "bg-subtle", "backgroundColor")), "a row turns bg-subtle under the pointer");
 
   // Tabs filter.

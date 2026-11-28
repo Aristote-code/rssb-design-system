@@ -6,6 +6,7 @@ export function ReloadInLanguage() {
   return (
     <LanguageSwitcher
       variant="inline"
+      label="Portal language"
       defaultValue="en"
       setDocumentLang={false}
       onValueChange={(language) => {

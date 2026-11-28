@@ -16,3 +16,5 @@ export { NoBankAccountIllustration } from "./no-bank-account";
 export { NoMessagesIllustration } from "./no-messages";
 export { NoVouchersIllustration } from "./no-vouchers";
 export { OfflineIllustration } from "./offline";
+export { NoAccessIllustration } from "./no-access";
+export { MaintenanceIllustration } from "./maintenance";

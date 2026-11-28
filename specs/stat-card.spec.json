@@ -136,6 +136,14 @@
       "description": "banner only: one line under the figure: \"12 have waited more than 30 days\"."
     },
     {
+      "name": "chart",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "card only: a Chart under the figure, 16 below it, filling the card (the figure is its header; give the Chart hideTitle)."
+    },
+    {
       "name": "text",
       "type": "Partial<StatCardText>",
       "default": null,
@@ -396,6 +404,10 @@
     {
       "name": "description",
       "description": "banner only: one line under the figure, caption-regular text-primary: \"12 have waited more than 30 days\"."
+    },
+    {
+      "name": "chart",
+      "description": "card only: a Chart (size sm, hideTitle) 16 under the figure, filling the card: the figure is the chart's header."
     }
   ],
   "sharedTokens": [],
@@ -411,6 +423,7 @@
   "devWarnings": [
     "StatCard: a tile shows a label and a value only; icon, change and action are for the card variant.",
     "StatCard: a banner has no change; give the context in description.",
+    "StatCard: chart is for the card variant.",
     "StatCard: description is for the banner variant."
   ],
   "related": [
@@ -442,6 +455,11 @@
     {
       "id": "badge",
       "relation": "A status is a Badge, not a stat card; a count of new items beside a label is a primary sm Badge.",
+      "available": true
+    },
+    {
+      "id": "chart",
+      "relation": "A StatCard's chart slot holds a size sm Chart with hideTitle; the figure is its header.",
       "available": true
     }
   ],

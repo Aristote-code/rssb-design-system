@@ -2,7 +2,7 @@ import { BottomNavigation, BottomNavigationItem } from "@/registry/ui/bottom-nav
 
 export function WithCounts() {
   return (
-    <BottomNavigation position="static">
+    <BottomNavigation position="static" aria-label="Claims app">
       <BottomNavigationItem href="#home" icon="home-3" current>
         Home
       </BottomNavigationItem>

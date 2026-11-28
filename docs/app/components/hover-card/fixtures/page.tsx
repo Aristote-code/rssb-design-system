@@ -3,10 +3,12 @@ import { Badge } from "@/registry/ui/badge";
 import { HoverCard, HoverCardContent, HoverCardDetail, HoverCardDetails, HoverCardHeader, HoverCardTrigger } from "@/registry/ui/hover-card";
 import { Link } from "@/registry/ui/link";
 
-/** Test fixture (not in the nav, not indexed): a member, an employer, a facility, a Kinyarwanda card and an open card, one per [data-case] cell, for tests/hover-card.test.mjs. */
+/** Test fixture (not in the nav, not indexed): a member, an employer, a facility, a Kinyarwanda card and an open card, one per [data-case] cell, for tests/hover-card.test.mjs. The Kinyarwanda card opens only with ?open=1: an open card is portalled to the body, outside the main landmark. */
 export const metadata: Metadata = { title: "Hover card fixtures", robots: { index: false } };
 
-export default function HoverCardFixtures() {
+export default async function HoverCardFixtures({ searchParams }: { searchParams: Promise<{ open?: string }> }) {
+  // The static export (Netlify) has no query string; tests run against the dev server, which does.
+  const { open } = process.env.NEXT_OUTPUT === "export" ? { open: undefined } : await searchParams;
   return (
     <main id="main" className="flex max-w-measure-narrow flex-col gap-32 p-24">
       <h1 className="m-0 text-feature-bold text-primary">Hover card fixtures</h1>
@@ -49,7 +51,7 @@ export default function HoverCardFixtures() {
         </HoverCard>
       </p>
       <div data-case="open" className="pb-64">
-        <HoverCard defaultOpen>
+        <HoverCard defaultOpen={open === "1"}>
           <HoverCardTrigger>
             <Link href="#open">Mukamana Claudine</Link>
           </HoverCardTrigger>

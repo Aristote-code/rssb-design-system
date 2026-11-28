@@ -1,0 +1,118 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/lookup.spec.json. Only judgement lives here; props, values, defaults, tokens and sizes are read from registry/ui/lookup.tsx and tokens/tokens.json.",
+  "name": "Lookup",
+  "title": "Lookup and confirm",
+  "status": "approved",
+  "summary": "Find one record by its number, check it, then act on it: a National ID or RSSB number field with a Look up button, then a LookupResult that is loading, eligible (the member's summary, a success Alert and Confirm), not eligible (why, and the way out) or not found.",
+  "group": "patterns",
+  "page": "/components/lookup",
+  "keywords": [
+    "lookup",
+    "look up",
+    "member lookup",
+    "search by id",
+    "national id lookup",
+    "rssb number",
+    "eligibility",
+    "eligibility check",
+    "verify member",
+    "check cover",
+    "confirm member",
+    "find member",
+    "medical cover check",
+    "id search"
+  ],
+  "element": "div",
+  "importPath": "@/components/ui/lookup",
+  "dependencies": [
+    "@/lib/cn (docs/lib/cn.ts)",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)",
+    "RSSB Input, Button, Badge, Avatar, Alert, EmptyState, Skeleton (and Spinner) and Icon"
+  ],
+  "variants": {},
+  "sizes": {},
+  "states": {
+    "default": {
+      "trigger": "Before the first lookup (no children).",
+      "behaviour": "The field and Look up only."
+    },
+    "loading": {
+      "trigger": "loading on Lookup; status=\"loading\" on LookupResult.",
+      "behaviour": "The Button shows loading; the result is a SkeletonGroup of the panel, named \"Looking up …\"."
+    },
+    "eligible": {
+      "trigger": "status=\"eligible\".",
+      "behaviour": "The member's Avatar, name, number and a success Badge; the details; a success Alert with what is covered; Confirm."
+    },
+    "ineligible": {
+      "trigger": "status=\"ineligible\".",
+      "behaviour": "The same summary with a warning Badge and a warning Alert saying why and what to do; the way out, never Confirm."
+    },
+    "not-found": {
+      "trigger": "status=\"not-found\".",
+      "behaviour": "An EmptyState sm, no-results: nothing matches the number; Try again and, when it helps, Register member."
+    },
+    "invalid": {
+      "trigger": "error on Lookup.",
+      "behaviour": "The field's own error (an empty or malformed number); no lookup runs."
+    }
+  },
+  "slots": {
+    "label": "The field's label: \"National ID or RSSB number\".",
+    "hint": "The formats it accepts: \"16 digits for a National ID, 9 characters for an RSSB number\".",
+    "error": "The field's error: empty or malformed. Never \"not found\": that is a LookupResult.",
+    "children": "The LookupResult, or nothing before the first lookup."
+  },
+  "inheritedProps": {
+    "className": {
+      "description": "Layout only (margin, width, a grid place). Never colour, padding or radius."
+    }
+  },
+  "accessibility": [
+    "The form is role=\"search\"; the field is a labelled Input, submitted with Enter or the Button.",
+    "The result is announced in one line through a polite status (\"Uwase Diane: Eligible\", \"No record found for …\"), never the whole panel; the panel itself is a section named by the member's name.",
+    "Eligibility is never colour alone: the Badge and the Alert both say it in words, with their status icons.",
+    "Confirm only appears for an eligible result; a disabled Confirm is never shown in its place."
+  ],
+  "related": [
+    {
+      "id": "input",
+      "relation": "The number field; inputMode=\"numeric\" for a National ID."
+    },
+    {
+      "id": "description-list",
+      "relation": "The member's details inside the result."
+    },
+    {
+      "id": "alert",
+      "relation": "The eligibility under the details: success or warning."
+    },
+    {
+      "id": "empty-state",
+      "relation": "The not-found result."
+    },
+    {
+      "id": "search-field",
+      "relation": "A live search over a list; Lookup finds one exact record by its number."
+    }
+  ],
+  "propAliases": {
+    "onSearch": "onLookup",
+    "onSubmit": "onLookup",
+    "isLoading": "loading",
+    "result": "children",
+    "buttonLabel": "text.submit"
+  },
+  "valueAliases": {
+    "status": {
+      "found": "eligible",
+      "success": "eligible",
+      "covered": "eligible",
+      "not-eligible": "ineligible",
+      "rejected": "ineligible",
+      "empty": "not-found",
+      "none": "not-found",
+      "pending": "loading"
+    }
+  }
+}

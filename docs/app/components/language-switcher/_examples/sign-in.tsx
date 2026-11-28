@@ -15,7 +15,7 @@ export function SignInLanguages() {
       <Button variant="primary" size="lg" className="w-full">
         Continue
       </Button>
-      <LanguageSwitcher variant="inline" defaultValue="en" className="justify-center" />
+      <LanguageSwitcher variant="inline" label="Sign-in language" defaultValue="en" className="justify-center" />
     </div>
   );
 }

@@ -2,7 +2,7 @@ import { BottomNavigation, BottomNavigationItem } from "@/registry/ui/bottom-nav
 
 export function PensionerLifeCertificate() {
   return (
-    <BottomNavigation position="static">
+    <BottomNavigation position="static" aria-label="Pension services">
       <BottomNavigationItem href="#home" icon="home-3">
         Home
       </BottomNavigationItem>

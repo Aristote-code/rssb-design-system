@@ -1,0 +1,1409 @@
+{
+  "name": "Chart",
+  "title": "Chart",
+  "id": "chart",
+  "status": "approved",
+  "summary": "A bar, line or donut chart in plain SVG on the RSSB chart colours, with a title, a one-line summary, a legend, a tooltip on hover and keyboard focus, and a View as table toggle that shows the same numbers in a Table.",
+  "group": "display",
+  "page": "/components/chart",
+  "generated": {
+    "by": "docs/scripts/build-specs.mjs",
+    "from": [
+      "docs/registry/ui/chart.tsx",
+      "tokens/tokens.json",
+      "docs/scripts/spec-meta/chart.json",
+      "docs/node_modules/@types/react/index.d.ts"
+    ],
+    "regenerate": "cd docs && npm run specs",
+    "note": "Generated file. Do not edit by hand; change the sources and regenerate."
+  },
+  "themes": {
+    "light": "Values from the RSSB Figma file (exceptions in tokens/PROPOSALS.md).",
+    "dark": "PROPOSAL, not yet in Figma (tokens/PROPOSALS.md section 1). Use the semantic tokens; never hard-code a dark value."
+  },
+  "import": {
+    "statement": "import { Chart } from \"@/components/ui/chart\";",
+    "path": "@/components/ui/chart",
+    "registry": "docs/registry/ui/chart.tsx",
+    "howToInstall": "Copy docs/registry/ui/chart.tsx to components/ui/chart.tsx unchanged.",
+    "dependencies": [
+      "@/lib/cn (docs/lib/cn.ts)",
+      "button.tsx beside it (docs/registry/ui/button.tsx, the View as table toggle)",
+      "icon.tsx and icon-data.ts beside it (docs/registry/ui/icon.tsx, the toggle and status icons)",
+      "skeleton.tsx beside it (docs/registry/ui/skeleton.tsx, the loading state)",
+      "empty-state.tsx beside it (docs/registry/ui/empty-state.tsx, the default empty state)",
+      "table.tsx beside it (docs/registry/ui/table.tsx, the table view)",
+      "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)"
+    ]
+  },
+  "element": "figure",
+  "replacesElements": [],
+  "extends": [
+    "Omit<React.HTMLAttributes<HTMLElement>, \"title\" | \"children\">"
+  ],
+  "props": [
+    {
+      "name": "variant",
+      "type": "\"bar\" | \"line\" | \"donut\"",
+      "values": [
+        "bar",
+        "line",
+        "donut"
+      ],
+      "default": "bar",
+      "required": false,
+      "source": "own",
+      "description": "bar (default), line or donut."
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "values": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "default": "md",
+      "required": false,
+      "source": "own",
+      "description": "Plot height: sm (160), md (240, the default) or lg (320). Horizontal bars grow with their rows."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "default": null,
+      "required": true,
+      "source": "own",
+      "description": "What the chart shows, sentence case: \"Monthly contributions\". Names the figure and the table."
+    },
+    {
+      "name": "titleAs",
+      "type": "\"h2\" | \"h3\" | \"h4\"",
+      "values": [
+        "h2",
+        "h3",
+        "h4"
+      ],
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "The heading level of the title. Default h2; h3 inside a section of a page with its own h2."
+    },
+    {
+      "name": "hideTitle",
+      "type": "boolean",
+      "default": false,
+      "required": false,
+      "source": "own",
+      "description": "Hide the title and summary visually (they are still read): when a StatCard above already names the chart."
+    },
+    {
+      "name": "summary",
+      "type": "string",
+      "default": null,
+      "required": true,
+      "source": "own",
+      "description": "One sentence with the point of the chart, shown under the title and read with it: \"Contributions rose 18% from January to December, highest in December.\""
+    },
+    {
+      "name": "data",
+      "type": "ChartDatum[]",
+      "default": null,
+      "required": true,
+      "source": "own",
+      "description": "The categories (or donut parts) in order, each with a value per series key. Values are 0 or more; null is no value."
+    },
+    {
+      "name": "series",
+      "type": "ChartSeries[]",
+      "default": null,
+      "required": true,
+      "source": "own",
+      "description": "The series, in order; each takes the next colour unless it sets its own. A donut has one."
+    },
+    {
+      "name": "categoryLabel",
+      "type": "string",
+      "default": null,
+      "required": true,
+      "source": "own",
+      "description": "The header of the category column in the table view: \"Month\", \"Province\"."
+    },
+    {
+      "name": "orientation",
+      "type": "\"auto\" | \"vertical\" | \"horizontal\"",
+      "values": [
+        "auto",
+        "vertical",
+        "horizontal"
+      ],
+      "default": "auto",
+      "required": false,
+      "source": "own",
+      "description": "bar only: auto (default), vertical or horizontal."
+    },
+    {
+      "name": "stacked",
+      "type": "boolean",
+      "default": false,
+      "required": false,
+      "source": "own",
+      "description": "bar only: stack the series in one bar per category (the default with several series is grouped)."
+    },
+    {
+      "name": "area",
+      "type": "boolean",
+      "default": false,
+      "required": false,
+      "source": "own",
+      "description": "line only: a light wash of the series colour under each line."
+    },
+    {
+      "name": "palette",
+      "type": "\"categorical\" | \"sequential\"",
+      "values": [
+        "categorical",
+        "sequential"
+      ],
+      "default": "categorical",
+      "required": false,
+      "source": "own",
+      "description": "categorical (default) or sequential (one hue, least to most, up to five series or parts)."
+    },
+    {
+      "name": "patterns",
+      "type": "boolean",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "Patterns on segments (stacked bars, donut) and dashes on lines, on top of colour. Default: on past four series."
+    },
+    {
+      "name": "legend",
+      "type": "boolean",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "Show the legend. Default: with two or more series, and always for a donut."
+    },
+    {
+      "name": "valueFormat",
+      "type": "\"number\" | \"compact\" | \"percent\"",
+      "values": [
+        "number",
+        "compact",
+        "percent"
+      ],
+      "default": "number",
+      "required": false,
+      "source": "own",
+      "description": "How values are written: number (default), compact or percent."
+    },
+    {
+      "name": "unit",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "Written before every value: \"RWF\" gives \"RWF 412,300\"."
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "default": "en-US",
+      "required": false,
+      "source": "own",
+      "description": "Locale for numbers. Default en-US."
+    },
+    {
+      "name": "total",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "donut only: the centre figure. Default: the sum of the parts, formatted."
+    },
+    {
+      "name": "totalLabel",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "donut only: the label under the centre figure. Default text.total."
+    },
+    {
+      "name": "defaultView",
+      "type": "\"chart\" | \"table\"",
+      "values": [
+        "chart",
+        "table"
+      ],
+      "default": "chart",
+      "required": false,
+      "source": "own",
+      "description": "chart (default) or table: which view shows first."
+    },
+    {
+      "name": "state",
+      "type": "\"ready\" | \"loading\" | \"empty\"",
+      "values": [
+        "ready",
+        "loading",
+        "empty"
+      ],
+      "default": "ready",
+      "required": false,
+      "source": "own",
+      "description": "ready (default), loading or empty. With no data the chart is empty too."
+    },
+    {
+      "name": "empty",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "What shows when the chart is empty: an EmptyState size sm with an RSSB illustration. Default: an EmptyState with text.empty."
+    },
+    {
+      "name": "text",
+      "type": "Partial<ChartText>",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "Translated words; any left out stay English."
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "source": "inherited",
+      "description": "Id of the figure."
+    },
+    {
+      "name": "lang",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "source": "inherited",
+      "description": "The language of the title, summary and labels when it differs from the page's."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "source": "inherited",
+      "description": "Layout only (margin, width, grid placement). Never colour, height, padding or radius."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLElement>",
+      "default": null,
+      "required": false,
+      "source": "inherited",
+      "description": "Forwarded to the figure."
+    }
+  ],
+  "parts": [
+    {
+      "name": "ChartLegend",
+      "description": "The legend: a swatch, the name and, for a donut, the value and share of each series. Text never takes the series colour.",
+      "propsType": "ChartLegendProps",
+      "extends": [
+        "React.HTMLAttributes<HTMLUListElement>"
+      ],
+      "props": [
+        {
+          "name": "items",
+          "type": "ChartLegendItem[]",
+          "default": null,
+          "required": true,
+          "source": "own",
+          "description": "The series (or donut parts) in chart order, each with its colour; for a donut also its value and share."
+        },
+        {
+          "name": "line",
+          "type": "boolean",
+          "default": null,
+          "required": false,
+          "source": "own",
+          "description": "Draw line keys (a line chart) instead of squares."
+        },
+        {
+          "name": "stacked",
+          "type": "boolean",
+          "default": null,
+          "required": false,
+          "source": "own",
+          "description": "One item per row with its value and share at the end (the donut legend)."
+        }
+      ],
+      "htmlAttributes": {
+        "element": "ul",
+        "from": "HTMLAttributes",
+        "omit": []
+      }
+    },
+    {
+      "name": "ChartTooltip",
+      "description": "The tooltip card: bg-raised with a border-default edge and shadow-float, the Tooltip's surface, with one row per series. Hidden from screen readers: the focused mark's name says the same.",
+      "propsType": "ChartTooltipProps",
+      "extends": [
+        "Omit<React.HTMLAttributes<HTMLDivElement>, \"title\">"
+      ],
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": null,
+          "required": true,
+          "source": "own",
+          "description": "The category (or part) the tooltip is about."
+        },
+        {
+          "name": "rows",
+          "type": "ChartTooltipRow[]",
+          "default": null,
+          "required": true,
+          "source": "own",
+          "description": "One row per series: swatch, name, value."
+        },
+        {
+          "name": "total",
+          "type": "{ label: string; value: string }",
+          "default": null,
+          "required": false,
+          "source": "own",
+          "description": "A total row under the rows (stacked bars)."
+        }
+      ],
+      "htmlAttributes": {
+        "element": "div",
+        "from": "HTMLAttributes",
+        "omit": [
+          "title"
+        ]
+      }
+    }
+  ],
+  "words": {
+    "type": "ChartText",
+    "defaults": "defaultChartText",
+    "provider": "ChartTextProvider",
+    "items": [
+      {
+        "name": "viewTable",
+        "type": "string",
+        "description": "The toggle while the chart shows: \"View as table\".",
+        "default": "View as table"
+      },
+      {
+        "name": "viewChart",
+        "type": "string",
+        "description": "The toggle while the table shows: \"View as chart\".",
+        "default": "View as chart"
+      },
+      {
+        "name": "total",
+        "type": "string",
+        "description": "The centre label of a donut and the total row of stacked bars: \"Total\".",
+        "default": "Total"
+      },
+      {
+        "name": "share",
+        "type": "string",
+        "description": "The share column of a donut's table: \"Share\".",
+        "default": "Share"
+      },
+      {
+        "name": "loading",
+        "type": "string",
+        "description": "Read while loading: \"Loading chart\".",
+        "default": "Loading chart"
+      },
+      {
+        "name": "empty",
+        "type": "string",
+        "description": "The title of the default empty state: \"No data for this period\".",
+        "default": "No data for this period"
+      },
+      {
+        "name": "keys",
+        "type": "string",
+        "description": "Read after the summary, once, so keyboard users know how to move: \"Use the arrow keys to move between values.\"",
+        "default": "Use the arrow keys to move between values."
+      }
+    ]
+  },
+  "variants": [
+    {
+      "name": "bar",
+      "default": true,
+      "intent": "Compare amounts across a few categories: columns (vertical), horizontal bars (names above each bar, the value at the tip), grouped series or stacked parts. orientation=\"auto\" turns columns into bars when the names would collide.",
+      "use": "Monthly contributions, active members by province, contributions by quarter this year against last, medical scheme visits by facility type.",
+      "avoid": "Change over many points in time (line), the parts of one total (donut), one figure (StatCard), more than about twelve categories (a Table).",
+      "tokens": {
+        "default": {
+          "background": {
+            "token": "bg-raised",
+            "var": "--rssb-bg-raised",
+            "light": "#ffffff",
+            "dark": "#2a3442"
+          },
+          "label": {
+            "token": "text-primary",
+            "var": "--rssb-text-primary",
+            "light": "#10161d",
+            "dark": "#f9f9fb"
+          },
+          "border": {
+            "token": "border-default",
+            "var": "--rssb-border-default",
+            "light": "#e4e7ec",
+            "dark": "#414e62"
+          }
+        },
+        "focus-visible": {
+          "background": {
+            "token": "bg-raised",
+            "var": "--rssb-bg-raised",
+            "light": "#ffffff",
+            "dark": "#2a3442"
+          },
+          "label": {
+            "token": "text-primary",
+            "var": "--rssb-text-primary",
+            "light": "#10161d",
+            "dark": "#f9f9fb"
+          },
+          "border": {
+            "token": "border-default",
+            "var": "--rssb-border-default",
+            "light": "#e4e7ec",
+            "dark": "#414e62"
+          },
+          "outline": {
+            "token": "border-focus",
+            "var": "--rssb-border-focus",
+            "light": "#3725c7",
+            "dark": "#afa8e9"
+          }
+        },
+        "loading": {
+          "background": {
+            "token": "bg-raised",
+            "var": "--rssb-bg-raised",
+            "light": "#ffffff",
+            "dark": "#2a3442"
+          },
+          "label": {
+            "token": "text-primary",
+            "var": "--rssb-text-primary",
+            "light": "#10161d",
+            "dark": "#f9f9fb"
+          },
+          "border": {
+            "token": "border-default",
+            "var": "--rssb-border-default",
+            "light": "#e4e7ec",
+            "dark": "#414e62"
+          }
+        }
+      }
+    },
+    {
+      "name": "line",
+      "default": false,
+      "intent": "Change over time: a 2 line per series with a dot at the latest value, a crosshair on hover, an optional area wash; up to four lines named at their ends.",
+      "use": "Pension payouts by month, payouts by benefit type, members over the years.",
+      "avoid": "Categories with no order (bar), two measures of different size on one chart (two charts).",
+      "tokens": {
+        "default": {
+          "background": {
+            "token": "bg-raised",
+            "var": "--rssb-bg-raised",
+            "light": "#ffffff",
+            "dark": "#2a3442"
+          },
+          "label": {
+            "token": "text-primary",
+            "var": "--rssb-text-primary",
+            "light": "#10161d",
+            "dark": "#f9f9fb"
+          },
+          "border": {
+            "token": "border-default",
+            "var": "--rssb-border-default",
+            "light": "#e4e7ec",
+            "dark": "#414e62"
+          }
+        },
+        "focus-visible": {
+          "background": {
+            "token": "bg-raised",
+            "var": "--rssb-bg-raised",
+            "light": "#ffffff",
+            "dark": "#2a3442"
+          },
+          "label": {
+            "token": "text-primary",
+            "var": "--rssb-text-primary",
+            "light": "#10161d",
+            "dark": "#f9f9fb"
+          },
+          "border": {
+            "token": "border-default",
+            "var": "--rssb-border-default",
+            "light": "#e4e7ec",
+            "dark": "#414e62"
+          },
+          "outline": {
+            "token": "border-focus",
+            "var": "--rssb-border-focus",
+            "light": "#3725c7",
+            "dark": "#afa8e9"
+          }
+        },
+        "loading": {
+          "background": {
+            "token": "bg-raised",
+            "var": "--rssb-bg-raised",
+            "light": "#ffffff",
+            "dark": "#2a3442"
+          },
+          "label": {
+            "token": "text-primary",
+            "var": "--rssb-text-primary",
+            "light": "#10161d",
+            "dark": "#f9f9fb"
+          },
+          "border": {
+            "token": "border-default",
+            "var": "--rssb-border-default",
+            "light": "#e4e7ec",
+            "dark": "#414e62"
+          }
+        }
+      }
+    },
+    {
+      "name": "donut",
+      "default": false,
+      "intent": "The parts of one total: a ring with the total in the centre and a legend that gives each part's value and share.",
+      "use": "Medical claims by status, employer payments by days late, members by scheme.",
+      "avoid": "More than six parts (bar), parts that do not add up to a whole, comparing two totals (bar).",
+      "tokens": {
+        "default": {
+          "background": {
+            "token": "bg-raised",
+            "var": "--rssb-bg-raised",
+            "light": "#ffffff",
+            "dark": "#2a3442"
+          },
+          "label": {
+            "token": "text-primary",
+            "var": "--rssb-text-primary",
+            "light": "#10161d",
+            "dark": "#f9f9fb"
+          },
+          "border": {
+            "token": "border-default",
+            "var": "--rssb-border-default",
+            "light": "#e4e7ec",
+            "dark": "#414e62"
+          }
+        },
+        "focus-visible": {
+          "background": {
+            "token": "bg-raised",
+            "var": "--rssb-bg-raised",
+            "light": "#ffffff",
+            "dark": "#2a3442"
+          },
+          "label": {
+            "token": "text-primary",
+            "var": "--rssb-text-primary",
+            "light": "#10161d",
+            "dark": "#f9f9fb"
+          },
+          "border": {
+            "token": "border-default",
+            "var": "--rssb-border-default",
+            "light": "#e4e7ec",
+            "dark": "#414e62"
+          },
+          "outline": {
+            "token": "border-focus",
+            "var": "--rssb-border-focus",
+            "light": "#3725c7",
+            "dark": "#afa8e9"
+          }
+        },
+        "loading": {
+          "background": {
+            "token": "bg-raised",
+            "var": "--rssb-bg-raised",
+            "light": "#ffffff",
+            "dark": "#2a3442"
+          },
+          "label": {
+            "token": "text-primary",
+            "var": "--rssb-text-primary",
+            "light": "#10161d",
+            "dark": "#f9f9fb"
+          },
+          "border": {
+            "token": "border-default",
+            "var": "--rssb-border-default",
+            "light": "#e4e7ec",
+            "dark": "#414e62"
+          }
+        }
+      }
+    }
+  ],
+  "sizes": [
+    {
+      "name": "sm",
+      "default": false,
+      "use": "A 160 plot under a StatCard figure (the chart slot) or in a narrow card.",
+      "height": {
+        "token": "chart-sm-height",
+        "var": "--rssb-chart-sm-height",
+        "value": "160px"
+      },
+      "tokens": [
+        "chart-sm-height"
+      ]
+    },
+    {
+      "name": "md",
+      "default": true,
+      "use": "The default 240 plot: a chart in a dashboard card.",
+      "height": {
+        "token": "chart-md-height",
+        "var": "--rssb-chart-md-height",
+        "value": "240px"
+      },
+      "tokens": [
+        "chart-md-height"
+      ]
+    },
+    {
+      "name": "lg",
+      "default": false,
+      "use": "A 320 plot: the one chart of a report page.",
+      "height": {
+        "token": "chart-lg-height",
+        "var": "--rssb-chart-lg-height",
+        "value": "320px"
+      },
+      "tokens": [
+        "chart-lg-height"
+      ]
+    }
+  ],
+  "states": [
+    {
+      "name": "default",
+      "trigger": "At rest.",
+      "behaviour": "Gridlines border-default, the baseline border-soft, tick labels label-sm text-muted; series in bg-chart-1 to bg-chart-8 (or the sequential or status colours); the title content-bold text-primary over the summary caption-regular text-secondary; the View as table toggle a ghost sm Button."
+    },
+    {
+      "name": "hover",
+      "trigger": "Pointer over a category, a line or a donut segment.",
+      "behaviour": "The other categories or segments fade to 40%; a line chart draws a border-strong crosshair and a dot on every series. The tooltip (bg-raised, border-default, shadow-float, caption-regular) lists the category and every series value, and the total for stacked bars. The fade is off under prefers-reduced-motion."
+    },
+    {
+      "name": "focus",
+      "trigger": "Tab into the plot, then the arrow keys, Home and End.",
+      "behaviour": "One mark at a time takes focus (one Tab stop for the whole plot); a 2 border-focus outline is drawn round it and the tooltip opens beside it. Left and right move through categories, up and down through series (in horizontal bars, up and down through categories)."
+    },
+    {
+      "name": "table",
+      "trigger": "View as table pressed, or defaultView=\"table\".",
+      "behaviour": "The plot and legend give way to a compact Table of the same numbers, with full amounts, a Share column for a donut and a Total column for stacked bars. The toggle reads View as chart."
+    },
+    {
+      "name": "loading",
+      "trigger": "state=\"loading\".",
+      "behaviour": "A Skeleton the shape of the plot (a block, or a circle and legend lines for a donut) inside a SkeletonGroup that announces text.loading. No toggle."
+    },
+    {
+      "name": "empty",
+      "trigger": "state=\"empty\", or no data or no series.",
+      "behaviour": "The empty slot (an EmptyState size sm with an RSSB illustration) takes the plot's place, centred in at least the plot height. No toggle."
+    }
+  ],
+  "slots": [
+    {
+      "name": "empty",
+      "description": "An EmptyState size sm with its title one level below the chart title (titleAs=\"h3\" under the default h2) and an RSSB illustration in media: what is missing, why, and what happens next."
+    }
+  ],
+  "sharedTokens": [],
+  "accessibility": [
+    "The chart is a <figure> named by its title (aria-labelledby). The plot is a group named by the title and described by the summary and a hidden line on how to move with the keys.",
+    "The summary says the point of the chart in words, with the numbers, so the chart is never the only way to get it.",
+    "The marks are one Tab stop: arrow keys move between them, Home and End go to the first and last. Each mark is read with its category, series and value (\"Mar, Employer share: RWF 412,000,000\"; a donut part also with its share). The tooltip shows on focus as on hover and is hidden from screen readers, since the mark's name says the same.",
+    "Nothing is told by colour alone: two or more series have a legend; horizontal bars carry their value at the tip; lines are named at their ends when there is room; a donut's legend gives each part's value and share; status parts carry a status icon; past four series, segments get patterns and lines dashes.",
+    "Series colours clear 3:1 against bg-surface and bg-page in both themes; text never takes a series colour.",
+    "View as table shows every number in a Table with a caption (the title). It is always there in the ready state.",
+    "Under prefers-reduced-motion the hover fade and tooltip movement have no transition; the chart has no entry animation.",
+    "At 390 the value axis keeps its ticks, the category labels thin out to every second or third, and long category names switch columns to horizontal bars (orientation=\"auto\")."
+  ],
+  "devWarnings": [],
+  "related": [
+    {
+      "id": "stat-card",
+      "relation": "One figure is a StatCard. A StatCard's chart slot puts a size sm Chart (hideTitle) under the figure.",
+      "available": true
+    },
+    {
+      "id": "table",
+      "relation": "The table view is a compact Table; many exact values with no shape to show are a Table, not a chart.",
+      "available": true
+    },
+    {
+      "id": "card",
+      "relation": "A dashboard chart sits in a Card (padding md).",
+      "available": true
+    },
+    {
+      "id": "empty-state",
+      "relation": "The empty slot is an EmptyState size sm with an RSSB illustration.",
+      "available": true
+    },
+    {
+      "id": "skeleton",
+      "relation": "While loading, a Skeleton the shape of the plot stands in for it.",
+      "available": true
+    },
+    {
+      "id": "tooltip",
+      "relation": "The chart tooltip uses the Tooltip's surface (bg-raised, border-default, shadow-float) with a row per series.",
+      "available": true
+    },
+    {
+      "id": "progress-circle",
+      "relation": "Progress towards one goal is a ProgressCircle or ProgressBar, not a donut.",
+      "available": true
+    }
+  ],
+  "propAliases": {
+    "type": "variant",
+    "kind": "variant",
+    "chartType": "variant",
+    "height": "size",
+    "caption": "summary",
+    "description": "summary",
+    "label": "title",
+    "name": "title",
+    "rows": "data",
+    "values": "data",
+    "datasets": "series",
+    "dataKeys": "series",
+    "keys": "series",
+    "xLabel": "categoryLabel",
+    "xAxisLabel": "categoryLabel",
+    "layout": "orientation",
+    "horizontal": "orientation=\"horizontal\"",
+    "stack": "stacked",
+    "filled": "area",
+    "showLegend": "legend",
+    "format": "valueFormat",
+    "currency": "unit",
+    "centerLabel": "totalLabel",
+    "centreLabel": "totalLabel",
+    "loading": "state=\"loading\"",
+    "emptyState": "empty"
+  },
+  "valueAliases": {
+    "variant": {
+      "column": "bar",
+      "columns": "bar",
+      "bars": "bar",
+      "area": "line",
+      "pie": "donut",
+      "doughnut": "donut",
+      "ring": "donut"
+    },
+    "orientation": {
+      "column": "vertical",
+      "row": "horizontal"
+    },
+    "valueFormat": {
+      "short": "compact",
+      "abbreviated": "compact",
+      "currency": "number",
+      "percentage": "percent"
+    },
+    "palette": {
+      "default": "categorical",
+      "ordinal": "sequential",
+      "ramp": "sequential"
+    }
+  },
+  "htmlAttributes": [
+    "about",
+    "accessKey",
+    "aria-activedescendant",
+    "aria-atomic",
+    "aria-autocomplete",
+    "aria-braillelabel",
+    "aria-brailleroledescription",
+    "aria-busy",
+    "aria-checked",
+    "aria-colcount",
+    "aria-colindex",
+    "aria-colindextext",
+    "aria-colspan",
+    "aria-controls",
+    "aria-current",
+    "aria-describedby",
+    "aria-description",
+    "aria-details",
+    "aria-disabled",
+    "aria-dropeffect",
+    "aria-errormessage",
+    "aria-expanded",
+    "aria-flowto",
+    "aria-grabbed",
+    "aria-haspopup",
+    "aria-hidden",
+    "aria-invalid",
+    "aria-keyshortcuts",
+    "aria-label",
+    "aria-labelledby",
+    "aria-level",
+    "aria-live",
+    "aria-modal",
+    "aria-multiline",
+    "aria-multiselectable",
+    "aria-orientation",
+    "aria-owns",
+    "aria-placeholder",
+    "aria-posinset",
+    "aria-pressed",
+    "aria-readonly",
+    "aria-relevant",
+    "aria-required",
+    "aria-roledescription",
+    "aria-rowcount",
+    "aria-rowindex",
+    "aria-rowindextext",
+    "aria-rowspan",
+    "aria-selected",
+    "aria-setsize",
+    "aria-sort",
+    "aria-valuemax",
+    "aria-valuemin",
+    "aria-valuenow",
+    "aria-valuetext",
+    "autoCapitalize",
+    "autoCorrect",
+    "autoFocus",
+    "autoSave",
+    "children",
+    "className",
+    "color",
+    "content",
+    "contentEditable",
+    "contextMenu",
+    "dangerouslySetInnerHTML",
+    "datatype",
+    "defaultChecked",
+    "defaultValue",
+    "dir",
+    "draggable",
+    "enterKeyHint",
+    "exportparts",
+    "hidden",
+    "id",
+    "inert",
+    "inlist",
+    "inputMode",
+    "is",
+    "itemID",
+    "itemProp",
+    "itemRef",
+    "itemScope",
+    "itemType",
+    "lang",
+    "nonce",
+    "onAbort",
+    "onAbortCapture",
+    "onAnimationEnd",
+    "onAnimationEndCapture",
+    "onAnimationIteration",
+    "onAnimationIterationCapture",
+    "onAnimationStart",
+    "onAnimationStartCapture",
+    "onAuxClick",
+    "onAuxClickCapture",
+    "onBeforeInput",
+    "onBeforeInputCapture",
+    "onBeforeToggle",
+    "onBlur",
+    "onBlurCapture",
+    "onCanPlay",
+    "onCanPlayCapture",
+    "onCanPlayThrough",
+    "onCanPlayThroughCapture",
+    "onChange",
+    "onChangeCapture",
+    "onClick",
+    "onClickCapture",
+    "onCompositionEnd",
+    "onCompositionEndCapture",
+    "onCompositionStart",
+    "onCompositionStartCapture",
+    "onCompositionUpdate",
+    "onCompositionUpdateCapture",
+    "onContextMenu",
+    "onContextMenuCapture",
+    "onCopy",
+    "onCopyCapture",
+    "onCut",
+    "onCutCapture",
+    "onDoubleClick",
+    "onDoubleClickCapture",
+    "onDrag",
+    "onDragCapture",
+    "onDragEnd",
+    "onDragEndCapture",
+    "onDragEnter",
+    "onDragEnterCapture",
+    "onDragExit",
+    "onDragExitCapture",
+    "onDragLeave",
+    "onDragLeaveCapture",
+    "onDragOver",
+    "onDragOverCapture",
+    "onDragStart",
+    "onDragStartCapture",
+    "onDrop",
+    "onDropCapture",
+    "onDurationChange",
+    "onDurationChangeCapture",
+    "onEmptied",
+    "onEmptiedCapture",
+    "onEncrypted",
+    "onEncryptedCapture",
+    "onEnded",
+    "onEndedCapture",
+    "onError",
+    "onErrorCapture",
+    "onFocus",
+    "onFocusCapture",
+    "onGotPointerCapture",
+    "onGotPointerCaptureCapture",
+    "onInput",
+    "onInputCapture",
+    "onInvalid",
+    "onInvalidCapture",
+    "onKeyDown",
+    "onKeyDownCapture",
+    "onKeyPress",
+    "onKeyPressCapture",
+    "onKeyUp",
+    "onKeyUpCapture",
+    "onLoad",
+    "onLoadCapture",
+    "onLoadStart",
+    "onLoadStartCapture",
+    "onLoadedData",
+    "onLoadedDataCapture",
+    "onLoadedMetadata",
+    "onLoadedMetadataCapture",
+    "onLostPointerCapture",
+    "onLostPointerCaptureCapture",
+    "onMouseDown",
+    "onMouseDownCapture",
+    "onMouseEnter",
+    "onMouseLeave",
+    "onMouseMove",
+    "onMouseMoveCapture",
+    "onMouseOut",
+    "onMouseOutCapture",
+    "onMouseOver",
+    "onMouseOverCapture",
+    "onMouseUp",
+    "onMouseUpCapture",
+    "onPaste",
+    "onPasteCapture",
+    "onPause",
+    "onPauseCapture",
+    "onPlay",
+    "onPlayCapture",
+    "onPlaying",
+    "onPlayingCapture",
+    "onPointerCancel",
+    "onPointerCancelCapture",
+    "onPointerDown",
+    "onPointerDownCapture",
+    "onPointerEnter",
+    "onPointerLeave",
+    "onPointerMove",
+    "onPointerMoveCapture",
+    "onPointerOut",
+    "onPointerOutCapture",
+    "onPointerOver",
+    "onPointerOverCapture",
+    "onPointerUp",
+    "onPointerUpCapture",
+    "onProgress",
+    "onProgressCapture",
+    "onRateChange",
+    "onRateChangeCapture",
+    "onReset",
+    "onResetCapture",
+    "onScroll",
+    "onScrollCapture",
+    "onScrollEnd",
+    "onScrollEndCapture",
+    "onSeeked",
+    "onSeekedCapture",
+    "onSeeking",
+    "onSeekingCapture",
+    "onSelect",
+    "onSelectCapture",
+    "onStalled",
+    "onStalledCapture",
+    "onSubmit",
+    "onSubmitCapture",
+    "onSuspend",
+    "onSuspendCapture",
+    "onTimeUpdate",
+    "onTimeUpdateCapture",
+    "onToggle",
+    "onTouchCancel",
+    "onTouchCancelCapture",
+    "onTouchEnd",
+    "onTouchEndCapture",
+    "onTouchMove",
+    "onTouchMoveCapture",
+    "onTouchStart",
+    "onTouchStartCapture",
+    "onTransitionCancel",
+    "onTransitionCancelCapture",
+    "onTransitionEnd",
+    "onTransitionEndCapture",
+    "onTransitionRun",
+    "onTransitionRunCapture",
+    "onTransitionStart",
+    "onTransitionStartCapture",
+    "onVolumeChange",
+    "onVolumeChangeCapture",
+    "onWaiting",
+    "onWaitingCapture",
+    "onWheel",
+    "onWheelCapture",
+    "part",
+    "popover",
+    "popoverTarget",
+    "popoverTargetAction",
+    "prefix",
+    "property",
+    "radioGroup",
+    "rel",
+    "resource",
+    "results",
+    "rev",
+    "role",
+    "security",
+    "slot",
+    "spellCheck",
+    "style",
+    "suppressContentEditableWarning",
+    "suppressHydrationWarning",
+    "tabIndex",
+    "translate",
+    "typeof",
+    "unselectable",
+    "vocab"
+  ],
+  "htmlAttributeSets": {
+    "HTMLAttributes": [
+      "about",
+      "accessKey",
+      "aria-activedescendant",
+      "aria-atomic",
+      "aria-autocomplete",
+      "aria-braillelabel",
+      "aria-brailleroledescription",
+      "aria-busy",
+      "aria-checked",
+      "aria-colcount",
+      "aria-colindex",
+      "aria-colindextext",
+      "aria-colspan",
+      "aria-controls",
+      "aria-current",
+      "aria-describedby",
+      "aria-description",
+      "aria-details",
+      "aria-disabled",
+      "aria-dropeffect",
+      "aria-errormessage",
+      "aria-expanded",
+      "aria-flowto",
+      "aria-grabbed",
+      "aria-haspopup",
+      "aria-hidden",
+      "aria-invalid",
+      "aria-keyshortcuts",
+      "aria-label",
+      "aria-labelledby",
+      "aria-level",
+      "aria-live",
+      "aria-modal",
+      "aria-multiline",
+      "aria-multiselectable",
+      "aria-orientation",
+      "aria-owns",
+      "aria-placeholder",
+      "aria-posinset",
+      "aria-pressed",
+      "aria-readonly",
+      "aria-relevant",
+      "aria-required",
+      "aria-roledescription",
+      "aria-rowcount",
+      "aria-rowindex",
+      "aria-rowindextext",
+      "aria-rowspan",
+      "aria-selected",
+      "aria-setsize",
+      "aria-sort",
+      "aria-valuemax",
+      "aria-valuemin",
+      "aria-valuenow",
+      "aria-valuetext",
+      "autoCapitalize",
+      "autoCorrect",
+      "autoFocus",
+      "autoSave",
+      "children",
+      "className",
+      "color",
+      "content",
+      "contentEditable",
+      "contextMenu",
+      "dangerouslySetInnerHTML",
+      "datatype",
+      "defaultChecked",
+      "defaultValue",
+      "dir",
+      "draggable",
+      "enterKeyHint",
+      "exportparts",
+      "hidden",
+      "id",
+      "inert",
+      "inlist",
+      "inputMode",
+      "is",
+      "itemID",
+      "itemProp",
+      "itemRef",
+      "itemScope",
+      "itemType",
+      "lang",
+      "nonce",
+      "onAbort",
+      "onAbortCapture",
+      "onAnimationEnd",
+      "onAnimationEndCapture",
+      "onAnimationIteration",
+      "onAnimationIterationCapture",
+      "onAnimationStart",
+      "onAnimationStartCapture",
+      "onAuxClick",
+      "onAuxClickCapture",
+      "onBeforeInput",
+      "onBeforeInputCapture",
+      "onBeforeToggle",
+      "onBlur",
+      "onBlurCapture",
+      "onCanPlay",
+      "onCanPlayCapture",
+      "onCanPlayThrough",
+      "onCanPlayThroughCapture",
+      "onChange",
+      "onChangeCapture",
+      "onClick",
+      "onClickCapture",
+      "onCompositionEnd",
+      "onCompositionEndCapture",
+      "onCompositionStart",
+      "onCompositionStartCapture",
+      "onCompositionUpdate",
+      "onCompositionUpdateCapture",
+      "onContextMenu",
+      "onContextMenuCapture",
+      "onCopy",
+      "onCopyCapture",
+      "onCut",
+      "onCutCapture",
+      "onDoubleClick",
+      "onDoubleClickCapture",
+      "onDrag",
+      "onDragCapture",
+      "onDragEnd",
+      "onDragEndCapture",
+      "onDragEnter",
+      "onDragEnterCapture",
+      "onDragExit",
+      "onDragExitCapture",
+      "onDragLeave",
+      "onDragLeaveCapture",
+      "onDragOver",
+      "onDragOverCapture",
+      "onDragStart",
+      "onDragStartCapture",
+      "onDrop",
+      "onDropCapture",
+      "onDurationChange",
+      "onDurationChangeCapture",
+      "onEmptied",
+      "onEmptiedCapture",
+      "onEncrypted",
+      "onEncryptedCapture",
+      "onEnded",
+      "onEndedCapture",
+      "onError",
+      "onErrorCapture",
+      "onFocus",
+      "onFocusCapture",
+      "onGotPointerCapture",
+      "onGotPointerCaptureCapture",
+      "onInput",
+      "onInputCapture",
+      "onInvalid",
+      "onInvalidCapture",
+      "onKeyDown",
+      "onKeyDownCapture",
+      "onKeyPress",
+      "onKeyPressCapture",
+      "onKeyUp",
+      "onKeyUpCapture",
+      "onLoad",
+      "onLoadCapture",
+      "onLoadStart",
+      "onLoadStartCapture",
+      "onLoadedData",
+      "onLoadedDataCapture",
+      "onLoadedMetadata",
+      "onLoadedMetadataCapture",
+      "onLostPointerCapture",
+      "onLostPointerCaptureCapture",
+      "onMouseDown",
+      "onMouseDownCapture",
+      "onMouseEnter",
+      "onMouseLeave",
+      "onMouseMove",
+      "onMouseMoveCapture",
+      "onMouseOut",
+      "onMouseOutCapture",
+      "onMouseOver",
+      "onMouseOverCapture",
+      "onMouseUp",
+      "onMouseUpCapture",
+      "onPaste",
+      "onPasteCapture",
+      "onPause",
+      "onPauseCapture",
+      "onPlay",
+      "onPlayCapture",
+      "onPlaying",
+      "onPlayingCapture",
+      "onPointerCancel",
+      "onPointerCancelCapture",
+      "onPointerDown",
+      "onPointerDownCapture",
+      "onPointerEnter",
+      "onPointerLeave",
+      "onPointerMove",
+      "onPointerMoveCapture",
+      "onPointerOut",
+      "onPointerOutCapture",
+      "onPointerOver",
+      "onPointerOverCapture",
+      "onPointerUp",
+      "onPointerUpCapture",
+      "onProgress",
+      "onProgressCapture",
+      "onRateChange",
+      "onRateChangeCapture",
+      "onReset",
+      "onResetCapture",
+      "onScroll",
+      "onScrollCapture",
+      "onScrollEnd",
+      "onScrollEndCapture",
+      "onSeeked",
+      "onSeekedCapture",
+      "onSeeking",
+      "onSeekingCapture",
+      "onSelect",
+      "onSelectCapture",
+      "onStalled",
+      "onStalledCapture",
+      "onSubmit",
+      "onSubmitCapture",
+      "onSuspend",
+      "onSuspendCapture",
+      "onTimeUpdate",
+      "onTimeUpdateCapture",
+      "onToggle",
+      "onTouchCancel",
+      "onTouchCancelCapture",
+      "onTouchEnd",
+      "onTouchEndCapture",
+      "onTouchMove",
+      "onTouchMoveCapture",
+      "onTouchStart",
+      "onTouchStartCapture",
+      "onTransitionCancel",
+      "onTransitionCancelCapture",
+      "onTransitionEnd",
+      "onTransitionEndCapture",
+      "onTransitionRun",
+      "onTransitionRunCapture",
+      "onTransitionStart",
+      "onTransitionStartCapture",
+      "onVolumeChange",
+      "onVolumeChangeCapture",
+      "onWaiting",
+      "onWaitingCapture",
+      "onWheel",
+      "onWheelCapture",
+      "part",
+      "popover",
+      "popoverTarget",
+      "popoverTargetAction",
+      "prefix",
+      "property",
+      "radioGroup",
+      "rel",
+      "resource",
+      "results",
+      "rev",
+      "role",
+      "security",
+      "slot",
+      "spellCheck",
+      "style",
+      "suppressContentEditableWarning",
+      "suppressHydrationWarning",
+      "tabIndex",
+      "title",
+      "translate",
+      "typeof",
+      "unselectable",
+      "vocab"
+    ]
+  }
+}

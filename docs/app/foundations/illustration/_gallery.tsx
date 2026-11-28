@@ -21,6 +21,8 @@ const SET = {
   "no-messages": Set.NoMessagesIllustration,
   "no-vouchers": Set.NoVouchersIllustration,
   offline: Set.OfflineIllustration,
+  "no-access": Set.NoAccessIllustration,
+  maintenance: Set.MaintenanceIllustration,
 } as const;
 export type IllustrationId = keyof typeof SET;
 

@@ -279,3 +279,24 @@ A standalone RSSB design-system documentation site in `~/Documents/rssb-design-s
 
 ### D7 Wave C rest VERDICT: ACCEPT (2026-11-28)
 FeaturedIcon, ButtonGroup, ActionFooter, Timeline, ScrollArea, DocumentViewer built and approved; Modal/Drawer header icon now FeaturedIcon (look unchanged); Modal document preview uses DocumentViewer, Drawer evidence example added. Screenshots reviewed (modal doc preview, timeline page): clean. All checks + axe pass. Open for user: ButtonGroupItem copies Outline Button tokens rather than wrapping Button; neutral solid FeaturedIcon is light grey (no bg-inverse token); "Accept CBHI" trimmed to "CBHI" at 390; rw wording checks. Follow-up: move EmptyState/Card/ListRowCard icon holders onto FeaturedIcon.
+
+### D8 Feedback and overlays VERDICT: ACCEPT (2026-11-28)
+Alert banner examples (layout="banner" already existed), HoverCard (new, on Radix Popover), NotificationCenter (new; panel ≥640, Drawer sheet below), Toast action already met WCAG 2.2.1. Screenshots reviewed: clean. axe skipped (AXE_PATH unset for this worker). Open for user: visible count pill on the bell?; no per-item mark-as-read.
+
+- 2026-11-28 USER: push + deploy progress. Commit e607440 (all of waves C and D through D8) pushed to main. Netlify prod deployed from a clean worktree export (https://rssb-design-system.netlify.app). Vercel BLOCKED: CLI login token expired ~17h ago and refresh fails; user must run `vercel login`, then redeploy the export (worktree scratchpad/release/docs/out, vercel.json written there).
+- Vercel prod deployed after user login: https://rssb-design-system.vercel.app (e607440); /.env.local not served (404).
+
+### D9 Patterns VERDICT: ACCEPT (2026-11-28)
+FormWizard, Lookup, MasterDetail, AuthLayout, ErrorPage, PrintDocument (+PrintButton), QrCode (own encoder, 56 codes decoded). New "Patterns" nav group via spec-meta. New illustrations no-access + maintenance (same mini-UI style, reviewed: good). New tokens bg-qr/text-qr (PROPOSALS §18). axe on, all checks pass. Error-page fixtures reviewed: clean. Open for user: titleAs h2 on later examples (axe heading-order); PrintButton uses :has(); rw/fr checks; 4044 + rssb.rw/verify are stand-ins. check:tokens fails on password-strength, scroll-area, icons pages: fix at release.
+- 2026-11-28 USER: queue T30, the RSSB checker + prototyping kit (MCP + skill + CLI, like unslop but the DS is the rulebook): check stage for existing faulty designs (show + apply fixes) and prototype stage. Brief t30-rssb-checker-brief.md. Runs after D10, D11 and the release, one builder at a time.
+- USER: existing designs are mostly live apps and code → T30 prioritises code + URL checks, Figma last.
+
+### D10 Charts VERDICT: ACCEPT (2026-11-28)
+Chart (bar/line/donut, plain SVG, no dependency) + ChartLegend/ChartTooltip; StatCard chart slot. Proposed tokens bg-chart-1..8, sequential 1..5, status 4, chart-sm/md/lg-height (PROPOSALS §19), CVD-checked. View as table, keyboard marks, patterns past 4 series, direct labels. Reviewed stacked bar, donut dark, multi-line: clean. Bars capped 24 by design (dataviz rule; Untitled 32). Open for user: approve 7 new chart colours; rw strings.
+
+### D11 Extras VERDICT: ACCEPT with boss fix (2026-11-28)
+Slider, Rating, TreeView, SignaturePad, PhotoCapture (on FileUpload; actions + icon props), RichTextEditor (own Range/Selection editing, sanitised HTML), Carousel, VideoPlayer (+ vtt captions en/rw/fr). Checkbox gained CheckboxIndicator. 7 icons added. axe on, all pass. Boss fix: SignaturePad message was squeezed beside Undo/Clear; now message full width, actions on their own row at the end. Open for user: no list icons in free Iconsax (toolbar uses words); no crop tool; editor bold-toggle limit mid-run; made-up video captions.
+
+- 2026-11-28 USER: solid icon shells: "the main icon should be white" on every tone (green/amber had dark icons) + analyse contrast. Measured white on: primary-600 9.33, error-700 6.28, success-600 1.77 (fail), warning-600 2.01 (fail). Decision (boss): bg-success → success-700 (#15a65e, white 3.16), bg-warning → warning-700 (#cc8203, white 3.11), text-on-success/warning → white (3:1 icon rule). Only FeaturedIcon (and so the Modal, Drawer and Announcement shells) uses bg-success/bg-warning; Alert and Badge use the -subtle tokens. Apply AFTER the running final verify (token change regenerates CSS), then re-run contrast + featured-icon/modal/drawer/alert/badge tests.
+- USER: docs search input showed a focus ring on click; fixed in components/shell/Search.tsx (outline-none); to be confirmed in the browser after verify.
+- USER confirmed: 700 step for green and amber with white icons.

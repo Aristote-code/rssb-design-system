@@ -165,7 +165,8 @@ const tokenColour = (page, token, prop = "color") =>
 // ---- 4. Pointer -----------------------------------------------------------------------------------
 {
   section("POINTER");
-  const { ctx, page } = await open(browser, FIX);
+  // Reduced motion turns off the item's colour transition, so the highlight is read at its end value.
+  const { ctx, page } = await open(browser, FIX, { reducedMotion: "reduce" });
   await openCase(page, "default");
   const item = page.locator(`${PANEL} [role="option"]`, { hasText: "Statements" });
   await item.hover();

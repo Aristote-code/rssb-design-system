@@ -26,7 +26,10 @@ function walk(dir) {
         for (const m of line.matchAll(HEX)) {
           if (/^#[0-9a-fA-F]+$/.test(m[0]) && !/[g-zG-Z]/.test(m[0].slice(1))) {
             const before = line.slice(Math.max(0, m.index - 6), m.index);
-            if (!/href=["'`{]?$/.test(before)) hits.push(`${path.relative(root, p)}:${i + 1}: ${line.trim()}`);
+            const after = line.slice(m.index + m[0].length, m.index + m[0].length + 1);
+            // Not a colour: an HTML entity (&#123;), text such as "Umwana#2026" or a reference "#ACC-2026", or a length no colour has.
+            const notColour = /[&\w]$/.test(before) || after === "-" || ![4, 5, 7, 9].includes(m[0].length);
+            if (!notColour && !/href=["'`{]?$/.test(before)) hits.push(`${path.relative(root, p)}:${i + 1}: ${line.trim()}`);
           }
         }
         if (FN.test(line)) hits.push(`${path.relative(root, p)}:${i + 1}: ${line.trim()}`);

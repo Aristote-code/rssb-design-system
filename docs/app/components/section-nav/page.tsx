@@ -80,7 +80,7 @@ export default function SectionNavPage() {
       'Below 1024 (layout="auto", the default) the rail becomes a row that scrolls sideways, the current section kept in view. layout="horizontal" shows the row at every width, as here.',
     ], { width: "form" }),
 
-    example("scroll-spy", "Scroll-spy", "case-review", <CaseReview />, [
+    example("scroll-spy", "Scroll-spy", "case-review", <CaseReview title="Injury claim sections" label="Injury claim details" />, [
       "Scroll the case: the section whose top has passed the offset is marked. Press a link: the case scrolls to the section, focus moves into it and the mark follows at once.",
       "scrollRoot is set because these sections scroll inside a panel; on a page that scrolls as a whole, leave it out and set offset to the height of the sticky header plus a little (96 by default).",
     ], { width: "wide", section: { id: "behaviour", title: "Behaviour" } }),
@@ -91,7 +91,7 @@ export default function SectionNavPage() {
       "In the vertical rail long labels wrap; they are never cut. Labels are the sections' headings word for word.",
     ]),
 
-    example("case-review", "Claims officer: case review", "case-review", <CaseReview />, [
+    example("case-review", "Claims officer: case review", "case-review", <CaseReview title="Case OI-2026-0412" label="Case OI-2026-0412 details" />, [
       "The rail beside an occupational injury case: the officer moves between the member, the medical reports and the decision without losing their place.",
     ], { width: "wide", section: { id: "rssb-screens", title: "RSSB screens" } }),
     example("policy-page", "Public guide: old-age pension", "policy-page", <PensionGuide />, [
@@ -115,7 +115,7 @@ export default function SectionNavPage() {
         code: source("case-review"),
         render: (
           <ExampleWidth id="hero" width="wide">
-            <CaseReview />
+            <CaseReview headingAs="h2" />
           </ExampleWidth>
         ),
       }}

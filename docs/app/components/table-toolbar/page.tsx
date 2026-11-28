@@ -32,7 +32,7 @@ export default function TableToolbarPage() {
       ],
       a11y: "The toolbar is a group named by its label. The bulk bar's count is announced when it appears and changes; after Clear selection, focus goes to the search.",
       code: source("claims-queue"),
-      render: <ExampleWidth id="claims-queue" width="full"><ClaimsQueue /></ExampleWidth>,
+      render: <ExampleWidth id="claims-queue" width="full"><ClaimsQueue caption="Your claims queue" /></ExampleWidth>,
     },
     {
       id: "bulk",

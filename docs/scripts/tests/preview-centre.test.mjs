@@ -69,7 +69,7 @@ function measure() {
       return false;
     };
     const push = (r, el) => {
-      if (r.width < 2 || r.height < 2) return;
+      if (r.width < 2 || r.height < 1) return; // a 1px rule (a tab line, a divider) is painted content
       const c = clipOf(el);
       const left = Math.max(r.left, c.l);
       const right = Math.min(r.right, c.r);

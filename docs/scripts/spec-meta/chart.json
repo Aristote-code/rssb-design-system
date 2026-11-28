@@ -1,0 +1,210 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/chart.spec.json. Only judgement lives here; props, values, defaults, tokens and sizes are read from registry/ui/chart.tsx and tokens/tokens.json. The tooltip colours are the `colours` table in the source; the series colours are the bg-chart-* tokens (checked by npm run check:contrast).",
+  "name": "Chart",
+  "title": "Chart",
+  "status": "approved",
+  "summary": "A bar, line or donut chart in plain SVG on the RSSB chart colours, with a title, a one-line summary, a legend, a tooltip on hover and keyboard focus, and a View as table toggle that shows the same numbers in a Table.",
+  "group": "display",
+  "page": "/components/chart",
+  "keywords": [
+    "chart",
+    "graph",
+    "plot",
+    "data visualisation",
+    "data visualization",
+    "dataviz",
+    "bar chart",
+    "column chart",
+    "horizontal bar chart",
+    "grouped bar chart",
+    "stacked bar chart",
+    "line chart",
+    "area chart",
+    "trend",
+    "time series",
+    "donut chart",
+    "doughnut chart",
+    "pie chart",
+    "legend",
+    "chart tooltip",
+    "dashboard chart",
+    "analytics"
+  ],
+  "element": "figure",
+  "importPath": "@/components/ui/chart",
+  "dependencies": [
+    "@/lib/cn (docs/lib/cn.ts)",
+    "button.tsx beside it (docs/registry/ui/button.tsx, the View as table toggle)",
+    "icon.tsx and icon-data.ts beside it (docs/registry/ui/icon.tsx, the toggle and status icons)",
+    "skeleton.tsx beside it (docs/registry/ui/skeleton.tsx, the loading state)",
+    "empty-state.tsx beside it (docs/registry/ui/empty-state.tsx, the default empty state)",
+    "table.tsx beside it (docs/registry/ui/table.tsx, the table view)",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)"
+  ],
+  "variants": {
+    "bar": {
+      "intent": "Compare amounts across a few categories: columns (vertical), horizontal bars (names above each bar, the value at the tip), grouped series or stacked parts. orientation=\"auto\" turns columns into bars when the names would collide.",
+      "use": "Monthly contributions, active members by province, contributions by quarter this year against last, medical scheme visits by facility type.",
+      "avoid": "Change over many points in time (line), the parts of one total (donut), one figure (StatCard), more than about twelve categories (a Table)."
+    },
+    "line": {
+      "intent": "Change over time: a 2 line per series with a dot at the latest value, a crosshair on hover, an optional area wash; up to four lines named at their ends.",
+      "use": "Pension payouts by month, payouts by benefit type, members over the years.",
+      "avoid": "Categories with no order (bar), two measures of different size on one chart (two charts)."
+    },
+    "donut": {
+      "intent": "The parts of one total: a ring with the total in the centre and a legend that gives each part's value and share.",
+      "use": "Medical claims by status, employer payments by days late, members by scheme.",
+      "avoid": "More than six parts (bar), parts that do not add up to a whole, comparing two totals (bar)."
+    }
+  },
+  "sizes": {
+    "sm": {
+      "use": "A 160 plot under a StatCard figure (the chart slot) or in a narrow card."
+    },
+    "md": {
+      "use": "The default 240 plot: a chart in a dashboard card."
+    },
+    "lg": {
+      "use": "A 320 plot: the one chart of a report page."
+    }
+  },
+  "states": {
+    "default": {
+      "trigger": "At rest.",
+      "behaviour": "Gridlines border-default, the baseline border-soft, tick labels label-sm text-muted; series in bg-chart-1 to bg-chart-8 (or the sequential or status colours); the title content-bold text-primary over the summary caption-regular text-secondary; the View as table toggle a ghost sm Button."
+    },
+    "hover": {
+      "trigger": "Pointer over a category, a line or a donut segment.",
+      "behaviour": "The other categories or segments fade to 40%; a line chart draws a border-strong crosshair and a dot on every series. The tooltip (bg-raised, border-default, shadow-float, caption-regular) lists the category and every series value, and the total for stacked bars. The fade is off under prefers-reduced-motion."
+    },
+    "focus": {
+      "trigger": "Tab into the plot, then the arrow keys, Home and End.",
+      "behaviour": "One mark at a time takes focus (one Tab stop for the whole plot); a 2 border-focus outline is drawn round it and the tooltip opens beside it. Left and right move through categories, up and down through series (in horizontal bars, up and down through categories)."
+    },
+    "table": {
+      "trigger": "View as table pressed, or defaultView=\"table\".",
+      "behaviour": "The plot and legend give way to a compact Table of the same numbers, with full amounts, a Share column for a donut and a Total column for stacked bars. The toggle reads View as chart."
+    },
+    "loading": {
+      "trigger": "state=\"loading\".",
+      "behaviour": "A Skeleton the shape of the plot (a block, or a circle and legend lines for a donut) inside a SkeletonGroup that announces text.loading. No toggle."
+    },
+    "empty": {
+      "trigger": "state=\"empty\", or no data or no series.",
+      "behaviour": "The empty slot (an EmptyState size sm with an RSSB illustration) takes the plot's place, centred in at least the plot height. No toggle."
+    }
+  },
+  "slots": {
+    "empty": "An EmptyState size sm with its title one level below the chart title (titleAs=\"h3\" under the default h2) and an RSSB illustration in media: what is missing, why, and what happens next."
+  },
+  "inheritedProps": {
+    "id": {
+      "description": "Id of the figure."
+    },
+    "lang": {
+      "description": "The language of the title, summary and labels when it differs from the page's."
+    },
+    "className": {
+      "description": "Layout only (margin, width, grid placement). Never colour, height, padding or radius."
+    },
+    "ref": {
+      "type": "Ref<HTMLElement>",
+      "description": "Forwarded to the figure."
+    }
+  },
+  "accessibility": [
+    "The chart is a <figure> named by its title (aria-labelledby). The plot is a group named by the title and described by the summary and a hidden line on how to move with the keys.",
+    "The summary says the point of the chart in words, with the numbers, so the chart is never the only way to get it.",
+    "The marks are one Tab stop: arrow keys move between them, Home and End go to the first and last. Each mark is read with its category, series and value (\"Mar, Employer share: RWF 412,000,000\"; a donut part also with its share). The tooltip shows on focus as on hover and is hidden from screen readers, since the mark's name says the same.",
+    "Nothing is told by colour alone: two or more series have a legend; horizontal bars carry their value at the tip; lines are named at their ends when there is room; a donut's legend gives each part's value and share; status parts carry a status icon; past four series, segments get patterns and lines dashes.",
+    "Series colours clear 3:1 against bg-surface and bg-page in both themes; text never takes a series colour.",
+    "View as table shows every number in a Table with a caption (the title). It is always there in the ready state.",
+    "Under prefers-reduced-motion the hover fade and tooltip movement have no transition; the chart has no entry animation.",
+    "At 390 the value axis keeps its ticks, the category labels thin out to every second or third, and long category names switch columns to horizontal bars (orientation=\"auto\")."
+  ],
+  "related": [
+    {
+      "id": "stat-card",
+      "relation": "One figure is a StatCard. A StatCard's chart slot puts a size sm Chart (hideTitle) under the figure."
+    },
+    {
+      "id": "table",
+      "relation": "The table view is a compact Table; many exact values with no shape to show are a Table, not a chart."
+    },
+    {
+      "id": "card",
+      "relation": "A dashboard chart sits in a Card (padding md)."
+    },
+    {
+      "id": "empty-state",
+      "relation": "The empty slot is an EmptyState size sm with an RSSB illustration."
+    },
+    {
+      "id": "skeleton",
+      "relation": "While loading, a Skeleton the shape of the plot stands in for it."
+    },
+    {
+      "id": "tooltip",
+      "relation": "The chart tooltip uses the Tooltip's surface (bg-raised, border-default, shadow-float) with a row per series."
+    },
+    {
+      "id": "progress-circle",
+      "relation": "Progress towards one goal is a ProgressCircle or ProgressBar, not a donut."
+    }
+  ],
+  "propAliases": {
+    "type": "variant",
+    "kind": "variant",
+    "chartType": "variant",
+    "height": "size",
+    "caption": "summary",
+    "description": "summary",
+    "label": "title",
+    "name": "title",
+    "rows": "data",
+    "values": "data",
+    "datasets": "series",
+    "dataKeys": "series",
+    "keys": "series",
+    "xLabel": "categoryLabel",
+    "xAxisLabel": "categoryLabel",
+    "layout": "orientation",
+    "horizontal": "orientation=\"horizontal\"",
+    "stack": "stacked",
+    "filled": "area",
+    "showLegend": "legend",
+    "format": "valueFormat",
+    "currency": "unit",
+    "centerLabel": "totalLabel",
+    "centreLabel": "totalLabel",
+    "loading": "state=\"loading\"",
+    "emptyState": "empty"
+  },
+  "valueAliases": {
+    "variant": {
+      "column": "bar",
+      "columns": "bar",
+      "bars": "bar",
+      "area": "line",
+      "pie": "donut",
+      "doughnut": "donut",
+      "ring": "donut"
+    },
+    "orientation": {
+      "column": "vertical",
+      "row": "horizontal"
+    },
+    "valueFormat": {
+      "short": "compact",
+      "abbreviated": "compact",
+      "currency": "number",
+      "percentage": "percent"
+    },
+    "palette": {
+      "default": "categorical",
+      "ordinal": "sequential",
+      "ramp": "sequential"
+    }
+  }
+}

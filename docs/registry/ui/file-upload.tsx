@@ -24,6 +24,8 @@
  * onFilesChange with the ones that pass (onReject with the others, and shows why under the zone),
  * and the product uploads them and renders a FileUploadItem per file with its progress.
  *
+ * actions puts more Buttons beside Choose (outline sm), the way PhotoCapture adds "Take photo".
+ *
  * Needs: field.tsx, button.tsx, progress-bar.tsx, document-item.tsx (its DocumentFileType),
  * icon.tsx and icon-data.ts beside this file, the RSSB tokens (tokens.css) and Tailwind preset
  * (rssb-preset.cjs), Tailwind CSS 3.4+ and the cn helper.
@@ -208,6 +210,10 @@ export type FileUploadProps = Omit<React.HTMLAttributes<HTMLDivElement>, "onChan
   disabled?: boolean;
   /** The files added, one FileUploadItem each, listed under the zone. */
   children?: React.ReactNode;
+  /** More ways to add a file, beside the Choose Button in the zone: outline sm Buttons ("Take photo", which PhotoCapture puts here). */
+  actions?: React.ReactNode;
+  /** The bulk icon in the zone's tile: document-upload (default), or what is added (camera for a photo). */
+  icon?: IconName;
   /** The words, from the translation files; English by default. */
   text?: Partial<FileUploadText>;
 };
@@ -218,7 +224,7 @@ export type FileUploadProps = Omit<React.HTMLAttributes<HTMLDivElement>, "onChan
  * too; files can be dropped on it.
  */
 export const FileUpload = React.forwardRef<HTMLDivElement, FileUploadProps>(function FileUpload(
-  { label, hint, error, accept, maxSize, multiple = false, onFilesChange, onReject, required = false, hideNecessity = false, disabled = false, id, children, text: textProp, className, ...props },
+  { label, hint, error, accept, maxSize, multiple = false, onFilesChange, onReject, required = false, hideNecessity = false, disabled = false, id, children, actions, icon = "document-upload", text: textProp, className, ...props },
   ref,
 ) {
   const t = React.useMemo(() => ({ ...defaultFileUploadText, ...textProp }), [textProp]);
@@ -309,7 +315,7 @@ export const FileUpload = React.forwardRef<HTMLDivElement, FileUploadProps>(func
         }}
       >
         <span aria-hidden="true" data-part="tile" className={cn(tile, disabled && "bg-subtle text-icon-disabled")}>
-          <Icon name="document-upload" variant="bulk" size={24} />
+          <Icon name={icon} variant="bulk" size={24} />
         </span>
         <div className="flex flex-col gap-4">
           <p data-part="title" className={cn("m-0 text-caption-medium", disabled ? "text-secondary" : colours.zone.fg)}>
@@ -321,19 +327,22 @@ export const FileUpload = React.forwardRef<HTMLDivElement, FileUploadProps>(func
             </p>
           ) : null}
         </div>
-        <Button
-          id={ids.choose}
-          type="button"
-          variant="outline"
-          size="sm"
-          disabled={disabled}
-          aria-labelledby={`${ids.choose} ${ids.label}`}
-          aria-describedby={[hint ? ids.hint : null, hasError ? ids.error : null].filter(Boolean).join(" ") || undefined}
-          aria-invalid={hasError || undefined}
-          onClick={open}
-        >
-          {t.choose(multiple)}
-        </Button>
+        <div data-part="actions" className="flex flex-wrap items-center justify-center gap-8">
+          <Button
+            id={ids.choose}
+            type="button"
+            variant="outline"
+            size="sm"
+            disabled={disabled}
+            aria-labelledby={`${ids.choose} ${ids.label}`}
+            aria-describedby={[hint ? ids.hint : null, hasError ? ids.error : null].filter(Boolean).join(" ") || undefined}
+            aria-invalid={hasError || undefined}
+            onClick={open}
+          >
+            {t.choose(multiple)}
+          </Button>
+          {actions}
+        </div>
         <input
           ref={inputRef}
           id={ids.input}

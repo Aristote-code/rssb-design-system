@@ -16,7 +16,7 @@ export function MemberWelcome() {
   const w = WORDS[language];
   return (
     <div lang={language} className="flex w-full flex-col items-center gap-24 rounded-xl border border-solid border-default bg-surface px-24 py-32 text-center">
-      <LanguageSwitcher variant="inline" value={language} onValueChange={setLanguage} />
+      <LanguageSwitcher variant="inline" label="App language" value={language} onValueChange={setLanguage} />
       <span className="flex text-icon-brand">
         <Icon name="shield-tick" size={24} variant="bulk" />
       </span>

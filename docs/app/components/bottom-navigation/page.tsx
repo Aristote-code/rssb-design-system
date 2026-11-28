@@ -105,7 +105,7 @@ export default function BottomNavigationPage() {
     example("member-dashboard", "Member app home", "member-dashboard", <MemberDashboard />, [
       "At the foot of the member app, under the scrolling content. In the app it is fixed to the window (the default position) with the phone's safe area under it; leave room for it at the end of the page.",
     ], { section: { id: "rssb-screens", title: "RSSB screens" } }),
-    example("member-app", "Member app, five destinations", "hero", <MemberAppNavigation />, [
+    example("member-app", "Member app, five destinations", "hero", <MemberAppNavigation label="Member app" />, [
       "Home, Payments, Claims, Card and Profile: the member app's main pages. A claim waiting for the member shows its count.",
     ]),
     example("pensioner", "Pensioner app: life certificate due", "pensioner", <PensionerLifeCertificate />, [

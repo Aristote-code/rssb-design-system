@@ -46,6 +46,8 @@ function hexToRgba(hex) {
   const [r, g, b] = [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16));
   return [r, g, b, h.length === 8 ? parseInt(h.slice(6, 8), 16) / 255 : 1];
 }
+// Components whose foreground is only ever an icon, never text: 3:1 (graphics), not 4.5:1.
+const ICON_ONLY = new Set(["featured-icon"]);
 const alphaOf = (hex) => hexToRgba(hex)[3];
 const toHex = (rgb) => "#" + rgb.map((v) => Math.round(v).toString(16).padStart(2, "0")).join("");
 /**
@@ -299,9 +301,11 @@ for (const comp of components) {
         const fills = own ? [own] : outer; // transparent: whatever surface is behind
         for (const fill of fills) {
           const where = own ? fill : `${fill} (transparent fill)`;
-          // Label (and a loading spinner, which uses the label colour).
+          // Label (and a loading spinner, which uses the label colour). A component that only ever
+          // draws an icon (never text) is held to the 3:1 rule for graphics (WCAG 1.4.11).
+          const fgMin = ICON_ONLY.has(comp.id) ? 3 : 4.5;
           const r = ratio(tokenHex(c[fgKey], th), tokenHex(fill, th));
-          line(r >= 4.5, r, 4.5, `${label} ${name} ${state}: label ${c[fgKey]} on ${where}`);
+          line(r >= fgMin, r, fgMin, `${label} ${name} ${state}: ${fgMin === 3 ? "icon" : "label"} ${c[fgKey]} on ${where}`);
           // Border that identifies the control, against its own fill (a fully transparent edge
           // draws nothing: the fill is the boundary; see "Border against the surfaces" below).
           if (c.border && c[bgKey] && alphaOf(tokenHex(c.border, th)) > 0 && !softEdge.has(c.border)) {

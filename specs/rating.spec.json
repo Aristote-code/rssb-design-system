@@ -1,0 +1,632 @@
+{
+  "name": "Rating",
+  "title": "Rating",
+  "id": "rating",
+  "status": "approved",
+  "summary": "Stars out of five: a question (how was the service at the facility?) as a radio group with a word for each value, or read-only, the average with its figure and count.",
+  "group": "forms",
+  "page": "/components/rating",
+  "generated": {
+    "by": "docs/scripts/build-specs.mjs",
+    "from": [
+      "docs/registry/ui/rating.tsx",
+      "tokens/tokens.json",
+      "docs/scripts/spec-meta/rating.json",
+      "docs/node_modules/@types/react/index.d.ts"
+    ],
+    "regenerate": "cd docs && npm run specs",
+    "note": "Generated file. Do not edit by hand; change the sources and regenerate."
+  },
+  "themes": {
+    "light": "Values from the RSSB Figma file (exceptions in tokens/PROPOSALS.md).",
+    "dark": "PROPOSAL, not yet in Figma (tokens/PROPOSALS.md section 1). Use the semantic tokens; never hard-code a dark value."
+  },
+  "import": {
+    "statement": "import { Rating } from \"@/components/ui/rating\";",
+    "path": "@/components/ui/rating",
+    "registry": "docs/registry/ui/rating.tsx",
+    "howToInstall": "Copy docs/registry/ui/rating.tsx to components/ui/rating.tsx unchanged.",
+    "dependencies": [
+      "@/lib/cn (docs/lib/cn.ts)",
+      "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)",
+      "RSSB field.tsx (Fieldset) and Icon (icon.tsx, icon-data.ts): the star in linear and bold"
+    ]
+  },
+  "element": "fieldset",
+  "replacesElements": [],
+  "extends": [
+    "Omit<\n  React.HTMLAttributes<HTMLElement>,\n  \"defaultValue\" | \"onChange\" | \"children\"\n>"
+  ],
+  "props": [
+    {
+      "name": "label",
+      "type": "ReactNode",
+      "default": null,
+      "required": true,
+      "source": "own",
+      "description": "The question (input) or what is rated (read-only, for its name): \"How was the service at the facility?\""
+    },
+    {
+      "name": "hint",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "One short sentence under the question."
+    },
+    {
+      "name": "error",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "What is wrong and how to fix it, under the stars: \"Choose a rating from 1 to 5 stars\"."
+    },
+    {
+      "name": "value",
+      "type": "number",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "The chosen number of stars (0 = none). Read-only: the average, halves drawn (4.5). Controlled."
+    },
+    {
+      "name": "defaultValue",
+      "type": "number",
+      "default": 0,
+      "required": false,
+      "source": "own",
+      "description": "The starting value when uncontrolled."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: number) => void",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "Called with the new number of stars (0 when cleared)."
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "default": 5,
+      "required": false,
+      "source": "own",
+      "description": "The number of stars. Default 5."
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "values": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "default": "md",
+      "required": false,
+      "source": "own",
+      "description": "sm 16, md 20 (default), lg 24."
+    },
+    {
+      "name": "readOnly",
+      "type": "boolean",
+      "default": false,
+      "required": false,
+      "source": "own",
+      "description": "Shows the stars only, as an image named \"4.5 out of 5 stars\" with the figure beside them."
+    },
+    {
+      "name": "labels",
+      "type": "string[]",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "One word per value, shown beside the stars for the chosen or pointed star: [\"Very poor\", \"Poor\", \"Okay\", \"Good\", \"Excellent\"]."
+    },
+    {
+      "name": "showValue",
+      "type": "boolean",
+      "default": true,
+      "required": false,
+      "source": "own",
+      "description": "Read-only: the figure beside the stars (default true)."
+    },
+    {
+      "name": "count",
+      "type": "number",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "Read-only: how many ratings the average is from, beside the figure."
+    },
+    {
+      "name": "clearable",
+      "type": "boolean",
+      "default": false,
+      "required": false,
+      "source": "own",
+      "description": "The chosen star pressed again clears the answer (for an optional question)."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "The radios' name, sent with a form."
+    },
+    {
+      "name": "required",
+      "type": "boolean",
+      "default": false,
+      "required": false,
+      "source": "own",
+      "description": "Must be answered: no mark. Without it the question ends with \"(Optional)\"."
+    },
+    {
+      "name": "hideNecessity",
+      "type": "boolean",
+      "default": false,
+      "required": false,
+      "source": "own",
+      "description": ""
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": false,
+      "required": false,
+      "source": "own",
+      "description": ""
+    },
+    {
+      "name": "text",
+      "type": "Partial<RatingText>",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "The words, from the translation files."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "source": "inherited",
+      "description": "Layout only (margin, width, a grid place). Never colour, height, padding or radius."
+    }
+  ],
+  "parts": [],
+  "words": {
+    "type": "RatingText",
+    "defaults": "defaultRatingText",
+    "provider": "RatingTextProvider",
+    "items": [
+      {
+        "name": "star",
+        "type": "(value: number, max: number) => string",
+        "description": "A star's name: \"3 stars\" (1: \"1 star\").",
+        "default": "(v) => (v === 1 ? \"1 star\" : `${v} stars`)"
+      },
+      {
+        "name": "summary",
+        "type": "(value: number, max: number) => string",
+        "description": "The read-only name: \"4.5 out of 5 stars\".",
+        "default": "(v, max) => `${v} out of ${max} stars`"
+      },
+      {
+        "name": "count",
+        "type": "(count: number) => string",
+        "description": "The count beside a read-only rating: \"128 reviews\".",
+        "default": "(n) => (n === 1 ? \"1 review\" : `${n.toLocaleString(\"en-US\")} reviews`)"
+      }
+    ]
+  },
+  "variants": [],
+  "sizes": [
+    {
+      "name": "sm",
+      "default": false,
+      "use": "16 stars 8 apart, 24 x 36 targets: read-only in a list row or a table; a question only on pointer screens.",
+      "height": {
+        "token": "control-sm-height",
+        "var": "--rssb-control-sm-height",
+        "value": "36px"
+      },
+      "tokens": [
+        "control-sm-height"
+      ]
+    },
+    {
+      "name": "md",
+      "default": true,
+      "use": "20 stars, 24 x 40 targets (default): the question in a form.",
+      "height": {
+        "token": "control-md-height",
+        "var": "--rssb-control-md-height",
+        "value": "40px",
+        "scaleStep": "space-40"
+      },
+      "tokens": [
+        "control-md-height"
+      ]
+    },
+    {
+      "name": "lg",
+      "default": false,
+      "use": "24 stars, 28 x 48 targets: the one question on a feedback screen, a mobile form.",
+      "height": {
+        "token": "control-lg-height",
+        "var": "--rssb-control-lg-height",
+        "value": "48px",
+        "scaleStep": "space-48"
+      },
+      "tokens": [
+        "control-lg-height"
+      ]
+    }
+  ],
+  "states": [
+    {
+      "name": "default",
+      "trigger": "At rest.",
+      "behaviour": "Chosen stars bold in icon-brand, the rest linear in icon-default; the value word beside them."
+    },
+    {
+      "name": "hover",
+      "trigger": "Pointing at a star.",
+      "behaviour": "Previews the fill and the word up to that star."
+    },
+    {
+      "name": "focus",
+      "trigger": "A star's radio gets keyboard focus.",
+      "behaviour": "The focus ring around the star's target."
+    },
+    {
+      "name": "error",
+      "trigger": "error is set.",
+      "behaviour": "The message under the stars, named by the fieldset; the radios get aria-invalid."
+    },
+    {
+      "name": "disabled",
+      "trigger": "disabled.",
+      "behaviour": "Stars in icon-disabled, every radio disabled; the hint stays."
+    },
+    {
+      "name": "read-only",
+      "trigger": "readOnly.",
+      "behaviour": "One image named \"4.5 out of 5 stars\", halves drawn, with the figure and the count."
+    }
+  ],
+  "slots": [
+    {
+      "name": "label",
+      "description": "The question (\"How was the service at the facility?\"), or what is rated when read-only."
+    },
+    {
+      "name": "labels",
+      "description": "One word per value: [\"Very poor\", \"Poor\", \"Okay\", \"Good\", \"Excellent\"]."
+    }
+  ],
+  "sharedTokens": [],
+  "accessibility": [
+    "The question is a fieldset and legend holding one native radio per star, named \"3 stars, Okay\" (translated): arrows move and choose, as any radio group.",
+    "The value word is shown beside the stars, so the meaning is never the star count or colour alone.",
+    "Each star's radio is a target as tall as a control of its size (36, 40, 48) and at least 24 wide (WCAG 2.5.8), without spacing the stars apart; the focus ring draws around it.",
+    "Read-only is role=\"img\" named \"Kibagabaga Hospital: 4.5 out of 5 stars\"; the figure beside it is hidden from screen readers so it is not read twice.",
+    "clearable lets the chosen star clear an optional answer; a required one is validated on submit."
+  ],
+  "devWarnings": [],
+  "related": [
+    {
+      "id": "radio",
+      "relation": "Named choices, or a scale whose points need words more than stars.",
+      "available": true
+    },
+    {
+      "id": "textarea",
+      "relation": "The follow-up \"What could be better?\" under the stars.",
+      "available": true
+    },
+    {
+      "id": "segmented-control",
+      "relation": "A short choice that changes a view, not an answer.",
+      "available": true
+    }
+  ],
+  "propAliases": {
+    "onChange": "onValueChange",
+    "total": "max",
+    "stars": "max",
+    "reviews": "count",
+    "words": "labels",
+    "allowClear": "clearable"
+  },
+  "valueAliases": {
+    "size": {
+      "small": "sm",
+      "medium": "md",
+      "large": "lg"
+    }
+  },
+  "htmlAttributes": [
+    "about",
+    "accessKey",
+    "aria-activedescendant",
+    "aria-atomic",
+    "aria-autocomplete",
+    "aria-braillelabel",
+    "aria-brailleroledescription",
+    "aria-busy",
+    "aria-checked",
+    "aria-colcount",
+    "aria-colindex",
+    "aria-colindextext",
+    "aria-colspan",
+    "aria-controls",
+    "aria-current",
+    "aria-describedby",
+    "aria-description",
+    "aria-details",
+    "aria-disabled",
+    "aria-dropeffect",
+    "aria-errormessage",
+    "aria-expanded",
+    "aria-flowto",
+    "aria-grabbed",
+    "aria-haspopup",
+    "aria-hidden",
+    "aria-invalid",
+    "aria-keyshortcuts",
+    "aria-label",
+    "aria-labelledby",
+    "aria-level",
+    "aria-live",
+    "aria-modal",
+    "aria-multiline",
+    "aria-multiselectable",
+    "aria-orientation",
+    "aria-owns",
+    "aria-placeholder",
+    "aria-posinset",
+    "aria-pressed",
+    "aria-readonly",
+    "aria-relevant",
+    "aria-required",
+    "aria-roledescription",
+    "aria-rowcount",
+    "aria-rowindex",
+    "aria-rowindextext",
+    "aria-rowspan",
+    "aria-selected",
+    "aria-setsize",
+    "aria-sort",
+    "aria-valuemax",
+    "aria-valuemin",
+    "aria-valuenow",
+    "aria-valuetext",
+    "autoCapitalize",
+    "autoCorrect",
+    "autoFocus",
+    "autoSave",
+    "children",
+    "className",
+    "color",
+    "content",
+    "contentEditable",
+    "contextMenu",
+    "dangerouslySetInnerHTML",
+    "datatype",
+    "defaultChecked",
+    "dir",
+    "draggable",
+    "enterKeyHint",
+    "exportparts",
+    "hidden",
+    "id",
+    "inert",
+    "inlist",
+    "inputMode",
+    "is",
+    "itemID",
+    "itemProp",
+    "itemRef",
+    "itemScope",
+    "itemType",
+    "lang",
+    "nonce",
+    "onAbort",
+    "onAbortCapture",
+    "onAnimationEnd",
+    "onAnimationEndCapture",
+    "onAnimationIteration",
+    "onAnimationIterationCapture",
+    "onAnimationStart",
+    "onAnimationStartCapture",
+    "onAuxClick",
+    "onAuxClickCapture",
+    "onBeforeInput",
+    "onBeforeInputCapture",
+    "onBeforeToggle",
+    "onBlur",
+    "onBlurCapture",
+    "onCanPlay",
+    "onCanPlayCapture",
+    "onCanPlayThrough",
+    "onCanPlayThroughCapture",
+    "onChange",
+    "onChangeCapture",
+    "onClick",
+    "onClickCapture",
+    "onCompositionEnd",
+    "onCompositionEndCapture",
+    "onCompositionStart",
+    "onCompositionStartCapture",
+    "onCompositionUpdate",
+    "onCompositionUpdateCapture",
+    "onContextMenu",
+    "onContextMenuCapture",
+    "onCopy",
+    "onCopyCapture",
+    "onCut",
+    "onCutCapture",
+    "onDoubleClick",
+    "onDoubleClickCapture",
+    "onDrag",
+    "onDragCapture",
+    "onDragEnd",
+    "onDragEndCapture",
+    "onDragEnter",
+    "onDragEnterCapture",
+    "onDragExit",
+    "onDragExitCapture",
+    "onDragLeave",
+    "onDragLeaveCapture",
+    "onDragOver",
+    "onDragOverCapture",
+    "onDragStart",
+    "onDragStartCapture",
+    "onDrop",
+    "onDropCapture",
+    "onDurationChange",
+    "onDurationChangeCapture",
+    "onEmptied",
+    "onEmptiedCapture",
+    "onEncrypted",
+    "onEncryptedCapture",
+    "onEnded",
+    "onEndedCapture",
+    "onError",
+    "onErrorCapture",
+    "onFocus",
+    "onFocusCapture",
+    "onGotPointerCapture",
+    "onGotPointerCaptureCapture",
+    "onInput",
+    "onInputCapture",
+    "onInvalid",
+    "onInvalidCapture",
+    "onKeyDown",
+    "onKeyDownCapture",
+    "onKeyPress",
+    "onKeyPressCapture",
+    "onKeyUp",
+    "onKeyUpCapture",
+    "onLoad",
+    "onLoadCapture",
+    "onLoadStart",
+    "onLoadStartCapture",
+    "onLoadedData",
+    "onLoadedDataCapture",
+    "onLoadedMetadata",
+    "onLoadedMetadataCapture",
+    "onLostPointerCapture",
+    "onLostPointerCaptureCapture",
+    "onMouseDown",
+    "onMouseDownCapture",
+    "onMouseEnter",
+    "onMouseLeave",
+    "onMouseMove",
+    "onMouseMoveCapture",
+    "onMouseOut",
+    "onMouseOutCapture",
+    "onMouseOver",
+    "onMouseOverCapture",
+    "onMouseUp",
+    "onMouseUpCapture",
+    "onPaste",
+    "onPasteCapture",
+    "onPause",
+    "onPauseCapture",
+    "onPlay",
+    "onPlayCapture",
+    "onPlaying",
+    "onPlayingCapture",
+    "onPointerCancel",
+    "onPointerCancelCapture",
+    "onPointerDown",
+    "onPointerDownCapture",
+    "onPointerEnter",
+    "onPointerLeave",
+    "onPointerMove",
+    "onPointerMoveCapture",
+    "onPointerOut",
+    "onPointerOutCapture",
+    "onPointerOver",
+    "onPointerOverCapture",
+    "onPointerUp",
+    "onPointerUpCapture",
+    "onProgress",
+    "onProgressCapture",
+    "onRateChange",
+    "onRateChangeCapture",
+    "onReset",
+    "onResetCapture",
+    "onScroll",
+    "onScrollCapture",
+    "onScrollEnd",
+    "onScrollEndCapture",
+    "onSeeked",
+    "onSeekedCapture",
+    "onSeeking",
+    "onSeekingCapture",
+    "onSelect",
+    "onSelectCapture",
+    "onStalled",
+    "onStalledCapture",
+    "onSubmit",
+    "onSubmitCapture",
+    "onSuspend",
+    "onSuspendCapture",
+    "onTimeUpdate",
+    "onTimeUpdateCapture",
+    "onToggle",
+    "onTouchCancel",
+    "onTouchCancelCapture",
+    "onTouchEnd",
+    "onTouchEndCapture",
+    "onTouchMove",
+    "onTouchMoveCapture",
+    "onTouchStart",
+    "onTouchStartCapture",
+    "onTransitionCancel",
+    "onTransitionCancelCapture",
+    "onTransitionEnd",
+    "onTransitionEndCapture",
+    "onTransitionRun",
+    "onTransitionRunCapture",
+    "onTransitionStart",
+    "onTransitionStartCapture",
+    "onVolumeChange",
+    "onVolumeChangeCapture",
+    "onWaiting",
+    "onWaitingCapture",
+    "onWheel",
+    "onWheelCapture",
+    "part",
+    "popover",
+    "popoverTarget",
+    "popoverTargetAction",
+    "prefix",
+    "property",
+    "radioGroup",
+    "rel",
+    "resource",
+    "results",
+    "rev",
+    "role",
+    "security",
+    "slot",
+    "spellCheck",
+    "style",
+    "suppressContentEditableWarning",
+    "suppressHydrationWarning",
+    "tabIndex",
+    "title",
+    "translate",
+    "typeof",
+    "unselectable",
+    "vocab"
+  ],
+  "htmlAttributeSets": {}
+}

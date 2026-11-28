@@ -65,7 +65,25 @@ module.exports = {
       "info-subtle": "var(--rssb-bg-info-subtle)",
       "scrim": "var(--rssb-bg-scrim)",
       "avatar": "var(--rssb-bg-avatar)",
-      "progress": "var(--rssb-bg-progress)"
+      "qr": "var(--rssb-bg-qr)",
+      "progress": "var(--rssb-bg-progress)",
+      "chart-1": "var(--rssb-bg-chart-1)",
+      "chart-2": "var(--rssb-bg-chart-2)",
+      "chart-3": "var(--rssb-bg-chart-3)",
+      "chart-4": "var(--rssb-bg-chart-4)",
+      "chart-5": "var(--rssb-bg-chart-5)",
+      "chart-6": "var(--rssb-bg-chart-6)",
+      "chart-7": "var(--rssb-bg-chart-7)",
+      "chart-8": "var(--rssb-bg-chart-8)",
+      "chart-sequential-1": "var(--rssb-bg-chart-sequential-1)",
+      "chart-sequential-2": "var(--rssb-bg-chart-sequential-2)",
+      "chart-sequential-3": "var(--rssb-bg-chart-sequential-3)",
+      "chart-sequential-4": "var(--rssb-bg-chart-sequential-4)",
+      "chart-sequential-5": "var(--rssb-bg-chart-sequential-5)",
+      "chart-success": "var(--rssb-bg-chart-success)",
+      "chart-warning": "var(--rssb-bg-chart-warning)",
+      "chart-error": "var(--rssb-bg-chart-error)",
+      "chart-neutral": "var(--rssb-bg-chart-neutral)"
     },
     "textColor": {
       "transparent": "transparent",
@@ -94,6 +112,7 @@ module.exports = {
       "on-warning": "var(--rssb-text-on-warning)",
       "on-success": "var(--rssb-text-on-success)",
       "avatar": "var(--rssb-text-avatar)",
+      "qr": "var(--rssb-text-qr)",
       "icon-default": "var(--rssb-icon-default)",
       "icon-strong": "var(--rssb-icon-strong)",
       "icon-brand": "var(--rssb-icon-brand)",
@@ -223,7 +242,25 @@ module.exports = {
       "info-subtle": "var(--rssb-bg-info-subtle)",
       "scrim": "var(--rssb-bg-scrim)",
       "avatar": "var(--rssb-bg-avatar)",
-      "progress": "var(--rssb-bg-progress)"
+      "qr": "var(--rssb-bg-qr)",
+      "progress": "var(--rssb-bg-progress)",
+      "chart-1": "var(--rssb-bg-chart-1)",
+      "chart-2": "var(--rssb-bg-chart-2)",
+      "chart-3": "var(--rssb-bg-chart-3)",
+      "chart-4": "var(--rssb-bg-chart-4)",
+      "chart-5": "var(--rssb-bg-chart-5)",
+      "chart-6": "var(--rssb-bg-chart-6)",
+      "chart-7": "var(--rssb-bg-chart-7)",
+      "chart-8": "var(--rssb-bg-chart-8)",
+      "chart-sequential-1": "var(--rssb-bg-chart-sequential-1)",
+      "chart-sequential-2": "var(--rssb-bg-chart-sequential-2)",
+      "chart-sequential-3": "var(--rssb-bg-chart-sequential-3)",
+      "chart-sequential-4": "var(--rssb-bg-chart-sequential-4)",
+      "chart-sequential-5": "var(--rssb-bg-chart-sequential-5)",
+      "chart-success": "var(--rssb-bg-chart-success)",
+      "chart-warning": "var(--rssb-bg-chart-warning)",
+      "chart-error": "var(--rssb-bg-chart-error)",
+      "chart-neutral": "var(--rssb-bg-chart-neutral)"
     },
     "placeholderColor": {
       "transparent": "transparent",
@@ -251,7 +288,8 @@ module.exports = {
       "info": "var(--rssb-text-info)",
       "on-warning": "var(--rssb-text-on-warning)",
       "on-success": "var(--rssb-text-on-success)",
-      "avatar": "var(--rssb-text-avatar)"
+      "avatar": "var(--rssb-text-avatar)",
+      "qr": "var(--rssb-text-qr)"
     },
     "fill": {
       "none": "none",
@@ -531,6 +569,9 @@ module.exports = {
         "progress-circle-sm-size": "var(--rssb-progress-circle-sm-size)",
         "progress-circle-md-size": "var(--rssb-progress-circle-md-size)",
         "progress-circle-lg-size": "var(--rssb-progress-circle-lg-size)",
+        "chart-sm-height": "var(--rssb-chart-sm-height)",
+        "chart-md-height": "var(--rssb-chart-md-height)",
+        "chart-lg-height": "var(--rssb-chart-lg-height)",
         "logo-height": "var(--rssb-logo-height)"
       },
       "minHeight": {
@@ -546,6 +587,9 @@ module.exports = {
         "table-row-compact-height": "var(--rssb-table-row-compact-height)",
         "progress-sm-height": "var(--rssb-progress-sm-height)",
         "progress-md-height": "var(--rssb-progress-md-height)",
+        "chart-sm-height": "var(--rssb-chart-sm-height)",
+        "chart-md-height": "var(--rssb-chart-md-height)",
+        "chart-lg-height": "var(--rssb-chart-lg-height)",
         "logo-height": "var(--rssb-logo-height)"
       },
       "maxHeight": {
@@ -595,6 +639,9 @@ module.exports = {
         "progress-circle-sm-size": "var(--rssb-progress-circle-sm-size)",
         "progress-circle-md-size": "var(--rssb-progress-circle-md-size)",
         "progress-circle-lg-size": "var(--rssb-progress-circle-lg-size)",
+        "chart-sm-height": "var(--rssb-chart-sm-height)",
+        "chart-md-height": "var(--rssb-chart-md-height)",
+        "chart-lg-height": "var(--rssb-chart-lg-height)",
         "logo-height": "var(--rssb-logo-height)"
       },
       "minWidth": {
@@ -623,6 +670,9 @@ module.exports = {
         "sidenav-collapsed-width": "var(--rssb-sidenav-collapsed-width)",
         "progress-sm-height": "var(--rssb-progress-sm-height)",
         "progress-md-height": "var(--rssb-progress-md-height)",
+        "chart-sm-height": "var(--rssb-chart-sm-height)",
+        "chart-md-height": "var(--rssb-chart-md-height)",
+        "chart-lg-height": "var(--rssb-chart-lg-height)",
         "logo-height": "var(--rssb-logo-height)"
       },
       "maxWidth": {
@@ -673,6 +723,9 @@ module.exports = {
         "progress-circle-sm-size": "var(--rssb-progress-circle-sm-size)",
         "progress-circle-md-size": "var(--rssb-progress-circle-md-size)",
         "progress-circle-lg-size": "var(--rssb-progress-circle-lg-size)",
+        "chart-sm-height": "var(--rssb-chart-sm-height)",
+        "chart-md-height": "var(--rssb-chart-md-height)",
+        "chart-lg-height": "var(--rssb-chart-lg-height)",
         "logo-height": "var(--rssb-logo-height)"
       },
       "padding": {

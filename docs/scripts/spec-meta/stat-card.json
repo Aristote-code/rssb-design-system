@@ -72,7 +72,8 @@
   },
   "slots": {
     "action": "card only: one action at the top end: a standalone sm Link (\"View all\") or a ghost sm icon Button that opens a Dropdown menu, named for the figure.",
-    "description": "banner only: one line under the figure, caption-regular text-primary: \"12 have waited more than 30 days\"."
+    "description": "banner only: one line under the figure, caption-regular text-primary: \"12 have waited more than 30 days\".",
+    "chart": "card only: a Chart (size sm, hideTitle) 16 under the figure, filling the card: the figure is the chart's header."
   },
   "inheritedProps": {
     "id": {
@@ -122,6 +123,10 @@
     {
       "id": "badge",
       "relation": "A status is a Badge, not a stat card; a count of new items beside a label is a primary sm Badge."
+    },
+    {
+      "id": "chart",
+      "relation": "A StatCard's chart slot holds a size sm Chart with hideTitle; the figure is its header."
     }
   ],
   "propAliases": {

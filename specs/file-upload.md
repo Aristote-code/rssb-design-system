@@ -20,6 +20,7 @@ export function Example() {
 6. **Several files:** `multiple`; each file gets its own row.
 7. **Never restyle.** `className` is for layout only.
 8. **Translations.** `text` translates every word of the zone and the rows.
+9. **A photo taken with the camera** (an ID card, a document, a face) is `PhotoCapture`, which builds on this zone. `actions` adds more outline sm Buttons beside Choose; `icon` changes the tile's bulk icon to what is added.
 
 ## Good examples
 

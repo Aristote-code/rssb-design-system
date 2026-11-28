@@ -2905,6 +2905,141 @@
         "remove tag",
         "discount removed"
       ]
+    },
+    {
+      "name": "text-bold",
+      "source": "svg/rounded/type-paragraph-character/linear/text-bold--e372e2ab3b0b.svg",
+      "sha256": "cb86f2d89064d132",
+      "bulk": {
+        "source": "svg/rounded/type-paragraph-character/bulk/text-bold--55202418545a.svg",
+        "sha256": "37bae669e82239bf"
+      },
+      "bold": {
+        "source": "svg/rounded/type-paragraph-character/bold/text-bold--9c1583c61a1f.svg",
+        "sha256": "8fbc7d9585ec480b"
+      },
+      "category": "action",
+      "keywords": [
+        "bold",
+        "strong",
+        "format"
+      ]
+    },
+    {
+      "name": "text-italic",
+      "source": "svg/rounded/type-paragraph-character/linear/text-italic--480e4994fcab.svg",
+      "sha256": "27077cc571d02c59",
+      "bulk": {
+        "source": "svg/rounded/type-paragraph-character/bulk/text-italic--d76bacd67431.svg",
+        "sha256": "8a6633122cac0320"
+      },
+      "bold": {
+        "source": "svg/rounded/type-paragraph-character/bold/text-italic--38490510a502.svg",
+        "sha256": "ef5f5918d30eeb0a"
+      },
+      "category": "action",
+      "keywords": [
+        "italic",
+        "emphasis",
+        "format"
+      ]
+    },
+    {
+      "name": "undo",
+      "source": "svg/rounded/arrow/linear/undo-arrow--740b1287ce3f.svg",
+      "sha256": "162e489d5d39bca9",
+      "bulk": {
+        "source": "svg/rounded/arrow/bulk/undo-arrow--0e656e45d9d0.svg",
+        "sha256": "d73b0ca88719fcac"
+      },
+      "bold": {
+        "source": "svg/rounded/arrow/bold/undo-arrow--e30893df9b89.svg",
+        "sha256": "ae99538c28267b5b"
+      },
+      "category": "action",
+      "keywords": [
+        "undo",
+        "back",
+        "revert"
+      ]
+    },
+    {
+      "name": "volume-high",
+      "source": "svg/rounded/video-audio-image/linear/volume-high--ca32c2dd2e7f.svg",
+      "sha256": "660bfbd1bd7a5469",
+      "bulk": {
+        "source": "svg/rounded/video-audio-image/bulk/volume-high--f19393f0b126.svg",
+        "sha256": "5fe1e60e4a9805e8"
+      },
+      "bold": {
+        "source": "svg/rounded/video-audio-image/bold/volume-high--d741227baba8.svg",
+        "sha256": "aebb6503d114db33"
+      },
+      "category": "document",
+      "keywords": [
+        "sound",
+        "audio",
+        "unmute",
+        "volume"
+      ]
+    },
+    {
+      "name": "volume-slash",
+      "source": "svg/rounded/video-audio-image/linear/volume-slash--d9c801fb0f98.svg",
+      "sha256": "18cd366d4ac95503",
+      "bulk": {
+        "source": "svg/rounded/video-audio-image/bulk/volume-slash--5b79724161f5.svg",
+        "sha256": "734a96332e7c8547"
+      },
+      "bold": {
+        "source": "svg/rounded/video-audio-image/bold/volume-slash--1424051b9088.svg",
+        "sha256": "bb8cc41155a86e5c"
+      },
+      "category": "document",
+      "keywords": [
+        "mute",
+        "muted",
+        "sound off"
+      ]
+    },
+    {
+      "name": "subtitle",
+      "source": "svg/rounded/video-audio-image/linear/subtitle--c2633e730026.svg",
+      "sha256": "5aa5170b66060b28",
+      "bulk": {
+        "source": "svg/rounded/video-audio-image/bulk/subtitle--de01a30ca6a5.svg",
+        "sha256": "0fc2f25bbe49f039"
+      },
+      "bold": {
+        "source": "svg/rounded/video-audio-image/bold/subtitle--197edd2069b4.svg",
+        "sha256": "467e05370020c469"
+      },
+      "category": "document",
+      "keywords": [
+        "captions",
+        "subtitles",
+        "cc"
+      ]
+    },
+    {
+      "name": "maximize",
+      "source": "svg/rounded/grid/linear/maximize-4--2f5b235968d1.svg",
+      "sha256": "36df8bc1fe5e2037",
+      "bulk": {
+        "source": "svg/rounded/grid/bulk/maximize-4--1a3ebe9c75bd.svg",
+        "sha256": "9be1b117ec6110b3"
+      },
+      "bold": {
+        "source": "svg/rounded/grid/bold/maximize-4--6daf3a7c6b27.svg",
+        "sha256": "039a7cbfd31d3ba3"
+      },
+      "category": "interface",
+      "keywords": [
+        "fullscreen",
+        "full screen",
+        "expand",
+        "enlarge"
+      ]
     }
   ]
 }

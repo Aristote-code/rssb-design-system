@@ -1,0 +1,105 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/master-detail.spec.json. Only judgement lives here; props, values, defaults, tokens and sizes are read from registry/ui/master-detail.tsx and tokens/tokens.json.",
+  "name": "MasterDetail",
+  "title": "Master-detail queue",
+  "status": "approved",
+  "summary": "A queue of records with the selected one's details beside it (from 1024) or in a Drawer (below): a claims officer's claims, an employer's declarations. The list is a keyboard-navigable listbox; nothing selected shows an empty detail, and an empty queue an EmptyState.",
+  "group": "patterns",
+  "page": "/components/master-detail",
+  "keywords": [
+    "master detail",
+    "master-detail",
+    "list detail",
+    "split view",
+    "split pane",
+    "queue",
+    "inbox",
+    "work queue",
+    "claims queue",
+    "two pane",
+    "list and details",
+    "selectable list"
+  ],
+  "element": "div",
+  "importPath": "@/components/ui/master-detail",
+  "dependencies": [
+    "@/lib/cn (docs/lib/cn.ts)",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)",
+    "RSSB Drawer (docs/registry/ui/drawer.tsx, @radix-ui/react-dialog) for the details below 1024",
+    "RSSB Badge, EmptyState and DescriptionList passed in"
+  ],
+  "variants": {},
+  "sizes": {},
+  "states": {
+    "default": {
+      "trigger": "From the lg breakpoint (1024).",
+      "behaviour": "The list (two fifths) and the detail pane (three fifths) side by side in one outline, split by a border-default line; selection follows focus."
+    },
+    "stacked": {
+      "trigger": "Below 1024.",
+      "behaviour": "The list alone; choosing a row (click, Enter, Space) opens its details in a Drawer (a bottom sheet below 640). Closing it clears the selection and returns focus to the row."
+    },
+    "selected": {
+      "trigger": "The row's value is the selected value.",
+      "behaviour": "bg-primary-subtle with a 2 wide border-primary bar at the start; aria-selected=\"true\"."
+    },
+    "nothing-selected": {
+      "trigger": "value is null.",
+      "behaviour": "The detail pane shows empty (an EmptyState sm: \"Select a claim\")."
+    },
+    "empty": {
+      "trigger": "No records.",
+      "behaviour": "An EmptyState in place of the list (list), and the empty detail."
+    },
+    "disabled": {
+      "trigger": "disabled on a MasterDetailItem.",
+      "behaviour": "text-disabled, not chosen by click and skipped by the arrow keys."
+    }
+  },
+  "slots": {
+    "list": "The list pane: a MasterDetailList, with a toolbar above it if needed; an EmptyState when the queue is empty.",
+    "detailTitle": "The selected record's title: the pane's h2 and the Drawer's title.",
+    "detailDescription": "One line under the title.",
+    "detail": "The record: DescriptionList, Timeline, DocumentViewer.",
+    "detailActions": "The record's actions (Reject, Approve claim): the bottom of the pane, or the Drawer's footer.",
+    "empty": "The detail pane while nothing is selected: an EmptyState sm."
+  },
+  "inheritedProps": {
+    "className": {
+      "description": "Layout only (margin, width, a grid place). Never colour, padding or radius."
+    }
+  },
+  "accessibility": [
+    "The list is role=\"listbox\" with one Tab stop (the selected row, else the first); each row is role=\"option\" with aria-selected. ArrowUp and ArrowDown move between rows, Home and End to the ends, skipping disabled rows (WAI-ARIA listbox, single select).",
+    "Side by side, selection follows focus and the detail pane (a section named by the record's title) updates; below 1024 Enter or Space opens the row in a Drawer, which traps focus and returns it to the row on close.",
+    "Rows hold text only: no Button or link inside a row; the record's actions are in the detail.",
+    "Name the list with aria-label or aria-labelledby (\"Claims to review\")."
+  ],
+  "related": [
+    {
+      "id": "drawer",
+      "relation": "Holds the details below 1024; the same title, body and actions."
+    },
+    {
+      "id": "table",
+      "relation": "A table when people compare many columns; MasterDetail when they work through records one by one."
+    },
+    {
+      "id": "list-row-card",
+      "relation": "A list of links to separate pages; MasterDetail keeps the list in view."
+    },
+    {
+      "id": "empty-state",
+      "relation": "An empty queue, and the detail pane with nothing selected."
+    }
+  ],
+  "propAliases": {
+    "selected": "value",
+    "selectedId": "value",
+    "onSelect": "onValueChange",
+    "items": "list (MasterDetailList with MasterDetailItems)",
+    "placeholder": "empty",
+    "actions": "detailActions"
+  },
+  "valueAliases": {}
+}

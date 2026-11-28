@@ -248,6 +248,8 @@ The RSSB illustration set (`docs/registry/illustrations`, [Illustration](docs/ap
 | Button | actions | [specs/button.md](specs/button.md) | [specs/button.spec.json](specs/button.spec.json) | `docs/registry/ui/button.tsx` |
 | Button group | actions | [specs/button-group.md](specs/button-group.md) | [specs/button-group.spec.json](specs/button-group.spec.json) | `docs/registry/ui/button-group.tsx` |
 | Card | display | [specs/card.md](specs/card.md) | [specs/card.spec.json](specs/card.spec.json) | `docs/registry/ui/card.tsx` |
+| Carousel | display | [specs/carousel.md](specs/carousel.md) | [specs/carousel.spec.json](specs/carousel.spec.json) | `docs/registry/ui/carousel.tsx` |
+| Chart | display | [specs/chart.md](specs/chart.md) | [specs/chart.spec.json](specs/chart.spec.json) | `docs/registry/ui/chart.tsx` |
 | Checkbox | forms | [specs/checkbox.md](specs/checkbox.md) | [specs/checkbox.spec.json](specs/checkbox.spec.json) | `docs/registry/ui/checkbox.tsx` |
 | Combobox | forms | [specs/combobox.md](specs/combobox.md) | [specs/combobox.spec.json](specs/combobox.spec.json) | `docs/registry/ui/combobox.tsx` |
 | Command menu | overlay | [specs/command-menu.md](specs/command-menu.md) | [specs/command-menu.spec.json](specs/command-menu.spec.json) | `docs/registry/ui/command-menu.tsx` |
@@ -260,18 +262,22 @@ The RSSB illustration set (`docs/registry/illustrations`, [Illustration](docs/ap
 | Dropdown menu | overlay | [specs/dropdown-menu.md](specs/dropdown-menu.md) | [specs/dropdown-menu.spec.json](specs/dropdown-menu.spec.json) | `docs/registry/ui/dropdown-menu.tsx` |
 | Editable card | forms | [specs/editable-card.md](specs/editable-card.md) | [specs/editable-card.spec.json](specs/editable-card.spec.json) | `docs/registry/ui/editable-card.tsx` |
 | Empty state | display | [specs/empty-state.md](specs/empty-state.md) | [specs/empty-state.spec.json](specs/empty-state.spec.json) | `docs/registry/ui/empty-state.tsx` |
+| Error pages | patterns | [specs/error-page.md](specs/error-page.md) | [specs/error-page.spec.json](specs/error-page.spec.json) | `docs/registry/ui/error-page.tsx` |
 | Error summary | forms | [specs/error-summary.md](specs/error-summary.md) | [specs/error-summary.spec.json](specs/error-summary.spec.json) | `docs/registry/ui/error-summary.tsx` |
 | Featured icon | display | [specs/featured-icon.md](specs/featured-icon.md) | [specs/featured-icon.spec.json](specs/featured-icon.spec.json) | `docs/registry/ui/featured-icon.tsx` |
 | Field | forms | [specs/field.md](specs/field.md) | [specs/field.spec.json](specs/field.spec.json) | `docs/registry/ui/field.tsx` |
 | File upload | forms | [specs/file-upload.md](specs/file-upload.md) | [specs/file-upload.spec.json](specs/file-upload.spec.json) | `docs/registry/ui/file-upload.tsx` |
 | Filter bar | forms | [specs/filter-bar.md](specs/filter-bar.md) | [specs/filter-bar.spec.json](specs/filter-bar.spec.json) | `docs/registry/ui/filter-bar.tsx` |
 | Form section | forms | [specs/form-section.md](specs/form-section.md) | [specs/form-section.spec.json](specs/form-section.spec.json) | `docs/registry/ui/form-section.tsx` |
+| Form wizard | patterns | [specs/form-wizard.md](specs/form-wizard.md) | [specs/form-wizard.spec.json](specs/form-wizard.spec.json) | `docs/registry/ui/form-wizard.tsx` |
 | Hover card | overlay | [specs/hover-card.md](specs/hover-card.md) | [specs/hover-card.spec.json](specs/hover-card.spec.json) | `docs/registry/ui/hover-card.tsx` |
 | Input | forms | [specs/input.md](specs/input.md) | [specs/input.spec.json](specs/input.spec.json) | `docs/registry/ui/input.tsx` |
 | Kbd | display | [specs/kbd.md](specs/kbd.md) | [specs/kbd.spec.json](specs/kbd.spec.json) | `docs/registry/ui/kbd.tsx` |
 | Language switcher | navigation | [specs/language-switcher.md](specs/language-switcher.md) | [specs/language-switcher.spec.json](specs/language-switcher.spec.json) | `docs/registry/ui/language-switcher.tsx` |
 | Link | navigation | [specs/link.md](specs/link.md) | [specs/link.spec.json](specs/link.spec.json) | `docs/registry/ui/link.tsx` |
 | List row card | display | [specs/list-row-card.md](specs/list-row-card.md) | [specs/list-row-card.spec.json](specs/list-row-card.spec.json) | `docs/registry/ui/list-row-card.tsx` |
+| Lookup and confirm | patterns | [specs/lookup.md](specs/lookup.md) | [specs/lookup.spec.json](specs/lookup.spec.json) | `docs/registry/ui/lookup.tsx` |
+| Master-detail queue | patterns | [specs/master-detail.md](specs/master-detail.md) | [specs/master-detail.spec.json](specs/master-detail.spec.json) | `docs/registry/ui/master-detail.tsx` |
 | Modal | overlay | [specs/modal.md](specs/modal.md) | [specs/modal.spec.json](specs/modal.spec.json) | `docs/registry/ui/modal.tsx` |
 | Notification center | overlay | [specs/notification-center.md](specs/notification-center.md) | [specs/notification-center.spec.json](specs/notification-center.spec.json) | `docs/registry/ui/notification-center.tsx` |
 | OTP input | forms | [specs/otp-input.md](specs/otp-input.md) | [specs/otp-input.spec.json](specs/otp-input.spec.json) | `docs/registry/ui/otp-input.tsx` |
@@ -279,17 +285,25 @@ The RSSB illustration set (`docs/registry/illustrations`, [Illustration](docs/ap
 | Pagination | navigation | [specs/pagination.md](specs/pagination.md) | [specs/pagination.spec.json](specs/pagination.spec.json) | `docs/registry/ui/pagination.tsx` |
 | Password strength | forms | [specs/password-strength.md](specs/password-strength.md) | [specs/password-strength.spec.json](specs/password-strength.spec.json) | `docs/registry/ui/password-strength.tsx` |
 | Phone input | forms | [specs/phone-input.md](specs/phone-input.md) | [specs/phone-input.spec.json](specs/phone-input.spec.json) | `docs/registry/ui/phone-input.tsx` |
+| Photo capture | forms | [specs/photo-capture.md](specs/photo-capture.md) | [specs/photo-capture.spec.json](specs/photo-capture.spec.json) | `docs/registry/ui/photo-capture.tsx` |
 | Popover | overlay | [specs/popover.md](specs/popover.md) | [specs/popover.spec.json](specs/popover.spec.json) | `docs/registry/ui/popover.tsx` |
+| Print layout | patterns | [specs/print-document.md](specs/print-document.md) | [specs/print-document.spec.json](specs/print-document.spec.json) | `docs/registry/ui/print-document.tsx` |
 | Progress bar | display | [specs/progress-bar.md](specs/progress-bar.md) | [specs/progress-bar.spec.json](specs/progress-bar.spec.json) | `docs/registry/ui/progress-bar.tsx` |
 | Progress circle | display | [specs/progress-circle.md](specs/progress-circle.md) | [specs/progress-circle.spec.json](specs/progress-circle.spec.json) | `docs/registry/ui/progress-circle.tsx` |
+| QR code | display | [specs/qr-code.md](specs/qr-code.md) | [specs/qr-code.spec.json](specs/qr-code.spec.json) | `docs/registry/ui/qr-code.tsx` |
 | Radio | forms | [specs/radio.md](specs/radio.md) | [specs/radio.spec.json](specs/radio.spec.json) | `docs/registry/ui/radio.tsx` |
+| Rating | forms | [specs/rating.md](specs/rating.md) | [specs/rating.spec.json](specs/rating.spec.json) | `docs/registry/ui/rating.tsx` |
+| Rich text editor | forms | [specs/rich-text-editor.md](specs/rich-text-editor.md) | [specs/rich-text-editor.spec.json](specs/rich-text-editor.spec.json) | `docs/registry/ui/rich-text-editor.tsx` |
 | Scroll area | layout | [specs/scroll-area.md](specs/scroll-area.md) | [specs/scroll-area.spec.json](specs/scroll-area.spec.json) | `docs/registry/ui/scroll-area.tsx` |
 | Search field | forms | [specs/search-field.md](specs/search-field.md) | [specs/search-field.spec.json](specs/search-field.spec.json) | `docs/registry/ui/search-field.tsx` |
 | Section nav | navigation | [specs/section-nav.md](specs/section-nav.md) | [specs/section-nav.spec.json](specs/section-nav.spec.json) | `docs/registry/ui/section-nav.tsx` |
 | Segmented control | navigation | [specs/segmented-control.md](specs/segmented-control.md) | [specs/segmented-control.spec.json](specs/segmented-control.spec.json) | `docs/registry/ui/segmented-control.tsx` |
 | Select | forms | [specs/select.md](specs/select.md) | [specs/select.spec.json](specs/select.spec.json) | `docs/registry/ui/select.tsx` |
 | Side navigation | navigation | [specs/side-navigation.md](specs/side-navigation.md) | [specs/side-navigation.spec.json](specs/side-navigation.spec.json) | `docs/registry/ui/side-navigation.tsx` |
+| Sign-in pages | patterns | [specs/auth-layout.md](specs/auth-layout.md) | [specs/auth-layout.spec.json](specs/auth-layout.spec.json) | `docs/registry/ui/auth-layout.tsx` |
+| Signature pad | forms | [specs/signature-pad.md](specs/signature-pad.md) | [specs/signature-pad.spec.json](specs/signature-pad.spec.json) | `docs/registry/ui/signature-pad.tsx` |
 | Skeleton | display | [specs/skeleton.md](specs/skeleton.md) | [specs/skeleton.spec.json](specs/skeleton.spec.json) | `docs/registry/ui/skeleton.tsx` |
+| Slider | forms | [specs/slider.md](specs/slider.md) | [specs/slider.spec.json](specs/slider.spec.json) | `docs/registry/ui/slider.tsx` |
 | Spinner | display | [specs/spinner.md](specs/spinner.md) | [specs/spinner.spec.json](specs/spinner.spec.json) | `docs/registry/ui/spinner.tsx` |
 | Stat card | display | [specs/stat-card.md](specs/stat-card.md) | [specs/stat-card.spec.json](specs/stat-card.spec.json) | `docs/registry/ui/stat-card.tsx` |
 | Stepper | navigation | [specs/stepper.md](specs/stepper.md) | [specs/stepper.spec.json](specs/stepper.spec.json) | `docs/registry/ui/stepper.tsx` |
@@ -306,7 +320,9 @@ The RSSB illustration set (`docs/registry/illustrations`, [Illustration](docs/ap
 | Toast | feedback | [specs/toast.md](specs/toast.md) | [specs/toast.spec.json](specs/toast.spec.json) | `docs/registry/ui/toast.tsx` |
 | Tooltip | overlay | [specs/tooltip.md](specs/tooltip.md) | [specs/tooltip.spec.json](specs/tooltip.spec.json) | `docs/registry/ui/tooltip.tsx` |
 | Top bar | navigation | [specs/top-bar.md](specs/top-bar.md) | [specs/top-bar.spec.json](specs/top-bar.spec.json) | `docs/registry/ui/top-bar.tsx` |
+| Tree view | forms | [specs/tree-view.md](specs/tree-view.md) | [specs/tree-view.spec.json](specs/tree-view.spec.json) | `docs/registry/ui/tree-view.tsx` |
 | User chip | display | [specs/user-chip.md](specs/user-chip.md) | [specs/user-chip.spec.json](specs/user-chip.spec.json) | `docs/registry/ui/user-chip.tsx` |
+| Video player | display | [specs/video-player.md](specs/video-player.md) | [specs/video-player.spec.json](specs/video-player.spec.json) | `docs/registry/ui/video-player.tsx` |
 | Icon | foundations | [specs/icon.md](specs/icon.md) | [specs/icon.spec.json](specs/icon.spec.json) | `docs/registry/ui/icon.tsx` + `docs/registry/ui/icon-data.ts` |
 
 In progress (draft, do not use yet): Announcement.

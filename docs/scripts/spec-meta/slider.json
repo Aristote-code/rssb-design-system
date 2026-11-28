@@ -1,0 +1,61 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/slider.spec.json. Only judgement lives here; props, values, defaults, tokens and sizes are read from registry/ui/slider.tsx and tokens/tokens.json.",
+  "name": "Slider",
+  "title": "Slider",
+  "status": "approved",
+  "summary": "One value or a range picked by dragging along a scale (a contribution rate, an age range in a filter), with its value on the label line, over the thumb or in a number field beside it.",
+  "group": "forms",
+  "page": "/components/slider",
+  "keywords": ["slider", "range slider", "range", "scale", "min max", "percentage", "rate", "age range", "price range", "filter range", "dual slider", "track", "thumb"],
+  "element": "div",
+  "importPath": "@/components/ui/slider",
+  "dependencies": [
+    "@/lib/cn (docs/lib/cn.ts)",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)",
+    "RSSB field.tsx (FieldLabel, FieldHint, FieldError, FieldBox) and its Icon",
+    "No slider library: Radix Slider is not installed, the thumbs are built in"
+  ],
+  "variants": {},
+  "sizes": {},
+  "states": {
+    "default": { "trigger": "At rest.", "behaviour": "bg-muted track, bg-primary selected part, bg-surface thumb with a border-primary edge and shadow-subtle." },
+    "focus": { "trigger": "A thumb gets keyboard focus.", "behaviour": "The focus ring around the thumb." },
+    "dragging": { "trigger": "A thumb is dragged or the track pressed.", "behaviour": "The nearer thumb follows the pointer; the cursor reads grabbing." },
+    "error": { "trigger": "error is set.", "behaviour": "The message replaces the hint; the thumbs get aria-invalid and aria-describedby." },
+    "disabled": { "trigger": "disabled.", "behaviour": "bg-primary-disabled range, bg-subtle thumbs with a border-soft-disabled edge, out of the tab order; the hint stays." }
+  },
+  "slots": {
+    "label": "What is set, with its unit: \"Voluntary contribution rate\", \"Age\".",
+    "hint": "One sentence under it: \"Taken from your salary each month.\"",
+    "marks": "Points on the scale with labels under the track: [{ value: 0, label: \"0%\" }]."
+  },
+  "inheritedProps": {
+    "className": { "description": "Layout only (margin, width, a grid place). Never colour, height, padding or radius." }
+  },
+  "accessibility": [
+    "Each thumb is role=\"slider\" with aria-valuemin, aria-valuemax, aria-valuenow and aria-valuetext from formatValue (\"5%\", \"65 years\"), named by the label; a range's thumbs add \"Minimum\" and \"Maximum\" (translated).",
+    "Keyboard (WAI-ARIA APG slider): arrows move one step, Page Up and Page Down a tenth of the scale, Home and End the ends; a range's thumbs stop at each other.",
+    "The thumb is 24 on a 40 tall row: the whole track takes a press.",
+    "The value is always visible as text (label line, tooltip or field), never only as the thumb's position.",
+    "Add the number field (input) for anyone who cannot drag precisely: it takes a typed figure."
+  ],
+  "related": [
+    { "id": "input", "relation": "An exact figure people always know (a salary) is an Input or AmountInput, not a slider." },
+    { "id": "segmented-control", "relation": "A choice between a few named options." },
+    { "id": "filter-bar", "relation": "A range filter sits in the filter drawer; act on onValueCommit." },
+    { "id": "progress-bar", "relation": "Shows progress, not a choice; shares the bg-muted track." }
+  ],
+  "propAliases": {
+    "range": "defaultValue",
+    "onChange": "onValueChange",
+    "onChangeEnd": "onValueCommit",
+    "showValue": "valueLabel",
+    "withInput": "input",
+    "suffix": "unit",
+    "format": "formatValue",
+    "ticks": "marks"
+  },
+  "valueAliases": {
+    "valueLabel": { "top": "tooltip", "floating": "tooltip", "label": "inline", "hidden": "none" }
+  }
+}
