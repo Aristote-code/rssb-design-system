@@ -1,0 +1,135 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/comment-thread.spec.json. Only judgement lives here; props, values, defaults, tokens and sizes are read from registry/ui/comment-thread.tsx and tokens/tokens.json. Built on Timeline, TimelineItem and TimelineComment (specs/timeline.spec.json), reused unchanged.",
+  "name": "CommentThread",
+  "title": "Comment thread",
+  "status": "approved",
+  "summary": "The notes people write on a case, a claim or an employer's account, newest first, with a box to add one: author, time, an Internal badge on staff-only notes, Edited after a change, and Edit and Delete on your own notes (Delete asks in place). A Timeline of notes plus a composer.",
+  "group": "display",
+  "page": "/components/comment-thread",
+  "keywords": [
+    "comments",
+    "comment thread",
+    "notes",
+    "case notes",
+    "internal notes",
+    "discussion",
+    "remarks",
+    "annotations",
+    "activity comments",
+    "chat",
+    "messages on a case",
+    "composer"
+  ],
+  "element": "div",
+  "importPath": "@/components/ui/comment-thread",
+  "dependencies": [
+    "RSSB Timeline (docs/registry/ui/timeline.tsx), Textarea, Checkbox, Button, Badge and EmptyState, beside comment-thread.tsx, with their Field, Avatar, FeaturedIcon and Icon files",
+    "the no-messages illustration (docs/registry/illustrations/no-messages.tsx and parts.tsx)",
+    "@/lib/cn (docs/lib/cn.ts)",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)",
+    "Exports: CommentThread, defaultCommentThreadText"
+  ],
+  "variants": {},
+  "sizes": {
+    "sm": {
+      "use": "32 avatars: in a Drawer, a side panel or a phone."
+    },
+    "md": {
+      "use": "40 avatars: the default, on a page."
+    }
+  },
+  "states": {
+    "default": {
+      "trigger": "Notes and a composer.",
+      "behaviour": "The composer (Textarea, Post note) on top; the notes under it as a Timeline, newest first, each words in a bg-subtle TimelineComment."
+    },
+    "internal": {
+      "trigger": "A note with internal: true.",
+      "behaviour": "A warning Badge \"Internal\" after the author's name."
+    },
+    "own": {
+      "trigger": "The note's author.id is currentUserId.",
+      "behaviour": "Edit and Delete as sm link Buttons under the note, named \"Edit note from 10:42\"."
+    },
+    "editing": {
+      "trigger": "Edit pressed.",
+      "behaviour": "The words become a focused Textarea (\"Edit your note\") with Save note and Cancel (Escape cancels); an emptied note gets \"Enter a note before posting\"."
+    },
+    "confirm-delete": {
+      "trigger": "Delete pressed.",
+      "behaviour": "Under the note: \"Delete note? It is removed for everyone. This cannot be undone.\" with Delete note (destructive-confirm sm) and Keep note (outline sm, focused). Nothing opens on top, so it works in a Drawer."
+    },
+    "empty": {
+      "trigger": "No notes.",
+      "behaviour": "An EmptyState (sm) with the no-messages illustration: \"No notes yet\"."
+    },
+    "error": {
+      "trigger": "Post note with nothing written.",
+      "behaviour": "The Textarea's error: \"Enter a note before posting\"."
+    }
+  },
+  "slots": {
+    "notes": "The notes, newest first: id, author { id, name, role }, time, dateTime, body, internal, edited.",
+    "text": "Every word (composer, buttons, Internal, Edited, the delete question, the empty state, announcements), from the translation files."
+  },
+  "inheritedProps": {
+    "className": {
+      "description": "Layout only (margin, width)."
+    },
+    "ref": {
+      "type": "Ref<HTMLDivElement>",
+      "description": "Forwarded to the outer <div>."
+    }
+  },
+  "accessibility": [
+    "The notes are the Timeline's ordered list named by label (\"Case notes\"); each note's author, time (<time dateTime>) and words are read in order.",
+    "The composer is a labelled Textarea with its hint and error; Post note is a real submit Button and never disabled.",
+    "Edit and Delete have visible words and names that start with them and say which note (\"Edit note from 10:42\").",
+    "Edit moves focus into the Textarea; Save and Cancel (or Escape) return it to the note's Edit. The delete question focuses Keep note, the safe choice; after a delete, focus goes to the composer.",
+    "\"Note posted\", \"Note saved\" and \"Note deleted\" are announced in a status region."
+  ],
+  "related": [
+    {
+      "id": "timeline",
+      "relation": "Draws the notes; what happened to the record (status changes, documents) is a Timeline."
+    },
+    {
+      "id": "textarea",
+      "relation": "The composer and the editor."
+    },
+    {
+      "id": "badge",
+      "relation": "Marks a staff-only note Internal."
+    },
+    {
+      "id": "drawer",
+      "relation": "Notes beside a record open in a Drawer, size sm."
+    },
+    {
+      "id": "empty-state",
+      "relation": "Shows when there are no notes."
+    }
+  ],
+  "propAliases": {
+    "comments": "notes",
+    "items": "notes",
+    "messages": "notes",
+    "user": "currentUserId",
+    "currentUser": "currentUserId",
+    "onSubmit": "onPost",
+    "onAdd": "onPost",
+    "onUpdate": "onEdit",
+    "onRemove": "onDelete",
+    "private": "allowInternal",
+    "disabled": "readOnly",
+    "aria-label": "label"
+  },
+  "valueAliases": {
+    "size": {
+      "small": "sm",
+      "compact": "sm",
+      "medium": "md",
+      "default": "md"
+    }
+  }
+}

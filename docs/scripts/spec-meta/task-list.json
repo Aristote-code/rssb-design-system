@@ -1,0 +1,134 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/task-list.spec.json. Only judgement lives here; props, values, defaults, tokens and sizes are read from registry/ui/task-list.tsx and tokens/tokens.json. The spec's top-level props describe TaskList; TaskListItem and TaskListSummary are generated into the spec's \"parts\".",
+  "name": "TaskList",
+  "title": "Task list",
+  "status": "approved",
+  "summary": "The tasks someone must finish before they can send something, in any order: each task a row with its name (a link to do it), an optional hint and its status (Not started, In progress, Completed, Cannot start yet), under a summary line (\"3 of 5 tasks completed\"). Employer registration, joining Ejo Heza, what a claim still needs.",
+  "group": "navigation",
+  "page": "/components/task-list",
+  "keywords": [
+    "task list",
+    "tasklist",
+    "checklist",
+    "to-do list",
+    "todo",
+    "onboarding checklist",
+    "setup guide",
+    "application sections",
+    "what you still need to do",
+    "progress list",
+    "registration tasks",
+    "steps in any order"
+  ],
+  "element": "div",
+  "importPath": "@/components/ui/task-list",
+  "dependencies": [
+    "@/lib/cn (docs/lib/cn.ts)",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)",
+    "RSSB Badge (docs/registry/ui/badge.tsx) and Link (docs/registry/ui/link.tsx), beside task-list.tsx",
+    "RSSB Icon: icon.tsx and icon-data.ts (docs/registry/ui/)",
+    "Exports: TaskList, TaskListItem, TaskListSummary, defaultTaskListText"
+  ],
+  "variants": {},
+  "sizes": {},
+  "states": {
+    "default": {
+      "trigger": "A task with a link and a status.",
+      "behaviour": "The name in content-accent as an underlined text-link, the hint under it in caption-regular text-secondary, the status at the end; rows 16 above and below, a border-default line between them."
+    },
+    "not-started": {
+      "trigger": "status=\"not-started\".",
+      "behaviour": "The name is a link; a primary Badge sm with its dot reads \"Not started\"."
+    },
+    "in-progress": {
+      "trigger": "status=\"in-progress\".",
+      "behaviour": "The name is a link; a warning Badge sm with its dot reads \"In progress\"."
+    },
+    "completed": {
+      "trigger": "status=\"completed\".",
+      "behaviour": "The name is still a link (to check or change the answers); a success Badge sm with its dot reads \"Completed\"."
+    },
+    "cannot-start": {
+      "trigger": "status=\"cannot-start\".",
+      "behaviour": "The name and hint are text-muted and not a link; \"Cannot start yet\" in text-muted takes the Badge's place."
+    },
+    "hover": {
+      "trigger": "Pointer over a row with a link.",
+      "behaviour": "The row turns bg-subtle and the name text-link-hover; a press anywhere on the row follows the link."
+    },
+    "focus-visible": {
+      "trigger": "Keyboard focus on a task's link.",
+      "behaviour": "The RSSB focus ring round the name."
+    }
+  },
+  "slots": {
+    "children": "TaskListItem elements, in the order people usually do them.",
+    "title": "The heading over the list (h2 by default): \"Register your company\".",
+    "text": "The status words and the summary line, from the translation files: Kinyarwanda \"Byarangiye\", French \"Terminé\"."
+  },
+  "inheritedProps": {
+    "aria-label": {
+      "description": "Names the list (the <ul>) when it has no title."
+    },
+    "className": {
+      "description": "Layout only (margin, width). Never colour, padding or gap."
+    },
+    "ref": {
+      "type": "Ref<HTMLDivElement>",
+      "description": "Forwarded to the <div> around the title, summary and list."
+    }
+  },
+  "accessibility": [
+    "A <ul> named by the title (not a landmark, so several lists on a page stay quiet): screen readers say how many tasks there are. The summary line describes the list.",
+    "Each task's name is a real link; it is described by its hint and its status, so it reads \"Add your employees, 12 of 40 employees added, In progress\".",
+    "The status is a word, never colour alone; the Badge's dot is decorative.",
+    "A task that cannot start is plain text, not a disabled link, and its hint says why.",
+    "The whole row is the link's target (a pseudo-element of the link), so the target is large; only the link takes focus, with the RSSB focus ring."
+  ],
+  "related": [
+    {
+      "id": "form-wizard",
+      "relation": "Steps that must be done in order, one screen after another, are a Form wizard; a Task list is done in any order."
+    },
+    {
+      "id": "stepper",
+      "relation": "Shows where someone is in a fixed order of steps."
+    },
+    {
+      "id": "badge",
+      "relation": "Draws each status with its dot."
+    },
+    {
+      "id": "list-row-card",
+      "relation": "A short list of records a person manages (dependants, bank accounts) is ListRowCards."
+    },
+    {
+      "id": "confirmation",
+      "relation": "Once every task is done and sent, the Confirmation panel gives the reference."
+    }
+  ],
+  "propAliases": {
+    "items": "one TaskListItem per task",
+    "tasks": "one TaskListItem per task",
+    "heading": "title",
+    "label": "title",
+    "description": "hint",
+    "state": "status",
+    "link": "href",
+    "progress": "showSummary"
+  },
+  "valueAliases": {
+    "status": {
+      "todo": "not-started",
+      "incomplete": "not-started",
+      "pending": "not-started",
+      "started": "in-progress",
+      "active": "in-progress",
+      "done": "completed",
+      "complete": "completed",
+      "blocked": "cannot-start",
+      "locked": "cannot-start",
+      "disabled": "cannot-start"
+    }
+  }
+}

@@ -32,7 +32,7 @@ export function PaymentsCard() {
           </li>
         ))}
       </ul>
-      <Pagination layout="compact" size="sm" page={page} pageCount={2} onPageChange={setPage} label="Pension payments pages" className="pt-16" />
+      <Pagination layout="compact" size="sm" page={page} pageCount={2} onPageChange={setPage} label="Pension payments pages" className="mt-16" />
     </Card>
   );
 }

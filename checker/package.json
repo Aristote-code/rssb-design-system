@@ -1,0 +1,16 @@
+{
+  "name": "rssb-checker",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Check a product's code and screens against the RSSB design system, fix what is certain, and resolve a request to its layout. CLI, MCP server (stdio) and skill.",
+  "type": "module",
+  "bin": {
+    "rssb": "bin/rssb.mjs"
+  },
+  "scripts": {
+    "test": "node test/run.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

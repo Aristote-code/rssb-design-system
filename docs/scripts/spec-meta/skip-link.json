@@ -1,0 +1,87 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/skip-link.spec.json. Only judgement lives here; props, values, defaults, tokens and sizes are read from registry/ui/skip-link.tsx and tokens/tokens.json.",
+  "name": "SkipLink",
+  "title": "Skip link",
+  "status": "approved",
+  "summary": "The first thing a keyboard reaches on a page: a \"Skip to main content\" link, hidden until focused, that moves focus past the navigation to the page's main region. The App shell draws it; place it yourself only on a page without the shell.",
+  "group": "layout",
+  "page": "/components/skip-link",
+  "keywords": [
+    "skip link",
+    "skip to content",
+    "skip to main content",
+    "skip navigation",
+    "skip nav",
+    "bypass blocks",
+    "jump link",
+    "SkipNav",
+    "SkipToContent",
+    "accessibility link"
+  ],
+  "element": "a",
+  "importPath": "@/components/ui/skip-link",
+  "dependencies": [
+    "RSSB Button (docs/registry/ui/button.tsx, and so @radix-ui/react-slot, icon.tsx, icon-data.ts): the look when focused",
+    "@/lib/cn (docs/lib/cn.ts)",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)"
+  ],
+  "variants": {},
+  "sizes": {},
+  "states": {
+    "default": {
+      "trigger": "No keyboard focus.",
+      "behaviour": "Visually hidden (sr-only); still the first link in the page for screen readers and the keyboard."
+    },
+    "focus-visible": {
+      "trigger": "The first Tab on the page.",
+      "behaviour": "Shown as a primary Button md with its focus ring, space-16 from the top and start edges of the page, above the page (z-popover)."
+    },
+    "activated": {
+      "trigger": "Enter or a click.",
+      "behaviour": "Focus moves to the element href points at (the main region, given tabindex -1 if it has none) and the page scrolls to it; the next Tab continues inside the page."
+    }
+  },
+  "slots": {
+    "children": "The words, from the translation files: \"Skip to main content\" (default), \"Simbukira ku bikubiyemo\", \"Aller au contenu principal\"."
+  },
+  "inheritedProps": {
+    "className": {
+      "description": "Layout only. Never colour, padding or position: the link places itself when focused."
+    },
+    "lang": {
+      "description": "The language of the words when it differs from the page's."
+    },
+    "ref": {
+      "type": "Ref<HTMLAnchorElement>",
+      "description": "Forwarded to the <a>."
+    }
+  },
+  "accessibility": [
+    "The first focusable element in the page (WCAG 2.4.1 Bypass blocks): before the logo, the navigation and the top bar.",
+    "A real link (<a href=\"#main\">): it works without JavaScript, and screen readers list it among the page's links.",
+    "Visually hidden, never display:none, so it stays in the tab order; it is drawn on focus, with the focus ring, so a sighted keyboard user sees where focus is (WCAG 2.4.7).",
+    "Activating it moves focus to the target, not only the scroll; the target needs tabindex=\"-1\" (the App shell's main region has it; the link adds it when missing).",
+    "Exactly one per page, pointing at the one <main>."
+  ],
+  "related": [
+    {
+      "id": "app-shell",
+      "relation": "Draws the Skip link first and gives main the id and tabindex it targets."
+    },
+    {
+      "id": "button",
+      "relation": "The look when focused: a primary Button md (asChild on the link)."
+    },
+    {
+      "id": "link",
+      "relation": "Inline links in text; the Skip link is the one link that hides until focused."
+    }
+  ],
+  "propAliases": {
+    "to": "href",
+    "target": "href",
+    "label": "children",
+    "text": "children"
+  },
+  "valueAliases": {}
+}

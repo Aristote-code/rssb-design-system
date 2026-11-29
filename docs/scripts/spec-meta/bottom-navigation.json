@@ -60,6 +60,7 @@
     "The bar adds the phone's safe area (env(safe-area-inset-bottom)) under the items, so the home indicator never covers them."
   ],
   "related": [
+    { "id": "app-shell", "relation": "The member shell draws the Bottom navigation below 1024 from bottomNavigation, with room left under the page." },
     { "id": "side-navigation", "relation": "The main navigation from 1024 up, and of the officer and employer tools at every width. A product uses one or the other at a given width, never both." },
     { "id": "tabs", "relation": "Tabs switch panels inside one page; bottom navigation moves between the app's main pages." },
     { "id": "segmented-control", "relation": "A Segmented control switches a view in place; never a substitute for the app's navigation." }

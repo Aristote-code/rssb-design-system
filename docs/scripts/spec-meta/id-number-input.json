@@ -1,0 +1,121 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/id-number-input.spec.json. Only judgement lives here; props, values, defaults, tokens and sizes are read from registry/ui/id-number-input.tsx and tokens/tokens.json. The box, label, hint, error and states are the RSSB Input's (specs/input.spec.json).",
+  "name": "IdNumberInput",
+  "title": "ID number input",
+  "status": "approved",
+  "summary": "A labelled field for a Rwanda National ID (16 digits), an RSSB number (8 numbers and a letter), an employer number (8 digits), or a National ID or RSSB number in one box. Never blocks typing, cleans pastes, shows the printed groups (1 1990 8 0012345 0 12), sends the clean number; checkIdNumber gives the error for the wrong length or characters on submit.",
+  "group": "forms",
+  "page": "/components/id-number-input",
+  "keywords": [
+    "national ID",
+    "NID",
+    "indangamuntu",
+    "ID number",
+    "RSSB number",
+    "member number",
+    "employer number",
+    "masked input",
+    "formatted input",
+    "reference number field",
+    "identity number",
+    "input mask"
+  ],
+  "element": "input",
+  "importPath": "@/components/ui/id-number-input",
+  "dependencies": [
+    "RSSB Input (docs/registry/ui/input.tsx) and so field.tsx, icon.tsx and icon-data.ts, beside id-number-input.tsx",
+    "@/lib/cn (docs/lib/cn.ts)",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)",
+    "Exports: IdNumberInput, checkIdNumber, cleanIdNumber, formatIdNumber, idNumberFormats, defaultIdNumberText"
+  ],
+  "variants": {},
+  "sizes": {
+    "sm": {
+      "use": "36: pointer-first desktop toolbars and dense tables (an officer's search by number)."
+    },
+    "md": {
+      "use": "40: the default for forms, pages and dialogs."
+    },
+    "lg": {
+      "use": "48: phone forms."
+    }
+  },
+  "states": {
+    "default": {
+      "trigger": "Empty, or a number being typed.",
+      "behaviour": "The Input at rest; every key goes in, nothing is cut at a length."
+    },
+    "formatted": {
+      "trigger": "The field loses focus, or a number is pasted.",
+      "behaviour": "The value is cleaned (spaces, dashes, dots, slashes out; letters capital) and shown in the kind's printed groups: \"1 1990 8 0012345 0 12\", \"1002 3456\"."
+    },
+    "error": {
+      "trigger": "error set, from checkIdNumber on submit.",
+      "behaviour": "The Input's error: border-error, the message under the box in place of the hint, aria-invalid. \"National ID number must be 16 digits. You entered 15\"."
+    },
+    "disabled": {
+      "trigger": "disabled.",
+      "behaviour": "The Input's disabled look; the clean number is not sent."
+    }
+  },
+  "slots": {
+    "text": "Every default word per kind (label, hint, empty, characters, length), from the translation files."
+  },
+  "inheritedProps": {
+    "id": {
+      "description": "The input's id, for an ErrorSummary link."
+    },
+    "className": {
+      "description": "Layout only (margin, width, grid placement)."
+    },
+    "ref": {
+      "type": "Ref<HTMLInputElement>",
+      "description": "Forwarded to the <input>."
+    }
+  },
+  "accessibility": [
+    "A native text input with its label, hint and error linked (aria-describedby), from the RSSB Input; never type=\"number\".",
+    "inputMode numeric for digits-only kinds (a phone shows the number pad) and text where a letter is allowed.",
+    "Never blocks or swallows a key: what someone types stays in the box until they leave it, so a screen reader hears every character they typed.",
+    "Spaces between groups are only shown; the clean number is sent (a hidden input under name) and copied.",
+    "The error says what is wrong and how many characters were entered, in the field and in the ErrorSummary."
+  ],
+  "related": [
+    {
+      "id": "input",
+      "relation": "Draws the field; any other reference (a claim number, an invoice) is an Input."
+    },
+    {
+      "id": "lookup",
+      "relation": "idKind makes the Lookup field an IdNumberInput, to find one record by its number."
+    },
+    {
+      "id": "phone-input",
+      "relation": "Phone numbers have their own field."
+    },
+    {
+      "id": "error-summary",
+      "relation": "Lists the same error, word for word, over the form."
+    }
+  ],
+  "propAliases": {
+    "type": "kind",
+    "idType": "kind",
+    "mask": "kind",
+    "pattern": "format",
+    "onChange": "onValueChange",
+    "placeholder": "hint (the format, with an example)"
+  },
+  "valueAliases": {
+    "kind": {
+      "nid": "national-id",
+      "nida": "national-id",
+      "national": "national-id",
+      "rssb": "rssb-number",
+      "member": "rssb-number",
+      "member-number": "rssb-number",
+      "employer": "employer-number",
+      "any": "national-id-or-rssb"
+    }
+  }
+}

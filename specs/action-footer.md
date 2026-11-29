@@ -22,7 +22,7 @@ export function ClaimFormFooter() {
 2. **The safe action first, the main action last:** an outline Button (Cancel, Back, Keep employee), then one primary Button (Submit claim, Save changes) or a destructive Button for a removal. One primary at most. Keep that order in the code: Tab reaches the safe action first, and below 640 the main action is drawn on top.
 3. **`position="sticky"`** when the form is longer than the screen or sits in a panel that scrolls, so the main action stays in reach. Give the scrolling container `scroll-padding-bottom` the footer's height (`scroll-pb-*`) so a focused field is never hidden under it.
 4. **`start`** holds one quiet action (a tertiary Button: Save draft) or a short status ("Saved at 10:42", the total due). A status that changes is `role="status"`.
-5. **`align="between"`** for a step of a wizard: Back at the start, Continue at the end. No `start` with it.
+5. **`align="between"`** for a step of a wizard: Back at the start, Continue at the end, and nothing else. No `start` with it: a wizard's Save and exit is the FormWizard's own Save and exit, in its header.
 6. **Never icon-only Buttons** in a footer, and never more than three Buttons in all.
 7. **Never restyle.** `className` is for layout only.
 

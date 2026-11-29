@@ -215,8 +215,8 @@
       "name": "card",
       "default": true,
       "intent": "The dashboard figure: a Card (outline, padding md) with an optional featured icon, the label, the value in hero-bold, an optional change and an optional action.",
-      "use": "Applications to review, contributions received this month, members with an active pension, claims paid: the four to six figures at the top of a dashboard.",
-      "avoid": "Details of one record (use a description list), a figure in a sentence, or more than six cards in a row.",
+      "use": "Applications to review, contributions received this month, members with an active pension, claims paid: the figures at the top of a dashboard, at most four for members and employers, at most six for staff.",
+      "avoid": "Details of one record (use a description list), a figure in a sentence, or more than four cards on a member or employer dashboard (six on a staff one).",
       "tokens": {
         "default": {
           "background": {

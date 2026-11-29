@@ -83,7 +83,7 @@ export function ProfileHeader() {
     <div className="flex items-center gap-16">
       <Avatar size="xl" name="Uwimana Marie Claire" decorative />
       <div className="flex min-w-0 flex-1 flex-col gap-4">
-        <h1 className="text-heading-3 text-primary">Uwimana Marie Claire</h1>
+        <h1 className="text-feature-bold text-primary">Uwimana Marie Claire</h1>
         <p className="text-caption-regular text-secondary">Member number RSSB 1029 4471</p>
       </div>
     </div>

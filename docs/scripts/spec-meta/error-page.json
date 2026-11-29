@@ -53,6 +53,10 @@
     "active": {
       "trigger": "The main action (the last action) hovered or keyboard-focused.",
       "behaviour": "The illustration plays its story, as in an EmptyState; nothing moves under reduced motion."
+    },
+    "in-shell": {
+      "trigger": "inShell, inside a signed-in App shell.",
+      "behaviour": "The title is the page's h1 in feature-bold (24/32), the product page title, as a PageHeader title; the illustration, words and actions are unchanged. Without it the title is heading-3 (40/48), for public pages."
     }
   },
   "slots": {
@@ -97,8 +101,8 @@
   },
   "valueAliases": {
     "kind": {
-      "404": "not-found",
       "403": "forbidden",
+      "404": "not-found",
       "500": "server-error",
       "503": "maintenance",
       "notFound": "not-found",

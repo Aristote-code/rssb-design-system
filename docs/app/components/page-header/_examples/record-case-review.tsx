@@ -13,7 +13,7 @@ export function CaseReviewHeader() {
       icon="health"
       title="Occupational hazard claim"
       badge={
-        <Badge size="md" variant={badgeStatusVariants["in-review"]} showDot>
+        <Badge size="md" variant={badgeStatusVariants["in-review"]} showIcon>
           In review
         </Badge>
       }

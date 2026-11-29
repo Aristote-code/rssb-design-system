@@ -12,7 +12,7 @@ export function ToReview() {
 
 ## Rules
 
-1. **Few, and acted on.** Four to six cards across the top of a dashboard, figures people check daily. The details of one record are a Description list, not stat cards.
+1. **Few, and acted on.** At most four cards on a member or employer dashboard, at most six on a staff dashboard: figures people check daily and act on. The details of one record are a Description list, not stat cards.
 2. **In a list:** an unordered list with one list item (`className="grid"`) per card, in a grid (`sm:grid-cols-2 lg:grid-cols-4`), named by a heading or `aria-label`. Cards fill their cell; never fix their width or height.
 3. **Label** says what is counted and when ("Approved this month"); **value** is formatted as people read it ("RWF 4.2B", "94%", "1,046"), the same unit across a row.
 4. **Change** needs `trend` and `changeContext` ("vs last month"). No comparison, no change. The direction is the arrow and a hidden word, never the colour alone.

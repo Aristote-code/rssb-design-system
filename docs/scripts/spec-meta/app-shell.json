@@ -1,0 +1,197 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/app-shell.spec.json. Only judgement lives here; props, values, defaults, tokens and sizes are read from registry/ui/app-shell.tsx and tokens/tokens.json.",
+  "name": "AppShell",
+  "title": "App shell",
+  "status": "approved",
+  "summary": "The frame of every RSSB product screen: the skip link, the Side navigation, the Top bar and the page's one main region, with the navigation each kind of user gets (staff, employer, member, public). The Side navigation floats beside the page from 1024; below it staff and employers get the drawer and members the Bottom navigation.",
+  "group": "layout",
+  "page": "/components/app-shell",
+  "keywords": [
+    "app shell",
+    "application shell",
+    "app layout",
+    "page frame",
+    "frame",
+    "layout",
+    "dashboard layout",
+    "admin layout",
+    "sidebar layout",
+    "portal layout",
+    "page template",
+    "main layout",
+    "shell",
+    "chrome",
+    "AppLayout",
+    "Layout",
+    "PageLayout",
+    "DashboardLayout",
+    "with sidebar",
+    "UI shell"
+  ],
+  "element": "div",
+  "importPath": "@/components/ui/app-shell",
+  "dependencies": [
+    "RSSB Side navigation (docs/registry/ui/side-navigation.tsx, and so drawer.tsx, dropdown-menu.tsx, tooltip.tsx)",
+    "RSSB Top bar (docs/registry/ui/top-bar.tsx), passed in by the product",
+    "RSSB Bottom navigation (docs/registry/ui/bottom-navigation.tsx), member apps",
+    "RSSB Skip link (docs/registry/ui/skip-link.tsx)",
+    "RSSB Button, Badge and Icon (docs/registry/ui/button.tsx, badge.tsx, icon.tsx, icon-data.ts)",
+    "@/lib/cn (docs/lib/cn.ts)",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)"
+  ],
+  "variants": {
+    "staff": {
+      "intent": "RSSB officers' tools used all day: claims desk, benefits, compliance, back office.",
+      "use": "The Side navigation from 1024 with the Collapse menu button (the 80 rail, saved in the browser or per person); the app switcher when the officer works in several products; the drawer below 1024.",
+      "avoid": "Products for members, pensioners or employers."
+    },
+    "employer": {
+      "intent": "Employers and health facilities: the employer portal, Ishema.",
+      "use": "The Side navigation from 1024, the drawer below 1024, opened by the Top bar's Menu button. No collapse, no app switcher.",
+      "avoid": "Officer tools (staff) and member apps (member)."
+    },
+    "member": {
+      "intent": "Members, pensioners and savers: member self-service, EjoHeza, the pensioner app.",
+      "use": "The Side navigation from 1024; below 1024 the Bottom navigation with the same three to five destinations and no Menu button.",
+      "avoid": "A product with more than five main destinations (use employer) or officers' tools."
+    },
+    "public": {
+      "intent": "Pages anyone can open without signing in: statement and certificate verification, sign-in, errors.",
+      "use": "The Top bar with the product's logo, the page, and a footer with help, privacy and terms.",
+      "avoid": "Any signed-in product."
+    }
+  },
+  "sizes": {},
+  "states": {
+    "default": {
+      "trigger": "From breakpoint-lg (1024), layout auto.",
+      "behaviour": "bg-page; the Side navigation (272) floats space-16 from the window's top, bottom and start edges and stays in place while the window scrolls; the Top bar sticks to the top (z-sticky); the main region is padded space-32 and stacks its children space-32 apart."
+    },
+    "collapsed": {
+      "trigger": "staff, the Collapse menu button pressed (or collapsed / defaultCollapsed).",
+      "behaviour": "The Side navigation is the 80 rail (icons with tooltips); the page takes the room. Uncontrolled, the choice is saved in localStorage (persistCollapsed) and read back on the next visit."
+    },
+    "drawer": {
+      "trigger": "staff or employer, below breakpoint-lg (or layout compact).",
+      "behaviour": "No panel; the Top bar starts with the Menu button, which opens the Side navigation as a drawer from the start edge. The main region is padded space-16 across, space-24 down."
+    },
+    "bottom-navigation": {
+      "trigger": "member, below breakpoint-lg (or layout compact).",
+      "behaviour": "No panel and no Menu button; the Bottom navigation is fixed to the foot of the window (z-sticky) and the main region leaves space-64 + space-24 (and the safe area) under the page so the bar never covers it."
+    },
+    "public": {
+      "trigger": "variant public.",
+      "behaviour": "No navigation: the Top bar (with logo), the main region, then the footer (bg-surface, a border-default line on top, caption-regular text-secondary)."
+    },
+    "skip-link-focused": {
+      "trigger": "The first Tab on the page.",
+      "behaviour": "The Skip link shows at the top start corner as a primary Button md; Enter moves focus to the main region."
+    },
+    "contained": {
+      "trigger": "contained (previews only).",
+      "behaviour": "The shell fills its box: the page scrolls inside the box, the Side navigation is the box's height, the Bottom navigation is in the flow and the main region is a named region instead of <main>."
+    }
+  },
+  "slots": {
+    "navigation": "The Side navigation's content: SideNavigationHeader (logo, product name, who the person acts for; apps for staff only), one or more SideNavigationSection, SideNavigationFooter (Settings, Support, the UserChip). The shell draws the SideNavigation around it.",
+    "bottomNavigation": "member: three to five BottomNavigationItem, the same destinations as the Side navigation's main items, Home first. The shell draws the BottomNavigation around them.",
+    "topBar": "The product's TopBar: search (TopBarSearchTrigger) or nothing at the start, since the PageHeader holds the page title; then TopBarLanguage, TopBarNotifications and the UserChip. public: TopBar with logo.",
+    "children": "The page: one PageHeader first (its title is the page's h1), then the page's sections, in one of the page layouts (Patterns, Page layouts).",
+    "footer": "public only: links to help, privacy and terms, and the copyright line."
+  },
+  "inheritedProps": {
+    "className": {
+      "description": "Layout only. Never colour, padding, width or height: the shell sets them."
+    },
+    "lang": {
+      "description": "The product's language when it differs from the page's (rw, en, fr)."
+    },
+    "ref": {
+      "type": "Ref<HTMLDivElement>",
+      "description": "Forwarded to the shell's root <div>."
+    }
+  },
+  "accessibility": [
+    "The Skip link is the first focusable element: Tab once, then Enter, and focus is in the main region (WCAG 2.4.1 Bypass blocks). Its words come from text.skipLink.",
+    "Keyboard order: the Skip link, the Side navigation (or, below 1024, the Top bar's Menu button), the Top bar, then the page.",
+    "One <main id=\"main\" tabIndex={-1}> per page; the Top bar's <header> is the banner; the Side navigation and the Bottom navigation are <nav> landmarks named by navigationLabel and never shown at the same time; a public page's <footer> is the contentinfo landmark.",
+    "One h1 per page: the PageHeader's title. The Top bar carries no h1 inside the shell unless the screen has no PageHeader.",
+    "After a client-side route change, useRouteFocus(pathname) moves focus to the page's h1 (or the main region), so a screen reader announces the new page and the next Tab starts in it.",
+    "Below 1024 the Side navigation is a modal drawer (APG Dialog (Modal)): focus moves in and is trapped; Escape, the scrim, the close button or a link closes it and focus returns to the Menu button.",
+    "member below 1024: the Bottom navigation replaces the drawer, so there is one menu, never two. The page leaves room under it so the last line and the focused element are never covered (WCAG 2.4.11).",
+    "Every region reflows at 390 without horizontal scrolling (WCAG 1.4.10); long Kinyarwanda and French labels wrap."
+  ],
+  "related": [
+    {
+      "id": "side-navigation",
+      "relation": "The navigation the shell draws from navigation; read its rules for items, counts, sections and the footer."
+    },
+    {
+      "id": "top-bar",
+      "relation": "The header the product passes as topBar; inside the shell it holds search and the person's controls, not the page title."
+    },
+    {
+      "id": "bottom-navigation",
+      "relation": "The member shell's navigation below 1024, drawn from bottomNavigation."
+    },
+    {
+      "id": "skip-link",
+      "relation": "Drawn first by the shell; place it yourself only on a page without the shell."
+    },
+    {
+      "id": "page-header",
+      "relation": "The first thing in the main region; its title is the page's h1."
+    },
+    {
+      "id": "auth-layout",
+      "relation": "Sign-in and account recovery: the content of a public shell's main region."
+    },
+    {
+      "id": "error-page",
+      "relation": "404, 403, 500 and maintenance: the content of the main region, in the product's own shell when the person is signed in."
+    }
+  ],
+  "propAliases": {
+    "nav": "navigation",
+    "sidebar": "navigation",
+    "sideNav": "navigation",
+    "menu": "navigation",
+    "header": "topBar",
+    "topbar": "topBar",
+    "appBar": "topBar",
+    "tabBar": "bottomNavigation",
+    "bottomNav": "bottomNavigation",
+    "type": "variant",
+    "kind": "variant",
+    "role": "variant",
+    "sidebarCollapsed": "collapsed",
+    "mini": "collapsed",
+    "rail": "collapsed",
+    "frame": "contained"
+  },
+  "valueAliases": {
+    "variant": {
+      "officer": "staff",
+      "admin": "staff",
+      "backoffice": "staff",
+      "back-office": "staff",
+      "internal": "staff",
+      "business": "employer",
+      "facility": "employer",
+      "partner": "employer",
+      "citizen": "member",
+      "customer": "member",
+      "pensioner": "member",
+      "user": "member",
+      "guest": "public",
+      "anonymous": "public",
+      "unauthenticated": "public"
+    },
+    "layout": {
+      "desktop": "wide",
+      "mobile": "compact",
+      "phone": "compact",
+      "responsive": "auto"
+    }
+  }
+}

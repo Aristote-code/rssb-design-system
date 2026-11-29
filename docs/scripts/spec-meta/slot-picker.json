@@ -1,0 +1,111 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/slot-picker.spec.json. Only judgement lives here; props, values, defaults, tokens and sizes are read from registry/ui/slot-picker.tsx and tokens/tokens.json. The Calendar and the time chips are the DatePicker's (specs/date-picker.spec.json), reused unchanged.",
+  "name": "SlotPicker",
+  "title": "Slot picker",
+  "status": "approved",
+  "summary": "Book an appointment: the DatePicker's Calendar (full, closed and past days cannot be chosen) beside the chosen day's times as radio chips (TimeSlotGroup), booked times struck through. For medical board assessments, life-certificate visits and inspector meetings.",
+  "group": "forms",
+  "page": "/components/slot-picker",
+  "keywords": [
+    "slot picker",
+    "appointment",
+    "booking",
+    "time slots",
+    "schedule",
+    "calendar and times",
+    "book a visit",
+    "availability",
+    "time picker",
+    "reservation",
+    "medical board",
+    "life certificate"
+  ],
+  "element": "fieldset",
+  "importPath": "@/components/ui/slot-picker",
+  "dependencies": [
+    "RSSB DatePicker file (docs/registry/ui/date-picker.tsx: Calendar and TimeSlotGroup) and Field (field.tsx), beside slot-picker.tsx, with their Button, Popover and Icon files",
+    "@/lib/cn (docs/lib/cn.ts)",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)",
+    "Exports: SlotPicker, defaultSlotPickerText"
+  ],
+  "variants": {},
+  "sizes": {},
+  "states": {
+    "default": {
+      "trigger": "No day chosen.",
+      "behaviour": "The Calendar, and beside it \"Choose a date to see the times\" in caption-regular text-secondary."
+    },
+    "day-chosen": {
+      "trigger": "A day is chosen.",
+      "behaviour": "The day's times as radio chips, 3 a row: the legend names the day (\"Time on Thursday 26 November\"), the hint how many are free (\"4 of 7 times free\"). A new day clears the time."
+    },
+    "full": {
+      "trigger": "A day whose times are all booked, or that has none.",
+      "behaviour": "Unavailable in the Calendar (struck through, read as unavailable), like a closed or past day."
+    },
+    "booked": {
+      "trigger": "A time with unavailable: true.",
+      "behaviour": "Stays in the list, struck through and disabled; arrow keys skip it."
+    },
+    "time-chosen": {
+      "trigger": "A time is chosen.",
+      "behaviour": "The chip is bg-primary with text-on-primary."
+    },
+    "error": {
+      "trigger": "error set.",
+      "behaviour": "The group's message under the Calendar and the times, in text-error."
+    }
+  },
+  "slots": {
+    "text": "The Calendar's name, the times' legend and hint, and the prompt, from the translation files.",
+    "calendarText": "The Calendar's month and day names and button names (DatePickerText)."
+  },
+  "inheritedProps": {
+    "className": {
+      "description": "Layout only (margin, width)."
+    },
+    "id": {
+      "description": "The fieldset's id."
+    },
+    "ref": {
+      "type": "Ref<HTMLFieldSetElement>",
+      "description": "Forwarded to the <fieldset>."
+    }
+  },
+  "accessibility": [
+    "A fieldset named by the question; the Calendar is a labelled grid (\"Appointment date\") with the APG date picker keys, one focusable day at a time.",
+    "Full, closed and past days are read as unavailable and cannot be chosen.",
+    "The times are a native radio group in their own fieldset, named by the chosen day: Tab enters at the chosen time, arrows move and choose, booked times are disabled and skipped.",
+    "The free count in the hint tells screen reader users how many times there are before they move through them.",
+    "The error is under the parts and linked to the fieldset (aria-describedby)."
+  ],
+  "related": [
+    {
+      "id": "date-picker",
+      "relation": "Owns the Calendar and TimeSlotGroup this joins; a date someone recalls is a DatePicker."
+    },
+    {
+      "id": "time-input",
+      "relation": "A time someone recalls (an accident) is a TimeInput."
+    },
+    {
+      "id": "modal",
+      "relation": "Booking from a record's page happens in a Modal lg."
+    },
+    {
+      "id": "confirmation",
+      "relation": "After booking, say when and where on a Confirmation."
+    }
+  ],
+  "propAliases": {
+    "slots": "getSlots",
+    "availability": "getSlots",
+    "times": "getSlots",
+    "disabledDates": "isDateUnavailable",
+    "minDate": "min",
+    "maxDate": "max",
+    "selected": "value",
+    "onSelect": "onChange"
+  },
+  "valueAliases": {}
+}

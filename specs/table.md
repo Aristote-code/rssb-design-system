@@ -62,8 +62,41 @@ export function ClaimsTable() {
 12. **States:** loading is `TableLoading`, shown after the Skeleton loading delay; nothing yet, no results and errors are `TableEmpty` with `EmptyState size="sm"`. The header, the search with its query and the filters stay.
 13. **Toolbar search** is a `SearchField` with `landmark={false}`, at least 440 wide from 640 up (`sm:min-w-dialog-sm-width`), so its placeholder shows.
 14. **Never restyle.** `className` on `Table` is layout only (margin, width); colours, padding and type come from the component.
+15. **Expandable rows** for a few details people check without leaving the list (a beneficiary's documents, a claim's lines): `TableExpandButton` in the first cell (the chevron at the start, under a header cell named "Details" for screen readers) with `expanded` and `controls`, and the `TableExpandedRow` with that id right after its row. Enter or Space on the chevron opens and closes it; several rows may be open. More than a few facts, or anything to act on, belongs on the record's page or in a Drawer.
 
 ## Good examples
+
+### An expandable row with its details
+
+```tsx
+"use client";
+import * as React from "react";
+import { Table, TableBody, TableCaption, TableCell, TableExpandButton, TableExpandedRow, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+
+export function Beneficiaries() {
+  const [open, setOpen] = React.useState(false);
+  return (
+    <Table>
+      <TableCaption visuallyHidden>Beneficiaries</TableCaption>
+      <TableHeader>
+        <TableRow>
+          <TableHead><span className="sr-only">Details</span></TableHead>
+          <TableHead>Beneficiary</TableHead>
+          <TableHead align="end">Share (%)</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        <TableRow>
+          <TableCell><TableExpandButton label="Uwimana Claudine" expanded={open} controls="ben-1-details" onClick={() => setOpen(!open)} /></TableCell>
+          <TableCell primary>Uwimana Claudine</TableCell>
+          <TableCell align="end">50</TableCell>
+        </TableRow>
+        <TableExpandedRow id="ben-1-details" expanded={open}>Marriage certificate and National ID received.</TableExpandedRow>
+      </TableBody>
+    </Table>
+  );
+}
+```
 
 ### Contributions with status
 

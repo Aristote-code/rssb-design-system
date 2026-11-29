@@ -140,7 +140,7 @@ export function DemoScreen({
     tap = (
       <span
         aria-hidden="true"
-        className="absolute flex size-32 items-center justify-center rounded-full border border-primary bg-surface shadow-control"
+        className="absolute flex size-32 items-center justify-center rounded-full border border-primary bg-surface shadow-float"
         style={{ left: `${x * 100}%`, top: `${y * 100}%`, opacity, transform: `translate(-50%, -50%) scale(${(1.5 / zoom) * press})` }}
       >
         <span className="block size-12 rounded-full bg-primary" />

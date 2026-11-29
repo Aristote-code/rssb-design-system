@@ -84,6 +84,10 @@
   ],
   "related": [
     {
+      "id": "app-shell",
+      "relation": "The frame around the page: the PageHeader is the first thing in its main region."
+    },
+    {
       "id": "breadcrumbs",
       "relation": "The way back from a page two or more levels down, in the breadcrumbs slot, above the title."
     },

@@ -27,19 +27,21 @@ export function CaseReview({ title = "Case sections", label = "Case details", he
   return (
     <div className="grid w-full gap-24 lg:grid-cols-[auto_1fr]">
       <SectionNav title={title} items={items} scrollRoot={scroller} offset={16} className="lg:w-sidenav-width" />
-      <ScrollArea ref={scroller} role="region" tabIndex={0} aria-label={label} fade={false} className="max-h-[calc(var(--rssb-space-64)_*_6)] rounded-lg border border-solid border-default bg-surface">
-        <div className="flex flex-col gap-24 p-24">
-          {items.map((s) => (
-            <section key={s.id} id={s.id} className="flex flex-col gap-8 pb-48">
-              <div className="flex items-center gap-8">
-                <Heading className="m-0 text-content-bold text-primary">{s.label}</Heading>
-                {s.count ? <Badge size="sm">{s.count}</Badge> : null}
-              </div>
-              <p className="m-0 text-content-regular text-secondary">{s.body}</p>
-            </section>
-          ))}
-        </div>
-      </ScrollArea>
+      <div className="rounded-lg border border-default bg-surface">
+        <ScrollArea ref={scroller} role="region" tabIndex={0} aria-label={label} fade={false} className="max-h-[calc(var(--rssb-space-64)_*_6)]">
+          <div className="flex flex-col gap-24 p-24">
+            {items.map((s) => (
+              <section key={s.id} id={s.id} className="flex flex-col gap-8 pb-48">
+                <div className="flex items-center gap-8">
+                  <Heading className="m-0 text-content-bold text-primary">{s.label}</Heading>
+                  {s.count ? <Badge size="sm">{s.count}</Badge> : null}
+                </div>
+                <p className="m-0 text-content-regular text-secondary">{s.body}</p>
+              </section>
+            ))}
+          </div>
+        </ScrollArea>
+      </div>
     </div>
   );
 }

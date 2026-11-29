@@ -11,7 +11,7 @@ import { UserChip } from "@/components/ui/user-chip";
 
 export function Header() {
   return (
-    <TopBar title="Declarations">
+    <TopBar>
       <TopBarLanguage defaultValue="en" />
       <TopBarNotifications count={3} />
       <UserChip name="Uwase Mutoni" role="Employer administrator">
@@ -24,8 +24,8 @@ export function Header() {
 
 ## Rules
 
-1. **One per page, at the top of the content,** beside the Side navigation. Put both inside `SideNavigationProvider`: the bar then starts with the Menu button below 1024. Never add your own hamburger.
-2. **Start: the page title or a search.** `title` is the page's `<h1>`; leave it out when the page draws its own heading. Search is `TopBarSearchTrigger` (opens the product's search; ⌘K / Ctrl K) or a `SearchField` with `hideLabel` that filters one list.
+1. **One per page, passed to the App shell (its top bar slot).** In staff and employer products the bar starts with the Menu button below 1024 (it opens the Side navigation drawer). In member apps (the App shell's member variant) it has no Menu button: the Bottom navigation is the menu below 1024. Never add your own hamburger.
+2. **Start: a search, or the title on a screen without a PageHeader.** The PageHeader's title is the page's `h1`, so inside the shell leave `title` out. Only a screen with no PageHeader (a phone sub-screen) uses `title`, and it is then the `h1`. Search is `TopBarSearchTrigger` (opens the product's search; ⌘K / Ctrl K) or a `SearchField` with `hideLabel` that filters one list.
 3. **End, in this order:** `TopBarLanguage`, `TopBarNotifications`, then the `UserChip`. Leave out the language menu in a one-language product and notifications in a product without them.
 4. **Search words say what can be found:** "Search by application number, name or ID", not a bare "Search…".
 5. **Page actions stay in the page.** Pay, Submit declaration and Export belong under the title in the page, not in the bar.
@@ -33,7 +33,7 @@ export function Header() {
 
 ## Good examples
 
-### Member claims page
+### Member app
 
 ```tsx
 "use client";
@@ -42,9 +42,9 @@ import { DropdownMenuItem } from "@/components/ui/dropdown-menu";
 import { TopBar, TopBarLanguage, TopBarNotifications } from "@/components/ui/top-bar";
 import { UserChip } from "@/components/ui/user-chip";
 
-export function ClaimsHeader() {
+export function MemberHeader() {
   return (
-    <TopBar title="Claims">
+    <TopBar>
       <TopBarLanguage defaultValue="rw" />
       <TopBarNotifications count={1} />
       <UserChip name="Habimana Eric" role="Member">
@@ -98,33 +98,58 @@ import { TopBar, TopBarLanguage } from "@/components/ui/top-bar";
 
 export function LanguageHeader({ language, setLanguage }: { language: string; setLanguage: (l: string) => void }) {
   return (
-    <TopBar title="Contributions">
+    <TopBar>
       <TopBarLanguage value={language} onValueChange={setLanguage} />
     </TopBar>
   );
 }
 ```
 
-### With the side navigation drawer
+### In the App shell, with the page title in the PageHeader
 
 ```tsx
 "use client";
 
-import { SideNavigation, SideNavigationItem, SideNavigationProvider, SideNavigationSection } from "@/components/ui/side-navigation";
-import { TopBar } from "@/components/ui/top-bar";
+import { AppShell } from "@/components/ui/app-shell";
+import { PageHeader } from "@/components/ui/page-header";
+import { SideNavigationItem, SideNavigationSection } from "@/components/ui/side-navigation";
+import { TopBar, TopBarNotifications, TopBarSearchTrigger } from "@/components/ui/top-bar";
 
 export function Shell() {
   return (
-    <SideNavigationProvider>
-      <TopBar title="Dependants" />
-      <SideNavigation>
+    <AppShell
+      variant="employer"
+      navigation={
         <SideNavigationSection>
           <SideNavigationItem href="/dependants" icon="people" current>
             Dependants
           </SideNavigationItem>
         </SideNavigationSection>
-      </SideNavigation>
-    </SideNavigationProvider>
+      }
+      topBar={
+        <TopBar search={<TopBarSearchTrigger label="Search employees by name or RSSB number" />}>
+          <TopBarNotifications count={1} />
+        </TopBar>
+      }
+    >
+      <PageHeader title="Dependants" />
+    </AppShell>
+  );
+}
+```
+
+### A phone sub-screen with no PageHeader
+
+```tsx
+"use client";
+
+import { TopBar, TopBarNotifications } from "@/components/ui/top-bar";
+
+export function ClaimDocumentsHeader() {
+  return (
+    <TopBar title="Claim documents">
+      <TopBarNotifications />
+    </TopBar>
   );
 }
 ```
@@ -138,7 +163,7 @@ import { TopBar, TopBarLanguage, TopBarNotifications } from "@/components/ui/top
 
 export function KinyarwandaHeader() {
   return (
-    <TopBar lang="rw" title="Imisanzu" menuLabel="Menu">
+    <TopBar lang="rw" menuLabel="Menu">
       <TopBarLanguage defaultValue="rw" label="Ururimi" />
       <TopBarNotifications count={2} label="Ubutumwa" countLabel="bushya" />
     </TopBar>
@@ -194,3 +219,23 @@ export function Cluttered() {
 ```
 
 Fix: let `SideNavigationProvider` give the bar its Menu button, and put Pay contributions in the page.
+
+### Two page titles (review only)
+
+```tsx bad
+"use client";
+
+import { PageHeader } from "@/components/ui/page-header";
+import { TopBar } from "@/components/ui/top-bar";
+
+export function TwoTitles() {
+  return (
+    <>
+      <TopBar title="Claims" />
+      <PageHeader title="Claims" />
+    </>
+  );
+}
+```
+
+Fix: the PageHeader's title is the page's `h1`; leave the TopBar's `title` out and put a search there instead.

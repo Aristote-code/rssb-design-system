@@ -34,6 +34,7 @@ import { Avatar } from "./avatar";
 import { Badge } from "./badge";
 import { Button } from "./button";
 import { EmptyState } from "./empty-state";
+import { IdNumberInput, cleanIdNumber, type IdNumberKind } from "./id-number-input";
 import { Input } from "./input";
 import { Skeleton, SkeletonGroup } from "./skeleton";
 
@@ -101,8 +102,10 @@ export type LookupProps = Omit<React.FormHTMLAttributes<HTMLFormElement>, "onSub
   onLookup: (query: string) => void;
   /** true while the lookup runs: the Button shows loading and the field stays editable. */
   loading?: boolean;
-  /** "numeric" for an ID made of digits only (a National ID); "text" (default) when letters are allowed (an RSSB number). */
+  /** "numeric" for an ID made of digits only (a National ID); "text" (default) when letters are allowed (an RSSB number). Ignored with idKind. */
   inputMode?: "text" | "numeric";
+  /** The number is a National ID, RSSB number or employer number: the field becomes an IdNumberInput (pastes cleaned, printed groups shown, never blocks typing) and onLookup gets the clean number. Check it with checkIdNumber before looking it up. */
+  idKind?: IdNumberKind;
   /** Placeholder: an example of the format, never the label: "1 1990 8 0012345 0 12". */
   placeholder?: string;
   /** The words, from the translation files. */
@@ -113,7 +116,7 @@ export type LookupProps = Omit<React.FormHTMLAttributes<HTMLFormElement>, "onSub
 
 /** The search row (field and Look up) and the result region under it. */
 export const Lookup = React.forwardRef<HTMLFormElement, LookupProps>(function Lookup(
-  { label, hint, error, name = "query", value, defaultValue, onValueChange, onLookup, loading = false, inputMode = "text", placeholder, text: textProp, className, children, ...props },
+  { label, hint, error, name = "query", value, defaultValue, onValueChange, onLookup, loading = false, inputMode = "text", idKind, placeholder, text: textProp, className, children, ...props },
   ref,
 ) {
   const text = { ...defaultLookupText, ...textProp };
@@ -130,27 +133,45 @@ export const Lookup = React.forwardRef<HTMLFormElement, LookupProps>(function Lo
         noValidate
         onSubmit={(e) => {
           e.preventDefault();
-          onLookup(current.trim());
+          onLookup(idKind ? cleanIdNumber(current) : current.trim());
         }}
         className="flex flex-col gap-12 sm:flex-row sm:items-start"
       >
-        <Input
-          required
-          className="min-w-0 flex-1"
-          label={label}
-          hint={hint}
-          error={error}
-          name={name}
-          value={current}
-          inputMode={inputMode}
-          autoComplete="off"
-          spellCheck={false}
-          placeholder={placeholder}
-          onChange={(e) => {
-            if (value === undefined) setInner(e.target.value);
-            onValueChange?.(e.target.value);
-          }}
-        />
+        {idKind ? (
+          <IdNumberInput
+            required
+            kind={idKind}
+            className="min-w-0 flex-1"
+            label={label}
+            hint={hint}
+            error={error}
+            name={name}
+            value={current}
+            placeholder={placeholder}
+            onValueChange={(_clean, shown) => {
+              if (value === undefined) setInner(shown);
+              onValueChange?.(shown);
+            }}
+          />
+        ) : (
+          <Input
+            required
+            className="min-w-0 flex-1"
+            label={label}
+            hint={hint}
+            error={error}
+            name={name}
+            value={current}
+            inputMode={inputMode}
+            autoComplete="off"
+            spellCheck={false}
+            placeholder={placeholder}
+            onChange={(e) => {
+              if (value === undefined) setInner(e.target.value);
+              onValueChange?.(e.target.value);
+            }}
+          />
+        )}
         {/* The Button lines up with the field box: under the label's 20 line and its 4 gap (space-24), whatever message shows below. */}
         <div className="flex shrink-0 sm:pt-24">
           <Button type="submit" leadingIcon="search-normal" loading={loading} className="w-full sm:w-auto">

@@ -26,7 +26,7 @@ export function Example() {
    - Never solid red as a first step, in a toolbar, table row, card or menu, or for anything that is not destructive (Sign out, Cancel editing and Close are not destructive: use `outline` or `ghost`).
 4. **Size by context, and match neighbours.** `md` (40, default) for forms, pages, dialogs; `lg` (48) for one main action on a mobile screen and for the stacked footer of a bottom sheet. `sm` (36) only in dense desktop tables and toolbars used with a pointer: on touch screens use `md` or larger. Every control in a row uses the same size. `link` has no control height: it is as tall as its line (`sm` 20 with `caption-bold` and 16 icons, beside caption text and in card footers; `md` 24 with `content-bold` and 20 icons, beside body copy; `lg` draws as `md`), with a 24 target, so it never sits in a row of 36/40/48 controls.
 5. **Loading, not disabled, while an action runs.** Set `loading` after the press: it keeps focus, ignores more presses (no double payment) and sets `aria-busy`. Announce the result in a `role="status"` region. Give a button that loads a `leadingIcon` if its width must not change.
-6. **Disable only when the action is truly unavailable,** and show why in visible text linked with `aria-describedby`. Never disable Submit until a form is valid: keep it enabled and show errors on submit.
+6. **Disable only when the action is truly unavailable,** and show why in visible text linked with `aria-describedby`. Never disable Submit until a form is valid: keep it enabled and show errors on submit. The one carve-out is a work-gated action (Approve until every document is reviewed, Upload until a file is chosen): disabled with the reason beside it ("2 of 3 documents reviewed"), as DESIGN.md (Forms) says.
 7. **`iconOnly` needs `aria-label`** naming the action ("Search members"). Icons in `leadingIcon` and `trailingIcon` are decorative; the label carries the meaning.
 8. **Icons are RSSB icon names.** `leadingIcon="add"`, `trailingIcon="arrow-right"`: the button draws them at its size (16 at `sm`, 20 at `md` and `lg`). For `iconOnly`, the child is `<Icon name="search-normal" />` from `@/components/ui/icon`, with no `size`. Never pass an element or an icon from another library ([icon.md](icon.md)).
 9. **Navigation is a link.** Use `asChild` with an `<a>` or `next/link` inside. `loading` does not work with `asChild`. With `disabled`, the link is made inert: `aria-disabled`, out of the tab order, clicks do nothing.
@@ -176,23 +176,26 @@ export function DependantRow({ id, name, relation, onEdit, onView }: { id: strin
 
 ### Empty state call to action
 
-One primary action, rendered as a link because it opens another page.
+One primary action, in the EmptyState, rendered as a link because it opens another page.
 
 ```tsx
 import Link from "next/link";
+import { NoClaimsIllustration } from "@/components/illustrations/no-claims";
 import { Button } from "@/components/ui/button";
+import { EmptyState } from "@/components/ui/empty-state";
 
 export function NoClaimsYet() {
   return (
-    <div className="grid justify-items-center gap-16 rounded-lg bg-subtle p-64 text-center">
-      <h2 className="text-feature-bold text-primary">
-        No claims yet
-      </h2>
-      <p className="text-secondary">When you claim a medical or pension benefit, it appears here.</p>
-      <Button asChild leadingIcon="add">
-        <Link href="/claims/new">Start a claim</Link>
-      </Button>
-    </div>
+    <EmptyState
+      media={<NoClaimsIllustration />}
+      title="No claims yet"
+      description="When you claim a medical or pension benefit, it appears here."
+      actions={
+        <Button asChild leadingIcon="add">
+          <Link href="/claims/new">Start a claim</Link>
+        </Button>
+      }
+    />
   );
 }
 ```

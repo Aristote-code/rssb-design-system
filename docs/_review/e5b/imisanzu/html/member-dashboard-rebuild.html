@@ -1,0 +1,1952 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>member-dashboard (rebuild)</title>
+<style>/* =============================================================================
+   RSSB Design System: design tokens. GENERATED FILE, DO NOT EDIT BY HAND.
+   Source: tokens/tokens.json (RSSB tokens) and docs/scripts/chrome-map.mjs
+   (the docs site's own variables). Regenerate with: npm run tokens
+
+   --rssb-*   RSSB tokens. Light values come from the RSSB Figma file (see
+              tokens/PROPOSALS.md for every value that does not). Dark values
+              are proposals, not yet in Figma.
+   the rest   Docs chrome: AlignUI-measured layout plus aliases into --rssb-*.
+
+   Themes: light on the root element; dark on [data-theme="dark"] (toggle) and
+   under prefers-color-scheme: dark unless the reader chose light.
+   ============================================================================= */
+
+:root {
+  color-scheme: light;
+
+  /* RSSB colour: primitives (same value in both themes) */
+  --rssb-primary-50: #ebe9f9;
+  --rssb-primary-75: #e6e7f7;
+  --rssb-primary-100: #d7d3f4;
+  --rssb-primary-200: #c3beee;
+  --rssb-primary-300: #afa8e9;
+  --rssb-primary-400: #877cdd;
+  --rssb-primary-500: #4c3bcd;
+  --rssb-primary-600: #3725c7;
+  --rssb-primary-700: #2c1e9f;
+  --rssb-primary-800: #1c1364;
+  --rssb-primary-900: #110b3c;
+  --rssb-neutral-50: #f9f9fb;
+  --rssb-neutral-100: #f2f4f7;
+  --rssb-neutral-200: #e4e7ec;
+  --rssb-neutral-300: #ced2da;
+  --rssb-neutral-400: #97a1af;
+  --rssb-neutral-500: #637083;
+  --rssb-neutral-600: #414e62;
+  --rssb-neutral-700: #2a3442;
+  --rssb-neutral-800: #1a222c;
+  --rssb-neutral-900: #10161d;
+  --rssb-error-50: #fcf1f1;
+  --rssb-error-100: #fccfcf;
+  --rssb-error-200: #fa9e9e;
+  --rssb-error-300: #f98686;
+  --rssb-error-400: #f76e6e;
+  --rssb-error-500: #f64c4c;
+  --rssb-error-600: #f20d0d;
+  --rssb-error-700: #c20a0a;
+  --rssb-error-750: #9d0909;
+  --rssb-error-800: #790707;
+  --rssb-error-900: #490404;
+  --rssb-warning-50: #fff6e6;
+  --rssb-warning-100: #ffeccd;
+  --rssb-warning-200: #ffe3b4;
+  --rssb-warning-300: #ffdd99;
+  --rssb-warning-400: #ffc768;
+  --rssb-warning-500: #ffb536;
+  --rssb-warning-600: #ffa204;
+  --rssb-warning-700: #cc8203;
+  --rssb-warning-800: #805102;
+  --rssb-warning-900: #4d3101;
+  --rssb-success-50: #e8fcf2;
+  --rssb-success-100: #d1f9e5;
+  --rssb-success-200: #baf5d8;
+  --rssb-success-300: #a3f2cb;
+  --rssb-success-400: #76ecb1;
+  --rssb-success-500: #48e597;
+  --rssb-success-600: #1adf7d;
+  --rssb-success-700: #15a65e;
+  --rssb-success-800: #0d703f;
+  --rssb-success-900: #084326;
+  --rssb-white: #ffffff;
+  --rssb-brand-navy: #213672;
+  --rssb-chart-amber: #bd7f00;
+  --rssb-chart-magenta: #d64c88;
+  --rssb-chart-green: #5f8a00;
+  --rssb-chart-violet: #b25fb7;
+  --rssb-chart-orange: #e0601e;
+  --rssb-chart-blue: #2a78d6;
+  --rssb-chart-teal: #0e9467;
+  --rssb-disabled-grey: #868686;
+  --rssb-disabled-indigo: #84839e;
+  --rssb-disabled-red: #ad7573;
+  --rssb-disabled-red-dark: #502827;
+
+  /* RSSB colour: semantic (light) */
+  --rssb-text-primary: var(--rssb-neutral-900);
+  --rssb-text-secondary: var(--rssb-neutral-600);
+  --rssb-text-muted: var(--rssb-neutral-500);
+  --rssb-text-disabled: var(--rssb-neutral-500);
+  --rssb-text-on-primary: var(--rssb-white);
+  --rssb-text-on-primary-disabled: var(--rssb-white);
+  --rssb-text-on-error: var(--rssb-white);
+  --rssb-text-on-error-disabled: var(--rssb-white);
+  --rssb-text-on-secondary: var(--rssb-primary-600);
+  --rssb-text-on-secondary-hover: var(--rssb-primary-700);
+  --rssb-text-link: var(--rssb-primary-600);
+  --rssb-text-link-hover: var(--rssb-primary-700);
+  --rssb-text-link-disabled: var(--rssb-primary-400);
+  --rssb-text-neutral-disabled: var(--rssb-neutral-500);
+  --rssb-text-error: var(--rssb-error-700);
+  --rssb-text-error-pressed: var(--rssb-error-800);
+  --rssb-text-error-disabled: var(--rssb-disabled-red);
+  --rssb-text-warning: var(--rssb-warning-800);
+  --rssb-text-success: var(--rssb-success-800);
+  --rssb-text-info: var(--rssb-primary-700);
+  --rssb-bg-page: var(--rssb-white);
+  --rssb-bg-surface: var(--rssb-white);
+  --rssb-bg-raised: var(--rssb-white);
+  --rssb-bg-subtle: var(--rssb-neutral-50);
+  --rssb-bg-muted: var(--rssb-neutral-100);
+  --rssb-bg-muted-hover: var(--rssb-neutral-200);
+  --rssb-bg-secondary: var(--rssb-neutral-100);
+  --rssb-bg-secondary-hover: var(--rssb-neutral-200);
+  --rssb-bg-secondary-disabled: var(--rssb-neutral-50);
+  --rssb-bg-primary: var(--rssb-primary-600);
+  --rssb-bg-primary-hover: var(--rssb-primary-700);
+  --rssb-bg-primary-pressed: var(--rssb-primary-700);
+  --rssb-bg-primary-disabled: var(--rssb-primary-400);
+  --rssb-bg-primary-subtle: var(--rssb-primary-50);
+  --rssb-bg-primary-subtle-pressed: var(--rssb-primary-100);
+  --rssb-bg-error: var(--rssb-error-700);
+  --rssb-bg-error-hover: var(--rssb-error-750);
+  --rssb-bg-error-pressed: var(--rssb-error-750);
+  --rssb-bg-error-disabled: var(--rssb-disabled-red);
+  --rssb-bg-error-subtle: var(--rssb-error-50);
+  --rssb-bg-error-subtle-pressed: var(--rssb-error-100);
+  --rssb-bg-warning-subtle: var(--rssb-warning-50);
+  --rssb-bg-warning: var(--rssb-warning-700);
+  --rssb-text-on-warning: var(--rssb-white);
+  --rssb-bg-success: var(--rssb-success-700);
+  --rssb-text-on-success: var(--rssb-white);
+  --rssb-bg-success-subtle: var(--rssb-success-50);
+  --rssb-bg-info-subtle: var(--rssb-primary-50);
+  --rssb-bg-scrim: #10161d80;
+  --rssb-bg-avatar: var(--rssb-primary-75);
+  --rssb-text-avatar: var(--rssb-primary-600);
+  --rssb-bg-qr: var(--rssb-white);
+  --rssb-text-qr: var(--rssb-neutral-900);
+  --rssb-bg-progress: var(--rssb-primary-600);
+  --rssb-bg-chart-1: var(--rssb-primary-500);
+  --rssb-bg-chart-2: var(--rssb-chart-amber);
+  --rssb-bg-chart-3: var(--rssb-chart-magenta);
+  --rssb-bg-chart-4: var(--rssb-chart-green);
+  --rssb-bg-chart-5: var(--rssb-chart-violet);
+  --rssb-bg-chart-6: var(--rssb-chart-orange);
+  --rssb-bg-chart-7: var(--rssb-chart-blue);
+  --rssb-bg-chart-8: var(--rssb-chart-teal);
+  --rssb-bg-chart-sequential-1: var(--rssb-primary-300);
+  --rssb-bg-chart-sequential-2: var(--rssb-primary-400);
+  --rssb-bg-chart-sequential-3: var(--rssb-primary-500);
+  --rssb-bg-chart-sequential-4: var(--rssb-primary-700);
+  --rssb-bg-chart-sequential-5: var(--rssb-primary-800);
+  --rssb-bg-chart-success: var(--rssb-success-700);
+  --rssb-bg-chart-warning: var(--rssb-warning-700);
+  --rssb-bg-chart-error: var(--rssb-error-600);
+  --rssb-bg-chart-neutral: var(--rssb-neutral-500);
+  --rssb-border-default: var(--rssb-neutral-200);
+  --rssb-border-strong: var(--rssb-neutral-500);
+  --rssb-border-focus: var(--rssb-primary-600);
+  --rssb-border-focus-error: var(--rssb-error-700);
+  --rssb-border-primary: var(--rssb-primary-600);
+  --rssb-border-selected: var(--rssb-primary-600);
+  --rssb-border-error: var(--rssb-error-600);
+  --rssb-border-warning: var(--rssb-warning-800);
+  --rssb-border-success: var(--rssb-success-800);
+  --rssb-border-info: var(--rssb-primary-600);
+  --rssb-border-error-disabled: var(--rssb-error-100);
+  --rssb-border-strong-disabled: var(--rssb-neutral-200);
+  --rssb-border-soft: var(--rssb-neutral-300);
+  --rssb-border-soft-disabled: var(--rssb-neutral-200);
+  --rssb-border-error-soft: var(--rssb-error-200);
+  --rssb-border-selection-on: #00000000;
+  --rssb-border-selection-on-disabled: #00000000;
+  --rssb-icon-default: var(--rssb-neutral-500);
+  --rssb-icon-strong: var(--rssb-neutral-700);
+  --rssb-icon-brand: var(--rssb-primary-600);
+  --rssb-icon-disabled: var(--rssb-disabled-grey);
+
+  /* RSSB type */
+  --rssb-font-sans: var(--font-dm-sans, "DM Sans"), system-ui, sans-serif;
+  --rssb-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  --rssb-font-monogram: "Cloister Black", var(--font-unifraktur, "UnifrakturMaguntia"), serif;
+  --rssb-type-display-1-size: 144px;
+  --rssb-type-display-1-line-height: 160px;
+  --rssb-type-display-1-weight: 700;
+  --rssb-type-display-2-size: 96px;
+  --rssb-type-display-2-line-height: 100px;
+  --rssb-type-display-2-weight: 700;
+  --rssb-type-heading-1-size: 60px;
+  --rssb-type-heading-1-line-height: 70px;
+  --rssb-type-heading-1-weight: 700;
+  --rssb-type-heading-2-size: 48px;
+  --rssb-type-heading-2-line-height: 60px;
+  --rssb-type-heading-2-weight: 700;
+  --rssb-type-heading-3-size: 40px;
+  --rssb-type-heading-3-line-height: 48px;
+  --rssb-type-heading-3-weight: 700;
+  --rssb-type-heading-4-size: 32px;
+  --rssb-type-heading-4-line-height: 38px;
+  --rssb-type-heading-4-weight: 700;
+  --rssb-type-hero-bold-size: 28px;
+  --rssb-type-hero-bold-line-height: 36px;
+  --rssb-type-hero-bold-weight: 700;
+  --rssb-type-hero-standard-size: 28px;
+  --rssb-type-hero-standard-line-height: 36px;
+  --rssb-type-hero-standard-weight: 400;
+  --rssb-type-feature-bold-size: 24px;
+  --rssb-type-feature-bold-line-height: 32px;
+  --rssb-type-feature-bold-weight: 700;
+  --rssb-type-feature-standard-size: 24px;
+  --rssb-type-feature-standard-line-height: 32px;
+  --rssb-type-feature-standard-weight: 400;
+  --rssb-type-highlight-medium-size: 18px;
+  --rssb-type-highlight-medium-line-height: 24px;
+  --rssb-type-highlight-medium-weight: 500;
+  --rssb-type-content-bold-size: 16px;
+  --rssb-type-content-bold-line-height: 24px;
+  --rssb-type-content-bold-weight: 700;
+  --rssb-type-content-accent-size: 16px;
+  --rssb-type-content-accent-line-height: 24px;
+  --rssb-type-content-accent-weight: 500;
+  --rssb-type-content-regular-size: 16px;
+  --rssb-type-content-regular-line-height: 24px;
+  --rssb-type-content-regular-weight: 400;
+  --rssb-type-caption-bold-size: 14px;
+  --rssb-type-caption-bold-line-height: 20px;
+  --rssb-type-caption-bold-weight: 700;
+  --rssb-type-caption-medium-size: 14px;
+  --rssb-type-caption-medium-line-height: 20px;
+  --rssb-type-caption-medium-weight: 500;
+  --rssb-type-caption-regular-size: 14px;
+  --rssb-type-caption-regular-line-height: 20px;
+  --rssb-type-caption-regular-weight: 400;
+  --rssb-type-label-xs-size: 10px;
+  --rssb-type-label-xs-line-height: 16px;
+  --rssb-type-label-xs-weight: 700;
+  --rssb-type-label-sm-size: 12px;
+  --rssb-type-label-sm-line-height: 16px;
+  --rssb-type-label-sm-weight: 500;
+  --rssb-type-button-sm-label-size: 14px;
+  --rssb-type-button-sm-label-line-height: 20px;
+  --rssb-type-button-sm-label-weight: 700;
+  --rssb-type-button-md-label-size: 14px;
+  --rssb-type-button-md-label-line-height: 20px;
+  --rssb-type-button-md-label-weight: 700;
+  --rssb-type-button-lg-label-size: 16px;
+  --rssb-type-button-lg-label-line-height: 24px;
+  --rssb-type-button-lg-label-weight: 700;
+
+  /* RSSB spacing (scale, then component tokens) */
+  --rssb-space-0: 0px;
+  --rssb-space-2: 2px;
+  --rssb-space-4: 4px;
+  --rssb-space-8: 8px;
+  --rssb-space-12: 12px;
+  --rssb-space-16: 16px;
+  --rssb-space-24: 24px;
+  --rssb-space-32: 32px;
+  --rssb-space-40: 40px;
+  --rssb-space-48: 48px;
+  --rssb-space-64: 64px;
+  --rssb-control-sm-height: 36px;
+  --rssb-control-md-height: var(--rssb-space-40);
+  --rssb-control-lg-height: var(--rssb-space-48);
+  --rssb-button-sm-height: var(--rssb-control-sm-height);
+  --rssb-button-md-height: var(--rssb-control-md-height);
+  --rssb-button-lg-height: var(--rssb-control-lg-height);
+  --rssb-button-sm-padding-x: var(--rssb-space-16);
+  --rssb-button-md-padding-x: var(--rssb-space-16);
+  --rssb-button-lg-padding-x: var(--rssb-space-16);
+  --rssb-button-sm-padding-y: var(--rssb-space-0);
+  --rssb-button-md-padding-y: var(--rssb-space-0);
+  --rssb-button-lg-padding-y: var(--rssb-space-0);
+  --rssb-button-sm-gap: var(--rssb-space-8);
+  --rssb-button-md-gap: var(--rssb-space-8);
+  --rssb-button-lg-gap: var(--rssb-space-8);
+  --rssb-button-sm-icon: var(--rssb-icon-16);
+  --rssb-button-md-icon: var(--rssb-icon-20);
+  --rssb-button-lg-icon: var(--rssb-icon-20);
+  --rssb-icon-16: 16px;
+  --rssb-icon-20: 20px;
+  --rssb-icon-24: 24px;
+  --rssb-selection-sm-size: var(--rssb-space-16);
+  --rssb-selection-md-size: 20px;
+  --rssb-switch-sm-width: var(--rssb-space-32);
+  --rssb-switch-sm-height: var(--rssb-space-16);
+  --rssb-switch-md-width: var(--rssb-space-40);
+  --rssb-switch-md-height: 20px;
+  --rssb-menu-min-width: 192px;
+  --rssb-menu-max-width: 320px;
+  --rssb-menu-max-height: 352px;
+  --rssb-search-field-min-width: 192px;
+  --rssb-top-bar-search-max-width: 320px;
+  --rssb-avatar-16: var(--rssb-space-16);
+  --rssb-avatar-24: var(--rssb-space-24);
+  --rssb-avatar-32: var(--rssb-space-32);
+  --rssb-avatar-40: var(--rssb-space-40);
+  --rssb-avatar-48: var(--rssb-space-48);
+  --rssb-avatar-64: var(--rssb-space-64);
+  --rssb-empty-state-media: var(--rssb-space-64);
+  --rssb-empty-state-media-sm: var(--rssb-space-48);
+  --rssb-measure-narrow: 400px;
+  --rssb-dialog-sm-width: 440px;
+  --rssb-dialog-md-width: 576px;
+  --rssb-dialog-lg-width: 640px;
+  --rssb-dialog-xl-width: 800px;
+  --rssb-drawer-sm-width: 400px;
+  --rssb-drawer-md-width: 480px;
+  --rssb-drawer-lg-width: 560px;
+  --rssb-dialog-max-height: 640px;
+  --rssb-table-row-comfortable-height: 56px;
+  --rssb-table-row-compact-height: 44px;
+  --rssb-sidenav-width: 272px;
+  --rssb-sidenav-collapsed-width: 80px;
+  --rssb-progress-sm-height: var(--rssb-space-4);
+  --rssb-progress-md-height: var(--rssb-space-8);
+  --rssb-progress-circle-sm-size: var(--rssb-space-48);
+  --rssb-progress-circle-md-size: 80px;
+  --rssb-progress-circle-lg-size: 160px;
+  --rssb-chart-sm-height: 160px;
+  --rssb-chart-md-height: 240px;
+  --rssb-chart-lg-height: 320px;
+  --rssb-logo-height: var(--rssb-space-40);
+
+  /* RSSB radius (scale, then component tokens) */
+  --rssb-radius-sm: 4px;
+  --rssb-radius-md: 8px;
+  --rssb-radius-lg: 12px;
+  --rssb-radius-xl: 16px;
+  --rssb-radius-full: 9999px;
+  --rssb-button-radius: var(--rssb-radius-md);
+
+  /* RSSB border widths, focus ring and selection mark */
+  --rssb-border-width: 1px;
+  --rssb-focus-ring-width: 2px;
+  --rssb-focus-ring-offset: 2px;
+  --rssb-selection-mark-width: 2px;
+
+  /* RSSB motion */
+  --rssb-duration-fast: 150ms;
+  --rssb-ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* RSSB breakpoints (min-width; CSS cannot read a variable in a media query: use the preset's sm: md: lg: or the px value) */
+  --rssb-breakpoint-sm: 640px;
+  --rssb-breakpoint-md: 768px;
+  --rssb-breakpoint-lg: 1024px;
+
+  /* RSSB stacking order (z-index) */
+  --rssb-z-sticky: 10;
+  --rssb-z-overlay: 40;
+  --rssb-z-popover: 50;
+  --rssb-z-toast: 60;
+
+  /* RSSB shadow (light) */
+  --rssb-shadow-control: 0px 1px 2px 0px #10161d0d;
+  --rssb-shadow-subtle: 4px 4px 30px -10px #10161d0d;
+  --rssb-shadow-float: 4px 4px 26px 0px #3725c71a;
+  --rssb-shadow-focus-ring: 0px 0px 0px 2px #ffffff, 0px 0px 0px 4px #3725c7;
+
+  /* DOCS CHROME (not RSSB tokens): Colours (aliases of RSSB semantic tokens; a few chrome-only roles alias primitives) */
+  --color-bg: var(--rssb-bg-page);
+  --color-bg-subtle: var(--rssb-bg-subtle);
+  --color-bg-muted: var(--rssb-bg-muted);
+  --color-surface: var(--rssb-bg-surface);
+  --color-surface-overlay: var(--rssb-bg-raised);
+  --color-text-strong: var(--rssb-text-primary);
+  --color-text: var(--rssb-text-secondary);
+  --color-text-muted: var(--rssb-text-muted);
+  --color-icon: var(--rssb-icon-default);
+  --color-icon-strong: var(--rssb-icon-strong);
+  --color-text-disabled: var(--rssb-text-disabled);
+  --color-border: var(--rssb-border-default);
+  --color-border-strong: var(--rssb-neutral-300);
+  --color-accent: var(--rssb-bg-primary);
+  --color-accent-hover: var(--rssb-bg-primary-hover);
+  --color-accent-pressed: var(--rssb-bg-primary-pressed);
+  --color-accent-text: var(--rssb-text-link);
+  --color-accent-text-hover: var(--rssb-text-link-hover);
+  --color-accent-subtle: var(--rssb-bg-primary-subtle);
+  --color-accent-border: var(--rssb-primary-200);
+  --color-on-accent: var(--rssb-text-on-primary);
+  --color-inverse-bg: var(--rssb-neutral-900);
+  --color-inverse-bg-hover: var(--rssb-neutral-700);
+  --color-inverse-bg-pressed: var(--rssb-neutral-600);
+  --color-inverse-text: var(--rssb-white);
+  --color-focus: var(--rssb-border-focus);
+  --color-overlay: #10161d52;
+  --color-code-keyword: var(--rssb-text-link);
+  --color-code-string: var(--rssb-neutral-800);
+  --color-code-component: var(--rssb-primary-700);
+  --color-code-comment: var(--rssb-text-muted);
+  --color-code-plain: var(--rssb-neutral-700);
+  --color-code-line-number: var(--rssb-text-muted);
+
+  /* DOCS CHROME (not RSSB tokens): Chrome shadows (AlignUI recipes, tinted with RSSB neutral-900 in light) */
+  --shadow-xs: 0 1px 2px 0 #10161d0f, 0 0 0 1px #10161d0a;
+  --shadow-raised: 0 1px 3px 0 #10161d14, 0 0 0 1px #10161d14;
+  --shadow-overlay: 0 16px 32px -12px #10161d29, 0 0 0 1px #10161d0f;
+  --shadow-swatch-band: inset 0 -1px 0 0 #10161d0f;
+
+  /* DOCS CHROME (not RSSB tokens): Spacing (RSSB steps alias the RSSB scale; the rest are AlignUI measurements) */
+  --space-0: var(--rssb-space-0);
+  --space-1: 1px;
+  --space-2: var(--rssb-space-2);
+  --space-3: 3px;
+  --space-4: var(--rssb-space-4);
+  --space-5: 5px;
+  --space-6: 6px;
+  --space-7: 7px;
+  --space-8: var(--rssb-space-8);
+  --space-10: 10px;
+  --space-12: var(--rssb-space-12);
+  --space-14: 14px;
+  --space-16: var(--rssb-space-16);
+  --space-18: 18px;
+  --space-20: 20px;
+  --space-22: 22px;
+  --space-24: var(--rssb-space-24);
+  --space-28: 28px;
+  --space-32: var(--rssb-space-32);
+  --space-34: 34px;
+  --space-36: 36px;
+  --space-40: var(--rssb-space-40);
+  --space-42: 42px;
+  --space-44: 44px;
+  --space-48: var(--rssb-space-48);
+  --space-52: 52px;
+  --space-56: 56px;
+  --space-64: var(--rssb-space-64);
+  --space-80: 80px;
+  --space-84: 84px;
+
+  /* DOCS CHROME (not RSSB tokens): Layout sizes (measured from the AlignUI reference) */
+  --size-shell-max: 1488px;
+  --size-sidebar: 280px;
+  --size-shell-gap: 56px;
+  --size-topbar: 84px;
+  --size-topbar-mobile: 64px;
+  --size-content-max: 768px;
+  --size-rail: 288px;
+  --size-search-trigger: 456px;
+  --size-search-dialog: 540px;
+  --size-search-offset: 160px;
+  --size-search-max-h: 580px;
+  --size-menu: 256px;
+  --size-popover: 320px;
+  --size-preview-min: 256px;
+  --size-code-max: 600px;
+  --size-swatch-min: 174px;
+  --size-swatch-band: 80px;
+  --size-table-min: 640px;
+  --border-width: 1px;
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+
+  /* DOCS CHROME (not RSSB tokens): Radius (8, 16 and full alias RSSB; the rest are AlignUI measurements) */
+  --radius-2xs: 5px;
+  --radius-xs: 6px;
+  --radius-sm: var(--rssb-radius-md);
+  --radius-md: 9px;
+  --radius-lg: 11px;
+  --radius-xl: var(--rssb-radius-xl);
+  --radius-2xl: 18px;
+  --radius-3xl: 20px;
+  --radius-full: var(--rssb-radius-full);
+
+  /* DOCS CHROME (not RSSB tokens): Type (RSSB font families; the chrome type scale is the AlignUI measurement) */
+  --font-sans: var(--rssb-font-sans);
+  --font-mono: var(--rssb-font-mono);
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 550;
+  --text-tag: 11px;
+  --leading-tag: 12px;
+  --text-xs: 12px;
+  --leading-xs: 16px;
+  --text-sm: 14px;
+  --leading-sm: 20px;
+  --text-md: 16px;
+  --leading-md: 24px;
+  --text-lg: 18px;
+  --leading-lg: 28px;
+  --text-xl: 20px;
+  --leading-xl: 28px;
+  --text-2xl: 24px;
+  --leading-2xl: 32px;
+  --text-3xl: 32px;
+  --leading-3xl: 40px;
+  --text-code: 14px;
+  --leading-code: 22px;
+  --text-code-sm: 12px;
+  --leading-code-sm: 20px;
+  --tracking-h1: -0.028em;
+  --tracking-heading: -0.02em;
+  --tracking-lead: -0.015em;
+  --tracking-body: -0.01em;
+  --tracking-label: -0.006em;
+  --tracking-caps: 0.04em;
+
+  /* DOCS CHROME (not RSSB tokens): Motion */
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+  --duration-slide: 300ms;
+  --duration-drawer: 450ms;
+  --duration-accordion: 600ms;
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-drawer: cubic-bezier(0.6, 0.6, 0, 1);
+  --ease-tab: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* DOCS CHROME (not RSSB tokens): Button (names read by the docs size spec, spacing figure and preview button; values are RSSB button tokens) */
+  --button-radius: var(--rssb-button-radius);
+  --button-sm-height: var(--rssb-button-sm-height);
+  --button-sm-padding-y: var(--rssb-button-sm-padding-y);
+  --button-sm-padding-x: var(--rssb-button-sm-padding-x);
+  --button-sm-gap: var(--rssb-button-sm-gap);
+  --button-sm-icon: var(--rssb-button-sm-icon);
+  --button-sm-font-size: var(--rssb-type-button-sm-label-size);
+  --button-sm-line-height: var(--rssb-type-button-sm-label-line-height);
+  --button-sm-font-weight: var(--rssb-type-button-sm-label-weight);
+  --button-md-height: var(--rssb-button-md-height);
+  --button-md-padding-y: var(--rssb-button-md-padding-y);
+  --button-md-padding-x: var(--rssb-button-md-padding-x);
+  --button-md-gap: var(--rssb-button-md-gap);
+  --button-md-icon: var(--rssb-button-md-icon);
+  --button-md-font-size: var(--rssb-type-button-md-label-size);
+  --button-md-line-height: var(--rssb-type-button-md-label-line-height);
+  --button-md-font-weight: var(--rssb-type-button-md-label-weight);
+  --button-lg-height: var(--rssb-button-lg-height);
+  --button-lg-padding-y: var(--rssb-button-lg-padding-y);
+  --button-lg-padding-x: var(--rssb-button-lg-padding-x);
+  --button-lg-gap: var(--rssb-button-lg-gap);
+  --button-lg-icon: var(--rssb-button-lg-icon);
+  --button-lg-font-size: var(--rssb-type-button-lg-label-size);
+  --button-lg-line-height: var(--rssb-type-button-lg-label-line-height);
+  --button-lg-font-weight: var(--rssb-type-button-lg-label-weight);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* RSSB colour: semantic (dark, proposed) */
+  --rssb-text-primary: var(--rssb-neutral-50);
+  --rssb-text-secondary: var(--rssb-neutral-300);
+  --rssb-text-muted: var(--rssb-neutral-400);
+  --rssb-text-disabled: var(--rssb-disabled-grey);
+  --rssb-text-on-primary-disabled: var(--rssb-disabled-grey);
+  --rssb-text-on-error-disabled: var(--rssb-disabled-grey);
+  --rssb-text-on-secondary: var(--rssb-primary-100);
+  --rssb-text-on-secondary-hover: var(--rssb-primary-100);
+  --rssb-text-link: var(--rssb-primary-300);
+  --rssb-text-link-hover: var(--rssb-primary-200);
+  --rssb-text-link-disabled: var(--rssb-disabled-indigo);
+  --rssb-text-neutral-disabled: var(--rssb-disabled-grey);
+  --rssb-text-error: var(--rssb-error-300);
+  --rssb-text-error-pressed: var(--rssb-error-300);
+  --rssb-text-warning: var(--rssb-warning-300);
+  --rssb-text-success: var(--rssb-success-300);
+  --rssb-text-info: var(--rssb-primary-200);
+  --rssb-bg-page: var(--rssb-neutral-900);
+  --rssb-bg-surface: var(--rssb-neutral-800);
+  --rssb-bg-raised: var(--rssb-neutral-700);
+  --rssb-bg-subtle: var(--rssb-neutral-800);
+  --rssb-bg-muted: var(--rssb-neutral-700);
+  --rssb-bg-muted-hover: var(--rssb-neutral-600);
+  --rssb-bg-secondary: var(--rssb-neutral-600);
+  --rssb-bg-secondary-hover: var(--rssb-neutral-700);
+  --rssb-bg-secondary-disabled: var(--rssb-neutral-700);
+  --rssb-bg-primary-hover: var(--rssb-primary-500);
+  --rssb-bg-primary-disabled: var(--rssb-primary-800);
+  --rssb-bg-primary-subtle: var(--rssb-primary-900);
+  --rssb-bg-primary-subtle-pressed: var(--rssb-primary-800);
+  --rssb-bg-error: var(--rssb-error-800);
+  --rssb-bg-error-hover: var(--rssb-error-900);
+  --rssb-bg-error-pressed: var(--rssb-error-900);
+  --rssb-bg-error-disabled: var(--rssb-disabled-red-dark);
+  --rssb-bg-error-subtle: var(--rssb-error-900);
+  --rssb-bg-error-subtle-pressed: var(--rssb-error-800);
+  --rssb-bg-warning-subtle: var(--rssb-warning-900);
+  --rssb-bg-success-subtle: var(--rssb-success-900);
+  --rssb-bg-info-subtle: var(--rssb-primary-900);
+  --rssb-bg-scrim: #000000b3;
+  --rssb-bg-avatar: var(--rssb-primary-800);
+  --rssb-text-avatar: var(--rssb-primary-200);
+  --rssb-bg-progress: var(--rssb-primary-300);
+  --rssb-bg-chart-1: var(--rssb-primary-400);
+  --rssb-bg-chart-sequential-1: var(--rssb-primary-500);
+  --rssb-bg-chart-sequential-3: var(--rssb-primary-300);
+  --rssb-bg-chart-sequential-4: var(--rssb-primary-200);
+  --rssb-bg-chart-sequential-5: var(--rssb-primary-50);
+  --rssb-bg-chart-success: var(--rssb-success-600);
+  --rssb-bg-chart-warning: var(--rssb-warning-600);
+  --rssb-bg-chart-error: var(--rssb-error-400);
+  --rssb-border-default: var(--rssb-neutral-600);
+  --rssb-border-strong: var(--rssb-neutral-400);
+  --rssb-border-focus: var(--rssb-primary-300);
+  --rssb-border-focus-error: var(--rssb-error-300);
+  --rssb-border-primary: var(--rssb-primary-300);
+  --rssb-border-selected: var(--rssb-primary-300);
+  --rssb-border-error: var(--rssb-error-400);
+  --rssb-border-warning: var(--rssb-warning-400);
+  --rssb-border-success: var(--rssb-success-400);
+  --rssb-border-info: var(--rssb-primary-300);
+  --rssb-border-error-disabled: var(--rssb-error-800);
+  --rssb-border-strong-disabled: var(--rssb-disabled-grey);
+  --rssb-border-soft: var(--rssb-neutral-600);
+  --rssb-border-soft-disabled: var(--rssb-neutral-700);
+  --rssb-border-error-soft: var(--rssb-error-700);
+  --rssb-border-selection-on: var(--rssb-primary-300);
+  --rssb-border-selection-on-disabled: var(--rssb-disabled-grey);
+  --rssb-icon-default: var(--rssb-neutral-400);
+  --rssb-icon-strong: var(--rssb-neutral-200);
+  --rssb-icon-brand: var(--rssb-primary-300);
+
+  /* RSSB shadow (dark, proposed) */
+  --rssb-shadow-control: 0px 1px 2px 0px #0000004d;
+  --rssb-shadow-subtle: 4px 4px 30px -10px #00000066;
+  --rssb-shadow-float: 4px 4px 26px 0px #00000080;
+  --rssb-shadow-focus-ring: 0px 0px 0px 2px #10161d, 0px 0px 0px 4px #afa8e9;
+
+  /* DOCS CHROME (not RSSB tokens): Colours (aliases of RSSB semantic tokens; a few chrome-only roles alias primitives) */
+  --color-border-strong: var(--rssb-neutral-600);
+  --color-accent-border: var(--rssb-primary-700);
+  --color-inverse-bg: var(--rssb-neutral-50);
+  --color-inverse-bg-hover: var(--rssb-neutral-200);
+  --color-inverse-bg-pressed: var(--rssb-neutral-300);
+  --color-inverse-text: var(--rssb-neutral-900);
+  --color-overlay: #0000008f;
+  --color-code-string: var(--rssb-neutral-100);
+  --color-code-component: var(--rssb-primary-200);
+  --color-code-plain: var(--rssb-neutral-300);
+
+  /* DOCS CHROME (not RSSB tokens): Chrome shadows (AlignUI recipes, tinted with RSSB neutral-900 in light) */
+  --shadow-xs: 0 1px 2px 0 #00000066, 0 0 0 1px #ffffff0f;
+  --shadow-raised: 0 1px 3px 0 #00000080, 0 0 0 1px #ffffff1a;
+  --shadow-overlay: 0 16px 32px -12px #00000099, 0 0 0 1px #ffffff14;
+  --shadow-swatch-band: inset 0 -1px 0 0 #ffffff14;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    /* RSSB colour: semantic (dark, proposed) */
+    --rssb-text-primary: var(--rssb-neutral-50);
+    --rssb-text-secondary: var(--rssb-neutral-300);
+    --rssb-text-muted: var(--rssb-neutral-400);
+    --rssb-text-disabled: var(--rssb-disabled-grey);
+    --rssb-text-on-primary-disabled: var(--rssb-disabled-grey);
+    --rssb-text-on-error-disabled: var(--rssb-disabled-grey);
+    --rssb-text-on-secondary: var(--rssb-primary-100);
+    --rssb-text-on-secondary-hover: var(--rssb-primary-100);
+    --rssb-text-link: var(--rssb-primary-300);
+    --rssb-text-link-hover: var(--rssb-primary-200);
+    --rssb-text-link-disabled: var(--rssb-disabled-indigo);
+    --rssb-text-neutral-disabled: var(--rssb-disabled-grey);
+    --rssb-text-error: var(--rssb-error-300);
+    --rssb-text-error-pressed: var(--rssb-error-300);
+    --rssb-text-warning: var(--rssb-warning-300);
+    --rssb-text-success: var(--rssb-success-300);
+    --rssb-text-info: var(--rssb-primary-200);
+    --rssb-bg-page: var(--rssb-neutral-900);
+    --rssb-bg-surface: var(--rssb-neutral-800);
+    --rssb-bg-raised: var(--rssb-neutral-700);
+    --rssb-bg-subtle: var(--rssb-neutral-800);
+    --rssb-bg-muted: var(--rssb-neutral-700);
+    --rssb-bg-muted-hover: var(--rssb-neutral-600);
+    --rssb-bg-secondary: var(--rssb-neutral-600);
+    --rssb-bg-secondary-hover: var(--rssb-neutral-700);
+    --rssb-bg-secondary-disabled: var(--rssb-neutral-700);
+    --rssb-bg-primary-hover: var(--rssb-primary-500);
+    --rssb-bg-primary-disabled: var(--rssb-primary-800);
+    --rssb-bg-primary-subtle: var(--rssb-primary-900);
+    --rssb-bg-primary-subtle-pressed: var(--rssb-primary-800);
+    --rssb-bg-error: var(--rssb-error-800);
+    --rssb-bg-error-hover: var(--rssb-error-900);
+    --rssb-bg-error-pressed: var(--rssb-error-900);
+    --rssb-bg-error-disabled: var(--rssb-disabled-red-dark);
+    --rssb-bg-error-subtle: var(--rssb-error-900);
+    --rssb-bg-error-subtle-pressed: var(--rssb-error-800);
+    --rssb-bg-warning-subtle: var(--rssb-warning-900);
+    --rssb-bg-success-subtle: var(--rssb-success-900);
+    --rssb-bg-info-subtle: var(--rssb-primary-900);
+    --rssb-bg-scrim: #000000b3;
+    --rssb-bg-avatar: var(--rssb-primary-800);
+    --rssb-text-avatar: var(--rssb-primary-200);
+    --rssb-bg-progress: var(--rssb-primary-300);
+    --rssb-bg-chart-1: var(--rssb-primary-400);
+    --rssb-bg-chart-sequential-1: var(--rssb-primary-500);
+    --rssb-bg-chart-sequential-3: var(--rssb-primary-300);
+    --rssb-bg-chart-sequential-4: var(--rssb-primary-200);
+    --rssb-bg-chart-sequential-5: var(--rssb-primary-50);
+    --rssb-bg-chart-success: var(--rssb-success-600);
+    --rssb-bg-chart-warning: var(--rssb-warning-600);
+    --rssb-bg-chart-error: var(--rssb-error-400);
+    --rssb-border-default: var(--rssb-neutral-600);
+    --rssb-border-strong: var(--rssb-neutral-400);
+    --rssb-border-focus: var(--rssb-primary-300);
+    --rssb-border-focus-error: var(--rssb-error-300);
+    --rssb-border-primary: var(--rssb-primary-300);
+    --rssb-border-selected: var(--rssb-primary-300);
+    --rssb-border-error: var(--rssb-error-400);
+    --rssb-border-warning: var(--rssb-warning-400);
+    --rssb-border-success: var(--rssb-success-400);
+    --rssb-border-info: var(--rssb-primary-300);
+    --rssb-border-error-disabled: var(--rssb-error-800);
+    --rssb-border-strong-disabled: var(--rssb-disabled-grey);
+    --rssb-border-soft: var(--rssb-neutral-600);
+    --rssb-border-soft-disabled: var(--rssb-neutral-700);
+    --rssb-border-error-soft: var(--rssb-error-700);
+    --rssb-border-selection-on: var(--rssb-primary-300);
+    --rssb-border-selection-on-disabled: var(--rssb-disabled-grey);
+    --rssb-icon-default: var(--rssb-neutral-400);
+    --rssb-icon-strong: var(--rssb-neutral-200);
+    --rssb-icon-brand: var(--rssb-primary-300);
+
+    /* RSSB shadow (dark, proposed) */
+    --rssb-shadow-control: 0px 1px 2px 0px #0000004d;
+    --rssb-shadow-subtle: 4px 4px 30px -10px #00000066;
+    --rssb-shadow-float: 4px 4px 26px 0px #00000080;
+    --rssb-shadow-focus-ring: 0px 0px 0px 2px #10161d, 0px 0px 0px 4px #afa8e9;
+
+    /* DOCS CHROME (not RSSB tokens): Colours (aliases of RSSB semantic tokens; a few chrome-only roles alias primitives) */
+    --color-border-strong: var(--rssb-neutral-600);
+    --color-accent-border: var(--rssb-primary-700);
+    --color-inverse-bg: var(--rssb-neutral-50);
+    --color-inverse-bg-hover: var(--rssb-neutral-200);
+    --color-inverse-bg-pressed: var(--rssb-neutral-300);
+    --color-inverse-text: var(--rssb-neutral-900);
+    --color-overlay: #0000008f;
+    --color-code-string: var(--rssb-neutral-100);
+    --color-code-component: var(--rssb-primary-200);
+    --color-code-plain: var(--rssb-neutral-300);
+
+    /* DOCS CHROME (not RSSB tokens): Chrome shadows (AlignUI recipes, tinted with RSSB neutral-900 in light) */
+    --shadow-xs: 0 1px 2px 0 #00000066, 0 0 0 1px #ffffff0f;
+    --shadow-raised: 0 1px 3px 0 #00000080, 0 0 0 1px #ffffff1a;
+    --shadow-overlay: 0 16px 32px -12px #00000099, 0 0 0 1px #ffffff14;
+    --shadow-swatch-band: inset 0 -1px 0 0 #ffffff14;
+  }
+}
+
+*, ::before, ::after {
+  --tw-border-spacing-x: 0;
+  --tw-border-spacing-y: 0;
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+  --tw-rotate: 0;
+  --tw-skew-x: 0;
+  --tw-skew-y: 0;
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  --tw-pan-x:  ;
+  --tw-pan-y:  ;
+  --tw-pinch-zoom:  ;
+  --tw-scroll-snap-strictness: proximity;
+  --tw-gradient-from-position:  ;
+  --tw-gradient-via-position:  ;
+  --tw-gradient-to-position:  ;
+  --tw-ordinal:  ;
+  --tw-slashed-zero:  ;
+  --tw-numeric-figure:  ;
+  --tw-numeric-spacing:  ;
+  --tw-numeric-fraction:  ;
+  --tw-ring-inset:  ;
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: var(--rssb-bg-page);
+  --tw-ring-color: var(--rssb-border-focus);
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+  --tw-blur:  ;
+  --tw-brightness:  ;
+  --tw-contrast:  ;
+  --tw-grayscale:  ;
+  --tw-hue-rotate:  ;
+  --tw-invert:  ;
+  --tw-saturate:  ;
+  --tw-sepia:  ;
+  --tw-drop-shadow:  ;
+  --tw-backdrop-blur:  ;
+  --tw-backdrop-brightness:  ;
+  --tw-backdrop-contrast:  ;
+  --tw-backdrop-grayscale:  ;
+  --tw-backdrop-hue-rotate:  ;
+  --tw-backdrop-invert:  ;
+  --tw-backdrop-opacity:  ;
+  --tw-backdrop-saturate:  ;
+  --tw-backdrop-sepia:  ;
+  --tw-contain-size:  ;
+  --tw-contain-layout:  ;
+  --tw-contain-paint:  ;
+  --tw-contain-style:  ;
+}
+
+::backdrop {
+  --tw-border-spacing-x: 0;
+  --tw-border-spacing-y: 0;
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+  --tw-rotate: 0;
+  --tw-skew-x: 0;
+  --tw-skew-y: 0;
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  --tw-pan-x:  ;
+  --tw-pan-y:  ;
+  --tw-pinch-zoom:  ;
+  --tw-scroll-snap-strictness: proximity;
+  --tw-gradient-from-position:  ;
+  --tw-gradient-via-position:  ;
+  --tw-gradient-to-position:  ;
+  --tw-ordinal:  ;
+  --tw-slashed-zero:  ;
+  --tw-numeric-figure:  ;
+  --tw-numeric-spacing:  ;
+  --tw-numeric-fraction:  ;
+  --tw-ring-inset:  ;
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: var(--rssb-bg-page);
+  --tw-ring-color: var(--rssb-border-focus);
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+  --tw-blur:  ;
+  --tw-brightness:  ;
+  --tw-contrast:  ;
+  --tw-grayscale:  ;
+  --tw-hue-rotate:  ;
+  --tw-invert:  ;
+  --tw-saturate:  ;
+  --tw-sepia:  ;
+  --tw-drop-shadow:  ;
+  --tw-backdrop-blur:  ;
+  --tw-backdrop-brightness:  ;
+  --tw-backdrop-contrast:  ;
+  --tw-backdrop-grayscale:  ;
+  --tw-backdrop-hue-rotate:  ;
+  --tw-backdrop-invert:  ;
+  --tw-backdrop-opacity:  ;
+  --tw-backdrop-saturate:  ;
+  --tw-backdrop-sepia:  ;
+  --tw-contain-size:  ;
+  --tw-contain-layout:  ;
+  --tw-contain-paint:  ;
+  --tw-contain-style:  ;
+}/*
+! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com
+*//*
+1. Prevent padding and border from affecting element width. (https://github.com/mozdevs/cssremedy/issues/4)
+2. Allow adding a border to an element by just adding a border-width. (https://github.com/tailwindcss/tailwindcss/pull/116)
+*/
+
+*,
+::before,
+::after {
+  box-sizing: border-box; /* 1 */
+  border-width: 0; /* 2 */
+  border-style: solid; /* 2 */
+  border-color: var(--rssb-border-default); /* 2 */
+}
+
+::before,
+::after {
+  --tw-content: '';
+}
+
+/*
+1. Use a consistent sensible line-height in all browsers.
+2. Prevent adjustments of font size after orientation changes in iOS.
+3. Use a more readable tab size.
+4. Use the user's configured `sans` font-family by default.
+5. Use the user's configured `sans` font-feature-settings by default.
+6. Use the user's configured `sans` font-variation-settings by default.
+7. Disable tap highlights on iOS
+*/
+
+html,
+:host {
+  line-height: 1.5; /* 1 */
+  -webkit-text-size-adjust: 100%; /* 2 */
+  -moz-tab-size: 4; /* 3 */
+  tab-size: 4; /* 3 */
+  font-family: var(--rssb-font-sans); /* 4 */
+  font-feature-settings: normal; /* 5 */
+  font-variation-settings: normal; /* 6 */
+  -webkit-tap-highlight-color: transparent; /* 7 */
+}
+
+/*
+1. Remove the margin in all browsers.
+2. Inherit line-height from `html` so users can set them as a class directly on the `html` element.
+*/
+
+body {
+  margin: 0; /* 1 */
+  line-height: inherit; /* 2 */
+}
+
+/*
+1. Add the correct height in Firefox.
+2. Correct the inheritance of border color in Firefox. (https://bugzilla.mozilla.org/show_bug.cgi?id=190655)
+3. Ensure horizontal rules are visible by default.
+*/
+
+hr {
+  height: 0; /* 1 */
+  color: inherit; /* 2 */
+  border-top-width: 1px; /* 3 */
+}
+
+/*
+Add the correct text decoration in Chrome, Edge, and Safari.
+*/
+
+abbr:where([title]) {
+  text-decoration: underline dotted;
+}
+
+/*
+Remove the default font size and weight for headings.
+*/
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+/*
+Reset links to optimize for opt-in styling instead of opt-out.
+*/
+
+a {
+  color: inherit;
+  text-decoration: inherit;
+}
+
+/*
+Add the correct font weight in Edge and Safari.
+*/
+
+b,
+strong {
+  font-weight: bolder;
+}
+
+/*
+1. Use the user's configured `mono` font-family by default.
+2. Use the user's configured `mono` font-feature-settings by default.
+3. Use the user's configured `mono` font-variation-settings by default.
+4. Correct the odd `em` font sizing in all browsers.
+*/
+
+code,
+kbd,
+samp,
+pre {
+  font-family: var(--rssb-font-mono); /* 1 */
+  font-feature-settings: normal; /* 2 */
+  font-variation-settings: normal; /* 3 */
+  font-size: 1em; /* 4 */
+}
+
+/*
+Add the correct font size in all browsers.
+*/
+
+small {
+  font-size: 80%;
+}
+
+/*
+Prevent `sub` and `sup` elements from affecting the line height in all browsers.
+*/
+
+sub,
+sup {
+  font-size: 75%;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+
+sub {
+  bottom: -0.25em;
+}
+
+sup {
+  top: -0.5em;
+}
+
+/*
+1. Remove text indentation from table contents in Chrome and Safari. (https://bugs.chromium.org/p/chromium/issues/detail?id=999088, https://bugs.webkit.org/show_bug.cgi?id=201297)
+2. Correct table border color inheritance in all Chrome and Safari. (https://bugs.chromium.org/p/chromium/issues/detail?id=935729, https://bugs.webkit.org/show_bug.cgi?id=195016)
+3. Remove gaps between table borders by default.
+*/
+
+table {
+  text-indent: 0; /* 1 */
+  border-color: inherit; /* 2 */
+  border-collapse: collapse; /* 3 */
+}
+
+/*
+1. Change the font styles in all browsers.
+2. Remove the margin in Firefox and Safari.
+3. Remove default padding in all browsers.
+*/
+
+button,
+input,
+optgroup,
+select,
+textarea {
+  font-family: inherit; /* 1 */
+  font-feature-settings: inherit; /* 1 */
+  font-variation-settings: inherit; /* 1 */
+  font-size: 100%; /* 1 */
+  font-weight: inherit; /* 1 */
+  line-height: inherit; /* 1 */
+  letter-spacing: inherit; /* 1 */
+  color: inherit; /* 1 */
+  margin: 0; /* 2 */
+  padding: 0; /* 3 */
+}
+
+/*
+Remove the inheritance of text transform in Edge and Firefox.
+*/
+
+button,
+select {
+  text-transform: none;
+}
+
+/*
+1. Correct the inability to style clickable types in iOS and Safari.
+2. Remove default button styles.
+*/
+
+button,
+input:where([type='button']),
+input:where([type='reset']),
+input:where([type='submit']) {
+  -webkit-appearance: button; /* 1 */
+  background-color: transparent; /* 2 */
+  background-image: none; /* 2 */
+}
+
+/*
+Use the modern Firefox focus style for all focusable elements.
+*/
+
+:-moz-focusring {
+  outline: auto;
+}
+
+/*
+Remove the additional `:invalid` styles in Firefox. (https://github.com/mozilla/gecko-dev/blob/2f9eacd9d3d995c937b4251a5557d95d494c9be1/layout/style/res/forms.css#L728-L737)
+*/
+
+:-moz-ui-invalid {
+  box-shadow: none;
+}
+
+/*
+Add the correct vertical alignment in Chrome and Firefox.
+*/
+
+progress {
+  vertical-align: baseline;
+}
+
+/*
+Correct the cursor style of increment and decrement buttons in Safari.
+*/
+
+::-webkit-inner-spin-button,
+::-webkit-outer-spin-button {
+  height: auto;
+}
+
+/*
+1. Correct the odd appearance in Chrome and Safari.
+2. Correct the outline style in Safari.
+*/
+
+[type='search'] {
+  -webkit-appearance: textfield; /* 1 */
+  outline-offset: -2px; /* 2 */
+}
+
+/*
+Remove the inner padding in Chrome and Safari on macOS.
+*/
+
+::-webkit-search-decoration {
+  -webkit-appearance: none;
+}
+
+/*
+1. Correct the inability to style clickable types in iOS and Safari.
+2. Change font properties to `inherit` in Safari.
+*/
+
+::-webkit-file-upload-button {
+  -webkit-appearance: button; /* 1 */
+  font: inherit; /* 2 */
+}
+
+/*
+Add the correct display in Chrome and Safari.
+*/
+
+summary {
+  display: list-item;
+}
+
+/*
+Removes the default spacing and border for appropriate elements.
+*/
+
+blockquote,
+dl,
+dd,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+hr,
+figure,
+p,
+pre {
+  margin: 0;
+}
+
+fieldset {
+  margin: 0;
+  padding: 0;
+}
+
+legend {
+  padding: 0;
+}
+
+ol,
+ul,
+menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/*
+Reset default styling for dialogs.
+*/
+dialog {
+  padding: 0;
+}
+
+/*
+Prevent resizing textareas horizontally by default.
+*/
+
+textarea {
+  resize: vertical;
+}
+
+/*
+1. Reset the default placeholder opacity in Firefox. (https://github.com/tailwindlabs/tailwindcss/issues/3300)
+2. Set the default placeholder color to the user's configured gray 400 color.
+*/
+
+input::placeholder,
+textarea::placeholder {
+  opacity: 1; /* 1 */
+  color: var(--rssb-text-muted); /* 2 */
+}
+
+/*
+Set the default cursor for buttons.
+*/
+
+button,
+[role="button"] {
+  cursor: pointer;
+}
+
+/*
+Make sure disabled buttons don't get the pointer cursor.
+*/
+:disabled {
+  cursor: default;
+}
+
+/*
+1. Make replaced elements `display: block` by default. (https://github.com/mozdevs/cssremedy/issues/14)
+2. Add `vertical-align: middle` to align replaced elements more sensibly by default. (https://github.com/jensimmons/cssremedy/issues/14#issuecomment-634934210)
+   This can trigger a poorly considered lint error in some tools but is included by design.
+*/
+
+img,
+svg,
+video,
+canvas,
+audio,
+iframe,
+embed,
+object {
+  display: block; /* 1 */
+  vertical-align: middle; /* 2 */
+}
+
+/*
+Constrain images and videos to the parent width and preserve their intrinsic aspect ratio. (https://github.com/mozdevs/cssremedy/issues/14)
+*/
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Make elements with the HTML hidden attribute stay hidden by default */
+[hidden]:where(:not([hidden="until-found"])) {
+  display: none;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+.fixed {
+  position: fixed;
+}
+.relative {
+  position: relative;
+}
+.sticky {
+  position: sticky;
+}
+.inset-x-0 {
+  left: var(--rssb-space-0);
+  right: var(--rssb-space-0);
+}
+.bottom-0 {
+  bottom: var(--rssb-space-0);
+}
+.top-0 {
+  top: var(--rssb-space-0);
+}
+.z-sticky {
+  z-index: var(--rssb-z-sticky);
+}
+.m-0 {
+  margin: var(--rssb-space-0);
+}
+.ml-auto {
+  margin-left: auto;
+}
+.mt-8 {
+  margin-top: var(--rssb-space-8);
+}
+.inline-block {
+  display: inline-block;
+}
+.flex {
+  display: flex;
+}
+.inline-flex {
+  display: inline-flex;
+}
+.grid {
+  display: grid;
+}
+.hidden {
+  display: none;
+}
+.size-8 {
+  width: var(--rssb-space-8);
+  height: var(--rssb-space-8);
+}
+.size-\[calc\(var\(--rssb-space-12\)\/2\)\] {
+  width: calc(var(--rssb-space-12) / 2);
+  height: calc(var(--rssb-space-12) / 2);
+}
+.size-avatar-32 {
+  width: var(--rssb-avatar-32);
+  height: var(--rssb-avatar-32);
+}
+.size-avatar-40 {
+  width: var(--rssb-avatar-40);
+  height: var(--rssb-avatar-40);
+}
+.size-icon-16 {
+  width: var(--rssb-icon-16);
+  height: var(--rssb-icon-16);
+}
+.size-icon-20 {
+  width: var(--rssb-icon-20);
+  height: var(--rssb-icon-20);
+}
+.size-icon-24 {
+  width: var(--rssb-icon-24);
+  height: var(--rssb-icon-24);
+}
+.h-button-md-height {
+  height: var(--rssb-button-md-height);
+}
+.h-control-lg-height {
+  height: var(--rssb-control-lg-height);
+}
+.min-h-0 {
+  min-height: var(--rssb-space-0);
+}
+.min-h-\[calc\(var\(--rssb-space-48\)_\+_var\(--rssb-space-8\)\)\] {
+  min-height: calc(var(--rssb-space-48) + var(--rssb-space-8));
+}
+.min-h-dvh {
+  min-height: 100dvh;
+}
+.w-full {
+  width: 100%;
+}
+.w-sidenav-width {
+  width: var(--rssb-sidenav-width);
+}
+.min-w-0 {
+  min-width: var(--rssb-space-0);
+}
+.max-w-full {
+  max-width: 100%;
+}
+.flex-1 {
+  flex: 1 1 0%;
+}
+.flex-auto {
+  flex: 1 1 auto;
+}
+.shrink-0 {
+  flex-shrink: 0;
+}
+.cursor-pointer {
+  cursor: pointer;
+}
+.select-none {
+  user-select: none;
+}
+.list-none {
+  list-style-type: none;
+}
+.grid-cols-1 {
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+}
+.flex-col {
+  flex-direction: column;
+}
+.flex-wrap {
+  flex-wrap: wrap;
+}
+.items-start {
+  align-items: flex-start;
+}
+.items-center {
+  align-items: center;
+}
+.items-stretch {
+  align-items: stretch;
+}
+.justify-start {
+  justify-content: flex-start;
+}
+.justify-center {
+  justify-content: center;
+}
+.justify-between {
+  justify-content: space-between;
+}
+.gap-12 {
+  gap: var(--rssb-space-12);
+}
+.gap-16 {
+  gap: var(--rssb-space-16);
+}
+.gap-2 {
+  gap: var(--rssb-space-2);
+}
+.gap-24 {
+  gap: var(--rssb-space-24);
+}
+.gap-4 {
+  gap: var(--rssb-space-4);
+}
+.gap-8 {
+  gap: var(--rssb-space-8);
+}
+.gap-button-md-gap {
+  gap: var(--rssb-button-md-gap);
+}
+.gap-x-12 {
+  column-gap: var(--rssb-space-12);
+}
+.gap-x-16 {
+  column-gap: var(--rssb-space-16);
+}
+.gap-x-8 {
+  column-gap: var(--rssb-space-8);
+}
+.gap-y-4 {
+  row-gap: var(--rssb-space-4);
+}
+.gap-y-8 {
+  row-gap: var(--rssb-space-8);
+}
+.self-stretch {
+  align-self: stretch;
+}
+.overflow-hidden {
+  overflow: hidden;
+}
+.overflow-y-auto {
+  overflow-y: auto;
+}
+.truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.hyphens-auto {
+  hyphens: auto;
+}
+.whitespace-nowrap {
+  white-space: nowrap;
+}
+.break-words {
+  overflow-wrap: break-word;
+}
+.rounded-button-radius {
+  border-radius: var(--rssb-button-radius);
+}
+.rounded-full {
+  border-radius: var(--rssb-radius-full);
+}
+.rounded-lg {
+  border-radius: var(--rssb-radius-lg);
+}
+.rounded-md {
+  border-radius: var(--rssb-radius-md);
+}
+.rounded-sm {
+  border-radius: var(--rssb-radius-sm);
+}
+.border {
+  border-width: var(--rssb-border-width);
+}
+.border-0 {
+  border-width: 0;
+}
+.border-b {
+  border-bottom-width: var(--rssb-border-width);
+}
+.border-t {
+  border-top-width: var(--rssb-border-width);
+}
+.border-solid {
+  border-style: solid;
+}
+.border-default {
+  border-color: var(--rssb-border-default);
+}
+.border-soft {
+  border-color: var(--rssb-border-soft);
+}
+.border-transparent {
+  border-color: transparent;
+}
+.bg-avatar {
+  background-color: var(--rssb-bg-avatar);
+}
+.bg-current {
+  background-color: currentColor;
+}
+.bg-page {
+  background-color: var(--rssb-bg-page);
+}
+.bg-primary {
+  background-color: var(--rssb-bg-primary);
+}
+.bg-primary-subtle {
+  background-color: var(--rssb-bg-primary-subtle);
+}
+.bg-success-subtle {
+  background-color: var(--rssb-bg-success-subtle);
+}
+.bg-surface {
+  background-color: var(--rssb-bg-surface);
+}
+.bg-transparent {
+  background-color: transparent;
+}
+.bg-warning-subtle {
+  background-color: var(--rssb-bg-warning-subtle);
+}
+.p-0 {
+  padding: var(--rssb-space-0);
+}
+.p-12 {
+  padding: var(--rssb-space-12);
+}
+.p-\[calc\(var\(--rssb-space-16\)_-_var\(--rssb-border-width\)\)\] {
+  padding: calc(var(--rssb-space-16) - var(--rssb-border-width));
+}
+.px-12 {
+  padding-left: var(--rssb-space-12);
+  padding-right: var(--rssb-space-12);
+}
+.px-16 {
+  padding-left: var(--rssb-space-16);
+  padding-right: var(--rssb-space-16);
+}
+.px-4 {
+  padding-left: var(--rssb-space-4);
+  padding-right: var(--rssb-space-4);
+}
+.px-8 {
+  padding-left: var(--rssb-space-8);
+  padding-right: var(--rssb-space-8);
+}
+.px-\[calc\(var\(--rssb-button-md-padding-x\)_-_var\(--rssb-border-width\)\)\] {
+  padding-left: calc(var(--rssb-button-md-padding-x) - var(--rssb-border-width));
+  padding-right: calc(var(--rssb-button-md-padding-x) - var(--rssb-border-width));
+}
+.py-0 {
+  padding-top: var(--rssb-space-0);
+  padding-bottom: var(--rssb-space-0);
+}
+.py-2 {
+  padding-top: var(--rssb-space-2);
+  padding-bottom: var(--rssb-space-2);
+}
+.py-24 {
+  padding-top: var(--rssb-space-24);
+  padding-bottom: var(--rssb-space-24);
+}
+.py-4 {
+  padding-top: var(--rssb-space-4);
+  padding-bottom: var(--rssb-space-4);
+}
+.py-8 {
+  padding-top: var(--rssb-space-8);
+  padding-bottom: var(--rssb-space-8);
+}
+.py-button-md-padding-y {
+  padding-top: var(--rssb-button-md-padding-y);
+  padding-bottom: var(--rssb-button-md-padding-y);
+}
+.pb-16 {
+  padding-bottom: var(--rssb-space-16);
+}
+.pb-\[calc\(var\(--rssb-space-64\)_\+_var\(--rssb-space-24\)_\+_env\(safe-area-inset-bottom\)\)\] {
+  padding-bottom: calc(var(--rssb-space-64) + var(--rssb-space-24) + env(safe-area-inset-bottom));
+}
+.pb-\[env\(safe-area-inset-bottom\)\] {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.pl-\[calc\(var\(--rssb-space-8\)_-_var\(--rssb-border-width\)\)\] {
+  padding-left: calc(var(--rssb-space-8) - var(--rssb-border-width));
+}
+.pr-\[calc\(var\(--rssb-space-16\)_-_var\(--rssb-border-width\)\)\] {
+  padding-right: calc(var(--rssb-space-16) - var(--rssb-border-width));
+}
+.text-left {
+  text-align: left;
+}
+.text-center {
+  text-align: center;
+}
+.align-middle {
+  vertical-align: middle;
+}
+.font-monogram {
+  font-family: var(--rssb-font-monogram);
+}
+.font-sans {
+  font-family: var(--rssb-font-sans);
+}
+.text-\[length\:calc\(var\(--rssb-avatar-32\)\/2\)\] {
+  font-size: calc(var(--rssb-avatar-32) / 2);
+}
+.text-button-md-label {
+  font-size: var(--rssb-type-button-md-label-size);
+  line-height: var(--rssb-type-button-md-label-line-height);
+  font-weight: var(--rssb-type-button-md-label-weight);
+}
+.text-caption-bold {
+  font-size: var(--rssb-type-caption-bold-size);
+  line-height: var(--rssb-type-caption-bold-line-height);
+  font-weight: var(--rssb-type-caption-bold-weight);
+}
+.text-caption-medium {
+  font-size: var(--rssb-type-caption-medium-size);
+  line-height: var(--rssb-type-caption-medium-line-height);
+  font-weight: var(--rssb-type-caption-medium-weight);
+}
+.text-caption-regular {
+  font-size: var(--rssb-type-caption-regular-size);
+  line-height: var(--rssb-type-caption-regular-line-height);
+  font-weight: var(--rssb-type-caption-regular-weight);
+}
+.text-content-accent {
+  font-size: var(--rssb-type-content-accent-size);
+  line-height: var(--rssb-type-content-accent-line-height);
+  font-weight: var(--rssb-type-content-accent-weight);
+}
+.text-content-bold {
+  font-size: var(--rssb-type-content-bold-size);
+  line-height: var(--rssb-type-content-bold-line-height);
+  font-weight: var(--rssb-type-content-bold-weight);
+}
+.text-content-regular {
+  font-size: var(--rssb-type-content-regular-size);
+  line-height: var(--rssb-type-content-regular-line-height);
+  font-weight: var(--rssb-type-content-regular-weight);
+}
+.text-feature-bold {
+  font-size: var(--rssb-type-feature-bold-size);
+  line-height: var(--rssb-type-feature-bold-line-height);
+  font-weight: var(--rssb-type-feature-bold-weight);
+}
+.text-hero-bold {
+  font-size: var(--rssb-type-hero-bold-size);
+  line-height: var(--rssb-type-hero-bold-line-height);
+  font-weight: var(--rssb-type-hero-bold-weight);
+}
+.text-label-sm {
+  font-size: var(--rssb-type-label-sm-size);
+  line-height: var(--rssb-type-label-sm-line-height);
+  font-weight: var(--rssb-type-label-sm-weight);
+}
+.tabular-nums {
+  --tw-numeric-spacing: tabular-nums;
+  font-variant-numeric: var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction);
+}
+.text-avatar {
+  color: var(--rssb-text-avatar);
+}
+.text-icon-brand {
+  color: var(--rssb-icon-brand);
+}
+.text-icon-default {
+  color: var(--rssb-icon-default);
+}
+.text-link {
+  color: var(--rssb-text-link);
+}
+.text-on-primary {
+  color: var(--rssb-text-on-primary);
+}
+.text-primary {
+  color: var(--rssb-text-primary);
+}
+.text-secondary {
+  color: var(--rssb-text-secondary);
+}
+.text-success {
+  color: var(--rssb-text-success);
+}
+.text-warning {
+  color: var(--rssb-text-warning);
+}
+.no-underline {
+  text-decoration-line: none;
+}
+.shadow-control {
+  --tw-shadow: var(--rssb-shadow-control);
+  --tw-shadow-colored: var(--rssb-shadow-control);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+.outline-none {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+.outline {
+  outline-style: solid;
+}
+.transition-\[background-color\2c border-color\] {
+  transition-property: background-color,border-color;
+}
+.transition-\[background-color\2c color\2c border-color\2c box-shadow\] {
+  transition-property: background-color,color,border-color,box-shadow;
+}
+.transition-\[border-color\] {
+  transition-property: border-color;
+}
+.transition-\[width\] {
+  transition-property: width;
+}
+.transition-colors {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+}
+.duration-fast {
+  transition-duration: var(--rssb-duration-fast);
+}
+.ease-standard {
+  transition-timing-function: var(--rssb-ease-standard);
+}
+@supports (corner-shape: superellipse(1.5)) {
+
+  .rounded-sm {
+    corner-shape: superellipse(1.5);
+  }
+
+  .rounded-md {
+    corner-shape: superellipse(1.5);
+  }
+
+  .rounded-lg {
+    corner-shape: superellipse(1.5);
+  }
+
+  .rounded-button-radius {
+    corner-shape: superellipse(1.5);
+  }
+}
+.\[font-weight\:400\] {
+  font-weight: 400;
+}
+.after\:absolute::after {
+  content: var(--tw-content);
+  position: absolute;
+}
+.after\:inset-0::after {
+  content: var(--tw-content);
+  inset: var(--rssb-space-0);
+}
+.after\:rounded-lg::after {
+  content: var(--tw-content);
+  border-radius: var(--rssb-radius-lg);
+}
+@supports (corner-shape: superellipse(1.5)) {
+
+  .after\:rounded-lg::after {
+    content: var(--tw-content);
+    corner-shape: superellipse(1.5);
+  }
+}
+.focus-within\:not-sr-only:focus-within {
+  position: static;
+  width: auto;
+  height: auto;
+  padding: 0;
+  margin: 0;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
+}
+.focus-within\:absolute:focus-within {
+  position: absolute;
+}
+.focus-within\:start-16:focus-within {
+  inset-inline-start: var(--rssb-space-16);
+}
+.focus-within\:top-16:focus-within {
+  top: var(--rssb-space-16);
+}
+.focus-within\:z-popover:focus-within {
+  z-index: var(--rssb-z-popover);
+}
+.hover\:bg-muted:hover {
+  background-color: var(--rssb-bg-muted);
+}
+.hover\:bg-primary-hover:hover {
+  background-color: var(--rssb-bg-primary-hover);
+}
+.hover\:bg-subtle:hover {
+  background-color: var(--rssb-bg-subtle);
+}
+.hover\:text-on-primary:hover {
+  color: var(--rssb-text-on-primary);
+}
+.hover\:text-primary:hover {
+  color: var(--rssb-text-primary);
+}
+.focus-visible\:outline-none:focus-visible {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+.focus-visible\:focus-ring:focus-visible {
+  outline-style: solid;
+  outline-width: var(--rssb-focus-ring-width);
+  outline-offset: var(--rssb-focus-ring-offset);
+  outline-color: var(--rssb-border-focus);
+}
+.active\:bg-primary-pressed:active {
+  background-color: var(--rssb-bg-primary-pressed);
+}
+.active\:text-on-primary:active {
+  color: var(--rssb-text-on-primary);
+}
+.group\/item:hover .group-hover\/item\:text-icon-strong {
+  color: var(--rssb-icon-strong);
+}
+.data-\[disabled\]\:cursor-not-allowed[data-disabled] {
+  cursor: not-allowed;
+}
+.data-\[loading\]\:cursor-progress[data-loading] {
+  cursor: progress;
+}
+.data-\[disabled\]\:border-transparent[data-disabled] {
+  border-color: transparent;
+}
+.data-\[disabled\]\:bg-primary-disabled[data-disabled] {
+  background-color: var(--rssb-bg-primary-disabled);
+}
+.data-\[state\=open\]\:bg-muted[data-state="open"] {
+  background-color: var(--rssb-bg-muted);
+}
+.data-\[disabled\]\:text-on-primary-disabled[data-disabled] {
+  color: var(--rssb-text-on-primary-disabled);
+}
+.data-\[state\=open\]\:text-primary[data-state="open"] {
+  color: var(--rssb-text-primary);
+}
+@media (prefers-reduced-motion: reduce) {
+
+  .motion-reduce\:transition-none {
+    transition-property: none;
+  }
+}
+@media (min-width: 640px) {
+
+  .sm\:not-sr-only {
+    position: static;
+    width: auto;
+    height: auto;
+    padding: 0;
+    margin: 0;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+  }
+
+  .sm\:flex {
+    display: flex;
+  }
+
+  .sm\:min-w-0 {
+    min-width: var(--rssb-space-0);
+  }
+
+  .sm\:flex-1 {
+    flex: 1 1 0%;
+  }
+
+  .sm\:grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sm\:p-\[calc\(var\(--rssb-space-24\)_-_var\(--rssb-border-width\)\)\] {
+    padding: calc(var(--rssb-space-24) - var(--rssb-border-width));
+  }
+}
+@media (min-width: 768px) {
+
+  .md\:flex-row {
+    flex-direction: row;
+  }
+
+  .md\:items-start {
+    align-items: flex-start;
+  }
+}
+@media (min-width: 1024px) {
+
+  .lg\:sticky {
+    position: sticky;
+  }
+
+  .lg\:top-16 {
+    top: var(--rssb-space-16);
+  }
+
+  .lg\:my-16 {
+    margin-top: var(--rssb-space-16);
+    margin-bottom: var(--rssb-space-16);
+  }
+
+  .lg\:ms-16 {
+    margin-inline-start: var(--rssb-space-16);
+  }
+
+  .lg\:flex {
+    display: flex;
+  }
+
+  .lg\:hidden {
+    display: none;
+  }
+
+  .lg\:h-\[calc\(100dvh_-_var\(--rssb-space-32\)\)\] {
+    height: calc(100dvh - var(--rssb-space-32));
+  }
+
+  .lg\:grid-cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .lg\:gap-16 {
+    gap: var(--rssb-space-16);
+  }
+
+  .lg\:gap-32 {
+    gap: var(--rssb-space-32);
+  }
+
+  .lg\:gap-x-16 {
+    column-gap: var(--rssb-space-16);
+  }
+
+  .lg\:px-32 {
+    padding-left: var(--rssb-space-32);
+    padding-right: var(--rssb-space-32);
+  }
+
+  .lg\:py-32 {
+    padding-top: var(--rssb-space-32);
+    padding-bottom: var(--rssb-space-32);
+  }
+
+  .lg\:pb-32 {
+    padding-bottom: var(--rssb-space-32);
+  }
+}</style></head>
+<body class="bg-page text-primary font-sans text-content-regular"><div data-rssb="app-shell" data-variant="member" data-layout="auto" class="relative flex w-full flex-col font-sans min-h-dvh bg-page text-primary"><span data-part="skip-link" class="sr-only focus-within:not-sr-only focus-within:absolute focus-within:start-16 focus-within:top-16 focus-within:z-popover"><a href="#main" data-rssb="skip-link" class="relative inline-flex shrink-0 select-none whitespace-nowrap font-sans focus-visible:focus-ring data-[disabled]:cursor-not-allowed transition-[background-color,color,border-color,box-shadow] duration-fast ease-standard motion-reduce:transition-none data-[loading]:cursor-progress bg-primary text-on-primary border-transparent hover:bg-primary-hover hover:text-on-primary active:bg-primary-pressed active:text-on-primary data-[disabled]:bg-primary-disabled data-[disabled]:text-on-primary-disabled data-[disabled]:border-transparent items-center justify-center align-middle no-underline rounded-button-radius border border-solid h-button-md-height py-button-md-padding-y gap-button-md-gap text-button-md-label [&amp;_svg]:size-button-md-icon [&amp;_svg]:shrink-0 px-[calc(var(--rssb-button-md-padding-x)_-_var(--rssb-border-width))]">Skip to main content</a></span><div data-part="body" class="flex min-h-0 w-full flex-1 items-start lg:gap-16"><nav id="_R_6_-nav" aria-label="Main" data-rssb="side-navigation" data-mode="panel" class="flex min-h-0 flex-col overflow-hidden rounded-lg border font-sans transition-[width] duration-fast ease-standard motion-reduce:transition-none bg-surface text-primary border-default w-sidenav-width flex shrink-0 lg:my-16 lg:ms-16 lg:sticky lg:top-16 lg:h-[calc(100dvh_-_var(--rssb-space-32))] hidden lg:flex"><div data-part="body" class="flex min-h-0 flex-1 flex-col gap-16 overflow-y-auto py-8 px-16"><div data-part="side-navigation-header" class="flex min-w-0 gap-8 items-center"><div class="flex min-w-0 flex-1 items-center gap-12"><span data-part="title-block" class="flex min-w-0 flex-col break-words"><span data-part="title" class="text-content-bold text-primary">RSSB</span><span data-part="subtitle" class="text-caption-regular text-secondary">Member</span></span></div></div><div data-part="side-navigation-section" class="flex flex-col gap-4"><ul class="m-0 flex list-none flex-col gap-4 p-0"><li class="flex"><a href="/" data-rssb="side-navigation-item" data-current="" aria-current="page" class="group/item relative flex w-full items-center gap-8 rounded-md px-12 py-8 text-left font-sans text-content-accent no-underline transition-colors duration-fast ease-standard motion-reduce:transition-none outline-none focus-visible:focus-ring bg-primary-subtle text-link"><span data-part="icon" aria-hidden="true" class="relative flex shrink-0 text-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false" data-icon="home" aria-hidden="true" class="inline-block shrink-0 size-icon-20"><path d="M12 18V15"></path><path d="M10.07 2.81985L3.14002 8.36985C2.36002 8.98985 1.86002 10.2998 2.03002 11.2798L3.36002 19.2398C3.60002 20.6598 4.96002 21.8098 6.40002 21.8098H17.6C19.03 21.8098 20.4 20.6498 20.64 19.2398L21.97 11.2798C22.13 10.2998 21.63 8.98985 20.86 8.36985L13.93 2.82985C12.86 1.96985 11.13 1.96985 10.07 2.81985Z"></path></svg></span><span data-part="label" class="min-w-0 flex-1 break-words">Home</span></a></li><li class="flex"><a href="/services" data-rssb="side-navigation-item" class="group/item relative flex w-full items-center gap-8 rounded-md px-12 py-8 text-left font-sans text-content-accent no-underline transition-colors duration-fast ease-standard motion-reduce:transition-none outline-none focus-visible:focus-ring bg-transparent text-secondary hover:bg-subtle hover:text-primary"><span data-part="icon" aria-hidden="true" class="relative flex shrink-0 text-icon-default group-hover/item:text-icon-strong"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false" data-icon="category" aria-hidden="true" class="inline-block shrink-0 size-icon-20"><path d="M5 10H7C9 10 10 9 10 7V5C10 3 9 2 7 2H5C3 2 2 3 2 5V7C2 9 3 10 5 10Z"></path><path d="M17 10H19C21 10 22 9 22 7V5C22 3 21 2 19 2H17C15 2 14 3 14 5V7C14 9 15 10 17 10Z"></path><path d="M17 22H19C21 22 22 21 22 19V17C22 15 21 14 19 14H17C15 14 14 15 14 17V19C14 21 15 22 17 22Z"></path><path d="M5 22H7C9 22 10 21 10 19V17C10 15 9 14 7 14H5C3 14 2 15 2 17V19C2 21 3 22 5 22Z"></path></svg></span><span data-part="label" class="min-w-0 flex-1 break-words">Services</span></a></li><li class="flex"><a href="/settings" data-rssb="side-navigation-item" class="group/item relative flex w-full items-center gap-8 rounded-md px-12 py-8 text-left font-sans text-content-accent no-underline transition-colors duration-fast ease-standard motion-reduce:transition-none outline-none focus-visible:focus-ring bg-transparent text-secondary hover:bg-subtle hover:text-primary"><span data-part="icon" aria-hidden="true" class="relative flex shrink-0 text-icon-default group-hover/item:text-icon-strong"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false" data-icon="setting-2" aria-hidden="true" class="inline-block shrink-0 size-icon-20"><path d="M12 15C13.6569 15 15 13.6569 15 12C15 10.3431 13.6569 9 12 9C10.3431 9 9 10.3431 9 12C9 13.6569 10.3431 15 12 15Z"></path><path d="M2 12.8794V11.1194C2 10.0794 2.85 9.21945 3.9 9.21945C5.71 9.21945 6.45 7.93945 5.54 6.36945C5.02 5.46945 5.33 4.29945 6.24 3.77945L7.97 2.78945C8.76 2.31945 9.78 2.59945 10.25 3.38945L10.36 3.57945C11.26 5.14945 12.74 5.14945 13.65 3.57945L13.76 3.38945C14.23 2.59945 15.25 2.31945 16.04 2.78945L17.77 3.77945C18.68 4.29945 18.99 5.46945 18.47 6.36945C17.56 7.93945 18.3 9.21945 20.11 9.21945C21.15 9.21945 22.01 10.0694 22.01 11.1194V12.8794C22.01 13.9194 21.16 14.7794 20.11 14.7794C18.3 14.7794 17.56 16.0594 18.47 17.6294C18.99 18.5394 18.68 19.6994 17.77 20.2194L16.04 21.2094C15.25 21.6794 14.23 21.3994 13.76 20.6094L13.65 20.4194C12.75 18.8494 11.27 18.8494 10.36 20.4194L10.25 20.6094C9.78 21.3994 8.76 21.6794 7.97 21.2094L6.24 20.2194C5.33 19.6994 5.02 18.5294 5.54 17.6294C6.45 16.0594 5.71 14.7794 3.9 14.7794C2.85 14.7794 2 13.9194 2 12.8794Z"></path></svg></span><span data-part="label" class="min-w-0 flex-1 break-words">Settings</span></a></li></ul></div></div></nav><div data-part="column" class="flex min-w-0 flex-1 flex-col self-stretch"><div data-part="top-bar" class="sticky top-0 z-sticky"><header data-rssb="top-bar" class="flex w-full min-w-0 flex-wrap items-center gap-x-12 gap-y-8 border-b px-16 py-8 font-sans lg:gap-x-16 lg:px-32 bg-surface text-primary border-default"><div data-part="actions" class="ml-auto flex min-w-0 max-w-full items-center gap-8"><button type="button" data-rssb="user-chip" aria-labelledby="_R_1qq_-name" aria-describedby="_R_1qq_-role" id="radix-_R_aq_" aria-haspopup="menu" aria-expanded="false" data-state="closed" class="group/chip inline-flex max-w-full min-w-0 cursor-pointer items-center gap-8 rounded-full border text-left font-sans h-control-lg-height py-0 pl-[calc(var(--rssb-space-8)_-_var(--rssb-border-width))] pr-[calc(var(--rssb-space-16)_-_var(--rssb-border-width))] transition-colors duration-fast ease-standard motion-reduce:transition-none focus-visible:focus-ring outline-none bg-surface text-primary border-soft shadow-control hover:bg-muted hover:text-primary data-[state=open]:bg-muted data-[state=open]:text-primary"><span data-rssb="avatar" data-size="sm" data-kind="person" aria-hidden="true" class="relative inline-flex shrink-0 select-none items-center justify-center overflow-hidden font-sans align-middle size-avatar-32 text-[length:calc(var(--rssb-avatar-32)/2)] rounded-full bg-avatar text-avatar"><span aria-hidden="true" data-part="initials" class="font-monogram [font-weight:400]">J</span></span><span data-part="text" class="sr-only flex-col sm:not-sr-only sm:flex sm:min-w-0 sm:flex-1"><span id="_R_1qq_-name" data-part="name" class="truncate text-caption-bold text-primary">Jean Habimana</span><span id="_R_1qq_-role" data-part="role" class="truncate text-caption-regular text-secondary">Member</span></span><span aria-hidden="true" data-part="chevron" class="flex shrink-0 text-icon-default"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false" data-icon="chevron-down" aria-hidden="true" class="inline-block shrink-0 size-icon-16"><path d="M19.9201 8.9502L13.4001 15.4702C12.6301 16.2402 11.3701 16.2402 10.6001 15.4702L4.08008 8.9502"></path></svg></span></button></div></header></div><main id="main" tabindex="-1" data-part="main" class="flex min-w-0 flex-1 flex-col outline-none [&amp;_h1:focus]:outline-none px-16 py-24 gap-24 lg:px-32 lg:py-32 lg:gap-32 pb-[calc(var(--rssb-space-64)_+_var(--rssb-space-24)_+_env(safe-area-inset-bottom))] lg:pb-32"><div class="flex flex-col gap-24"><div data-rssb="page-header" class="flex min-w-0 flex-col gap-16 font-sans"><div data-part="row" class="flex min-w-0 flex-col gap-16 md:flex-row md:items-start border-0 border-b border-solid pb-16 border-default"><div data-part="heading" class="flex min-w-0 flex-auto items-center gap-16"><div class="flex min-w-0 flex-1 flex-col gap-4"><div class="flex min-w-0 flex-wrap items-center gap-x-12 gap-y-4"><h1 data-part="title" class="m-0 min-w-0 break-words text-feature-bold text-primary">Home</h1></div><p data-part="description" class="m-0 break-words text-content-regular text-secondary">Your savings, contributions and claims.</p></div></div></div></div><div data-rssb="card" data-variant="outline" data-padding="responsive" class="relative flex min-w-0 flex-col gap-8 rounded-lg border border-solid font-sans transition-[border-color] duration-fast ease-standard motion-reduce:transition-none [&amp;:has([data-card-link]):hover]:border-strong [&amp;:has([data-card-link]:focus-visible)]:focus-ring bg-surface text-primary border-default p-[calc(var(--rssb-space-16)_-_var(--rssb-border-width))] sm:p-[calc(var(--rssb-space-24)_-_var(--rssb-border-width))]"><div data-part="header" class="flex min-w-0 items-start gap-16"><div class="flex min-w-0 flex-1 flex-col gap-4"><h2 id="card-_R_5a_-title" data-part="title" class="m-0 break-words text-content-bold text-primary">Verify your phone number</h2><p id="card-description-_R_55la_" data-part="description" class="m-0 break-words text-caption-regular text-secondary">We send payment messages to it. It takes a minute.</p></div></div><div data-part="footer" class="mt-8 flex min-w-0 flex-wrap items-center gap-8"><a href="/settings/phone" class="relative inline-flex shrink-0 select-none whitespace-nowrap font-sans focus-visible:focus-ring data-[disabled]:cursor-not-allowed transition-[background-color,color,border-color,box-shadow] duration-fast ease-standard motion-reduce:transition-none data-[loading]:cursor-progress bg-primary text-on-primary border-transparent hover:bg-primary-hover hover:text-on-primary active:bg-primary-pressed active:text-on-primary data-[disabled]:bg-primary-disabled data-[disabled]:text-on-primary-disabled data-[disabled]:border-transparent items-center justify-center align-middle no-underline rounded-button-radius border border-solid h-button-md-height py-button-md-padding-y gap-button-md-gap text-button-md-label [&amp;_svg]:size-button-md-icon [&amp;_svg]:shrink-0 px-[calc(var(--rssb-button-md-padding-x)_-_var(--rssb-border-width))]" data-rssb="button">Verify phone number</a></div></div><ul aria-label="Your figures" data-rssb="grid" data-columns="3" data-gap="16" class="grid min-w-0 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-16 m-0 list-none p-0"><li class="grid"><div data-rssb="stat-card" data-variant="card" class="grid min-w-0"><div data-rssb="card" data-variant="outline" data-padding="md" class="relative flex min-w-0 flex-col gap-8 rounded-lg border border-solid font-sans transition-[border-color] duration-fast ease-standard motion-reduce:transition-none [&amp;:has([data-card-link]):hover]:border-strong [&amp;:has([data-card-link]:focus-visible)]:focus-ring bg-surface text-primary border-default p-[calc(var(--rssb-space-16)_-_var(--rssb-border-width))]"><div class="flex min-w-0 flex-col"><div class="flex min-w-0 flex-col gap-16"><div data-part="top" class="flex items-start justify-between gap-16"><span data-part="icon" aria-hidden="true" class="flex shrink-0 items-center justify-center rounded-full p-12 bg-primary-subtle text-icon-brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false" data-icon="wallet-money" data-variant="bulk" aria-hidden="true" class="inline-block shrink-0 size-icon-24"><path d="M10.7516 16.8604V18.8904C10.7516 20.6104 9.15158 22.0004 7.18158 22.0004C5.21158 22.0004 3.60156 20.6104 3.60156 18.8904V16.8604C3.60156 18.5804 5.20158 19.8004 7.18158 19.8004C9.15158 19.8004 10.7516 18.5704 10.7516 16.8604Z"></path><path d="M10.7501 14.1097C10.7501 14.6097 10.6101 15.0697 10.3701 15.4697C9.78006 16.4397 8.57004 17.0497 7.17004 17.0497C5.77004 17.0497 4.56003 16.4297 3.97003 15.4697C3.73003 15.0697 3.59009 14.6097 3.59009 14.1097C3.59009 13.2497 3.99007 12.4797 4.63007 11.9197C5.28007 11.3497 6.17003 11.0098 7.16003 11.0098C8.15003 11.0098 9.04006 11.3597 9.69006 11.9197C10.3501 12.4697 10.7501 13.2497 10.7501 14.1097Z"></path><path d="M10.7516 14.11V16.86C10.7516 18.58 9.15158 19.8 7.18158 19.8C5.21158 19.8 3.60156 18.57 3.60156 16.86V14.11C3.60156 12.39 5.20158 11 7.18158 11C8.17158 11 9.06161 11.35 9.71161 11.91C10.3516 12.47 10.7516 13.25 10.7516 14.11Z"></path><path d="M22 10.9702V13.0302C22 13.5802 21.56 14.0302 21 14.0502H19.0399C17.9599 14.0502 16.97 13.2602 16.88 12.1802C16.82 11.5502 17.0599 10.9602 17.4799 10.5502C17.8499 10.1702 18.36 9.9502 18.92 9.9502H21C21.56 9.9702 22 10.4202 22 10.9702Z"></path><path d="M2 10.5V8.5C2 5.78 3.64 3.88 6.19 3.56C6.45 3.52 6.72 3.5 7 3.5H16C16.26 3.5 16.51 3.50999 16.75 3.54999C19.33 3.84999 21 5.76 21 8.5V9.95001H18.92C18.36 9.95001 17.85 10.17 17.48 10.55C17.06 10.96 16.82 11.55 16.88 12.18C16.97 13.26 17.96 14.05 19.04 14.05H21V15.5C21 18.5 19 20.5 16 20.5H13.5"></path></svg></span></div><dl data-part="figure" class="m-0 flex min-w-0 flex-col gap-8"><dt data-part="label" class="m-0 break-words text-caption-medium text-secondary">Pension savings (RWF)</dt><dd data-part="value-row" class="m-0 flex min-w-0 flex-wrap items-center gap-x-16 gap-y-4"><span data-part="value" class="min-w-0 break-words tabular-nums text-hero-bold text-primary">1,284,000</span></dd></dl></div></div></div></div></li><li class="grid"><div data-rssb="stat-card" data-variant="card" class="grid min-w-0"><div data-rssb="card" data-variant="outline" data-padding="md" class="relative flex min-w-0 flex-col gap-8 rounded-lg border border-solid font-sans transition-[border-color] duration-fast ease-standard motion-reduce:transition-none [&amp;:has([data-card-link]):hover]:border-strong [&amp;:has([data-card-link]:focus-visible)]:focus-ring bg-surface text-primary border-default p-[calc(var(--rssb-space-16)_-_var(--rssb-border-width))]"><div class="flex min-w-0 flex-col"><div class="flex min-w-0 flex-col gap-16"><div data-part="top" class="flex items-start justify-between gap-16"><span data-part="icon" aria-hidden="true" class="flex shrink-0 items-center justify-center rounded-full p-12 bg-primary-subtle text-icon-brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false" data-icon="calendar" data-variant="bulk" aria-hidden="true" class="inline-block shrink-0 size-icon-24"><path d="M16.7502 3.56V2C16.7502 1.59 16.4102 1.25 16.0002 1.25C15.5902 1.25 15.2502 1.59 15.2502 2V3.5H8.75023V2C8.75023 1.59 8.41023 1.25 8.00023 1.25C7.59023 1.25 7.25023 1.59 7.25023 2V3.56C4.55023 3.81 3.24023 5.42 3.04023 7.81C3.02023 8.1 3.26023 8.34 3.54023 8.34H20.4602C20.7502 8.34 20.9902 8.09 20.9602 7.81C20.7602 5.42 19.4502 3.81 16.7502 3.56Z" fill="currentColor" stroke="none"></path><path d="M20 9.83984C20.55 9.83984 21 10.2898 21 10.8398V16.9998C21 19.9998 19.5 21.9998 16 21.9998H8C4.5 21.9998 3 19.9998 3 16.9998V10.8398C3 10.2898 3.45 9.83984 4 9.83984H20Z" fill="currentColor" opacity="0.4" stroke="none"></path><path d="M8.5 15.0008C8.24 15.0008 7.98 14.8908 7.79 14.7108C7.61 14.5208 7.5 14.2608 7.5 14.0008C7.5 13.7408 7.61 13.4809 7.79 13.2909C8.07 13.0109 8.51 12.9208 8.88 13.0808C9.01 13.1308 9.12 13.2009 9.21 13.2909C9.39 13.4809 9.5 13.7408 9.5 14.0008C9.5 14.2608 9.39 14.5208 9.21 14.7108C9.02 14.8908 8.76 15.0008 8.5 15.0008Z" fill="currentColor" stroke="none"></path><path d="M12 15.0008C11.74 15.0008 11.48 14.8908 11.29 14.7108C11.11 14.5208 11 14.2608 11 14.0008C11 13.7408 11.11 13.4809 11.29 13.2909C11.38 13.2009 11.49 13.1308 11.62 13.0808C11.99 12.9208 12.43 13.0109 12.71 13.2909C12.89 13.4809 13 13.7408 13 14.0008C13 14.2608 12.89 14.5208 12.71 14.7108C12.66 14.7508 12.61 14.7908 12.56 14.8308C12.5 14.8708 12.44 14.9009 12.38 14.9209C12.32 14.9509 12.26 14.9709 12.2 14.9809C12.13 14.9909 12.07 15.0008 12 15.0008Z" fill="currentColor" stroke="none"></path><path d="M15.5 15C15.24 15 14.98 14.89 14.79 14.71C14.61 14.52 14.5 14.26 14.5 14C14.5 13.74 14.61 13.48 14.79 13.29C14.89 13.2 14.99 13.13 15.12 13.08C15.3 13 15.5 12.98 15.7 13.02C15.76 13.03 15.82 13.05 15.88 13.08C15.94 13.1 16 13.13 16.06 13.17C16.11 13.21 16.16 13.25 16.21 13.29C16.39 13.48 16.5 13.74 16.5 14C16.5 14.26 16.39 14.52 16.21 14.71C16.16 14.75 16.11 14.79 16.06 14.83C16 14.87 15.94 14.9 15.88 14.92C15.82 14.95 15.76 14.97 15.7 14.98C15.63 14.99 15.56 15 15.5 15Z" fill="currentColor" stroke="none"></path><path d="M8.5 18.5C8.37 18.5 8.24 18.47 8.12 18.42C7.99 18.37 7.89 18.3 7.79 18.21C7.61 18.02 7.5 17.76 7.5 17.5C7.5 17.24 7.61 16.98 7.79 16.79C7.89 16.7 7.99 16.63 8.12 16.58C8.3 16.5 8.5 16.48 8.7 16.52C8.76 16.53 8.82 16.55 8.88 16.58C8.94 16.6 9 16.63 9.06 16.67C9.11 16.71 9.16 16.75 9.21 16.79C9.39 16.98 9.5 17.24 9.5 17.5C9.5 17.76 9.39 18.02 9.21 18.21C9.16 18.25 9.11 18.3 9.06 18.33C9 18.37 8.94 18.4 8.88 18.42C8.82 18.45 8.76 18.47 8.7 18.48C8.63 18.49 8.57 18.5 8.5 18.5Z" fill="currentColor" stroke="none"></path><path d="M12 18.4992C11.74 18.4992 11.48 18.3892 11.29 18.2092C11.11 18.0192 11 17.7592 11 17.4992C11 17.2392 11.11 16.9792 11.29 16.7892C11.66 16.4192 12.34 16.4192 12.71 16.7892C12.89 16.9792 13 17.2392 13 17.4992C13 17.7592 12.89 18.0192 12.71 18.2092C12.52 18.3892 12.26 18.4992 12 18.4992Z" fill="currentColor" stroke="none"></path><path d="M15.5 18.4992C15.24 18.4992 14.98 18.3892 14.79 18.2092C14.61 18.0192 14.5 17.7592 14.5 17.4992C14.5 17.2392 14.61 16.9792 14.79 16.7892C15.16 16.4192 15.84 16.4192 16.21 16.7892C16.39 16.9792 16.5 17.2392 16.5 17.4992C16.5 17.7592 16.39 18.0192 16.21 18.2092C16.02 18.3892 15.76 18.4992 15.5 18.4992Z" fill="currentColor" stroke="none"></path></svg></span></div><dl data-part="figure" class="m-0 flex min-w-0 flex-col gap-8"><dt data-part="label" class="m-0 break-words text-caption-medium text-secondary">Contributions</dt><dd data-part="value-row" class="m-0 flex min-w-0 flex-wrap items-center gap-x-16 gap-y-4"><span data-part="value" class="min-w-0 break-words tabular-nums text-hero-bold text-primary">36 months</span></dd></dl></div></div></div></div></li><li class="grid"><div data-rssb="stat-card" data-variant="card" class="grid min-w-0"><div data-rssb="card" data-variant="outline" data-padding="md" class="relative flex min-w-0 flex-col gap-8 rounded-lg border border-solid font-sans transition-[border-color] duration-fast ease-standard motion-reduce:transition-none [&amp;:has([data-card-link]):hover]:border-strong [&amp;:has([data-card-link]:focus-visible)]:focus-ring bg-surface text-primary border-default p-[calc(var(--rssb-space-16)_-_var(--rssb-border-width))]"><div class="flex min-w-0 flex-col"><div class="flex min-w-0 flex-col gap-16"><div data-part="top" class="flex items-start justify-between gap-16"><span data-part="icon" aria-hidden="true" class="flex shrink-0 items-center justify-center rounded-full p-12 bg-primary-subtle text-icon-brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false" data-icon="health" data-variant="bulk" aria-hidden="true" class="inline-block shrink-0 size-icon-24"><path d="M22 7.81V14H17.92C17.25 14 16.46 13.52 16.15 12.93L15.11 10.96C14.83 10.43 14.43 10.46 14.21 11.01L11.91 16.82C11.66 17.47 11.24 17.47 10.98 16.82L9.84 13.94C9.57 13.24 8.73 12.67 7.98 12.67L2 12.7V7.81C2 4.17 4.17 2 7.81 2H16.19C19.83 2 22 4.17 22 7.81Z" fill="currentColor" opacity="0.4" stroke="none"></path><path d="M22 16.1906V14.0006H17.92C17.25 14.0006 16.46 13.5206 16.15 12.9306L15.11 10.9606C14.83 10.4306 14.43 10.4606 14.21 11.0106L11.91 16.8206C11.66 17.4706 11.24 17.4706 10.98 16.8206L9.84 13.9406C9.57 13.2406 8.73 12.6706 7.98 12.6706L2 12.7006V16.1906C2 19.7706 4.1 21.9306 7.63 21.9906C7.74 22.0006 7.86 22.0006 7.97 22.0006H15.97C16.12 22.0006 16.27 22.0006 16.41 21.9906C19.92 21.9106 22 19.7606 22 16.1906Z" fill="currentColor" stroke="none"></path><path d="M2.00021 12.6992V16.0092C1.98021 15.6892 1.97021 15.3492 1.97021 14.9992V12.6992H2.00021Z" fill="currentColor" stroke="none"></path></svg></span></div><dl data-part="figure" class="m-0 flex min-w-0 flex-col gap-8"><dt data-part="label" class="m-0 break-words text-caption-medium text-secondary">Medical cover</dt><dd data-part="value-row" class="m-0 flex min-w-0 flex-wrap items-center gap-x-16 gap-y-4"><span data-part="value" class="min-w-0 break-words tabular-nums text-hero-bold text-primary">Active</span></dd></dl></div></div></div></div></li></ul><ul aria-label="Recent claims" data-part="group" class="m-0 flex min-w-0 list-none flex-col gap-12 p-0"><li class="min-w-0"><div data-rssb="list-row-card" class="relative flex min-w-0 items-center gap-12 rounded-lg border border-solid font-sans p-[calc(var(--rssb-space-16)_-_var(--rssb-border-width))] transition-[background-color,border-color] duration-fast ease-standard motion-reduce:transition-none [&amp;:has([data-row-link]):not([data-selected]):hover]:border-strong [&amp;:has([data-row-link]:focus-visible)]:focus-ring bg-surface border-default"><span aria-hidden="true" data-part="icon" class="flex size-avatar-40 shrink-0 items-center justify-center rounded-md border border-solid bg-surface border-default text-icon-brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false" data-icon="receipt-text" data-variant="bulk" aria-hidden="true" class="inline-block shrink-0 size-icon-20"><path d="M22 6V8.42C22 10 21 11 19.42 11H16V4.01C16 2.9 16.91 2 18.02 2C19.11 2.01 20.11 2.45 20.83 3.17C21.55 3.9 22 4.9 22 6Z" fill="currentColor" stroke="none"></path><path d="M2 7V21C2 21.83 2.94001 22.3 3.60001 21.8L5.31 20.52C5.71 20.22 6.27 20.26 6.63 20.62L8.28999 22.29C8.67999 22.68 9.32001 22.68 9.71001 22.29L11.39 20.61C11.74 20.26 12.3 20.22 12.69 20.52L14.4 21.8C15.06 22.29 16 21.82 16 21V4C16 2.9 16.9 2 18 2H7H6C3 2 2 3.79 2 6V7Z" fill="currentColor" opacity="0.4" stroke="none"></path><path d="M12 9.75H6C5.59 9.75 5.25 9.41 5.25 9C5.25 8.59 5.59 8.25 6 8.25H12C12.41 8.25 12.75 8.59 12.75 9C12.75 9.41 12.41 9.75 12 9.75Z" fill="currentColor" stroke="none"></path><path d="M11.25 13.75H6.75C6.34 13.75 6 13.41 6 13C6 12.59 6.34 12.25 6.75 12.25H11.25C11.66 12.25 12 12.59 12 13C12 13.41 11.66 13.75 11.25 13.75Z" fill="currentColor" stroke="none"></path></svg></span><div data-part="text" class="flex min-w-0 flex-1 flex-col gap-2"><div class="flex min-w-0 flex-wrap items-center gap-x-8 gap-y-4"><p data-part="title" class="m-0 min-w-0 break-words text-caption-bold text-primary"><a href="/claims/0142" data-row-link="" class="text-primary no-underline after:absolute after:inset-0 after:rounded-lg after:content-[&#x27;&#x27;] focus-visible:outline-none">Medical refund</a></p><span data-part="badge" class="flex shrink-0"><span data-rssb="badge" data-variant="warning" data-size="sm" data-dot="" class="inline-flex items-center gap-4 whitespace-nowrap rounded-sm font-sans text-caption-medium px-8 py-2 bg-warning-subtle text-warning"><span aria-hidden="true" data-part="dot" class="flex size-8 shrink-0 items-center justify-center text-warning"><span class="size-[calc(var(--rssb-space-12)/2)] rounded-full bg-current"></span></span>In review</span></span></div><p data-part="description" class="m-0 min-w-0 break-words text-caption-regular text-secondary">CLM-2026-0142 · Sent 12 Nov 2026</p></div></div></li><li class="min-w-0"><div data-rssb="list-row-card" class="relative flex min-w-0 items-center gap-12 rounded-lg border border-solid font-sans p-[calc(var(--rssb-space-16)_-_var(--rssb-border-width))] transition-[background-color,border-color] duration-fast ease-standard motion-reduce:transition-none [&amp;:has([data-row-link]):not([data-selected]):hover]:border-strong [&amp;:has([data-row-link]:focus-visible)]:focus-ring bg-surface border-default"><span aria-hidden="true" data-part="icon" class="flex size-avatar-40 shrink-0 items-center justify-center rounded-md border border-solid bg-surface border-default text-icon-brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false" data-icon="receipt-text" data-variant="bulk" aria-hidden="true" class="inline-block shrink-0 size-icon-20"><path d="M22 6V8.42C22 10 21 11 19.42 11H16V4.01C16 2.9 16.91 2 18.02 2C19.11 2.01 20.11 2.45 20.83 3.17C21.55 3.9 22 4.9 22 6Z" fill="currentColor" stroke="none"></path><path d="M2 7V21C2 21.83 2.94001 22.3 3.60001 21.8L5.31 20.52C5.71 20.22 6.27 20.26 6.63 20.62L8.28999 22.29C8.67999 22.68 9.32001 22.68 9.71001 22.29L11.39 20.61C11.74 20.26 12.3 20.22 12.69 20.52L14.4 21.8C15.06 22.29 16 21.82 16 21V4C16 2.9 16.9 2 18 2H7H6C3 2 2 3.79 2 6V7Z" fill="currentColor" opacity="0.4" stroke="none"></path><path d="M12 9.75H6C5.59 9.75 5.25 9.41 5.25 9C5.25 8.59 5.59 8.25 6 8.25H12C12.41 8.25 12.75 8.59 12.75 9C12.75 9.41 12.41 9.75 12 9.75Z" fill="currentColor" stroke="none"></path><path d="M11.25 13.75H6.75C6.34 13.75 6 13.41 6 13C6 12.59 6.34 12.25 6.75 12.25H11.25C11.66 12.25 12 12.59 12 13C12 13.41 11.66 13.75 11.25 13.75Z" fill="currentColor" stroke="none"></path></svg></span><div data-part="text" class="flex min-w-0 flex-1 flex-col gap-2"><div class="flex min-w-0 flex-wrap items-center gap-x-8 gap-y-4"><p data-part="title" class="m-0 min-w-0 break-words text-caption-bold text-primary"><a href="/claims/0117" data-row-link="" class="text-primary no-underline after:absolute after:inset-0 after:rounded-lg after:content-[&#x27;&#x27;] focus-visible:outline-none">Maternity leave</a></p><span data-part="badge" class="flex shrink-0"><span data-rssb="badge" data-variant="success" data-size="sm" data-dot="" class="inline-flex items-center gap-4 whitespace-nowrap rounded-sm font-sans text-caption-medium px-8 py-2 bg-success-subtle text-success"><span aria-hidden="true" data-part="dot" class="flex size-8 shrink-0 items-center justify-center text-success"><span class="size-[calc(var(--rssb-space-12)/2)] rounded-full bg-current"></span></span>Paid</span></span></div><p data-part="description" class="m-0 min-w-0 break-words text-caption-regular text-secondary">CLM-2026-0117 · Sent 3 Oct 2026</p></div></div></li></ul></div></main></div></div><nav aria-label="Main" data-rssb="bottom-navigation" data-position="fixed" class="w-full border-0 border-t border-solid font-sans pb-[env(safe-area-inset-bottom)] fixed inset-x-0 bottom-0 z-sticky bg-surface text-primary border-default shrink-0 lg:hidden"><ul class="m-0 flex list-none items-stretch gap-4 px-8 py-4"><li class="flex min-w-0 flex-1"><a href="/" aria-current="page" data-part="item" data-current="" class="flex min-h-[calc(var(--rssb-space-48)_+_var(--rssb-space-8))] w-full min-w-0 flex-col items-center justify-start gap-4 rounded-md px-4 py-8 text-center no-underline outline-none focus-visible:focus-ring transition-colors duration-fast ease-standard motion-reduce:transition-none text-link"><span data-part="icon" class="relative flex shrink-0 text-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false" data-icon="home-3" data-variant="bold" aria-hidden="true" class="inline-block shrink-0 size-icon-24"><path d="M20.86 8.36985L13.93 2.82985C12.86 1.96985 11.13 1.96985 10.07 2.81985L3.14002 8.36985C2.36002 8.98985 1.86002 10.2998 2.03002 11.2798L3.36002 19.2398C3.60002 20.6598 4.96002 21.8098 6.40002 21.8098H17.6C19.03 21.8098 20.4 20.6498 20.64 19.2398L21.97 11.2798C22.13 10.2998 21.63 8.98985 20.86 8.36985ZM12 15.4998C10.62 15.4998 9.50002 14.3798 9.50002 12.9998C9.50002 11.6198 10.62 10.4998 12 10.4998C13.38 10.4998 14.5 11.6198 14.5 12.9998C14.5 14.3798 13.38 15.4998 12 15.4998Z" fill="currentColor" stroke="none"></path></svg></span><span data-part="label" class="min-w-0 max-w-full hyphens-auto break-words text-label-sm">Home</span></a><a href="/services" data-part="item" class="flex min-h-[calc(var(--rssb-space-48)_+_var(--rssb-space-8))] w-full min-w-0 flex-col items-center justify-start gap-4 rounded-md px-4 py-8 text-center no-underline outline-none focus-visible:focus-ring transition-colors duration-fast ease-standard motion-reduce:transition-none text-secondary hover:text-primary"><span data-part="icon" class="relative flex shrink-0 text-icon-default"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false" data-icon="category" aria-hidden="true" class="inline-block shrink-0 size-icon-24"><path d="M5 10H7C9 10 10 9 10 7V5C10 3 9 2 7 2H5C3 2 2 3 2 5V7C2 9 3 10 5 10Z"></path><path d="M17 10H19C21 10 22 9 22 7V5C22 3 21 2 19 2H17C15 2 14 3 14 5V7C14 9 15 10 17 10Z"></path><path d="M17 22H19C21 22 22 21 22 19V17C22 15 21 14 19 14H17C15 14 14 15 14 17V19C14 21 15 22 17 22Z"></path><path d="M5 22H7C9 22 10 21 10 19V17C10 15 9 14 7 14H5C3 14 2 15 2 17V19C2 21 3 22 5 22Z"></path></svg></span><span data-part="label" class="min-w-0 max-w-full hyphens-auto break-words text-label-sm">Services</span></a><a href="/settings" data-part="item" class="flex min-h-[calc(var(--rssb-space-48)_+_var(--rssb-space-8))] w-full min-w-0 flex-col items-center justify-start gap-4 rounded-md px-4 py-8 text-center no-underline outline-none focus-visible:focus-ring transition-colors duration-fast ease-standard motion-reduce:transition-none text-secondary hover:text-primary"><span data-part="icon" class="relative flex shrink-0 text-icon-default"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false" data-icon="setting-2" aria-hidden="true" class="inline-block shrink-0 size-icon-24"><path d="M12 15C13.6569 15 15 13.6569 15 12C15 10.3431 13.6569 9 12 9C10.3431 9 9 10.3431 9 12C9 13.6569 10.3431 15 12 15Z"></path><path d="M2 12.8794V11.1194C2 10.0794 2.85 9.21945 3.9 9.21945C5.71 9.21945 6.45 7.93945 5.54 6.36945C5.02 5.46945 5.33 4.29945 6.24 3.77945L7.97 2.78945C8.76 2.31945 9.78 2.59945 10.25 3.38945L10.36 3.57945C11.26 5.14945 12.74 5.14945 13.65 3.57945L13.76 3.38945C14.23 2.59945 15.25 2.31945 16.04 2.78945L17.77 3.77945C18.68 4.29945 18.99 5.46945 18.47 6.36945C17.56 7.93945 18.3 9.21945 20.11 9.21945C21.15 9.21945 22.01 10.0694 22.01 11.1194V12.8794C22.01 13.9194 21.16 14.7794 20.11 14.7794C18.3 14.7794 17.56 16.0594 18.47 17.6294C18.99 18.5394 18.68 19.6994 17.77 20.2194L16.04 21.2094C15.25 21.6794 14.23 21.3994 13.76 20.6094L13.65 20.4194C12.75 18.8494 11.27 18.8494 10.36 20.4194L10.25 20.6094C9.78 21.3994 8.76 21.6794 7.97 21.2094L6.24 20.2194C5.33 19.6994 5.02 18.5294 5.54 17.6294C6.45 16.0594 5.71 14.7794 3.9 14.7794C2.85 14.7794 2 13.9194 2 12.8794Z"></path></svg></span><span data-part="label" class="min-w-0 max-w-full hyphens-auto break-words text-label-sm">Settings</span></a></li></ul></nav></div></body></html>

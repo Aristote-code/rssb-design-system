@@ -15,17 +15,19 @@ const FACILITIES = [
 /* Health facility finder: the results scroll beside the map; each row is a link. */
 export function FacilityResults() {
   return (
-    <ScrollArea aria-label="Health facilities near you" className="max-h-menu-max-height rounded-lg border border-default">
-      <ul className="m-0 flex list-none flex-col p-0">
-        {FACILITIES.map(([name, where]) => (
-          <li key={name} className="flex flex-col gap-4 border-b border-default px-16 py-12 last:border-b-0">
-            <Link href="#facility" variant="standalone" size="sm" className="self-start">
-              {name}
-            </Link>
-            <span className="text-caption-regular text-secondary">{where}</span>
-          </li>
-        ))}
-      </ul>
-    </ScrollArea>
+    <div className="rounded-lg border border-default">
+      <ScrollArea aria-label="Health facilities near you" className="max-h-menu-max-height">
+        <ul className="m-0 flex list-none flex-col p-0">
+          {FACILITIES.map(([name, where]) => (
+            <li key={name} className="flex flex-col gap-4 border-b border-default px-16 py-12 last:border-b-0">
+              <Link href="#facility" variant="standalone" size="sm" className="self-start">
+                {name}
+              </Link>
+              <span className="text-caption-regular text-secondary">{where}</span>
+            </li>
+          ))}
+        </ul>
+      </ScrollArea>
+    </div>
   );
 }

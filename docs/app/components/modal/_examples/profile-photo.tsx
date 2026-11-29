@@ -175,9 +175,8 @@ export function ProfilePhoto() {
             <ModalClose>
               <Button variant="outline">Cancel</Button>
             </ModalClose>
-            <Button disabled={choosing} onClick={save}>
-              Save photo
-            </Button>
+            {/* while a new file is being chosen there is nothing to save yet: the action comes back with the photo */}
+            {choosing ? null : <Button onClick={save}>Save photo</Button>}
           </ModalFooter>
         </ModalContent>
       </Modal>

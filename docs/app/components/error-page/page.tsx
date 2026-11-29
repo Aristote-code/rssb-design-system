@@ -5,6 +5,7 @@ import { ComponentDocPage, type ComponentExample } from "@/components/docs/Compo
 import { ExampleWidth, type ExampleWidthName } from "@/components/docs/ExampleWidth";
 import { DeclarationMissing } from "./_examples/declaration-missing";
 import { Forbidden } from "./_examples/forbidden";
+import { ForbiddenInShell } from "./_examples/in-shell";
 import { NotFound } from "./_examples/hero";
 import { Maintenance } from "./_examples/maintenance";
 import { ServerError } from "./_examples/server-error";
@@ -33,6 +34,7 @@ export default function ErrorPagePage() {
     { id: "forbidden", title: "No access (403)", notes: ["Say who can open the page and how to get access; Request access is the main action."], code: source("forbidden"), render: block("forbidden", "full", <Forbidden />) },
     { id: "server-error", title: "Server error (500)", notes: ["Try again is the main action. Always give the reference from the server's log, and a help line to quote it on."], code: source("server-error"), render: block("server-error", "full", <ServerError />) },
     { id: "maintenance", title: "Maintenance", notes: ["No code. Say until when, what is not affected, and where to check; one action is enough."], code: source("maintenance"), render: block("maintenance", "full", <Maintenance />) },
+    { id: "in-shell", title: "Inside the App shell", notes: ["In a signed-in product the shell stays and the error takes the main region. inShell gives the title the product page title's look (feature-bold), as a PageHeader title; heading-3 is for public pages."], code: source("in-shell"), render: block("in-shell", "full", <ForbiddenInShell />) },
     { id: "declaration-missing", section: { id: "rssb-screens", title: "RSSB screens" }, title: "Employer: a replaced declaration", notes: ["A specific title and description beat the default when you know why the page is gone."], code: source("declaration-missing"), render: block("declaration-missing", "full", <DeclarationMissing />) },
     { id: "translated", title: "Kinyarwanda", notes: ["Longer Button labels stack full width below 640, the main action on top."], code: source("translated"), render: block("translated", "full", <Translated />) },
     { id: "translated-fr", title: "French", notes: ["The code, title, description and the reference's label all come from the translation files."], code: source("translated-fr"), render: block("translated-fr", "full", <TranslatedFrench />) },

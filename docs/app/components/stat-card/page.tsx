@@ -328,7 +328,7 @@ export default function StatCardPage() {
         code: usageCode,
         intro: (
           <>
-            Use stat cards for the four to six figures at the top of a dashboard that people check every day. Put them in a <Code>ul</Code>, one{" "}
+            Use stat cards for the figures at the top of a dashboard that people check every day: at most four on a member or employer dashboard, at most six on a staff one. Put them in a <Code>ul</Code>, one{" "}
             <Code>li</Code> each, in a grid. Use <Code>variant=&quot;tile&quot;</Code> for a row of small counts or the parts of a figure inside a card, and{" "}
             <Code>variant=&quot;banner&quot;</Code> for the one count at the top of a work page.
           </>

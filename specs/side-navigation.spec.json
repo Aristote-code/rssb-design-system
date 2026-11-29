@@ -571,6 +571,11 @@
   ],
   "related": [
     {
+      "id": "app-shell",
+      "relation": "The frame that draws the Side navigation beside the page, with the drawer (staff, employer) or the Bottom navigation (member) below 1024.",
+      "available": true
+    },
+    {
       "id": "top-bar",
       "relation": "The header beside the navigation; it draws the Menu button that opens the drawer below 1024.",
       "available": true

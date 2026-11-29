@@ -13,18 +13,19 @@ export function ReportAreas() {
     "kigali/gasabo/Kacyiru/Kibaza",
   ]);
   return (
-    <ScrollArea
-      aria-label="Areas covered by the report"
-      className="max-h-dialog-max-height rounded-lg border border-default p-8"
-    >
-      <TreeView
-        label="Areas covered by the report"
-        items={rwandaAreas}
-        selectionMode="multiple"
-        selected={selected}
-        onSelectedChange={setSelected}
-        defaultExpanded={["kigali", "kigali/gasabo", "kigali/gasabo/Kacyiru"]}
-      />
-    </ScrollArea>
+    <div className="rounded-lg border border-default">
+      <ScrollArea aria-label="Areas covered by the report" className="max-h-dialog-max-height">
+        <div className="p-8">
+          <TreeView
+            label="Areas covered by the report"
+            items={rwandaAreas}
+            selectionMode="multiple"
+            selected={selected}
+            onSelectedChange={setSelected}
+            defaultExpanded={["kigali", "kigali/gasabo", "kigali/gasabo/Kacyiru"]}
+          />
+        </div>
+      </ScrollArea>
+    </div>
   );
 }

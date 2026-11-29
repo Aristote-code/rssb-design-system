@@ -21,6 +21,7 @@
     "check:docs": "node scripts/check-doc-names.mjs",
     "lint:usage": "node scripts/lint-usage.mjs",
     "test:lint-usage": "node scripts/test-lint-usage.mjs",
+    "test:checker": "node ../checker/test/run.mjs",
     "verify": "node scripts/verify.mjs",
     "new:component": "node scripts/new-component.mjs",
     "remove:component": "node scripts/remove-component.mjs",

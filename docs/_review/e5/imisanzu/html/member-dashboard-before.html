@@ -1,0 +1,1601 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>member-dashboard (before)</title>
+<style>/* =============================================================================
+   RSSB Design System: design tokens. GENERATED FILE, DO NOT EDIT BY HAND.
+   Source: tokens/tokens.json (RSSB tokens) and docs/scripts/chrome-map.mjs
+   (the docs site's own variables). Regenerate with: npm run tokens
+
+   --rssb-*   RSSB tokens. Light values come from the RSSB Figma file (see
+              tokens/PROPOSALS.md for every value that does not). Dark values
+              are proposals, not yet in Figma.
+   the rest   Docs chrome: AlignUI-measured layout plus aliases into --rssb-*.
+
+   Themes: light on the root element; dark on [data-theme="dark"] (toggle) and
+   under prefers-color-scheme: dark unless the reader chose light.
+   ============================================================================= */
+
+:root {
+  color-scheme: light;
+
+  /* RSSB colour: primitives (same value in both themes) */
+  --rssb-primary-50: #ebe9f9;
+  --rssb-primary-75: #e6e7f7;
+  --rssb-primary-100: #d7d3f4;
+  --rssb-primary-200: #c3beee;
+  --rssb-primary-300: #afa8e9;
+  --rssb-primary-400: #877cdd;
+  --rssb-primary-500: #4c3bcd;
+  --rssb-primary-600: #3725c7;
+  --rssb-primary-700: #2c1e9f;
+  --rssb-primary-800: #1c1364;
+  --rssb-primary-900: #110b3c;
+  --rssb-neutral-50: #f9f9fb;
+  --rssb-neutral-100: #f2f4f7;
+  --rssb-neutral-200: #e4e7ec;
+  --rssb-neutral-300: #ced2da;
+  --rssb-neutral-400: #97a1af;
+  --rssb-neutral-500: #637083;
+  --rssb-neutral-600: #414e62;
+  --rssb-neutral-700: #2a3442;
+  --rssb-neutral-800: #1a222c;
+  --rssb-neutral-900: #10161d;
+  --rssb-error-50: #fcf1f1;
+  --rssb-error-100: #fccfcf;
+  --rssb-error-200: #fa9e9e;
+  --rssb-error-300: #f98686;
+  --rssb-error-400: #f76e6e;
+  --rssb-error-500: #f64c4c;
+  --rssb-error-600: #f20d0d;
+  --rssb-error-700: #c20a0a;
+  --rssb-error-750: #9d0909;
+  --rssb-error-800: #790707;
+  --rssb-error-900: #490404;
+  --rssb-warning-50: #fff6e6;
+  --rssb-warning-100: #ffeccd;
+  --rssb-warning-200: #ffe3b4;
+  --rssb-warning-300: #ffdd99;
+  --rssb-warning-400: #ffc768;
+  --rssb-warning-500: #ffb536;
+  --rssb-warning-600: #ffa204;
+  --rssb-warning-700: #cc8203;
+  --rssb-warning-800: #805102;
+  --rssb-warning-900: #4d3101;
+  --rssb-success-50: #e8fcf2;
+  --rssb-success-100: #d1f9e5;
+  --rssb-success-200: #baf5d8;
+  --rssb-success-300: #a3f2cb;
+  --rssb-success-400: #76ecb1;
+  --rssb-success-500: #48e597;
+  --rssb-success-600: #1adf7d;
+  --rssb-success-700: #15a65e;
+  --rssb-success-800: #0d703f;
+  --rssb-success-900: #084326;
+  --rssb-white: #ffffff;
+  --rssb-brand-navy: #213672;
+  --rssb-chart-amber: #bd7f00;
+  --rssb-chart-magenta: #d64c88;
+  --rssb-chart-green: #5f8a00;
+  --rssb-chart-violet: #b25fb7;
+  --rssb-chart-orange: #e0601e;
+  --rssb-chart-blue: #2a78d6;
+  --rssb-chart-teal: #0e9467;
+  --rssb-disabled-grey: #868686;
+  --rssb-disabled-indigo: #84839e;
+  --rssb-disabled-red: #ad7573;
+  --rssb-disabled-red-dark: #502827;
+
+  /* RSSB colour: semantic (light) */
+  --rssb-text-primary: var(--rssb-neutral-900);
+  --rssb-text-secondary: var(--rssb-neutral-600);
+  --rssb-text-muted: var(--rssb-neutral-500);
+  --rssb-text-disabled: var(--rssb-neutral-500);
+  --rssb-text-on-primary: var(--rssb-white);
+  --rssb-text-on-primary-disabled: var(--rssb-white);
+  --rssb-text-on-error: var(--rssb-white);
+  --rssb-text-on-error-disabled: var(--rssb-white);
+  --rssb-text-on-secondary: var(--rssb-primary-600);
+  --rssb-text-on-secondary-hover: var(--rssb-primary-700);
+  --rssb-text-link: var(--rssb-primary-600);
+  --rssb-text-link-hover: var(--rssb-primary-700);
+  --rssb-text-link-disabled: var(--rssb-primary-400);
+  --rssb-text-neutral-disabled: var(--rssb-neutral-500);
+  --rssb-text-error: var(--rssb-error-700);
+  --rssb-text-error-pressed: var(--rssb-error-800);
+  --rssb-text-error-disabled: var(--rssb-disabled-red);
+  --rssb-text-warning: var(--rssb-warning-800);
+  --rssb-text-success: var(--rssb-success-800);
+  --rssb-text-info: var(--rssb-primary-700);
+  --rssb-bg-page: var(--rssb-white);
+  --rssb-bg-surface: var(--rssb-white);
+  --rssb-bg-raised: var(--rssb-white);
+  --rssb-bg-subtle: var(--rssb-neutral-50);
+  --rssb-bg-muted: var(--rssb-neutral-100);
+  --rssb-bg-muted-hover: var(--rssb-neutral-200);
+  --rssb-bg-secondary: var(--rssb-neutral-100);
+  --rssb-bg-secondary-hover: var(--rssb-neutral-200);
+  --rssb-bg-secondary-disabled: var(--rssb-neutral-50);
+  --rssb-bg-primary: var(--rssb-primary-600);
+  --rssb-bg-primary-hover: var(--rssb-primary-700);
+  --rssb-bg-primary-pressed: var(--rssb-primary-700);
+  --rssb-bg-primary-disabled: var(--rssb-primary-400);
+  --rssb-bg-primary-subtle: var(--rssb-primary-50);
+  --rssb-bg-primary-subtle-pressed: var(--rssb-primary-100);
+  --rssb-bg-error: var(--rssb-error-700);
+  --rssb-bg-error-hover: var(--rssb-error-750);
+  --rssb-bg-error-pressed: var(--rssb-error-750);
+  --rssb-bg-error-disabled: var(--rssb-disabled-red);
+  --rssb-bg-error-subtle: var(--rssb-error-50);
+  --rssb-bg-error-subtle-pressed: var(--rssb-error-100);
+  --rssb-bg-warning-subtle: var(--rssb-warning-50);
+  --rssb-bg-warning: var(--rssb-warning-700);
+  --rssb-text-on-warning: var(--rssb-white);
+  --rssb-bg-success: var(--rssb-success-700);
+  --rssb-text-on-success: var(--rssb-white);
+  --rssb-bg-success-subtle: var(--rssb-success-50);
+  --rssb-bg-info-subtle: var(--rssb-primary-50);
+  --rssb-bg-scrim: #10161d80;
+  --rssb-bg-avatar: var(--rssb-primary-75);
+  --rssb-text-avatar: var(--rssb-primary-600);
+  --rssb-bg-qr: var(--rssb-white);
+  --rssb-text-qr: var(--rssb-neutral-900);
+  --rssb-bg-progress: var(--rssb-primary-600);
+  --rssb-bg-chart-1: var(--rssb-primary-500);
+  --rssb-bg-chart-2: var(--rssb-chart-amber);
+  --rssb-bg-chart-3: var(--rssb-chart-magenta);
+  --rssb-bg-chart-4: var(--rssb-chart-green);
+  --rssb-bg-chart-5: var(--rssb-chart-violet);
+  --rssb-bg-chart-6: var(--rssb-chart-orange);
+  --rssb-bg-chart-7: var(--rssb-chart-blue);
+  --rssb-bg-chart-8: var(--rssb-chart-teal);
+  --rssb-bg-chart-sequential-1: var(--rssb-primary-300);
+  --rssb-bg-chart-sequential-2: var(--rssb-primary-400);
+  --rssb-bg-chart-sequential-3: var(--rssb-primary-500);
+  --rssb-bg-chart-sequential-4: var(--rssb-primary-700);
+  --rssb-bg-chart-sequential-5: var(--rssb-primary-800);
+  --rssb-bg-chart-success: var(--rssb-success-700);
+  --rssb-bg-chart-warning: var(--rssb-warning-700);
+  --rssb-bg-chart-error: var(--rssb-error-600);
+  --rssb-bg-chart-neutral: var(--rssb-neutral-500);
+  --rssb-border-default: var(--rssb-neutral-200);
+  --rssb-border-strong: var(--rssb-neutral-500);
+  --rssb-border-focus: var(--rssb-primary-600);
+  --rssb-border-focus-error: var(--rssb-error-700);
+  --rssb-border-primary: var(--rssb-primary-600);
+  --rssb-border-selected: var(--rssb-primary-600);
+  --rssb-border-error: var(--rssb-error-600);
+  --rssb-border-warning: var(--rssb-warning-800);
+  --rssb-border-success: var(--rssb-success-800);
+  --rssb-border-info: var(--rssb-primary-600);
+  --rssb-border-error-disabled: var(--rssb-error-100);
+  --rssb-border-strong-disabled: var(--rssb-neutral-200);
+  --rssb-border-soft: var(--rssb-neutral-300);
+  --rssb-border-soft-disabled: var(--rssb-neutral-200);
+  --rssb-border-error-soft: var(--rssb-error-200);
+  --rssb-border-selection-on: #00000000;
+  --rssb-border-selection-on-disabled: #00000000;
+  --rssb-icon-default: var(--rssb-neutral-500);
+  --rssb-icon-strong: var(--rssb-neutral-700);
+  --rssb-icon-brand: var(--rssb-primary-600);
+  --rssb-icon-disabled: var(--rssb-disabled-grey);
+
+  /* RSSB type */
+  --rssb-font-sans: var(--font-dm-sans, "DM Sans"), system-ui, sans-serif;
+  --rssb-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  --rssb-font-monogram: "Cloister Black", var(--font-unifraktur, "UnifrakturMaguntia"), serif;
+  --rssb-type-display-1-size: 144px;
+  --rssb-type-display-1-line-height: 160px;
+  --rssb-type-display-1-weight: 700;
+  --rssb-type-display-2-size: 96px;
+  --rssb-type-display-2-line-height: 100px;
+  --rssb-type-display-2-weight: 700;
+  --rssb-type-heading-1-size: 60px;
+  --rssb-type-heading-1-line-height: 70px;
+  --rssb-type-heading-1-weight: 700;
+  --rssb-type-heading-2-size: 48px;
+  --rssb-type-heading-2-line-height: 60px;
+  --rssb-type-heading-2-weight: 700;
+  --rssb-type-heading-3-size: 40px;
+  --rssb-type-heading-3-line-height: 48px;
+  --rssb-type-heading-3-weight: 700;
+  --rssb-type-heading-4-size: 32px;
+  --rssb-type-heading-4-line-height: 38px;
+  --rssb-type-heading-4-weight: 700;
+  --rssb-type-hero-bold-size: 28px;
+  --rssb-type-hero-bold-line-height: 36px;
+  --rssb-type-hero-bold-weight: 700;
+  --rssb-type-hero-standard-size: 28px;
+  --rssb-type-hero-standard-line-height: 36px;
+  --rssb-type-hero-standard-weight: 400;
+  --rssb-type-feature-bold-size: 24px;
+  --rssb-type-feature-bold-line-height: 32px;
+  --rssb-type-feature-bold-weight: 700;
+  --rssb-type-feature-standard-size: 24px;
+  --rssb-type-feature-standard-line-height: 32px;
+  --rssb-type-feature-standard-weight: 400;
+  --rssb-type-highlight-medium-size: 18px;
+  --rssb-type-highlight-medium-line-height: 24px;
+  --rssb-type-highlight-medium-weight: 500;
+  --rssb-type-content-bold-size: 16px;
+  --rssb-type-content-bold-line-height: 24px;
+  --rssb-type-content-bold-weight: 700;
+  --rssb-type-content-accent-size: 16px;
+  --rssb-type-content-accent-line-height: 24px;
+  --rssb-type-content-accent-weight: 500;
+  --rssb-type-content-regular-size: 16px;
+  --rssb-type-content-regular-line-height: 24px;
+  --rssb-type-content-regular-weight: 400;
+  --rssb-type-caption-bold-size: 14px;
+  --rssb-type-caption-bold-line-height: 20px;
+  --rssb-type-caption-bold-weight: 700;
+  --rssb-type-caption-medium-size: 14px;
+  --rssb-type-caption-medium-line-height: 20px;
+  --rssb-type-caption-medium-weight: 500;
+  --rssb-type-caption-regular-size: 14px;
+  --rssb-type-caption-regular-line-height: 20px;
+  --rssb-type-caption-regular-weight: 400;
+  --rssb-type-label-xs-size: 10px;
+  --rssb-type-label-xs-line-height: 16px;
+  --rssb-type-label-xs-weight: 700;
+  --rssb-type-label-sm-size: 12px;
+  --rssb-type-label-sm-line-height: 16px;
+  --rssb-type-label-sm-weight: 500;
+  --rssb-type-button-sm-label-size: 14px;
+  --rssb-type-button-sm-label-line-height: 20px;
+  --rssb-type-button-sm-label-weight: 700;
+  --rssb-type-button-md-label-size: 14px;
+  --rssb-type-button-md-label-line-height: 20px;
+  --rssb-type-button-md-label-weight: 700;
+  --rssb-type-button-lg-label-size: 16px;
+  --rssb-type-button-lg-label-line-height: 24px;
+  --rssb-type-button-lg-label-weight: 700;
+
+  /* RSSB spacing (scale, then component tokens) */
+  --rssb-space-0: 0px;
+  --rssb-space-2: 2px;
+  --rssb-space-4: 4px;
+  --rssb-space-8: 8px;
+  --rssb-space-12: 12px;
+  --rssb-space-16: 16px;
+  --rssb-space-24: 24px;
+  --rssb-space-32: 32px;
+  --rssb-space-40: 40px;
+  --rssb-space-48: 48px;
+  --rssb-space-64: 64px;
+  --rssb-control-sm-height: 36px;
+  --rssb-control-md-height: var(--rssb-space-40);
+  --rssb-control-lg-height: var(--rssb-space-48);
+  --rssb-button-sm-height: var(--rssb-control-sm-height);
+  --rssb-button-md-height: var(--rssb-control-md-height);
+  --rssb-button-lg-height: var(--rssb-control-lg-height);
+  --rssb-button-sm-padding-x: var(--rssb-space-16);
+  --rssb-button-md-padding-x: var(--rssb-space-16);
+  --rssb-button-lg-padding-x: var(--rssb-space-16);
+  --rssb-button-sm-padding-y: var(--rssb-space-0);
+  --rssb-button-md-padding-y: var(--rssb-space-0);
+  --rssb-button-lg-padding-y: var(--rssb-space-0);
+  --rssb-button-sm-gap: var(--rssb-space-8);
+  --rssb-button-md-gap: var(--rssb-space-8);
+  --rssb-button-lg-gap: var(--rssb-space-8);
+  --rssb-button-sm-icon: var(--rssb-icon-16);
+  --rssb-button-md-icon: var(--rssb-icon-20);
+  --rssb-button-lg-icon: var(--rssb-icon-20);
+  --rssb-icon-16: 16px;
+  --rssb-icon-20: 20px;
+  --rssb-icon-24: 24px;
+  --rssb-selection-sm-size: var(--rssb-space-16);
+  --rssb-selection-md-size: 20px;
+  --rssb-switch-sm-width: var(--rssb-space-32);
+  --rssb-switch-sm-height: var(--rssb-space-16);
+  --rssb-switch-md-width: var(--rssb-space-40);
+  --rssb-switch-md-height: 20px;
+  --rssb-menu-min-width: 192px;
+  --rssb-menu-max-width: 320px;
+  --rssb-menu-max-height: 352px;
+  --rssb-search-field-min-width: 192px;
+  --rssb-top-bar-search-max-width: 320px;
+  --rssb-avatar-16: var(--rssb-space-16);
+  --rssb-avatar-24: var(--rssb-space-24);
+  --rssb-avatar-32: var(--rssb-space-32);
+  --rssb-avatar-40: var(--rssb-space-40);
+  --rssb-avatar-48: var(--rssb-space-48);
+  --rssb-avatar-64: var(--rssb-space-64);
+  --rssb-empty-state-media: var(--rssb-space-64);
+  --rssb-empty-state-media-sm: var(--rssb-space-48);
+  --rssb-measure-narrow: 400px;
+  --rssb-dialog-sm-width: 440px;
+  --rssb-dialog-md-width: 576px;
+  --rssb-dialog-lg-width: 640px;
+  --rssb-dialog-xl-width: 800px;
+  --rssb-drawer-sm-width: 400px;
+  --rssb-drawer-md-width: 480px;
+  --rssb-drawer-lg-width: 560px;
+  --rssb-dialog-max-height: 640px;
+  --rssb-table-row-comfortable-height: 56px;
+  --rssb-table-row-compact-height: 44px;
+  --rssb-sidenav-width: 272px;
+  --rssb-sidenav-collapsed-width: 80px;
+  --rssb-progress-sm-height: var(--rssb-space-4);
+  --rssb-progress-md-height: var(--rssb-space-8);
+  --rssb-progress-circle-sm-size: var(--rssb-space-48);
+  --rssb-progress-circle-md-size: 80px;
+  --rssb-progress-circle-lg-size: 160px;
+  --rssb-chart-sm-height: 160px;
+  --rssb-chart-md-height: 240px;
+  --rssb-chart-lg-height: 320px;
+  --rssb-logo-height: var(--rssb-space-40);
+
+  /* RSSB radius (scale, then component tokens) */
+  --rssb-radius-sm: 4px;
+  --rssb-radius-md: 8px;
+  --rssb-radius-lg: 12px;
+  --rssb-radius-xl: 16px;
+  --rssb-radius-full: 9999px;
+  --rssb-button-radius: var(--rssb-radius-md);
+
+  /* RSSB border widths, focus ring and selection mark */
+  --rssb-border-width: 1px;
+  --rssb-focus-ring-width: 2px;
+  --rssb-focus-ring-offset: 2px;
+  --rssb-selection-mark-width: 2px;
+
+  /* RSSB motion */
+  --rssb-duration-fast: 150ms;
+  --rssb-ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* RSSB breakpoints (min-width; CSS cannot read a variable in a media query: use the preset's sm: md: lg: or the px value) */
+  --rssb-breakpoint-sm: 640px;
+  --rssb-breakpoint-md: 768px;
+  --rssb-breakpoint-lg: 1024px;
+
+  /* RSSB stacking order (z-index) */
+  --rssb-z-sticky: 10;
+  --rssb-z-overlay: 40;
+  --rssb-z-popover: 50;
+  --rssb-z-toast: 60;
+
+  /* RSSB shadow (light) */
+  --rssb-shadow-control: 0px 1px 2px 0px #10161d0d;
+  --rssb-shadow-subtle: 4px 4px 30px -10px #10161d0d;
+  --rssb-shadow-float: 4px 4px 26px 0px #3725c71a;
+  --rssb-shadow-focus-ring: 0px 0px 0px 2px #ffffff, 0px 0px 0px 4px #3725c7;
+
+  /* DOCS CHROME (not RSSB tokens): Colours (aliases of RSSB semantic tokens; a few chrome-only roles alias primitives) */
+  --color-bg: var(--rssb-bg-page);
+  --color-bg-subtle: var(--rssb-bg-subtle);
+  --color-bg-muted: var(--rssb-bg-muted);
+  --color-surface: var(--rssb-bg-surface);
+  --color-surface-overlay: var(--rssb-bg-raised);
+  --color-text-strong: var(--rssb-text-primary);
+  --color-text: var(--rssb-text-secondary);
+  --color-text-muted: var(--rssb-text-muted);
+  --color-icon: var(--rssb-icon-default);
+  --color-icon-strong: var(--rssb-icon-strong);
+  --color-text-disabled: var(--rssb-text-disabled);
+  --color-border: var(--rssb-border-default);
+  --color-border-strong: var(--rssb-neutral-300);
+  --color-accent: var(--rssb-bg-primary);
+  --color-accent-hover: var(--rssb-bg-primary-hover);
+  --color-accent-pressed: var(--rssb-bg-primary-pressed);
+  --color-accent-text: var(--rssb-text-link);
+  --color-accent-text-hover: var(--rssb-text-link-hover);
+  --color-accent-subtle: var(--rssb-bg-primary-subtle);
+  --color-accent-border: var(--rssb-primary-200);
+  --color-on-accent: var(--rssb-text-on-primary);
+  --color-inverse-bg: var(--rssb-neutral-900);
+  --color-inverse-bg-hover: var(--rssb-neutral-700);
+  --color-inverse-bg-pressed: var(--rssb-neutral-600);
+  --color-inverse-text: var(--rssb-white);
+  --color-focus: var(--rssb-border-focus);
+  --color-overlay: #10161d52;
+  --color-code-keyword: var(--rssb-text-link);
+  --color-code-string: var(--rssb-neutral-800);
+  --color-code-component: var(--rssb-primary-700);
+  --color-code-comment: var(--rssb-text-muted);
+  --color-code-plain: var(--rssb-neutral-700);
+  --color-code-line-number: var(--rssb-text-muted);
+
+  /* DOCS CHROME (not RSSB tokens): Chrome shadows (AlignUI recipes, tinted with RSSB neutral-900 in light) */
+  --shadow-xs: 0 1px 2px 0 #10161d0f, 0 0 0 1px #10161d0a;
+  --shadow-raised: 0 1px 3px 0 #10161d14, 0 0 0 1px #10161d14;
+  --shadow-overlay: 0 16px 32px -12px #10161d29, 0 0 0 1px #10161d0f;
+  --shadow-swatch-band: inset 0 -1px 0 0 #10161d0f;
+
+  /* DOCS CHROME (not RSSB tokens): Spacing (RSSB steps alias the RSSB scale; the rest are AlignUI measurements) */
+  --space-0: var(--rssb-space-0);
+  --space-1: 1px;
+  --space-2: var(--rssb-space-2);
+  --space-3: 3px;
+  --space-4: var(--rssb-space-4);
+  --space-5: 5px;
+  --space-6: 6px;
+  --space-7: 7px;
+  --space-8: var(--rssb-space-8);
+  --space-10: 10px;
+  --space-12: var(--rssb-space-12);
+  --space-14: 14px;
+  --space-16: var(--rssb-space-16);
+  --space-18: 18px;
+  --space-20: 20px;
+  --space-22: 22px;
+  --space-24: var(--rssb-space-24);
+  --space-28: 28px;
+  --space-32: var(--rssb-space-32);
+  --space-34: 34px;
+  --space-36: 36px;
+  --space-40: var(--rssb-space-40);
+  --space-42: 42px;
+  --space-44: 44px;
+  --space-48: var(--rssb-space-48);
+  --space-52: 52px;
+  --space-56: 56px;
+  --space-64: var(--rssb-space-64);
+  --space-80: 80px;
+  --space-84: 84px;
+
+  /* DOCS CHROME (not RSSB tokens): Layout sizes (measured from the AlignUI reference) */
+  --size-shell-max: 1488px;
+  --size-sidebar: 280px;
+  --size-shell-gap: 56px;
+  --size-topbar: 84px;
+  --size-topbar-mobile: 64px;
+  --size-content-max: 768px;
+  --size-rail: 288px;
+  --size-search-trigger: 456px;
+  --size-search-dialog: 540px;
+  --size-search-offset: 160px;
+  --size-search-max-h: 580px;
+  --size-menu: 256px;
+  --size-popover: 320px;
+  --size-preview-min: 256px;
+  --size-code-max: 600px;
+  --size-swatch-min: 174px;
+  --size-swatch-band: 80px;
+  --size-table-min: 640px;
+  --border-width: 1px;
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+
+  /* DOCS CHROME (not RSSB tokens): Radius (8, 16 and full alias RSSB; the rest are AlignUI measurements) */
+  --radius-2xs: 5px;
+  --radius-xs: 6px;
+  --radius-sm: var(--rssb-radius-md);
+  --radius-md: 9px;
+  --radius-lg: 11px;
+  --radius-xl: var(--rssb-radius-xl);
+  --radius-2xl: 18px;
+  --radius-3xl: 20px;
+  --radius-full: var(--rssb-radius-full);
+
+  /* DOCS CHROME (not RSSB tokens): Type (RSSB font families; the chrome type scale is the AlignUI measurement) */
+  --font-sans: var(--rssb-font-sans);
+  --font-mono: var(--rssb-font-mono);
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 550;
+  --text-tag: 11px;
+  --leading-tag: 12px;
+  --text-xs: 12px;
+  --leading-xs: 16px;
+  --text-sm: 14px;
+  --leading-sm: 20px;
+  --text-md: 16px;
+  --leading-md: 24px;
+  --text-lg: 18px;
+  --leading-lg: 28px;
+  --text-xl: 20px;
+  --leading-xl: 28px;
+  --text-2xl: 24px;
+  --leading-2xl: 32px;
+  --text-3xl: 32px;
+  --leading-3xl: 40px;
+  --text-code: 14px;
+  --leading-code: 22px;
+  --text-code-sm: 12px;
+  --leading-code-sm: 20px;
+  --tracking-h1: -0.028em;
+  --tracking-heading: -0.02em;
+  --tracking-lead: -0.015em;
+  --tracking-body: -0.01em;
+  --tracking-label: -0.006em;
+  --tracking-caps: 0.04em;
+
+  /* DOCS CHROME (not RSSB tokens): Motion */
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+  --duration-slide: 300ms;
+  --duration-drawer: 450ms;
+  --duration-accordion: 600ms;
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-drawer: cubic-bezier(0.6, 0.6, 0, 1);
+  --ease-tab: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* DOCS CHROME (not RSSB tokens): Button (names read by the docs size spec, spacing figure and preview button; values are RSSB button tokens) */
+  --button-radius: var(--rssb-button-radius);
+  --button-sm-height: var(--rssb-button-sm-height);
+  --button-sm-padding-y: var(--rssb-button-sm-padding-y);
+  --button-sm-padding-x: var(--rssb-button-sm-padding-x);
+  --button-sm-gap: var(--rssb-button-sm-gap);
+  --button-sm-icon: var(--rssb-button-sm-icon);
+  --button-sm-font-size: var(--rssb-type-button-sm-label-size);
+  --button-sm-line-height: var(--rssb-type-button-sm-label-line-height);
+  --button-sm-font-weight: var(--rssb-type-button-sm-label-weight);
+  --button-md-height: var(--rssb-button-md-height);
+  --button-md-padding-y: var(--rssb-button-md-padding-y);
+  --button-md-padding-x: var(--rssb-button-md-padding-x);
+  --button-md-gap: var(--rssb-button-md-gap);
+  --button-md-icon: var(--rssb-button-md-icon);
+  --button-md-font-size: var(--rssb-type-button-md-label-size);
+  --button-md-line-height: var(--rssb-type-button-md-label-line-height);
+  --button-md-font-weight: var(--rssb-type-button-md-label-weight);
+  --button-lg-height: var(--rssb-button-lg-height);
+  --button-lg-padding-y: var(--rssb-button-lg-padding-y);
+  --button-lg-padding-x: var(--rssb-button-lg-padding-x);
+  --button-lg-gap: var(--rssb-button-lg-gap);
+  --button-lg-icon: var(--rssb-button-lg-icon);
+  --button-lg-font-size: var(--rssb-type-button-lg-label-size);
+  --button-lg-line-height: var(--rssb-type-button-lg-label-line-height);
+  --button-lg-font-weight: var(--rssb-type-button-lg-label-weight);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* RSSB colour: semantic (dark, proposed) */
+  --rssb-text-primary: var(--rssb-neutral-50);
+  --rssb-text-secondary: var(--rssb-neutral-300);
+  --rssb-text-muted: var(--rssb-neutral-400);
+  --rssb-text-disabled: var(--rssb-disabled-grey);
+  --rssb-text-on-primary-disabled: var(--rssb-disabled-grey);
+  --rssb-text-on-error-disabled: var(--rssb-disabled-grey);
+  --rssb-text-on-secondary: var(--rssb-primary-100);
+  --rssb-text-on-secondary-hover: var(--rssb-primary-100);
+  --rssb-text-link: var(--rssb-primary-300);
+  --rssb-text-link-hover: var(--rssb-primary-200);
+  --rssb-text-link-disabled: var(--rssb-disabled-indigo);
+  --rssb-text-neutral-disabled: var(--rssb-disabled-grey);
+  --rssb-text-error: var(--rssb-error-300);
+  --rssb-text-error-pressed: var(--rssb-error-300);
+  --rssb-text-warning: var(--rssb-warning-300);
+  --rssb-text-success: var(--rssb-success-300);
+  --rssb-text-info: var(--rssb-primary-200);
+  --rssb-bg-page: var(--rssb-neutral-900);
+  --rssb-bg-surface: var(--rssb-neutral-800);
+  --rssb-bg-raised: var(--rssb-neutral-700);
+  --rssb-bg-subtle: var(--rssb-neutral-800);
+  --rssb-bg-muted: var(--rssb-neutral-700);
+  --rssb-bg-muted-hover: var(--rssb-neutral-600);
+  --rssb-bg-secondary: var(--rssb-neutral-600);
+  --rssb-bg-secondary-hover: var(--rssb-neutral-700);
+  --rssb-bg-secondary-disabled: var(--rssb-neutral-700);
+  --rssb-bg-primary-hover: var(--rssb-primary-500);
+  --rssb-bg-primary-disabled: var(--rssb-primary-800);
+  --rssb-bg-primary-subtle: var(--rssb-primary-900);
+  --rssb-bg-primary-subtle-pressed: var(--rssb-primary-800);
+  --rssb-bg-error: var(--rssb-error-800);
+  --rssb-bg-error-hover: var(--rssb-error-900);
+  --rssb-bg-error-pressed: var(--rssb-error-900);
+  --rssb-bg-error-disabled: var(--rssb-disabled-red-dark);
+  --rssb-bg-error-subtle: var(--rssb-error-900);
+  --rssb-bg-error-subtle-pressed: var(--rssb-error-800);
+  --rssb-bg-warning-subtle: var(--rssb-warning-900);
+  --rssb-bg-success-subtle: var(--rssb-success-900);
+  --rssb-bg-info-subtle: var(--rssb-primary-900);
+  --rssb-bg-scrim: #000000b3;
+  --rssb-bg-avatar: var(--rssb-primary-800);
+  --rssb-text-avatar: var(--rssb-primary-200);
+  --rssb-bg-progress: var(--rssb-primary-300);
+  --rssb-bg-chart-1: var(--rssb-primary-400);
+  --rssb-bg-chart-sequential-1: var(--rssb-primary-500);
+  --rssb-bg-chart-sequential-3: var(--rssb-primary-300);
+  --rssb-bg-chart-sequential-4: var(--rssb-primary-200);
+  --rssb-bg-chart-sequential-5: var(--rssb-primary-50);
+  --rssb-bg-chart-success: var(--rssb-success-600);
+  --rssb-bg-chart-warning: var(--rssb-warning-600);
+  --rssb-bg-chart-error: var(--rssb-error-400);
+  --rssb-border-default: var(--rssb-neutral-600);
+  --rssb-border-strong: var(--rssb-neutral-400);
+  --rssb-border-focus: var(--rssb-primary-300);
+  --rssb-border-focus-error: var(--rssb-error-300);
+  --rssb-border-primary: var(--rssb-primary-300);
+  --rssb-border-selected: var(--rssb-primary-300);
+  --rssb-border-error: var(--rssb-error-400);
+  --rssb-border-warning: var(--rssb-warning-400);
+  --rssb-border-success: var(--rssb-success-400);
+  --rssb-border-info: var(--rssb-primary-300);
+  --rssb-border-error-disabled: var(--rssb-error-800);
+  --rssb-border-strong-disabled: var(--rssb-disabled-grey);
+  --rssb-border-soft: var(--rssb-neutral-600);
+  --rssb-border-soft-disabled: var(--rssb-neutral-700);
+  --rssb-border-error-soft: var(--rssb-error-700);
+  --rssb-border-selection-on: var(--rssb-primary-300);
+  --rssb-border-selection-on-disabled: var(--rssb-disabled-grey);
+  --rssb-icon-default: var(--rssb-neutral-400);
+  --rssb-icon-strong: var(--rssb-neutral-200);
+  --rssb-icon-brand: var(--rssb-primary-300);
+
+  /* RSSB shadow (dark, proposed) */
+  --rssb-shadow-control: 0px 1px 2px 0px #0000004d;
+  --rssb-shadow-subtle: 4px 4px 30px -10px #00000066;
+  --rssb-shadow-float: 4px 4px 26px 0px #00000080;
+  --rssb-shadow-focus-ring: 0px 0px 0px 2px #10161d, 0px 0px 0px 4px #afa8e9;
+
+  /* DOCS CHROME (not RSSB tokens): Colours (aliases of RSSB semantic tokens; a few chrome-only roles alias primitives) */
+  --color-border-strong: var(--rssb-neutral-600);
+  --color-accent-border: var(--rssb-primary-700);
+  --color-inverse-bg: var(--rssb-neutral-50);
+  --color-inverse-bg-hover: var(--rssb-neutral-200);
+  --color-inverse-bg-pressed: var(--rssb-neutral-300);
+  --color-inverse-text: var(--rssb-neutral-900);
+  --color-overlay: #0000008f;
+  --color-code-string: var(--rssb-neutral-100);
+  --color-code-component: var(--rssb-primary-200);
+  --color-code-plain: var(--rssb-neutral-300);
+
+  /* DOCS CHROME (not RSSB tokens): Chrome shadows (AlignUI recipes, tinted with RSSB neutral-900 in light) */
+  --shadow-xs: 0 1px 2px 0 #00000066, 0 0 0 1px #ffffff0f;
+  --shadow-raised: 0 1px 3px 0 #00000080, 0 0 0 1px #ffffff1a;
+  --shadow-overlay: 0 16px 32px -12px #00000099, 0 0 0 1px #ffffff14;
+  --shadow-swatch-band: inset 0 -1px 0 0 #ffffff14;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    /* RSSB colour: semantic (dark, proposed) */
+    --rssb-text-primary: var(--rssb-neutral-50);
+    --rssb-text-secondary: var(--rssb-neutral-300);
+    --rssb-text-muted: var(--rssb-neutral-400);
+    --rssb-text-disabled: var(--rssb-disabled-grey);
+    --rssb-text-on-primary-disabled: var(--rssb-disabled-grey);
+    --rssb-text-on-error-disabled: var(--rssb-disabled-grey);
+    --rssb-text-on-secondary: var(--rssb-primary-100);
+    --rssb-text-on-secondary-hover: var(--rssb-primary-100);
+    --rssb-text-link: var(--rssb-primary-300);
+    --rssb-text-link-hover: var(--rssb-primary-200);
+    --rssb-text-link-disabled: var(--rssb-disabled-indigo);
+    --rssb-text-neutral-disabled: var(--rssb-disabled-grey);
+    --rssb-text-error: var(--rssb-error-300);
+    --rssb-text-error-pressed: var(--rssb-error-300);
+    --rssb-text-warning: var(--rssb-warning-300);
+    --rssb-text-success: var(--rssb-success-300);
+    --rssb-text-info: var(--rssb-primary-200);
+    --rssb-bg-page: var(--rssb-neutral-900);
+    --rssb-bg-surface: var(--rssb-neutral-800);
+    --rssb-bg-raised: var(--rssb-neutral-700);
+    --rssb-bg-subtle: var(--rssb-neutral-800);
+    --rssb-bg-muted: var(--rssb-neutral-700);
+    --rssb-bg-muted-hover: var(--rssb-neutral-600);
+    --rssb-bg-secondary: var(--rssb-neutral-600);
+    --rssb-bg-secondary-hover: var(--rssb-neutral-700);
+    --rssb-bg-secondary-disabled: var(--rssb-neutral-700);
+    --rssb-bg-primary-hover: var(--rssb-primary-500);
+    --rssb-bg-primary-disabled: var(--rssb-primary-800);
+    --rssb-bg-primary-subtle: var(--rssb-primary-900);
+    --rssb-bg-primary-subtle-pressed: var(--rssb-primary-800);
+    --rssb-bg-error: var(--rssb-error-800);
+    --rssb-bg-error-hover: var(--rssb-error-900);
+    --rssb-bg-error-pressed: var(--rssb-error-900);
+    --rssb-bg-error-disabled: var(--rssb-disabled-red-dark);
+    --rssb-bg-error-subtle: var(--rssb-error-900);
+    --rssb-bg-error-subtle-pressed: var(--rssb-error-800);
+    --rssb-bg-warning-subtle: var(--rssb-warning-900);
+    --rssb-bg-success-subtle: var(--rssb-success-900);
+    --rssb-bg-info-subtle: var(--rssb-primary-900);
+    --rssb-bg-scrim: #000000b3;
+    --rssb-bg-avatar: var(--rssb-primary-800);
+    --rssb-text-avatar: var(--rssb-primary-200);
+    --rssb-bg-progress: var(--rssb-primary-300);
+    --rssb-bg-chart-1: var(--rssb-primary-400);
+    --rssb-bg-chart-sequential-1: var(--rssb-primary-500);
+    --rssb-bg-chart-sequential-3: var(--rssb-primary-300);
+    --rssb-bg-chart-sequential-4: var(--rssb-primary-200);
+    --rssb-bg-chart-sequential-5: var(--rssb-primary-50);
+    --rssb-bg-chart-success: var(--rssb-success-600);
+    --rssb-bg-chart-warning: var(--rssb-warning-600);
+    --rssb-bg-chart-error: var(--rssb-error-400);
+    --rssb-border-default: var(--rssb-neutral-600);
+    --rssb-border-strong: var(--rssb-neutral-400);
+    --rssb-border-focus: var(--rssb-primary-300);
+    --rssb-border-focus-error: var(--rssb-error-300);
+    --rssb-border-primary: var(--rssb-primary-300);
+    --rssb-border-selected: var(--rssb-primary-300);
+    --rssb-border-error: var(--rssb-error-400);
+    --rssb-border-warning: var(--rssb-warning-400);
+    --rssb-border-success: var(--rssb-success-400);
+    --rssb-border-info: var(--rssb-primary-300);
+    --rssb-border-error-disabled: var(--rssb-error-800);
+    --rssb-border-strong-disabled: var(--rssb-disabled-grey);
+    --rssb-border-soft: var(--rssb-neutral-600);
+    --rssb-border-soft-disabled: var(--rssb-neutral-700);
+    --rssb-border-error-soft: var(--rssb-error-700);
+    --rssb-border-selection-on: var(--rssb-primary-300);
+    --rssb-border-selection-on-disabled: var(--rssb-disabled-grey);
+    --rssb-icon-default: var(--rssb-neutral-400);
+    --rssb-icon-strong: var(--rssb-neutral-200);
+    --rssb-icon-brand: var(--rssb-primary-300);
+
+    /* RSSB shadow (dark, proposed) */
+    --rssb-shadow-control: 0px 1px 2px 0px #0000004d;
+    --rssb-shadow-subtle: 4px 4px 30px -10px #00000066;
+    --rssb-shadow-float: 4px 4px 26px 0px #00000080;
+    --rssb-shadow-focus-ring: 0px 0px 0px 2px #10161d, 0px 0px 0px 4px #afa8e9;
+
+    /* DOCS CHROME (not RSSB tokens): Colours (aliases of RSSB semantic tokens; a few chrome-only roles alias primitives) */
+    --color-border-strong: var(--rssb-neutral-600);
+    --color-accent-border: var(--rssb-primary-700);
+    --color-inverse-bg: var(--rssb-neutral-50);
+    --color-inverse-bg-hover: var(--rssb-neutral-200);
+    --color-inverse-bg-pressed: var(--rssb-neutral-300);
+    --color-inverse-text: var(--rssb-neutral-900);
+    --color-overlay: #0000008f;
+    --color-code-string: var(--rssb-neutral-100);
+    --color-code-component: var(--rssb-primary-200);
+    --color-code-plain: var(--rssb-neutral-300);
+
+    /* DOCS CHROME (not RSSB tokens): Chrome shadows (AlignUI recipes, tinted with RSSB neutral-900 in light) */
+    --shadow-xs: 0 1px 2px 0 #00000066, 0 0 0 1px #ffffff0f;
+    --shadow-raised: 0 1px 3px 0 #00000080, 0 0 0 1px #ffffff1a;
+    --shadow-overlay: 0 16px 32px -12px #00000099, 0 0 0 1px #ffffff14;
+    --shadow-swatch-band: inset 0 -1px 0 0 #ffffff14;
+  }
+}
+
+*, ::before, ::after {
+  --tw-border-spacing-x: 0;
+  --tw-border-spacing-y: 0;
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+  --tw-rotate: 0;
+  --tw-skew-x: 0;
+  --tw-skew-y: 0;
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  --tw-pan-x:  ;
+  --tw-pan-y:  ;
+  --tw-pinch-zoom:  ;
+  --tw-scroll-snap-strictness: proximity;
+  --tw-gradient-from-position:  ;
+  --tw-gradient-via-position:  ;
+  --tw-gradient-to-position:  ;
+  --tw-ordinal:  ;
+  --tw-slashed-zero:  ;
+  --tw-numeric-figure:  ;
+  --tw-numeric-spacing:  ;
+  --tw-numeric-fraction:  ;
+  --tw-ring-inset:  ;
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: var(--rssb-bg-page);
+  --tw-ring-color: var(--rssb-border-focus);
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+  --tw-blur:  ;
+  --tw-brightness:  ;
+  --tw-contrast:  ;
+  --tw-grayscale:  ;
+  --tw-hue-rotate:  ;
+  --tw-invert:  ;
+  --tw-saturate:  ;
+  --tw-sepia:  ;
+  --tw-drop-shadow:  ;
+  --tw-backdrop-blur:  ;
+  --tw-backdrop-brightness:  ;
+  --tw-backdrop-contrast:  ;
+  --tw-backdrop-grayscale:  ;
+  --tw-backdrop-hue-rotate:  ;
+  --tw-backdrop-invert:  ;
+  --tw-backdrop-opacity:  ;
+  --tw-backdrop-saturate:  ;
+  --tw-backdrop-sepia:  ;
+  --tw-contain-size:  ;
+  --tw-contain-layout:  ;
+  --tw-contain-paint:  ;
+  --tw-contain-style:  ;
+}
+
+::backdrop {
+  --tw-border-spacing-x: 0;
+  --tw-border-spacing-y: 0;
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+  --tw-rotate: 0;
+  --tw-skew-x: 0;
+  --tw-skew-y: 0;
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  --tw-pan-x:  ;
+  --tw-pan-y:  ;
+  --tw-pinch-zoom:  ;
+  --tw-scroll-snap-strictness: proximity;
+  --tw-gradient-from-position:  ;
+  --tw-gradient-via-position:  ;
+  --tw-gradient-to-position:  ;
+  --tw-ordinal:  ;
+  --tw-slashed-zero:  ;
+  --tw-numeric-figure:  ;
+  --tw-numeric-spacing:  ;
+  --tw-numeric-fraction:  ;
+  --tw-ring-inset:  ;
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: var(--rssb-bg-page);
+  --tw-ring-color: var(--rssb-border-focus);
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+  --tw-blur:  ;
+  --tw-brightness:  ;
+  --tw-contrast:  ;
+  --tw-grayscale:  ;
+  --tw-hue-rotate:  ;
+  --tw-invert:  ;
+  --tw-saturate:  ;
+  --tw-sepia:  ;
+  --tw-drop-shadow:  ;
+  --tw-backdrop-blur:  ;
+  --tw-backdrop-brightness:  ;
+  --tw-backdrop-contrast:  ;
+  --tw-backdrop-grayscale:  ;
+  --tw-backdrop-hue-rotate:  ;
+  --tw-backdrop-invert:  ;
+  --tw-backdrop-opacity:  ;
+  --tw-backdrop-saturate:  ;
+  --tw-backdrop-sepia:  ;
+  --tw-contain-size:  ;
+  --tw-contain-layout:  ;
+  --tw-contain-paint:  ;
+  --tw-contain-style:  ;
+}/*
+! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com
+*//*
+1. Prevent padding and border from affecting element width. (https://github.com/mozdevs/cssremedy/issues/4)
+2. Allow adding a border to an element by just adding a border-width. (https://github.com/tailwindcss/tailwindcss/pull/116)
+*/
+
+*,
+::before,
+::after {
+  box-sizing: border-box; /* 1 */
+  border-width: 0; /* 2 */
+  border-style: solid; /* 2 */
+  border-color: var(--rssb-border-default); /* 2 */
+}
+
+::before,
+::after {
+  --tw-content: '';
+}
+
+/*
+1. Use a consistent sensible line-height in all browsers.
+2. Prevent adjustments of font size after orientation changes in iOS.
+3. Use a more readable tab size.
+4. Use the user's configured `sans` font-family by default.
+5. Use the user's configured `sans` font-feature-settings by default.
+6. Use the user's configured `sans` font-variation-settings by default.
+7. Disable tap highlights on iOS
+*/
+
+html,
+:host {
+  line-height: 1.5; /* 1 */
+  -webkit-text-size-adjust: 100%; /* 2 */
+  -moz-tab-size: 4; /* 3 */
+  tab-size: 4; /* 3 */
+  font-family: var(--rssb-font-sans); /* 4 */
+  font-feature-settings: normal; /* 5 */
+  font-variation-settings: normal; /* 6 */
+  -webkit-tap-highlight-color: transparent; /* 7 */
+}
+
+/*
+1. Remove the margin in all browsers.
+2. Inherit line-height from `html` so users can set them as a class directly on the `html` element.
+*/
+
+body {
+  margin: 0; /* 1 */
+  line-height: inherit; /* 2 */
+}
+
+/*
+1. Add the correct height in Firefox.
+2. Correct the inheritance of border color in Firefox. (https://bugzilla.mozilla.org/show_bug.cgi?id=190655)
+3. Ensure horizontal rules are visible by default.
+*/
+
+hr {
+  height: 0; /* 1 */
+  color: inherit; /* 2 */
+  border-top-width: 1px; /* 3 */
+}
+
+/*
+Add the correct text decoration in Chrome, Edge, and Safari.
+*/
+
+abbr:where([title]) {
+  text-decoration: underline dotted;
+}
+
+/*
+Remove the default font size and weight for headings.
+*/
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+/*
+Reset links to optimize for opt-in styling instead of opt-out.
+*/
+
+a {
+  color: inherit;
+  text-decoration: inherit;
+}
+
+/*
+Add the correct font weight in Edge and Safari.
+*/
+
+b,
+strong {
+  font-weight: bolder;
+}
+
+/*
+1. Use the user's configured `mono` font-family by default.
+2. Use the user's configured `mono` font-feature-settings by default.
+3. Use the user's configured `mono` font-variation-settings by default.
+4. Correct the odd `em` font sizing in all browsers.
+*/
+
+code,
+kbd,
+samp,
+pre {
+  font-family: var(--rssb-font-mono); /* 1 */
+  font-feature-settings: normal; /* 2 */
+  font-variation-settings: normal; /* 3 */
+  font-size: 1em; /* 4 */
+}
+
+/*
+Add the correct font size in all browsers.
+*/
+
+small {
+  font-size: 80%;
+}
+
+/*
+Prevent `sub` and `sup` elements from affecting the line height in all browsers.
+*/
+
+sub,
+sup {
+  font-size: 75%;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+
+sub {
+  bottom: -0.25em;
+}
+
+sup {
+  top: -0.5em;
+}
+
+/*
+1. Remove text indentation from table contents in Chrome and Safari. (https://bugs.chromium.org/p/chromium/issues/detail?id=999088, https://bugs.webkit.org/show_bug.cgi?id=201297)
+2. Correct table border color inheritance in all Chrome and Safari. (https://bugs.chromium.org/p/chromium/issues/detail?id=935729, https://bugs.webkit.org/show_bug.cgi?id=195016)
+3. Remove gaps between table borders by default.
+*/
+
+table {
+  text-indent: 0; /* 1 */
+  border-color: inherit; /* 2 */
+  border-collapse: collapse; /* 3 */
+}
+
+/*
+1. Change the font styles in all browsers.
+2. Remove the margin in Firefox and Safari.
+3. Remove default padding in all browsers.
+*/
+
+button,
+input,
+optgroup,
+select,
+textarea {
+  font-family: inherit; /* 1 */
+  font-feature-settings: inherit; /* 1 */
+  font-variation-settings: inherit; /* 1 */
+  font-size: 100%; /* 1 */
+  font-weight: inherit; /* 1 */
+  line-height: inherit; /* 1 */
+  letter-spacing: inherit; /* 1 */
+  color: inherit; /* 1 */
+  margin: 0; /* 2 */
+  padding: 0; /* 3 */
+}
+
+/*
+Remove the inheritance of text transform in Edge and Firefox.
+*/
+
+button,
+select {
+  text-transform: none;
+}
+
+/*
+1. Correct the inability to style clickable types in iOS and Safari.
+2. Remove default button styles.
+*/
+
+button,
+input:where([type='button']),
+input:where([type='reset']),
+input:where([type='submit']) {
+  -webkit-appearance: button; /* 1 */
+  background-color: transparent; /* 2 */
+  background-image: none; /* 2 */
+}
+
+/*
+Use the modern Firefox focus style for all focusable elements.
+*/
+
+:-moz-focusring {
+  outline: auto;
+}
+
+/*
+Remove the additional `:invalid` styles in Firefox. (https://github.com/mozilla/gecko-dev/blob/2f9eacd9d3d995c937b4251a5557d95d494c9be1/layout/style/res/forms.css#L728-L737)
+*/
+
+:-moz-ui-invalid {
+  box-shadow: none;
+}
+
+/*
+Add the correct vertical alignment in Chrome and Firefox.
+*/
+
+progress {
+  vertical-align: baseline;
+}
+
+/*
+Correct the cursor style of increment and decrement buttons in Safari.
+*/
+
+::-webkit-inner-spin-button,
+::-webkit-outer-spin-button {
+  height: auto;
+}
+
+/*
+1. Correct the odd appearance in Chrome and Safari.
+2. Correct the outline style in Safari.
+*/
+
+[type='search'] {
+  -webkit-appearance: textfield; /* 1 */
+  outline-offset: -2px; /* 2 */
+}
+
+/*
+Remove the inner padding in Chrome and Safari on macOS.
+*/
+
+::-webkit-search-decoration {
+  -webkit-appearance: none;
+}
+
+/*
+1. Correct the inability to style clickable types in iOS and Safari.
+2. Change font properties to `inherit` in Safari.
+*/
+
+::-webkit-file-upload-button {
+  -webkit-appearance: button; /* 1 */
+  font: inherit; /* 2 */
+}
+
+/*
+Add the correct display in Chrome and Safari.
+*/
+
+summary {
+  display: list-item;
+}
+
+/*
+Removes the default spacing and border for appropriate elements.
+*/
+
+blockquote,
+dl,
+dd,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+hr,
+figure,
+p,
+pre {
+  margin: 0;
+}
+
+fieldset {
+  margin: 0;
+  padding: 0;
+}
+
+legend {
+  padding: 0;
+}
+
+ol,
+ul,
+menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/*
+Reset default styling for dialogs.
+*/
+dialog {
+  padding: 0;
+}
+
+/*
+Prevent resizing textareas horizontally by default.
+*/
+
+textarea {
+  resize: vertical;
+}
+
+/*
+1. Reset the default placeholder opacity in Firefox. (https://github.com/tailwindlabs/tailwindcss/issues/3300)
+2. Set the default placeholder color to the user's configured gray 400 color.
+*/
+
+input::placeholder,
+textarea::placeholder {
+  opacity: 1; /* 1 */
+  color: var(--rssb-text-muted); /* 2 */
+}
+
+/*
+Set the default cursor for buttons.
+*/
+
+button,
+[role="button"] {
+  cursor: pointer;
+}
+
+/*
+Make sure disabled buttons don't get the pointer cursor.
+*/
+:disabled {
+  cursor: default;
+}
+
+/*
+1. Make replaced elements `display: block` by default. (https://github.com/mozdevs/cssremedy/issues/14)
+2. Add `vertical-align: middle` to align replaced elements more sensibly by default. (https://github.com/jensimmons/cssremedy/issues/14#issuecomment-634934210)
+   This can trigger a poorly considered lint error in some tools but is included by design.
+*/
+
+img,
+svg,
+video,
+canvas,
+audio,
+iframe,
+embed,
+object {
+  display: block; /* 1 */
+  vertical-align: middle; /* 2 */
+}
+
+/*
+Constrain images and videos to the parent width and preserve their intrinsic aspect ratio. (https://github.com/mozdevs/cssremedy/issues/14)
+*/
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Make elements with the HTML hidden attribute stay hidden by default */
+[hidden]:where(:not([hidden="until-found"])) {
+  display: none;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+.relative {
+  position: relative;
+}
+.m-0 {
+  margin: var(--rssb-space-0);
+}
+.mt-4 {
+  margin-top: var(--rssb-space-4);
+}
+.inline-block {
+  display: inline-block;
+}
+.inline {
+  display: inline;
+}
+.flex {
+  display: flex;
+}
+.inline-flex {
+  display: inline-flex;
+}
+.grid {
+  display: grid;
+}
+.size-empty-state-media-sm {
+  width: var(--rssb-empty-state-media-sm);
+  height: var(--rssb-empty-state-media-sm);
+}
+.size-icon-16 {
+  width: var(--rssb-icon-16);
+  height: var(--rssb-icon-16);
+}
+.size-icon-20 {
+  width: var(--rssb-icon-20);
+  height: var(--rssb-icon-20);
+}
+.size-icon-24 {
+  width: var(--rssb-icon-24);
+  height: var(--rssb-icon-24);
+}
+.h-button-md-height {
+  height: var(--rssb-button-md-height);
+}
+.min-h-chart-md-height {
+  min-height: var(--rssb-chart-md-height);
+}
+.min-h-screen {
+  min-height: 100vh;
+}
+.w-full {
+  width: 100%;
+}
+.min-w-0 {
+  min-width: var(--rssb-space-0);
+}
+.max-w-measure-narrow {
+  max-width: var(--rssb-measure-narrow);
+}
+.flex-1 {
+  flex: 1 1 0%;
+}
+.shrink-0 {
+  flex-shrink: 0;
+}
+.select-none {
+  user-select: none;
+}
+.grid-cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.flex-col {
+  flex-direction: column;
+}
+.flex-wrap {
+  flex-wrap: wrap;
+}
+.items-start {
+  align-items: flex-start;
+}
+.items-center {
+  align-items: center;
+}
+.justify-center {
+  justify-content: center;
+}
+.justify-between {
+  justify-content: space-between;
+}
+.gap-12 {
+  gap: var(--rssb-space-12);
+}
+.gap-16 {
+  gap: var(--rssb-space-16);
+}
+.gap-2 {
+  gap: var(--rssb-space-2);
+}
+.gap-24 {
+  gap: var(--rssb-space-24);
+}
+.gap-4 {
+  gap: var(--rssb-space-4);
+}
+.gap-8 {
+  gap: var(--rssb-space-8);
+}
+.gap-button-md-gap {
+  gap: var(--rssb-button-md-gap);
+}
+.gap-x-16 {
+  column-gap: var(--rssb-space-16);
+}
+.gap-x-8 {
+  column-gap: var(--rssb-space-8);
+}
+.gap-y-4 {
+  row-gap: var(--rssb-space-4);
+}
+.gap-y-8 {
+  row-gap: var(--rssb-space-8);
+}
+.whitespace-nowrap {
+  white-space: nowrap;
+}
+.break-words {
+  overflow-wrap: break-word;
+}
+.rounded-button-radius {
+  border-radius: var(--rssb-button-radius);
+}
+.rounded-full {
+  border-radius: var(--rssb-radius-full);
+}
+.rounded-lg {
+  border-radius: var(--rssb-radius-lg);
+}
+.border {
+  border-width: var(--rssb-border-width);
+}
+.border-solid {
+  border-style: solid;
+}
+.border-\[\#3F35D6\] {
+  --tw-border-opacity: 1;
+  border-color: rgb(63 53 214 / var(--tw-border-opacity, 1));
+}
+.border-default {
+  border-color: var(--rssb-border-default);
+}
+.border-transparent {
+  border-color: transparent;
+}
+.bg-\[\#F9FAFB\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(249 250 251 / var(--tw-bg-opacity, 1));
+}
+.bg-info-subtle {
+  background-color: var(--rssb-bg-info-subtle);
+}
+.bg-primary {
+  background-color: var(--rssb-bg-primary);
+}
+.bg-primary-subtle {
+  background-color: var(--rssb-bg-primary-subtle);
+}
+.bg-surface {
+  background-color: var(--rssb-bg-surface);
+}
+.bg-warning-subtle {
+  background-color: var(--rssb-bg-warning-subtle);
+}
+.bg-gradient-to-r {
+  background-image: linear-gradient(to right, var(--tw-gradient-stops));
+}
+.from-\[\#3F35D6\] {
+  --tw-gradient-from: #3F35D6 var(--tw-gradient-from-position);
+  --tw-gradient-to: rgb(63 53 214 / 0) var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+}
+.to-\[\#6C63FF\] {
+  --tw-gradient-to: #6C63FF var(--tw-gradient-to-position);
+}
+.p-16 {
+  padding: var(--rssb-space-16);
+}
+.p-2 {
+  padding: var(--rssb-space-2);
+}
+.p-8 {
+  padding: var(--rssb-space-8);
+}
+.p-\[calc\(var\(--rssb-space-16\)_-_var\(--rssb-border-width\)\)\] {
+  padding: calc(var(--rssb-space-16) - var(--rssb-border-width));
+}
+.px-4 {
+  padding-left: var(--rssb-space-4);
+  padding-right: var(--rssb-space-4);
+}
+.px-8 {
+  padding-left: var(--rssb-space-8);
+  padding-right: var(--rssb-space-8);
+}
+.px-\[calc\(var\(--rssb-button-md-padding-x\)_-_var\(--rssb-border-width\)\)\] {
+  padding-left: calc(var(--rssb-button-md-padding-x) - var(--rssb-border-width));
+  padding-right: calc(var(--rssb-button-md-padding-x) - var(--rssb-border-width));
+}
+.py-32 {
+  padding-top: var(--rssb-space-32);
+  padding-bottom: var(--rssb-space-32);
+}
+.py-4 {
+  padding-top: var(--rssb-space-4);
+  padding-bottom: var(--rssb-space-4);
+}
+.py-button-md-padding-y {
+  padding-top: var(--rssb-button-md-padding-y);
+  padding-bottom: var(--rssb-button-md-padding-y);
+}
+.text-center {
+  text-align: center;
+}
+.align-middle {
+  vertical-align: middle;
+}
+.font-sans {
+  font-family: var(--rssb-font-sans);
+}
+.text-button-md-label {
+  font-size: var(--rssb-type-button-md-label-size);
+  line-height: var(--rssb-type-button-md-label-line-height);
+  font-weight: var(--rssb-type-button-md-label-weight);
+}
+.text-caption-bold {
+  font-size: var(--rssb-type-caption-bold-size);
+  line-height: var(--rssb-type-caption-bold-line-height);
+  font-weight: var(--rssb-type-caption-bold-weight);
+}
+.text-caption-medium {
+  font-size: var(--rssb-type-caption-medium-size);
+  line-height: var(--rssb-type-caption-medium-line-height);
+  font-weight: var(--rssb-type-caption-medium-weight);
+}
+.text-caption-regular {
+  font-size: var(--rssb-type-caption-regular-size);
+  line-height: var(--rssb-type-caption-regular-line-height);
+  font-weight: var(--rssb-type-caption-regular-weight);
+}
+.text-content-bold {
+  font-size: var(--rssb-type-content-bold-size);
+  line-height: var(--rssb-type-content-bold-line-height);
+  font-weight: var(--rssb-type-content-bold-weight);
+}
+.text-hero-bold {
+  font-size: var(--rssb-type-hero-bold-size);
+  line-height: var(--rssb-type-hero-bold-line-height);
+  font-weight: var(--rssb-type-hero-bold-weight);
+}
+.tabular-nums {
+  --tw-numeric-spacing: tabular-nums;
+  font-variant-numeric: var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction);
+}
+.text-\[\#3F35D6\] {
+  --tw-text-opacity: 1;
+  color: rgb(63 53 214 / var(--tw-text-opacity, 1));
+}
+.text-icon-brand {
+  color: var(--rssb-icon-brand);
+}
+.text-info {
+  color: var(--rssb-text-info);
+}
+.text-on-primary {
+  color: var(--rssb-text-on-primary);
+}
+.text-primary {
+  color: var(--rssb-text-primary);
+}
+.text-secondary {
+  color: var(--rssb-text-secondary);
+}
+.text-warning {
+  color: var(--rssb-text-warning);
+}
+.no-underline {
+  text-decoration-line: none;
+}
+.outline {
+  outline-style: solid;
+}
+.transition-\[background-color\2c color\2c border-color\2c box-shadow\] {
+  transition-property: background-color,color,border-color,box-shadow;
+}
+.transition-\[border-color\] {
+  transition-property: border-color;
+}
+.duration-fast {
+  transition-duration: var(--rssb-duration-fast);
+}
+.ease-standard {
+  transition-timing-function: var(--rssb-ease-standard);
+}
+@supports (corner-shape: superellipse(1.5)) {
+
+  .rounded-lg {
+    corner-shape: superellipse(1.5);
+  }
+
+  .rounded-button-radius {
+    corner-shape: superellipse(1.5);
+  }
+}
+.hover\:bg-primary-hover:hover {
+  background-color: var(--rssb-bg-primary-hover);
+}
+.hover\:text-on-primary:hover {
+  color: var(--rssb-text-on-primary);
+}
+.focus-visible\:focus-ring:focus-visible {
+  outline-style: solid;
+  outline-width: var(--rssb-focus-ring-width);
+  outline-offset: var(--rssb-focus-ring-offset);
+  outline-color: var(--rssb-border-focus);
+}
+.active\:bg-primary-pressed:active {
+  background-color: var(--rssb-bg-primary-pressed);
+}
+.active\:text-on-primary:active {
+  color: var(--rssb-text-on-primary);
+}
+.data-\[disabled\]\:cursor-not-allowed[data-disabled] {
+  cursor: not-allowed;
+}
+.data-\[loading\]\:cursor-progress[data-loading] {
+  cursor: progress;
+}
+.data-\[disabled\]\:border-transparent[data-disabled] {
+  border-color: transparent;
+}
+.data-\[disabled\]\:bg-primary-disabled[data-disabled] {
+  background-color: var(--rssb-bg-primary-disabled);
+}
+.data-\[disabled\]\:text-on-primary-disabled[data-disabled] {
+  color: var(--rssb-text-on-primary-disabled);
+}
+@media (prefers-reduced-motion: reduce) {
+
+  .motion-reduce\:transition-none {
+    transition-property: none;
+  }
+}</style></head>
+<body class="bg-page text-primary font-sans text-content-regular"><div class="min-h-screen bg-[#F9FAFB]"><header class="flex items-center gap-6 bg-white px-8 py-4 shadow-sm"><button aria-label="Menu" class="p-2"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" data-icon="Menu"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"></circle></svg></button><span class="text-xl font-bold text-[#3F35D6]">RSSB</span><nav class="flex gap-2"><a href="/" class="rounded-full border border-[#3F35D6] px-4 py-1.5 text-sm text-[#3F35D6]">Home</a><a href="/services" class="rounded-full px-4 py-1.5 text-sm text-gray-600">Services</a><a href="/settings" class="rounded-full px-4 py-1.5 text-sm text-gray-600">Settings</a></nav></header><div class="flex flex-col gap-6 p-8"><h1 class="text-3xl font-bold">Welcome Back, Jean!</h1><div data-rssb="alert" data-variant="warning" data-layout="inline" class="flex items-start gap-12 font-sans text-caption-regular rounded-lg p-16 bg-warning-subtle text-primary"><span aria-hidden="true" class="flex shrink-0 text-warning"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false" data-icon="status-warning" aria-hidden="true" class="inline-block shrink-0 size-icon-20"><path d="M12 9V14"></path><path d="M12.0001 21.4093H5.94005C2.47005 21.4093 1.02005 18.9293 2.70005 15.8993L5.82006 10.2793L8.76006 4.9993C10.5401 1.7893 13.4601 1.7893 15.2401 4.9993L18.1801 10.2893L21.3001 15.9093C22.9801 18.9393 21.5201 21.4193 18.0601 21.4193H12.0001V21.4093Z"></path><path d="M11.9945 17H12.0035" stroke-width="2"></path></svg></span><div class="flex min-w-0 flex-1 flex-col gap-4 break-words"><p class="text-caption-bold"><span class="sr-only">Warning: </span>Your Phone Number Is Not Verified</p><div>Verify it to receive payment messages.</div></div></div><div data-rssb="alert" data-variant="info" data-layout="inline" class="flex items-start gap-12 font-sans text-caption-regular rounded-lg p-16 bg-info-subtle text-primary"><span aria-hidden="true" class="flex shrink-0 text-info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false" data-icon="status-info" aria-hidden="true" class="inline-block shrink-0 size-icon-20"><path d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"></path><path d="M12 8V13"></path><path d="M11.9945 16H12.0035" stroke-width="2"></path></svg></span><div class="flex min-w-0 flex-1 flex-col gap-4 break-words"><p class="text-caption-bold"><span class="sr-only">Information: </span>New Services Available</p><div>Ejo Heza is now in the app.</div></div></div><div class="rounded-2xl bg-gradient-to-r from-[#3F35D6] to-[#6C63FF] p-8 text-white"><p class="text-2xl font-bold">Save for your future with Ejo Heza</p><div class="mt-4 flex gap-3"><button type="button" class="relative inline-flex shrink-0 select-none whitespace-nowrap font-sans focus-visible:focus-ring data-[disabled]:cursor-not-allowed transition-[background-color,color,border-color,box-shadow] duration-fast ease-standard motion-reduce:transition-none data-[loading]:cursor-progress bg-primary text-on-primary border-transparent hover:bg-primary-hover hover:text-on-primary active:bg-primary-pressed active:text-on-primary data-[disabled]:bg-primary-disabled data-[disabled]:text-on-primary-disabled data-[disabled]:border-transparent items-center justify-center align-middle no-underline rounded-button-radius border border-solid h-button-md-height py-button-md-padding-y gap-button-md-gap text-button-md-label [&amp;_svg]:size-button-md-icon [&amp;_svg]:shrink-0 px-[calc(var(--rssb-button-md-padding-x)_-_var(--rssb-border-width))]" data-rssb="button">Join Now</button><button type="button" class="relative inline-flex shrink-0 select-none whitespace-nowrap font-sans focus-visible:focus-ring data-[disabled]:cursor-not-allowed transition-[background-color,color,border-color,box-shadow] duration-fast ease-standard motion-reduce:transition-none data-[loading]:cursor-progress bg-primary text-on-primary border-transparent hover:bg-primary-hover hover:text-on-primary active:bg-primary-pressed active:text-on-primary data-[disabled]:bg-primary-disabled data-[disabled]:text-on-primary-disabled data-[disabled]:border-transparent items-center justify-center align-middle no-underline rounded-button-radius border border-solid h-button-md-height py-button-md-padding-y gap-button-md-gap text-button-md-label [&amp;_svg]:size-button-md-icon [&amp;_svg]:shrink-0 px-[calc(var(--rssb-button-md-padding-x)_-_var(--rssb-border-width))]" data-rssb="button">Learn More</button></div></div><div class="grid grid-cols-3 gap-6"><div data-rssb="stat-card" data-variant="card" class="grid min-w-0"><div data-rssb="card" data-variant="outline" data-padding="md" class="relative flex min-w-0 flex-col gap-8 rounded-lg border border-solid font-sans transition-[border-color] duration-fast ease-standard motion-reduce:transition-none [&amp;:has([data-card-link]):hover]:border-strong [&amp;:has([data-card-link]:focus-visible)]:focus-ring bg-surface text-primary border-default p-[calc(var(--rssb-space-16)_-_var(--rssb-border-width))]"><div class="flex min-w-0 flex-col"><div data-part="top" class="flex items-start justify-between gap-16"><div class="min-w-0 flex-1"><dl data-part="figure" class="m-0 flex min-w-0 flex-col gap-8"><dt data-part="label" class="m-0 break-words text-caption-medium text-secondary">Pension Savings</dt><dd data-part="value-row" class="m-0 flex min-w-0 flex-wrap items-center gap-x-16 gap-y-4"><span data-part="value" class="min-w-0 break-words tabular-nums text-hero-bold text-primary">1,284,000</span><span data-part="change" data-trend="flat" data-tone="neutral" class="flex min-w-0 flex-wrap items-center gap-x-8 text-caption-medium"><span class="flex items-center gap-4 text-secondary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false" data-icon="minus" aria-hidden="true" class="inline-block shrink-0 size-icon-16"><path d="M6 12H18"></path></svg><span class="sr-only">No change </span><span class="tabular-nums">4%</span></span></span></dd></dl></div></div></div></div></div><div data-rssb="stat-card" data-variant="card" class="grid min-w-0"><div data-rssb="card" data-variant="outline" data-padding="md" class="relative flex min-w-0 flex-col gap-8 rounded-lg border border-solid font-sans transition-[border-color] duration-fast ease-standard motion-reduce:transition-none [&amp;:has([data-card-link]):hover]:border-strong [&amp;:has([data-card-link]:focus-visible)]:focus-ring bg-surface text-primary border-default p-[calc(var(--rssb-space-16)_-_var(--rssb-border-width))]"><div class="flex min-w-0 flex-col"><div data-part="top" class="flex items-start justify-between gap-16"><div class="min-w-0 flex-1"><dl data-part="figure" class="m-0 flex min-w-0 flex-col gap-8"><dt data-part="label" class="m-0 break-words text-caption-medium text-secondary">Contributions</dt><dd data-part="value-row" class="m-0 flex min-w-0 flex-wrap items-center gap-x-16 gap-y-4"><span data-part="value" class="min-w-0 break-words tabular-nums text-hero-bold text-primary">36 months</span></dd></dl></div></div></div></div></div><div data-rssb="stat-card" data-variant="card" class="grid min-w-0"><div data-rssb="card" data-variant="outline" data-padding="md" class="relative flex min-w-0 flex-col gap-8 rounded-lg border border-solid font-sans transition-[border-color] duration-fast ease-standard motion-reduce:transition-none [&amp;:has([data-card-link]):hover]:border-strong [&amp;:has([data-card-link]:focus-visible)]:focus-ring bg-surface text-primary border-default p-[calc(var(--rssb-space-16)_-_var(--rssb-border-width))]"><div class="flex min-w-0 flex-col"><div data-part="top" class="flex items-start justify-between gap-16"><div class="min-w-0 flex-1"><dl data-part="figure" class="m-0 flex min-w-0 flex-col gap-8"><dt data-part="label" class="m-0 break-words text-caption-medium text-secondary">Medical Claims</dt><dd data-part="value-row" class="m-0 flex min-w-0 flex-wrap items-center gap-x-16 gap-y-4"><span data-part="value" class="min-w-0 break-words tabular-nums text-hero-bold text-primary">2</span></dd></dl></div></div></div></div></div><div data-rssb="stat-card" data-variant="card" class="grid min-w-0"><div data-rssb="card" data-variant="outline" data-padding="md" class="relative flex min-w-0 flex-col gap-8 rounded-lg border border-solid font-sans transition-[border-color] duration-fast ease-standard motion-reduce:transition-none [&amp;:has([data-card-link]):hover]:border-strong [&amp;:has([data-card-link]:focus-visible)]:focus-ring bg-surface text-primary border-default p-[calc(var(--rssb-space-16)_-_var(--rssb-border-width))]"><div class="flex min-w-0 flex-col"><div data-part="top" class="flex items-start justify-between gap-16"><div class="min-w-0 flex-1"><dl data-part="figure" class="m-0 flex min-w-0 flex-col gap-8"><dt data-part="label" class="m-0 break-words text-caption-medium text-secondary">Maternity</dt><dd data-part="value-row" class="m-0 flex min-w-0 flex-wrap items-center gap-x-16 gap-y-4"><span data-part="value" class="min-w-0 break-words tabular-nums text-hero-bold text-primary">None</span></dd></dl></div></div></div></div></div><div data-rssb="stat-card" data-variant="card" class="grid min-w-0"><div data-rssb="card" data-variant="outline" data-padding="md" class="relative flex min-w-0 flex-col gap-8 rounded-lg border border-solid font-sans transition-[border-color] duration-fast ease-standard motion-reduce:transition-none [&amp;:has([data-card-link]):hover]:border-strong [&amp;:has([data-card-link]:focus-visible)]:focus-ring bg-surface text-primary border-default p-[calc(var(--rssb-space-16)_-_var(--rssb-border-width))]"><div class="flex min-w-0 flex-col"><div data-part="top" class="flex items-start justify-between gap-16"><div class="min-w-0 flex-1"><dl data-part="figure" class="m-0 flex min-w-0 flex-col gap-8"><dt data-part="label" class="m-0 break-words text-caption-medium text-secondary">Ejo Heza</dt><dd data-part="value-row" class="m-0 flex min-w-0 flex-wrap items-center gap-x-16 gap-y-4"><span data-part="value" class="min-w-0 break-words tabular-nums text-hero-bold text-primary">84,000</span></dd></dl></div></div></div></div></div><div data-rssb="stat-card" data-variant="card" class="grid min-w-0"><div data-rssb="card" data-variant="outline" data-padding="md" class="relative flex min-w-0 flex-col gap-8 rounded-lg border border-solid font-sans transition-[border-color] duration-fast ease-standard motion-reduce:transition-none [&amp;:has([data-card-link]):hover]:border-strong [&amp;:has([data-card-link]:focus-visible)]:focus-ring bg-surface text-primary border-default p-[calc(var(--rssb-space-16)_-_var(--rssb-border-width))]"><div class="flex min-w-0 flex-col"><div data-part="top" class="flex items-start justify-between gap-16"><div class="min-w-0 flex-1"><dl data-part="figure" class="m-0 flex min-w-0 flex-col gap-8"><dt data-part="label" class="m-0 break-words text-caption-medium text-secondary">Dependants</dt><dd data-part="value-row" class="m-0 flex min-w-0 flex-wrap items-center gap-x-16 gap-y-4"><span data-part="value" class="min-w-0 break-words tabular-nums text-hero-bold text-primary">3</span></dd></dl></div></div></div></div></div></div><figure data-rssb="chart" data-variant="line" aria-labelledby="_R_q_-title" class="m-0 flex min-w-0 flex-col gap-16 font-sans"><div data-part="header" class="flex flex-wrap items-start gap-x-16 gap-y-8 justify-between"><div class="flex min-w-0 flex-1 flex-col gap-4"><h2 id="_R_q_-title" data-part="title" class="m-0 break-words text-content-bold text-primary"></h2><p id="_R_q_-summary" data-part="summary" class="m-0 break-words text-caption-regular text-secondary"></p></div></div><span id="_R_q_-keys" class="sr-only">Use the arrow keys to move between values.</span><div id="_R_q_-body" data-part="body" class="flex min-w-0 flex-col gap-16"><div data-part="empty" class="flex items-center justify-center min-h-chart-md-height"><div data-rssb="empty-state" data-variant="empty" data-size="sm" class="group/empty-state flex w-full flex-col font-sans items-center text-center gap-24 py-32"><div class="flex flex-col gap-16 items-center text-center"><div aria-hidden="true" data-slot="icon" class="flex shrink-0 items-center justify-center rounded-full size-empty-state-media-sm bg-primary-subtle text-icon-brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false" data-icon="chart" data-variant="bulk" aria-hidden="true" class="inline-block shrink-0 size-icon-24"><path d="M22 22H2C1.59 22 1.25 21.66 1.25 21.25C1.25 20.84 1.59 20.5 2 20.5H22C22.41 20.5 22.75 20.84 22.75 21.25C22.75 21.66 22.41 22 22 22Z" fill="currentColor" stroke="none"></path><path d="M9.75 4V22H14.25V4C14.25 2.9 13.8 2 12.45 2H11.55C10.2 2 9.75 2.9 9.75 4Z" fill="currentColor" stroke="none"></path><path d="M3 10V22H7V10C7 8.9 6.6 8 5.4 8H4.6C3.4 8 3 8.9 3 10Z" fill="currentColor" opacity="0.4" stroke="none"></path><path d="M17 15V22H21V15C21 13.9 20.6 13 19.4 13H18.6C17.4 13 17 13.9 17 15Z" fill="currentColor" opacity="0.4" stroke="none"></path></svg></div><div class="flex max-w-measure-narrow flex-col gap-4"><h3 class="text-primary text-content-bold">No data for this period</h3></div></div></div></div></div></figure></div></div></body></html>

@@ -3,15 +3,17 @@
 //
 //  1 tokens            7 check:docs
 //  2 validate:tokens   8 test:lint-usage
-//  3 check:tokens      9 build           (into .next-build, so a running dev server is untouched)
-//  4 check:contrast   10 test:components (every scripts/tests/*.test.mjs, 4 at a time, against a
-//  5 icons --check                        production server started from .next-build on :3318:
-//  6 specs --check                        pages load in milliseconds instead of compiling on
+//  3 check:tokens      9 test:checker    (the RSSB checker in ../checker: its rules, CLI, MCP, layout
+//  4 check:contrast                       lookup and render checks, and the docs examples)
+//  5 icons --check    10 build           (into .next-build, so a running dev server is untouched)
+//  6 specs --check    11 test:components (every scripts/tests/*.test.mjs, 4 at a time, against a
+//                                         production server started from .next-build on :3318:
+//                                         pages load in milliseconds instead of compiling on
 //                                         demand as `next dev` does)
-//                     11 check:export    (the static export, served as Netlify serves it: every page
+//                     12 check:export    (the static export, served as Netlify serves it: every page
 //                                         hydrates with no console or page error, in every theme and
 //                                         saved-preference state)
-//                     12 check:llms -- --no-build
+//                     13 check:llms -- --no-build
 //
 // test:components needs Playwright: a local `playwright` install, PLAYWRIGHT_PATH, or the copy in
 // ~/.claude/skills/extract-site/node_modules/playwright (this machine's default). VERIFY_BASE=<url>
@@ -31,6 +33,7 @@ const STEPS = [
   ["specs", "--check"],
   ["check:docs"],
   ["test:lint-usage"],
+  ["test:checker"],
   ["build"],
   ["test:components"],
   ["check:export"],

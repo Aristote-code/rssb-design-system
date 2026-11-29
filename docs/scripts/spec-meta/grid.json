@@ -1,0 +1,116 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/grid.spec.json. Only judgement lives here; props, values, defaults, tokens and sizes are read from registry/ui/grid.tsx and tokens/tokens.json. Stack was considered and not built: a flex parent with a spacing class is already strict (DESIGN.md, Spacing and layout).",
+  "name": "Grid",
+  "title": "Grid",
+  "status": "approved",
+  "summary": "Equal columns for a set of like things (figures, cards, services): one column on phones, two from 640, and 2, 3 or 4 from 1024, with a 16, 24 or 32 gap. The only column changes RSSB screens use, so every grid changes at the same widths.",
+  "group": "layout",
+  "page": "/components/grid",
+  "keywords": [
+    "grid",
+    "responsive grid",
+    "columns",
+    "card grid",
+    "tile grid",
+    "inline grid",
+    "layout grid",
+    "grid-cols",
+    "row of cards",
+    "stat row",
+    "masonry",
+    "layout primitive"
+  ],
+  "element": "div",
+  "importPath": "@/components/ui/grid",
+  "dependencies": [
+    "@/lib/cn (docs/lib/cn.ts)",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)",
+    "Exports: Grid"
+  ],
+  "variants": {},
+  "sizes": {},
+  "states": {
+    "default": {
+      "trigger": "Below 640 wide.",
+      "behaviour": "One column; items 16 (or the gap) apart, each as wide as the grid."
+    },
+    "sm": {
+      "trigger": "From 640 (breakpoint-sm).",
+      "behaviour": "Two equal columns for every columns value."
+    },
+    "lg": {
+      "trigger": "From 1024 (breakpoint-lg).",
+      "behaviour": "The columns value: 2, 3 or 4 equal columns. Items in a row stretch to the tallest."
+    }
+  },
+  "slots": {
+    "children": "The items: Cards, StatCards, DocumentItems; with as=\"ul\" or \"ol\", one <li> per item (className=\"grid\" on the li stretches the card inside)."
+  },
+  "inheritedProps": {
+    "aria-label": {
+      "description": "Names a list grid (as=\"ul\"): \"Your figures\"."
+    },
+    "className": {
+      "description": "Layout only (margin, placement). Never grid-cols, gap, colour or padding."
+    },
+    "ref": {
+      "type": "Ref<HTMLElement>",
+      "description": "Forwarded to the element."
+    }
+  },
+  "accessibility": [
+    "Only layout: it adds no role. The reading order is the source order at every width, so the order makes sense in one column.",
+    "A set of figures or records is a list (as=\"ul\" with an li each), named with aria-label, so screen readers say how many there are.",
+    "One column below 640, so nothing scrolls sideways and text can grow to 200% (WCAG 1.4.10 Reflow)."
+  ],
+  "related": [
+    {
+      "id": "stat-card",
+      "relation": "A row of figures on a dashboard is a Grid of StatCards."
+    },
+    {
+      "id": "card",
+      "relation": "Cards side by side sit in a Grid; selectable cards keep the grid the Card rules give."
+    },
+    {
+      "id": "description-list",
+      "relation": "Label and value pairs have their own columns prop; not a Grid."
+    },
+    {
+      "id": "table",
+      "relation": "Records compared by column are a Table, never a Grid of cards."
+    },
+    {
+      "id": "app-shell",
+      "relation": "Places the page; a Grid places like things inside it."
+    }
+  ],
+  "propAliases": {
+    "cols": "columns",
+    "columnCount": "columns",
+    "spacing": "gap",
+    "space": "gap",
+    "element": "as",
+    "component": "as",
+    "minChildWidth": "nothing: the columns are fixed per breakpoint",
+    "direction": "nothing: a row or column is a flex parent with a gap class"
+  },
+  "valueAliases": {
+    "columns": {
+      "two": "2",
+      "three": "3",
+      "four": "4",
+      "6": "4",
+      "12": "4"
+    },
+    "gap": {
+      "sm": "16",
+      "md": "24",
+      "lg": "32",
+      "8": "16",
+      "12": "16",
+      "40": "32",
+      "48": "32"
+    }
+  }
+}

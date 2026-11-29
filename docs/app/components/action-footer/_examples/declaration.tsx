@@ -16,29 +16,31 @@ const ROWS = [
 /* Employer: the monthly declaration; the total due stays beside Submit while the list scrolls. */
 export function MonthlyDeclaration() {
   return (
-    <ScrollArea aria-label="November 2026 declaration" fade={false} className="max-h-menu-max-height rounded-lg border border-default">
-      <Table aria-label="Employees declared for November 2026">
-        <TableHeader>
-          <TableRow>
-            <TableHead>Employee</TableHead>
-            <TableHead align="end">Gross salary (RWF)</TableHead>
-            <TableHead align="end">Pension (RWF)</TableHead>
-          </TableRow>
-        </TableHeader>
-        <TableBody>
-          {ROWS.map(([name, gross, pension]) => (
-            <TableRow key={name}>
-              <TableCell>{name}</TableCell>
-              <TableCell align="end">{gross}</TableCell>
-              <TableCell align="end">{pension}</TableCell>
+    <div className="rounded-lg border border-default">
+      <ScrollArea aria-label="November 2026 declaration" fade={false} className="max-h-menu-max-height">
+        <Table aria-label="Employees declared for November 2026">
+          <TableHeader>
+            <TableRow>
+              <TableHead>Employee</TableHead>
+              <TableHead align="end">Gross salary (RWF)</TableHead>
+              <TableHead align="end">Pension (RWF)</TableHead>
             </TableRow>
-          ))}
-        </TableBody>
-      </Table>
-      <ActionFooter position="sticky" start={<span className="text-caption-bold text-primary">Total due: RWF 176,700</span>}>
-        <Button variant="outline">Save draft</Button>
-        <Button>Submit declaration</Button>
-      </ActionFooter>
-    </ScrollArea>
+          </TableHeader>
+          <TableBody>
+            {ROWS.map(([name, gross, pension]) => (
+              <TableRow key={name}>
+                <TableCell>{name}</TableCell>
+                <TableCell align="end">{gross}</TableCell>
+                <TableCell align="end">{pension}</TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+        <ActionFooter position="sticky" start={<span className="text-caption-bold text-primary">Total due: RWF 176,700</span>}>
+          <Button variant="outline">Save draft</Button>
+          <Button>Submit declaration</Button>
+        </ActionFooter>
+      </ScrollArea>
+    </div>
   );
 }

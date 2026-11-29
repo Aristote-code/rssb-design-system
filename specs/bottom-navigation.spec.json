@@ -224,6 +224,11 @@
   "devWarnings": [],
   "related": [
     {
+      "id": "app-shell",
+      "relation": "The member shell draws the Bottom navigation below 1024 from bottomNavigation, with room left under the page.",
+      "available": true
+    },
+    {
       "id": "side-navigation",
       "relation": "The main navigation from 1024 up, and of the officer and employer tools at every width. A product uses one or the other at a given width, never both.",
       "available": true

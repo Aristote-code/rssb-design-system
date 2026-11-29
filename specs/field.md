@@ -98,7 +98,7 @@ import { Input } from "@/components/ui/input";
 
 export function PhoneNumberPage() {
   return (
-    <Fieldset legend={<h1 className="text-heading-3 text-primary">What is your phone number?</h1>} hint="We send a code to this number to confirm it is yours" required>
+    <Fieldset legend={<h1 className="text-feature-bold text-primary">What is your phone number?</h1>} hint="We send a code to this number to confirm it is yours" required>
       <Input label="Phone number" required type="tel" name="phone" autoComplete="tel" />
     </Fieldset>
   );

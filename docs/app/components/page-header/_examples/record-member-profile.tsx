@@ -12,7 +12,7 @@ export function MemberProfileHeader() {
       avatar={<Avatar size="xl" name="Uwase Mutoni" decorative />}
       title="Uwase Mutoni"
       badge={
-        <Badge size="md" variant="success" showDot>
+        <Badge size="md" variant="success" showIcon>
           Active
         </Badge>
       }

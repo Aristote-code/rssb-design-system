@@ -1,5 +1,6 @@
 // ErrorPage checks, run by npm run test:components (or: npm run test:components -- --only error-page).
-// Fixtures: /components/error-page/fixtures. Covers: each kind's illustration, code and h1; the
+// Fixtures: /components/error-page/fixtures. Covers: each kind's illustration, code and h1 (heading-3,
+// feature-bold with inShell); the
 // illustration decorative and 1.5x from 640; the main action (last) hovered or keyboard-focused plays
 // the illustration (data-active), the safe action does not; the support reference; below 640 the
 // actions stack full width with the main action on top; light and dark; console errors and axe.
@@ -25,6 +26,8 @@ for (const scheme of ["light", "dark"]) {
     }));
     check(r.ill === ill && r.hidden === "true" && r.code === code && (k === "forbidden" ? true : r.h1 === title), `${k}: ${ill} illustration (decorative), "${code}", h1 (${JSON.stringify(r)})`);
   }
+  const sizes = await page.evaluate(() => ["not-found", "in-shell"].map((k) => { const t = document.querySelector(`[data-case="${k}"] [data-part="title"]`); return `${getComputedStyle(t).fontSize}/${getComputedStyle(t).fontWeight}`; }));
+  check(sizes[0] === "40px/700" && sizes[1] === "24px/700", `title heading-3 on a page of its own, feature-bold inShell (${sizes})`);
   await ctx.close();
 }
 

@@ -66,7 +66,7 @@ export function ClaimDrawer({ claim }: { claim: Claim }) {
       <DrawerContent>
         <DrawerHeader icon="receipt-text">
           <DrawerTitle>Claim {claim.id}</DrawerTitle>
-          <DrawerDescription>Check the claim and decide whether to pay it.</DrawerDescription>
+          <DrawerDescription>Check the claim before you decide on its page.</DrawerDescription>
         </DrawerHeader>
         <DrawerBody>
           <DrawerDetails>
@@ -79,9 +79,11 @@ export function ClaimDrawer({ claim }: { claim: Claim }) {
         </DrawerBody>
         <DrawerFooter>
           <DrawerClose>
-            <Button variant="destructive">Reject</Button>
+            <Button variant="outline">Close</Button>
           </DrawerClose>
-          <Button>Approve claim</Button>
+          <Button asChild>
+            <a href={\`/claims/\${claim.id}\`}>Open claim</a>
+          </Button>
         </DrawerFooter>
       </DrawerContent>
     </Drawer>

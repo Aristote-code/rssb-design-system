@@ -1,0 +1,115 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/confirmation.spec.json. Only judgement lives here; props, values, defaults, tokens and sizes are read from registry/ui/confirmation.tsx and tokens/tokens.json.",
+  "name": "Confirmation",
+  "title": "Confirmation",
+  "status": "approved",
+  "summary": "The page after someone sends something (a claim, a declaration, a registration, a payment): a success icon, what was done as the page's h1, the reference number with Copy, what happens next and one way on.",
+  "group": "patterns",
+  "page": "/components/confirmation",
+  "keywords": [
+    "confirmation",
+    "confirmation page",
+    "confirmation panel",
+    "success page",
+    "success screen",
+    "thank you page",
+    "submitted",
+    "receipt page",
+    "reference number",
+    "what happens next",
+    "done page",
+    "panel"
+  ],
+  "element": "div",
+  "importPath": "@/components/ui/confirmation",
+  "dependencies": [
+    "@/lib/cn (docs/lib/cn.ts)",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)",
+    "RSSB Button (docs/registry/ui/button.tsx) and FeaturedIcon (docs/registry/ui/featured-icon.tsx), beside confirmation.tsx",
+    "RSSB Icon: icon.tsx and icon-data.ts (docs/registry/ui/)",
+    "Exports: Confirmation, defaultConfirmationText"
+  ],
+  "variants": {},
+  "sizes": {},
+  "states": {
+    "default": {
+      "trigger": "A Confirmation with a title.",
+      "behaviour": "A light success FeaturedIcon xl over the title (feature-bold, text-primary) and the description (content-regular, text-secondary), centred, at most measure-narrow wide."
+    },
+    "with-reference": {
+      "trigger": "reference is set.",
+      "behaviour": "A bg-subtle panel (radius-lg) with the label, the number in feature-bold (selectable) and a Copy Button (outline sm)."
+    },
+    "copied": {
+      "trigger": "Copy pressed.",
+      "behaviour": "The number goes to the clipboard; the Button reads \"Copied\" with tick-circle for two seconds and a status region announces it."
+    },
+    "with-next-steps": {
+      "trigger": "nextSteps is set.",
+      "behaviour": "\"What happens next\" over a numbered list (an array) or the node given (a Timeline), left-aligned in a border-default panel (radius-lg)."
+    }
+  },
+  "slots": {
+    "actions": "One primary Button, with an optional outline Button before it. Side by side and centred; full width and stacked below 640, the main action on top.",
+    "children": "A help line under the actions: the call centre number, a guide.",
+    "text": "The reference label, the next steps heading and the copy words, from the translation files."
+  },
+  "inheritedProps": {
+    "className": {
+      "description": "Layout only (margin). Never colour, padding or width."
+    },
+    "lang": {
+      "description": "The language of the words when it differs from the page's."
+    },
+    "ref": {
+      "type": "Ref<HTMLDivElement>",
+      "description": "Forwarded to the outer <div>."
+    }
+  },
+  "accessibility": [
+    "The title is the page's one h1 (titleAs=\"h2\" only inside a page that has its own h1); the next steps heading is one level under it.",
+    "The success icon is decorative: the title says what happened, so it never relies on the colour or the tick.",
+    "The reference is plain, selectable text named by its label; Copy is a real Button with a visible word, and \"Copied\" is announced in a status region.",
+    "Move focus to the title (tabIndex -1) when the page loads after a submit, so a screen reader starts at what happened.",
+    "Below 640 the actions are full width (large targets) with the main action on top."
+  ],
+  "related": [
+    {
+      "id": "featured-icon",
+      "relation": "Draws the success icon (light, success, xl)."
+    },
+    {
+      "id": "timeline",
+      "relation": "Named stages with times are a Timeline in nextSteps."
+    },
+    {
+      "id": "toast",
+      "relation": "A small change saved on a working page is a Toast, not a Confirmation page."
+    },
+    {
+      "id": "error-page",
+      "relation": "When the page itself cannot be shown; a failed send is an Alert on the form."
+    },
+    {
+      "id": "description-list",
+      "relation": "More details of what was sent (amounts, dates) go in a DescriptionList on the record's page, not here."
+    },
+    {
+      "id": "task-list",
+      "relation": "The tasks finished before sending."
+    }
+  ],
+  "propAliases": {
+    "heading": "title",
+    "message": "description",
+    "body": "description",
+    "referenceNumber": "reference",
+    "steps": "nextSteps",
+    "whatHappensNext": "nextSteps",
+    "primaryAction": "actions",
+    "buttons": "actions",
+    "icon": "nothing: the success icon is fixed",
+    "variant": "nothing: a Confirmation is always a success"
+  },
+  "valueAliases": {}
+}

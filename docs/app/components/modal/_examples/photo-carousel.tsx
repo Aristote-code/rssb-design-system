@@ -35,7 +35,7 @@ export function EvidencePhotos() {
             aria-roledescription="carousel"
             aria-label="Evidence photos"
             tabIndex={-1}
-            className="flex flex-col gap-12 outline-none"
+            className="flex flex-col gap-12 focus-visible:focus-ring"
             onKeyDown={(e) => {
               if (e.key === "ArrowRight") go(index + 1);
               if (e.key === "ArrowLeft") go(index - 1);

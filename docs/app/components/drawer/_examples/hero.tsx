@@ -28,7 +28,7 @@ export function ClaimDetail() {
       <DrawerContent>
         <DrawerHeader icon="receipt-text">
           <DrawerTitle>Claim CLM-2026-0142</DrawerTitle>
-          <DrawerDescription>Check the claim and decide whether to pay it.</DrawerDescription>
+          <DrawerDescription>Check the claim before you decide on its page.</DrawerDescription>
         </DrawerHeader>
         <DrawerBody>
           <DrawerDetails>
@@ -62,11 +62,11 @@ export function ClaimDetail() {
         </DrawerBody>
         <DrawerFooter>
           <DrawerClose>
-            <Button variant="destructive">Reject</Button>
+            <Button variant="outline">Close</Button>
           </DrawerClose>
-          <DrawerClose>
-            <Button leadingIcon="tick-circle">Approve claim</Button>
-          </DrawerClose>
+          <Button asChild>
+            <a href="#claim-clm-2026-0142">Open claim</a>
+          </Button>
         </DrawerFooter>
       </DrawerContent>
     </Drawer>

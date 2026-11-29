@@ -24,8 +24,9 @@
  * pattern) opened by SideNavigationTrigger, a "Menu" Button that TopBar draws for you: it slides in
  * from the left over bg-scrim, flush to the edge, 272 wide (never wider than the window minus
  * space-48); focus is trapped; Escape, a tap on the scrim, the close button or following a link
- * closes it, and focus goes back to the Menu button. There is no bottom navigation and no automatic
- * rail. mode="panel" or mode="drawer" pin one of the two.
+ * closes it, and focus goes back to the Menu button. Member apps use no drawer: below 1024 the Bottom
+ * navigation takes over (the App shell's member variant). There is no automatic rail. mode="panel"
+ * or mode="drawer" pin one of the two.
  *
  * Items: a link in a list (<ul>), 40 tall at least (control-md-height), radius-md, a 20 icon then the
  * label in content-accent; labels wrap, never cut. Rest: no fill, text-secondary, icon-default.

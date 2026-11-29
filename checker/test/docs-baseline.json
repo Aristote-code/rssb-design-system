@@ -1,0 +1,4 @@
+{
+  "note": "Findings of rssb check on the docs examples and pages (docs/app/components/*/_examples/*.tsx and */page.tsx) that are accepted. Empty since E5b: the docs pass their own checker, and test:checker fails on any finding. Fix the example, or fix the rule when the finding is wrong; do not add entries here.",
+  "findings": []
+}

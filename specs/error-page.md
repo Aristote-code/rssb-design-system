@@ -22,10 +22,33 @@ export default function NotFoundPage() {
 3. **Two actions at most:** a safe way back (outline), then the main action (primary) last. The main action animates the illustration.
 4. **Server errors always show `reference`,** and a help line in `children` to quote it on.
 5. **Maintenance** says until when and what is not affected; it has no code.
-6. **`titleAs="h2"`** inside an app shell whose TopBar already holds the h1.
+6. **The title is the page's h1, and its size follows the page.** Inside a signed-in App shell (staff, employer, member) set `inShell`: the shell stays, the error takes the main region and its title is the product page title (feature-bold, as a PageHeader title). On a public page or a page of its own leave it off: the title is heading-3. The TopBar never holds the h1 here; `titleAs="h2"` only where the page already has its h1.
 7. **Plain words:** no jokes, no "Oops", no blame, no technical detail. Send the matching HTTP status.
 
 ## Good examples
+
+### No access, inside the App shell
+
+```tsx
+import { Button } from "@/components/ui/button";
+import { ErrorPage } from "@/components/ui/error-page";
+
+export function CaseForbidden() {
+  return (
+    <ErrorPage
+      inShell
+      kind="forbidden"
+      description="Case CL-2026-00418 belongs to the Huye branch. Ask your branch manager if you need to work on it."
+      actions={
+        <>
+          <Button variant="outline" leadingIcon="arrow-left">Go back</Button>
+          <Button asChild><a href="/queue">Go to my queue</a></Button>
+        </>
+      }
+    />
+  );
+}
+```
 
 ### Not found
 

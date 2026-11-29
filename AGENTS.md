@@ -15,6 +15,7 @@ Read this, then `DESIGN.md`, before writing any RSSB UI. Then read the `specs/<c
 | `tokens/PROPOSALS.md` | Values not yet in Figma (all dark values among them) | No |
 | `docs/app/tokens.css` | The tokens as CSS variables `--rssb-<token>`. Generated | Never by hand: `npm run tokens` |
 | `docs/registry/tailwind/rssb-preset.cjs` | The RSSB Tailwind preset: one class per semantic token (`bg-surface`, `p-16`, `rounded-lg`, `text-content-regular`). Generated with `rssb-preset.d.cts` and `rssb-classes.json` (every class and the token it reads) | Never by hand: `npm run tokens` |
+| `checker/` | The RSSB checker: the `rssb` CLI, its MCP server (`rssb mcp`) and the `rssb` skill (`checker/skill/SKILL.md`). It reads every rule from the files above | When a rule it checks changes, with its test |
 | `docs/scripts/spec-meta/<component>.json` | Hand-written intent, a11y, group and page of a component; the docs nav, `DESIGN.md` Components table, spec build and tests discover components from these files | In a rules change |
 
 The docs site's own chrome (`docs/components/docs`, `docs/components/shell`, `--color-*`, `--space-*`, classes like `text-text-muted`, `text-sm` or `rounded-docs-sm`) is not part of the system. Never copy from it; `npm run lint:usage` flags it.
@@ -37,6 +38,7 @@ The docs site's own chrome (`docs/components/docs`, `docs/components/shell`, `--
 
 ## How to build with it
 
+0. Find the intent first. Look the request up in the [Prompt to layout guide](specs/prompt-to-layout.md) (live: `/components/prompt-to-layout`; `node checker/bin/rssb.mjs layout "<request>"` answers from it) and use the one layout (L1 to L12) and the one pattern it names; read that pattern's `specs/<pattern>.md`, Don'ts first, and the global rules in [Patterns overview and rules](specs/patterns-overview.md). Build the screen only from the components the pattern lists. When no intent fits, take the closest one and leave an `RSSB-GAP` marker (below); never invent a layout. Then follow steps 1 to 5 for each component.
 1. Find the component in the `DESIGN.md` Components table. Read its `specs/<id>.md`; check exact props and values in `specs/<id>.spec.json`.
 2. Copy `docs/registry/ui/<id>.tsx` into the product at `components/ui/<id>.tsx` unchanged (Button also needs `docs/lib/cn.ts`, `@radix-ui/react-slot`, `tokens.css` and the Icon files; Icon is `icon.tsx` plus `icon-data.ts`). Import it as the spec's `import.statement` says: `import { Button } from "@/components/ui/button";`.
 3. Use only props and values the spec lists. Layout (margin, `gap`, `w-full`) goes in `className`; never colour, height, padding, radius or font.
@@ -49,10 +51,12 @@ Run from `docs/`:
 
 ```sh
 npm run lint:usage -- "path/to/your/**/*.tsx" "path/to/your/**/*.css"
+node ../checker/bin/rssb.mjs check "path/to/your/**/*.tsx"
 npm run verify
 ```
 
 - `npm run lint:usage -- <files or globs>` checks your code: colour literals, raw px, unknown or docs-chrome CSS variables, primitive colour tokens and classes, arbitrary values where a preset class exists (`bg-[color:var(--rssb-bg-surface)]`: use `bg-surface`), docs-chrome classes, classes off the RSSB scale (`p-6`, `font-bold`), unknown props and values of every component with a spec, icon-only Buttons without `aria-label`, raw elements a component replaces (`<button>`), unknown icon names, icon sizes other than 16, 20 and 24 (or any size inside a Button), bulk (two-tone) icons inside a control (Button, form fields, menus), bold (solid) icons as a control's resting look (bold only marks a selected or active state), icon-only links and controls without a name, icons from anywhere but the RSSB Icon, raw `<svg>`. Each finding prints `file:line rule message (fix hint)`. Fix every finding; there is no ignore comment.
+- `node ../checker/bin/rssb.mjs check <files>` runs the lint:usage rules and the global and pattern rules the checker reads from the source (`--render` also renders a .tsx screen and measures it in a browser; `rssb check <url>` measures a running screen). `rssb fix <files>` applies the safe mechanical fixes (a screen in stock Tailwind units is translated to the RSSB classes of the same value) and rolls a file back if it renders smaller. How each rule is checked: `/components/rule-enforcement`.
 - `npm run verify` runs every check in order and stops at the first failure:
   1. `npm run tokens`: regenerate `tokens.css` and the Tailwind preset from `tokens.json`
   2. `npm run validate:tokens`: token file shape, names, values, usage notes, proposals listed
@@ -62,10 +66,11 @@ npm run verify
   6. `npm run specs -- --check`: `specs/*.spec.json` and the `DESIGN.md` Components table match the components (one per `docs/scripts/spec-meta/*.json`)
   7. `npm run check:docs`: every token, CSS variable, prop, value, icon name, link and command named in `DESIGN.md`, `AGENTS.md` and `specs/*.md` exists
   8. `npm run test:lint-usage`: the linter's fixtures, every component page, and every example in `DESIGN.md` and `specs/*.md`
-  9. `npm run test:components`: every `docs/scripts/tests/*.test.mjs` (Button keyboard, clicks, heights and inert links; Icon sizes; the preset; console errors and markdown twins on every page). Uses the server on port 3310, or starts `next dev` there (on 3319 when 3310 is taken by a server that does not answer); `VERIFY_BASE=<url>` uses another server. Needs Playwright: a local install, `PLAYWRIGHT_PATH`, or `~/.claude/skills/extract-site/node_modules/playwright`. With `AXE_PATH` (axe-core's `axe.min.js`) it also runs axe. One component only: `npm run test:components -- --only button` (or `npm run test:button`). Files run 4 at a time after every page is loaded once (`--jobs 1` runs them one after another); `npm run test:components -- --changed` runs only the components whose files differ from git HEAD (everything when a shared file changed)
-  10. `npm run build`: production build, into `.next-build` so a running dev server is not disturbed
-  11. `npm run check:export`: builds the static export (what Netlify serves) into a temporary folder, serves it as Netlify does, and opens every page in light, dark and with saved preferences (theme, closed sidebar groups); fails on any console or page error, such as a hydration mismatch
-  12. `npm run check:llms -- --no-build`: the llms.txt and markdown page export
+  9. `npm run test:checker`: the checker's own tests (rule loading, a failing and a passing case per rule, every good and bad example in `specs/*.md`, the fix command, CLI exit codes, the MCP handshake, the layout lookup, render checks) and the docs examples against its baseline (`checker/test/docs-baseline.json`)
+  10. `npm run test:components`: every `docs/scripts/tests/*.test.mjs` (Button keyboard, clicks, heights and inert links; Icon sizes; the preset; console errors and markdown twins on every page). Uses the server on port 3310, or starts `next dev` there (on 3319 when 3310 is taken by a server that does not answer); `VERIFY_BASE=<url>` uses another server. Needs Playwright: a local install, `PLAYWRIGHT_PATH`, or `~/.claude/skills/extract-site/node_modules/playwright`. With `AXE_PATH` (axe-core's `axe.min.js`) it also runs axe. One component only: `npm run test:components -- --only button` (or `npm run test:button`). Files run 4 at a time after every page is loaded once (`--jobs 1` runs them one after another); `npm run test:components -- --changed` runs only the components whose files differ from git HEAD (everything when a shared file changed)
+  11. `npm run build`: production build, into `.next-build` so a running dev server is not disturbed
+  12. `npm run check:export`: builds the static export (what Netlify serves) into a temporary folder, serves it as Netlify does, and opens every page in light, dark and with saved preferences (theme, closed sidebar groups); fails on any console or page error, such as a hydration mismatch
+  13. `npm run check:llms -- --no-build`: the llms.txt and markdown page export
 - Report the exact commands you ran and their result. Do not say "done" with a failing check.
 
 ## Adding a component

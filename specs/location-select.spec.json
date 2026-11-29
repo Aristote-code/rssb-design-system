@@ -1,0 +1,650 @@
+{
+  "name": "LocationSelect",
+  "title": "Location select",
+  "id": "location-select",
+  "status": "approved",
+  "summary": "A Rwandan address as Province, District, Sector, Cell and Village, each chosen from the level above: a Select for the province and Comboboxes below, each disabled until its parent is chosen, the levels under a change emptied, names in English, Kinyarwanda or French. The places are the service's reference data, passed as data.",
+  "group": "forms",
+  "page": "/components/location-select",
+  "generated": {
+    "by": "docs/scripts/build-specs.mjs",
+    "from": [
+      "docs/registry/ui/location-select.tsx",
+      "tokens/tokens.json",
+      "docs/scripts/spec-meta/location-select.json",
+      "docs/node_modules/@types/react/index.d.ts"
+    ],
+    "regenerate": "cd docs && npm run specs",
+    "note": "Generated file. Do not edit by hand; change the sources and regenerate."
+  },
+  "themes": {
+    "light": "Values from the RSSB Figma file (exceptions in tokens/PROPOSALS.md).",
+    "dark": "PROPOSAL, not yet in Figma (tokens/PROPOSALS.md section 1). Use the semantic tokens; never hard-code a dark value."
+  },
+  "import": {
+    "statement": "import { LocationSelect } from \"@/components/ui/location-select\";",
+    "path": "@/components/ui/location-select",
+    "registry": "docs/registry/ui/location-select.tsx",
+    "howToInstall": "Copy docs/registry/ui/location-select.tsx to components/ui/location-select.tsx unchanged.",
+    "dependencies": [
+      "RSSB Select (docs/registry/ui/select.tsx), Combobox (docs/registry/ui/combobox.tsx) and Field (docs/registry/ui/field.tsx), beside location-select.tsx, with their Radix and Icon files",
+      "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)",
+      "Exports: LocationSelect, locationName, defaultLocationSelectText"
+    ]
+  },
+  "element": "fieldset",
+  "replacesElements": [],
+  "extends": [
+    "Omit<React.FieldsetHTMLAttributes<HTMLFieldSetElement>, \"children\" | \"defaultValue\" | \"onChange\" | \"disabled\" | \"name\">"
+  ],
+  "props": [
+    {
+      "name": "legend",
+      "type": "ReactNode",
+      "default": null,
+      "required": true,
+      "source": "own",
+      "description": "The question: \"Where do you live?\", \"Address of the workplace\"."
+    },
+    {
+      "name": "hint",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "One sentence under the legend: \"As on your National ID\"."
+    },
+    {
+      "name": "error",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "The group's error, under the fields: \"Choose the sector where you live\". The levels named in errors draw border-error."
+    },
+    {
+      "name": "invalidLevels",
+      "type": "Partial<Record<LocationLevel, boolean>>",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "The levels in error (each draws border-error): { sector: true }; the others stay plain. Without it, every level draws the group's error. The message is the group's error."
+    },
+    {
+      "name": "data",
+      "type": "LocationNode[]",
+      "default": null,
+      "required": true,
+      "source": "own",
+      "description": "The places: the provinces, each with its districts, and so on down to villages. The service's reference data."
+    },
+    {
+      "name": "depth",
+      "type": "\"district\" | \"sector\" | \"cell\" | \"village\"",
+      "values": [
+        "district",
+        "sector",
+        "cell",
+        "village"
+      ],
+      "default": "village",
+      "required": false,
+      "source": "own",
+      "description": "The deepest level asked for: district, sector, cell or village (default)."
+    },
+    {
+      "name": "language",
+      "type": "\"en\" | \"rw\" | \"fr\"",
+      "values": [
+        "en",
+        "rw",
+        "fr"
+      ],
+      "default": "en",
+      "required": false,
+      "source": "own",
+      "description": "The language of the place names: en (default), rw or fr."
+    },
+    {
+      "name": "value",
+      "type": "LocationValue",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "The chosen values (controlled). Pair with onValueChange."
+    },
+    {
+      "name": "defaultValue",
+      "type": "LocationValue",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "The values at first (uncontrolled)."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: LocationValue, changed: LocationLevel) => void",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "Called with every level's value after a change; the levels under the changed one are emptied."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "Field names prefix: each level is sent as `${name}-province`, `${name}-district` ..."
+    },
+    {
+      "name": "required",
+      "type": "boolean",
+      "default": false,
+      "required": false,
+      "source": "own",
+      "description": "Every level must be answered: no marks. Without it the legend ends with \"(Optional)\"."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": false,
+      "required": false,
+      "source": "own",
+      "description": "Disables every level."
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "values": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "default": "md",
+      "required": false,
+      "source": "own",
+      "description": "sm 36, md 40 (default), lg 48, for every level."
+    },
+    {
+      "name": "text",
+      "type": "LocationSelectTextInput",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "The words, from the translation files."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "source": "inherited",
+      "description": "Layout only (margin, width)."
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "source": "inherited",
+      "description": "The fieldset's id; each level's control is <id>-<level>, for an ErrorSummary link."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLFieldSetElement>",
+      "default": null,
+      "required": false,
+      "source": "inherited",
+      "description": "Forwarded to the <fieldset>."
+    }
+  ],
+  "parts": [],
+  "words": {
+    "type": "LocationSelectText",
+    "defaults": "defaultLocationSelectText",
+    "provider": "LocationSelectTextProvider",
+    "items": [
+      {
+        "name": "label",
+        "type": "Record<LocationLevel, string>",
+        "description": "Each level's label: \"Province\", \"District\", \"Sector\", \"Cell\", \"Village\".",
+        "default": "{ province: \"Province\", district: \"District\", sector: \"Sector\", cell: \"Cell\", village: \"Village\" }"
+      },
+      {
+        "name": "placeholder",
+        "type": "Record<LocationLevel, string>",
+        "description": "The Select's placeholder and the Comboboxes' search text: \"Select a province\", \"Search sectors\".",
+        "default": "{ province: \"Select a province\", district: \"Search districts\", sector: \"Search sectors\", cell: \"Search cells\", village: \"Search villages\" }"
+      },
+      {
+        "name": "chooseFirst",
+        "type": "(parentLabel: string) => string",
+        "description": "The hint of a level waiting for the one above: \"Choose a district first\".",
+        "default": "(parent) => `Choose a ${parent.toLowerCase()} first`"
+      },
+      {
+        "name": "none",
+        "type": "(levelLabel: string, parentName: string) => string",
+        "description": "Shown in a list with no places: \"No sectors listed for Rulindo\".",
+        "default": "(level, parent) => `No ${level.toLowerCase()} listed for ${parent}`"
+      }
+    ]
+  },
+  "variants": [],
+  "sizes": [
+    {
+      "name": "sm",
+      "default": false,
+      "use": "36: a filter in a pointer-first desktop toolbar (depth district or sector).",
+      "height": {
+        "token": "control-sm-height",
+        "var": "--rssb-control-sm-height",
+        "value": "36px"
+      },
+      "tokens": [
+        "control-sm-height"
+      ]
+    },
+    {
+      "name": "md",
+      "default": true,
+      "use": "40: the default for forms and dialogs.",
+      "height": {
+        "token": "control-md-height",
+        "var": "--rssb-control-md-height",
+        "value": "40px",
+        "scaleStep": "space-40"
+      },
+      "tokens": [
+        "control-md-height"
+      ]
+    },
+    {
+      "name": "lg",
+      "default": false,
+      "use": "48: phone forms.",
+      "height": {
+        "token": "control-lg-height",
+        "var": "--rssb-control-lg-height",
+        "value": "48px",
+        "scaleStep": "space-48"
+      },
+      "tokens": [
+        "control-lg-height"
+      ]
+    }
+  ],
+  "states": [
+    {
+      "name": "default",
+      "trigger": "Nothing chosen.",
+      "behaviour": "Province is a Select with its placeholder; every level below is a disabled Combobox with the hint \"Choose a province first\" (and so on)."
+    },
+    {
+      "name": "chosen",
+      "trigger": "A level is chosen.",
+      "behaviour": "The next level is enabled with the places inside the chosen one; levels under a changed one are emptied."
+    },
+    {
+      "name": "no-places",
+      "trigger": "The chosen place has no children in data.",
+      "behaviour": "The next level's list says \"No sector listed for Rulindo\"."
+    },
+    {
+      "name": "error",
+      "trigger": "error set (with invalidLevels for the level to fix).",
+      "behaviour": "The group's message under the fields in text-error; the levels named draw border-error."
+    },
+    {
+      "name": "disabled",
+      "trigger": "disabled.",
+      "behaviour": "Every level disabled; nothing is sent."
+    }
+  ],
+  "slots": [
+    {
+      "name": "data",
+      "description": "The places: provinces, each with children down to villages. The service's reference data; the docs use a sample."
+    },
+    {
+      "name": "text",
+      "description": "Each level's label and placeholder, the \"choose first\" hint and the empty-list words, from the translation files."
+    }
+  ],
+  "sharedTokens": [],
+  "accessibility": [
+    "A native fieldset named by its legend, so every level is read with the question (\"Where do you live?, District\").",
+    "Each level is a labelled control: the Select's listbox for the province, a combobox (role combobox with a listbox) for the others, all keyboard-operable.",
+    "A level waiting for its parent is disabled with a visible hint that says which level to choose first.",
+    "Emptied levels are not announced as errors; the group's error names what to fix, and the level in error is marked aria-invalid.",
+    "Province uses autocomplete address-level1."
+  ],
+  "devWarnings": [],
+  "related": [
+    {
+      "id": "select",
+      "relation": "Draws the province; a single short list on its own is a Select.",
+      "available": true
+    },
+    {
+      "id": "combobox",
+      "relation": "Draws each level below the province; a single long list on its own is a Combobox.",
+      "available": true
+    },
+    {
+      "id": "field",
+      "relation": "The Fieldset holds the question, hint and error.",
+      "available": true
+    },
+    {
+      "id": "input",
+      "relation": "An address outside Rwanda, or a street and house number, is a set of Inputs.",
+      "available": true
+    }
+  ],
+  "propAliases": {
+    "options": "data",
+    "places": "data",
+    "levels": "depth",
+    "maxLevel": "depth",
+    "locale": "language",
+    "onChange": "onValueChange",
+    "label": "legend",
+    "errors": "error with invalidLevels"
+  },
+  "valueAliases": {
+    "depth": {
+      "province": "district",
+      "all": "village",
+      "full": "village"
+    },
+    "language": {
+      "kinyarwanda": "rw",
+      "english": "en",
+      "french": "fr",
+      "rw-RW": "rw",
+      "fr-FR": "fr"
+    }
+  },
+  "htmlAttributes": [
+    "about",
+    "accessKey",
+    "aria-activedescendant",
+    "aria-atomic",
+    "aria-autocomplete",
+    "aria-braillelabel",
+    "aria-brailleroledescription",
+    "aria-busy",
+    "aria-checked",
+    "aria-colcount",
+    "aria-colindex",
+    "aria-colindextext",
+    "aria-colspan",
+    "aria-controls",
+    "aria-current",
+    "aria-describedby",
+    "aria-description",
+    "aria-details",
+    "aria-disabled",
+    "aria-dropeffect",
+    "aria-errormessage",
+    "aria-expanded",
+    "aria-flowto",
+    "aria-grabbed",
+    "aria-haspopup",
+    "aria-hidden",
+    "aria-invalid",
+    "aria-keyshortcuts",
+    "aria-label",
+    "aria-labelledby",
+    "aria-level",
+    "aria-live",
+    "aria-modal",
+    "aria-multiline",
+    "aria-multiselectable",
+    "aria-orientation",
+    "aria-owns",
+    "aria-placeholder",
+    "aria-posinset",
+    "aria-pressed",
+    "aria-readonly",
+    "aria-relevant",
+    "aria-required",
+    "aria-roledescription",
+    "aria-rowcount",
+    "aria-rowindex",
+    "aria-rowindextext",
+    "aria-rowspan",
+    "aria-selected",
+    "aria-setsize",
+    "aria-sort",
+    "aria-valuemax",
+    "aria-valuemin",
+    "aria-valuenow",
+    "aria-valuetext",
+    "autoCapitalize",
+    "autoCorrect",
+    "autoFocus",
+    "autoSave",
+    "children",
+    "className",
+    "color",
+    "content",
+    "contentEditable",
+    "contextMenu",
+    "dangerouslySetInnerHTML",
+    "datatype",
+    "defaultChecked",
+    "dir",
+    "draggable",
+    "enterKeyHint",
+    "exportparts",
+    "hidden",
+    "id",
+    "inert",
+    "inlist",
+    "inputMode",
+    "is",
+    "itemID",
+    "itemProp",
+    "itemRef",
+    "itemScope",
+    "itemType",
+    "lang",
+    "nonce",
+    "onAbort",
+    "onAbortCapture",
+    "onAnimationEnd",
+    "onAnimationEndCapture",
+    "onAnimationIteration",
+    "onAnimationIterationCapture",
+    "onAnimationStart",
+    "onAnimationStartCapture",
+    "onAuxClick",
+    "onAuxClickCapture",
+    "onBeforeInput",
+    "onBeforeInputCapture",
+    "onBeforeToggle",
+    "onBlur",
+    "onBlurCapture",
+    "onCanPlay",
+    "onCanPlayCapture",
+    "onCanPlayThrough",
+    "onCanPlayThroughCapture",
+    "onChange",
+    "onChangeCapture",
+    "onClick",
+    "onClickCapture",
+    "onCompositionEnd",
+    "onCompositionEndCapture",
+    "onCompositionStart",
+    "onCompositionStartCapture",
+    "onCompositionUpdate",
+    "onCompositionUpdateCapture",
+    "onContextMenu",
+    "onContextMenuCapture",
+    "onCopy",
+    "onCopyCapture",
+    "onCut",
+    "onCutCapture",
+    "onDoubleClick",
+    "onDoubleClickCapture",
+    "onDrag",
+    "onDragCapture",
+    "onDragEnd",
+    "onDragEndCapture",
+    "onDragEnter",
+    "onDragEnterCapture",
+    "onDragExit",
+    "onDragExitCapture",
+    "onDragLeave",
+    "onDragLeaveCapture",
+    "onDragOver",
+    "onDragOverCapture",
+    "onDragStart",
+    "onDragStartCapture",
+    "onDrop",
+    "onDropCapture",
+    "onDurationChange",
+    "onDurationChangeCapture",
+    "onEmptied",
+    "onEmptiedCapture",
+    "onEncrypted",
+    "onEncryptedCapture",
+    "onEnded",
+    "onEndedCapture",
+    "onError",
+    "onErrorCapture",
+    "onFocus",
+    "onFocusCapture",
+    "onGotPointerCapture",
+    "onGotPointerCaptureCapture",
+    "onInput",
+    "onInputCapture",
+    "onInvalid",
+    "onInvalidCapture",
+    "onKeyDown",
+    "onKeyDownCapture",
+    "onKeyPress",
+    "onKeyPressCapture",
+    "onKeyUp",
+    "onKeyUpCapture",
+    "onLoad",
+    "onLoadCapture",
+    "onLoadStart",
+    "onLoadStartCapture",
+    "onLoadedData",
+    "onLoadedDataCapture",
+    "onLoadedMetadata",
+    "onLoadedMetadataCapture",
+    "onLostPointerCapture",
+    "onLostPointerCaptureCapture",
+    "onMouseDown",
+    "onMouseDownCapture",
+    "onMouseEnter",
+    "onMouseLeave",
+    "onMouseMove",
+    "onMouseMoveCapture",
+    "onMouseOut",
+    "onMouseOutCapture",
+    "onMouseOver",
+    "onMouseOverCapture",
+    "onMouseUp",
+    "onMouseUpCapture",
+    "onPaste",
+    "onPasteCapture",
+    "onPause",
+    "onPauseCapture",
+    "onPlay",
+    "onPlayCapture",
+    "onPlaying",
+    "onPlayingCapture",
+    "onPointerCancel",
+    "onPointerCancelCapture",
+    "onPointerDown",
+    "onPointerDownCapture",
+    "onPointerEnter",
+    "onPointerLeave",
+    "onPointerMove",
+    "onPointerMoveCapture",
+    "onPointerOut",
+    "onPointerOutCapture",
+    "onPointerOver",
+    "onPointerOverCapture",
+    "onPointerUp",
+    "onPointerUpCapture",
+    "onProgress",
+    "onProgressCapture",
+    "onRateChange",
+    "onRateChangeCapture",
+    "onReset",
+    "onResetCapture",
+    "onScroll",
+    "onScrollCapture",
+    "onScrollEnd",
+    "onScrollEndCapture",
+    "onSeeked",
+    "onSeekedCapture",
+    "onSeeking",
+    "onSeekingCapture",
+    "onSelect",
+    "onSelectCapture",
+    "onStalled",
+    "onStalledCapture",
+    "onSubmit",
+    "onSubmitCapture",
+    "onSuspend",
+    "onSuspendCapture",
+    "onTimeUpdate",
+    "onTimeUpdateCapture",
+    "onToggle",
+    "onTouchCancel",
+    "onTouchCancelCapture",
+    "onTouchEnd",
+    "onTouchEndCapture",
+    "onTouchMove",
+    "onTouchMoveCapture",
+    "onTouchStart",
+    "onTouchStartCapture",
+    "onTransitionCancel",
+    "onTransitionCancelCapture",
+    "onTransitionEnd",
+    "onTransitionEndCapture",
+    "onTransitionRun",
+    "onTransitionRunCapture",
+    "onTransitionStart",
+    "onTransitionStartCapture",
+    "onVolumeChange",
+    "onVolumeChangeCapture",
+    "onWaiting",
+    "onWaitingCapture",
+    "onWheel",
+    "onWheelCapture",
+    "part",
+    "popover",
+    "popoverTarget",
+    "popoverTargetAction",
+    "prefix",
+    "property",
+    "radioGroup",
+    "rel",
+    "resource",
+    "results",
+    "rev",
+    "role",
+    "security",
+    "slot",
+    "spellCheck",
+    "style",
+    "suppressContentEditableWarning",
+    "suppressHydrationWarning",
+    "tabIndex",
+    "title",
+    "translate",
+    "typeof",
+    "unselectable",
+    "vocab"
+  ],
+  "htmlAttributeSets": {}
+}

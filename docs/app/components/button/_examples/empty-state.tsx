@@ -1,13 +1,17 @@
+import { NoEmployeesIllustration } from "@/registry/illustrations";
 import { Button } from "@/registry/ui/button";
+import { EmptyState } from "@/registry/ui/empty-state";
 
-export default function EmptyState() {
+/* The one primary action of an empty page sits in the EmptyState, with the picture for the scenario. */
+export default function EmptyStateCallToAction() {
   return (
-    <div className="flex w-full flex-col items-center gap-16 text-center">
-      <h4 className="text-content-bold text-primary">No employees yet</h4>
-      <p className="text-content-regular text-secondary">
-        Add the people you employ so you can declare their salaries and pay contributions.
-      </p>
-      <Button leadingIcon="user-add">Add your first employee</Button>
-    </div>
+    <EmptyState
+      media={<NoEmployeesIllustration />}
+      titleAs="h4"
+      title="No employees yet"
+      description="Add the people you employ so you can declare their salaries and pay contributions."
+      actions={<Button leadingIcon="user-add">Add your first employee</Button>}
+      className="w-full"
+    />
   );
 }

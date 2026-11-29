@@ -27,7 +27,7 @@
   "dependencies": [
     "@/lib/cn (docs/lib/cn.ts)",
     "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)",
-    "RSSB Input, Button, Badge, Avatar, Alert, EmptyState, Skeleton (and Spinner) and Icon"
+    "RSSB Input, IdNumberInput, Button, Badge, Avatar, Alert, EmptyState, Skeleton (and Spinner) and Icon"
   ],
   "variants": {},
   "sizes": {},
@@ -94,6 +94,10 @@
     {
       "id": "search-field",
       "relation": "A live search over a list; Lookup finds one exact record by its number."
+    },
+    {
+      "id": "id-number-input",
+      "relation": "idKind makes the Lookup field an IdNumberInput: cleaned pastes, printed groups, the clean number to onLookup."
     }
   ],
   "propAliases": {

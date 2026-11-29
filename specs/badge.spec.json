@@ -430,7 +430,7 @@
     },
     {
       "name": "showDot",
-      "description": "Optional, with showDot: a 6 dot (half of space-12) centred in an 8 box before the label, so the word sits 5 after it; in the label colour, text-muted for neutral. Decorative (aria-hidden). The status badge of a list, a table or a record header. Not with showIcon."
+      "description": "Optional, with showDot: a 6 dot (half of space-12) centred in an 8 box before the label, so the word sits 5 after it; in the label colour, text-muted for neutral. Decorative (aria-hidden). The status badge of a list or a table; a record page and its header take showIcon instead. Not with showIcon."
     }
   ],
   "sharedTokens": [

@@ -55,12 +55,14 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 export function Terms() {
   return (
     <div className="flex flex-col gap-16">
-      <ScrollArea aria-label="Terms of the pension scheme" className="max-h-menu-max-height rounded-lg border border-default bg-subtle">
-        <div className="flex flex-col gap-12 p-16 text-caption-regular text-secondary">
-          <p className="m-0">1. You can save any amount, at any time, by mobile money, bank or at an agent.</p>
-          <p className="m-0">2. From 55, your savings are paid to you as a monthly pension.</p>
-        </div>
-      </ScrollArea>
+      <div className="rounded-lg border border-default bg-subtle">
+        <ScrollArea aria-label="Terms of the pension scheme" className="max-h-menu-max-height">
+          <div className="flex flex-col gap-12 p-16 text-caption-regular text-secondary">
+            <p className="m-0">1. You can save any amount, at any time, by mobile money, bank or at an agent.</p>
+            <p className="m-0">2. From 55, your savings are paid to you as a monthly pension.</p>
+          </div>
+        </ScrollArea>
+      </div>
       <Checkbox label="I have read the terms and agree to them" name="terms" required />
     </div>
   );

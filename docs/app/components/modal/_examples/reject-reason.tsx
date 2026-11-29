@@ -45,7 +45,7 @@ export function RejectClaim() {
     <div className="flex flex-col items-center gap-12">
       <Modal open={open} onOpenChange={reset}>
         <ModalTrigger>
-          <Button variant="destructive" leadingIcon="close-circle">
+          <Button variant="outline" leadingIcon="close-circle">
             Reject claim
           </Button>
         </ModalTrigger>

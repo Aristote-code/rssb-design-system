@@ -1,0 +1,910 @@
+{
+  "name": "AppShell",
+  "title": "App shell",
+  "id": "app-shell",
+  "status": "approved",
+  "summary": "The frame of every RSSB product screen: the skip link, the Side navigation, the Top bar and the page's one main region, with the navigation each kind of user gets (staff, employer, member, public). The Side navigation floats beside the page from 1024; below it staff and employers get the drawer and members the Bottom navigation.",
+  "group": "layout",
+  "page": "/components/app-shell",
+  "generated": {
+    "by": "docs/scripts/build-specs.mjs",
+    "from": [
+      "docs/registry/ui/app-shell.tsx",
+      "tokens/tokens.json",
+      "docs/scripts/spec-meta/app-shell.json",
+      "docs/node_modules/@types/react/index.d.ts"
+    ],
+    "regenerate": "cd docs && npm run specs",
+    "note": "Generated file. Do not edit by hand; change the sources and regenerate."
+  },
+  "themes": {
+    "light": "Values from the RSSB Figma file (exceptions in tokens/PROPOSALS.md).",
+    "dark": "PROPOSAL, not yet in Figma (tokens/PROPOSALS.md section 1). Use the semantic tokens; never hard-code a dark value."
+  },
+  "import": {
+    "statement": "import { AppShell } from \"@/components/ui/app-shell\";",
+    "path": "@/components/ui/app-shell",
+    "registry": "docs/registry/ui/app-shell.tsx",
+    "howToInstall": "Copy docs/registry/ui/app-shell.tsx to components/ui/app-shell.tsx unchanged.",
+    "dependencies": [
+      "RSSB Side navigation (docs/registry/ui/side-navigation.tsx, and so drawer.tsx, dropdown-menu.tsx, tooltip.tsx)",
+      "RSSB Top bar (docs/registry/ui/top-bar.tsx), passed in by the product",
+      "RSSB Bottom navigation (docs/registry/ui/bottom-navigation.tsx), member apps",
+      "RSSB Skip link (docs/registry/ui/skip-link.tsx)",
+      "RSSB Button, Badge and Icon (docs/registry/ui/button.tsx, badge.tsx, icon.tsx, icon-data.ts)",
+      "@/lib/cn (docs/lib/cn.ts)",
+      "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)"
+    ]
+  },
+  "element": "div",
+  "replacesElements": [],
+  "extends": [
+    "Omit<React.HTMLAttributes<HTMLDivElement>, \"children\">"
+  ],
+  "props": [
+    {
+      "name": "variant",
+      "type": "\"staff\" | \"employer\" | \"member\" | \"public\"",
+      "values": [
+        "staff",
+        "employer",
+        "member",
+        "public"
+      ],
+      "default": "employer",
+      "required": false,
+      "source": "own",
+      "description": "Who uses the product. Default \"employer\"."
+    },
+    {
+      "name": "navigation",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "The Side navigation's content: SideNavigationHeader, one or more SideNavigationSection, SideNavigationFooter. Not for public."
+    },
+    {
+      "name": "navigationLabel",
+      "type": "string",
+      "default": "Main",
+      "required": false,
+      "source": "own",
+      "description": "The navigation landmarks' name. Default \"Main\"; from the translation files."
+    },
+    {
+      "name": "bottomNavigation",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "member: three to five BottomNavigationItem, the same destinations as the Side navigation, shown below 1024."
+    },
+    {
+      "name": "topBar",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "The product's TopBar: search or nothing at the start (the PageHeader holds the page title), then language, notifications and the UserChip. public: the TopBar with logo."
+    },
+    {
+      "name": "footer",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "public: the footer's content (links to help, privacy and terms, the copyright line), in a <footer>."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "default": null,
+      "required": true,
+      "source": "own",
+      "description": "The page: the PageHeader first, then its sections."
+    },
+    {
+      "name": "collapsed",
+      "type": "boolean",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "staff: controlled collapsed rail. Save it per person and pass it back."
+    },
+    {
+      "name": "defaultCollapsed",
+      "type": "boolean",
+      "default": false,
+      "required": false,
+      "source": "own",
+      "description": "staff: start collapsed (uncontrolled)."
+    },
+    {
+      "name": "onCollapsedChange",
+      "type": "(collapsed: boolean) => void",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "staff: called with true when the rail collapses and false when it expands."
+    },
+    {
+      "name": "persistCollapsed",
+      "type": "string | false",
+      "default": "APP_SHELL_COLLAPSED_KEY",
+      "required": false,
+      "source": "own",
+      "description": "staff, uncontrolled: save the collapsed rail in the browser (localStorage) under this key, or false to not save it. Default APP_SHELL_COLLAPSED_KEY."
+    },
+    {
+      "name": "navigationOpen",
+      "type": "boolean",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "staff and employer: controlled open state of the navigation drawer below 1024."
+    },
+    {
+      "name": "defaultNavigationOpen",
+      "type": "boolean",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "staff and employer: open the drawer on first render (uncontrolled)."
+    },
+    {
+      "name": "onNavigationOpenChange",
+      "type": "(open: boolean) => void",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "Called with true when the drawer opens and false when it closes."
+    },
+    {
+      "name": "layout",
+      "type": "\"auto\" | \"wide\" | \"compact\"",
+      "values": [
+        "auto",
+        "wide",
+        "compact"
+      ],
+      "default": "auto",
+      "required": false,
+      "source": "own",
+      "description": "\"auto\" (default) switches at 1024; \"wide\" or \"compact\" pins one layout, for a box narrower or wider than the window."
+    },
+    {
+      "name": "contained",
+      "type": "boolean",
+      "default": false,
+      "required": false,
+      "source": "own",
+      "description": "Draws the shell inside a box of a set height (previews): the page scrolls inside it and the main region is a named region, not a second <main>. Products leave it off."
+    },
+    {
+      "name": "mainId",
+      "type": "string",
+      "default": "main",
+      "required": false,
+      "source": "own",
+      "description": "The id of the main region, the skip link's target. Default \"main\"."
+    },
+    {
+      "name": "text",
+      "type": "Partial<AppShellText>",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "The words, from the translation files."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "source": "inherited",
+      "description": "Layout only. Never colour, padding, width or height: the shell sets them."
+    },
+    {
+      "name": "lang",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "source": "inherited",
+      "description": "The product's language when it differs from the page's (rw, en, fr)."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLDivElement>",
+      "default": null,
+      "required": false,
+      "source": "inherited",
+      "description": "Forwarded to the shell's root <div>."
+    }
+  ],
+  "parts": [],
+  "words": {
+    "type": "AppShellText",
+    "defaults": "defaultAppShellText",
+    "provider": "AppShellTextProvider",
+    "items": [
+      {
+        "name": "skipLink",
+        "type": "string",
+        "description": "The skip link.",
+        "default": "Skip to main content"
+      },
+      {
+        "name": "main",
+        "type": "string",
+        "description": "The name of the main region when contained (a preview inside another page's <main>).",
+        "default": "Page content"
+      },
+      {
+        "name": "collapseMenu",
+        "type": "string",
+        "description": "The Side navigation's collapse and expand buttons (staff).",
+        "default": "Collapse menu"
+      },
+      {
+        "name": "expandMenu",
+        "type": "string",
+        "description": "",
+        "default": "Expand menu"
+      },
+      {
+        "name": "closeMenu",
+        "type": "string",
+        "description": "The Side navigation drawer's close button and its title for screen readers (staff and employer, below 1024).",
+        "default": "Close menu"
+      },
+      {
+        "name": "menu",
+        "type": "string",
+        "description": "",
+        "default": "Menu"
+      }
+    ]
+  },
+  "variants": [
+    {
+      "name": "staff",
+      "default": false,
+      "intent": "RSSB officers' tools used all day: claims desk, benefits, compliance, back office.",
+      "use": "The Side navigation from 1024 with the Collapse menu button (the 80 rail, saved in the browser or per person); the app switcher when the officer works in several products; the drawer below 1024.",
+      "avoid": "Products for members, pensioners or employers.",
+      "tokens": {
+        "default": {
+          "background": {
+            "token": "bg-page",
+            "var": "--rssb-bg-page",
+            "light": "#ffffff",
+            "dark": "#10161d"
+          },
+          "label": {
+            "token": "text-primary",
+            "var": "--rssb-text-primary",
+            "light": "#10161d",
+            "dark": "#f9f9fb"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          }
+        },
+        "focus-visible": {
+          "background": {
+            "token": "bg-page",
+            "var": "--rssb-bg-page",
+            "light": "#ffffff",
+            "dark": "#10161d"
+          },
+          "label": {
+            "token": "text-primary",
+            "var": "--rssb-text-primary",
+            "light": "#10161d",
+            "dark": "#f9f9fb"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          },
+          "outline": {
+            "token": "border-focus",
+            "var": "--rssb-border-focus",
+            "light": "#3725c7",
+            "dark": "#afa8e9"
+          }
+        }
+      }
+    },
+    {
+      "name": "employer",
+      "default": true,
+      "intent": "Employers and health facilities: the employer portal, Ishema.",
+      "use": "The Side navigation from 1024, the drawer below 1024, opened by the Top bar's Menu button. No collapse, no app switcher.",
+      "avoid": "Officer tools (staff) and member apps (member).",
+      "tokens": {
+        "default": {
+          "background": {
+            "token": "bg-page",
+            "var": "--rssb-bg-page",
+            "light": "#ffffff",
+            "dark": "#10161d"
+          },
+          "label": {
+            "token": "text-primary",
+            "var": "--rssb-text-primary",
+            "light": "#10161d",
+            "dark": "#f9f9fb"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          }
+        },
+        "focus-visible": {
+          "background": {
+            "token": "bg-page",
+            "var": "--rssb-bg-page",
+            "light": "#ffffff",
+            "dark": "#10161d"
+          },
+          "label": {
+            "token": "text-primary",
+            "var": "--rssb-text-primary",
+            "light": "#10161d",
+            "dark": "#f9f9fb"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          },
+          "outline": {
+            "token": "border-focus",
+            "var": "--rssb-border-focus",
+            "light": "#3725c7",
+            "dark": "#afa8e9"
+          }
+        }
+      }
+    },
+    {
+      "name": "member",
+      "default": false,
+      "intent": "Members, pensioners and savers: member self-service, EjoHeza, the pensioner app.",
+      "use": "The Side navigation from 1024; below 1024 the Bottom navigation with the same three to five destinations and no Menu button.",
+      "avoid": "A product with more than five main destinations (use employer) or officers' tools.",
+      "tokens": {
+        "default": {
+          "background": {
+            "token": "bg-page",
+            "var": "--rssb-bg-page",
+            "light": "#ffffff",
+            "dark": "#10161d"
+          },
+          "label": {
+            "token": "text-primary",
+            "var": "--rssb-text-primary",
+            "light": "#10161d",
+            "dark": "#f9f9fb"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          }
+        },
+        "focus-visible": {
+          "background": {
+            "token": "bg-page",
+            "var": "--rssb-bg-page",
+            "light": "#ffffff",
+            "dark": "#10161d"
+          },
+          "label": {
+            "token": "text-primary",
+            "var": "--rssb-text-primary",
+            "light": "#10161d",
+            "dark": "#f9f9fb"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          },
+          "outline": {
+            "token": "border-focus",
+            "var": "--rssb-border-focus",
+            "light": "#3725c7",
+            "dark": "#afa8e9"
+          }
+        }
+      }
+    },
+    {
+      "name": "public",
+      "default": false,
+      "intent": "Pages anyone can open without signing in: statement and certificate verification, sign-in, errors.",
+      "use": "The Top bar with the product's logo, the page, and a footer with help, privacy and terms.",
+      "avoid": "Any signed-in product.",
+      "tokens": {
+        "default": {
+          "background": {
+            "token": "bg-page",
+            "var": "--rssb-bg-page",
+            "light": "#ffffff",
+            "dark": "#10161d"
+          },
+          "label": {
+            "token": "text-primary",
+            "var": "--rssb-text-primary",
+            "light": "#10161d",
+            "dark": "#f9f9fb"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          }
+        },
+        "focus-visible": {
+          "background": {
+            "token": "bg-page",
+            "var": "--rssb-bg-page",
+            "light": "#ffffff",
+            "dark": "#10161d"
+          },
+          "label": {
+            "token": "text-primary",
+            "var": "--rssb-text-primary",
+            "light": "#10161d",
+            "dark": "#f9f9fb"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          },
+          "outline": {
+            "token": "border-focus",
+            "var": "--rssb-border-focus",
+            "light": "#3725c7",
+            "dark": "#afa8e9"
+          }
+        }
+      }
+    }
+  ],
+  "sizes": [],
+  "states": [
+    {
+      "name": "default",
+      "trigger": "From breakpoint-lg (1024), layout auto.",
+      "behaviour": "bg-page; the Side navigation (272) floats space-16 from the window's top, bottom and start edges and stays in place while the window scrolls; the Top bar sticks to the top (z-sticky); the main region is padded space-32 and stacks its children space-32 apart."
+    },
+    {
+      "name": "collapsed",
+      "trigger": "staff, the Collapse menu button pressed (or collapsed / defaultCollapsed).",
+      "behaviour": "The Side navigation is the 80 rail (icons with tooltips); the page takes the room. Uncontrolled, the choice is saved in localStorage (persistCollapsed) and read back on the next visit."
+    },
+    {
+      "name": "drawer",
+      "trigger": "staff or employer, below breakpoint-lg (or layout compact).",
+      "behaviour": "No panel; the Top bar starts with the Menu button, which opens the Side navigation as a drawer from the start edge. The main region is padded space-16 across, space-24 down."
+    },
+    {
+      "name": "bottom-navigation",
+      "trigger": "member, below breakpoint-lg (or layout compact).",
+      "behaviour": "No panel and no Menu button; the Bottom navigation is fixed to the foot of the window (z-sticky) and the main region leaves space-64 + space-24 (and the safe area) under the page so the bar never covers it."
+    },
+    {
+      "name": "public",
+      "trigger": "variant public.",
+      "behaviour": "No navigation: the Top bar (with logo), the main region, then the footer (bg-surface, a border-default line on top, caption-regular text-secondary)."
+    },
+    {
+      "name": "skip-link-focused",
+      "trigger": "The first Tab on the page.",
+      "behaviour": "The Skip link shows at the top start corner as a primary Button md; Enter moves focus to the main region."
+    },
+    {
+      "name": "contained",
+      "trigger": "contained (previews only).",
+      "behaviour": "The shell fills its box: the page scrolls inside the box, the Side navigation is the box's height, the Bottom navigation is in the flow and the main region is a named region instead of <main>."
+    }
+  ],
+  "slots": [
+    {
+      "name": "navigation",
+      "description": "The Side navigation's content: SideNavigationHeader (logo, product name, who the person acts for; apps for staff only), one or more SideNavigationSection, SideNavigationFooter (Settings, Support, the UserChip). The shell draws the SideNavigation around it."
+    },
+    {
+      "name": "bottomNavigation",
+      "description": "member: three to five BottomNavigationItem, the same destinations as the Side navigation's main items, Home first. The shell draws the BottomNavigation around them."
+    },
+    {
+      "name": "topBar",
+      "description": "The product's TopBar: search (TopBarSearchTrigger) or nothing at the start, since the PageHeader holds the page title; then TopBarLanguage, TopBarNotifications and the UserChip. public: TopBar with logo."
+    },
+    {
+      "name": "children",
+      "description": "The page: one PageHeader first (its title is the page's h1), then the page's sections, in one of the page layouts (Patterns, Page layouts)."
+    },
+    {
+      "name": "footer",
+      "description": "public only: links to help, privacy and terms, and the copyright line."
+    }
+  ],
+  "sharedTokens": [],
+  "accessibility": [
+    "The Skip link is the first focusable element: Tab once, then Enter, and focus is in the main region (WCAG 2.4.1 Bypass blocks). Its words come from text.skipLink.",
+    "Keyboard order: the Skip link, the Side navigation (or, below 1024, the Top bar's Menu button), the Top bar, then the page.",
+    "One <main id=\"main\" tabIndex={-1}> per page; the Top bar's <header> is the banner; the Side navigation and the Bottom navigation are <nav> landmarks named by navigationLabel and never shown at the same time; a public page's <footer> is the contentinfo landmark.",
+    "One h1 per page: the PageHeader's title. The Top bar carries no h1 inside the shell unless the screen has no PageHeader.",
+    "After a client-side route change, useRouteFocus(pathname) moves focus to the page's h1 (or the main region), so a screen reader announces the new page and the next Tab starts in it.",
+    "Below 1024 the Side navigation is a modal drawer (APG Dialog (Modal)): focus moves in and is trapped; Escape, the scrim, the close button or a link closes it and focus returns to the Menu button.",
+    "member below 1024: the Bottom navigation replaces the drawer, so there is one menu, never two. The page leaves room under it so the last line and the focused element are never covered (WCAG 2.4.11).",
+    "Every region reflows at 390 without horizontal scrolling (WCAG 1.4.10); long Kinyarwanda and French labels wrap."
+  ],
+  "devWarnings": [
+    "AppShell: variant=\"member\" needs bottomNavigation (three to five BottomNavigationItem) for phones.",
+    "AppShell: footer is for variant=\"public\" only; signed-in products put Support in the Side navigation footer."
+  ],
+  "related": [
+    {
+      "id": "side-navigation",
+      "relation": "The navigation the shell draws from navigation; read its rules for items, counts, sections and the footer.",
+      "available": true
+    },
+    {
+      "id": "top-bar",
+      "relation": "The header the product passes as topBar; inside the shell it holds search and the person's controls, not the page title.",
+      "available": true
+    },
+    {
+      "id": "bottom-navigation",
+      "relation": "The member shell's navigation below 1024, drawn from bottomNavigation.",
+      "available": true
+    },
+    {
+      "id": "skip-link",
+      "relation": "Drawn first by the shell; place it yourself only on a page without the shell.",
+      "available": true
+    },
+    {
+      "id": "page-header",
+      "relation": "The first thing in the main region; its title is the page's h1.",
+      "available": true
+    },
+    {
+      "id": "auth-layout",
+      "relation": "Sign-in and account recovery: the content of a public shell's main region.",
+      "available": true
+    },
+    {
+      "id": "error-page",
+      "relation": "404, 403, 500 and maintenance: the content of the main region, in the product's own shell when the person is signed in.",
+      "available": true
+    }
+  ],
+  "propAliases": {
+    "nav": "navigation",
+    "sidebar": "navigation",
+    "sideNav": "navigation",
+    "menu": "navigation",
+    "header": "topBar",
+    "topbar": "topBar",
+    "appBar": "topBar",
+    "tabBar": "bottomNavigation",
+    "bottomNav": "bottomNavigation",
+    "type": "variant",
+    "kind": "variant",
+    "role": "variant",
+    "sidebarCollapsed": "collapsed",
+    "mini": "collapsed",
+    "rail": "collapsed",
+    "frame": "contained"
+  },
+  "valueAliases": {
+    "variant": {
+      "officer": "staff",
+      "admin": "staff",
+      "backoffice": "staff",
+      "back-office": "staff",
+      "internal": "staff",
+      "business": "employer",
+      "facility": "employer",
+      "partner": "employer",
+      "citizen": "member",
+      "customer": "member",
+      "pensioner": "member",
+      "user": "member",
+      "guest": "public",
+      "anonymous": "public",
+      "unauthenticated": "public"
+    },
+    "layout": {
+      "desktop": "wide",
+      "mobile": "compact",
+      "phone": "compact",
+      "responsive": "auto"
+    }
+  },
+  "htmlAttributes": [
+    "about",
+    "accessKey",
+    "aria-activedescendant",
+    "aria-atomic",
+    "aria-autocomplete",
+    "aria-braillelabel",
+    "aria-brailleroledescription",
+    "aria-busy",
+    "aria-checked",
+    "aria-colcount",
+    "aria-colindex",
+    "aria-colindextext",
+    "aria-colspan",
+    "aria-controls",
+    "aria-current",
+    "aria-describedby",
+    "aria-description",
+    "aria-details",
+    "aria-disabled",
+    "aria-dropeffect",
+    "aria-errormessage",
+    "aria-expanded",
+    "aria-flowto",
+    "aria-grabbed",
+    "aria-haspopup",
+    "aria-hidden",
+    "aria-invalid",
+    "aria-keyshortcuts",
+    "aria-label",
+    "aria-labelledby",
+    "aria-level",
+    "aria-live",
+    "aria-modal",
+    "aria-multiline",
+    "aria-multiselectable",
+    "aria-orientation",
+    "aria-owns",
+    "aria-placeholder",
+    "aria-posinset",
+    "aria-pressed",
+    "aria-readonly",
+    "aria-relevant",
+    "aria-required",
+    "aria-roledescription",
+    "aria-rowcount",
+    "aria-rowindex",
+    "aria-rowindextext",
+    "aria-rowspan",
+    "aria-selected",
+    "aria-setsize",
+    "aria-sort",
+    "aria-valuemax",
+    "aria-valuemin",
+    "aria-valuenow",
+    "aria-valuetext",
+    "autoCapitalize",
+    "autoCorrect",
+    "autoFocus",
+    "autoSave",
+    "className",
+    "color",
+    "content",
+    "contentEditable",
+    "contextMenu",
+    "dangerouslySetInnerHTML",
+    "datatype",
+    "defaultChecked",
+    "defaultValue",
+    "dir",
+    "draggable",
+    "enterKeyHint",
+    "exportparts",
+    "hidden",
+    "id",
+    "inert",
+    "inlist",
+    "inputMode",
+    "is",
+    "itemID",
+    "itemProp",
+    "itemRef",
+    "itemScope",
+    "itemType",
+    "lang",
+    "nonce",
+    "onAbort",
+    "onAbortCapture",
+    "onAnimationEnd",
+    "onAnimationEndCapture",
+    "onAnimationIteration",
+    "onAnimationIterationCapture",
+    "onAnimationStart",
+    "onAnimationStartCapture",
+    "onAuxClick",
+    "onAuxClickCapture",
+    "onBeforeInput",
+    "onBeforeInputCapture",
+    "onBeforeToggle",
+    "onBlur",
+    "onBlurCapture",
+    "onCanPlay",
+    "onCanPlayCapture",
+    "onCanPlayThrough",
+    "onCanPlayThroughCapture",
+    "onChange",
+    "onChangeCapture",
+    "onClick",
+    "onClickCapture",
+    "onCompositionEnd",
+    "onCompositionEndCapture",
+    "onCompositionStart",
+    "onCompositionStartCapture",
+    "onCompositionUpdate",
+    "onCompositionUpdateCapture",
+    "onContextMenu",
+    "onContextMenuCapture",
+    "onCopy",
+    "onCopyCapture",
+    "onCut",
+    "onCutCapture",
+    "onDoubleClick",
+    "onDoubleClickCapture",
+    "onDrag",
+    "onDragCapture",
+    "onDragEnd",
+    "onDragEndCapture",
+    "onDragEnter",
+    "onDragEnterCapture",
+    "onDragExit",
+    "onDragExitCapture",
+    "onDragLeave",
+    "onDragLeaveCapture",
+    "onDragOver",
+    "onDragOverCapture",
+    "onDragStart",
+    "onDragStartCapture",
+    "onDrop",
+    "onDropCapture",
+    "onDurationChange",
+    "onDurationChangeCapture",
+    "onEmptied",
+    "onEmptiedCapture",
+    "onEncrypted",
+    "onEncryptedCapture",
+    "onEnded",
+    "onEndedCapture",
+    "onError",
+    "onErrorCapture",
+    "onFocus",
+    "onFocusCapture",
+    "onGotPointerCapture",
+    "onGotPointerCaptureCapture",
+    "onInput",
+    "onInputCapture",
+    "onInvalid",
+    "onInvalidCapture",
+    "onKeyDown",
+    "onKeyDownCapture",
+    "onKeyPress",
+    "onKeyPressCapture",
+    "onKeyUp",
+    "onKeyUpCapture",
+    "onLoad",
+    "onLoadCapture",
+    "onLoadStart",
+    "onLoadStartCapture",
+    "onLoadedData",
+    "onLoadedDataCapture",
+    "onLoadedMetadata",
+    "onLoadedMetadataCapture",
+    "onLostPointerCapture",
+    "onLostPointerCaptureCapture",
+    "onMouseDown",
+    "onMouseDownCapture",
+    "onMouseEnter",
+    "onMouseLeave",
+    "onMouseMove",
+    "onMouseMoveCapture",
+    "onMouseOut",
+    "onMouseOutCapture",
+    "onMouseOver",
+    "onMouseOverCapture",
+    "onMouseUp",
+    "onMouseUpCapture",
+    "onPaste",
+    "onPasteCapture",
+    "onPause",
+    "onPauseCapture",
+    "onPlay",
+    "onPlayCapture",
+    "onPlaying",
+    "onPlayingCapture",
+    "onPointerCancel",
+    "onPointerCancelCapture",
+    "onPointerDown",
+    "onPointerDownCapture",
+    "onPointerEnter",
+    "onPointerLeave",
+    "onPointerMove",
+    "onPointerMoveCapture",
+    "onPointerOut",
+    "onPointerOutCapture",
+    "onPointerOver",
+    "onPointerOverCapture",
+    "onPointerUp",
+    "onPointerUpCapture",
+    "onProgress",
+    "onProgressCapture",
+    "onRateChange",
+    "onRateChangeCapture",
+    "onReset",
+    "onResetCapture",
+    "onScroll",
+    "onScrollCapture",
+    "onScrollEnd",
+    "onScrollEndCapture",
+    "onSeeked",
+    "onSeekedCapture",
+    "onSeeking",
+    "onSeekingCapture",
+    "onSelect",
+    "onSelectCapture",
+    "onStalled",
+    "onStalledCapture",
+    "onSubmit",
+    "onSubmitCapture",
+    "onSuspend",
+    "onSuspendCapture",
+    "onTimeUpdate",
+    "onTimeUpdateCapture",
+    "onToggle",
+    "onTouchCancel",
+    "onTouchCancelCapture",
+    "onTouchEnd",
+    "onTouchEndCapture",
+    "onTouchMove",
+    "onTouchMoveCapture",
+    "onTouchStart",
+    "onTouchStartCapture",
+    "onTransitionCancel",
+    "onTransitionCancelCapture",
+    "onTransitionEnd",
+    "onTransitionEndCapture",
+    "onTransitionRun",
+    "onTransitionRunCapture",
+    "onTransitionStart",
+    "onTransitionStartCapture",
+    "onVolumeChange",
+    "onVolumeChangeCapture",
+    "onWaiting",
+    "onWaitingCapture",
+    "onWheel",
+    "onWheelCapture",
+    "part",
+    "popover",
+    "popoverTarget",
+    "popoverTargetAction",
+    "prefix",
+    "property",
+    "radioGroup",
+    "rel",
+    "resource",
+    "results",
+    "rev",
+    "role",
+    "security",
+    "slot",
+    "spellCheck",
+    "style",
+    "suppressContentEditableWarning",
+    "suppressHydrationWarning",
+    "tabIndex",
+    "title",
+    "translate",
+    "typeof",
+    "unselectable",
+    "vocab"
+  ],
+  "htmlAttributeSets": {}
+}

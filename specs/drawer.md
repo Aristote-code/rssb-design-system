@@ -28,7 +28,7 @@ export function ClaimDrawer() {
       <DrawerContent>
         <DrawerHeader icon="receipt-text">
           <DrawerTitle>Claim CLM-2026-0142</DrawerTitle>
-          <DrawerDescription>Check the claim and decide whether to pay it.</DrawerDescription>
+          <DrawerDescription>Check the claim before you decide on its page.</DrawerDescription>
         </DrawerHeader>
         <DrawerBody>
           <DrawerDetails>
@@ -41,9 +41,11 @@ export function ClaimDrawer() {
         </DrawerBody>
         <DrawerFooter>
           <DrawerClose>
-            <Button variant="destructive">Reject</Button>
+            <Button variant="outline">Close</Button>
           </DrawerClose>
-          <Button>Approve claim</Button>
+          <Button asChild>
+            <a href="/claims/CLM-2026-0142">Open claim</a>
+          </Button>
         </DrawerFooter>
       </DrawerContent>
     </Drawer>
@@ -81,7 +83,8 @@ Sizes, from 640 wide: `sm` 400 (notifications, settings, a one-column form), `md
 7. **Busy.** While saving: the submit Button `loading`, Cancel `disabled`, `dismissible={false}` (Escape, scrim, dragging and Close all stop).
 8. **Never stack.** No modal and no second drawer on top of a drawer: a confirmation replaces the drawer's content.
 9. **One drawer for a table.** Control it with `open` and `onOpenChange` and fill it with the chosen row; each row's button is named for its row ("View Habimana Jean"). Focus goes back to that button on close.
-10. **Never restyle or reposition.** `className` is for layout only; width comes from `size`, and side, colours, padding, radius and the bottom sheet come from the component. Translate the close button's name with `closeLabel`.
+10. **Review surfaces.** Each document of a case is reviewed in a Drawer, so the case stays in view; the final Approve, Reject or Request changes decision is a Modal opened from the page, never from the drawer (rule 8).
+11. **Never restyle or reposition.** `className` is for layout only; width comes from `size`, and side, colours, padding, radius and the bottom sheet come from the component. Translate the close button's name with `closeLabel`.
 
 ## Good examples
 
@@ -102,7 +105,7 @@ export function ClaimDetail() {
       <DrawerContent>
         <DrawerHeader icon="receipt-text">
           <DrawerTitle>Claim CLM-2026-0142</DrawerTitle>
-          <DrawerDescription>Check the claim and decide whether to pay it.</DrawerDescription>
+          <DrawerDescription>Check the claim before you decide on its page.</DrawerDescription>
         </DrawerHeader>
         <DrawerBody>
           <DrawerDetails>
@@ -122,10 +125,49 @@ export function ClaimDetail() {
         </DrawerBody>
         <DrawerFooter>
           <DrawerClose>
-            <Button variant="destructive">Reject</Button>
+            <Button variant="outline">Close</Button>
           </DrawerClose>
-          <Button leadingIcon="tick-circle">Approve claim</Button>
+          <Button asChild>
+            <a href="/claims/CLM-2026-0142">Open claim</a>
+          </Button>
         </DrawerFooter>
+      </DrawerContent>
+    </Drawer>
+  );
+}
+```
+
+### Review one document of a case
+
+```tsx
+"use client";
+
+import { Button } from "@/components/ui/button";
+import { Drawer, DrawerBody, DrawerClose, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerTitle } from "@/components/ui/drawer";
+import { Radio, RadioGroup } from "@/components/ui/radio";
+
+export function ReviewDocument({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
+  return (
+    <Drawer open={open} onOpenChange={onOpenChange}>
+      <DrawerContent size="lg">
+        <form className="contents" onSubmit={(e) => e.preventDefault()}>
+          <DrawerHeader icon="document-text">
+            <DrawerTitle>Medical certificate</DrawerTitle>
+            <DrawerDescription>King Faisal Hospital, 30 October 2026. The case stays open behind this panel.</DrawerDescription>
+          </DrawerHeader>
+          <DrawerBody>
+            <RadioGroup legend="Is this document acceptable?" required>
+              <Radio value="accept" label="Accept" />
+              <Radio value="change" label="Ask for a new copy" />
+            </RadioGroup>
+          </DrawerBody>
+          <DrawerFooter>
+            <DrawerClose>
+              <Button variant="outline">Cancel</Button>
+            </DrawerClose>
+            <Button type="submit">Save review</Button>
+          </DrawerFooter>
+        </form>
       </DrawerContent>
     </Drawer>
   );

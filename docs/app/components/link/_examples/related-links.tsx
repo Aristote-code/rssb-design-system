@@ -2,7 +2,7 @@ import { Link } from "@/registry/ui/link";
 
 export function RelatedLinks() {
   return (
-    <nav aria-label="Related pages" className="grid gap-12">
+    <div className="grid gap-12">
       <h4 className="text-content-bold text-primary">Related pages</h4>
       <ul className="grid gap-12">
         <li>
@@ -21,6 +21,6 @@ export function RelatedLinks() {
           </Link>
         </li>
       </ul>
-    </nav>
+    </div>
   );
 }

@@ -1,0 +1,129 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/location-select.spec.json. Only judgement lives here; props, values, defaults, tokens and sizes are read from registry/ui/location-select.tsx and tokens/tokens.json. The fields are the RSSB Select (province) and Combobox (the levels below) inside a Fieldset.",
+  "name": "LocationSelect",
+  "title": "Location select",
+  "status": "approved",
+  "summary": "A Rwandan address as Province, District, Sector, Cell and Village, each chosen from the level above: a Select for the province and Comboboxes below, each disabled until its parent is chosen, the levels under a change emptied, names in English, Kinyarwanda or French. The places are the service's reference data, passed as data.",
+  "group": "forms",
+  "page": "/components/location-select",
+  "keywords": [
+    "address",
+    "location",
+    "cascading select",
+    "dependent dropdown",
+    "province district sector",
+    "cell village",
+    "administrative divisions",
+    "Rwanda address",
+    "intara akarere umurenge",
+    "region picker",
+    "chained select",
+    "where do you live"
+  ],
+  "element": "fieldset",
+  "importPath": "@/components/ui/location-select",
+  "dependencies": [
+    "RSSB Select (docs/registry/ui/select.tsx), Combobox (docs/registry/ui/combobox.tsx) and Field (docs/registry/ui/field.tsx), beside location-select.tsx, with their Radix and Icon files",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)",
+    "Exports: LocationSelect, locationName, defaultLocationSelectText"
+  ],
+  "variants": {},
+  "sizes": {
+    "sm": {
+      "use": "36: a filter in a pointer-first desktop toolbar (depth district or sector)."
+    },
+    "md": {
+      "use": "40: the default for forms and dialogs."
+    },
+    "lg": {
+      "use": "48: phone forms."
+    }
+  },
+  "states": {
+    "default": {
+      "trigger": "Nothing chosen.",
+      "behaviour": "Province is a Select with its placeholder; every level below is a disabled Combobox with the hint \"Choose a province first\" (and so on)."
+    },
+    "chosen": {
+      "trigger": "A level is chosen.",
+      "behaviour": "The next level is enabled with the places inside the chosen one; levels under a changed one are emptied."
+    },
+    "no-places": {
+      "trigger": "The chosen place has no children in data.",
+      "behaviour": "The next level's list says \"No sector listed for Rulindo\"."
+    },
+    "error": {
+      "trigger": "error set (with invalidLevels for the level to fix).",
+      "behaviour": "The group's message under the fields in text-error; the levels named draw border-error."
+    },
+    "disabled": {
+      "trigger": "disabled.",
+      "behaviour": "Every level disabled; nothing is sent."
+    }
+  },
+  "slots": {
+    "data": "The places: provinces, each with children down to villages. The service's reference data; the docs use a sample.",
+    "text": "Each level's label and placeholder, the \"choose first\" hint and the empty-list words, from the translation files."
+  },
+  "inheritedProps": {
+    "className": {
+      "description": "Layout only (margin, width)."
+    },
+    "id": {
+      "description": "The fieldset's id; each level's control is <id>-<level>, for an ErrorSummary link."
+    },
+    "ref": {
+      "type": "Ref<HTMLFieldSetElement>",
+      "description": "Forwarded to the <fieldset>."
+    }
+  },
+  "accessibility": [
+    "A native fieldset named by its legend, so every level is read with the question (\"Where do you live?, District\").",
+    "Each level is a labelled control: the Select's listbox for the province, a combobox (role combobox with a listbox) for the others, all keyboard-operable.",
+    "A level waiting for its parent is disabled with a visible hint that says which level to choose first.",
+    "Emptied levels are not announced as errors; the group's error names what to fix, and the level in error is marked aria-invalid.",
+    "Province uses autocomplete address-level1."
+  ],
+  "related": [
+    {
+      "id": "select",
+      "relation": "Draws the province; a single short list on its own is a Select."
+    },
+    {
+      "id": "combobox",
+      "relation": "Draws each level below the province; a single long list on its own is a Combobox."
+    },
+    {
+      "id": "field",
+      "relation": "The Fieldset holds the question, hint and error."
+    },
+    {
+      "id": "input",
+      "relation": "An address outside Rwanda, or a street and house number, is a set of Inputs."
+    }
+  ],
+  "propAliases": {
+    "options": "data",
+    "places": "data",
+    "levels": "depth",
+    "maxLevel": "depth",
+    "locale": "language",
+    "onChange": "onValueChange",
+    "label": "legend",
+    "errors": "error with invalidLevels"
+  },
+  "valueAliases": {
+    "depth": {
+      "province": "district",
+      "all": "village",
+      "full": "village"
+    },
+    "language": {
+      "kinyarwanda": "rw",
+      "english": "en",
+      "french": "fr",
+      "rw-RW": "rw",
+      "fr-FR": "fr"
+    }
+  }
+}

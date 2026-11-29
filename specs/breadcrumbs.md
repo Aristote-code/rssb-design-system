@@ -42,7 +42,7 @@ export function AttachmentsHeader() {
         <BreadcrumbItem href="/claims/CLM-2026-0142">CLM-2026-0142</BreadcrumbItem>
         <BreadcrumbItem>Attachments</BreadcrumbItem>
       </Breadcrumbs>
-      <h1 className="text-heading-3 text-primary">Attachments</h1>
+      <h1 className="text-feature-bold text-primary">Attachments</h1>
     </header>
   );
 }

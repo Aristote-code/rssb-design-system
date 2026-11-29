@@ -1,37 +1,32 @@
 # Side navigation: rules for agents
 
-Facts (props, values, tokens) are in [side-navigation.spec.json](side-navigation.spec.json), generated from the code; this file says how to choose. Copy `docs/registry/ui/side-navigation.tsx` to `components/ui/side-navigation.tsx` unchanged (it needs `button.tsx`, `badge.tsx`, `icon.tsx`, `icon-data.ts`, `tooltip.tsx` and `drawer.tsx`), then:
+Facts (props, values, tokens) are in [side-navigation.spec.json](side-navigation.spec.json), generated from the code; this file says how to choose. Copy `docs/registry/ui/side-navigation.tsx` to `components/ui/side-navigation.tsx` unchanged (it needs `button.tsx`, `badge.tsx`, `icon.tsx`, `icon-data.ts`, `tooltip.tsx` and `drawer.tsx`). Products never place it by hand: the [App shell](app-shell.md) draws it beside the page from the content you pass it, with the drawer or the Bottom navigation below 1024:
 
 ```tsx
 "use client";
 
-import {
-  SideNavigation,
-  SideNavigationHeader,
-  SideNavigationItem,
-  SideNavigationProvider,
-  SideNavigationSection,
-} from "@/components/ui/side-navigation";
+import { AppShell } from "@/components/ui/app-shell";
+import { SideNavigationHeader, SideNavigationItem, SideNavigationSection } from "@/components/ui/side-navigation";
 import { TopBar } from "@/components/ui/top-bar";
 
 export function Shell({ children }: { children: React.ReactNode }) {
   return (
-    <SideNavigationProvider>
-      <div className="flex items-start gap-16 bg-page lg:p-16">
-        <SideNavigation className="shrink-0 lg:sticky lg:top-16">
+    <AppShell
+      variant="employer"
+      navigation={
+        <>
           <SideNavigationHeader title="Employer portal" subtitle="Umucyo Builders Ltd" />
           <SideNavigationSection>
             <SideNavigationItem href="/" icon="home-3" current>
               Dashboard
             </SideNavigationItem>
           </SideNavigationSection>
-        </SideNavigation>
-        <div className="flex min-w-0 flex-1 flex-col">
-          <TopBar title="Dashboard" />
-          {children}
-        </div>
-      </div>
-    </SideNavigationProvider>
+        </>
+      }
+      topBar={<TopBar />}
+    >
+      {children}
+    </AppShell>
   );
 }
 ```
@@ -39,7 +34,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
 ## Rules
 
 1. **One per product, for its main destinations.** Views inside a page are Tabs; steps of a process are a Stepper. Never a second side navigation inside the page.
-2. **Wrap the shell in `SideNavigationProvider`** with the `TopBar`. From 1024 the navigation is a floating panel; below 1024 it is a drawer opened by the Menu button the TopBar draws. There is no bottom navigation. Leave `mode` out ("auto"); use `mode="panel"` only for a desktop-only back-office tool.
+2. **Below 1024 it depends on who uses the product.** Staff and employer products: a drawer opened by the Menu button the TopBar draws (the `AppShell` wraps them in `SideNavigationProvider` for you). Member apps: no drawer and no Menu button; the [Bottom navigation](bottom-navigation.md) takes over with the same destinations (the App shell's member variant). From 1024 it is always the floating panel. Leave `mode` out ("auto"); use `mode="panel"` only for a desktop-only back-office tool.
 3. **Items are links.** `href` (or `asChild` with your router's Link), a 20 linear `icon` name, and a label of one or two nouns, the same words as the page title it opens. Set `current` from the router on the page shown now and its sub-pages.
 4. **Counts only for work that needs action** (`count={2}`, read as "2 new"), never totals. `countTone="error"` only for overdue, returned or failed work; give `countLabel` when "new" is not the meaning ("returned", "due").
 5. **Sections and groups.** A `label` on `SideNavigationSection` only when there are two or more real groups, never "Menu". `SideNavigationGroup` gathers sub-pages (no icons) under one item; keep nesting to one level.

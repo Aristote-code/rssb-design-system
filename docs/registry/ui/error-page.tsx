@@ -8,7 +8,9 @@
  *                drawn 1.5 times its size from the sm breakpoint; it comes alive while the main
  *                action (the last action) is hovered or keyboard-focused, as in an EmptyState
  *   code         "Error 404" (caption-bold, text-secondary); maintenance shows none
- *   title        the page's h1 (heading-3; titleAs="h2" inside an app shell with its own h1)
+ *   title        the page's h1: heading-3 on a public page or a page of its own; feature-bold, the
+ *                product page title, inside a signed-in App shell (inShell). titleAs="h2" only
+ *                where the page already has its h1 (a picture inside another page)
  *   description  one or two sentences (content-regular, text-secondary), at most measure-narrow
  *   actions      a safe way back (outline: Go back) then the main action (primary: Go to dashboard);
  *                side by side, full width and stacked below 640 with the main action on top
@@ -93,8 +95,10 @@ export type ErrorPageProps = Omit<React.HTMLAttributes<HTMLDivElement>, "title">
   kind: ErrorPageKind;
   /** The title, in place of the kind's default. */
   title?: React.ReactNode;
-  /** The title's element: "h1" (default) on a page of its own; "h2" inside an app shell whose TopBar already holds the page's h1. */
+  /** The title's element: "h1" (default), the page's one h1, also inside the App shell. "h2" only where the page already has its h1 (a picture of the page inside another page). */
   titleAs?: "h1" | "h2";
+  /** Inside a signed-in App shell (staff, employer, member): the title takes the product page title's look, feature-bold as a PageHeader title, and the page around it keeps the shell. Leave it off on a public page or a page of its own, where the title is heading-3. */
+  inShell?: boolean;
   /** One or two sentences, in place of the kind's default: when the service is back, what to do. */
   description?: React.ReactNode;
   /** The line over the title, in place of "Error 404"; "" for none. */
@@ -111,7 +115,7 @@ export type ErrorPageProps = Omit<React.HTMLAttributes<HTMLDivElement>, "title">
 
 /** The page shown for a 404, 403, 500 or maintenance: illustration, code, title, description, actions and a support reference. */
 export const ErrorPage = React.forwardRef<HTMLDivElement, ErrorPageProps>(function ErrorPage(
-  { kind, title, titleAs: Title = "h1", description, code, actions, reference, text: textProp, className, children, ...props },
+  { kind, title, titleAs: Title = "h1", inShell = false, description, code, actions, reference, text: textProp, className, children, ...props },
   ref,
 ) {
   const text = { ...defaultErrorPageText, ...textProp };
@@ -130,6 +134,7 @@ export const ErrorPage = React.forwardRef<HTMLDivElement, ErrorPageProps>(functi
       {...props}
       data-rssb="error-page"
       data-kind={kind}
+      data-in-shell={inShell ? "" : undefined}
       className={cn("flex flex-col items-center px-16 py-48 text-center font-sans sm:px-24 sm:py-64", colours.page.bg, colours.page.fg, className)}
     >
       <div data-part="media" className="flex items-center justify-center sm:my-32 sm:scale-150">
@@ -137,7 +142,7 @@ export const ErrorPage = React.forwardRef<HTMLDivElement, ErrorPageProps>(functi
       </div>
       <div className="mt-24 flex max-w-dialog-md-width flex-col items-center gap-12">
         {eyebrow ? <p className={cn("m-0 text-caption-bold", colours.description.fg)}>{eyebrow}</p> : null}
-        <Title className="m-0 break-words text-heading-3">{title ?? text.title[kind]}</Title>
+        <Title data-part="title" className={cn("m-0 break-words", inShell ? "text-feature-bold" : "text-heading-3")}>{title ?? text.title[kind]}</Title>
         <p className={cn("m-0 max-w-measure-narrow text-content-regular", colours.description.fg)}>{description ?? text.description[kind]}</p>
       </div>
       {actions ? (

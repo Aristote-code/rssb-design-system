@@ -1,0 +1,706 @@
+{
+  "name": "CommentThread",
+  "title": "Comment thread",
+  "id": "comment-thread",
+  "status": "approved",
+  "summary": "The notes people write on a case, a claim or an employer's account, newest first, with a box to add one: author, time, an Internal badge on staff-only notes, Edited after a change, and Edit and Delete on your own notes (Delete asks in place). A Timeline of notes plus a composer.",
+  "group": "display",
+  "page": "/components/comment-thread",
+  "generated": {
+    "by": "docs/scripts/build-specs.mjs",
+    "from": [
+      "docs/registry/ui/comment-thread.tsx",
+      "tokens/tokens.json",
+      "docs/scripts/spec-meta/comment-thread.json",
+      "docs/node_modules/@types/react/index.d.ts"
+    ],
+    "regenerate": "cd docs && npm run specs",
+    "note": "Generated file. Do not edit by hand; change the sources and regenerate."
+  },
+  "themes": {
+    "light": "Values from the RSSB Figma file (exceptions in tokens/PROPOSALS.md).",
+    "dark": "PROPOSAL, not yet in Figma (tokens/PROPOSALS.md section 1). Use the semantic tokens; never hard-code a dark value."
+  },
+  "import": {
+    "statement": "import { CommentThread } from \"@/components/ui/comment-thread\";",
+    "path": "@/components/ui/comment-thread",
+    "registry": "docs/registry/ui/comment-thread.tsx",
+    "howToInstall": "Copy docs/registry/ui/comment-thread.tsx to components/ui/comment-thread.tsx unchanged.",
+    "dependencies": [
+      "RSSB Timeline (docs/registry/ui/timeline.tsx), Textarea, Checkbox, Button, Badge and EmptyState, beside comment-thread.tsx, with their Field, Avatar, FeaturedIcon and Icon files",
+      "the no-messages illustration (docs/registry/illustrations/no-messages.tsx and parts.tsx)",
+      "@/lib/cn (docs/lib/cn.ts)",
+      "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)",
+      "Exports: CommentThread, defaultCommentThreadText"
+    ]
+  },
+  "element": "div",
+  "replacesElements": [],
+  "extends": [
+    "Omit<React.HTMLAttributes<HTMLDivElement>, \"onChange\">"
+  ],
+  "props": [
+    {
+      "name": "notes",
+      "type": "CommentThreadNote[]",
+      "default": null,
+      "required": true,
+      "source": "own",
+      "description": "The notes, newest first."
+    },
+    {
+      "name": "currentUserId",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "The person signed in: their own notes get Edit and Delete."
+    },
+    {
+      "name": "onPost",
+      "type": "(body: string, options: { internal: boolean }) => void",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "Called with the words (trimmed) and whether the note is internal when Post note is pressed with a note. Add the note to notes."
+    },
+    {
+      "name": "onEdit",
+      "type": "(id: string, body: string) => void",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "Called with the note's id and its new words when Save note is pressed."
+    },
+    {
+      "name": "onDelete",
+      "type": "(id: string) => void",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "Called with the note's id once the deletion is confirmed."
+    },
+    {
+      "name": "allowInternal",
+      "type": "boolean",
+      "default": false,
+      "required": false,
+      "source": "own",
+      "description": "Shows the \"Only RSSB staff can see this note\" Checkbox in the composer (staff tools where members can read the case)."
+    },
+    {
+      "name": "readOnly",
+      "type": "boolean",
+      "default": false,
+      "required": false,
+      "source": "own",
+      "description": "Leaves out the composer: a read-only thread (a member's view, a closed case)."
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\"",
+      "values": [
+        "sm",
+        "md"
+      ],
+      "default": "md",
+      "required": false,
+      "source": "own",
+      "description": "md (default): 40 avatars, on a page. sm: 32, in a Drawer or a side panel."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": null,
+      "required": true,
+      "source": "own",
+      "description": "The name of the list of notes: \"Case notes\"."
+    },
+    {
+      "name": "text",
+      "type": "Partial<CommentThreadText>",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "The words, from the translation files."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "source": "inherited",
+      "description": "Layout only (margin, width)."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLDivElement>",
+      "default": null,
+      "required": false,
+      "source": "inherited",
+      "description": "Forwarded to the outer <div>."
+    }
+  ],
+  "parts": [],
+  "words": {
+    "type": "CommentThreadText",
+    "defaults": "defaultCommentThreadText",
+    "provider": "CommentThreadTextProvider",
+    "items": [
+      {
+        "name": "composerLabel",
+        "type": "string",
+        "description": "",
+        "default": "Add a note"
+      },
+      {
+        "name": "composerHint",
+        "type": "string",
+        "description": "",
+        "default": "What you found, decided or asked for"
+      },
+      {
+        "name": "post",
+        "type": "string",
+        "description": "",
+        "default": "Post note"
+      },
+      {
+        "name": "emptyError",
+        "type": "string",
+        "description": "",
+        "default": "Enter a note before posting"
+      },
+      {
+        "name": "internalOption",
+        "type": "string",
+        "description": "",
+        "default": "Only RSSB staff can see this note"
+      },
+      {
+        "name": "internal",
+        "type": "string",
+        "description": "",
+        "default": "Internal"
+      },
+      {
+        "name": "edited",
+        "type": "string",
+        "description": "",
+        "default": "Edited"
+      },
+      {
+        "name": "edit",
+        "type": "string",
+        "description": "",
+        "default": "Edit"
+      },
+      {
+        "name": "delete",
+        "type": "string",
+        "description": "",
+        "default": "Delete"
+      },
+      {
+        "name": "editNamed",
+        "type": "(time: string) => string",
+        "description": "The names of Edit and Delete, which start with their visible word: \"Edit note from 10:42\".",
+        "default": "(time) => `Edit note from ${time}`"
+      },
+      {
+        "name": "deleteNamed",
+        "type": "(time: string) => string",
+        "description": "",
+        "default": "(time) => `Delete note from ${time}`"
+      },
+      {
+        "name": "editLabel",
+        "type": "string",
+        "description": "",
+        "default": "Edit your note"
+      },
+      {
+        "name": "save",
+        "type": "string",
+        "description": "",
+        "default": "Save note"
+      },
+      {
+        "name": "cancel",
+        "type": "string",
+        "description": "",
+        "default": "Cancel"
+      },
+      {
+        "name": "deleteTitle",
+        "type": "string",
+        "description": "",
+        "default": "Delete note?"
+      },
+      {
+        "name": "deleteDescription",
+        "type": "string",
+        "description": "",
+        "default": "It is removed for everyone. This cannot be undone."
+      },
+      {
+        "name": "deleteConfirm",
+        "type": "string",
+        "description": "",
+        "default": "Delete note"
+      },
+      {
+        "name": "keep",
+        "type": "string",
+        "description": "",
+        "default": "Keep note"
+      },
+      {
+        "name": "emptyTitle",
+        "type": "string",
+        "description": "",
+        "default": "No notes yet"
+      },
+      {
+        "name": "emptyDescription",
+        "type": "string",
+        "description": "",
+        "default": "Notes you and your colleagues add appear here, newest first."
+      },
+      {
+        "name": "posted",
+        "type": "string",
+        "description": "Announced after a post, an edit or a delete.",
+        "default": "Note posted"
+      },
+      {
+        "name": "saved",
+        "type": "string",
+        "description": "",
+        "default": "Note saved"
+      },
+      {
+        "name": "deleted",
+        "type": "string",
+        "description": "",
+        "default": "Note deleted"
+      }
+    ]
+  },
+  "variants": [],
+  "sizes": [
+    {
+      "name": "sm",
+      "default": false,
+      "use": "32 avatars: in a Drawer, a side panel or a phone.",
+      "box": {
+        "token": "selection-sm-size",
+        "var": "--rssb-selection-sm-size",
+        "value": "16px",
+        "scaleStep": "space-16"
+      },
+      "tokens": [
+        "selection-sm-size"
+      ]
+    },
+    {
+      "name": "md",
+      "default": true,
+      "use": "40 avatars: the default, on a page.",
+      "box": {
+        "token": "selection-md-size",
+        "var": "--rssb-selection-md-size",
+        "value": "20px"
+      },
+      "tokens": [
+        "selection-md-size"
+      ]
+    }
+  ],
+  "states": [
+    {
+      "name": "default",
+      "trigger": "Notes and a composer.",
+      "behaviour": "The composer (Textarea, Post note) on top; the notes under it as a Timeline, newest first, each words in a bg-subtle TimelineComment."
+    },
+    {
+      "name": "internal",
+      "trigger": "A note with internal: true.",
+      "behaviour": "A warning Badge \"Internal\" after the author's name."
+    },
+    {
+      "name": "own",
+      "trigger": "The note's author.id is currentUserId.",
+      "behaviour": "Edit and Delete as sm link Buttons under the note, named \"Edit note from 10:42\"."
+    },
+    {
+      "name": "editing",
+      "trigger": "Edit pressed.",
+      "behaviour": "The words become a focused Textarea (\"Edit your note\") with Save note and Cancel (Escape cancels); an emptied note gets \"Enter a note before posting\"."
+    },
+    {
+      "name": "confirm-delete",
+      "trigger": "Delete pressed.",
+      "behaviour": "Under the note: \"Delete note? It is removed for everyone. This cannot be undone.\" with Delete note (destructive-confirm sm) and Keep note (outline sm, focused). Nothing opens on top, so it works in a Drawer."
+    },
+    {
+      "name": "empty",
+      "trigger": "No notes.",
+      "behaviour": "An EmptyState (sm) with the no-messages illustration: \"No notes yet\"."
+    },
+    {
+      "name": "error",
+      "trigger": "Post note with nothing written.",
+      "behaviour": "The Textarea's error: \"Enter a note before posting\"."
+    }
+  ],
+  "slots": [
+    {
+      "name": "notes",
+      "description": "The notes, newest first: id, author { id, name, role }, time, dateTime, body, internal, edited."
+    },
+    {
+      "name": "text",
+      "description": "Every word (composer, buttons, Internal, Edited, the delete question, the empty state, announcements), from the translation files."
+    }
+  ],
+  "sharedTokens": [],
+  "accessibility": [
+    "The notes are the Timeline's ordered list named by label (\"Case notes\"); each note's author, time (<time dateTime>) and words are read in order.",
+    "The composer is a labelled Textarea with its hint and error; Post note is a real submit Button and never disabled.",
+    "Edit and Delete have visible words and names that start with them and say which note (\"Edit note from 10:42\").",
+    "Edit moves focus into the Textarea; Save and Cancel (or Escape) return it to the note's Edit. The delete question focuses Keep note, the safe choice; after a delete, focus goes to the composer.",
+    "\"Note posted\", \"Note saved\" and \"Note deleted\" are announced in a status region."
+  ],
+  "devWarnings": [],
+  "related": [
+    {
+      "id": "timeline",
+      "relation": "Draws the notes; what happened to the record (status changes, documents) is a Timeline.",
+      "available": true
+    },
+    {
+      "id": "textarea",
+      "relation": "The composer and the editor.",
+      "available": true
+    },
+    {
+      "id": "badge",
+      "relation": "Marks a staff-only note Internal.",
+      "available": true
+    },
+    {
+      "id": "drawer",
+      "relation": "Notes beside a record open in a Drawer, size sm.",
+      "available": true
+    },
+    {
+      "id": "empty-state",
+      "relation": "Shows when there are no notes.",
+      "available": true
+    }
+  ],
+  "propAliases": {
+    "comments": "notes",
+    "items": "notes",
+    "messages": "notes",
+    "user": "currentUserId",
+    "currentUser": "currentUserId",
+    "onSubmit": "onPost",
+    "onAdd": "onPost",
+    "onUpdate": "onEdit",
+    "onRemove": "onDelete",
+    "private": "allowInternal",
+    "disabled": "readOnly",
+    "aria-label": "label"
+  },
+  "valueAliases": {
+    "size": {
+      "small": "sm",
+      "compact": "sm",
+      "medium": "md",
+      "default": "md"
+    }
+  },
+  "htmlAttributes": [
+    "about",
+    "accessKey",
+    "aria-activedescendant",
+    "aria-atomic",
+    "aria-autocomplete",
+    "aria-braillelabel",
+    "aria-brailleroledescription",
+    "aria-busy",
+    "aria-checked",
+    "aria-colcount",
+    "aria-colindex",
+    "aria-colindextext",
+    "aria-colspan",
+    "aria-controls",
+    "aria-current",
+    "aria-describedby",
+    "aria-description",
+    "aria-details",
+    "aria-disabled",
+    "aria-dropeffect",
+    "aria-errormessage",
+    "aria-expanded",
+    "aria-flowto",
+    "aria-grabbed",
+    "aria-haspopup",
+    "aria-hidden",
+    "aria-invalid",
+    "aria-keyshortcuts",
+    "aria-label",
+    "aria-labelledby",
+    "aria-level",
+    "aria-live",
+    "aria-modal",
+    "aria-multiline",
+    "aria-multiselectable",
+    "aria-orientation",
+    "aria-owns",
+    "aria-placeholder",
+    "aria-posinset",
+    "aria-pressed",
+    "aria-readonly",
+    "aria-relevant",
+    "aria-required",
+    "aria-roledescription",
+    "aria-rowcount",
+    "aria-rowindex",
+    "aria-rowindextext",
+    "aria-rowspan",
+    "aria-selected",
+    "aria-setsize",
+    "aria-sort",
+    "aria-valuemax",
+    "aria-valuemin",
+    "aria-valuenow",
+    "aria-valuetext",
+    "autoCapitalize",
+    "autoCorrect",
+    "autoFocus",
+    "autoSave",
+    "children",
+    "className",
+    "color",
+    "content",
+    "contentEditable",
+    "contextMenu",
+    "dangerouslySetInnerHTML",
+    "datatype",
+    "defaultChecked",
+    "defaultValue",
+    "dir",
+    "draggable",
+    "enterKeyHint",
+    "exportparts",
+    "hidden",
+    "id",
+    "inert",
+    "inlist",
+    "inputMode",
+    "is",
+    "itemID",
+    "itemProp",
+    "itemRef",
+    "itemScope",
+    "itemType",
+    "lang",
+    "nonce",
+    "onAbort",
+    "onAbortCapture",
+    "onAnimationEnd",
+    "onAnimationEndCapture",
+    "onAnimationIteration",
+    "onAnimationIterationCapture",
+    "onAnimationStart",
+    "onAnimationStartCapture",
+    "onAuxClick",
+    "onAuxClickCapture",
+    "onBeforeInput",
+    "onBeforeInputCapture",
+    "onBeforeToggle",
+    "onBlur",
+    "onBlurCapture",
+    "onCanPlay",
+    "onCanPlayCapture",
+    "onCanPlayThrough",
+    "onCanPlayThroughCapture",
+    "onChange",
+    "onChangeCapture",
+    "onClick",
+    "onClickCapture",
+    "onCompositionEnd",
+    "onCompositionEndCapture",
+    "onCompositionStart",
+    "onCompositionStartCapture",
+    "onCompositionUpdate",
+    "onCompositionUpdateCapture",
+    "onContextMenu",
+    "onContextMenuCapture",
+    "onCopy",
+    "onCopyCapture",
+    "onCut",
+    "onCutCapture",
+    "onDoubleClick",
+    "onDoubleClickCapture",
+    "onDrag",
+    "onDragCapture",
+    "onDragEnd",
+    "onDragEndCapture",
+    "onDragEnter",
+    "onDragEnterCapture",
+    "onDragExit",
+    "onDragExitCapture",
+    "onDragLeave",
+    "onDragLeaveCapture",
+    "onDragOver",
+    "onDragOverCapture",
+    "onDragStart",
+    "onDragStartCapture",
+    "onDrop",
+    "onDropCapture",
+    "onDurationChange",
+    "onDurationChangeCapture",
+    "onEmptied",
+    "onEmptiedCapture",
+    "onEncrypted",
+    "onEncryptedCapture",
+    "onEnded",
+    "onEndedCapture",
+    "onError",
+    "onErrorCapture",
+    "onFocus",
+    "onFocusCapture",
+    "onGotPointerCapture",
+    "onGotPointerCaptureCapture",
+    "onInput",
+    "onInputCapture",
+    "onInvalid",
+    "onInvalidCapture",
+    "onKeyDown",
+    "onKeyDownCapture",
+    "onKeyPress",
+    "onKeyPressCapture",
+    "onKeyUp",
+    "onKeyUpCapture",
+    "onLoad",
+    "onLoadCapture",
+    "onLoadStart",
+    "onLoadStartCapture",
+    "onLoadedData",
+    "onLoadedDataCapture",
+    "onLoadedMetadata",
+    "onLoadedMetadataCapture",
+    "onLostPointerCapture",
+    "onLostPointerCaptureCapture",
+    "onMouseDown",
+    "onMouseDownCapture",
+    "onMouseEnter",
+    "onMouseLeave",
+    "onMouseMove",
+    "onMouseMoveCapture",
+    "onMouseOut",
+    "onMouseOutCapture",
+    "onMouseOver",
+    "onMouseOverCapture",
+    "onMouseUp",
+    "onMouseUpCapture",
+    "onPaste",
+    "onPasteCapture",
+    "onPause",
+    "onPauseCapture",
+    "onPlay",
+    "onPlayCapture",
+    "onPlaying",
+    "onPlayingCapture",
+    "onPointerCancel",
+    "onPointerCancelCapture",
+    "onPointerDown",
+    "onPointerDownCapture",
+    "onPointerEnter",
+    "onPointerLeave",
+    "onPointerMove",
+    "onPointerMoveCapture",
+    "onPointerOut",
+    "onPointerOutCapture",
+    "onPointerOver",
+    "onPointerOverCapture",
+    "onPointerUp",
+    "onPointerUpCapture",
+    "onProgress",
+    "onProgressCapture",
+    "onRateChange",
+    "onRateChangeCapture",
+    "onReset",
+    "onResetCapture",
+    "onScroll",
+    "onScrollCapture",
+    "onScrollEnd",
+    "onScrollEndCapture",
+    "onSeeked",
+    "onSeekedCapture",
+    "onSeeking",
+    "onSeekingCapture",
+    "onSelect",
+    "onSelectCapture",
+    "onStalled",
+    "onStalledCapture",
+    "onSubmit",
+    "onSubmitCapture",
+    "onSuspend",
+    "onSuspendCapture",
+    "onTimeUpdate",
+    "onTimeUpdateCapture",
+    "onToggle",
+    "onTouchCancel",
+    "onTouchCancelCapture",
+    "onTouchEnd",
+    "onTouchEndCapture",
+    "onTouchMove",
+    "onTouchMoveCapture",
+    "onTouchStart",
+    "onTouchStartCapture",
+    "onTransitionCancel",
+    "onTransitionCancelCapture",
+    "onTransitionEnd",
+    "onTransitionEndCapture",
+    "onTransitionRun",
+    "onTransitionRunCapture",
+    "onTransitionStart",
+    "onTransitionStartCapture",
+    "onVolumeChange",
+    "onVolumeChangeCapture",
+    "onWaiting",
+    "onWaitingCapture",
+    "onWheel",
+    "onWheelCapture",
+    "part",
+    "popover",
+    "popoverTarget",
+    "popoverTargetAction",
+    "prefix",
+    "property",
+    "radioGroup",
+    "rel",
+    "resource",
+    "results",
+    "rev",
+    "role",
+    "security",
+    "slot",
+    "spellCheck",
+    "style",
+    "suppressContentEditableWarning",
+    "suppressHydrationWarning",
+    "tabIndex",
+    "title",
+    "translate",
+    "typeof",
+    "unselectable",
+    "vocab"
+  ],
+  "htmlAttributeSets": {}
+}

@@ -305,8 +305,15 @@ async function main() {
   if (full.status !== 200) fail(`/llms-full.txt: returned ${full.status}`);
   else {
     htmlTags("/llms-full.txt", full.text);
+    // Nav order is the order the sidebar draws (groups, guide order, then names), read from a page;
+    // the order of the hrefs in lib/nav.ts is not it once guides sort into a component group.
+    const intro = await get(base, NAV[0]);
+    const sidebar = /<nav aria-label="Documentation"[\s\S]*?<\/nav>/.exec(intro.text)?.[0] ?? "";
+    const order = [...new Set([...sidebar.matchAll(/href="(\/[^"#?]+)"/g)].map((m) => m[1]))].filter((h) => pages.has(h));
+    if (order.length < pages.size) fail(`sidebar: lists ${order.length} of ${pages.size} pages`);
     let at = -1;
-    for (const [href, md] of pages) {
+    for (const href of order) {
+      const md = pages.get(href);
       const i = full.text.indexOf(md.trim());
       if (i < 0) fail(`/llms-full.txt: does not contain ${href}.md`);
       else if (i < at) fail(`/llms-full.txt: ${href}.md is out of nav order`);

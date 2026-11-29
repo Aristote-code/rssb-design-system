@@ -1,0 +1,12 @@
+[
+  { "prompt": "a queue where claims officers see all medical claims waiting for them", "pattern": "list-page", "layout": "L2" },
+  { "prompt": "screen for a supervisor to approve or reject a pension application", "pattern": "review-and-decide", "layout": "L4" },
+  { "prompt": "employer pays their monthly contributions with mobile money", "pattern": "payment-flow", "layout": "L5" },
+  { "prompt": "let a pensioner book a medical board appointment", "pattern": "appointment-booking", "layout": "L5" },
+  { "prompt": "home page for a member showing their balance and what to do next", "pattern": "dashboard", "layout": "L6" },
+  { "prompt": "form for a worker to report an accident at work", "pattern": "form-wizard", "layout": "L5" },
+  { "prompt": "page where a member turns SMS notifications on and off", "pattern": "settings", "layout": "L7" },
+  { "prompt": "check if a patient has CBHI cover at the health centre", "pattern": "lookup", "layout": "L1" },
+  { "prompt": "forgot password page", "pattern": "auth-layout", "layout": "L9" },
+  { "prompt": "upload this month's payroll file for the declaration", "pattern": "monthly-declaration", "layout": "L5" }
+]

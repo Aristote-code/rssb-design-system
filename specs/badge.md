@@ -17,7 +17,7 @@ export function Example() {
 3. **Size:** `sm` (the default, 24 tall) in table cells, list rows, for counts and inline after a name or an amount; `md` (28 tall) beside a record's title, in card headers and summaries. Both have a 14px label (`caption-medium`) and a 16 icon; never make a badge bigger to make it stand out (use `showIcon`).
 4. **Where:** in a Status column every row has a badge. Inline, after a name or an amount, badge only the states that need attention: a list where every row says "Paid" hides the one "Overdue". A record's page shows one `md` badge beside its title; the history of a status is a timeline, not more badges.
 5. **Icon:** `showIcon` draws the variant's own icon before the label (`status-success`, `status-warning`, `status-error`, `clock` for `primary`; `neutral` has none). Use it where a status must stand out, or on a record page. Leave it off for "New" and for counts, which are not in progress. There is no free icon prop: the same status always has the same icon.
-6. **Case statuses and the dot.** Applications, claims and benefit payments use six statuses, each with one variant from the badgeStatusVariants map: pending neutral, in-review primary, changes-requested warning, approved success, rejected error, paid success. Pick the variant from the map (`variant={badgeStatusVariants[status]}`), never by eye. In a Status column, a queue row or a record header add `showDot`: a 6 dot before the word, in the label colour. A badge has a dot or an icon, never both.
+6. **Case statuses and the dot.** Applications, claims and benefit payments use six statuses, each with one variant from the badgeStatusVariants map: pending neutral, in-review primary, changes-requested warning, approved success, rejected error, paid success. Pick the variant from the map (`variant={badgeStatusVariants[status]}`), never by eye. **Dot in lists, icon on records:** in a Status column, a table, a queue row or a list row add `showDot` (a 6 dot before the word, in the label colour); on a record page and in its header (the PageHeader's badge, a summary card) add `showIcon`. A badge has a dot or an icon, never both.
 7. **Counts:** a count of new or pending items is `primary` at `sm`; `error` only for a count of failed or overdue items, with its noun ("2 overdue"). A number alone gets its noun for screen readers: `3<span className="sr-only"> new</span>`, or the count goes in the accessible name of the link it sits in.
 8. **Read-only.** A badge is a `<span>`: never a link, a button or a click target, never removable. An action is a Button; a removable filter is a future Tag. No `aria-label` on a badge: its word is what is read.
 9. **Inline after text, put a space before it** (`{name}{" "}<Badge …>`), so screen readers do not run the two words together ("Mugisha Eric Suspended", not "Mugisha EricSuspended"). In a flex row the space takes no room.
@@ -92,7 +92,7 @@ export function ClaimHeader() {
   return (
     <header className="grid gap-8">
       <div className="flex flex-wrap items-center gap-12">
-        <h1 className="text-heading-3 text-primary">Maternity leave claim</h1>
+        <h1 className="text-feature-bold text-primary">Maternity leave claim</h1>
         <Badge size="md" variant="primary" showIcon>
           In review
         </Badge>
@@ -259,7 +259,7 @@ export function Approved() {
 }
 ```
 
-Fix: one or the other: `<Badge variant="success" showDot>Approved</Badge>` in a list, `showIcon` where the status must stand out. The badge warns and leaves the dot out.
+Fix: one or the other: `<Badge variant="success" showDot>Approved</Badge>` in a list or table, `<Badge size="md" variant="success" showIcon>Approved</Badge>` on the record's page. The badge warns and leaves the dot out.
 
 ### A badge used as a button (review only)
 

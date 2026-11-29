@@ -40,12 +40,11 @@ const usageCode = `"use client";
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { AppShell } from "@/components/ui/app-shell";
 import {
-  SideNavigation,
   SideNavigationFooter,
   SideNavigationHeader,
   SideNavigationItem,
-  SideNavigationProvider,
   SideNavigationSection,
 } from "@/components/ui/side-navigation";
 import { TopBar } from "@/components/ui/top-bar";
@@ -56,12 +55,14 @@ const ITEMS = [
   { href: "/contributions", icon: "wallet-money", label: "Contributions" },
 ] as const;
 
-export function AppShell({ title, children }: { title: string; children: React.ReactNode }) {
+/* The App shell draws the navigation beside the page, and the drawer below 1024. */
+export function PortalShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   return (
-    <SideNavigationProvider>
-      <div className="flex min-h-screen items-start gap-16 bg-page lg:p-16">
-        <SideNavigation className="shrink-0 lg:sticky lg:top-16 lg:h-[calc(100dvh_-_var(--rssb-space-32))]">
+    <AppShell
+      variant="employer"
+      navigation={
+        <>
           <SideNavigationHeader logo={<img src="/rssb-logo.svg" alt="" />} title="Employer portal" subtitle="Umucyo Builders Ltd" />
           <SideNavigationSection>
             {ITEMS.map((item) => (
@@ -71,13 +72,12 @@ export function AppShell({ title, children }: { title: string; children: React.R
             ))}
           </SideNavigationSection>
           <SideNavigationFooter>…</SideNavigationFooter>
-        </SideNavigation>
-        <div className="flex min-w-0 flex-1 flex-col">
-          <TopBar title={title}>…</TopBar>
-          <main id="main">{children}</main>
-        </div>
-      </div>
-    </SideNavigationProvider>
+        </>
+      }
+      topBar={<TopBar>…</TopBar>}
+    >
+      {children}
+    </AppShell>
   );
 }`;
 
@@ -194,7 +194,7 @@ export default function SideNavigationPage() {
       id: "app-shell",
       title: "With the top bar",
       notes: [
-        "The product layout: SideNavigationProvider around the navigation and the TopBar. From 1024 the navigation floats beside the page; below 1024 it becomes the drawer, opened by the Menu button at the start of the top bar.",
+        "The parts the App shell puts together: SideNavigationProvider around the navigation and the TopBar. From 1024 the navigation floats beside the page; below 1024 it becomes the drawer, opened by the Menu button at the start of the top bar. Products use the App shell rather than this layout by hand.",
       ],
       code: source("app-shell"),
       render: <ExampleWidth id="app-shell" width="full"><AppShell /></ExampleWidth>,
@@ -258,12 +258,12 @@ export default function SideNavigationPage() {
       id="side-navigation"
       hero={{ code: source("hero"), render: <ExampleWidth id="hero"><EmployerPortalNavigation /></ExampleWidth> }}
       usage={{
-        path: "/app/(portal)/app-shell.tsx",
+        path: "/app/(portal)/portal-shell.tsx",
         code: usageCode,
         intro: (
           <>
-            The side navigation holds a product&apos;s main destinations. Wrap the app shell in <Code>SideNavigationProvider</Code> so the Menu button in the{" "}
-            <Code>TopBar</Code> opens it as a drawer below 1024.
+            The side navigation holds a product&apos;s main destinations. Pass its content to the <Code>AppShell</Code>, which draws it beside the page from 1024 and, below 1024, as the drawer the{" "}
+            <Code>TopBar</Code>&apos;s Menu button opens (or, in member apps, hands over to the Bottom navigation).
           </>
         ),
         guidance: [

@@ -19,12 +19,12 @@ export function ApplicationsHeader() {
 
 ## Rules
 
-1. **One per screen, first in the main region.** The title is the page's `h1`, the same words as the navigation item that opened it. Use `titleAs="h2"` only when the header tops a tab panel, drawer or section, so the page keeps one `h1`.
+1. **One per screen, first in the App shell's main region.** Its title is the page's one `h1` and the product's page title look (`feature-bold` 24/32), in the same words as the navigation item that opened it; the TopBar above it carries no title. Use `titleAs="h2"` only when the header tops a tab panel, drawer or section, so the page keeps one `h1`.
 2. **Title:** the page's name or, on a record page, the record's name ("Kamikazi Eliane", "Claim CLM-2026-0142"). Sentence case. It is drawn in `feature-bold`; never restyle it.
 3. **Description:** one sentence on what the page is for. Status goes in `badge`, facts in `meta`, never in the description.
 4. **Actions:** the page's own, at most two Buttons, the main one last and at most one `primary` on the page. More actions go in a Dropdown menu behind an outline icon Button placed before the main action. Row actions stay in their table row.
 5. **Way back:** `backHref` + `backLabel` (the parent page's name) on a page one level down; `breadcrumbs` (the RSSB Breadcrumbs) two or more levels down. Never both; none on a top-level page.
-6. **Record header:** `avatar` (the Avatar at its xl size, decorative) for a person or an organisation, or `icon` (an RSSB icon name, drawn bulk on a 64 round holder) for a claim, an application or a case; `badge` (one Badge `size="md"`: a case status takes its variant from the Badge's badgeStatusVariants map and `showDot`, other states `showIcon` for success, warning and error); and `meta` (an array of short facts: the IDs first, "RSSB number 10467015E", "National ID 1 1995 8 0023450 0 22"). Use them only on a page about one record.
+6. **Record header:** `avatar` (the Avatar at its xl size, decorative) for a person or an organisation, or `icon` (an RSSB icon name, drawn bulk on a 64 round holder) for a claim, an application or a case; `badge` (one Badge `size="md"` with `showIcon`: a case status takes its variant from the Badge's badgeStatusVariants map; the dot is for lists and tables, the icon for record pages and headers); and `meta` (an array of short facts: the IDs first, "RSSB number 10467015E", "National ID 1 1995 8 0023450 0 22"). Use them only on a page about one record.
 7. **Divider:** leave it on, except `divider={false}` directly above Tabs or a toolbar that draws its own edge.
 8. **Never restyle or fix the width.** `className` is for layout only (margin, grid placement). Every word comes from the translation files and wraps.
 9. **Back link kinds:** `backHref` for a link (with `backAs` for a router link); `onBack` alone for a step back without an address, drawn as a button. Name the place it goes back to.
@@ -121,7 +121,7 @@ export function CaseReviewHeader() {
       icon="health"
       title="Occupational hazard claim"
       badge={
-        <Badge size="md" variant={badgeStatusVariants["in-review"]} showDot>
+        <Badge size="md" variant={badgeStatusVariants["in-review"]} showIcon>
           In review
         </Badge>
       }

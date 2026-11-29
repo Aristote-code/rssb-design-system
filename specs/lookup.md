@@ -1,13 +1,13 @@
 # Lookup and confirm: rules for agents
 
-Find one record by its number, check it, then act on it: a National ID or RSSB number field with a Look up button (`Lookup`), then a `LookupResult` that is loading, eligible, not eligible or not found. Facts (props, values, tokens) are in [lookup.spec.json](lookup.spec.json), generated from the code; this file says how to choose. Copy `docs/registry/ui/lookup.tsx` to `components/ui/lookup.tsx` unchanged (it needs the RSSB Input, Button, Badge, Avatar, Alert, EmptyState, Skeleton and Icon, `docs/lib/cn.ts`, `tokens.css` and the RSSB preset), then:
+Find one record by its number, check it, then act on it: a National ID or RSSB number field with a Look up button (`Lookup`), then a `LookupResult` that is loading, eligible, not eligible or not found. Facts (props, values, tokens) are in [lookup.spec.json](lookup.spec.json), generated from the code; this file says how to choose. Copy `docs/registry/ui/lookup.tsx` to `components/ui/lookup.tsx` unchanged (it needs the RSSB Input, IdNumberInput, Button, Badge, Avatar, Alert, EmptyState, Skeleton and Icon, `docs/lib/cn.ts`, `tokens.css` and the RSSB preset), then:
 
 ```tsx
 "use client";
 import { Lookup } from "@/components/ui/lookup";
 
 export function MemberLookup({ onLookup }: { onLookup: (query: string) => void }) {
-  return <Lookup label="National ID or RSSB number" hint="16 digits for a National ID, 9 characters for an RSSB number" onLookup={onLookup} />;
+  return <Lookup label="National ID or RSSB number" idKind="national-id-or-rssb" onLookup={onLookup} />;
 }
 ```
 
@@ -19,6 +19,7 @@ export function MemberLookup({ onLookup }: { onLookup: (query: string) => void }
 4. **Confirm only on `status="eligible"`.** An ineligible result offers the way out (Check another member); never a disabled Confirm.
 5. **The details are a `DescriptionList`** in the children: three to six facts the person needs to decide.
 6. **After Confirm,** say what happened in the Alert and offer Check another member.
+7. **Numbers RSSB knows take `idKind`:** `national-id`, `rssb-number`, `employer-number` or `national-id-or-rssb`. The field becomes an [IdNumberInput](id-number-input.md): pastes are cleaned, the printed groups show, and `onLookup` gets the clean number. Check it first with `checkIdNumber(kind, query)` and show what it returns as the `error`.
 
 ## Good examples
 
@@ -81,6 +82,31 @@ export function NoMember() {
       query="1199580023450099"
       eligibility={{ title: "No member found for 1199580023450099", description: "Check the number with the member." }}
       actions={<Button variant="outline">Try again</Button>}
+    />
+  );
+}
+```
+
+### An employer number, checked before the lookup
+
+```tsx
+"use client";
+import * as React from "react";
+import { checkIdNumber } from "@/components/ui/id-number-input";
+import { Lookup } from "@/components/ui/lookup";
+
+export function EmployerLookup({ find }: { find: (number: string) => void }) {
+  const [error, setError] = React.useState<string>();
+  return (
+    <Lookup
+      label="Employer number"
+      idKind="employer-number"
+      error={error}
+      onLookup={(number) => {
+        const problem = checkIdNumber("employer-number", number);
+        setError(problem);
+        if (!problem) find(number);
+      }}
     />
   );
 }

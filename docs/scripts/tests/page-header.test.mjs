@@ -107,13 +107,13 @@ section("STRUCTURE AND TYPE (1440)");
     const holder = root.querySelector('[data-part="icon"]');
     const h = holder.getBoundingClientRect();
     const title = root.querySelector('[data-part="title"]').getBoundingClientRect();
-    return { size: [Math.round(h.width), Math.round(h.height)], hidden: holder.getAttribute("aria-hidden"), svg: Math.round(holder.querySelector("svg").getBoundingClientRect().width), bg: getComputedStyle(holder).backgroundColor, radius: getComputedStyle(holder).borderTopLeftRadius, gap: Math.round(title.left - h.right), record: root.closest('[data-rssb="page-header"]').hasAttribute("data-record"), dot: root.querySelector('[data-rssb="badge"] [data-part="dot"]') !== null };
+    return { size: [Math.round(h.width), Math.round(h.height)], hidden: holder.getAttribute("aria-hidden"), svg: Math.round(holder.querySelector("svg").getBoundingClientRect().width), bg: getComputedStyle(holder).backgroundColor, radius: getComputedStyle(holder).borderTopLeftRadius, gap: Math.round(title.left - h.right), record: root.closest('[data-rssb="page-header"]').hasAttribute("data-record"), dot: root.querySelector('[data-rssb="badge"] [data-part="dot"]') !== null, icon: root.querySelector('[data-rssb="badge"] svg') !== null };
   });
   const primarySubtle = await page.evaluate(() => { const e = document.createElement("span"); e.style.backgroundColor = "var(--rssb-bg-primary-subtle)"; document.body.append(e); const c = getComputedStyle(e).backgroundColor; e.remove(); return c; });
   check(ri.size.join() === "64,64" && ri.svg === 24 && ri.hidden === "true", `record icon: a 64 holder with a 24 icon, decorative (${ri.size}, ${ri.svg})`);
   check(ri.bg === primarySubtle && ri.radius !== "0px", "record icon holder: round, bg-primary-subtle");
   check(ri.gap === 16 && ri.record, `record icon sits 16 before the text and marks a record header (${ri.gap})`);
-  check(ri.dot, "the status badge carries its dot");
+  check(ri.icon && !ri.dot, "the status badge on a record header carries its icon, not the dot (dot in lists, icon on record pages)");
   await ctx.close();
 }
 

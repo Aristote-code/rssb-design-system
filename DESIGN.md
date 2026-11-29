@@ -89,8 +89,9 @@ Font: `font-sans` (DM Sans) for all product text. `font-mono` is for code in dev
 
 | Role | Style |
 |---|---|
-| Page title in a product screen | `heading-3` (40/48) |
-| Section title in a product screen | `heading-4` (32/38) |
+| Page title in a product screen | `feature-bold` (24/32), drawn by the PageHeader as the page's `h1` |
+| Section title in a product screen | the title its component draws (Card, FormSection, TableToolbar); a heading of your own `highlight-medium` (18/24), never larger than the page title |
+| Page title on a public or marketing page; its sections | `heading-3` (40/48); `heading-4` (32/38) |
 | Landing page title; section | `heading-1`; `heading-2` |
 | Marketing hero only | `display-1`, `display-2` |
 | Dashboard total, large figure | `hero-bold` |
@@ -106,6 +107,9 @@ Font: `font-sans` (DM Sans) for all product text. `font-mono` is for code in dev
 | Button label | set by Button `size`; never style it |
 
 - Pick the heading element by document outline (one `h1`, no skipped levels), then the style by role.
+- In a product screen the `PageHeader` title is the page's one `h1`; the `TopBar` carries no `h1` unless the screen has no PageHeader (a phone sub-screen). Never restyle a page title bigger.
+  Do: `<PageHeader title="Claims" />` under a `<TopBar />` with no title
+  Don't: `<h1 className="text-heading-3 text-primary">Claims</h1>` in a product screen
 - There is one type ramp (no mobile ramp yet). Do not invent in-between sizes; report the need.
 
 ## Spacing and layout
@@ -127,6 +131,10 @@ Spacing is on a 4px grid: `space-0`, `space-4`, `space-8`, `space-12`, `space-16
 - Do: `<div className="flex gap-8" />`
   Don't: `<div className="flex gap-[10px]" />`
 - Space siblings with `gap` on the flex or grid parent, not margins on children.
+- A row or column of things is a flex parent with a spacing class (`flex flex-col gap-16`, `flex flex-wrap gap-8`). There is no Stack component: the preset and lint already keep the gap on the scale, and a wrapper would only rename `flex`.
+- Like things side by side in columns (figures, cards, services) are a [Grid](specs/grid.md): one column below 640, two from 640, `columns` 2, 3 or 4 from 1024. Never a hand-written `grid-cols-3` or `grid-cols-4`, which keeps its columns on a phone.
+  Do: `<Grid as="ul" columns={3} aria-label="Your figures">…</Grid>`
+  Don't: `<div className="grid grid-cols-4 gap-16">…</div>`
 - Never use values off the scale (6, 10, 14, 20): `p-6` has no class. If a layout needs one, report it.
 - Widths: let content and the grid decide. Never fix the width of a button or label (principle 4).
 
@@ -208,6 +216,9 @@ The RSSB illustration set (`docs/registry/illustrations`, [Illustration](docs/ap
 - Order: label, field, then one message under the field. The hint sits there; an error takes its place, in `text-error` with the `status-error` icon, while the field draws `border-error`. A group (`Fieldset`, checkboxes, radios) is legend, hint, options, error: its hint is the instruction, read first, so it stays under the legend when the error shows under the options. The messages that show are linked with `aria-describedby`.
 - Mark only optional fields: "(Optional)" after the label, lighter than it (`text-muted`). Required fields show no mark; the control carries `required` and `aria-required` (a required checkbox group, whose boxes cannot, ends its legend with a visually hidden "(Required)"). Never an asterisk. Keep words few: a noun-phrase label, a one-sentence hint; an option only its label and an optional description (no "or" before "None of these"). A group's legend is the question: over labelled fields it is `caption-bold` in `text-primary`, one step above their labels; over a set of checkboxes or radios it is their field label. A checkbox, radio or switch comes before its label; stack switches with no rule between rows.
 - Never disable a submit button to signal missing input. Keep it enabled, validate on submit and explain each error next to its field.
+- Work-gated actions are the one exception: an action that needs work finished first (Approve until every document is reviewed, Upload until a file is chosen) may be disabled, but only with the reason in visible text beside it ("2 of 3 documents reviewed"), linked with `aria-describedby` and kept up to date in a `role="status"` line. Missing or wrong input is never a reason.
+  Do: `<Button disabled={reviewed < total} aria-describedby="review-count">Approve</Button>` with `<p id="review-count" role="status">2 of 3 documents reviewed</p>` beside it
+  Don't: `<Button disabled={!form.valid}>Submit claim</Button>`
 
 ## Focus and accessibility
 
@@ -240,6 +251,7 @@ The RSSB illustration set (`docs/registry/illustrations`, [Illustration](docs/ap
 | Action footer | layout | [specs/action-footer.md](specs/action-footer.md) | [specs/action-footer.spec.json](specs/action-footer.spec.json) | `docs/registry/ui/action-footer.tsx` |
 | Alert | feedback | [specs/alert.md](specs/alert.md) | [specs/alert.spec.json](specs/alert.spec.json) | `docs/registry/ui/alert.tsx` |
 | Amount input | forms | [specs/amount-input.md](specs/amount-input.md) | [specs/amount-input.spec.json](specs/amount-input.spec.json) | `docs/registry/ui/amount-input.tsx` |
+| App shell | layout | [specs/app-shell.md](specs/app-shell.md) | [specs/app-shell.spec.json](specs/app-shell.spec.json) | `docs/registry/ui/app-shell.tsx` |
 | Avatar | display | [specs/avatar.md](specs/avatar.md) | [specs/avatar.spec.json](specs/avatar.spec.json) | `docs/registry/ui/avatar.tsx` |
 | Avatar group | display | [specs/avatar-group.md](specs/avatar-group.md) | [specs/avatar-group.spec.json](specs/avatar-group.spec.json) | `docs/registry/ui/avatar-group.tsx` |
 | Badge | display | [specs/badge.md](specs/badge.md) | [specs/badge.spec.json](specs/badge.spec.json) | `docs/registry/ui/badge.tsx` |
@@ -253,6 +265,8 @@ The RSSB illustration set (`docs/registry/illustrations`, [Illustration](docs/ap
 | Checkbox | forms | [specs/checkbox.md](specs/checkbox.md) | [specs/checkbox.spec.json](specs/checkbox.spec.json) | `docs/registry/ui/checkbox.tsx` |
 | Combobox | forms | [specs/combobox.md](specs/combobox.md) | [specs/combobox.spec.json](specs/combobox.spec.json) | `docs/registry/ui/combobox.tsx` |
 | Command menu | overlay | [specs/command-menu.md](specs/command-menu.md) | [specs/command-menu.spec.json](specs/command-menu.spec.json) | `docs/registry/ui/command-menu.tsx` |
+| Comment thread | display | [specs/comment-thread.md](specs/comment-thread.md) | [specs/comment-thread.spec.json](specs/comment-thread.spec.json) | `docs/registry/ui/comment-thread.tsx` |
+| Confirmation | patterns | [specs/confirmation.md](specs/confirmation.md) | [specs/confirmation.spec.json](specs/confirmation.spec.json) | `docs/registry/ui/confirmation.tsx` |
 | Date picker | forms | [specs/date-picker.md](specs/date-picker.md) | [specs/date-picker.spec.json](specs/date-picker.spec.json) | `docs/registry/ui/date-picker.tsx` |
 | Description list | display | [specs/description-list.md](specs/description-list.md) | [specs/description-list.spec.json](specs/description-list.spec.json) | `docs/registry/ui/description-list.tsx` |
 | Divider | display | [specs/divider.md](specs/divider.md) | [specs/divider.spec.json](specs/divider.spec.json) | `docs/registry/ui/divider.tsx` |
@@ -270,12 +284,15 @@ The RSSB illustration set (`docs/registry/illustrations`, [Illustration](docs/ap
 | Filter bar | forms | [specs/filter-bar.md](specs/filter-bar.md) | [specs/filter-bar.spec.json](specs/filter-bar.spec.json) | `docs/registry/ui/filter-bar.tsx` |
 | Form section | forms | [specs/form-section.md](specs/form-section.md) | [specs/form-section.spec.json](specs/form-section.spec.json) | `docs/registry/ui/form-section.tsx` |
 | Form wizard | patterns | [specs/form-wizard.md](specs/form-wizard.md) | [specs/form-wizard.spec.json](specs/form-wizard.spec.json) | `docs/registry/ui/form-wizard.tsx` |
+| Grid | layout | [specs/grid.md](specs/grid.md) | [specs/grid.spec.json](specs/grid.spec.json) | `docs/registry/ui/grid.tsx` |
 | Hover card | overlay | [specs/hover-card.md](specs/hover-card.md) | [specs/hover-card.spec.json](specs/hover-card.spec.json) | `docs/registry/ui/hover-card.tsx` |
+| ID number input | forms | [specs/id-number-input.md](specs/id-number-input.md) | [specs/id-number-input.spec.json](specs/id-number-input.spec.json) | `docs/registry/ui/id-number-input.tsx` |
 | Input | forms | [specs/input.md](specs/input.md) | [specs/input.spec.json](specs/input.spec.json) | `docs/registry/ui/input.tsx` |
 | Kbd | display | [specs/kbd.md](specs/kbd.md) | [specs/kbd.spec.json](specs/kbd.spec.json) | `docs/registry/ui/kbd.tsx` |
 | Language switcher | navigation | [specs/language-switcher.md](specs/language-switcher.md) | [specs/language-switcher.spec.json](specs/language-switcher.spec.json) | `docs/registry/ui/language-switcher.tsx` |
 | Link | navigation | [specs/link.md](specs/link.md) | [specs/link.spec.json](specs/link.spec.json) | `docs/registry/ui/link.tsx` |
 | List row card | display | [specs/list-row-card.md](specs/list-row-card.md) | [specs/list-row-card.spec.json](specs/list-row-card.spec.json) | `docs/registry/ui/list-row-card.tsx` |
+| Location select | forms | [specs/location-select.md](specs/location-select.md) | [specs/location-select.spec.json](specs/location-select.spec.json) | `docs/registry/ui/location-select.tsx` |
 | Lookup and confirm | patterns | [specs/lookup.md](specs/lookup.md) | [specs/lookup.spec.json](specs/lookup.spec.json) | `docs/registry/ui/lookup.tsx` |
 | Master-detail queue | patterns | [specs/master-detail.md](specs/master-detail.md) | [specs/master-detail.spec.json](specs/master-detail.spec.json) | `docs/registry/ui/master-detail.tsx` |
 | Modal | overlay | [specs/modal.md](specs/modal.md) | [specs/modal.spec.json](specs/modal.spec.json) | `docs/registry/ui/modal.tsx` |
@@ -303,7 +320,9 @@ The RSSB illustration set (`docs/registry/illustrations`, [Illustration](docs/ap
 | Sign-in pages | patterns | [specs/auth-layout.md](specs/auth-layout.md) | [specs/auth-layout.spec.json](specs/auth-layout.spec.json) | `docs/registry/ui/auth-layout.tsx` |
 | Signature pad | forms | [specs/signature-pad.md](specs/signature-pad.md) | [specs/signature-pad.spec.json](specs/signature-pad.spec.json) | `docs/registry/ui/signature-pad.tsx` |
 | Skeleton | display | [specs/skeleton.md](specs/skeleton.md) | [specs/skeleton.spec.json](specs/skeleton.spec.json) | `docs/registry/ui/skeleton.tsx` |
+| Skip link | layout | [specs/skip-link.md](specs/skip-link.md) | [specs/skip-link.spec.json](specs/skip-link.spec.json) | `docs/registry/ui/skip-link.tsx` |
 | Slider | forms | [specs/slider.md](specs/slider.md) | [specs/slider.spec.json](specs/slider.spec.json) | `docs/registry/ui/slider.tsx` |
+| Slot picker | forms | [specs/slot-picker.md](specs/slot-picker.md) | [specs/slot-picker.spec.json](specs/slot-picker.spec.json) | `docs/registry/ui/slot-picker.tsx` |
 | Spinner | display | [specs/spinner.md](specs/spinner.md) | [specs/spinner.spec.json](specs/spinner.spec.json) | `docs/registry/ui/spinner.tsx` |
 | Stat card | display | [specs/stat-card.md](specs/stat-card.md) | [specs/stat-card.spec.json](specs/stat-card.spec.json) | `docs/registry/ui/stat-card.tsx` |
 | Stepper | navigation | [specs/stepper.md](specs/stepper.md) | [specs/stepper.spec.json](specs/stepper.spec.json) | `docs/registry/ui/stepper.tsx` |
@@ -314,6 +333,7 @@ The RSSB illustration set (`docs/registry/illustrations`, [Illustration](docs/ap
 | Tabs | navigation | [specs/tabs.md](specs/tabs.md) | [specs/tabs.spec.json](specs/tabs.spec.json) | `docs/registry/ui/tabs.tsx` |
 | Tag | display | [specs/tag.md](specs/tag.md) | [specs/tag.spec.json](specs/tag.spec.json) | `docs/registry/ui/tag.tsx` |
 | Tag input | forms | [specs/tag-input.md](specs/tag-input.md) | [specs/tag-input.spec.json](specs/tag-input.spec.json) | `docs/registry/ui/tag-input.tsx` |
+| Task list | navigation | [specs/task-list.md](specs/task-list.md) | [specs/task-list.spec.json](specs/task-list.spec.json) | `docs/registry/ui/task-list.tsx` |
 | Textarea | forms | [specs/textarea.md](specs/textarea.md) | [specs/textarea.spec.json](specs/textarea.spec.json) | `docs/registry/ui/textarea.tsx` |
 | Time input | forms | [specs/time-input.md](specs/time-input.md) | [specs/time-input.spec.json](specs/time-input.spec.json) | `docs/registry/ui/time-input.tsx` |
 | Timeline | display | [specs/timeline.md](specs/timeline.md) | [specs/timeline.spec.json](specs/timeline.spec.json) | `docs/registry/ui/timeline.tsx` |

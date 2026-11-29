@@ -71,7 +71,15 @@
       "default": null,
       "required": false,
       "source": "own",
-      "description": "The title's element: \"h1\" (default) on a page of its own; \"h2\" inside an app shell whose TopBar already holds the page's h1."
+      "description": "The title's element: \"h1\" (default), the page's one h1, also inside the App shell. \"h2\" only where the page already has its h1 (a picture of the page inside another page)."
+    },
+    {
+      "name": "inShell",
+      "type": "boolean",
+      "default": false,
+      "required": false,
+      "source": "own",
+      "description": "Inside a signed-in App shell (staff, employer, member): the title takes the product page title's look, feature-bold as a PageHeader title, and the page around it keeps the shell. Leave it off on a public page or a page of its own, where the title is heading-3."
     },
     {
       "name": "description",
@@ -189,6 +197,11 @@
       "name": "active",
       "trigger": "The main action (the last action) hovered or keyboard-focused.",
       "behaviour": "The illustration plays its story, as in an EmptyState; nothing moves under reduced motion."
+    },
+    {
+      "name": "in-shell",
+      "trigger": "inShell, inside a signed-in App shell.",
+      "behaviour": "The title is the page's h1 in feature-bold (24/32), the product page title, as a PageHeader title; the illustration, words and actions are unchanged. Without it the title is heading-3 (40/48), for public pages."
     }
   ],
   "slots": [

@@ -3,6 +3,7 @@
 import * as React from "react";
 import { Button } from "@/registry/ui/button";
 import { DescriptionItem, DescriptionList } from "@/registry/ui/description-list";
+import { checkIdNumber } from "@/registry/ui/id-number-input";
 import { Lookup, LookupResult, type LookupStatus } from "@/registry/ui/lookup";
 
 /* Health facility: check a member's medical cover before treatment. Try 1199580023450022 (covered),
@@ -15,8 +16,9 @@ export function CheckCover() {
 
   const lookup = (q: string) => {
     setConfirmed(false);
-    if (!q) {
-      setError("Enter a National ID or RSSB number");
+    const problem = checkIdNumber("national-id-or-rssb", q);
+    if (problem) {
+      setError(problem);
       setStatus(null);
       return;
     }
@@ -30,10 +32,10 @@ export function CheckCover() {
   return (
     <Lookup
       label="National ID or RSSB number"
-      hint="16 digits for a National ID, 9 characters for an RSSB number"
+      idKind="national-id-or-rssb"
+      hint="16 digits for a National ID, or 8 numbers and a letter for an RSSB number"
       error={error}
-      placeholder="1199580023450022"
-      defaultValue="1199580023450022"
+      defaultValue="1 1995 8 0023450 0 22"
       loading={status === "loading"}
       onLookup={lookup}
     >

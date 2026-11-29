@@ -62,7 +62,7 @@ export default function PageHeaderFixtures() {
           icon="health"
           title="Occupational hazard claim"
           badge={
-            <Badge size="md" variant="primary" showDot>
+            <Badge size="md" variant="primary" showIcon>
               In review
             </Badge>
           }

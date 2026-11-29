@@ -88,7 +88,7 @@ export function ClaimHeader({ claim }: { claim: { id: string } }) {
         <BreadcrumbItem href={\`/claims/\${claim.id}\`}>{claim.id}</BreadcrumbItem>
         <BreadcrumbItem>Attachments</BreadcrumbItem>
       </Breadcrumbs>
-      <h1 className="text-heading-3 text-primary">Attachments</h1>
+      <h1 className="text-feature-bold text-primary">Attachments</h1>
     </header>
   );
 }`;

@@ -311,6 +311,11 @@
   "devWarnings": [],
   "related": [
     {
+      "id": "app-shell",
+      "relation": "The frame the top bar is passed to (topBar); inside it the PageHeader holds the page title.",
+      "available": true
+    },
+    {
       "id": "side-navigation",
       "relation": "The main navigation beside the bar; wrap both in SideNavigationProvider so the bar's Menu button opens its drawer.",
       "available": true

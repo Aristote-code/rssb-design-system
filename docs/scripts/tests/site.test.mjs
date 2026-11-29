@@ -111,6 +111,10 @@ section("GROUPED COMPONENT NAV");
   // An unknown group shows its id, capitalised (lib/nav.ts groupTitle): "patterns" is "Patterns".
   const title = (g) => TITLES[g] ?? g.charAt(0).toUpperCase() + g.slice(1);
   for (const c of live) (want[title(c.meta.group)] ??= []).push(c.meta.title ?? c.meta.name);
+  // Guide pages listed in lib/nav.ts (GUIDES: pattern pages with no component, such as Page layouts).
+  const navSrc = (await import("node:fs")).readFileSync(path.join(DOCS, "lib", "nav.ts"), "utf8");
+  const guides = navSrc.slice(navSrc.indexOf("const GUIDES"), navSrc.indexOf("export const GUIDE_PAGES"));
+  for (const m of guides.matchAll(/title: "([^"]+)",\s*href: "[^"]+",\s*group: "([^"]+)"/g)) (want[title(m[2])] ??= []).push(m[1]);
   const { ctx, page } = await open(browser, "/components/button");
   const got = await page.evaluate(() =>
     Object.fromEntries(

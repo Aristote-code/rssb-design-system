@@ -61,7 +61,7 @@ Every pattern is a live example on the Modal page, grouped as here. The icon ton
 
 | The person is | Pattern | Key rules |
 |---|---|---|
-| Adding one file to a record | Upload a document (`sm`) | FileUpload in the body, one FileUploadItem per file with its progress, Cancel, Remove and Try again; the main button disabled until a file is uploaded; Cancel closes and stops the upload without asking |
+| Adding one file to a record | Upload a document (`sm`) | FileUpload in the body, one FileUploadItem per file with its progress, Cancel, Remove and Try again; the main button disabled until a file is uploaded (a work-gated action, with the reason in the zone's hint; DESIGN.md, Forms); Cancel closes and stops the upload without asking |
 | Sending a file of many rows (payroll CSV) | Bulk upload with results (`md`) | Choose, then a ProgressBar with the rows as its value, then a summary Card and an ErrorSummary of the rows to fix, with Download error report and Upload again; while it runs every way out asks "Stop upload?" in the same modal (alertdialog, Keep uploading first) |
 | Changing their photo | Profile photo with crop (`sm`) | Opens on the current photo; drag or arrow keys to move, Buttons or + and - to zoom; Save photo |
 | About to submit something they cannot change | Review before submitting (`md`, alertdialog) | Summary in the subtle Card, the amount first and large, DescriptionList; Edit first and focused, Submit last with loading |
@@ -69,7 +69,7 @@ Every pattern is a live example on the Modal page, grouped as here. The icon ton
 | Waiting for an outside step (mobile money) | Waiting on the phone (`sm`) | Spinner and time left, Send again once it may have been missed, Cancel; then success or expired (warning) in place, focus on the new main button; the clock is not a live region |
 | Acting on many items | Bulk action (`sm`, alertdialog) | The count in the title and the button ("Delete 12 drafts?" / "Delete 12 drafts"), the safe button names what stays |
 | Refusing a request | Reject with a reason (`md`) | Required Select of reasons, Textarea with characterLimit, ErrorSummary at the top of the body on submit, focus on it; `iconTone="error"` with destructive-confirm |
-| Approving a request | Approve with a note (`md`) | Summary Card, optional note; nothing blocks Approve |
+| Approving a request | Approve with a note (`md`) | Summary Card, optional note; the note never blocks Approve. Documents still to review are gated on the page before the modal opens (document-item rule 5) |
 | Handing work to someone | Assign a case (`md`) | SearchField, then one RadioGroup of CardSelectable officers (Avatar, role, workload Badge); the arrow keys move the choice |
 | Asking for more | Request more documents (`md`) | CheckboxGroup (at least one), the message to the member, the count in the main button |
 | Taking data out | Export and download (`md`) | Format as CardSelectable radios, DateRangePicker, Switches for what to include; Download with loading |
@@ -93,7 +93,8 @@ Every pattern is a live example on the Modal page, grouped as here. The icon ton
 9. **One modal at a time.** A second step ("Discard your note?") replaces the content; never open a modal from a modal or from a drawer. A Dropdown menu or Select inside a modal is fine.
 10. **Focus.** Never remove the focus trap, the aria-hidden on the page, or the return of focus. A modal opened from code (controlled, no ModalTrigger) returns focus to the element that opened it.
 11. **Content that changes under the person moves focus.** When a step replaces the content (Stop upload?, Payment approved, You were signed out), move focus to its first safe or main button; a clock or a count is never a live region on its own: announce it at steps through a polite status.
-12. **Never restyle.** `className` is for layout only; colours, width, padding, radius and type come from the component. Translate the close button's name with `closeLabel`.
+12. **The final decision on a case is a Modal.** Approve, Reject and Request changes open a Modal from the case page once its documents are reviewed (each one in a Drawer, which stays the place for per-document review).
+13. **Never restyle.** `className` is for layout only; colours, width, padding, radius and type come from the component. Translate the close button's name with `closeLabel`.
 
 ## Good examples
 

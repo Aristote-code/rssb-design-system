@@ -16,7 +16,7 @@ export function Example() {
 2. **Name and meta.** `name` as the file was uploaded; never cut it. `fileSize` as people read it ("PDF, 1.2 MB"), `date` as "3 Nov 2026". Leave out what you do not know.
 3. **Status only where documents are reviewed:** `to-review` (warning Badge), `reviewed` (success), `rejected` (error). A rejection always comes with a `note` that gives the reason and what to do next.
 4. **Actions.** `onView` opens the document (in a review screen, in a right-hand Drawer); `downloadHref` is a real link to the file (prefer it to `onDownload`); `onRemove` only while the person can still change the files, before they send them.
-5. **Review screens.** Approve stays disabled until every document is reviewed, with the count in words beside it ("1 of 3 documents reviewed") in a `role="status"` line that describes the Approve button.
+5. **Review screens.** Approve is a work-gated action (DESIGN.md, Forms): it stays disabled until every document is reviewed, with the count in words beside it ("1 of 3 documents reviewed") in a `role="status"` line that describes the Approve button. Each document is reviewed in a Drawer, so the case stays in view; the final decision is a Modal.
 6. **Words** come from the translation files through `text` (`view`, `status`, `download`, `remove`). In a review list set `text={{ view: "Review" }}`.
 7. **Never restyle.** `className` is for layout only; colours, padding and radius come from the component.
 

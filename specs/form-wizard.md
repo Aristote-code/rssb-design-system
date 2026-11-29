@@ -33,8 +33,8 @@ export function PensionApplicationStep() {
 
 1. **For a long form taken in order:** three to six steps, one topic each. A short form stays on one page; independent sections are FormSections or Tabs.
 2. **The last step is Review and submit:** one Card per section with its answers and an Edit button that calls `onStepSelect`. The main action names what is sent (Submit application).
-3. **The footer is an `ActionFooter position="sticky"`:** `align="between"` with Back then Continue; on the first step Continue alone (no `align="between"`, no empty placeholder).
-4. **`saveExit`** is one tertiary Button, "Save and exit", on any form that takes more than a few minutes.
+3. **The footer is an `ActionFooter position="sticky"` with Back and Continue only:** `align="between"` with Back then Continue; on the first step Continue alone (no `align="between"`, no empty placeholder). Nothing else goes in it: no Save draft, no Save and exit, no `start`.
+4. **"Save and exit" lives in the wizard's header,** through `saveExit` (one tertiary Button), on any form that takes more than a few minutes; never in the footer.
 5. **Continue checks the step.** Errors go in an `ErrorSummary` at the top of the step; the step does not change.
 6. **`stepTitle`** is the step's label or a question; `onStepSelect` lets completed steps go back with the answers kept.
 
@@ -222,3 +222,33 @@ export function RawFooter() {
 ```
 
 Fix: `footer` is an `ActionFooter position="sticky"` with RSSB Buttons.
+
+### Save and exit in the footer (review only)
+
+```tsx bad
+import { ActionFooter } from "@/components/ui/action-footer";
+import { Button } from "@/components/ui/button";
+import { FormWizard } from "@/components/ui/form-wizard";
+import { Input } from "@/components/ui/input";
+
+export function CrowdedFooter() {
+  return (
+    <FormWizard
+      title="Employer registration"
+      steps={[{ label: "Company" }, { label: "Contacts" }, { label: "Review and submit" }]}
+      current={1}
+      stepTitle="Contacts"
+      footer={
+        <ActionFooter position="sticky" start={<Button variant="tertiary">Save and exit</Button>}>
+          <Button variant="outline">Back</Button>
+          <Button>Continue</Button>
+        </ActionFooter>
+      }
+    >
+      <Input required label="Contact person" />
+    </FormWizard>
+  );
+}
+```
+
+Fix: pass Save and exit as `saveExit` (it sits in the wizard's header); the footer holds Back and Continue only, with `align="between"`.
