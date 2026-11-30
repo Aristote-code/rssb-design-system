@@ -68,7 +68,7 @@
         "h1",
         "h2"
       ],
-      "default": null,
+      "default": "h1",
       "required": false,
       "source": "own",
       "description": "The title's element: \"h1\" (default), the page's one h1, also inside the App shell. \"h2\" only where the page already has its h1 (a picture of the page inside another page)."

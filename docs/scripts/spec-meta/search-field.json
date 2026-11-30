@@ -143,7 +143,7 @@
     },
     {
       "id": "select",
-      "relation": "For choosing one of 8 or more known options. Searching hundreds of options with suggestions is a combobox, which the system does not have yet."
+      "relation": "For choosing one of 8 or more known options. Choosing one of hundreds of options from suggestions as people type is a Combobox."
     },
     {
       "id": "empty-state",
@@ -207,8 +207,8 @@
     "loading": "nothing: no spinner in the box; show progress and results with the results",
     "isLoading": "nothing: no spinner in the box; show progress and results with the results",
     "debounce": "nothing: filter at once, and debounce only the results announcement (300 ms) in the product",
-    "suggestions": "nothing yet: search with suggestions is a combobox, which the system does not have; report the gap",
-    "options": "nothing yet: search with suggestions is a combobox, which the system does not have; report the gap",
+    "suggestions": "nothing: suggestions to choose from as people type are a Combobox",
+    "options": "nothing: suggestions to choose from as people type are a Combobox",
     "variant": "nothing: there is one field look",
     "fullWidth": "nothing: the field fills its container by default",
     "width": "className with a layout width class",

@@ -206,7 +206,7 @@
     },
     {
       "name": "onChange",
-      "type": "ChangeEventHandler<HTMLButtonElement>",
+      "type": "ChangeEventHandler<HTMLInputElement>",
       "default": null,
       "required": false,
       "source": "inherited",
@@ -214,7 +214,7 @@
     },
     {
       "name": "onKeyDown",
-      "type": "KeyboardEventHandler<HTMLButtonElement>",
+      "type": "KeyboardEventHandler<HTMLInputElement>",
       "default": null,
       "required": false,
       "source": "inherited",
@@ -223,7 +223,7 @@
     {
       "name": "autoComplete",
       "type": "HTMLInputAutoCompleteAttribute",
-      "default": null,
+      "default": "off",
       "required": false,
       "source": "inherited",
       "description": "Default off, so the browser does not offer past searches over the results."
@@ -258,7 +258,7 @@
         "search",
         "send"
       ],
-      "default": null,
+      "default": "search",
       "required": false,
       "source": "inherited",
       "description": "Default search: the on-screen keyboard shows a search key."
@@ -266,7 +266,7 @@
     {
       "name": "spellCheck",
       "type": "Booleanish",
-      "default": null,
+      "default": false,
       "required": false,
       "source": "inherited",
       "description": "Default false: names and IDs are not words."
@@ -320,41 +320,11 @@
       "default": false,
       "use": "36 tall (control-sm-height), caption-regular value, 16 magnifier and Clear icon, Clear 34 square. Table toolbars on pointer-first desktop screens, beside sm Buttons; never on touch screens (14px text makes iOS zoom in).",
       "height": {
-        "token": "button-sm-height",
-        "var": "--rssb-button-sm-height",
-        "value": "36px",
-        "alias": "control-sm-height"
-      },
-      "paddingX": {
-        "token": "button-sm-padding-x",
-        "var": "--rssb-button-sm-padding-x",
-        "value": "16px",
-        "scaleStep": "space-16"
-      },
-      "paddingY": {
-        "token": "button-sm-padding-y",
-        "var": "--rssb-button-sm-padding-y",
-        "value": "0px",
-        "scaleStep": "space-0"
-      },
-      "gap": {
-        "token": "button-sm-gap",
-        "var": "--rssb-button-sm-gap",
-        "value": "8px",
-        "scaleStep": "space-8"
-      },
-      "icon": {
-        "token": "button-sm-icon",
-        "var": "--rssb-button-sm-icon",
-        "value": "16px",
-        "scaleStep": "icon-16"
+        "token": "control-sm-height",
+        "var": "--rssb-control-sm-height",
+        "value": "36px"
       },
       "tokens": [
-        "button-sm-gap",
-        "button-sm-height",
-        "button-sm-icon",
-        "button-sm-padding-x",
-        "button-sm-padding-y",
         "control-sm-height"
       ]
     },
@@ -363,42 +333,12 @@
       "default": true,
       "use": "40 tall (control-md-height), content-regular value, 20 icons, Clear 38 square. The default: page and panel searches, beside md Buttons.",
       "height": {
-        "token": "button-md-height",
-        "var": "--rssb-button-md-height",
+        "token": "control-md-height",
+        "var": "--rssb-control-md-height",
         "value": "40px",
-        "alias": "control-md-height",
         "scaleStep": "space-40"
       },
-      "paddingX": {
-        "token": "button-md-padding-x",
-        "var": "--rssb-button-md-padding-x",
-        "value": "16px",
-        "scaleStep": "space-16"
-      },
-      "paddingY": {
-        "token": "button-md-padding-y",
-        "var": "--rssb-button-md-padding-y",
-        "value": "0px",
-        "scaleStep": "space-0"
-      },
-      "gap": {
-        "token": "button-md-gap",
-        "var": "--rssb-button-md-gap",
-        "value": "8px",
-        "scaleStep": "space-8"
-      },
-      "icon": {
-        "token": "button-md-icon",
-        "var": "--rssb-button-md-icon",
-        "value": "20px",
-        "scaleStep": "icon-20"
-      },
       "tokens": [
-        "button-md-gap",
-        "button-md-height",
-        "button-md-icon",
-        "button-md-padding-x",
-        "button-md-padding-y",
         "control-md-height"
       ]
     },
@@ -407,42 +347,12 @@
       "default": false,
       "use": "48 tall (control-lg-height), content-regular value, 20 icons, Clear 46 square. Mobile screens and a search that is the main thing on the page (the help centre), beside lg Buttons.",
       "height": {
-        "token": "button-lg-height",
-        "var": "--rssb-button-lg-height",
+        "token": "control-lg-height",
+        "var": "--rssb-control-lg-height",
         "value": "48px",
-        "alias": "control-lg-height",
         "scaleStep": "space-48"
       },
-      "paddingX": {
-        "token": "button-lg-padding-x",
-        "var": "--rssb-button-lg-padding-x",
-        "value": "16px",
-        "scaleStep": "space-16"
-      },
-      "paddingY": {
-        "token": "button-lg-padding-y",
-        "var": "--rssb-button-lg-padding-y",
-        "value": "0px",
-        "scaleStep": "space-0"
-      },
-      "gap": {
-        "token": "button-lg-gap",
-        "var": "--rssb-button-lg-gap",
-        "value": "8px",
-        "scaleStep": "space-8"
-      },
-      "icon": {
-        "token": "button-lg-icon",
-        "var": "--rssb-button-lg-icon",
-        "value": "20px",
-        "scaleStep": "icon-20"
-      },
       "tokens": [
-        "button-lg-gap",
-        "button-lg-height",
-        "button-lg-icon",
-        "button-lg-padding-x",
-        "button-lg-padding-y",
         "control-lg-height"
       ]
     }
@@ -531,7 +441,7 @@
     },
     {
       "id": "select",
-      "relation": "For choosing one of 8 or more known options. Searching hundreds of options with suggestions is a combobox, which the system does not have yet.",
+      "relation": "For choosing one of 8 or more known options. Choosing one of hundreds of options from suggestions as people type is a Combobox.",
       "available": true
     },
     {
@@ -597,8 +507,8 @@
     "loading": "nothing: no spinner in the box; show progress and results with the results",
     "isLoading": "nothing: no spinner in the box; show progress and results with the results",
     "debounce": "nothing: filter at once, and debounce only the results announcement (300 ms) in the product",
-    "suggestions": "nothing yet: search with suggestions is a combobox, which the system does not have; report the gap",
-    "options": "nothing yet: search with suggestions is a combobox, which the system does not have; report the gap",
+    "suggestions": "nothing: suggestions to choose from as people type are a Combobox",
+    "options": "nothing: suggestions to choose from as people type are a Combobox",
     "variant": "nothing: there is one field look",
     "fullWidth": "nothing: the field fills its container by default",
     "width": "className with a layout width class",

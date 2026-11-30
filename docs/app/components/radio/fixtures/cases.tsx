@@ -20,7 +20,7 @@ function StateCase({ size, state }: { size: RadioSize; state: (typeof STATES)[nu
         size={size}
         required
         defaultValue={checked ? "bank" : undefined}
-        error={state.startsWith("error") ? "Select a payment method" : undefined}
+        error={state.startsWith("error") ? "Select how you want to receive your pension" : undefined}
         disabled={state.startsWith("disabled")}
       >
         <Radio value="bank" label="Bank account" description="Paid on the 25th" />

@@ -23,3 +23,6 @@ docs/_review/**/*.webp
 # knowledge graph (local)
 graphify-out/
 docs/out/
+
+# Figma Code Layer exports (docs/scripts/figma-export.mjs): inline Iconsax drawings, internal only (ICONS-LICENSE.md)
+/figma/

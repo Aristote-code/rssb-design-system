@@ -172,7 +172,7 @@ export function StatementFilter() {
 }
 ```
 
-### Date of birth in a Fieldset
+### Date of birth as one group
 
 One question, three inputs. Only the year is wrong, so only the year is red.
 

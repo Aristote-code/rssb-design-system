@@ -16,8 +16,8 @@ export function Example() {
 2. **The word is the status.** One to three words, sentence case, no full stop, an adjective or a state. Never an action ("Pay now" is a Button), never a date (write "Due 15 December" as text), never colour alone (no empty badge, no dot without its word).
 3. **Size:** `sm` (the default, 24 tall) in table cells, list rows, for counts and inline after a name or an amount; `md` (28 tall) beside a record's title, in card headers and summaries. Both have a 14px label (`caption-medium`) and a 16 icon; never make a badge bigger to make it stand out (use `showIcon`).
 4. **Where:** in a Status column every row has a badge. Inline, after a name or an amount, badge only the states that need attention: a list where every row says "Paid" hides the one "Overdue". A record's page shows one `md` badge beside its title; the history of a status is a timeline, not more badges.
-5. **Icon:** `showIcon` draws the variant's own icon before the label (`status-success`, `status-warning`, `status-error`, `clock` for `primary`; `neutral` has none). Use it where a status must stand out, or on a record page. Leave it off for "New" and for counts, which are not in progress. There is no free icon prop: the same status always has the same icon.
-6. **Case statuses and the dot.** Applications, claims and benefit payments use six statuses, each with one variant from the badgeStatusVariants map: pending neutral, in-review primary, changes-requested warning, approved success, rejected error, paid success. Pick the variant from the map (`variant={badgeStatusVariants[status]}`), never by eye. **Dot in lists, icon on records:** in a Status column, a table, a queue row or a list row add `showDot` (a 6 dot before the word, in the label colour); on a record page and in its header (the PageHeader's badge, a summary card) add `showIcon`. A badge has a dot or an icon, never both.
+5. **Icon:** `showIcon` draws the variant's own icon before the label (`status-success`, `status-warning`, `status-error`, `clock` for `primary`; `neutral` has none). Use it on a record page and in its header; a status in a table or a list takes the dot instead (rule 6), never both. Leave it off for "New" and for counts, which are not in progress. There is no free icon prop: the same status always has the same icon.
+6. **Case statuses and the dot.** Applications, claims and benefit payments use six statuses, each with one variant from the badgeStatusVariants map: pending neutral, in-review primary, changes-requested warning, approved success, rejected error, paid success. Pick the variant from the map (`variant={badgeStatusVariants[status]}`), never by eye. **Dot in lists, icon on records:** in a Status column, a table, a queue row or a list row add `showDot` (a 6 dot before the word, in the status colour; muted grey on neutral); on a record page and in its header (the PageHeader's badge, a summary card) add `showIcon`. A badge has a dot or an icon, never both.
 7. **Counts:** a count of new or pending items is `primary` at `sm`; `error` only for a count of failed or overdue items, with its noun ("2 overdue"). A number alone gets its noun for screen readers: `3<span className="sr-only"> new</span>`, or the count goes in the accessible name of the link it sits in.
 8. **Read-only.** A badge is a `<span>`: never a link, a button or a click target, never removable. An action is a Button; a removable filter is a future Tag. No `aria-label` on a badge: its word is what is read.
 9. **Inline after text, put a space before it** (`{name}{" "}<Badge …>`), so screen readers do not run the two words together ("Mugisha Eric Suspended", not "Mugisha EricSuspended"). In a flex row the space takes no room.
@@ -28,7 +28,7 @@ export function Example() {
 
 ### Status column in a contributions table
 
-Every row has a badge, at the size of the cell text.
+Every row has a badge with its dot, at the size of the cell text.
 
 ```tsx
 import { Badge, type BadgeVariant } from "@/components/ui/badge";
@@ -57,7 +57,7 @@ export function MonthlyContributions() {
             <th scope="row" className="px-12 py-8 text-start text-caption-regular text-primary">{m.period}</th>
             <td className="px-12 py-8 text-end text-caption-regular text-primary">{m.amount}</td>
             <td className="px-12 py-8">
-              <Badge variant={m.variant}>{m.status}</Badge>
+              <Badge variant={m.variant} showDot>{m.status}</Badge>
             </td>
           </tr>
         ))}
@@ -97,7 +97,7 @@ export function ClaimHeader() {
           In review
         </Badge>
       </div>
-      <p className="text-caption-regular text-secondary">Claim CLM-2026-004812 · Submitted on 18 November 2026</p>
+      <p className="text-caption-regular text-secondary">Claim CLM-2026-0142 · Submitted on 12 November 2026</p>
     </header>
   );
 }

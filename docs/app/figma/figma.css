@@ -1,0 +1,225 @@
+/* The Figma documentation canvas (app/figma): frames 1440 wide (the matrix
+   1920), stacked 80 apart on a neutral canvas, as they land in Figma. Sizes are RSSB tokens
+   (1440 = space-48 x 30, 1920 = space-48 x 40, 80 = space-40 x 2).
+   The docs site's own sidebar and top bar are hidden on these pages only. */
+body:has([data-figma-doc]) .docs-sidebar,
+body:has([data-figma-doc]) .docs-frame > header {
+  display: none;
+}
+body:has([data-figma-doc]) .docs-frame {
+  padding-left: 0;
+}
+
+[data-figma-doc] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--rssb-space-40) * 2);
+  /* As wide as the widest frame, so the wide matrix frames are never clipped. */
+  width: max-content;
+  min-width: 100%;
+  box-sizing: border-box;
+  min-height: 100vh;
+  padding: calc(var(--rssb-space-40) * 2) var(--rssb-space-40);
+  background: var(--rssb-bg-muted);
+  color: var(--rssb-text-primary);
+  font-family: var(--rssb-font-sans);
+}
+
+[data-figma-doc] .figma-frame {
+  box-sizing: border-box;
+  flex: none;
+  width: calc(var(--rssb-space-48) * 30);
+}
+
+[data-figma-doc] .figma-frame-wide {
+  width: calc(var(--rssb-space-48) * 40);
+}
+
+/* The focus ring as a real border, so it survives when Figma turns a frame into layers (a CSS
+   outline does not). Same measure as the Button's outline: focus-ring-width, focus-ring-offset. */
+[data-figma-doc] .figma-ring {
+  display: inline-flex;
+  padding: var(--rssb-focus-ring-offset);
+  border: var(--rssb-focus-ring-width) solid var(--rssb-border-focus);
+  border-radius: calc(var(--rssb-button-radius) + var(--rssb-focus-ring-offset) + var(--rssb-focus-ring-width));
+}
+[data-figma-doc] .figma-ring-error {
+  border-color: var(--rssb-border-focus-error);
+}
+
+/* ---------- forced states of form controls in the matrix (docs only) ----------
+   Hover and focus drawn without a pointer or keyboard, from the tokens the spec names for them;
+   in a product the component draws them itself from :hover and :focus. The focus ring is a real
+   border (focus-ring-width in border-focus, focus-ring-offset away), so it survives in Figma. */
+
+/* Input (the field box): hover and focus turn the edge border-primary; an error keeps border-error,
+   read-only keeps border-default and takes the ring only. */
+[data-figma-doc] [data-figma-force="hover"] [data-rssb="field-box"]:not([data-invalid]):not([data-disabled]):not([data-readonly]),
+[data-figma-doc] [data-figma-force="focus"] [data-rssb="field-box"]:not([data-invalid]):not([data-disabled]):not([data-readonly]) {
+  border-color: var(--rssb-border-primary);
+}
+[data-figma-doc] [data-figma-force="focus"] [data-field-focus] {
+  inset: calc(-1 * (var(--rssb-border-width) + var(--rssb-focus-ring-offset) + var(--rssb-focus-ring-width)));
+  border: var(--rssb-focus-ring-width) solid var(--rssb-border-focus);
+  border-radius: calc(var(--rssb-radius-md) + var(--rssb-focus-ring-offset) + var(--rssb-focus-ring-width));
+}
+
+/* Checkbox: hover turns an empty box's edge border-primary and a ticked box's fill bg-primary-hover;
+   focus rings the box. None while disabled; a box in error keeps border-error. */
+[data-figma-doc] [data-figma-force="hover"] [data-rssb="checkbox"][data-state="unchecked"]:not([data-invalid]):not([data-disabled]) [data-part="box"] {
+  border-color: var(--rssb-border-primary);
+}
+[data-figma-doc] [data-figma-force="hover"] [data-rssb="checkbox"]:not([data-state="unchecked"]):not([data-disabled]) [data-part="box"] {
+  background-color: var(--rssb-bg-primary-hover);
+}
+[data-figma-doc] [data-figma-force="focus"] [data-rssb="checkbox"] [data-part="input"] {
+  inset: calc(-1 * (var(--rssb-border-width) + var(--rssb-focus-ring-offset) + var(--rssb-focus-ring-width)));
+  border: var(--rssb-focus-ring-width) solid var(--rssb-border-focus);
+  border-radius: calc(var(--rssb-radius-sm) + var(--rssb-focus-ring-offset) + var(--rssb-focus-ring-width));
+}
+
+/* Radio: hover turns an empty circle's edge border-primary and a chosen circle's fill
+   bg-primary-hover; none while disabled, and an empty circle in a group in error keeps border-error.
+   Focus: the circle is the native input, so the ring is drawn by the span that holds it, grown by
+   focus-ring-offset + focus-ring-width on every side (content-box, so the circle keeps its size and
+   place), and the dot moves in by the same padding so it stays centred. */
+[data-figma-doc] [data-figma-force="hover"] [data-rssb="radio"][data-state="unchecked"]:not([data-disabled]) [data-part="circle"]:not([aria-invalid]) {
+  border-color: var(--rssb-border-primary);
+}
+[data-figma-doc] [data-figma-force="hover"] [data-rssb="radio"][data-state="checked"]:not([data-disabled]) [data-part="circle"] {
+  background-color: var(--rssb-bg-primary-hover);
+}
+[data-figma-doc] [data-figma-force="focus"] [data-rssb="radio"] span:has(> [data-part="circle"]) {
+  box-sizing: content-box;
+  /* Longhands only: a var() shorthand followed by a longhand loses its other sides when the export copies the rule. */
+  margin-top: calc(var(--rssb-space-2) - var(--rssb-focus-ring-offset) - var(--rssb-focus-ring-width));
+  margin-right: calc(-1 * (var(--rssb-focus-ring-offset) + var(--rssb-focus-ring-width)));
+  margin-bottom: calc(-1 * (var(--rssb-focus-ring-offset) + var(--rssb-focus-ring-width)));
+  margin-left: calc(-1 * (var(--rssb-focus-ring-offset) + var(--rssb-focus-ring-width)));
+  padding: var(--rssb-focus-ring-offset);
+  border: var(--rssb-focus-ring-width) solid var(--rssb-border-focus);
+  border-radius: var(--rssb-radius-full);
+}
+[data-figma-doc] [data-figma-force="focus"] [data-rssb="radio"] [data-part="dot"] {
+  inset: calc(var(--rssb-border-width) + var(--rssb-space-4) + var(--rssb-focus-ring-offset));
+}
+
+/* Switch: hover (and pressed, which keeps the hover look) turns an off track's edge border-primary,
+   and an on track's fill and tick bg-primary-hover; none while disabled or loading. Focus: the
+   track is the button and its edge is its own border, so the ring is a separate element the module
+   lays over the track (.figma-switch-ring), focus-ring-offset away from it. */
+[data-figma-doc] [data-figma-force="hover"] [data-rssb="switch"][data-state="off"]:not([data-disabled]):not([data-loading]) [data-part="track"] {
+  border-color: var(--rssb-border-primary);
+}
+[data-figma-doc] [data-figma-force="hover"] [data-rssb="switch"][data-state="on"]:not([data-disabled]):not([data-loading]) [data-part="track"] {
+  background-color: var(--rssb-bg-primary-hover);
+}
+[data-figma-doc] [data-figma-force="hover"] [data-rssb="switch"][data-state="on"]:not([data-disabled]):not([data-loading]) [data-part="mark"] {
+  stroke: var(--rssb-bg-primary-hover);
+}
+[data-figma-doc] .figma-switch-ring {
+  position: absolute;
+  pointer-events: none;
+  border: var(--rssb-focus-ring-width) solid var(--rssb-border-focus);
+  border-radius: var(--rssb-radius-full);
+}
+/* Its size: the track grown by focus-ring-offset + focus-ring-width on every side. */
+[data-figma-doc] .figma-switch-ring-sm {
+  width: calc(var(--rssb-switch-sm-width) + 2 * (var(--rssb-focus-ring-offset) + var(--rssb-focus-ring-width)));
+  height: calc(var(--rssb-switch-sm-height) + 2 * (var(--rssb-focus-ring-offset) + var(--rssb-focus-ring-width)));
+}
+[data-figma-doc] .figma-switch-ring-md {
+  width: calc(var(--rssb-switch-md-width) + 2 * (var(--rssb-focus-ring-offset) + var(--rssb-focus-ring-width)));
+  height: calc(var(--rssb-switch-md-height) + 2 * (var(--rssb-focus-ring-offset) + var(--rssb-focus-ring-width)));
+}
+/* Its place: the track sits at the start of the row (label after it) or at its end (label first). */
+[data-figma-doc] .figma-switch-ring-end {
+  left: calc(-1 * (var(--rssb-focus-ring-offset) + var(--rssb-focus-ring-width)));
+}
+[data-figma-doc] .figma-switch-ring-start {
+  right: calc(-1 * (var(--rssb-focus-ring-offset) + var(--rssb-focus-ring-width)));
+}
+/* The track's top: the row's space-8 padding and its own space-2, plus space-2 more when a small
+   switch's one-line row is centred in the 40px row (switch.tsx). */
+[data-figma-doc] .figma-switch-ring-top {
+  top: calc(var(--rssb-space-8) + var(--rssb-space-2) - var(--rssb-focus-ring-offset) - var(--rssb-focus-ring-width));
+}
+[data-figma-doc] .figma-switch-ring-top-centred {
+  top: calc(var(--rssb-space-8) + 2 * var(--rssb-space-2) - var(--rssb-focus-ring-offset) - var(--rssb-focus-ring-width));
+}
+
+/* Button group: hover on one item (data-figma-force on the item itself) steps its fill to bg-muted
+   and its label to text-primary, and lifts it over its neighbours; none while disabled. Focus: a
+   real border laid inside the item as its child (.figma-item-ring), focus-ring-offset outside its
+   edge, square where the item is square and rounded on the group's outer corners, above the
+   neighbouring items, as the focus-ring outline is drawn. */
+[data-figma-doc] [data-rssb="button-group-item"][data-figma-force="hover"]:not(:disabled):not([data-pressed]) {
+  z-index: 1;
+  background-color: var(--rssb-bg-muted);
+  color: var(--rssb-text-primary);
+}
+[data-figma-doc] [data-rssb="button-group-item"]:has(> .figma-item-ring) {
+  z-index: 2;
+}
+[data-figma-doc] .figma-item-ring {
+  position: absolute;
+  pointer-events: none;
+  top: calc(-1 * (var(--rssb-border-width) + var(--rssb-focus-ring-offset) + var(--rssb-focus-ring-width)));
+  right: calc(-1 * (var(--rssb-border-width) + var(--rssb-focus-ring-offset) + var(--rssb-focus-ring-width)));
+  bottom: calc(-1 * (var(--rssb-border-width) + var(--rssb-focus-ring-offset) + var(--rssb-focus-ring-width)));
+  left: calc(-1 * (var(--rssb-border-width) + var(--rssb-focus-ring-offset) + var(--rssb-focus-ring-width)));
+  border: var(--rssb-focus-ring-width) solid var(--rssb-border-focus);
+}
+[data-figma-doc] [data-rssb="button-group-item"]:first-child > .figma-item-ring {
+  border-start-start-radius: calc(var(--rssb-button-radius) + var(--rssb-focus-ring-offset) + var(--rssb-focus-ring-width));
+  border-end-start-radius: calc(var(--rssb-button-radius) + var(--rssb-focus-ring-offset) + var(--rssb-focus-ring-width));
+}
+[data-figma-doc] [data-rssb="button-group-item"]:last-child > .figma-item-ring {
+  border-start-end-radius: calc(var(--rssb-button-radius) + var(--rssb-focus-ring-offset) + var(--rssb-focus-ring-width));
+  border-end-end-radius: calc(var(--rssb-button-radius) + var(--rssb-focus-ring-offset) + var(--rssb-focus-ring-width));
+}
+
+/* ---------- documentation type: softer than product type, so components carry the contrast ---------- */
+
+/* Code-style text in DM Mono, a font Figma has (the system mono fallback arrives in Figma as an
+   uneditable font). The --rssb-font-mono token is unchanged; DM Mono is loaded by layout.tsx and
+   by the export. */
+[data-figma-doc] .font-mono,
+[data-figma-doc] code,
+[data-figma-doc] pre {
+  font-family: "DM Mono", var(--rssb-font-mono);
+}
+
+/* A large title in medium weight (the size comes from its text-heading class). RSSB has no
+   letter-spacing token, so the tracking is DM Sans's own. */
+[data-figma-doc] .fd-soft {
+  font-weight: var(--rssb-type-highlight-medium-weight);
+}
+/* The lead under a frame title: 18 on a 28 line, regular. */
+[data-figma-doc] .fd-lead {
+  font-size: var(--rssb-type-highlight-medium-size);
+  line-height: calc(var(--rssb-type-highlight-medium-line-height) + var(--rssb-space-4));
+  font-weight: var(--rssb-type-content-regular-weight);
+}
+/* Sections of a frame: a hairline and the same space above every section after the first. */
+[data-figma-doc] .fd-sections > * + * {
+  border-top: var(--rssb-border-width) solid var(--rssb-border-default);
+  padding-top: var(--rssb-space-64);
+}
+
+/* ---------- the hero illustration: a drawing on a dark pill stage ---------- */
+
+[data-figma-doc] .fd-art {
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--rssb-radius-full);
+  background: var(--rssb-bg-page);
+}
+[data-figma-doc] .fd-art-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

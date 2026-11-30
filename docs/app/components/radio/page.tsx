@@ -122,7 +122,7 @@ function StateCell({ row, column }: { row: string; column: string }) {
       hideNecessity
       name={`state-${row}-${column}`}
       defaultValue={row === "checked" ? "bank" : undefined}
-      error={column === "error" ? "Select one" : undefined}
+      error={column === "error" ? "Select how you want to receive your pension" : undefined}
       disabled={column === "disabled"}
       className="w-max text-start"
     >
@@ -142,7 +142,7 @@ const statesCode = `// Not chosen and chosen, at rest: nothing chosen in a quest
 // The matrix draws focus statically; in a product it shows only for keyboard focus.
 
 // Error: on the group. The empty circles draw border-error; a chosen circle keeps its look.
-<RadioGroup legend="Payment method" name="method" error="Select a payment method">
+<RadioGroup legend="Payment method" name="method" error="Select how you want to receive your pension">
   <Radio value="bank" label="Bank account" />
 </RadioGroup>
 

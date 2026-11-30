@@ -47,7 +47,7 @@
         "md",
         "lg"
       ],
-      "default": null,
+      "default": "md",
       "required": false,
       "source": "own",
       "description": "sm 36, md 40 (default), lg 48, for every item. Match the Buttons and fields beside the group."
@@ -180,7 +180,7 @@
     },
     {
       "name": "md",
-      "default": false,
+      "default": true,
       "use": "40 tall (button-md-height), 20 icons. The default: over a record or a list, beside md Buttons and fields.",
       "height": {
         "token": "button-md-height",

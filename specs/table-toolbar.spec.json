@@ -63,7 +63,7 @@
         "h3",
         "h4"
       ],
-      "default": null,
+      "default": "h2",
       "required": false,
       "source": "own",
       "description": "The heading level of the title: h2 (default) or h3 under a page section."

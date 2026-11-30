@@ -1,0 +1,2020 @@
+
+
+===== FRAME 01-overview =====
+01-overview" id="frame-overview" aria-label="Date picker / 01 Overview" class="figma-frame overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Components
+Forms
+Date picker
+Overview
+Description
+A labelled date field: people type the date as DD/MM/YYYY or pick it from a calendar that opens from the button at the end of the box. A date of birth, the date of an incident, the first day of work.
+The same file asks for two dates under one question, a month and year, a calendar on its own, and the times of a day. Typing always works, the limits are checked when people leave the box, and three sizes match the buttons beside it.
+Documentation
+/components/date-picker
+Forms
+Date picker
+Approved
+Overview
+At a glance
+3 sizes
+Small 36px, Medium 40px, Large 48px: the button heights
+8 states
+Default, Filled, Hover, Focus, Open, Error, Disabled, Read-only
+5 ways to ask
+One date, Two dates under one question, A month and year, A calendar on its own, The times of a day
+3 languages
+Kinyarwanda, English and French. Months, weekdays, the format letters, button names and messages are translated.
+
+===== FRAME 02-anatomy =====
+02-anatomy" id="frame-anatomy" aria-label="Date picker / 02 Anatomy and rules" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Date picker
+02 / 09
+Anatomy
+Anatomy and rules
+The parts every Date picker is made of, and the rules for using one.
+1
+2
+Date of birth
+27/03/1985
+3
+4
+5
+Date of birth
+For example, 27/03/1985
+8
+9
+10
+Date the contribution was received
+November 2026
+MoTuWeThFrSaSu1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+Today
+7
+6
+Parts
+1
+Label
+The question, a noun phrase in sentence case such as Date of birth, always visible. An optional field ends with (Optional); a required one has no mark.
+2
+Box
+White, a soft 1px grey edge, 8px corners and a light shadow; 36px, 40px or 48px tall. The edge turns indigo on hover and focus.
+3
+Date
+Typed as DD/MM/YYYY, the format shown in muted grey while the box is empty. A good date is rewritten in the format when people leave the box.
+4
+Calendar button
+A square at the end of the box, as tall as the box inside its edge, with the calendar icon. It opens the calendar; typing always works without it.
+5
+Hint
+One short sentence under the box: an example, or why some days cannot be chosen. The error takes its place while there is one.
+6
+Calendar panel
+8px under the box, at its start: a raised white panel with a grey edge, 12px corners, a soft shadow and 16px inside.
+7
+Month and arrows
+The month and year in the middle, between quiet previous and next buttons.
+8
+Weekday initials
+In muted grey over the columns; weeks start on Monday, as in Rwanda.
+9
+Days
+40px squares. The chosen day is indigo with white text; today is bold with a dot under it; days that cannot be chosen are faded; other months' days are left empty.
+10
+Today button
+A small outline button at the foot of the calendar that picks today, off when today cannot be chosen.
+The rules
+11 rules for using a Date picker. The Don'ts and do's frame shows common mistakes, each with its fix.
+01
+Typing always works
+The box takes DD/MM/YYYY, and also D/M/YYYY, dots, dashes or 8 digits; the calendar is an extra. Never make the calendar the only way in.
+02
+Set the limits
+Dates in the past, such as a birth, an incident or employment, end today; appointments start today. Other days that cannot be chosen are marked unavailable, and the hint says why.
+03
+One question, one component
+Two dates that make one period are a date range, never two date pickers side by side.
+04
+Messages say what to do
+The field checks the format, a real date and the limits when people leave the box. A required date left empty is flagged when the form is sent, such as Enter your date of birth. Never Invalid date.
+05
+Dates of birth
+Give an example in the hint, such as For example, 27/03/1985, and open the calendar near the likely year.
+06
+Appointments
+A calendar on its own beside the chosen day's times, in a large dialog or on a page. Booked times stay in the list, unavailable.
+07
+Never restyle
+Only the width and placement may change. The sizes are small, medium and large.
+08
+A month is a month picker
+A contribution period or a declaration month is typed as MM/YYYY or picked from a year of months; never a date picker on the 1st.
+09
+Presets for repeated periods
+When people mostly ask for the same ranges, such as statements and reports, offer quick choices in the panel, six at most.
+10
+Times
+The free times of an appointment are time slots. A time someone remembers, such as when an accident happened, is a time field beside the date picker.
+11
+Translated words
+Months, weekdays, the format letters, the button names and the messages are all translated.
+
+===== FRAME 03-matrix =====
+03-matrix" id="frame-matrix" aria-label="Date picker / 03 Sizes and states" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Date picker
+03 / 09
+States
+Sizes and states
+Every size in every state of the box, with the words of a date of birth; then the calendar open under the box at each size. Hover and focus are drawn as they look; a read-only field has no calendar button.
+State
+Default
+Filled
+Hover
+Focus
+Error
+Disabled
+Read-only
+Small36px
+Date of birth
+For example, 27/03/1985
+Date of birth
+For example, 27/03/1985
+Date of birth
+For example, 27/03/1985
+Date of birth
+For example, 27/03/1985
+Date of birth
+Error:
+Enter your date of birth
+Retirement date
+Set by RSSB from your date of birth
+Registration date
+Medium40px
+Date of birth
+For example, 27/03/1985
+Date of birth
+For example, 27/03/1985
+Date of birth
+For example, 27/03/1985
+Date of birth
+For example, 27/03/1985
+Date of birth
+Error:
+Enter your date of birth
+Retirement date
+Set by RSSB from your date of birth
+Registration date
+Large48px
+Date of birth
+For example, 27/03/1985
+Date of birth
+For example, 27/03/1985
+Date of birth
+For example, 27/03/1985
+Date of birth
+For example, 27/03/1985
+Date of birth
+Error:
+Enter your date of birth
+Retirement date
+Set by RSSB from your date of birth
+Registration date
+Open
+The calendar opens 8px under the box, lined up with its start, and is the same at every size. The chosen day is indigo, today is bold with a dot, and days after the last that can be chosen are faded.
+State
+Open
+Small36px
+Date the contribution was received
+November 2026
+MoTuWeThFrSaSu1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+Today
+Medium40px
+Date the contribution was received
+November 2026
+MoTuWeThFrSaSu1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+Today
+Large48px
+Date the contribution was received
+November 2026
+MoTuWeThFrSaSu1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+Today
+
+===== FRAME 04-matrix-dark =====
+04-matrix-dark" data-theme="dark" id="frame-matrix-dark" aria-label="Date picker / 04 Sizes and states on the dark theme" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Date picker
+04 / 09
+States
+Sizes and states on the dark theme
+The same grid on the dark theme.
+State
+Default
+Filled
+Hover
+Focus
+Error
+Disabled
+Read-only
+Small36px
+Date of birth
+For example, 27/03/1985
+Date of birth
+For example, 27/03/1985
+Date of birth
+For example, 27/03/1985
+Date of birth
+For example, 27/03/1985
+Date of birth
+Error:
+Enter your date of birth
+Retirement date
+Set by RSSB from your date of birth
+Registration date
+Medium40px
+Date of birth
+For example, 27/03/1985
+Date of birth
+For example, 27/03/1985
+Date of birth
+For example, 27/03/1985
+Date of birth
+For example, 27/03/1985
+Date of birth
+Error:
+Enter your date of birth
+Retirement date
+Set by RSSB from your date of birth
+Registration date
+Large48px
+Date of birth
+For example, 27/03/1985
+Date of birth
+For example, 27/03/1985
+Date of birth
+For example, 27/03/1985
+Date of birth
+For example, 27/03/1985
+Date of birth
+Error:
+Enter your date of birth
+Retirement date
+Set by RSSB from your date of birth
+Registration date
+Open
+The calendar opens 8px under the box, lined up with its start, and is the same at every size. The chosen day is indigo, today is bold with a dot, and days after the last that can be chosen are faded.
+State
+Open
+Small36px
+Date the contribution was received
+November 2026
+MoTuWeThFrSaSu1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+Today
+Medium40px
+Date the contribution was received
+November 2026
+MoTuWeThFrSaSu1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+Today
+Large48px
+Date the contribution was received
+November 2026
+MoTuWeThFrSaSu1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+Today
+
+===== FRAME 05-properties =====
+05-properties" id="frame-properties" aria-label="Date picker / 05 Properties" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Date picker
+05 / 09
+Properties
+Properties
+Each property of DatePicker, then of the calendar on its own, Calendar, the month and year, MonthPicker, two dates under one question, DateRangePicker, and the times of a day, TimeSlotGroup: the values it takes, its default and what it changes, with live examples.
+label
+The question above the box, a noun phrase in sentence case. Always visible.
+Values
+ReactNode
+Default
+required
+Date of birth
+"Date of birth"
+hint
+One short sentence under the box: an example, or why some dates cannot be chosen.
+Values
+ReactNode
+Default
+not set
+Date of birth
+not set
+Date of birth
+For example, 27/03/1985
+an example
+error
+What to do, in place of the hint, such as for a required date left empty when the form is sent. The box turns red.
+Values
+ReactNode
+Default
+not set
+Date of birth
+For example, 27/03/1985
+not set
+Date of birth
+Error:
+Enter your date of birth
+a date left empty
+size
+Small, medium or large, the heights of the buttons beside it.
+Values
+sm
+md
+lg
+Default
+"md"
+Date of birth
+"sm"
+Date of birth
+"md"
+Date of birth
+"lg"
+required
+No mark on the label when required; without it the label ends with (Optional).
+Values
+boolean
+Default
+false
+Payment date (Optional)
+false: (Optional)
+Date of birth
+true: no mark
+hideNecessity
+Hides (Optional) on a filter in a toolbar.
+Values
+boolean
+Default
+false
+Payment date (Optional)
+false
+Payment date
+true: a filter
+disabled
+Greyed out, the calendar button off; cannot be focused and is not sent. Say why in the hint.
+Values
+boolean
+Default
+false
+Retirement date (Optional)
+Set by RSSB from your date of birth
+true, with the reason
+readOnly
+Shown with no fill and no calendar button: people can focus it and it is sent, but they cannot change it.
+Values
+boolean
+Default
+false
+Registration date
+true: no calendar button
+min
+The first date that can be chosen: earlier days are unavailable in the calendar, and a typed earlier date gets a message.
+Values
+Date
+Default
+not set
+max
+The last date that can be chosen, such as today for a date of birth or an incident.
+Values
+Date
+Default
+not set
+November 2026
+MoTuWeThFrSaSu1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+Today
+27/11/2026: later days faded
+isDateUnavailable
+Other dates that cannot be chosen, such as weekends, public holidays or fully booked days. Say why in the hint.
+Values
+(date: Date) => boolean
+Default
+not set
+Visit date
+Our offices are open Monday to Friday
+weekends, with the reason in the hint
+defaultMonth
+The month the calendar opens on while the box is empty: the most likely one, such as about 30 years ago for a date of birth.
+Values
+Date
+Default
+not set: today's month
+weekStartsOn
+1: weeks start on Monday, as in Rwanda. 0: on Sunday.
+Values
+0 | 1
+Default
+1
+November 2026
+MoTuWeThFrSaSu1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+1: Monday
+November 2026
+SuMoTuWeThFrSa1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+0: Sunday
+value
+The chosen date, set by the screen; empty when not set.
+Values
+Date | null
+Default
+not set
+defaultValue
+The date at first; the box shows it as DD/MM/YYYY.
+Values
+Date | null
+Default
+not set
+Date of birth
+not set: the format in grey
+Date of birth
+27 March 1985
+onChange
+What happens when a good date is typed or picked; it receives nothing when the box is emptied or holds something that is not a date.
+Values
+(date: Date | null) => void
+Default
+not set
+name
+The form field name the date is sent under, as YYYY-MM-DD.
+Values
+string
+Default
+not set
+text
+Months, weekdays, the format letters, the button names and the messages in another language.
+Values
+Partial<DatePickerText>
+Default
+not set: English
+Date de naissance
+Par exemple, 27/03/1985
+French
+Other attributes
+Standard attributes of the element, such as an id or a click handler. Class and style are for layout only, such as margin and width.
+id
+string
+A name for the box the screen can point to. Made up when left out.
+className
+string
+Layout only, on the whole field: margin, placement and width. Never colour, height, padding, corners or font.
+Calendar
+The month grid on its own, inline on a card or a dialog: the appointment's date. The same grid opens in the date picker's panel.
+mode
+single: one date. range: a start, then an end; the days between sit on a light indigo band.
+Values
+single
+range
+Default
+"single"
+November 2026
+MoTuWeThFrSaSu1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+"single"
+October 2026
+MoTuWeThFrSaSu1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+"range": 14 to 23 October 2026
+value
+The chosen date, set by the screen.
+Values
+Date | null
+Default
+not set
+defaultValue
+The date chosen at first.
+Values
+Date | null
+Default
+not set
+onChange
+What happens when a day is chosen.
+Values
+(date: Date) => void
+Default
+not set
+range
+The chosen start and end, set by the screen.
+Values
+DateRange
+Default
+not set
+defaultRange
+The start and end at first.
+Values
+DateRange
+Default
+not set
+onRangeChange
+What happens after each choice: the start first, then both.
+Values
+(range: DateRange) => void
+Default
+not set
+min
+The first date that can be chosen: earlier days are unavailable in the calendar, and a typed earlier date gets a message.
+Values
+Date
+Default
+not set
+max
+The last date that can be chosen, such as today for a date of birth or an incident.
+Values
+Date
+Default
+not set
+isDateUnavailable
+Other dates that cannot be chosen, such as weekends, public holidays or fully booked days. Say why in the hint.
+Values
+(date: Date) => boolean
+Default
+not set
+November 2026
+MoTuWeThFrSaSu1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+weekends
+numberOfMonths
+1, or 2 side by side for a range on a wide screen.
+Values
+1 | 2
+Default
+1
+October 2026
+MoTuWeThFrSaSu1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+November 2026
+MoTuWeThFrSaSu1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+2: a range on a wide screen
+defaultMonth
+The month the calendar opens on while the box is empty: the most likely one, such as about 30 years ago for a date of birth.
+Values
+Date
+Default
+not set: the chosen date's month, else today's
+weekStartsOn
+1: weeks start on Monday, as in Rwanda. 0: on Sunday.
+Values
+0 | 1
+Default
+1
+showToday
+Shows the Today button at the foot.
+Values
+boolean
+Default
+true
+November 2026
+MoTuWeThFrSaSu1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+Today
+true
+November 2026
+MoTuWeThFrSaSu1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+false
+label
+The calendar's name for screen readers when it stands on its own, such as Appointment date.
+Values
+string
+Default
+not set
+autoFocus
+Moves focus to the chosen day when it first shows, as the date picker's panel does.
+Values
+boolean
+Default
+false
+text
+Months, weekdays, the format letters, the button names and the messages in another language.
+Values
+Partial<DatePickerText>
+Default
+not set: English
+MonthPicker
+A month and year, such as a contribution period: a box for MM/YYYY with a calendar button that opens a year of months, 3 by 4.
+label
+The question above the box, such as Contribution period. Always visible.
+Values
+ReactNode
+Default
+required
+hint
+One short sentence under the box, such as For example, 03/2026.
+Values
+ReactNode
+Default
+not set
+Contribution period
+For example, 03/2026
+"For example, 03/2026"
+error
+What to do, in place of the hint, such as for a required date left empty when the form is sent. The box turns red.
+Values
+ReactNode
+Default
+not set
+size
+Small, medium or large, the heights of the buttons beside it.
+Values
+sm
+md
+lg
+Default
+"md"
+value
+The chosen month, set by the screen.
+Values
+Date | null
+Default
+not set
+defaultValue
+The month at first; the box shows it as MM/YYYY.
+Values
+Date | null
+Default
+not set
+onChange
+What happens when a good month is typed or picked.
+Values
+(date: Date | null) => void
+Default
+not set
+min
+The first month that can be chosen.
+Values
+Date
+Default
+not set
+Month to declare
+Months before your registration in January 2024 cannot be declared
+January 2024 to November 2026, October 2026 chosen
+max
+The last month that can be chosen, such as this month for a period already worked.
+Values
+Date
+Default
+not set
+required
+No mark on the label when required; without it the label ends with (Optional).
+Values
+boolean
+Default
+false
+hideNecessity
+Hides (Optional) on a filter in a toolbar.
+Values
+boolean
+Default
+false
+disabled
+Greyed out, the calendar button off; cannot be focused and is not sent. Say why in the hint.
+Values
+boolean
+Default
+false
+readOnly
+Shown with no fill and no calendar button: people can focus it and it is sent, but they cannot change it.
+Values
+boolean
+Default
+false
+name
+The form field name the month is sent under, as YYYY-MM.
+Values
+string
+Default
+not set
+text
+Months, weekdays, the format letters, the button names and the messages in another language.
+Values
+Partial<DatePickerText>
+Default
+not set: English
+Période de cotisation (Optional)
+Par exemple, 03/2026
+French
+DateRangePicker
+Two dates under one question: a Start date and an End date box side by side, each with the calendar button. The calendar shows two months on a wide screen; the first day picked is the start, the second the end.
+legend
+The question for both dates, such as Dates of sick leave.
+Values
+ReactNode
+Default
+required
+Dates of sick leave
+For example, 14/10/2026 to 23/10/2026
+Start date
+End date
+"Dates of sick leave"
+hint
+One short sentence under the question, such as For example, 14/10/2026 to 23/10/2026.
+Values
+ReactNode
+Default
+not set
+error
+What to do, shown under both boxes, such as Enter the last day of the sick leave.
+Values
+ReactNode
+Default
+not set
+Dates of sick leave
+Start date
+End date
+Error:
+Enter the last day of the sick leave
+the end left empty
+size
+Small, medium or large, the heights of the buttons beside it.
+Values
+sm
+md
+lg
+Default
+"md"
+value
+The chosen start and end, set by the screen.
+Values
+DateRange
+Default
+not set
+defaultValue
+The start and end at first.
+Values
+DateRange
+Default
+not set
+Statement period
+Up to today
+Start date
+End date
+1 January to 30 June 2026
+onChange
+What happens when either date changes.
+Values
+(range: DateRange) => void
+Default
+not set
+min
+The first date either end can be.
+Values
+Date
+Default
+not set
+max
+The last date either end can be.
+Values
+Date
+Default
+not set
+isDateUnavailable
+Other dates that cannot be chosen, such as weekends, public holidays or fully booked days. Say why in the hint.
+Values
+(date: Date) => boolean
+Default
+not set
+required
+Both dates must be answered: no mark. Without it the question ends with (Optional).
+Values
+boolean
+Default
+false
+disabled
+Both boxes and the calendar off.
+Values
+boolean
+Default
+false
+weekStartsOn
+1: weeks start on Monday, as in Rwanda. 0: on Sunday.
+Values
+0 | 1
+Default
+1
+names
+The form field names the two dates are sent under, as YYYY-MM-DD.
+Values
+{ start: string; end: string }
+Default
+not set
+presets
+Quick choices in the panel, such as This month or Last 3 months, six at most.
+Values
+DateRangePreset[]
+Default
+not set: no quick choices
+text
+Months, weekdays, the format letters, the button names and the messages in another language.
+Values
+Partial<DatePickerText>
+Default
+not set: English
+TimeSlotGroup
+The times of the chosen day as chips, 3 a row and 40px tall; one can be chosen, and booked times are faded, crossed out and skipped.
+legend
+The question, such as the time on the chosen day.
+Values
+ReactNode
+Default
+required
+hint
+One short sentence under the question, such as how long each appointment lasts.
+Values
+ReactNode
+Default
+not set
+error
+What to do, such as Choose a time for the appointment. The chips' edges turn red.
+Values
+ReactNode
+Default
+not set
+Time on 01/12/2026
+Each appointment lasts 30 minutes
+08:30
+09:00
+09:30
+10:00
+10:30
+11:00
+Error:
+Choose a time for the appointment
+nothing chosen
+slots
+The times, in order; a booked one is unavailable.
+Values
+TimeSlot[]
+Default
+required
+Time on 01/12/2026
+Each appointment lasts 30 minutes
+08:30
+09:00
+09:30
+10:00
+10:30
+11:00
+booked times faded and crossed out
+value
+The chosen time, set by the screen.
+Values
+string | null
+Default
+not set
+defaultValue
+The time chosen at first.
+Values
+string | null
+Default
+not set
+Time on 01/12/2026
+Each appointment lasts 30 minutes
+08:30
+09:00
+09:30
+10:00
+10:30
+11:00
+"09:30"
+onChange
+What happens when a time is chosen.
+Values
+(value: string) => void
+Default
+not set
+name
+The form field name the time is sent under.
+Values
+string
+Default
+not set
+required
+No mark on the question when required; without it the question ends with (Optional).
+Values
+boolean
+Default
+false
+disabled
+Every chip off.
+Values
+boolean
+Default
+false
+
+===== FRAME 06-spacing-tokens =====
+06-spacing-tokens" id="frame-spacing-tokens" aria-label="Date picker / 06 Spacing and tokens" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Date picker
+06 / 09
+Specification
+Spacing and tokens
+The measurements of each size, of the calendar and of the time slots, and the token behind every part and state. Change a token, never a single field.
+Sizes
+Height, padding, the calendar button and text per size. The button's square fills the end of the box inside its edge; padding is measured from the outer edge, border included.
+36px
+Date of birth
+12px
+14px/20px
+34px
+1px
+Small
+For dense desktop toolbars and filters used with a pointer, beside small buttons. Never on touch screens: its 14px text makes iPhones zoom in.
+Height
+36px
+control-sm-height
+Padding start
+12px
+space-12
+Date
+14px/20px regular
+caption-regular
+Calendar button, square
+34px
+control-sm-height − 2 × border-width
+Calendar icon
+16px
+icon-16
+Radius
+8px
+radius-md
+Label to box
+4px
+space-4
+Box to hint
+4px
+space-4
+40px
+Date of birth
+12px
+16px/24px
+38px
+1px
+Medium
+Default
+The default: forms, pages and dialogs, beside medium buttons.
+Height
+40px
+control-md-height
+Padding start
+12px
+space-12
+Date
+16px/24px regular
+content-regular
+Calendar button, square
+38px
+control-md-height − 2 × border-width
+Calendar icon
+20px
+icon-20
+Radius
+8px
+radius-md
+Label to box
+4px
+space-4
+Box to hint
+4px
+space-4
+48px
+Date of birth
+12px
+16px/24px
+46px
+1px
+Large
+Forms on a phone and touch-first screens, beside large buttons.
+Height
+48px
+control-lg-height
+Padding start
+12px
+space-12
+Date
+16px/24px regular
+content-regular
+Calendar button, square
+46px
+control-lg-height − 2 × border-width
+Calendar icon
+20px
+icon-20
+Radius
+8px
+radius-md
+Label to box
+4px
+space-4
+Box to hint
+4px
+space-4
+The calendar
+The same at every size of the box, open under it or on its own.
+November 2026
+MoTuWeThFrSaSu1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+Today
+Below the box
+8px
+space-8
+Padding inside
+16px
+space-16
+Radius
+12px
+radius-lg
+Month header
+40px tall
+control-md-height
+Header to weekdays
+8px
+space-8
+Day
+40px square, 0px apart
+control-md-height
+Day radius
+8px
+radius-md
+Today's dot
+4px wide, 4px above the day's foot
+space-4
+Days to the Today button
+12px
+space-12
+Two months apart
+24px
+space-24
+Month name
+14px/20px bold
+caption-bold
+Days
+14px/20px medium; today bold
+caption-medium
+Weekday initials
+14px/20px regular
+caption-regular
+Time slots
+Three a row, the width of the group shared between them.
+Time on 01/12/2026
+Each appointment lasts 30 minutes
+08:30
+09:00
+09:30
+10:00
+10:30
+11:00
+Time slot
+40px tall
+control-md-height
+Between slots
+8px
+space-8
+Slot radius
+8px
+radius-md
+Slot text
+14px/20px medium
+caption-medium
+Colours of the calendar's parts
+The parts with no state card of their own: a day under the pointer, a range's band, the time slots and the range presets.
+Day under the pointer
+fill
+bg-muted
+Days between a range's ends
+band
+bg-primary-subtle
+Time slot
+edge
+border-soft
+Chosen time slot
+fill
+bg-primary
+Chosen time slot
+text
+text-on-primary
+Booked time slot
+fill
+bg-subtle
+Range preset
+text
+text-secondary
+Chosen range preset
+fill
+bg-primary-subtle
+Colour tokens
+What changes in each state, and the colour tokens it uses. The focus ring is 2px wide and 2px away.
+Default
+Date of birth
+For example, 27/03/1985
+Empty: white fill, a soft grey edge with a light shadow, the format DD/MM/YYYY in muted grey and the calendar button at the end.
+text-muted
+format, hint and (Optional)
+icon-strong
+calendar icon
+text-secondary
+label
+Filled
+Date of birth
+For example, 27/03/1985
+A good date, typed or picked, as DD/MM/YYYY in the main text colour; the calendar button's hidden name says the date in full.
+text-primary
+date
+Hover
+Date of birth
+For example, 27/03/1985
+The edge turns indigo. Over the calendar button, a light grey square shows inside it.
+border-primary
+edge
+bg-muted
+calendar button's hover square
+Focus
+Date of birth
+For example, 27/03/1985
+The edge turns indigo and the focus ring appears around the box, from the keyboard or a click. With an error the edge stays red. Keyboard focus on the calendar button rings only its square.
+border-primary
+edge
+border-error
+edge
+border-focus
+focus ring
+Open
+Date the contribution was received
+November 2026
+MoTuWeThFrSaSu1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+Today
+The panel opens 8px under the box, at its start: raised and white with a grey edge, a soft shadow and 16px inside. The chosen day is indigo with white text; today is bold with an indigo dot; days that cannot be chosen are faded.
+bg-raised
+panel fill
+border-default
+panel edge
+shadow-float
+panel shadow
+bg-primary
+chosen day and today's dot
+text-on-primary
+chosen day's number
+text-primary
+days and month name
+text-muted
+weekday initials
+text-neutral-disabled
+days that cannot be chosen
+Error
+Date of birth
+Error:
+Enter your date of birth
+A red edge at rest, on hover and on focus, and the message with the error icon in place of the hint. What was typed is kept, and the message clears as soon as it is right.
+border-error
+edge
+text-error
+message and its icon
+border-focus
+focus ring
+Disabled
+Retirement date
+Set by RSSB from your date of birth
+A light grey fill, a pale edge, no shadow, the date faded and the calendar button off. The label keeps its colour.
+bg-subtle
+fill
+border-soft-disabled
+edge
+text-neutral-disabled
+date and calendar icon
+Read-only
+Registration date
+No fill, a grey edge, the date in the main text colour and no calendar button. It still takes focus and is sent.
+border-default
+edge
+text-primary
+date
+Other tokens
+Tokens Date picker uses that are not in the tables above.
+focus-ring-width
+2px
+focus-ring-offset
+2px
+duration-fast
+150ms
+ease-standard
+cubic-bezier(0.4, 0, 0.2, 1)
+font-sans
+"DM Sans", system-ui, sans-serif
+
+===== FRAME 07-donts-dos =====
+07-donts-dos" id="frame-donts-dos" aria-label="Date picker / 07 Don'ts and do's" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Date picker
+07 / 09
+Guidelines
+Don'ts and do's
+The mistakes to avoid come first, each beside its fix. Then the patterns to copy.
+Don'ts
+5 mistakes, each with the fix on its right.
+[code] export function DateOfBirth() {
+return <input type="date" name="dateOfBirth" />;
+}
+Don't
+A native date input
+The browser's own date field: no RSSB label, hint or error, and the day and month in the American order in some browsers.
+Date of birth (Optional)
+Do
+The fix
+The date picker: DD/MM/YYYY in every browser, with its label, hint and error.
+[code] import { DatePicker } from "@/components/ui/date-picker";
+export function Restyled() {
+return <DatePicker label="Payment date" className="bg-[#f4f3ff]" />;
+}
+Don't
+Restyled box
+A pale indigo fill typed onto the box as a colour code.
+Payment date (Optional)
+Do
+The fix
+Leave the colours to the component; class names are for layout only.
+[code] import { DatePicker } from "@/components/ui/date-picker";
+export function UsFormat() {
+return <DatePicker label="Payment date" format="MM/DD/YYYY" />;
+}
+Don't
+A format prop
+A format setting the date picker does not have, used to ask for the American order.
+Payment date (Optional)
+Do
+The fix
+The format is always DD/MM/YYYY; translations only change its letters.
+[code] import { DatePicker } from "@/components/ui/date-picker";
+export function Period() {
+return <DatePicker label="Contribution period" view="month" />;
+}
+Don't
+A month as a day
+A view setting the date picker does not have, used to ask for a month.
+Contribution period (Optional)
+Do
+The fix
+A month picker for a month and year.
+From
+To
+Don't
+Two date pickers for one period
+A From and a To date picker side by side for the dates of one sick leave: two questions where there is one.
+Dates of sick leave
+Start date
+End date
+Do
+The fix
+One date range with a question over both, so the pair is one answer and the end is checked against the start.
+Do's
+9 patterns from RSSB screens.
+Date of birth
+For example, 27/03/1985
+Do
+Date of birth
+An example in the hint, the last day today, and the calendar opening near the likely year.
+Date of the incident
+Within the last 12 months
+Do
+Incident date within the last year
+The first and last day that can be chosen, said in the hint.
+Visit date
+Our offices are open Monday to Friday
+Do
+Weekdays only
+Weekends cannot be chosen, and the hint says why.
+Dates of sick leave
+For example, 14/10/2026 to 23/10/2026
+Start date
+End date
+Do
+Dates of sick leave
+Two dates under one question, with an example of both in the hint.
+December 2026
+MoTuWeThFrSaSu1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+Time on 01/12/2026
+Each appointment lasts 30 minutes
+08:30
+09:00
+09:30
+10:00
+10:30
+11:00
+14:00
+14:30
+15:00
+Do
+Appointment date and time
+A calendar on its own beside the chosen day's times; booked times stay in the list, faded.
+Pension start date
+Error:
+Enter the date your pension should start
+Do
+Required, checked on submit
+As it looks after the form was sent with no date: the error says what to enter. Only the 1st of a month can be chosen.
+Date de naissance
+Par exemple, 27/03/1985
+Do
+French
+The label, hint, format letters, months and button names in French.
+Contribution period
+For example, 03/2026
+Do
+Contribution month
+A month and year, typed as MM/YYYY or picked from a year of months.
+Statement period
+Choose a quick period or two dates
+Start date
+End date
+Do
+Statement period with presets
+Quick choices for the periods people ask for most, beside the calendar in the panel.
+
+===== FRAME 08-rssb-screens =====
+08-rssb-screens" id="frame-rssb-screens" aria-label="Date picker / 08 In RSSB screens" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Date picker
+08 / 09
+Examples
+In RSSB screens
+Date picker inside the RSSB app shell at desktop width, as members and employers see it.
+Member: book an appointment
+A calendar on its own beside the chosen day's times: weekends cannot be chosen, booked times are faded and crossed out, and 09:30 is chosen.
+Skip to main content
+Home
+Payments
+Claims
+Card
+Profile
+Language:
+English
+EN
+M
+Mukamana Claudine
+Member
+Book an appointment
+Medical assessment, 30 minutes.
+December 2026
+MoTuWeThFrSaSu1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+Time on 01/12/2026
+Each appointment lasts 30 minutes
+08:30
+09:00
+09:30
+10:00
+10:30
+11:00
+14:00
+14:30
+15:00
+Book appointment
+Employer: declare a month
+A month picker for the month declared, its limits said in the hint, and a date picker for a new employee's first day of work.
+Skip to main content
+Employer portal
+Inyange Industries Ltd
+Dashboard
+Declarations
+Contributions
+Employees
+Settings
+Language:
+English
+EN
+U
+Uwase Mutoni
+Employer administrator
+Inyange Industries Ltd
+New declaration
+Inyange Industries Ltd
+Month to declare
+Months before your registration in January 2024 cannot be declared
+Employee's first day of work
+Contributions are due from this date
+Member: statement period
+Two dates under one question, side by side, each with its own calendar button.
+Skip to main content
+Home
+Payments
+Claims
+Card
+Profile
+Language:
+English
+EN
+M
+Mukamana Claudine
+Member
+Contribution statement
+Choose the period to download.
+Statement period
+Up to today
+Start date
+End date
+Download statement
+
+===== FRAME 09-footer =====
+09-footer" id="frame-footer" aria-label="Date picker / 09 Footer" class="figma-frame overflow-hidden rounded-xl bg-surface">RSSB Design System
+Rwanda Social Security Board
+Component
+Date picker
+Generated
+29 November 2026

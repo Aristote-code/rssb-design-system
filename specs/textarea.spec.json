@@ -297,11 +297,11 @@
     },
     {
       "name": "hint",
-      "description": "One sentence between the label and the error: what to write, what to leave out (Do not include your PIN or password). Says the limit when countThreshold hides the count (Up to 500 characters)."
+      "description": "One sentence under the box, at the start of the line (the count at its end): what to write, what to leave out (Do not include your PIN or password). Says the limit when countThreshold hides the count (Up to 500 characters). The error takes its place while there is one."
     },
     {
       "name": "error",
-      "description": "What went wrong and how to fix it, between the hint and the box (Reason for your appeal must be 1,000 characters or less)."
+      "description": "What went wrong and how to fix it, under the box in place of the hint, with the status-error icon (Reason for your appeal must be 1,000 characters or less). The text stays in the box."
     },
     {
       "name": "characterLimit",

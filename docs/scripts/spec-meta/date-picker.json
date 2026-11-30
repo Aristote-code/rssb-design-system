@@ -56,6 +56,14 @@
       "trigger": "A valid date was typed or picked.",
       "behaviour": "The date as DD/MM/YYYY; the calendar button's name says it (\"Change date, Thursday 26 November 2026\")."
     },
+    "hover": {
+      "trigger": "Pointer over the box (enabled, editable, no error).",
+      "behaviour": "Edge turns border-primary. Pointer over the calendar button fills its radius-sm square bg-muted."
+    },
+    "focus": {
+      "trigger": "The input has focus, from the keyboard or a click.",
+      "behaviour": "Edge border-primary plus the focus ring; with an error the edge stays border-error. Keyboard focus on the calendar button rings only its square."
+    },
     "open": {
       "trigger": "The calendar button is pressed.",
       "behaviour": "The calendar panel (bg-raised, border-default, radius-lg, shadow-float, padding 16) opens 8 under the box, lined up with its start. Focus moves to the selected day, else today, else the first day of the month shown. Today is bold with a dot; the selected day is bg-primary."

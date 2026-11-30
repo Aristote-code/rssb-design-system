@@ -325,3 +325,127 @@ Checker kit works (rule loader from DS sources: 43 global, 181 pattern rules, 65
 rssb fix: scale detection (stock vs RSSB), translate-not-snap (p-4→p-16 etc., type, radius, shadow, colour roles), Icon keeps className, status sentence case, visual guard (rolls back on shrink; proven on a snapped copy). Proof: claims-queue 7→31→100, member-dashboard 18→37→100, case-review 41→46→100, add-beneficiary 8→30→100 (before / mechanical / skill rebuild). Boss checked claims-queue after + member-dashboard rebuild at full size: good. Docs: 44 baseline findings → 0 (34 fixed in examples, 10 rule refinements), new findings now fail the test. Open: document-viewer in-modal kept (spec allows preview in Modal); 3 new rebuild fixtures; text-lg semibold → highlight-medium (500). E6 release next.
 - 2026-11-29 USER (Figma): wants code → Figma via Code Layer + Extract designs / Record flow (designers disperse frames), Update code layer for the way back. Proposed: Figma-doc template pages in code from spec data → send_code_to_figma → Record flow; #ds-change comment loop; tokens as Figma Variables; pilot on Button. Waiting for user: AlignUI/Untitled Figma doc examples + OK for a new Figma file. Queue after E6.
 - 2026-11-29 USER sent Figma doc references (Untitled YXoDs1jbWn1Tt2fg5nhms0, Align IBPdWAOoU26wTI8TXMLtm7). Studied (renders in reference/figma-docs, gitignored). Template proposal + Button pilot in f1-figma-template-brief.md. Needs user OK for a new Figma file.
+- 2026-11-29 RELEASE E6: verify green (step 11 flaky in parallel: card/chart/select/user-chip pass alone; check-llms fixed to read sidebar order); commit 686fb70 pushed; Netlify + Vercel prod deployed from clean worktree; new pages 200 on both, no env file. Next: F1 Figma pilot (waiting for user OK on a new Figma file).
+
+## F1 Figma access (2026-11-29)
+- DS TEST `PmLgEyzQvQUOY0DgyaUaTV` is owned by the RSSB Figma account (aristote.gahima@rssb.rw, team "RSSB - Design", pro, code layers on).
+- Use the claude.ai Figma connector (mcp__6e6b41b6…), now signed in as RSSB; session bf75c14c-f98c-430a-a222-0eac589c1c23. The Claude Code figma plugin is still on the IST account — do not use it for RSSB files.
+
+## F1 Button pilot — sent (2026-11-29)
+- Worker built `/figma/[id]` route + `docs/scripts/figma-export.mjs`; 8 frames reviewed (header, overview, matrix light+dark, properties, spacing/tokens, don'ts-first, RSSB screens, footer). Accepted. Boss fix: link rows say "line height" not 36/40/48. Export now keeps `.figma/` on re-export.
+- rssb check: 3 intentional findings in the live "two primaries / Yes-OK" Don't (same as button.md). Left as is.
+- Imported as Code Layer into DS TEST: node 3:3 (component 3:2), via the claude.ai connector (RSSB account). Preview not verified: user must play the layer, then Extract designs / Record flow.
+- Open: route is part of the Netlify static export (noindex); check:export not rerun. Not committed.
+
+## F1 round 2 — redesign after user review (2026-11-29, done by the boss on Fable at the user's request)
+User: "the way it's presented doesn't look good, spacing has issues especially on the buttons; check how Untitled does it; also test extracting frames/components from the code layer onto the canvas."
+- Studied full-size renders (reference/figma-docs/hi/). Rebuilt the template: 48px titles + 24px leads, pill tag, big bg-subtle stages, Untitled-style bare matrix (rows = states, columns = sizes x icon options, no table chrome), token cards, Do/Don't on neutral stages with a 4px verdict bar. 9 frames now (dark matrix is its own frame); matrix frames 1920 wide, others 1440.
+- Layout is flex only (no <table>, no CSS grid): passes rssb check (only the 3 intentional Don't findings) and lands in Figma as auto layout.
+- Extraction test (html_to_figma, cssSelector [data-frame], single-file HTML with CSS + logo inlined): 9 editable frames; matrix frame = 2133 frames (1593 auto layout, real gaps 16/24/48/64), 566 text nodes in DM Sans, 924 vectors. Pixel-faithful.
+  - CSS outline is dropped → focus ring now drawn as a real border (.figma-ring in figma.css).
+  - Layer name = "<role> - <aria-label> (<page title>)" → sections have aria-label "Button / 03 …"; page title shortened to "Button, RSSB" (not yet re-sent).
+  - Mono text comes out as Liberation Mono. Buttons are plain frames, not components/variants (next step if wanted: aria-label each matrix cell "Button/primary/sm/hover", then componentise).
+- DS TEST Page 1 now holds: KEEP code layer 31:3 and frames 21:2–29:2. Old: code layers 3:3, 8:3 and frames 12:2–20:2 (user to delete).
+- Not committed. check:export not rerun (the /figma route is in the static export, noindex).
+
+## F1 round 3 — softer chrome + hero (2026-11-29)
+User: loves the direction; asked for better spacing and less contrast in the documentation only (components untouched), and more polish like AlignUI's hero illustration and ordering.
+- Documentation type softened: titles 48/40/24 in weight 500 (.fd-soft), 18/28 lead in a 704 column (.fd-lead), no bold anywhere in the chrome, label-xs (10 bold) replaced by label-sm, part numbers pale indigo. No letter-spacing (RSSB has no tracking token; lint flags it).
+- Frame shell like AlignUI: logo strip + hairline, tag/title/lead + full-bleed hairline, sections parted by hairlines (.fd-sections).
+- New frame 01 "Overview" = hero in three hairline-split columns: Description · Button on a dark pill blueprint stage (grid, edge guides, corner handles, "Hug × 48" badge, all real elements) · Spotlight list. Old header banner removed. Frame 02 = "Anatomy and rules". Still 9 frames.
+- lint:usage 0, tsc clean, rssb check = the 3 intentional Don't findings.
+- Extracted to Figma (html_to_figma): hero survives intact (pill clip, absolute guides, handles). Frames 36:2–44:2, named "Section - Button / 0N … (Button, RSSB)". Code Layer 45:3.
+- DS TEST clean-up for the user: keep 45:3 and 36:2–44:2; delete code layers 3:3, 8:3, 31:3 and frames 12:2–29:2.
+- Not committed.
+
+## F1 round 4 — hero illustration (2026-11-29)
+User: the hero art "is coming but not there"; wants an impressive illustration like AlignUI's (abstract button, something clicking it), not the real component, and it need not be code.
+- Drew it as a vector: `docs/public/figma/button-hero.svg` (768x432, shown 512x288 in the pill), generator `docs/scripts/figma-art.mjs`. Dark stage with radial light, faded grid, stars, sparkles, an indigo glass button with skeleton icon + label, a cursor mid-click with ripples, gold and indigo circuit lines wired into the button's sides, two faint variants behind. Palette from RSSB tokens (neutral-900, primary-300..700, warning-400/500).
+- HeroArt is now an <img> of that SVG in the pill; old div-built grid/guides CSS removed. lint:usage 0, tsc clean.
+- Extracted to Figma: frames 50:2–58:2; the illustration arrives as one image layer, glow and gradients intact.
+- For rollout: keep the stage in figma-art.mjs and swap the subject group per component.
+- Code Layer for round 4: 59:3 (first import call dropped the connection; file check showed nothing created, retried once). DS TEST: keep 59:3 and 50:2–58:2; delete code layers 3:3, 8:3, 31:3, 45:3 and frames 12:2–44:2.
+
+## F2 rollout — started (2026-11-29)
+User approved the Button page ("Yes, roll out"). Brief: `f2-figma-rollout-brief.md`. 98 components, very different spec shapes (most have no variants), so each gets its own module built with judgement; about 5 per batch, one worker at a time, boss reviews every frame and draws the hero art.
+- Batch 1 worker running: Step 1 (make the template reusable, Button unchanged) + input, checkbox, badge, alert.
+- Hero art: `docs/scripts/figma-art.mjs` is now a multi-subject generator (`node scripts/figma-art.mjs all --preview <dir>`); one function per component in SUBJECTS, shared stage. Drawn and reviewed: button, input, checkbox, badge, alert → `docs/public/figma/<id>-hero.svg`.
+- Open with the user: which Figma file the rolled-out pages go into (DS TEST Page 1 is already crowded; each send adds 9 frames + a code layer and the connector cannot create pages or delete layers).
+- Queue after batch 1 is in the brief.
+
+## F2 Figma page structure (2026-11-29)
+User: "Create a new page instead and every component make a page; see how Untitled and Align order their pages."
+- DS TEST now has 145 pages (use_figma, structure only): Cover · ❖ Getting started · ––– · ❖ Foundations + 7 · ❖ Actions + 2 · ❖ Forms + 30 · ❖ Display + 30 · ❖ Feedback + 2 · ❖ Overlays + 9 · ❖ Navigation + 12 · ❖ Layout + 5 · ❖ Patterns + 26 · Archive (earlier tests). Untitled's "❖ section / ↳ child / ––– divider" naming, AlignUI's "∙ [Upcoming]" tag on empty pages, RSSB docs-site order.
+- Page ids: `figma-pages.json` (slug → page id, with the naming and layout convention).
+- Button page 68:15 holds frames 50:2–58:2 in a row (renamed "Button / NN …") and code layer 59:3 above. Old rounds stay on "Archive (earlier tests)".
+- Sending a batch: `html_to_figma` with `nodeId` = the page id, then one use_figma call to lay the frames in a row, rename them and drop "∙ [Upcoming]" from the page name; `send_code_to_figma` with `pageId`.
+- Cover and Getting started are empty for now.
+
+## Variables + audit (2026-11-29)
+User: "add variables, make sure all designs follow variables, light and dark mode; double check the documentation, lots of mistakes on both ends."
+- Variables created in DS TEST (use_figma): Primitives 65 (hidden scopes), Colour 92 (Light 70:1 / Dark 70:2, aliases to primitives; bg-scrim and the two selection-on tokens are literals), Spacing and size 73, Radius and border 10. Scopes and WEB code syntax `var(--rssb-<token>)` on all. Collection ids: Primitives 70:2, Colour 70:68, Spacing and size 70:161, Radius and border 70:235.
+- Binding proven on the Button grids (52:2 light, 53:2 dark): 2093 of 2241 visible paints bound per frame, 7650 spacing/radius values; light frame switched to Dark matches the code dark theme (primary, neutral, destructive sections compared). Reusable script: `figma-bind-variables.js`. The other 7 Button frames are NOT bound yet: Button will be re-sent after the audit fixes, then bound whole.
+- Audit: `f1-button-audit.md` (21 findings; numbers and token tables were correct; rules, Don'ts/Do's and hand-written text are the weak parts). Not fixed yet (worker still editing those files).
+- Typography is not variables/text styles yet. Buttons are not components.
+
+## F2 batch 1 verdict + F3 fixes started (2026-11-29)
+- Batch 1 worker report: Step 1 (template reusable: StateMatrix, SizeCards, StateTokens, planFrames, shells) and input/checkbox/badge/alert done; tsc 0, lint:usage 0, rssb check only intentional Don'ts, check:docs ok, site.test pass. Boss looked at input 01/03, checkbox 03, badge 03: ACCEPTED visually. Content not accepted: developer wording (camelCase column heads, token names in leads, no units).
+- User decision: delete in a table row is a quiet action (ghost sm or row menu).
+- F3 brief `f3-figma-fixes-brief.md` sent to the same worker (resumed): all 21 audit findings, designer-wording rules, RULES per module, DM Mono, single.html export, self-audit of batch 1.
+- After F3: independent audit of the five pages → delete old Button frames, send five to their pages (html_to_figma with nodeId = page id) → run `figma-bind-variables.js` per page → dark check.
+
+## F3 round 1 done, audits, round 2 started (2026-11-29)
+- F3 round 1 (worker): 21 findings fixed in template + Button + batch 1; RULES per module; DM Mono; single.html; screens no longer clipped; checks pass. Boss saw hero, rules, alert grid: accepted.
+- Two independent audits after round 1: `f3-audit-button-input-checkbox.md` (Button 18/21 fixed + 6 new; Input 12; Checkbox 10) and `f3-audit-badge-alert.md` (Badge 9; Alert 13; 1 cross-page). Real source bugs among them: spec generator types Input onChange/onBlur as HTMLButtonElement; badge.md rules 5 and 6 contradict; alert.md "Saturday 6 December" is a Sunday; checkbox docs example pre-ticks answers.
+- Round 2 sent to the same worker with boss decisions (fix at source; md copy only in examples; shared sample people/records module; "status colour" and "focus ring" terms; dismiss only on Info/Success; CheckboxGroup props; article helper).
+- Hero art drawn for batch 2 while waiting: button-group, select, radio, switch, textarea (10 subjects in figma-art.mjs).
+- Next: verify-fixed pass on the two audit lists → clear old Button frames → send five pages (html_to_figma, nodeId = page id) → figma-bind-variables.js per page → dark check per component → batch 2 brief.
+
+## F3 round 2 done, verified, five pages sent (2026-11-29)
+- Worker round 2: every numbered finding fixed, at the source where the source was wrong (spec generator element type → 4 specs regenerated; button.json ghost guidance; badge.md rule 5 + Do #1 dot; alert.md date → Saturday 5 December 2026; checkbox documents example). Shared `_lib/samples.ts` (member is now Mukamana Claudine: a man filing a maternity claim was wrong; claim CLM-2026-0142, 12 November 2026). Checks pass.
+- Verify pass (independent): all FIXED except Checkbox 6 and part of Checkbox 3; 7 small new items. Boss fixed them directly: claim ref on Button rows → CLM-2026-0142; Checkbox settings email from MEMBER; hideNecessity removed; ticked-edge note; Input phone Do caption; Button variant lead; badge.md rule 6 "status colour; muted grey on neutral"; shared EMPLOYER = Inyange Industries Ltd, used by Button/Alert/Input screens. tsc clean, lint:usage 0, check:docs ok, test:lint-usage ok. test:checker NOT rerun after the badge.md one-phrase change.
+- Left open (docs-site wide, not these pages): two claim reference formats in the docs examples (CL-2026-0412 medical, CLM-2026-0142 maternity); year shown on some dates and not others; docs examples that still carry invented copy (checkbox benefits/declaration/consent).
+- Figma: Button page cleared, all five re-exported and sent with html_to_figma (nodeId = page id): Button 95:2–103:2, Input 104:2–112:2, Checkbox 113:2–121:2, Badge 122:2–130:2, Alert 131:2–139:2. Binding agent running `figma-bind-variables.js` (final: layout + names + bind, skips artwork) per page.
+- Code layers: not re-sent this round (frames are the deliverable; each send costs a lot). Offer to the user.
+
+## Batch 1 complete in Figma (2026-11-29)
+- Binding agent ran `figma-bind-variables.js` on the five pages, no errors: Button 6284 colours / 11553 numbers / 102 swatches; Input 2807 / 5585 / 17; Checkbox 2204 / 4191 / 17; Badge 1623 / 3842 / 15; Alert 1488 / 2881 / 16. Unmatched = RSSB logo colours only. Mixed-font text skipped: Input 8, Checkbox 7, Alert 16.
+- Dark-mode measurement (read-only, per page): for every paired paint in frames 03/04, dark value of the light paint's variable vs the dark frame's colour. Button 2085/2132 match, Input 612/659, Checkbox 332/379, Badge 188/235, Alert 189/236; 0 mismatches on all five; the 47 unbound per page are the logo. Frames other than 03/04 have no dark twin: bound by what was learned + role priority, not measured.
+- Figma render of the bound Alert grid checked: correct.
+- Frame ids: Button 95:2–103:2, Input 104:2–112:2, Checkbox 113:2–121:2, Badge 122:2–130:2, Alert 131:2–139:2. Page names lost their "[Upcoming]" tag.
+- Batch 2 brief: `f4-figma-batch2-brief.md` (button-group, select, radio, switch, textarea; hero art ready).
+
+## F4 batch 2 built (2026-11-29)
+- Worker (fresh, brief `f4-figma-batch2-brief.md`): modules for button-group, select, radio, switch, textarea; tsc 0, lint:usage 0 (29 files), rssb check only two intentional Don'ts, specs --check / check:docs / test:lint-usage / test:checker / site.test pass.
+- Shared faults it fixed: `#00000000` not treated as transparent (why Checkbox audit #6 had not landed), number tokens labelled "in the light theme", font-sans shown as a raw variable. Page titles now use the spec title ("Radio", "Button group").
+- Spec generator fixes: defaults read from the component's own function; `x ?? "md"` fallback counts as default → corrected button-group, switch, timeline, date-picker, modal, bottom-navigation, top-bar specs. spec-meta textarea/select hint text ("under the box").
+- Boss: same hint-text fault fixed in spec-meta/input.json, specs regenerated, --check and check:docs ok. Decisions on its questions: the open Select list as a still picture built from the component's exported classes is accepted; focus rings as real-border overlays are accepted (same as Button).
+- Boss looked at select 03, switch 03: accepted visually. Two independent audits running (select+radio; button-group+switch+textarea). `figma-page-text.mjs` saved for the text snapshots.
+- To do after audits: fixes → re-export (also checkbox: frame 06 changed) → send 5 + checkbox 06 → bind → dark check.
+
+## F4 batch 2 audits + fix round (2026-11-29)
+- Audits: `f4-audit-buttongroup-switch-textarea.md` (Button group 6, Switch 7, Textarea 8) and `f4-audit-select-radio.md` (Select 9, Radio 9). Numbers, tokens, rule counts and sample data almost all right; findings are hand-written text, a few wrong defaults, some faults in docs examples/md.
+- Boss rule corrected: null spec default → "not set" (only inherited true/false HTML attributes show "false"); my earlier F3 rule caused Switch `checked` and Select `open` to show "false". "None (transparent)" capitalised in shared code; screens lead computed from the shells used.
+- Sent to the batch 2 worker (resumed). It must also say which of the first five pages change (checkbox 06 at least) so they are re-sent.
+- Hero art drawn for batch 3: search-field, combobox, date-picker, amount-input, phone-input (15 subjects now).
+
+## F4 batch 2 fixed, verified, sent (2026-11-29)
+- Worker fix round: all findings fixed (ref rows deliberately left out on all pages: boss agrees, developer-only). Shared: null default → "not set"; "None (transparent)"; "No token"; screens lead computed. Generator: renamed props with defaults stored under the prop name → more specs corrected (switch disabled false, titleAs/as defaults, nav aria-label "Main", table density). Sources fixed: select.md title, textarea.md + examples (French count), radio claim-type order, disabled-group required, radio fixture/page error text. samples.ts: BILL_CLAIM CLM-2026-0198, PENSION_COMPLAINT CMP-2026-0311, INVALIDITY_APPEAL APL-2026-0057. Checks pass.
+- Independent verify: all 31 numbered findings FIXED, no new wrong facts. Minor leftovers, not blocking (do with the next touch): Radio F06 "Chosen" block should follow Default like Switch; Select F07 title "A read-only Select" → "select"; Select F06 "(12px above and below on touch screens)"; textarea.md 330 still says maxLength in running text.
+- OPEN FOR THE OWNER (rules, not pages): radio.md rule 04 ("by size or time, otherwise alphabetically") is broken by several of its own examples (payment methods, languages, employment status, marital status): add "or the order people expect" to the rule, or reorder the examples. textarea.md rule 2 (noun-phrase labels) is broken by its own example labels ("Describe what happened").
+- Figma: batch 2 sent with html_to_figma: Button group 153:2–161:2 (page 68:16), Select 162:2–170:2 (68:40), Radio 171:2–179:2 (68:36), Switch 180:2–188:2 (68:44), Textarea 189:2–197:2 (68:46). Checkbox: old 117:2/118:2 removed, new 198:2 (05) and 199:2 (06). Agent running bind + dark check on the six pages (`figma-bind-variables.js` now orders frames by their number; `figma-dark-check.js` saved).
+
+## Batch 2 complete in Figma (2026-11-29)
+- Bind + dark check agent, six pages, no errors (one harmless deviation: Select's check was first sent alongside its bind, then re-run alone with identical numbers).
+- Bound colours / numbers / swatches: Button group 2500 / 3146 / 11; Select 3836 / 6332 / 21; Radio 1887 / 3786 / 17; Switch 2175 / 4322 / 17; Textarea 1360 / 3252 / 19; Checkbox (rebound, new 05/06) 2203 / 4183 / 17. Unmatched = logo only. Mixed-font text skipped: Select 1, Radio 2, Textarea 5, Checkbox 7.
+- Dark-mode measurement, all PASS (mismatch 0, structure identical, 9 frames in order): Button group 633/680, Select 826/873, Radio 231/278, Switch 399/446, Textarea 92/139, Checkbox 332/379 (the 47 unbound per page are the logo).
+- TEN components are now on their Figma pages, bound and passing: button, button-group, input, checkbox, radio, select, switch, textarea, badge, alert.
+- Batch 3 worker running (`f5-figma-batch3-brief.md`): search-field, combobox, date-picker, amount-input, phone-input.
+
+## F5 batch 3 built (2026-11-29)
+- Worker (fresh, `f5-figma-batch3-brief.md`): search-field, combobox, date-picker, amount-input, phone-input; tsc 0, lint:usage 0 (37 files), rssb check clean for its files, specs --check / check:docs / test:lint-usage / test:checker / site.test pass. None of the ten finished pages changed (text compared).
+- Source fixes: generator (null stored as "null"; defaults set in an inner control missed; search-field and date-picker sizes read from Button's tokens), spec-meta date-picker (hover and focus states were missing) and search-field, search-field.md (no longer says a combobox does not exist), date-picker.md range example ("Dates of sick leave"), docs examples. samples.ts gained APPOINTMENT.
+- Boss looked at date-picker 02 and combobox 02: accepted visually.
+- To decide in the fix round: date-picker frame 05 is 26,970px tall (five parts' props), combobox 05 is 11,640px → split a long Properties frame into one frame per exported part.
+- Conflicts on finished pages flagged by the worker: Select rule 01 / at-a-glance still say "a search field" where select.md now says Combobox; Input rule 7 ("no fixed country code, no reformatting") conflicts with phone-input.md (every phone number is a phone input that groups digits). Fix both pages in the fix round and re-send.
+- Two independent audits running: search-field + combobox; date-picker + amount-input + phone-input.

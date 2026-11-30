@@ -1,0 +1,790 @@
+
+
+===== FRAME 01-overview =====
+01-overview" id="frame-overview" aria-label="Alert / 01 Overview" class="figma-frame overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Components
+Feedback
+Alert
+Overview
+Description
+A message that stays on the page until it no longer applies: a contribution that is overdue, a claim that was sent, planned maintenance. It says what happened and what to do next.
+Four variants carry the meaning, each with its own icon. Inline sits beside the content it is about; a banner runs across the top of the page for the whole service or account. Up to two actions, and a dismiss button only for news that can be put away.
+Documentation
+/components/alert
+Feedback
+Alert
+Approved
+Overview
+At a glance
+4 variants
+Info, Success, Warning, Error, each with its own icon
+2 layouts
+Inline beside the content it is about, banner across the top of the page
+2 actions at most
+Small link buttons inline, small outline or secondary buttons in a banner
+3 ways to announce
+Read in reading order when it loads with the page; announced politely, or at once for a blocking error, when it appears after an action
+
+===== FRAME 02-anatomy =====
+02-anatomy" id="frame-anatomy" aria-label="Alert / 02 Anatomy and rules" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Alert
+02 / 09
+Anatomy
+Anatomy and rules
+The parts every Alert is made of, and the rules for using one.
+1
+2
+Warning:
+Contribution due soon
+Pay 45,000 RWF by 15 December.
+Pay contribution
+3
+4
+5
+6
+Information:
+New: statements as PDF
+They open in any PDF reader.
+Parts
+1
+Container
+The variant's light tint. Inline: no edge, 12px corners and 16px padding. Banner: full width, square corners and a 1px edge under it.
+2
+Status icon
+The variant's own 20px icon in its status colour, 12px before the text. It always comes with the variant.
+3
+Title
+Optional: a short summary in sentence case, no full stop, in 14px bold. A banner runs it into the message.
+4
+Message
+What happened and what to do, in one or two sentences of 14px text in the main text colour, with the dates and amounts that matter.
+5
+Actions
+Optional: one or two small buttons, links inline, outline or secondary in a banner. Never the only way to do the task.
+6
+Dismiss
+Optional: a ghost icon-only button at the end, only for news that can safely be put away.
+The rules
+10 rules for using an Alert. The Don'ts and do's frame shows common mistakes, each with its fix.
+01
+Variant by meaning
+Info for something to know; success for something finished, on the page the person lands on after doing it; warning for something to act on soon; error for something that failed or blocks the task. The icon comes with the variant.
+02
+Layout by scope
+Inline directly above or beside the content it is about. A banner at the very top of the page or work area, for the whole service or account, such as maintenance.
+03
+Say what to do
+What happened and what to do, in one or two sentences, with dates and amounts, such as Pay 45,000 RWF by 15 December. A title is a short summary without a full stop; leave it out when one sentence says it all.
+04
+Two actions at most
+Small link buttons inline, small outline or secondary buttons in a banner. An action is never the only way to do the task.
+05
+Dismiss only news
+Only news that can safely be put away has a dismiss button. A problem that still applies stays until it is fixed.
+06
+Announce what appears later
+An alert on the page when it loads is read in reading order, not announced. A result that appears after an action is announced; at once only for an error that blocks the task. Keep the alert in the page and change its content.
+07
+Not for form errors
+Errors in a submitted form go in the Error summary and next to their fields. A quick confirmation of a small action is a Toast.
+08
+One alert per subject
+Several alerts in a row are read as none: combine them, or move each next to what it is about.
+09
+Never restyle
+Only the alert's width and margin may change, never its colours, padding, corners or font.
+10
+Translated words
+Titles and messages are translated and wrap, and so are the hidden status word and the dismiss button's name. Mark an alert in another language than the page as that language.
+
+===== FRAME 03-matrix =====
+03-matrix" id="frame-matrix" aria-label="Alert / 03 Variants and layouts" class="figma-frame figma-frame-wide overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Alert
+03 / 09
+Variants
+Variants and layouts
+Every variant inline with each kind of content, then as a banner. An alert has no hover, pressed or disabled state of its own; its Buttons have theirs.
+Inline
+The default: a callout directly above or beside the content it is about.
+Content
+Message
+Title and message
+With actions
+Dismissible
+Info
+Information:
+Your 2026 pension statement is ready to download.
+Information:
+Statements ready
+Your 2026 pension statement is ready to download.
+Information:
+Statements ready
+Your 2026 pension statement is ready to download.
+Download statement
+Information:
+Statements ready
+Your 2026 pension statement is ready to download.
+Success
+Success:
+We will reply within 10 working days.
+Success:
+Claim submitted
+We will reply within 10 working days.
+Success:
+Claim submitted
+We will reply within 10 working days.
+Track this claim
+Success:
+Claim submitted
+We will reply within 10 working days.
+Warning
+Warning:
+Pay 45,000 RWF by 15 December.
+Warning:
+Contribution due soon
+Pay 45,000 RWF by 15 December.
+Warning:
+Contribution due soon
+Pay 45,000 RWF by 15 December.
+Pay contribution
+No dismiss: it stays until the problem is fixed
+Error
+Error:
+Your bank declined the payment. Try again or use mobile money.
+Error:
+Payment failed
+Your bank declined the payment. Try again or use mobile money.
+Error:
+Payment failed
+Your bank declined the payment. Try again or use mobile money.
+Try again
+No dismiss: it stays until the problem is fixed
+Banner
+A full-width strip at the top of the page or work area, for the whole service or account. The title runs into the message.
+Variant
+Info
+Success
+Warning
+Error
+Banner
+Message
+Information:
+Offices are closed on 25 and 26 December.
+Success:
+Your November declaration is accepted.
+Warning:
+Planned maintenance on Saturday from 22:00 to 02:00.
+Error:
+Online payments are unavailable. Try again later today.
+Title and actions, dismiss on info and success only
+Information:
+Statements ready
+Your 2026 pension statement is ready to download.
+Download statement
+Success:
+Claim submitted
+We will reply within 10 working days.
+Track this claim
+Warning:
+Contribution due soon
+Pay 45,000 RWF by 15 December.
+Pay contribution
+Error:
+Payment failed
+Your bank declined the payment. Try again or use mobile money.
+Try again
+
+===== FRAME 04-matrix-dark =====
+04-matrix-dark" data-theme="dark" id="frame-matrix-dark" aria-label="Alert / 04 Variants and layouts on the dark theme" class="figma-frame figma-frame-wide overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Alert
+04 / 09
+Variants
+Variants and layouts on the dark theme
+The same grid on the dark theme.
+Inline
+The default: a callout directly above or beside the content it is about.
+Content
+Message
+Title and message
+With actions
+Dismissible
+Info
+Information:
+Your 2026 pension statement is ready to download.
+Information:
+Statements ready
+Your 2026 pension statement is ready to download.
+Information:
+Statements ready
+Your 2026 pension statement is ready to download.
+Download statement
+Information:
+Statements ready
+Your 2026 pension statement is ready to download.
+Success
+Success:
+We will reply within 10 working days.
+Success:
+Claim submitted
+We will reply within 10 working days.
+Success:
+Claim submitted
+We will reply within 10 working days.
+Track this claim
+Success:
+Claim submitted
+We will reply within 10 working days.
+Warning
+Warning:
+Pay 45,000 RWF by 15 December.
+Warning:
+Contribution due soon
+Pay 45,000 RWF by 15 December.
+Warning:
+Contribution due soon
+Pay 45,000 RWF by 15 December.
+Pay contribution
+No dismiss: it stays until the problem is fixed
+Error
+Error:
+Your bank declined the payment. Try again or use mobile money.
+Error:
+Payment failed
+Your bank declined the payment. Try again or use mobile money.
+Error:
+Payment failed
+Your bank declined the payment. Try again or use mobile money.
+Try again
+No dismiss: it stays until the problem is fixed
+Banner
+A full-width strip at the top of the page or work area, for the whole service or account. The title runs into the message.
+Variant
+Info
+Success
+Warning
+Error
+Banner
+Message
+Information:
+Offices are closed on 25 and 26 December.
+Success:
+Your November declaration is accepted.
+Warning:
+Planned maintenance on Saturday from 22:00 to 02:00.
+Error:
+Online payments are unavailable. Try again later today.
+Title and actions, dismiss on info and success only
+Information:
+Statements ready
+Your 2026 pension statement is ready to download.
+Download statement
+Success:
+Claim submitted
+We will reply within 10 working days.
+Track this claim
+Warning:
+Contribution due soon
+Pay 45,000 RWF by 15 December.
+Pay contribution
+Error:
+Payment failed
+Your bank declined the payment. Try again or use mobile money.
+Try again
+
+===== FRAME 05-properties =====
+05-properties" id="frame-properties" aria-label="Alert / 05 Properties" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Alert
+05 / 09
+Properties
+Properties
+Each property of Alert: the values it takes, its default and what it changes, with live examples.
+variant
+The meaning: info (the default), success, warning or error. The icon and the tint come with it.
+Values
+info
+success
+warning
+error
+Default
+"info"
+Information:
+Statements ready
+Your 2026 pension statement is ready to download.
+info
+Success:
+Claim submitted
+We will reply within 10 working days.
+success
+Warning:
+Contribution due soon
+Pay 45,000 RWF by 15 December.
+warning
+Error:
+Payment failed
+Your bank declined the payment. Try again or use mobile money.
+error
+layout
+Inline (the default) beside the content it is about, or a banner across the top of the page.
+Values
+inline
+banner
+Default
+"inline"
+Warning:
+Planned maintenance
+Online services are unavailable on Saturday from 22:00 to 02:00.
+inline
+Warning:
+Planned maintenance
+Online services are unavailable on Saturday from 22:00 to 02:00.
+banner
+title
+A short summary in sentence case, no full stop. Leave it out when one sentence says it all.
+Values
+ReactNode
+Default
+not set
+Information:
+Our offices are closed on 25 and 26 December. Online services stay open.
+none
+Information:
+Offices closed
+Our offices are closed on 25 and 26 December. Online services stay open.
+"Offices closed"
+children
+The message: what happened and what to do, in one or two sentences. It may hold a link to where to fix it.
+Values
+ReactNode
+Default
+not set
+Success:
+Your contact details are saved.
+one sentence
+Warning:
+Pension payments are on hold until your bank account is verified. Add bank details
+with a link
+actions
+One or two small buttons: links inline, outline or secondary in a banner.
+Values
+ReactNode
+Default
+not set
+Warning:
+Contribution due soon
+Pay 45,000 RWF by 15 December.
+Pay contribution
+inline: link Buttons
+Information:
+Declare November salaries
+Due on 15 December.
+Remind me laterDeclare now
+banner: outline and secondary
+onDismiss
+Adds a dismiss button at the end. Only for news that can safely be put away.
+Values
+() => void
+Default
+not set
+Error:
+Payment failed
+Your bank declined the payment. Try again or use mobile money.
+none
+Information:
+New: statements as PDF
+Statements now open in any PDF reader.
+a function
+open
+Whether the alert is on the page; when it is false nothing is drawn.
+Values
+boolean
+Default
+shown until dismissed
+Information:
+New: statements as PDF
+Statements now open in any PDF reader.
+true
+Nothing is drawn
+false
+live
+Off for an alert that is there when the page loads; polite for a result after an action; assertive only for an error after an action that blocks the task.
+Values
+off
+polite
+assertive
+Default
+"off"
+Warning:
+Pay 45,000 RWF by 15 December.
+"off": on the page when it loads
+Success:
+Your contact details are saved.
+"polite": announced when it changes
+Error:
+The payment could not be sent. Check your connection and try again.
+"assertive": announced at once
+text
+The words people do not see, from the translation files: read before an info message (Information); read before a success message (Success); read before a warning (Warning); read before an error (Error); the accessible name of the dismiss button (Dismiss).
+Values
+Partial<AlertText>
+Default
+not set
+Information:
+Nouveau : relevés en PDF
+Les relevés s'ouvrent dans tout lecteur PDF.
+French words
+Other attributes
+Standard attributes of the element, such as an id or a click handler. Class and style are for layout only, such as margin and width.
+className
+string
+Layout only, such as margin or width. Never colour, padding, corners or font.
+id
+string
+A name for the alert, so the content it is about can point to it.
+lang
+string
+The language of the message, when it differs from the page.
+
+===== FRAME 06-spacing-tokens =====
+06-spacing-tokens" id="frame-spacing-tokens" aria-label="Alert / 06 Spacing and tokens" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Alert
+06 / 09
+Specification
+Spacing and tokens
+The measurements of both layouts and the token behind every part. Change a token, never a single alert.
+Layouts
+Alerts have no sizes: one 14px/20px type size and one 20px icon in both layouts. Padding is measured from the outer edge.
+16px
+20px
+12px
+14px/20px
+16px
+Warning:
+Contribution due soon
+Pay 45,000 RWF by 15 December.
+Pay contribution
+Inline
+Default
+Padding
+16px
+space-16
+Radius
+12px
+radius-lg
+Icon
+20px
+icon-20
+Icon to text
+12px
+space-12
+Title to message
+4px
+space-4
+Message to actions
+12px
+space-4 + space-8
+Between actions
+16px across, 8px down
+space-16, space-8
+Title
+14px/20px bold
+caption-bold
+Message
+14px/20px regular
+caption-regular
+24px
+20px
+12px
+14px/20px
+24px
+Warning:
+Maintenance
+on Saturday from 22:00.
+Banner
+Padding y
+12px
+space-12
+Padding x
+24px (16px on a phone)
+space-24
+Radius
+0px, no radius
+no token
+Edge under it
+1px
+border-default
+Icon to text
+12px
+space-12
+Text to actions
+16px
+space-16
+Between actions
+8px
+space-8
+Title
+14px/20px bold
+caption-bold
+Message
+14px/20px regular, after the title as one paragraph
+caption-regular
+Colour tokens
+Fill, text, icon and edge of each variant. Title and message stay in the main text colour so long text reads well; the icon takes the variant's status colour. Inline has no edge; a banner has a 1px edge under it.
+Info
+Information:
+Statements ready
+Your 2026 pension statement is ready to download.
+bg-info-subtle
+fill
+text-primary
+text
+None (transparent)
+inline edge
+text-info
+icon
+border-default
+banner edge
+Success
+Success:
+Claim submitted
+We will reply within 10 working days.
+bg-success-subtle
+fill
+text-primary
+text
+None (transparent)
+inline edge
+text-success
+icon
+border-default
+banner edge
+Warning
+Warning:
+Contribution due soon
+Pay 45,000 RWF by 15 December.
+bg-warning-subtle
+fill
+text-primary
+text
+None (transparent)
+inline edge
+text-warning
+icon
+border-default
+banner edge
+Error
+Error:
+Payment failed
+Your bank declined the payment. Try again or use mobile money.
+bg-error-subtle
+fill
+text-primary
+text
+None (transparent)
+inline edge
+text-error
+icon
+border-default
+banner edge
+Other tokens
+Tokens Alert uses that are not in the tables above.
+font-sans
+"DM Sans", system-ui, sans-serif
+
+===== FRAME 07-donts-dos =====
+07-donts-dos" id="frame-donts-dos" aria-label="Alert / 07 Don'ts and do's" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Alert
+07 / 09
+Guidelines
+Don'ts and do's
+The mistakes to avoid come first, each beside its fix. Then the patterns to copy.
+Don'ts
+4 mistakes, each with the fix on its right.
+[code] import { Alert } from "@/components/ui/alert";
+export function Restyled() {
+return <Alert className="bg-[#fde8e8]">Payment failed.</Alert>;
+}
+Don't
+Restyled with a literal colour
+Error:
+Payment failed.
+Do
+The fix
+Choose the error variant; the fill comes with it.
+[code] import { Alert } from "@/components/ui/alert";
+export function CustomIcon() {
+return (
+<Alert icon="bank" title="Bank account not verified">
+Pension payments are on hold until it is.
+</Alert>
+);
+}
+Don't
+A free icon
+Warning:
+Bank account not verified
+Pension payments are on hold until it is.
+Do
+The fix
+Leave the icon to the variant: the warning variant draws the warning icon.
+[code] import { Alert } from "@/components/ui/alert";
+export function Danger() {
+return <Alert variant="danger">Payment failed.</Alert>;
+}
+Don't
+A variant that does not exist
+Error:
+Payment failed.
+Do
+The fix
+Use the error variant.
+Error:
+Please correct the errors
+Member ID is required. Phone number is invalid.
+Don't
+Form errors in an alert
+An alert that lists "Member ID is required, Phone number is invalid" above a form.
+There is a problem
+Enter your member ID
+Enter a phone number, like 0788 123 456
+Member ID
+Error:
+Enter your member ID
+Do
+The fix
+Use the Error summary and the field errors; they link to and sit next to each field.
+Do's
+6 patterns from RSSB screens.
+Contributions
+Error:
+October contribution overdue
+Pay it now to stop the penalty growing.
+Pay 45,000 RWF
+November 2026
+45,000 RWF · Due 15 December
+October 2026
+45,000 RWF · Overdue
+Do
+Overdue contribution above the list
+Maternity leave claim
+Success:
+Claim submitted
+Reference CLM-2026-0142. We sent a copy to mukamana@example.rw and will reply within 10 working days.
+Track this claim
+Do
+Claim submitted
+Warning:
+Planned maintenance on Saturday 5 December 2026
+Online services are unavailable from 22:00 to 02:00.
+Do
+Maintenance banner
+Information:
+Declare November salaries
+The declaration for 42 employees is due on 15 December.
+Remind me laterDeclare now
+Do
+Employer reminder banner with actions
+Email address
+Success:
+Your contact details are saved.
+Do
+A result announced after an action
+Information:
+New: download statements as PDF
+Statements now open in any PDF reader and print on one page.
+Do
+Dismissible news
+
+===== FRAME 08-rssb-screens =====
+08-rssb-screens" id="frame-rssb-screens" aria-label="Alert / 08 In RSSB screens" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Alert
+08 / 09
+Examples
+In RSSB screens
+Alert inside the RSSB app shell at desktop width, as members and employers see it.
+Member: contributions
+An inline error directly above the list it is about, with the one action that fixes it as a link button.
+Skip to main content
+Home
+Payments
+Claims
+Card
+Profile
+Language:
+English
+EN
+M
+Mukamana Claudine
+Member
+Payments
+Voluntary pension savings, newest first.
+Contributions
+Error:
+October contribution overdue
+Pay it now to stop the penalty growing.
+Pay 45,000 RWF
+November 2026
+45,000 RWF · Due 15 December
+October 2026
+45,000 RWF · Overdue
+Employer: planned maintenance
+A warning banner at the top of the work area, about the whole service; it goes away when the maintenance is over, so it has no dismiss button. Below, an inline info alert gives the next declaration deadline.
+Skip to main content
+Employer portal
+Umucyo Builders Ltd
+Dashboard
+Declarations
+Contributions
+Employees
+Settings
+Language:
+English
+EN
+U
+Uwase Mutoni
+Employer administrator
+Umucyo Builders Ltd
+Warning:
+Planned maintenance on Saturday 5 December 2026
+Online services are unavailable from 22:00 to 02:00.
+Declarations
+Monthly salary declarations for Umucyo Builders Ltd.
+New declaration
+November 2026
+Information:
+Declare November salaries
+The declaration for 42 employees is due on 15 December.
+Member: claim submitted
+Success on the page the member lands on after sending the claim, with the reference and the next step.
+Skip to main content
+Home
+Payments
+Claims
+Card
+Profile
+Language:
+English
+EN
+M
+Mukamana Claudine
+Member
+Maternity leave claim
+Claim CLM-2026-0142, submitted on 12 November 2026.
+Success:
+Claim submitted
+Reference CLM-2026-0142. We sent a copy to mukamana@example.rw and will reply within 10 working days.
+Track this claim
+Your claim
+First day of leave
+2 January 2027
+Expected date of birth
+10 January 2027
+Paid to
+Bank account ending 4821
+
+===== FRAME 09-footer =====
+09-footer" id="frame-footer" aria-label="Alert / 09 Footer" class="figma-frame overflow-hidden rounded-xl bg-surface">RSSB Design System
+Rwanda Social Security Board
+Component
+Alert
+Generated
+29 November 2026

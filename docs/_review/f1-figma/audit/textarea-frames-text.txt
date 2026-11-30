@@ -1,0 +1,794 @@
+
+
+===== FRAME 01-overview =====
+01-overview" id="frame-overview" aria-label="Textarea / 01 Overview" class="figma-frame overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Components
+Forms
+Textarea
+Overview
+Description
+A labelled box for answers in people's own words: what happened at work, the reason for an appeal, a message to RSSB. The label sits above the box; the hint, or the error in its place, sits under it.
+There are no sizes: the height comes from the number of rows, and the box can grow with the text. A soft character limit shows a count and never cuts what people type or paste.
+Documentation
+/components/textarea
+Forms
+Textarea
+Approved
+Overview
+At a glance
+4 rows by default
+112px tall; one row is 40px, the height of a medium input
+7 states
+Default, Hover, Focus, Error, Over the limit, Disabled, Read-only
+Soft character limit
+The count turns red over the limit; nothing is cut, and the form refuses the answer when it is sent
+3 languages
+Kinyarwanda, English and French. Labels, hints and errors are translated and wrap; the count follows each language's number format. Nothing has a fixed width.
+
+===== FRAME 02-anatomy =====
+02-anatomy" id="frame-anatomy" aria-label="Textarea / 02 Anatomy and rules" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Textarea
+02 / 09
+Anatomy
+Anatomy and rules
+The parts every Textarea is made of, and the rules for using one.
+1
+2
+3
+5
+Your message
+I changed my bank account in October and my pension for November went to the old account.
+Do not include your PIN or password
+89/500
+You have 411 characters remaining
+4
+6
+7
+Describe what happened
+Hurt my hand
+Error:
+Say what you were doing when you hurt your hand, and where you were
+Parts
+1
+Label
+The question, a noun phrase in sentence case with no colon, always visible. An optional field ends with (Optional); a required one has no mark.
+2
+Text
+What people write: 16px text on a 24px line, 12px from the edge. Enter adds a line.
+3
+Box
+White, a soft 1px grey edge, 8px corners and a light shadow. As tall as its rows: 112px at the default 4. The edge turns indigo on hover and focus.
+4
+Resize handle
+At the bottom corner: drags the box taller. A box that grows with the text has none.
+5
+Hint
+Short, one or two plain sentences under the box, at the start of the line: what to write and what to leave out.
+6
+Count
+With a character limit: what has been typed and the limit, at the end of the line under the box. It turns red over the limit.
+7
+Error message
+In place of the hint: what went wrong and how to fix it, with the error icon. The edge turns red and the text stays.
+The rules
+14 rules for using a Textarea. The Don'ts and do's frame shows common mistakes, each with its fix.
+01
+For answers past one line
+Answers in people's own words that can run past one line. One line, such as a name, an ID, an amount or a phone number, is an input; a choice from a known list is a select or radios.
+02
+Always a visible label
+A noun phrase above the box in sentence case, with no colon, such as Reason for your appeal. Never a placeholder or a floating label instead; a placeholder is at most a short example.
+03
+Label, box, then one line
+Under the box, the hint at the start of the line says, in one or two short plain sentences, what to write and what to leave out; the count sits at its end. While there is an error, the error takes the hint's place. Never add another message under the box.
+04
+Mark only optional fields
+An optional field's label ends with (Optional); a required field has no mark, never an asterisk. A read-only field and one inside a group show no mark.
+05
+Rows match the answer
+The height tells people how much to write: 2 rows for a short reason, 4 (the default, 112px) for most answers, 8 for a full account. There are no sizes; one row is 40px, like a medium input.
+06
+Grow on phones
+On forms people fill on phones the box grows with the text up to a set number of rows, then scrolls; there is no handle to drag. Otherwise people drag the box taller.
+07
+A soft character limit
+Only when the service has a limit. People can type and paste past it and keep every character; the count, such as 1,012/1,000, turns red and so does the edge. Never a hard limit that cuts pasted text.
+08
+Refuse it when sent
+An answer over the limit gets an error when the form is sent, in the words of the label: Reason for your appeal must be 1,000 characters or less. Count as the box counts, a line break as one character, and check again on the server.
+09
+Hide the count until near
+The count can stay hidden until the text is near the limit, such as from three quarters. Then the hint says the limit: Up to 500 characters.
+10
+Check on submit
+Check every field when the form is sent, then take people to the error summary on a form of more than three fields, or to the first field in error. Once a field shows an error, clear it as soon as the text is right. Never flag an empty field when someone leaves it, and keep the submit button enabled.
+11
+Enter adds a line
+Enter never sends the form from a text area, and no icon, prefix or button goes inside the box.
+12
+Read-only is not disabled
+A read-only field can be focused, scrolled and sent, but not changed, and has no fill. A disabled field does not apply yet and says why in its hint. To show what someone already sent, plain text is often better.
+13
+Never restyle
+Only the field's width and placement may change, never its colours, height, padding, corners or font: the rows set the height.
+14
+Translated words
+Labels, hints and errors are translated, and so are (Optional), the hidden Error word, the count in each language's number format and the words screen readers hear for it.
+
+===== FRAME 03-matrix =====
+03-matrix" id="frame-matrix" aria-label="Textarea / 03 States" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Textarea
+03 / 09
+States
+States
+Every state, at 3 rows, without and with a character limit, with the words of a medical bill claim (CLM-2026-0198). Hover and focus are drawn as they look; a read-only field takes focus but has no hover.
+State
+Default
+Hover
+Focus
+Error
+Over the limit
+Disabled
+Read-only
+Without a limit
+Reason for the claim
+Reason for the claim
+The bill was for my son, who is on my medical scheme.
+Reason for the claim
+The bill was for my son, who is on my medical scheme.
+Reason for the claim
+Son
+Error:
+Say who the bill was for and why it should be paid
+Only with a character limit
+Other reason for leaving
+Choose Other as the reason for leaving to write one
+Reason for the claim
+The bill was for my son, who is on my medical scheme.
+With a limit of 80 characters
+Reason for the claim
+0/80
+You have 80 characters remaining
+Reason for the claim
+The bill was for my son, who is on my medical scheme.
+53/80
+You have 27 characters remaining
+Reason for the claim
+The bill was for my son, who is on my medical scheme.
+53/80
+You have 27 characters remaining
+Reason for the claim
+Son
+Error:
+Say who the bill was for and why it should be paid
+3/80
+You have 77 characters remaining
+Reason for the claim
+The bill was for my son, who is on my medical scheme. He was treated at Kibagabaga Hospital on 2 November 2026.
+111/80
+You have 31 characters too many
+Other reason for leaving
+Choose Other as the reason for leaving to write one
+0/80
+You have 80 characters remaining
+Reason for the claim
+The bill was for my son, who is on my medical scheme.
+53/80
+You have 27 characters remaining
+
+===== FRAME 04-matrix-dark =====
+04-matrix-dark" data-theme="dark" id="frame-matrix-dark" aria-label="Textarea / 04 States on the dark theme" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Textarea
+04 / 09
+States
+States on the dark theme
+The same grid on the dark theme.
+State
+Default
+Hover
+Focus
+Error
+Over the limit
+Disabled
+Read-only
+Without a limit
+Reason for the claim
+Reason for the claim
+The bill was for my son, who is on my medical scheme.
+Reason for the claim
+The bill was for my son, who is on my medical scheme.
+Reason for the claim
+Son
+Error:
+Say who the bill was for and why it should be paid
+Only with a character limit
+Other reason for leaving
+Choose Other as the reason for leaving to write one
+Reason for the claim
+The bill was for my son, who is on my medical scheme.
+With a limit of 80 characters
+Reason for the claim
+0/80
+You have 80 characters remaining
+Reason for the claim
+The bill was for my son, who is on my medical scheme.
+53/80
+You have 27 characters remaining
+Reason for the claim
+The bill was for my son, who is on my medical scheme.
+53/80
+You have 27 characters remaining
+Reason for the claim
+Son
+Error:
+Say who the bill was for and why it should be paid
+3/80
+You have 77 characters remaining
+Reason for the claim
+The bill was for my son, who is on my medical scheme. He was treated at Kibagabaga Hospital on 2 November 2026.
+111/80
+You have 31 characters too many
+Other reason for leaving
+Choose Other as the reason for leaving to write one
+0/80
+You have 80 characters remaining
+Reason for the claim
+The bill was for my son, who is on my medical scheme.
+53/80
+You have 27 characters remaining
+
+===== FRAME 05-properties =====
+05-properties" id="frame-properties" aria-label="Textarea / 05 Properties" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Textarea
+05 / 09
+Properties
+Properties
+Each property of Textarea: the values it takes, its default and what it changes, with live examples.
+label
+The question above the box, a noun phrase in sentence case. Always visible.
+Values
+ReactNode
+Default
+required
+Reason for your appeal
+"Reason for your appeal"
+hint
+Short, one or two plain sentences under the box: what to write and what to leave out. It says the limit while the count is hidden.
+Values
+ReactNode
+Default
+not set
+Your message
+none
+Your message
+Do not include your PIN or password
+one sentence
+error
+What went wrong and how to fix it, in place of the hint. The box turns red and the text stays.
+Values
+ReactNode
+Default
+not set
+Describe what happened
+Hurt my hand
+Say what you were doing, where you were and how you were hurt
+none
+Describe what happened
+Hurt my hand
+Error:
+Say what you were doing when you hurt your hand, and where you were
+a message
+required
+No mark on the label when required; without it the label ends with (Optional).
+Values
+boolean
+Default
+false
+What you would like to happen (Optional)
+false: (Optional)
+What went wrong
+true: no mark
+hideNecessity
+Hides (Optional). Inside a group it is hidden already.
+Values
+boolean
+Default
+false
+Where you live
+We use this to send letters about your pension
+How to find your home
+For example, the house with the green gate behind the primary school
+inside a group: hidden already
+invalid
+The red error look without a message of its own, for a field in a group whose error names it.
+Values
+boolean
+Default
+the group's error state
+Your message
+My pension for November has not arrived.
+false
+Your message
+My pension for November has not arrived.
+true: no message of its own
+disabled
+Greyed out, cannot be focused and is not sent. Say why in the hint.
+Values
+boolean
+Default
+false
+Other reason for leaving
+Choose Other as the reason for leaving to write one
+true, with the reason
+readOnly
+Shown with no fill: people can focus, scroll and send it, but not change it.
+Values
+boolean
+Default
+false
+Reason you gave
+The pension started from the wrong date. I retired on 1 July 2026, not 1 September 2026, and I have my last payslip from June.
+Contact RSSB to add to it
+true: a complaint already sent
+rows
+The lines shown before any typing, the smallest height: 4 rows is 112px, 1 row is 40px.
+Values
+number
+Default
+4
+Name of the hospital or clinic
+2: a short reason
+Your message
+4: the default
+maxRows
+The box grows with the text up to this many rows, then scrolls. Without it people drag the box taller.
+Values
+number
+Default
+not set
+characterLimit
+A soft limit in characters: the count shows under the box and turns red over the limit. Nothing is cut.
+Values
+number
+Default
+not set
+Your message
+I changed my bank account in October and my pension for November went to the old account.
+Do not include your PIN or password
+89/500
+You have 411 characters remaining
+500: within it
+Reason for the claim
+The bill was for my son, who is on my medical scheme. He was treated at Kibagabaga Hospital on 2 November 2026.
+111/80
+You have 31 characters too many
+80: over it
+countThreshold
+Shows the count only from this share of the limit, such as three quarters. Its space is kept, so nothing moves.
+Values
+number
+Default
+not set
+Why your dependant cannot work
+Up to 300 characters
+0/300
+You have 300 characters remaining
+0.75: hidden until three quarters
+placeholder
+A short example only, never the label or an instruction. It disappears as people type, so the hint is better.
+Values
+string
+Default
+not set
+What you would like to happen (Optional)
+For example, a refund of what you paid
+none: the hint says what to write
+Reason for the claim
+a short example only
+Other attributes
+Standard attributes of the element, such as an id or a click handler. Class and style are for layout only, such as margin and width.
+id
+string
+A name for the field the screen can point to. Made up when left out.
+name
+string
+The form field name the text is sent under.
+value
+The text, set by the screen. The count follows it.
+defaultValue
+The text the box starts with. The count follows what is in the box.
+onChange
+Runs on every change. Once the field shows an error, it clears as soon as the text is right.
+onBlur
+Runs when focus leaves. An empty required field is never flagged then, only when the form is sent.
+autoComplete
+string
+What the browser may fill: address lines for an address, nothing for messages and notes.
+spellCheck
+On for free text; off for codes and lists of references.
+lang
+string
+The language of the expected answer when it differs from the page, for spell check and screen readers.
+aria-describedby
+string
+More text that describes the field, read after its error, hint and count.
+className
+string
+Layout only, on the whole field: margin, placement and width. Never colour, height, padding, corners or font.
+style
+Layout only. Never colours or sizes: the rows and the state set them.
+
+===== FRAME 06-spacing-tokens =====
+06-spacing-tokens" id="frame-spacing-tokens" aria-label="Textarea / 06 Spacing and tokens" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Textarea
+06 / 09
+Specification
+Spacing and tokens
+The height of each number of rows, the measurements of the field and the token behind every part and state. Change a token, never a single field.
+Height by rows
+Each row is a 24px line, with 8px above the first and below the last: 1 row 40px, 2 rows 64px, 4 rows 112px, 8 rows 208px.
+40px
+1 row
+The smallest: the height of a medium input.
+64px
+2 rows
+A short reason.
+112px
+4 rows
+The default: most answers.
+208px
+8 rows
+A full account.
+Measurements
+The same for every number of rows. Padding is measured from the outer edge, border included.
+Padding x
+12px
+space-12
+Padding y
+8px
+space-8
+Text
+16px/24px regular
+content-regular
+One row
+40px, a medium input
+control-md-height
+Edge
+1px
+border-width
+Radius
+8px
+radius-md
+Label to box
+4px
+space-4
+Box to hint and count
+4px
+space-4
+Hint, error and count
+14px/20px regular
+caption-regular
+Colour tokens
+What changes in each state, and the colour tokens it uses. The focus ring is 2px wide and 2px away.
+Default
+Reason for the claim
+White fill, a soft grey edge with a light shadow, the text in the main text colour and any placeholder in muted grey.
+bg-surface
+fill
+border-soft
+edge
+shadow-control
+shadow
+text-primary
+text
+text-muted
+placeholder, hint and count
+text-secondary
+label
+Hover
+Reason for the claim
+The bill was for my son, who is on my medical scheme.
+The edge turns indigo; nothing else changes.
+border-primary
+edge
+Focus
+Reason for the claim
+The bill was for my son, who is on my medical scheme.
+The edge turns indigo and the focus ring appears around the box, from the keyboard or a click. With an error or over the limit the edge stays red.
+border-primary
+edge
+border-focus
+focus ring
+border-error
+edge
+Error
+Reason for the claim
+Son
+Error:
+Say who the bill was for and why it should be paid
+A red edge at rest, on hover and on focus, and the message with the error icon in place of the hint. The text is kept.
+border-error
+edge
+text-error
+message and its icon
+Over the limit
+Reason for the claim
+The bill was for my son, who is on my medical scheme. He was treated at Kibagabaga Hospital on 2 November 2026.
+111/80
+You have 31 characters too many
+The count turns red and so does the edge. Nothing is cut; the form refuses the answer when it is sent.
+text-error
+count over the limit
+border-error
+edge
+Disabled
+Other reason for leaving
+Choose Other as the reason for leaving to write one
+A light grey fill, a pale edge, no shadow, faded text and no resize handle. The label keeps its colour.
+bg-subtle
+fill
+border-soft-disabled
+edge
+text-neutral-disabled
+text
+text-secondary
+label
+Read-only
+Reason for the claim
+The bill was for my son, who is on my medical scheme.
+No fill, a grey edge and the text in the main text colour. No hover change; it still takes focus and scrolls.
+border-default
+edge
+text-primary
+text
+Other tokens
+Tokens Textarea uses that are not in the tables above.
+focus-ring-width
+2px
+focus-ring-offset
+2px
+duration-fast
+150ms
+ease-standard
+cubic-bezier(0.4, 0, 0.2, 1)
+font-sans
+"DM Sans", system-ui, sans-serif
+
+===== FRAME 07-donts-dos =====
+07-donts-dos" id="frame-donts-dos" aria-label="Textarea / 07 Don'ts and do's" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Textarea
+07 / 09
+Guidelines
+Don'ts and do's
+The mistakes to avoid come first, each beside its fix. Then the patterns to copy.
+Don'ts
+4 mistakes, each with the fix on its right.
+[code] import { Textarea } from "@/components/ui/textarea";
+export function AppealReason() {
+return <Textarea label="Reason for your appeal" helperText="Say why you think the decision is wrong" showCount isRequired autoSize />;
+}
+Don't
+Props from another library
+Names from another library for the hint, the required mark, the count and growing with the text.
+Reason for your appeal
+Say why you think the decision is wrong
+0/1,000
+You have 1,000 characters remaining
+Do
+The fix
+The RSSB names: a hint, required, a character limit for the count, and growth up to a number of rows.
+[code] import { Textarea } from "@/components/ui/textarea";
+export function AppealReason() {
+return <Textarea label="Reason for your appeal" hint="Say why you think the decision is wrong" required characterLimit={1000} maxRows={12} />;
+}
+[code] export function Message() {
+return <textarea placeholder="Your message" className="h-[120px] w-full rounded-md border border-strong p-12" />;
+}
+Don't
+A hand-made text area with the placeholder as its label
+A plain browser box with the placeholder as its only label and a height typed in.
+Your message
+Do not include your PIN or password
+Do
+The fix
+The RSSB text area draws the label, the box, its height and its states; the rows set the height.
+[code] import { Textarea } from "@/components/ui/textarea";
+export function Message() {
+return <Textarea label="Your message" hint="Do not include your PIN or password" required rows={4} name="message" />;
+}
+[code] import { Textarea } from "@/components/ui/textarea";
+export function Notes() {
+return <Textarea label="Notes" size="lg" className="min-h-[200px]" />;
+}
+Don't
+A size and a height in the class
+A size the text area does not have, and a height typed into its layout.
+Notes (Optional)
+Do
+The fix
+A text area has no size: the rows set its height. 8 rows is 208px tall.
+[code] import { Textarea } from "@/components/ui/textarea";
+export function Notes() {
+return <Textarea label="Notes" rows={8} name="notes" />;
+}
+What is wrong with your statement
+0 / 500
+Don't
+A hard limit that cuts pasted text
+A hard limit cuts the end of a pasted statement without a word, and a separate counter under the box is hard to read aloud and is not tied to the field.
+[code] import { Textarea } from "@/components/ui/textarea";
+export function Statement({ value }: { value: string }) {
+return (
+<div>
+<Textarea label="What is wrong with your statement" required maxLength={500} value={value} />
+<p className="text-caption-medium text-muted">{value.length} / 500</p>
+</div>
+);
+}
+What is wrong with your statement
+0/500
+You have 500 characters remaining
+Do
+The fix
+A soft character limit, whose count sits under the box and is read in words; refuse an over-limit answer when the form is sent.
+[code] import { Textarea } from "@/components/ui/textarea";
+export function Statement({ text, error }: { text: string; error?: string }) {
+return <Textarea label="What is wrong with your statement" required characterLimit={500} defaultValue={text} error={error} />;
+}
+Do's
+8 patterns from RSSB screens.
+Describe what happened
+Error:
+Describe what happened
+0/1,000
+You have 1,000 characters remaining
+Continue
+Do
+Describe what happened, checked on submit
+As it looks after Continue was pressed with the box empty: the form's own check sets the error and moves focus to the field; the error clears as the text is fixed.
+Your message
+Up to 800 characters. Do not include your PIN or password: RSSB never asks for them.
+0/800
+You have 800 characters remaining
+Send message
+Do
+Message to RSSB support
+The hint says the limit and what never to share; the count shows only in the last fifth.
+Reason for your appeal
+I am appealing the decision to refuse my invalidity pension. The medical board met on 3 October 2026 and said my disability is 25 per cent. My own doctor at King Faisal Hospital assessed it at 40 per cent in August, after the second operation on my spine, and the board did not see that report. I cannot stand for more than an hour, so I cannot go back to my work as a mason. I have attached the August report, the operation notes and a letter from my employer saying my job has ended. I ask that the board looks at my case again with these documents.
+Error:
+Reason for your appeal must be 500 characters or less
+551/500
+You have 51 characters too many
+Do
+Reason for an appeal, after submit with too much text
+Nothing was cut: the count says by how much, the error says the limit.
+Where you live
+We use this to send letters about your pension
+District
+Sector
+Cell
+Village
+How to find your home
+For example, the house with the green gate behind the primary school
+Do
+Address details for a member without a street address
+One question in a group: the administrative units, then directions in the member's own words. Fields inside a group show no (Optional).
+New note
+What you did and what happens next. No medical details: they go in the claim file.
+0/1,000
+You have 1,000 characters remaining
+Add note
+Cancel
+Do
+A note on an employee's record (staff tool)
+Starts at 3 rows and grows; the hint says what a note must not hold.
+Name of the health facility
+What went wrong
+Up to 2,000 characters. Say what happened, on what day, and who you spoke to.
+0/2,000
+You have 2,000 characters remaining
+What you would like to happen (Optional)
+For example, a refund of what you paid
+Do
+Complaint about a health facility
+Two answers of very different length: the complaint gets room and a limit, the wanted outcome starts at 2 rows.
+Reason you gave
+The pension started from the wrong date. I retired on 1 July 2026, not 1 September 2026, and I have my last payslip from June.
+Contact RSSB to add to it
+Do
+Text people can read but not change
+The reason a member gave in complaint CMP-2026-0311, sent on 16 November 2026. Read-only: it can be focused, scrolled and sent, but not changed.
+Motif de votre recours
+0/1 000
+Il vous reste 1 000 caractères
+Do
+The count in French
+The French label, and the count and the words screen readers hear for it, from the French translation.
+
+===== FRAME 08-rssb-screens =====
+08-rssb-screens" id="frame-rssb-screens" aria-label="Textarea / 08 In RSSB screens" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Textarea
+08 / 09
+Examples
+In RSSB screens
+Textarea inside the RSSB app shell at desktop width, as members see it.
+Member: appeal a decision
+After Send appeal with a reason that is too long: nothing was cut, the count says by how much, and the error under the box says what to do.
+Skip to main content
+Home
+Payments
+Claims
+Card
+Profile
+Language:
+English
+EN
+M
+Mukamana Claudine
+Member
+Appeal a decision
+Appeal APL-2026-0057
+Decision you are appealing
+Invalidity pension refused, 10 October 2026
+Reason for your appeal
+I am appealing the decision to refuse my invalidity pension. The medical board met on 3 October 2026 and said my disability is 25 per cent. My own doctor at King Faisal Hospital assessed it at 40 per cent in August, after the second operation on my spine, and the board did not see that report. I cannot stand for more than an hour, so I cannot go back to my work as a mason. I have attached the August report, the operation notes and a letter from my employer saying my job has ended. I ask that the board looks at my case again with these documents.
+Error:
+Reason for your appeal must be 500 characters or less
+551/500
+You have 51 characters too many
+Send appeal
+Save and finish later
+Member: contact support
+A one-line subject is an input; the message is a text area that grows on a phone, with the limit in the hint and the count hidden until the last fifth.
+Skip to main content
+Home
+Payments
+Claims
+Card
+Profile
+Language:
+English
+EN
+M
+Mukamana Claudine
+Member
+Contact support
+Subject
+Your message
+My pension for November has not arrived in my account. October was paid on the 25th as usual.
+Up to 800 characters. Do not include your PIN or password: RSSB never asks for them.
+93/800
+You have 707 characters remaining
+Send message
+Member: complain about a health facility
+Two answers of different length: the complaint starts at 6 rows with a limit, the wanted outcome at 2 rows and optional.
+Skip to main content
+Home
+Payments
+Claims
+Card
+Profile
+Language:
+English
+EN
+M
+Mukamana Claudine
+Member
+Make a complaint
+Name of the health facility
+What went wrong
+Up to 2,000 characters. Say what happened, on what day, and who you spoke to.
+0/2,000
+You have 2,000 characters remaining
+What you would like to happen (Optional)
+For example, a refund of what you paid
+Send complaint
+
+===== FRAME 09-footer =====
+09-footer" id="frame-footer" aria-label="Textarea / 09 Footer" class="figma-frame overflow-hidden rounded-xl bg-surface">RSSB Design System
+Rwanda Social Security Board
+Component
+Textarea
+Generated
+29 November 2026

@@ -9,7 +9,7 @@ const STATES: { name: string; props: Partial<TextareaProps>; force?: "hover" | "
   { name: "Hover", props: { defaultValue: reason }, force: "hover" },
   { name: "Focus", props: { defaultValue: reason }, force: "focus" },
   { name: "Error", props: { defaultValue: "Son", error: "Say who the bill was for and why it should be paid" } },
-  { name: "Over the limit", props: { defaultValue: `${reason} He was treated at Kibagabaga Hospital on 2 November.`, characterLimit: 80 } },
+  { name: "Over the limit", props: { defaultValue: `${reason} He was treated at Kibagabaga Hospital on 2 November 2026.`, characterLimit: 80 } },
   { name: "Disabled", props: { defaultValue: reason, disabled: true } },
   { name: "Read-only", props: { defaultValue: reason, readOnly: true } },
 ];

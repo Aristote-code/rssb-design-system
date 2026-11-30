@@ -102,7 +102,7 @@
     {
       "name": "currency",
       "type": "string",
-      "default": null,
+      "default": "RWF",
       "required": false,
       "source": "own",
       "description": "The currency code at the start of the box: \"RWF\" (default). Say it in the label too."
@@ -110,7 +110,7 @@
     {
       "name": "decimals",
       "type": "AmountDecimals",
-      "default": null,
+      "default": 0,
       "required": false,
       "source": "own",
       "description": "0 (default): whole amounts. 2: two decimal places."
@@ -213,7 +213,7 @@
     },
     {
       "name": "onBlur",
-      "type": "FocusEventHandler<HTMLButtonElement>",
+      "type": "FocusEventHandler<HTMLInputElement>",
       "default": null,
       "required": false,
       "source": "inherited",

@@ -1,0 +1,747 @@
+
+
+===== FRAME 01-overview =====
+01-overview" id="frame-overview" aria-label="Badge / 01 Overview" class="figma-frame overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Components
+Display
+Badge
+Overview
+Description
+States the status or category of one thing, such as a claim, a contribution or a member: Paid, In review, Overdue, Dependant. It is read-only, never a button or a link.
+Five variants carry one meaning each, the same on every screen. Two sizes: small in tables and lists, medium beside a record's title. A dot marks a status in a list, the variant's icon marks it on a record page (neutral has none), and the word always says it.
+Documentation
+/components/badge
+Display
+Badge
+Approved
+Overview
+At a glance
+5 variants
+Neutral, Primary, Success, Warning, Error
+2 sizes
+Small 24px in tables and lists, Medium 28px beside a record's title
+6 case statuses
+Pending, In review, Changes requested, Approved, Rejected, Paid: each always with the same variant
+3 languages
+Kinyarwanda, English and French. Labels can be twice as long in French, so a badge hugs its word and never cuts it short.
+
+===== FRAME 02-anatomy =====
+02-anatomy" id="frame-anatomy" aria-label="Badge / 02 Anatomy and rules" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Badge
+02 / 09
+Anatomy
+Anatomy and rules
+The parts every Badge is made of, and the rules for using one.
+1
+2
+3
+In review
+4
+Paid
+Maternity leave claim
+In review
+November 2026 contribution
+Paid
+Parts
+1
+Container
+The variant's light tint, 4px corners, no edge: 24px tall at small, 28px at medium. It hugs its word on one line.
+2
+Icon
+Optional: the variant's own 16px icon in its status colour, 4px before the label, on a record page and its header. Neutral has none.
+3
+Label
+The status in one to three words, sentence case, no full stop: 14px medium text in the variant's status colour.
+4
+Dot
+Optional: a 6px dot in an 8px box, in the status colour (muted grey for neutral), in lists and tables. Never with the icon.
+The rules
+11 rules for using a Badge. The Don'ts and do's frame shows common mistakes, each with its fix.
+01
+One meaning per variant
+Success for done, warning for soon, error for failed or overdue, primary for in progress or new, neutral for a category. One state has the same word and variant on every screen.
+02
+The word is the status
+One to three words in sentence case: an adjective or a state. Never an action, never a date, never colour alone.
+03
+Size by place
+Small in table cells, list rows, counts and after a name; medium beside a record's title and in card headers. Never bigger to stand out: use the icon.
+04
+Where badges go
+In a Status column every row has a badge. Inline after a name or an amount, badge only the states that need attention, or the one Overdue is lost. A record's page has one medium badge beside its title; a status history is a timeline, not more badges.
+05
+The variant's own icon
+The icon comes with the variant and repeats the word; neutral has none. Use it on a record page and its header, where a table or a list takes the dot instead. Leave it off for New and for counts. There is no free choice of icon.
+06
+Dot in lists, icon on records
+The six case statuses always use the same variant. In a table, queue or list a badge has a dot; on a record page and its header it has the icon. Never both.
+07
+Counts with their noun
+A count of new or pending items is primary and small; error only for failed or overdue items, with its noun, such as 2 overdue.
+08
+Read-only
+A badge is never a link, a button or a target, and never removable. An action is a button.
+09
+A space before it
+Put a space between the name and the badge so screen readers do not run the words together, as in Mugisha Eric Suspended.
+10
+Never restyle
+No other colours, heights, padding, corners or fonts, and never a fixed width or a cut-off word: the badge hugs its label and the row wraps.
+11
+Translated labels
+Labels come from the translation files and can be twice as long in French. Mark a label in another language than the page as that language.
+
+===== FRAME 03-matrix =====
+03-matrix" id="frame-matrix" aria-label="Badge / 03 Variants and sizes" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Badge
+03 / 09
+Variants
+Variants and sizes
+Every variant at both sizes, with the label alone, with its icon and with its dot. A badge is read-only: it has no hover, focus, pressed or disabled state.
+Variants
+One meaning per variant: neutral for a category, primary for in progress, success for done, warning for soon, error for failed or overdue.
+Variant
+Neutral
+Primary
+Success
+Warning
+Error
+Small24px
+Label only
+Dependant
+In review
+Paid
+Due soon
+Overdue
+With icon
+No icon
+In review
+Paid
+Due soon
+Overdue
+With dot
+Dependant
+In review
+Paid
+Due soon
+Overdue
+Medium28px
+Label only
+Dependant
+In review
+Paid
+Due soon
+Overdue
+With icon
+No icon
+In review
+Paid
+Due soon
+Overdue
+With dot
+Dependant
+In review
+Paid
+Due soon
+Overdue
+Case statuses
+Applications, claims and benefit payments share 6 statuses, each always shown with the same variant. A dot in lists and tables, the icon on a record page.
+Status
+Pending
+In review
+Changes requested
+Approved
+Rejected
+Paid
+Variant
+Neutral
+Primary
+Warning
+Success
+Error
+Success
+In a listsmall, with dot
+Pending
+In review
+Changes requested
+Approved
+Rejected
+Paid
+On a recordmedium, with icon (neutral has none)
+Pending
+In review
+Changes requested
+Approved
+Rejected
+Paid
+
+===== FRAME 04-matrix-dark =====
+04-matrix-dark" data-theme="dark" id="frame-matrix-dark" aria-label="Badge / 04 Variants and sizes on the dark theme" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Badge
+04 / 09
+Variants
+Variants and sizes on the dark theme
+The same grid on the dark theme.
+Variants
+One meaning per variant: neutral for a category, primary for in progress, success for done, warning for soon, error for failed or overdue.
+Variant
+Neutral
+Primary
+Success
+Warning
+Error
+Small24px
+Label only
+Dependant
+In review
+Paid
+Due soon
+Overdue
+With icon
+No icon
+In review
+Paid
+Due soon
+Overdue
+With dot
+Dependant
+In review
+Paid
+Due soon
+Overdue
+Medium28px
+Label only
+Dependant
+In review
+Paid
+Due soon
+Overdue
+With icon
+No icon
+In review
+Paid
+Due soon
+Overdue
+With dot
+Dependant
+In review
+Paid
+Due soon
+Overdue
+Case statuses
+Applications, claims and benefit payments share 6 statuses, each always shown with the same variant. A dot in lists and tables, the icon on a record page.
+Status
+Pending
+In review
+Changes requested
+Approved
+Rejected
+Paid
+Variant
+Neutral
+Primary
+Warning
+Success
+Error
+Success
+In a listsmall, with dot
+Pending
+In review
+Changes requested
+Approved
+Rejected
+Paid
+On a recordmedium, with icon (neutral has none)
+Pending
+In review
+Changes requested
+Approved
+Rejected
+Paid
+
+===== FRAME 05-properties =====
+05-properties" id="frame-properties" aria-label="Badge / 05 Properties" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Badge
+05 / 09
+Properties
+Properties
+Each property of Badge: the values it takes, its default and what it changes, with live examples.
+variant
+The meaning: neutral for a category, primary for in progress or new, success for done, warning for soon, error for failed or overdue.
+Values
+neutral
+primary
+success
+warning
+error
+Default
+"neutral"
+Dependant
+neutral
+In review
+primary
+Paid
+success
+Due soon
+warning
+Overdue
+error
+size
+Small (24px, the default) in tables and lists; medium (28px) beside a record's title. Both have a 14px label.
+Values
+sm
+md
+Default
+"sm"
+Approved
+sm
+Approved
+md
+showIcon
+Adds the variant's own 16px icon before the label, on a record page. Neutral has none.
+Values
+boolean
+Default
+false
+Suspended
+false
+Suspended
+true
+showDot
+Adds a 6px dot before the label, in the status colour (muted grey for neutral), for lists and tables. Never with the icon.
+Values
+boolean
+Default
+false
+Submitted
+false
+Submitted
+true
+children
+The status in one to three words, sentence case, no full stop.
+Values
+ReactNode
+Default
+required
+Rejected
+a status
+Private sector
+a category
+2 overdue
+a count with its noun
+En cours d'examen
+French
+Other attributes
+Standard attributes of the element, such as an id or a click handler. Class and style are for layout only, such as margin and width.
+className
+string
+Layout only, such as margin or alignment. Never colour, height, padding, corners or font.
+id
+string
+A name for the badge, so other text on the page can point to the status.
+lang
+string
+The language of the label, when it differs from the page.
+
+===== FRAME 06-spacing-tokens =====
+06-spacing-tokens" id="frame-spacing-tokens" aria-label="Badge / 06 Spacing and tokens" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Badge
+06 / 09
+Specification
+Spacing and tokens
+The measurements of each size and the token behind every part. Change a token, never a single badge.
+Sizes
+Height, padding, icon, dot and label per size. Both sizes have a 14px label and a 16px icon: a badge never grows to stand out.
+24px
+8px
+16px
+4px
+14px/20px
+8px
+Due soon
+8px
+8px
+4px
+14px/20px
+8px
+Due soon
+Small
+Default
+The default: table cells, list rows, counts, and after a name or an amount.
+Height
+24px
+line + 2 × space-2
+Padding y
+2px
+space-2
+Padding x
+8px
+space-8
+Label
+14px/20px medium
+caption-medium
+Icon
+16px
+icon-16
+Icon or dot box to label
+4px
+space-4
+Dot
+6px
+space-12 ÷ 2
+Dot box
+8px
+space-8
+Radius
+4px
+radius-sm
+28px
+12px
+16px
+4px
+14px/20px
+12px
+Due soon
+12px
+8px
+4px
+14px/20px
+12px
+Due soon
+Medium
+Beside a record's title, in a card header or a summary.
+Height
+28px
+line + 2 × space-4
+Padding y
+4px
+space-4
+Padding x
+12px
+space-12
+Label
+14px/20px medium
+caption-medium
+Icon
+16px
+icon-16
+Icon or dot box to label
+4px
+space-4
+Dot
+6px
+space-12 ÷ 2
+Dot box
+8px
+space-8
+Radius
+4px
+radius-sm
+Colour tokens
+Fill and status colour of each variant. Primary uses the info tint. No edge: the tint marks the badge. The icon and the dot take the status colour, except the neutral dot, which is muted grey.
+Neutral
+Dependant
+bg-muted
+fill
+text-primary
+status colour
+None (transparent)
+edge
+text-muted
+dot
+Primary
+In review
+bg-info-subtle
+fill
+text-info
+status colour
+None (transparent)
+edge
+text-info
+icon and dot
+Success
+Paid
+bg-success-subtle
+fill
+text-success
+status colour
+None (transparent)
+edge
+text-success
+icon and dot
+Warning
+Due soon
+bg-warning-subtle
+fill
+text-warning
+status colour
+None (transparent)
+edge
+text-warning
+icon and dot
+Error
+Overdue
+bg-error-subtle
+fill
+text-error
+status colour
+None (transparent)
+edge
+text-error
+icon and dot
+Other tokens
+Tokens Badge uses that are not in the tables above.
+font-sans
+"DM Sans", system-ui, sans-serif
+
+===== FRAME 07-donts-dos =====
+07-donts-dos" id="frame-donts-dos" aria-label="Badge / 07 Don'ts and do's" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Badge
+07 / 09
+Guidelines
+Don'ts and do's
+The mistakes to avoid come first, each beside its fix. Then the patterns to copy.
+Don'ts
+6 mistakes, each with the fix on its right.
+[code] import { Badge } from "@/components/ui/badge";
+export function Restyled() {
+return <Badge className="bg-[#dcfce7]">Paid</Badge>;
+}
+Don't
+Restyled with a literal colour
+Paid
+Do
+The fix
+Use the success variant. The variant sets the fill and the label colour in both themes.
+[code] import { Badge } from "@/components/ui/badge";
+export function Rejected() {
+return <Badge variant="danger">Rejected</Badge>;
+}
+Don't
+A colour name instead of a meaning
+Rejected
+Do
+The fix
+Use the error variant. Variants are named by meaning: neutral, primary, success, warning and error.
+[code] import { Badge } from "@/components/ui/badge";
+export function Verified() {
+return (
+<Badge variant="success" icon="tick-circle">
+Verified
+</Badge>
+);
+}
+Don't
+A free icon
+Verified
+Do
+The fix
+Turn on the variant's own icon. Each variant has one icon, so the same status never gets two.
+Approved
+Don't
+A dot and an icon together
+[code] import { Badge } from "@/components/ui/badge";
+export function Approved() {
+return (
+<Badge variant="success" showIcon showDot>
+Approved
+</Badge>
+);
+}
+Approved
+Approved
+Do
+The fix
+One or the other: the dot in a list or a table, the icon on the record's page. With both, the dot is left out.
+Pay now
+Don't
+A badge used as a button
+[code] import { Badge } from "@/components/ui/badge";
+export function PayNow({ pay }: { pay: () => void }) {
+return (
+<Badge variant="primary" onClick={pay}>
+Pay now
+</Badge>
+);
+}
+Pay contribution
+Do
+The fix
+An action is a button, such as Pay contribution. A badge states a status; it cannot be focused or pressed with a keyboard.
+15 December 2026
+Don't
+A date in a badge
+[code] import { Badge } from "@/components/ui/badge";
+export function DueDate() {
+return <Badge variant="warning">15 December 2026</Badge>;
+}
+Due 15 December 2026 Due soon
+Do
+The fix
+The state in the badge, the date as text beside it: Due 15 December 2026, then Due soon.
+Do's
+8 patterns from RSSB screens.
+Pension contributionsMonthAmountStatusNovember 202645,000 RWF
+Due soon
+October 202645,000 RWF
+Processing
+September 202642,500 RWF
+Overdue
+August 202642,500 RWF
+Paid
+Do
+Status column in a contributions table
+Every row has a badge with its dot, at the size of the cell text.
+Occupational hazard claimsCase IDMemberAmount (RWF)StatusOH260600014Mukamana Claudine186,400
+Pending
+OH260600011Niyonzima Jean Bosco412,300
+In review
+OH260600009Uwimana Aline94,000
+Changes requested
+OH260600006Habimana Eric1,250,000
+Approved
+OH260600004Ingabire Diane38,500
+Rejected
+OH260600002Mugisha Patrick702,900
+Paid
+Do
+Case statuses in a claims queue
+Each status always has the same variant; the dot helps the eye run down the column, the word says the status.
+Maternity leave claim
+In review
+Claim CLM-2026-0142 · Submitted on 12 November 2026
+Do
+One badge beside a record's title
+Uwase Aline
+Spouse
+Mugisha Eric Suspended
+Child, 14
+Ingabire Diane
+Child, 9
+Do
+Only the exception, inline after a name
+Messages 3 new
+Do
+A count with its noun
+Old-age pension
+Approved
+Monthly amount
+186,400 RWF
+First payment
+1 January 2027
+Paid to
+Bank account ending 4821
+Download decision letter
+Do
+A decision card, with the action as a Button
+Private sector
+Food processing
+Do
+Categories as neutral badges
+Demande de pension  En cours d'examen
+Do
+A translated label
+
+===== FRAME 08-rssb-screens =====
+08-rssb-screens" id="frame-rssb-screens" aria-label="Badge / 08 In RSSB screens" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Badge
+08 / 09
+Examples
+In RSSB screens
+Badge inside the RSSB app shell at desktop width, as members and employers see it.
+Member: a claim's page
+One medium badge with its icon beside the record's title; the same status and word as in the claims list.
+Skip to main content
+Home
+Payments
+Claims
+Card
+Profile
+Language:
+English
+EN
+M
+Mukamana Claudine
+Member
+Maternity leave claim
+In review
+Claim CLM-2026-0142, submitted on 12 November 2026.
+Old-age pension
+Approved
+Monthly amount
+186,400 RWF
+First payment
+1 January 2027
+Paid to
+Bank account ending 4821
+Download decision letter
+Employer: occupational hazard claims
+Every row of the Status column has a badge with its dot; each case status always has the same variant.
+Skip to main content
+Employer portal
+Umucyo Builders Ltd
+Dashboard
+Declarations
+Contributions
+Employees
+Settings
+Language:
+English
+EN
+U
+Uwase Mutoni
+Employer administrator
+Umucyo Builders Ltd
+Occupational hazard claimsCase IDMemberAmount (RWF)StatusOH260600014Mukamana Claudine186,400
+Pending
+OH260600011Niyonzima Jean Bosco412,300
+In review
+OH260600009Uwimana Aline94,000
+Changes requested
+OH260600006Habimana Eric1,250,000
+Approved
+OH260600004Ingabire Diane38,500
+Rejected
+OH260600002Mugisha Patrick702,900
+Paid
+Employer: profile and statements
+One medium success badge, Active, beside the employer's name; neutral badges for its categories; in the statements list only the exception, Overdue, has a badge.
+Skip to main content
+Employer portal
+Umucyo Builders Ltd
+Dashboard
+Declarations
+Contributions
+Employees
+Settings
+Language:
+English
+EN
+U
+Uwase Mutoni
+Employer administrator
+Umucyo Builders Ltd
+Inyange Industries Ltd
+Active
+Employer number 1023456 · TIN 102345678
+Private sector
+Food processing
+Medical scheme
+Statements
+November 2026
+INV-2026-11
+1,240,000 RWF
+October 2026
+INV-2026-10
+1,240,000 RWF Overdue
+September 2026
+INV-2026-09
+1,185,500 RWF
+
+===== FRAME 09-footer =====
+09-footer" id="frame-footer" aria-label="Badge / 09 Footer" class="figma-frame overflow-hidden rounded-xl bg-surface">RSSB Design System
+Rwanda Social Security Board
+Component
+Badge
+Generated
+29 November 2026

@@ -7,7 +7,7 @@ import { ExampleWidth } from "@/components/docs/ExampleWidth";
 import { Code } from "@/components/docs/Typography";
 import { DateOfBirth } from "./_examples/hero";
 import { BasicDate } from "./_examples/basic";
-import { ContributionPeriod } from "./_examples/range";
+import { SickLeaveDates } from "./_examples/range";
 import { DateError } from "./_examples/product-error";
 import { DateSizes } from "./_examples/sizes";
 import { DateWithHint } from "./_examples/hint";
@@ -221,7 +221,7 @@ export default function DatePickerPage() {
       code: source("range"),
       render: (
         <ExampleWidth id="range" width="wide">
-          <ContributionPeriod />
+          <SickLeaveDates />
         </ExampleWidth>
       ),
     },

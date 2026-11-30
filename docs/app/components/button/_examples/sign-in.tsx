@@ -39,7 +39,7 @@ export default function SignIn() {
         error={error}
       />
       <Button type="submit" leadingIcon="personalcard" loading={checking} className="w-full">
-        Continue with national ID
+        Sign in
       </Button>
     </form>
   );

@@ -74,7 +74,7 @@
   },
   "slots": {
     "label": "The question, a noun phrase in sentence case (Member ID). Always visible above the box; an optional field's label ends with \"(Optional)\". Carries the unit of an affix (Contribution amount in RWF).",
-    "hint": "One sentence between the label and the error: the format or where to find the answer (8 digits, on your RSSB membership card).",
+    "hint": "One sentence under the box: the format or where to find the answer (8 digits, on your RSSB membership card). The error takes its place.",
     "error": "What went wrong and how to fix it, between the hint and the box (Enter your member ID as it appears on your card: 8 digits).",
     "leadingIcon": "An RSSB icon name drawn at the start of the box (16 at sm, 20 at md and lg), icon-default. Decorative.",
     "leadingText": "Fixed text before the value, text-muted, never wraps. Hidden from screen readers: the label says it. Never a fixed country code.",

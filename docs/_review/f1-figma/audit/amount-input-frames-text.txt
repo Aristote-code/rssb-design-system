@@ -1,0 +1,798 @@
+
+
+===== FRAME 01-overview =====
+01-overview" id="frame-overview" aria-label="Amount input / 01 Overview" class="figma-frame overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Components
+Forms
+Amount input
+Overview
+Description
+A labelled box for an amount of money: a contribution, a claim, a salary, a payment. The currency sits at the start of the box and the amount at its end, in figures of one width so amounts line up.
+People type digits; the thousands are grouped as they type (25,000) and the form receives the number. The smallest and largest amount are checked when people leave the box. Three sizes match the buttons beside it.
+Documentation
+/components/amount-input
+Forms
+Amount input
+Approved
+Overview
+At a glance
+3 sizes
+Small 36px, Medium 40px, Large 48px: the button heights
+6 states
+Default, Hover, Focus, Error, Disabled, Read-only
+2 kinds of amount
+Whole amounts, as RWF is paid, or two decimal places for a foreign currency such as USD
+3 languages
+Kinyarwanda, English and French. Labels, hints and messages are translated, and the separators follow the language.
+
+===== FRAME 02-anatomy =====
+02-anatomy" id="frame-anatomy" aria-label="Amount input / 02 Anatomy and rules" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Amount input
+02 / 09
+Anatomy
+Anatomy and rules
+The parts every Amount input is made of, and the rules for using one.
+1
+2
+Monthly salary in RWF
+RWF
+RWF
+3
+485,000
+4
+5
+Contribution amount in RWF
+RWF
+The amount on your payment slip
+6
+Claim amount in RWF
+RWF
+Error:
+Enter the amount on the medical invoice
+Parts
+1
+Label
+The question with the currency in it, such as Contribution amount in RWF, always visible. An optional field ends with (Optional); a required one has no mark.
+2
+Box
+White, a soft 1px grey edge, 8px corners and a light shadow; 36px, 40px or 48px tall. The edge turns indigo on hover and focus.
+3
+Currency
+The currency code at the start, RWF unless set, in muted grey. Screen readers skip it, so the label says it too.
+4
+Amount
+At the end of the box, in figures of one width so amounts line up, the thousands grouped as people type: 14px text at small, 16px at medium and large.
+5
+Hint
+One short sentence under the box: where the amount comes from, or its limits.
+6
+Error message
+In place of the hint: what to do, with the error icon. The edge turns red.
+The rules
+8 rules for using an Amount input. The Don'ts and do's frame shows common mistakes, each with its fix.
+01
+Every amount of money
+Any amount of money is an amount input, never a text field with a number keyboard: a text field neither groups the thousands nor gives a number.
+02
+Currency in the label
+Say the currency in the label, as in Contribution amount in RWF. Screen readers do not read the code in the box.
+03
+RWF is whole
+Rwandan francs are paid in whole amounts. Two decimal places are only for a foreign currency, with its own code in the box.
+04
+Set and say the limits
+Give the smallest and largest amount, and say them in the hint, as in From RWF 1,000 to RWF 5,000,000. The field checks them when people leave the box.
+05
+The value is a number
+The box shows 25,000; the form receives 25000, without separators. Nobody reads the box text to get the number.
+06
+Worked-out amounts are text
+An amount the service works out, such as a contribution from a salary, is shown as text in the same format, never as a disabled amount input.
+07
+Messages say what to do
+Such as Enter the amount on the medical invoice, never Invalid amount. A required amount left empty is flagged when the form is sent.
+08
+Separators follow the language
+A comma between thousands in English and Kinyarwanda; a narrow space between thousands and a comma before decimals in French.
+
+===== FRAME 03-matrix =====
+03-matrix" id="frame-matrix" aria-label="Amount input / 03 Sizes and states" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Amount input
+03 / 09
+States
+Sizes and states
+Every size in every state, with the words of a contribution amount. Hover and focus are drawn as they look; a read-only field takes focus but has no hover.
+State
+Default
+Hover
+Focus
+Error
+Disabled
+Read-only
+Small36px
+Contribution amount in RWF
+RWF
+The amount on your payment slip
+Contribution amount in RWF
+RWF
+The amount on your payment slip
+Contribution amount in RWF
+RWF
+The amount on your payment slip
+Contribution amount in RWF
+RWF
+Error:
+Enter the contribution amount
+Contribution amount in RWF
+RWF
+Choose how you will pay first
+Contribution amount in RWF
+RWF
+The amount on your payment slip
+Medium40px
+Contribution amount in RWF
+RWF
+The amount on your payment slip
+Contribution amount in RWF
+RWF
+The amount on your payment slip
+Contribution amount in RWF
+RWF
+The amount on your payment slip
+Contribution amount in RWF
+RWF
+Error:
+Enter the contribution amount
+Contribution amount in RWF
+RWF
+Choose how you will pay first
+Contribution amount in RWF
+RWF
+The amount on your payment slip
+Large48px
+Contribution amount in RWF
+RWF
+The amount on your payment slip
+Contribution amount in RWF
+RWF
+The amount on your payment slip
+Contribution amount in RWF
+RWF
+The amount on your payment slip
+Contribution amount in RWF
+RWF
+Error:
+Enter the contribution amount
+Contribution amount in RWF
+RWF
+Choose how you will pay first
+Contribution amount in RWF
+RWF
+The amount on your payment slip
+
+===== FRAME 04-matrix-dark =====
+04-matrix-dark" data-theme="dark" id="frame-matrix-dark" aria-label="Amount input / 04 Sizes and states on the dark theme" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Amount input
+04 / 09
+States
+Sizes and states on the dark theme
+The same grid on the dark theme.
+State
+Default
+Hover
+Focus
+Error
+Disabled
+Read-only
+Small36px
+Contribution amount in RWF
+RWF
+The amount on your payment slip
+Contribution amount in RWF
+RWF
+The amount on your payment slip
+Contribution amount in RWF
+RWF
+The amount on your payment slip
+Contribution amount in RWF
+RWF
+Error:
+Enter the contribution amount
+Contribution amount in RWF
+RWF
+Choose how you will pay first
+Contribution amount in RWF
+RWF
+The amount on your payment slip
+Medium40px
+Contribution amount in RWF
+RWF
+The amount on your payment slip
+Contribution amount in RWF
+RWF
+The amount on your payment slip
+Contribution amount in RWF
+RWF
+The amount on your payment slip
+Contribution amount in RWF
+RWF
+Error:
+Enter the contribution amount
+Contribution amount in RWF
+RWF
+Choose how you will pay first
+Contribution amount in RWF
+RWF
+The amount on your payment slip
+Large48px
+Contribution amount in RWF
+RWF
+The amount on your payment slip
+Contribution amount in RWF
+RWF
+The amount on your payment slip
+Contribution amount in RWF
+RWF
+The amount on your payment slip
+Contribution amount in RWF
+RWF
+Error:
+Enter the contribution amount
+Contribution amount in RWF
+RWF
+Choose how you will pay first
+Contribution amount in RWF
+RWF
+The amount on your payment slip
+
+===== FRAME 05-properties =====
+05-properties" id="frame-properties" aria-label="Amount input / 05 Properties" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Amount input
+05 / 09
+Properties
+Properties
+Each property of Amount input: the values it takes, its default and what it changes, with live examples.
+label
+The question above the box, with the currency in it. Always visible.
+Values
+ReactNode
+Default
+required
+Contribution amount in RWF
+RWF
+"Contribution amount in RWF"
+hint
+One short sentence under the box: where the amount comes from, or its limits.
+Values
+ReactNode
+Default
+not set
+Contribution amount in RWF
+RWF
+not set
+Contribution amount in RWF
+RWF
+The amount on your payment slip
+one short sentence
+error
+What to do, in place of the hint, such as for a required amount left empty when the form is sent. The box turns red.
+Values
+ReactNode
+Default
+not set
+Contribution amount in RWF
+RWF
+The amount on your payment slip
+not set
+Claim amount in RWF
+RWF
+Error:
+Enter the amount on the medical invoice
+an amount left empty
+size
+Small, medium or large, the heights of the buttons beside it.
+Values
+sm
+md
+lg
+Default
+"md"
+Contribution amount in RWF
+RWF
+"sm"
+Contribution amount in RWF
+RWF
+"md"
+Contribution amount in RWF
+RWF
+"lg"
+currency
+The currency code at the start of the box. Say it in the label too.
+Values
+string
+Default
+"RWF"
+Contribution amount in RWF
+RWF
+"RWF"
+Amount in USD (Optional)
+USD
+As on your bank transfer
+"USD", with two decimals
+decimals
+0: whole amounts, as RWF is paid. 2: two decimal places, for a foreign currency.
+Values
+0
+2
+Default
+0
+Approved amount in RWF
+RWF
+0: whole
+Amount in USD (Optional)
+USD
+2: two places
+min
+The smallest amount accepted, checked when people leave a filled box. Say it in the hint.
+Values
+number
+Default
+not set
+Monthly saving in RWF
+RWF
+From RWF 1,000 to RWF 5,000,000
+1000, said in the hint
+max
+The largest amount accepted, checked when people leave a filled box. Say it in the hint.
+Values
+number
+Default
+not set
+Monthly saving in RWF
+RWF
+Error:
+Enter an amount of RWF 5,000,000 or less
+above the largest, after leaving the box
+required
+No mark on the label when required; without it the label ends with (Optional).
+Values
+boolean
+Default
+false
+Contribution amount in RWF (Optional)
+RWF
+false: (Optional)
+Contribution amount in RWF
+RWF
+true: no mark
+hideNecessity
+Hides (Optional) on a filter in a toolbar.
+Values
+boolean
+Default
+false
+Amount paid in RWF (Optional)
+RWF
+false
+Amount paid in RWF
+RWF
+true: a filter
+invalid
+The red error look without a message of its own, for an amount in a group whose error names it.
+Values
+boolean
+Default
+the group's error state
+Contribution amount in RWF
+RWF
+false
+Contribution amount in RWF
+RWF
+true: no message of its own
+disabled
+Greyed out, cannot be focused and is not sent. Say why in the hint.
+Values
+boolean
+Default
+false
+Amount to pay in RWF
+RWF
+Choose how you will pay first
+true, with the reason
+readOnly
+Shown with no fill: people can focus it and it is sent, but they cannot change it.
+Values
+boolean
+Default
+false
+Approved amount in RWF
+RWF
+true
+value
+The amount, set by the screen; empty when not set.
+Values
+number | null
+Default
+not set
+defaultValue
+The amount at first; the box shows it grouped.
+Values
+number | null
+Default
+not set
+Monthly salary in RWF
+RWF
+not set
+Monthly salary in RWF
+RWF
+485000
+onValueChange
+What happens each time the amount changes: it receives the number, or nothing when the box is empty.
+Values
+(value: number | null) => void
+Default
+not set
+text
+The separators and messages in another language.
+Values
+Partial<AmountInputText>
+Default
+not set: English
+Montant de la cotisation mensuelle en RWF (Optional)
+RWF
+Le montant indiqué sur votre bulletin de paie
+French separators
+Other attributes
+Standard attributes of the element, such as an id or a click handler. Class and style are for layout only, such as margin and width.
+id
+string
+A name for the field the screen can point to. Made up when left out.
+className
+string
+Layout only, on the whole field: margin, placement and width. Never colour, height, padding, corners or font.
+name
+string
+The form field name the amount is sent under, as a number without separators (25000).
+onBlur
+Runs when people leave the box, when the smallest and largest amount are checked.
+
+===== FRAME 06-spacing-tokens =====
+06-spacing-tokens" id="frame-spacing-tokens" aria-label="Amount input / 06 Spacing and tokens" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Amount input
+06 / 09
+Specification
+Spacing and tokens
+The measurements of each size and the token behind every part and state. Change a token, never a single field.
+Sizes
+Height, padding and text per size. Padding is measured from the outer edge, border included; the label and the hint are the same at every size.
+36px
+Amount paid in RWF
+RWF
+12px
+RWF
+RWF
+8px
+14px/20px
+12px
+Small
+For dense desktop toolbars and filters used with a pointer, beside small buttons. Never on touch screens: its 14px text makes iPhones zoom in.
+Height
+36px
+control-sm-height
+Padding x
+12px
+space-12
+Currency to amount
+8px
+space-8
+Currency and amount
+14px/20px regular
+caption-regular
+Radius
+8px
+radius-md
+Label to box
+4px
+space-4
+Box to hint
+4px
+space-4
+40px
+Amount paid in RWF
+RWF
+12px
+RWF
+RWF
+8px
+16px/24px
+12px
+Medium
+Default
+The default: forms, pages and dialogs, beside medium buttons.
+Height
+40px
+control-md-height
+Padding x
+12px
+space-12
+Currency to amount
+8px
+space-8
+Currency and amount
+16px/24px regular
+content-regular
+Radius
+8px
+radius-md
+Label to box
+4px
+space-4
+Box to hint
+4px
+space-4
+48px
+Amount paid in RWF
+RWF
+12px
+RWF
+RWF
+8px
+16px/24px
+12px
+Large
+Forms on a phone and touch-first screens, beside large buttons.
+Height
+48px
+control-lg-height
+Padding x
+12px
+space-12
+Currency to amount
+8px
+space-8
+Currency and amount
+16px/24px regular
+content-regular
+Radius
+8px
+radius-md
+Label to box
+4px
+space-4
+Box to hint
+4px
+space-4
+Colour tokens
+What changes in each state, and the colour tokens it uses. The focus ring is 2px wide and 2px away.
+Default
+Contribution amount in RWF
+RWF
+The amount on your payment slip
+Empty or filled: white fill, a soft grey edge with a light shadow, the currency in muted grey and the amount in the main text colour.
+bg-surface
+fill
+border-soft
+edge
+shadow-control
+shadow
+text-muted
+currency, hint and (Optional)
+text-primary
+amount
+text-secondary
+label
+Hover
+Contribution amount in RWF
+RWF
+The amount on your payment slip
+The edge turns indigo; nothing else changes.
+border-primary
+edge
+Focus
+Contribution amount in RWF
+RWF
+The amount on your payment slip
+The edge turns indigo and the focus ring appears around the box, from the keyboard or a click. With an error the edge stays red.
+border-primary
+edge
+border-error
+edge
+border-focus
+focus ring
+Error
+Contribution amount in RWF
+RWF
+Error:
+Enter the contribution amount
+A red edge at rest, on hover and on focus, and the message with the error icon in place of the hint. The amount is kept, and the message clears as soon as it is right.
+border-error
+edge
+text-error
+message and its icon
+border-focus
+focus ring
+Disabled
+Contribution amount in RWF
+RWF
+Choose how you will pay first
+A light grey fill, a pale edge, no shadow, and the amount and currency faded. The label keeps its colour.
+bg-subtle
+fill
+border-soft-disabled
+edge
+text-neutral-disabled
+amount and currency
+Read-only
+Contribution amount in RWF
+RWF
+The amount on your payment slip
+No fill, a grey edge and the amount in the main text colour. No hover change; it still takes focus and is sent.
+border-default
+edge
+text-primary
+amount
+text-muted
+currency
+Other tokens
+Tokens Amount input uses that are not in the tables above.
+border-width
+1px
+focus-ring-width
+2px
+focus-ring-offset
+2px
+duration-fast
+150ms
+ease-standard
+cubic-bezier(0.4, 0, 0.2, 1)
+font-sans
+"DM Sans", system-ui, sans-serif
+
+===== FRAME 07-donts-dos =====
+07-donts-dos" id="frame-donts-dos" aria-label="Amount input / 07 Don'ts and do's" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Amount input
+07 / 09
+Guidelines
+Don'ts and do's
+The mistakes to avoid come first, each beside its fix. Then the patterns to copy.
+Don'ts
+4 mistakes, each with the fix on its right.
+[code] export function Amount() {
+return <input type="number" name="amount" />;
+}
+Don't
+A number input for money
+A plain number field for an amount: no label, no currency and no grouping.
+Amount paid in RWF (Optional)
+RWF
+Do
+The fix
+An amount input with the currency in the label. A number field drops the grouping, changes when people scroll and adds a spinner.
+[code] import { AmountInput } from "@/components/ui/amount-input";
+export function Restyled() {
+return <AmountInput label="Amount paid in RWF" className="bg-[#f4f3ff]" />;
+}
+Don't
+Restyled box
+A pale indigo fill typed onto the box as a colour code.
+Amount paid in RWF (Optional)
+RWF
+Do
+The fix
+Leave the colours to the component; class names are for layout only.
+[code] import { AmountInput } from "@/components/ui/amount-input";
+export function Prefixed() {
+return <AmountInput label="Amount paid in RWF" prefix="Frw" />;
+}
+Don't
+A prefix prop
+A prefix setting the amount input does not have, used to put Frw in the box.
+Amount paid in RWF (Optional)
+RWF
+Do
+The fix
+The currency setting, RWF unless another currency is set.
+Amount (Optional)
+RWF
+Don't
+The currency only in the box
+The label says Amount and nothing more: screen readers skip RWF in the box, so they hear no currency.
+Amount paid in RWF (Optional)
+RWF
+Do
+The fix
+Say the currency in the label: Amount paid in RWF.
+Do's
+5 patterns from RSSB screens.
+Contribution amount in RWF
+RWF
+The amount on your payment slip
+Do
+Contribution amount
+The currency in the label, and a hint that says where the amount comes from.
+Monthly saving in RWF
+RWF
+From RWF 1,000 to RWF 5,000,000
+Do
+Saving with limits
+The smallest and largest amount set on the field and said in the hint, so nobody has to guess.
+Gross salary in RWF
+RWF
+Pension, 6%: RWF 19,200
+Do
+Payroll with worked-out contributions
+The salary is typed; the pension worked out from it is text in the same format, never a disabled field.
+Amount in USD (Optional)
+USD
+As on your bank transfer
+Do
+A foreign currency
+USD in the box and in the label, with two decimal places. RWF stays whole.
+Montant de la cotisation mensuelle en RWF (Optional)
+RWF
+Le montant indiqué sur votre bulletin de paie
+Do
+French separators
+A narrow space between thousands; the label and hint in French.
+
+===== FRAME 08-rssb-screens =====
+08-rssb-screens" id="frame-rssb-screens" aria-label="Amount input / 08 In RSSB screens" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Amount input
+08 / 09
+Examples
+In RSSB screens
+Amount input inside the RSSB app shell at desktop width, as members and employers see it.
+Member: pay a contribution
+A medium amount input with the currency in its label and a hint that says where the amount comes from, above the button that pays it.
+Skip to main content
+Home
+Payments
+Claims
+Card
+Profile
+Language:
+English
+EN
+M
+Mukamana Claudine
+Member
+Pay a contribution
+Member ID 40021734
+Contribution amount in RWF
+RWF
+The amount on your payment slip
+Pay contribution
+Employer: monthly payroll
+The gross salary is typed; the contributions worked out from it are text in the same format, at the end of their lines so the figures line up with the box.
+Skip to main content
+Employer portal
+Inyange Industries Ltd
+Dashboard
+Declarations
+Contributions
+Employees
+Settings
+Language:
+English
+EN
+U
+Uwase Mutoni
+Employer administrator
+Inyange Industries Ltd
+Declare a salary
+Mukamana Claudine, member ID 40021734
+Gross salary in RWF
+RWF
+For November 2026
+Pension, 6%
+RWF 19,200
+Maternity leave, 0.3%
+RWF 960
+
+===== FRAME 09-footer =====
+09-footer" id="frame-footer" aria-label="Amount input / 09 Footer" class="figma-frame overflow-hidden rounded-xl bg-surface">RSSB Design System
+Rwanda Social Security Board
+Component
+Amount input
+Generated
+29 November 2026

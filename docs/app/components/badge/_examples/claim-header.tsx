@@ -9,7 +9,7 @@ export function ClaimHeader() {
           In review
         </Badge>
       </div>
-      <p className="text-caption-regular text-secondary">Claim CLM-2026-004812 · Submitted on 18 November 2026</p>
+      <p className="text-caption-regular text-secondary">Claim CLM-2026-0142 · Submitted on 12 November 2026</p>
     </header>
   );
 }

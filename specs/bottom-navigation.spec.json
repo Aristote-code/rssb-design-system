@@ -53,7 +53,7 @@
         "fixed",
         "static"
       ],
-      "default": null,
+      "default": "fixed",
       "required": false,
       "source": "own",
       "description": "fixed (default): fixed to the foot of the window, with the safe area under it. static: in the flow."
@@ -61,7 +61,7 @@
     {
       "name": "aria-label",
       "type": "string",
-      "default": null,
+      "default": "Main",
       "required": false,
       "source": "own",
       "description": "The landmark's name. Default \"Main\"; from the translation files."

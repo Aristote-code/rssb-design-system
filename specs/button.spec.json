@@ -744,7 +744,7 @@
       "default": false,
       "intent": "The quietest button: a grey label with no fill or edge until hovered, then a faint grey fill. For actions that repeat in tables, cards and toolbars.",
       "use": "Edit, View details in a table row.",
-      "avoid": "Standalone actions that must be found; anything destructive.",
+      "avoid": "Standalone actions that must be found. Destructive actions, except a table row's delete that only opens the confirmation (or put it in the row's actions menu).",
       "tokens": {
         "default": {
           "background": {
@@ -1028,7 +1028,7 @@
       "default": false,
       "intent": "The final step that confirms a destructive action: solid red fill, white label. Only inside a confirmation (an alertdialog, or a confirm page) that names what will be lost.",
       "use": "Delete claim in the Delete claim? dialog; Remove dependant in the Remove dependant? dialog. Beside an outline safe choice (Keep claim).",
-      "avoid": "Anywhere that is not the last step of a confirmation: page toolbars, table rows, cards, menus (use destructive). More than one per view. Non-destructive actions. Labels like OK, Yes or Confirm.",
+      "avoid": "Anywhere that is not the last step of a confirmation: page toolbars, cards and menus (use destructive), table rows (a ghost button or a row menu item that opens the confirmation). More than one per view. Non-destructive actions. Labels like OK, Yes or Confirm.",
       "tokens": {
         "default": {
           "background": {

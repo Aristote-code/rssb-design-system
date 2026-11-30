@@ -1,0 +1,1198 @@
+
+
+===== FRAME 01-overview =====
+01-overview" id="frame-overview" aria-label="Combobox / 01 Overview" class="figma-frame overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Components
+Forms
+Combobox
+Overview
+Description
+A labelled box that picks a value from a list too long to scan, by typing to narrow it: a sector in a district, a bank, an employer from a server search. Typing opens the list under the box and narrows it.
+The list is the select's own panel and rows, so the two read as one family. The multiple combobox picks several values, each a small removable tag in the box. Three sizes match the buttons beside it.
+Documentation
+/components/combobox
+Forms
+Combobox
+Approved
+Overview
+At a glance
+3 sizes
+Small 36px, Medium 40px, Large 48px: the button heights, at least
+9 states
+Default, Filled, Hover, Focus, Open, Loading, Empty, Error, Disabled
+2 kinds
+One value in the box, or several, each a removable tag
+3 languages
+Kinyarwanda, English and French. Labels, hints, placeholders, options and the words in the list are translated; options wrap in full.
+
+===== FRAME 02-anatomy =====
+02-anatomy" id="frame-anatomy" aria-label="Combobox / 02 Anatomy and rules" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Combobox
+02 / 09
+Anatomy
+Anatomy and rules
+The parts every Combobox is made of, and the rules for using one.
+1
+2
+4
+Sector
+The sector in Gasabo where you live
+3
+5
+Sector
+Remera
+Gasabo
+Remera
+Musanze
+Muko
+Gicumbi
+7
+6
+8
+Districts you cover
+Gasabo
+Kicukiro
+Parts
+1
+Label
+The thing chosen, a noun phrase in sentence case such as Sector, always visible. An optional field ends with (Optional); a required one has no mark.
+2
+Box
+White, a soft 1px grey edge, 8px corners and a light shadow; 36px, 40px or 48px tall at least. Until something is typed or chosen it shows the placeholder, Search and what, in muted grey.
+3
+Chevron
+16px at every size, at the end of the box; it turns over while the list is open. A press anywhere on the box opens the list.
+4
+Hint
+One short sentence under the box: what can be typed. The error takes its place while there is one.
+5
+Option
+A row at least 40px tall (48px on touch screens), its text wrapping in full; options can sit under group headings.
+6
+Second line
+Tells similar options apart, such as the district of a sector or an employer's TIN, in muted grey. It is searched too.
+7
+Chosen option
+Ends with a 16px tick. The highlighted row is light indigo with indigo text.
+8
+Tags
+With several values, each chosen option is a small tag in the box, before the text, removable on its own; the box grows a row at a time.
+The rules
+10 rules for using a Combobox. The Don'ts and do's frame shows common mistakes, each with its fix.
+01
+For a list too long to scan
+Hundreds of options, or a list that lives on a server. Two to seven options people compare are radios; a known list of about 8 to 30 that people scan is a select.
+02
+Options can say more
+Give an option a second line when two can look alike, such as the district of a sector, the TIN of an employer or the member ID of a person. It is searched too.
+03
+Label and placeholder
+The label is the thing chosen, such as Sector; the placeholder is Search and what, such as Search sectors.
+04
+Narrow with a first question
+For a hierarchy, such as district then sector, the second combobox stays disabled, with a hint that says why, until the first is chosen, and empties when the first changes.
+05
+Server search
+Show Searching while results come, and say in the list how many letters start a search. A chosen value keeps its label when the options change.
+06
+One value only takes an option
+Text that matches no option goes back to the chosen one when people leave the box; an emptied box clears the value. For free text use a text field or a tag input.
+07
+Several values
+Use the multiple combobox: each value is a small tag in the box, and the list stays open while people choose.
+08
+Check on submit
+The error says what to choose, such as Select the sector you live in, and clears once an option is chosen. Mark only optional fields: they end with (Optional).
+09
+Size by context
+Medium for forms, large for forms on a phone, small only in desktop toolbars and filters used with a pointer.
+10
+Never restyle
+Only the width and placement may change; the panel, rows, colours and type come from the component.
+
+===== FRAME 03-matrix =====
+03-matrix" id="frame-matrix" aria-label="Combobox / 03 Sizes and states" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Combobox
+03 / 09
+States
+Sizes and states
+Every size, with one value and with several, in every state of the box; then the list open, loading and empty at each size. Hover and focus are drawn as they look; the box keeps its focus look while the list is open.
+Small, 36px
+For dense desktop toolbars and filters used with a pointer, beside small buttons. Never on touch screens: its 14px text makes iPhones zoom in.
+State
+Default
+Filled
+Hover
+Focus
+Error
+Disabled
+One value
+Sector
+The sector in Gasabo where you live
+Sector
+The sector in Gasabo where you live
+Sector
+The sector in Gasabo where you live
+Sector
+The sector in Gasabo where you live
+Sector
+Error:
+Select the sector you live in
+Sector
+Choose your district first
+Several values
+Sectors served
+The sectors whose members this health facility treats
+Sectors served
+Ngoma
+Tumba
+The sectors whose members this health facility treats
+Sectors served
+Ngoma
+Tumba
+The sectors whose members this health facility treats
+Sectors served
+Ngoma
+Tumba
+The sectors whose members this health facility treats
+Sectors served
+Error:
+Select the sectors you serve
+Sectors served
+Ngoma
+Tumba
+Choose your district first
+Medium, 40px
+The default: forms, pages and dialogs, beside medium buttons.
+State
+Default
+Filled
+Hover
+Focus
+Error
+Disabled
+One value
+Sector
+The sector in Gasabo where you live
+Sector
+The sector in Gasabo where you live
+Sector
+The sector in Gasabo where you live
+Sector
+The sector in Gasabo where you live
+Sector
+Error:
+Select the sector you live in
+Sector
+Choose your district first
+Several values
+Sectors served
+The sectors whose members this health facility treats
+Sectors served
+Ngoma
+Tumba
+The sectors whose members this health facility treats
+Sectors served
+Ngoma
+Tumba
+The sectors whose members this health facility treats
+Sectors served
+Ngoma
+Tumba
+The sectors whose members this health facility treats
+Sectors served
+Error:
+Select the sectors you serve
+Sectors served
+Ngoma
+Tumba
+Choose your district first
+Large, 48px
+Forms on a phone, beside large buttons.
+State
+Default
+Filled
+Hover
+Focus
+Error
+Disabled
+One value
+Sector
+The sector in Gasabo where you live
+Sector
+The sector in Gasabo where you live
+Sector
+The sector in Gasabo where you live
+Sector
+The sector in Gasabo where you live
+Sector
+Error:
+Select the sector you live in
+Sector
+Choose your district first
+Several values
+Sectors served
+The sectors whose members this health facility treats
+Sectors served
+Ngoma
+Tumba
+The sectors whose members this health facility treats
+Sectors served
+Ngoma
+Tumba
+The sectors whose members this health facility treats
+Sectors served
+Ngoma
+Tumba
+The sectors whose members this health facility treats
+Sectors served
+Error:
+Select the sectors you serve
+Sectors served
+Ngoma
+Tumba
+Choose your district first
+The list
+The list opens 4px under the box, as wide as the box and at least 192px; the chosen option is highlighted and ticked. While a server search runs it says Searching; with no options it says what to type, or No results for the text typed.
+State
+Open
+Loading
+Empty
+Small36px
+Sector
+Kacyiru
+Kimihurura
+Kimironko
+Kinyinya
+Ndera
+Employer
+Searching
+Employer
+Type at least 2 letters or 3 digits
+Medium40px
+Sector
+Kacyiru
+Kimihurura
+Kimironko
+Kinyinya
+Ndera
+Employer
+Searching
+Employer
+Type at least 2 letters or 3 digits
+Large48px
+Sector
+Kacyiru
+Kimihurura
+Kimironko
+Kinyinya
+Ndera
+Employer
+Searching
+Employer
+Type at least 2 letters or 3 digits
+
+===== FRAME 04-matrix-dark =====
+04-matrix-dark" data-theme="dark" id="frame-matrix-dark" aria-label="Combobox / 04 Sizes and states on the dark theme" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Combobox
+04 / 09
+States
+Sizes and states on the dark theme
+The same grid on the dark theme.
+Small, 36px
+For dense desktop toolbars and filters used with a pointer, beside small buttons. Never on touch screens: its 14px text makes iPhones zoom in.
+State
+Default
+Filled
+Hover
+Focus
+Error
+Disabled
+One value
+Sector
+The sector in Gasabo where you live
+Sector
+The sector in Gasabo where you live
+Sector
+The sector in Gasabo where you live
+Sector
+The sector in Gasabo where you live
+Sector
+Error:
+Select the sector you live in
+Sector
+Choose your district first
+Several values
+Sectors served
+The sectors whose members this health facility treats
+Sectors served
+Ngoma
+Tumba
+The sectors whose members this health facility treats
+Sectors served
+Ngoma
+Tumba
+The sectors whose members this health facility treats
+Sectors served
+Ngoma
+Tumba
+The sectors whose members this health facility treats
+Sectors served
+Error:
+Select the sectors you serve
+Sectors served
+Ngoma
+Tumba
+Choose your district first
+Medium, 40px
+The default: forms, pages and dialogs, beside medium buttons.
+State
+Default
+Filled
+Hover
+Focus
+Error
+Disabled
+One value
+Sector
+The sector in Gasabo where you live
+Sector
+The sector in Gasabo where you live
+Sector
+The sector in Gasabo where you live
+Sector
+The sector in Gasabo where you live
+Sector
+Error:
+Select the sector you live in
+Sector
+Choose your district first
+Several values
+Sectors served
+The sectors whose members this health facility treats
+Sectors served
+Ngoma
+Tumba
+The sectors whose members this health facility treats
+Sectors served
+Ngoma
+Tumba
+The sectors whose members this health facility treats
+Sectors served
+Ngoma
+Tumba
+The sectors whose members this health facility treats
+Sectors served
+Error:
+Select the sectors you serve
+Sectors served
+Ngoma
+Tumba
+Choose your district first
+Large, 48px
+Forms on a phone, beside large buttons.
+State
+Default
+Filled
+Hover
+Focus
+Error
+Disabled
+One value
+Sector
+The sector in Gasabo where you live
+Sector
+The sector in Gasabo where you live
+Sector
+The sector in Gasabo where you live
+Sector
+The sector in Gasabo where you live
+Sector
+Error:
+Select the sector you live in
+Sector
+Choose your district first
+Several values
+Sectors served
+The sectors whose members this health facility treats
+Sectors served
+Ngoma
+Tumba
+The sectors whose members this health facility treats
+Sectors served
+Ngoma
+Tumba
+The sectors whose members this health facility treats
+Sectors served
+Ngoma
+Tumba
+The sectors whose members this health facility treats
+Sectors served
+Error:
+Select the sectors you serve
+Sectors served
+Ngoma
+Tumba
+Choose your district first
+The list
+The list opens 4px under the box, as wide as the box and at least 192px; the chosen option is highlighted and ticked. While a server search runs it says Searching; with no options it says what to type, or No results for the text typed.
+State
+Open
+Loading
+Empty
+Small36px
+Sector
+Kacyiru
+Kimihurura
+Kimironko
+Kinyinya
+Ndera
+Employer
+Searching
+Employer
+Type at least 2 letters or 3 digits
+Medium40px
+Sector
+Kacyiru
+Kimihurura
+Kimironko
+Kinyinya
+Ndera
+Employer
+Searching
+Employer
+Type at least 2 letters or 3 digits
+Large48px
+Sector
+Kacyiru
+Kimihurura
+Kimironko
+Kinyinya
+Ndera
+Employer
+Searching
+Employer
+Type at least 2 letters or 3 digits
+
+===== FRAME 05-properties =====
+05-properties" id="frame-properties" aria-label="Combobox / 05 Properties" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Combobox
+05 / 09
+Properties
+Properties
+Each property of Combobox, then of ComboboxMultiple, the combobox that takes several values: the values it takes, its default and what it changes, with live examples.
+label
+The thing chosen, a noun phrase in sentence case above the box. Always visible.
+Values
+ReactNode
+Default
+required
+Sector
+"Sector"
+hint
+One short sentence under the box: what can be typed.
+Values
+ReactNode
+Default
+not set
+Sector
+not set
+Sector
+The sector in Gasabo where you live
+what can be typed
+error
+What to choose, in place of the hint. The box turns red.
+Values
+ReactNode
+Default
+not set
+Sector
+The sector in Gasabo where you live
+not set
+Sector
+Error:
+Select the sector you live in
+what to choose
+placeholder
+Search and what, such as Search sectors, in muted grey while the box is empty.
+Values
+string
+Default
+not set
+Sector
+"Search sectors"
+size
+Small, medium or large, the heights of the buttons beside it, at least.
+Values
+sm
+md
+lg
+Default
+"md"
+Sector
+"sm"
+Sector
+"md"
+Sector
+"lg"
+required
+No mark on the label when required; without it the label ends with (Optional).
+Values
+boolean
+Default
+false
+Second bank (Optional)
+Only if part of your pension goes to another bank
+false: (Optional)
+Sector
+true: no mark
+hideNecessity
+Hides (Optional) on a filter in a toolbar.
+Values
+boolean
+Default
+false
+Sector (Optional)
+false
+Sector
+true: a filter
+invalid
+The red error look without a message of its own, for a combobox in a group whose error names it.
+Values
+boolean
+Default
+the group's error state
+Sector
+false
+Sector
+true: no message of its own
+disabled
+Greyed out, cannot be focused and is not sent. Say why in the hint.
+Values
+boolean
+Default
+false
+Sector
+Choose your district first
+true, with the reason
+leadingIcon
+A decorative RSSB icon at the start of the box, such as a bank or a building. Most comboboxes need none.
+Values
+an RSSB icon name
+Default
+not set
+Bank
+not set
+Bank
+"bank"
+options
+The options, each with a value, a label and, where two can look alike, a second line; options may sit under group headings or be disabled.
+Values
+ComboboxOption[]
+Default
+required
+District
+Gicumbi
+Northern Province
+Huye
+Southern Province
+Karongi
+Western Province
+with a second line, open
+filter
+On: the list narrows to what is typed. Off: a server search sends back only the matches.
+Values
+boolean
+Default
+true
+onQueryChange
+What happens as people type: a server search fetches the matches.
+Values
+(query: string) => void
+Default
+not set
+loading
+Shows Searching and a spinner in the list while the options come.
+Values
+boolean
+Default
+false
+Employer
+Searching
+true: a server search, open
+emptyMessage
+What the list says while there are no options and nothing is typed, such as how many letters start a search.
+Values
+string
+Default
+not set
+Employer
+Type at least 2 letters or 3 digits
+"Type at least 2 letters or 3 digits", open
+value
+The chosen option's value, set by the screen.
+Values
+string
+Default
+not set
+defaultValue
+The option chosen at first. Its option must be in the list.
+Values
+string
+Default
+empty: nothing chosen
+Sector
+empty: nothing chosen
+Sector
+"Gasabo/Kimironko"
+onValueChange
+What happens each time an option is chosen, or the box is emptied.
+Values
+(value: string, option: ComboboxOption | undefined) => void
+Default
+not set
+name
+The form field name the chosen value is sent under. Nothing is sent while the box is empty or disabled.
+Values
+string
+Default
+not set
+form
+The form the value belongs to, when the combobox sits outside it.
+Values
+string
+Default
+not set
+open
+Whether the list is open, set by the screen. Usually left to the combobox itself.
+Values
+boolean
+Default
+not set: the combobox opens and closes itself
+defaultOpen
+Opens the list at first. For pictures in the documentation only, never in a product form.
+Values
+boolean
+Default
+false
+onOpenChange
+What happens each time the list opens or closes.
+Values
+(open: boolean) => void
+Default
+not set
+text
+The words in the list (Searching, No results, the number of results) and the tags' names in another language.
+Values
+Partial<ComboboxText>
+Default
+not set: English
+Banque où votre pension est versée
+Tapez le nom de la banque ou de l'institution de microfinance
+Districts couverts par vos succursales (Facultatif)
+Nyarugenge
+Musanze
+French
+Other attributes
+Standard attributes of the element, such as an id or a click handler. Class and style are for layout only, such as margin and width.
+id
+string
+A name for the box the screen can point to. Made up when left out.
+aria-describedby
+string
+More text that describes the box, read after its error and hint.
+className
+string
+Layout only, on the whole field: margin, placement and width. Never colour, height, padding, corners or font.
+style
+Layout only. Never colours or sizes: the size and the state set them.
+ComboboxMultiple
+The combobox for several values: each chosen option is a small removable tag in the box, before the text, and the list stays open while people choose. Its value is a list; every other property is the same as Combobox's, with the same default.
+value
+The chosen options' values, in the order chosen, set by the screen.
+Values
+string[]
+Default
+not set
+defaultValue
+The options chosen at first, as tags. Their options must be in the list.
+Values
+string[]
+Default
+not set
+Districts you cover
+not set
+Districts you cover
+Gasabo
+Kicukiro
+["Gasabo", "Kicukiro"]: two tags
+onValueChange
+What happens after each option is added or removed.
+Values
+(value: string[]) => void
+Default
+not set
+disabled
+Greyed out, the tags faded with their remove buttons off; cannot be focused and is not sent. Say why in the hint.
+Values
+boolean
+Default
+false
+Sectors served
+Ngoma
+Tumba
+Choose your district first
+true, with the reason
+
+===== FRAME 06-spacing-tokens =====
+06-spacing-tokens" id="frame-spacing-tokens" aria-label="Combobox / 06 Spacing and tokens" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Combobox
+06 / 09
+Specification
+Spacing and tokens
+The measurements of each size, of the box with several values and of the list, and the token behind every part and state. Change a token, never a single combobox.
+Sizes
+Height, padding, icons and text per size. Padding is measured from the outer edge, border included; the label and the hint are the same at every size.
+36px
+Bank
+12px
+16px
+8px
+14px/20px
+8px
+16px
+12px
+Small
+For dense desktop toolbars and filters used with a pointer, beside small buttons. Never on touch screens: its 14px text makes iPhones zoom in.
+Height
+36px
+control-sm-height
+Padding x
+12px
+space-12
+Leading icon
+16px
+icon-16
+Gap
+8px
+space-8
+Text and options
+14px/20px regular
+caption-regular
+Chevron
+16px
+icon-16
+Radius
+8px
+radius-md
+Label to box
+4px
+space-4
+Box to hint
+4px
+space-4
+40px
+Bank
+12px
+20px
+8px
+16px/24px
+8px
+16px
+12px
+Medium
+Default
+The default: forms, pages and dialogs, beside medium buttons.
+Height
+40px
+control-md-height
+Padding x
+12px
+space-12
+Leading icon
+20px
+icon-20
+Gap
+8px
+space-8
+Text and options
+16px/24px regular
+content-regular
+Chevron
+16px
+icon-16
+Radius
+8px
+radius-md
+Label to box
+4px
+space-4
+Box to hint
+4px
+space-4
+48px
+Bank
+12px
+20px
+8px
+16px/24px
+8px
+16px
+12px
+Large
+Forms on a phone, beside large buttons.
+Height
+48px
+control-lg-height
+Padding x
+12px
+space-12
+Leading icon
+20px
+icon-20
+Gap
+8px
+space-8
+Text and options
+16px/24px regular
+content-regular
+Chevron
+16px
+icon-16
+Radius
+8px
+radius-md
+Label to box
+4px
+space-4
+Box to hint
+4px
+space-4
+Several values
+The box grows a row at a time; the chevron stays on the first row. The same at every size.
+Districts you cover
+Gasabo
+Kicukiro
+Nyarugenge
+Bugesera
+Rwamagana
+Padding above and below
+4px
+space-4
+Between tags and rows
+4px
+space-4
+Tags
+Small, 28px tall: a 20px line, 4px above and below
+space-4
+Room kept for the chevron
+36px
+space-12 + icon-16 + space-8
+Height at least, at medium
+40px
+control-md-height
+The list
+The same at every size; only the option text follows the size of the box.
+Commercial banks
+Bank of Kigali
+Equity Bank Rwanda
+Microfinance banks
+Urwego Bank
+Below the box
+4px
+space-4
+Padding inside
+4px
+space-4
+Width
+As wide as the box, at least 192px
+menu-min-width
+Height at most
+352px, then it scrolls
+menu-max-height
+Radius
+8px
+radius-md
+Option row
+40px tall at least
+control-md-height
+Option row on touch screens
+48px tall at least
+control-lg-height
+Option padding
+8px across, 8px above and below (12px above and below on touch screens)
+space-8
+Second line
+14px/20px regular
+caption-regular
+Group heading
+14px/20px bold
+caption-bold
+Colour tokens
+What changes in each state, and the colour tokens it uses. The focus ring is 2px wide and 2px away.
+Default
+Sector
+The sector in Gasabo where you live
+Empty: white fill, a soft grey edge with a light shadow, the placeholder in muted grey and a grey chevron.
+bg-surface
+fill
+border-soft
+edge
+shadow-control
+shadow
+text-muted
+placeholder and hint
+icon-default
+chevron and leading icon
+text-secondary
+label
+Filled
+Sectors served
+Ngoma
+Tumba
+The sectors whose members this health facility treats
+One value: its label in the main text colour. Several: a small tag per option before the text, white with a soft grey edge and its own remove button; the box grows a row at a time.
+text-primary
+value
+bg-surface
+tag fill
+border-soft
+tag edge
+Hover
+Sector
+The sector in Gasabo where you live
+The edge turns indigo; nothing else changes.
+border-primary
+edge
+Focus
+Sector
+The sector in Gasabo where you live
+The edge turns indigo and the focus ring appears around the box, from the keyboard or a click, and stays while the list is open. With an error the edge stays red.
+border-primary
+edge
+border-focus
+focus ring
+Open
+Sector
+Kacyiru
+Kimihurura
+Kimironko
+Kinyinya
+Ndera
+The list opens 4px under the box, as wide as it: a raised panel with a grey edge and a soft shadow. The highlighted row is light indigo with indigo text; second lines and group headings are muted grey; chosen rows end in a tick.
+bg-primary-subtle
+highlighted row
+text-link
+highlighted row text
+text-muted
+second lines and group headings
+bg-raised
+list fill
+border-default
+list edge
+shadow-float
+list shadow
+Loading
+Employer
+Searching
+One row with a 16px spinner and Searching while a server search runs.
+bg-raised
+list fill
+text-secondary
+Searching
+bg-progress
+spinner arc
+bg-muted
+spinner ring
+Empty
+Employer
+Type at least 2 letters or 3 digits
+One row in grey: No results for the text typed, or, before anything is typed, the empty message.
+text-secondary
+the message row
+bg-raised
+list fill
+Error
+Sector
+Error:
+Select the sector you live in
+A red edge at rest, on hover and on focus, and the message with the error icon in place of the hint.
+border-error
+edge
+text-error
+message and its icon
+border-focus
+focus ring
+Disabled
+Sector
+Choose your district first
+A light grey fill, a pale edge, no shadow, the text and chevron faded; tags fade with their remove buttons off. The label keeps its colour.
+bg-subtle
+fill
+border-soft-disabled
+edge
+text-neutral-disabled
+text, chevron and tags
+Other tokens
+Tokens Combobox uses that are not in the tables above.
+border-width
+1px
+focus-ring-width
+2px
+focus-ring-offset
+2px
+duration-fast
+150ms
+ease-standard
+cubic-bezier(0.4, 0, 0.2, 1)
+font-sans
+"DM Sans", system-ui, sans-serif
+
+===== FRAME 07-donts-dos =====
+07-donts-dos" id="frame-donts-dos" aria-label="Combobox / 07 Don'ts and do's" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Combobox
+07 / 09
+Guidelines
+Don'ts and do's
+The mistakes to avoid come first, each beside its fix. Then the patterns to copy.
+Don'ts
+3 mistakes, each with the fix on its right.
+[code] import { Combobox } from "@/components/ui/combobox";
+export function Sector() {
+return <Combobox label="Sector" options={[]} items={["Kacyiru", "Remera"]} multiple />;
+}
+Don't
+Options as children and a prop that does not exist
+The options passed as a list of words in a setting the combobox does not have, and a setting for several values that does not exist.
+Sector
+Do
+The fix
+The options go in the options setting, each with a value and a label; several values are the multiple combobox.
+[code] export function Sector() {
+return (
+<div>
+<input placeholder="Search sectors" />
+<ul className="max-h-[240px] overflow-auto">
+<li>Kacyiru</li>
+</ul>
+</div>
+);
+}
+Don't
+A hand-built searchable list
+A plain text box over a hand-made list with a typed height: no label, no list roles and no keyboard.
+Sector
+Do
+The fix
+A combobox already has the label, the list's roles, the keyboard, the panel and the form value.
+Relationship (Optional)
+Don't
+A combobox for a short known list
+Two relationships hidden behind a search: people have to type or open the list to see either.
+[code] import { Combobox } from "@/components/ui/combobox";
+export function Relationship() {
+return (
+<Combobox
+label="Relationship"
+placeholder="Search relationships"
+options={[
+{ value: "spouse", label: "Spouse" },
+{ value: "child", label: "Child" },
+]}
+/>
+);
+}
+Relationship
+Spouse
+Child
+Do
+The fix
+Two to seven options are radios, so every choice shows at once; a known list people scan is a select. Search only helps a long list.
+Do's
+4 patterns from RSSB screens.
+Where do you live?
+Choose your district first, then your sector
+District
+Sector
+Do
+District, then sector
+One question in two comboboxes: the sector stays disabled, with the group's hint saying why, until a district is chosen.
+Employer
+Type the employer's name, TIN or RSSB employer number
+Type at least 2 letters or 3 digits
+Do
+Employer from the server
+The matches come from a server search. Until enough is typed, the list says how many letters or digits start a search.
+Bank
+The bank your pension is paid into
+Commercial banks
+Bank of Kigali
+Equity Bank Rwanda
+Microfinance banks
+Urwego Bank
+Do
+Bank, in groups
+The banks under group headings, with a decorative bank icon in the box.
+Districts you cover
+Gasabo
+Kicukiro
+Claims from these districts come to your queue
+Do
+Several districts
+Each chosen district is a small tag in the box, removable on its own; the list stays open while people choose.
+
+===== FRAME 08-rssb-screens =====
+08-rssb-screens" id="frame-rssb-screens" aria-label="Combobox / 08 In RSSB screens" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Combobox
+08 / 09
+Examples
+In RSSB screens
+Combobox inside the RSSB app shell at desktop width, as members see it.
+Member: where you live
+Two comboboxes in one group: the sector stays disabled, with the group's hint saying why, until a district is chosen.
+Skip to main content
+Home
+Payments
+Claims
+Card
+Profile
+Language:
+English
+EN
+M
+Mukamana Claudine
+Member
+Contact details
+Where do you live?
+Choose your district first, then your sector
+District
+Sector
+Save details
+Member: payment details
+After Save payment details with no bank chosen: the district is filled, and the bank's error says what to choose, in place of the hint.
+Skip to main content
+Home
+Payments
+Claims
+Card
+Profile
+Language:
+English
+EN
+M
+Mukamana Claudine
+Member
+Payment details
+District of your nearest branch
+Bank
+Error:
+Select the bank your pension is paid into
+Save payment details
+
+===== FRAME 09-footer =====
+09-footer" id="frame-footer" aria-label="Combobox / 09 Footer" class="figma-frame overflow-hidden rounded-xl bg-surface">RSSB Design System
+Rwanda Social Security Board
+Component
+Combobox
+Generated
+29 November 2026

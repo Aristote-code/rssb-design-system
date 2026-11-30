@@ -7,8 +7,8 @@ import { Textarea } from "@/registry/ui/textarea";
 const fr: Partial<FieldText> = {
   optional: "(Facultatif)",
   errorPrefix: "Erreur :",
-  charactersRemaining: (n) => `Il vous reste ${n} ${n <= 1 ? "caractère" : "caractères"}`,
-  charactersTooMany: (n) => `Vous avez ${n} ${n <= 1 ? "caractère" : "caractères"} en trop`,
+  charactersRemaining: (n) => `Il vous reste ${n.toLocaleString("fr")} ${n <= 1 ? "caractère" : "caractères"}`,
+  charactersTooMany: (n) => `Vous avez ${n.toLocaleString("fr")} ${n <= 1 ? "caractère" : "caractères"} en trop`,
 };
 
 export function AccidentDescriptionInFrench() {

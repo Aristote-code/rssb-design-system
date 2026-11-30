@@ -44,7 +44,7 @@
     "ghost": {
       "intent": "The quietest button: a grey label with no fill or edge until hovered, then a faint grey fill. For actions that repeat in tables, cards and toolbars.",
       "use": "Edit, View details in a table row.",
-      "avoid": "Standalone actions that must be found; anything destructive."
+      "avoid": "Standalone actions that must be found. Destructive actions, except a table row's delete that only opens the confirmation (or put it in the row's actions menu)."
     },
     "destructive": {
       "intent": "Deletes data or cannot easily be undone. Outlined red: the ordinary destructive action on a page, a card or a menu, which opens a confirmation.",
@@ -54,7 +54,7 @@
     "destructive-confirm": {
       "intent": "The final step that confirms a destructive action: solid red fill, white label. Only inside a confirmation (an alertdialog, or a confirm page) that names what will be lost.",
       "use": "Delete claim in the Delete claim? dialog; Remove dependant in the Remove dependant? dialog. Beside an outline safe choice (Keep claim).",
-      "avoid": "Anywhere that is not the last step of a confirmation: page toolbars, table rows, cards, menus (use destructive). More than one per view. Non-destructive actions. Labels like OK, Yes or Confirm."
+      "avoid": "Anywhere that is not the last step of a confirmation: page toolbars, cards and menus (use destructive), table rows (a ghost button or a row menu item that opens the confirmation). More than one per view. Non-destructive actions. Labels like OK, Yes or Confirm."
     },
     "link": {
       "intent": "An inline or footer action that must line up with text; navigation uses asChild with an <a>. An underlined label in the link colour (text-link) with no padding, fill or edge: its first letter (or leading icon) is its left edge. sm sets caption-bold with 16 icons, md and lg content-bold with 20 icons; the height is the line height (20 or 24), with a 24 target.",

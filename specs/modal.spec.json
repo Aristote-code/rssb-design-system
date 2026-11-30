@@ -63,7 +63,7 @@
         "start",
         "center"
       ],
-      "default": null,
+      "default": "center",
       "required": false,
       "source": "own",
       "description": "\"center\" (the default): icon, title and description centred; at sm the buttons stack full width, at md and lg they share the width. \"start\": the header lines up on the left."

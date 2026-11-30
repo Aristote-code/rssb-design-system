@@ -1,0 +1,1075 @@
+
+
+===== FRAME 01-overview =====
+01-overview" id="frame-overview" aria-label="Radio / 01 Overview" class="figma-frame overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Components
+Forms
+Radio
+Overview
+Description
+One question whose answers exclude each other, all visible at once, such as how to receive a pension. The group asks the question; each radio is one answer, and people choose exactly one.
+Two sizes; every row is at least 40px tall and the whole row is the target. A chosen circle is solid indigo with a white dot, the same filled look as a ticked checkbox and an on switch. Hover, focus, error and disabled come from tokens.
+Documentation
+/components/radio
+Forms
+Radio
+Approved
+Overview
+At a glance
+2 sizes
+Small 16px and Medium 20px circles, both in a row at least 40px tall
+2 values
+Empty and Chosen: a question starts with every circle empty
+5 states
+Default, Hover, Focus (keyboard), Error, Disabled
+3 languages
+Kinyarwanda, English and French. Labels and descriptions wrap under themselves and the circle stays on the first line.
+
+===== FRAME 02-anatomy =====
+02-anatomy" id="frame-anatomy" aria-label="Radio / 02 Anatomy and rules" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Radio
+02 / 09
+Anatomy
+Anatomy and rules
+The parts every Radio is made of, and the rules for using one.
+4
+1
+2
+Payment method
+Bank account
+Paid on the 25th to an account in your name
+3
+5
+6
+7
+How do you want to receive your pension?
+You can change this later in your profile
+Bank account
+MTN Mobile Money
+Airtel Money
+Error:
+Select how you want to receive your pension
+Parts
+1
+Circle
+16px at small, 20px at medium. Empty: white with a soft grey edge. Chosen: solid indigo with a white dot, 6px or 10px across.
+2
+Label
+The answer, short and in sentence case, with no full stop: 14px medium text at small, 16px at medium, 8px or 12px from the circle.
+3
+Description
+Optional: one line under the label that tells the options apart, in 14px muted grey. It keeps its colour when the option is disabled, because it says why.
+4
+Focus ring
+On keyboard focus only: 2px wide and 2px away, in indigo, around the circle and not the label. Never removed.
+5
+Legend
+The question, drawn as a field label, ending with a question mark when it is one. It ends with (Optional) when an answer is not required; the options never do.
+6
+Hint
+Optional: one short sentence under the legend that helps answer. It stays while the group shows an error.
+7
+Group error
+One message under the options, in the words of the question. Every empty circle turns red; a chosen one keeps its look.
+The rules
+11 rules for using a Radio. The Don'ts and do's frame shows common mistakes, each with its fix.
+01
+Radios for one answer
+One answer from two options, or from three to seven that people compare. Eight or more scannable options are a select; several answers, or one consent box, are checkboxes; a setting that applies at once, with no Save, is a switch. Yes and No that answer a question are radios, never two buttons.
+02
+Choose nothing for them
+A question starts with nothing chosen. Only a setting with a safe, likely default may start chosen, such as the language of letters, never a question with legal weight. Offer I do not know as the last option when it is a valid answer.
+03
+The legend is the question
+Drawn as a field label, in sentence case, with a question mark when it is one. An optional group's legend ends with (Optional); a required group shows no mark, and the options never show it.
+04
+Labels are answers
+Short, sentence case, no full stop and parallel in form, such as Every month, Every 3 months, Once a year. What tells options apart goes in the description. Order them as people expect, by size or time, otherwise alphabetically; I do not know and Another way go last.
+05
+Stacked by default
+Side by side only for exactly two short options such as Yes and No. Any other group stays stacked, and so does any group with a follow-up field; a pair stacks on narrow screens.
+06
+Errors on the group
+One message under the options, in the words of the question: Select how you want to receive your pension. Never Invalid, Please select or This field is required. Check on submit and move focus to the first option, or to the error summary on a form of more than three fields; clear the error once an option is chosen. Never disable the submit button instead.
+07
+Size by context
+Medium in every form and on every touch screen; small only in dense desktop tools used with a pointer, beside small controls. Set the size on the group. Both rows are at least 40px tall and the whole row is the target.
+08
+One follow-up field
+A chosen option may show one simple field under it, such as a phone number. It is its own question, with its own (Optional) and its own error; anything longer is the next page. A radio never submits, navigates or opens a dialog.
+09
+Disable only with a reason
+Disable an option only when it cannot be chosen now, with the reason in its description. Disable a whole group only to show an answer someone else sets, saying who can change it in the hint. Often it is clearer to leave the option out.
+10
+Never restyle or rebuild
+No other colours, sizes or corners, and never radios drawn from shapes or buttons: the real one has the keyboard, the 40px row, the focus ring, the error and disabled looks and both themes.
+11
+Translated words
+Labels, descriptions, the legend, the hint and the error come from the translation files and wrap, and so do (Optional) and the hidden Error word. Text in another language is marked with its language.
+
+===== FRAME 03-matrix =====
+03-matrix" id="frame-matrix" aria-label="Radio / 03 Sizes and states" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Radio
+03 / 09
+States
+Sizes and states
+Both sizes, empty and chosen, in every state. Hover and keyboard focus are drawn as they look; a disabled option has no hover.
+With a label
+The default: the answer is visible text and the whole row is the target. In error, the group's message sits under the options.
+State
+Default
+Hover
+Focus (keyboard)
+Error
+Disabled
+Small16px circle
+Empty
+Payment method
+Bank account
+Payment method
+Bank account
+Payment method
+Bank account
+Payment method
+Bank account
+Error:
+Select how you want to receive your pension
+Payment method
+Bank account
+Chosen
+Payment method
+Bank account
+Payment method
+Bank account
+Payment method
+Bank account
+Payment method
+Bank account
+Error:
+Select how you want to receive your pension
+Payment method
+Bank account
+Medium20px circle
+Empty
+Payment method
+Bank account
+Payment method
+Bank account
+Payment method
+Bank account
+Payment method
+Bank account
+Error:
+Select how you want to receive your pension
+Payment method
+Bank account
+Chosen
+Payment method
+Bank account
+Payment method
+Bank account
+Payment method
+Bank account
+Payment method
+Bank account
+Error:
+Select how you want to receive your pension
+Payment method
+Bank account
+With a description
+One line under the label that tells the options apart. A disabled option says why in it, so it keeps its colour.
+State
+Default
+Hover
+Focus (keyboard)
+Error
+Disabled
+Small16px circle
+Empty
+Payment method
+Bank account
+Paid on the 25th to an account in your name
+Payment method
+Bank account
+Paid on the 25th to an account in your name
+Payment method
+Bank account
+Paid on the 25th to an account in your name
+Payment method
+Bank account
+Paid on the 25th to an account in your name
+Error:
+Select how you want to receive your pension
+Payment method
+Mobile money
+Add a phone number to your profile to use mobile money
+Chosen
+Payment method
+Bank account
+Paid on the 25th to an account in your name
+Payment method
+Bank account
+Paid on the 25th to an account in your name
+Payment method
+Bank account
+Paid on the 25th to an account in your name
+Payment method
+Bank account
+Paid on the 25th to an account in your name
+Error:
+Select how you want to receive your pension
+Payment method
+Mobile money
+Add a phone number to your profile to use mobile money
+Medium20px circle
+Empty
+Payment method
+Bank account
+Paid on the 25th to an account in your name
+Payment method
+Bank account
+Paid on the 25th to an account in your name
+Payment method
+Bank account
+Paid on the 25th to an account in your name
+Payment method
+Bank account
+Paid on the 25th to an account in your name
+Error:
+Select how you want to receive your pension
+Payment method
+Mobile money
+Add a phone number to your profile to use mobile money
+Chosen
+Payment method
+Bank account
+Paid on the 25th to an account in your name
+Payment method
+Bank account
+Paid on the 25th to an account in your name
+Payment method
+Bank account
+Paid on the 25th to an account in your name
+Payment method
+Bank account
+Paid on the 25th to an account in your name
+Error:
+Select how you want to receive your pension
+Payment method
+Mobile money
+Add a phone number to your profile to use mobile money
+
+===== FRAME 04-matrix-dark =====
+04-matrix-dark" data-theme="dark" id="frame-matrix-dark" aria-label="Radio / 04 Sizes and states on the dark theme" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Radio
+04 / 09
+States
+Sizes and states on the dark theme
+The same grid on the dark theme.
+With a label
+The default: the answer is visible text and the whole row is the target. In error, the group's message sits under the options.
+State
+Default
+Hover
+Focus (keyboard)
+Error
+Disabled
+Small16px circle
+Empty
+Payment method
+Bank account
+Payment method
+Bank account
+Payment method
+Bank account
+Payment method
+Bank account
+Error:
+Select how you want to receive your pension
+Payment method
+Bank account
+Chosen
+Payment method
+Bank account
+Payment method
+Bank account
+Payment method
+Bank account
+Payment method
+Bank account
+Error:
+Select how you want to receive your pension
+Payment method
+Bank account
+Medium20px circle
+Empty
+Payment method
+Bank account
+Payment method
+Bank account
+Payment method
+Bank account
+Payment method
+Bank account
+Error:
+Select how you want to receive your pension
+Payment method
+Bank account
+Chosen
+Payment method
+Bank account
+Payment method
+Bank account
+Payment method
+Bank account
+Payment method
+Bank account
+Error:
+Select how you want to receive your pension
+Payment method
+Bank account
+With a description
+One line under the label that tells the options apart. A disabled option says why in it, so it keeps its colour.
+State
+Default
+Hover
+Focus (keyboard)
+Error
+Disabled
+Small16px circle
+Empty
+Payment method
+Bank account
+Paid on the 25th to an account in your name
+Payment method
+Bank account
+Paid on the 25th to an account in your name
+Payment method
+Bank account
+Paid on the 25th to an account in your name
+Payment method
+Bank account
+Paid on the 25th to an account in your name
+Error:
+Select how you want to receive your pension
+Payment method
+Mobile money
+Add a phone number to your profile to use mobile money
+Chosen
+Payment method
+Bank account
+Paid on the 25th to an account in your name
+Payment method
+Bank account
+Paid on the 25th to an account in your name
+Payment method
+Bank account
+Paid on the 25th to an account in your name
+Payment method
+Bank account
+Paid on the 25th to an account in your name
+Error:
+Select how you want to receive your pension
+Payment method
+Mobile money
+Add a phone number to your profile to use mobile money
+Medium20px circle
+Empty
+Payment method
+Bank account
+Paid on the 25th to an account in your name
+Payment method
+Bank account
+Paid on the 25th to an account in your name
+Payment method
+Bank account
+Paid on the 25th to an account in your name
+Payment method
+Bank account
+Paid on the 25th to an account in your name
+Error:
+Select how you want to receive your pension
+Payment method
+Mobile money
+Add a phone number to your profile to use mobile money
+Chosen
+Payment method
+Bank account
+Paid on the 25th to an account in your name
+Payment method
+Bank account
+Paid on the 25th to an account in your name
+Payment method
+Bank account
+Paid on the 25th to an account in your name
+Payment method
+Bank account
+Paid on the 25th to an account in your name
+Error:
+Select how you want to receive your pension
+Payment method
+Mobile money
+Add a phone number to your profile to use mobile money
+
+===== FRAME 05-properties =====
+05-properties" id="frame-properties" aria-label="Radio / 05 Properties" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Radio
+05 / 09
+Properties
+Properties
+Each property of the group, RadioGroup, then of each option, Radio: the values it takes, its default and what it changes, with live examples.
+legend
+The question, drawn as a field label, in sentence case, ending with a question mark when it is one.
+Values
+ReactNode
+Default
+required
+How do you want to receive your pension?
+Bank account
+MTN Mobile Money
+Airtel Money
+a question
+hint
+One short sentence under the legend that helps answer. It stays while the group shows an error.
+Values
+ReactNode
+Default
+not set
+Do you have dependants?
+Yes
+No
+none
+Do you have dependants?
+Children under 21, or a spouse who depends on your income
+Yes
+No
+one sentence
+error
+The group's one message, under the options, in the words of the question. Every empty circle turns red.
+Values
+ReactNode
+Default
+not set
+Do you have dependants?
+Yes
+No
+none
+Do you have dependants?
+Yes
+No
+Error:
+Select yes if you have dependants
+a message
+required
+An answer is needed. No mark is shown; without it the legend ends with (Optional).
+Values
+boolean
+Default
+false
+Do you have dependants? (Optional)
+Yes
+No
+false: (Optional)
+Do you have dependants?
+Yes
+No
+true: no mark
+hideNecessity
+Hides (Optional) on the legend, for a filter in a toolbar.
+Values
+boolean
+Default
+false
+Claim status (Optional)
+Approved
+Rejected
+false
+Claim status
+Approved
+Rejected
+true: a filter
+disabled
+Disables every option, drawn faded. Only to show an answer someone else sets; say who in the hint.
+Values
+boolean
+Default
+false
+How often your contributions are paid
+Your employer sets this. Ask them to change it
+Every month
+Every 3 months
+true: set by someone else
+size
+Small (16px circle) or medium (20px circle, the default), set on the group. The row is at least 40px tall at both.
+Values
+sm
+md
+Default
+"md"
+Do you have dependants?
+Yes
+No
+"sm"
+Do you have dependants?
+Yes
+No
+"md"
+orientation
+Stacked, or side by side for exactly two short options such as Yes and No. Any other group stays stacked.
+Values
+vertical
+horizontal
+Default
+"vertical"
+Do you have dependants?
+Yes
+No
+"vertical"
+Do you have dependants?
+Yes
+No
+"horizontal": two short options
+name
+The form field name the chosen option is sent under.
+Values
+string
+Default
+not set
+form
+The form the answer is sent with, when the group sits outside it.
+Values
+string
+Default
+not set
+value
+The chosen option, set by the screen. Nothing chosen for a question.
+Values
+string
+Default
+not set
+defaultValue
+The option chosen at first. Only for a setting with a safe, likely default, never for a question.
+Values
+string
+Default
+not set
+How do you want to receive your pension?
+Bank account
+MTN Mobile Money
+Airtel Money
+not set: a question
+Which language should we write to you in?
+Kinyarwanda
+English
+French
+"rw": a safe default
+onValueChange
+What happens each time the person chooses an option.
+Values
+(value: string) => void
+Default
+not set
+children
+The options: one radio each, with its value.
+Values
+ReactNode
+Default
+required
+Other attributes
+Standard attributes of the element, such as an id or a click handler. Class and style are for layout only, such as margin and width.
+id
+string
+A name for the group the screen can point to. Made up when left out.
+aria-describedby
+string
+More text about the whole question, read after the hint and the error.
+className
+string
+Layout only: margin, width and placement. Never colour, size, padding or corners.
+Radio
+One answer of the group: the circle, the label and an optional description, all one target at least 40px tall. It also takes the standard attributes of an input, such as the language of its label; a class is for layout only.
+value
+What the form sends when this option is chosen. Each option has its own.
+Values
+string
+Default
+required
+label
+The answer, short, in sentence case, with no full stop. It wraps and is never cut short.
+Values
+ReactNode
+Default
+required
+How often do you want to pay into Ejo Heza?
+Every month
+Every 3 months
+Once a year
+an answer
+description
+One line under the label that tells the options apart, in muted grey.
+Values
+ReactNode
+Default
+not set
+What is your employment status?
+Employed
+An employer pays you a salary and declares your contributions
+Self-employed
+You run your own business and pay your own contributions
+one line
+disabled
+This option cannot be chosen now. Say why in its description.
+Values
+boolean
+Default
+false
+How do you want to receive your refund?
+Bank account
+Mobile money
+Add a phone number to your profile to use mobile money
+true, with the reason
+reveal
+One follow-up field shown under this option while it is chosen, such as a phone number. It is its own question.
+Values
+ReactNode
+Default
+not set
+Where should we send your refund?
+Mobile money
+Mobile money number
+For example, 0788 123 456
+Bank account
+Account number
+The account must be in your name
+shown once Mobile money is chosen
+
+===== FRAME 06-spacing-tokens =====
+06-spacing-tokens" id="frame-spacing-tokens" aria-label="Radio / 06 Spacing and tokens" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Radio
+06 / 09
+Specification
+Spacing and tokens
+The measurements of each size and the token behind every part and state. Change a token, never a single radio.
+Sizes
+Circle, gap, label and row per size. The row is at least 40px tall at both sizes, the height of a medium button; options in a group sit one row under another.
+40px
+16px
+8px
+14px/20px
+Payment method
+Bank account
+Small
+Dense desktop tools used with a pointer, such as filters: a 16px circle and a 14px label, 8px apart.
+Circle
+16px
+selection-sm-size
+Label
+14px/20px medium
+caption-medium
+Circle to label
+8px
+space-8
+Row
+40px tall at least
+control-md-height
+Label to description
+0px
+No token
+Description
+14px/20px regular
+caption-regular
+Dot
+6px, 5px in from the edge (1px edge and 4px)
+border-width + space-4
+Radius
+Fully round
+radius-full
+40px
+20px
+12px
+16px/24px
+Payment method
+Bank account
+Medium
+Default
+The default: every form, page and dialog, and every touch screen. A 20px circle and a 16px label, 12px apart.
+Circle
+20px
+selection-md-size
+Label
+16px/24px medium
+content-accent
+Circle to label
+12px
+space-12
+Row
+40px tall at least
+control-md-height
+Label to description
+2px
+space-2
+Description
+14px/20px regular
+caption-regular
+Dot
+10px, 5px in from the edge (1px edge and 4px)
+border-width + space-4
+Radius
+Fully round
+radius-full
+Colour tokens
+What changes in each state, and the colour tokens it uses. The focus ring is 2px wide and 2px away from the circle.
+States
+Default
+Payment method
+Bank account
+Paid on the 25th to an account in your name
+Empty: a white circle with a soft grey edge. The label in the main text colour, the description in muted grey.
+bg-surface
+fill
+border-soft
+edge
+text-primary
+label
+text-muted
+description
+Hover
+Payment method
+Empty
+Payment method
+Chosen
+Anywhere on the row. Empty: the edge turns indigo. Chosen: the fill turns a darker indigo. No hover while disabled, or on the empty circles of a group in error.
+border-primary
+edge
+bg-primary-hover
+fill
+Focus (keyboard)
+Payment method
+Bank account
+On keyboard focus the circle keeps its colours and the focus ring appears around the circle, not the label.
+border-focus
+focus ring
+Error
+Payment method
+Empty
+Error:
+Select how you want to receive your pension
+Payment method
+Chosen
+Error:
+Select how you want to receive your pension
+Every empty circle's edge turns red, also on hover; a chosen circle keeps its look. The message, with the error icon, sits under the options.
+border-error
+edge
+text-error
+message and its icon
+Disabled
+Payment method
+Empty
+Payment method
+Chosen
+Empty: a light grey circle with a pale edge. Chosen: a pale indigo circle with a white dot (grey in the dark theme). The label fades; the description keeps its colour.
+bg-subtle
+fill
+border-soft-disabled
+edge
+bg-primary-disabled
+fill
+border-selection-on-disabled
+edge: None (transparent) in the light theme
+text-on-primary-disabled
+dot
+text-neutral-disabled
+label
+text-muted
+description
+Values
+Chosen
+Payment method
+Bank account
+Chosen: a solid indigo circle with a white dot. Its edge is transparent in the light theme, so the fill runs to the border, also on hover.
+bg-primary
+fill
+text-on-primary
+dot
+border-selection-on
+edge: None (transparent) in the light theme
+Other tokens
+Tokens Radio uses that are not in the tables above.
+font-sans
+"DM Sans", system-ui, sans-serif
+border-width
+1px
+focus-ring-width
+2px
+focus-ring-offset
+2px
+duration-fast
+150ms
+ease-standard
+cubic-bezier(0.4, 0, 0.2, 1)
+
+===== FRAME 07-donts-dos =====
+07-donts-dos" id="frame-donts-dos" aria-label="Radio / 07 Don'ts and do's" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Radio
+07 / 09
+Guidelines
+Don'ts and do's
+The mistakes to avoid come first, each beside its fix. Then the patterns to copy.
+Don'ts
+4 mistakes, each with the fix on its right.
+What is your marital status?
+Single
+Married
+Widowed
+Divorced
+Don't
+A question answered for the person
+A question with legal weight starts with Single already chosen.
+[code] import { Radio, RadioGroup } from "@/components/ui/radio";
+export function MaritalStatus() {
+return (
+<RadioGroup legend="What is your marital status?" name="maritalStatus" defaultValue="single" required>
+<Radio value="single" label="Single" />
+<Radio value="married" label="Married" />
+<Radio value="widowed" label="Widowed" />
+<Radio value="divorced" label="Divorced" />
+</RadioGroup>
+);
+}
+What is your marital status?
+Single
+Married
+Widowed
+Divorced
+Do
+The fix
+Start with nothing chosen, so people answer the question rather than pass it by.
+[code] export function PaymentMethod() {
+return (
+<div className="flex gap-16">
+<label>
+<input type="radio" name="method" value="bank" className="accent-[#3725c7]" /> Bank account
+</label>
+<label>
+<input type="radio" name="method" value="momo" className="accent-[#3725c7]" /> Mobile money
+</label>
+</div>
+);
+}
+Don't
+Hand-built radios
+Plain browser radios side by side, with a colour typed in and no question above them.
+How do you want to receive your pension?
+Bank account
+Mobile money
+Do
+The fix
+A radio group with the question as its legend and one radio per option. The hand-built version has no question, no required state, no error, rows under 40px tall, sits side by side for no reason and uses its own colour.
+[code] import { Radio, RadioGroup } from "@/components/ui/radio";
+export function ClaimFor() {
+return (
+<RadioGroup label="Who is this claim for?" onChange={() => {}} size="lg" orientation="row" name="claimFor">
+<Radio value="me" label="Me" />
+<Radio value="dependant" label="One of my dependants" />
+</RadioGroup>
+);
+}
+Don't
+Props from another library
+Names from another library: a label in place of the legend, a change handler of another name, a large size radios do not have, and a row layout.
+Who is this claim for?
+Me
+One of my dependants
+Do
+The fix
+Use the RSSB names: a legend for the question, the RSSB change handler, which receives the chosen answer, the medium size (radios come in small and medium), and side by side only for two short options.
+Do you have dependants?
+Yes
+No
+Don't
+Yes and No as two buttons
+Two buttons that act at once: no chosen state, no required state, no error and no way to change the answer before moving on.
+[code] import { Button } from "@/components/ui/button";
+export function DependantsButtons({ answer }: { answer: (yes: boolean) => void }) {
+return (
+<div className="grid gap-8">
+<p className="text-caption-medium text-secondary">Do you have dependants?</p>
+<div className="flex gap-8">
+<Button variant="outline" onClick={() => answer(true)}>
+Yes
+</Button>
+<Button variant="outline" onClick={() => answer(false)}>
+No
+</Button>
+</div>
+</div>
+);
+}
+Do you have dependants?
+Children under 21, or a spouse who depends on your income
+Yes
+No
+Continue
+Do
+The fix
+A side by side radio group and one Continue button. Buttons act, radios answer.
+Do's
+8 patterns from RSSB screens.
+How often do you want to pay into Ejo Heza?
+Every month
+Every 3 months
+Once a year
+Do
+A required question, nothing chosen
+Every circle starts empty, so the question stays visibly unanswered until the person chooses.
+What is your employment status?
+Choose the one that describes most of your income
+Employed
+An employer pays you a salary and declares your contributions
+Self-employed
+You run your own business and pay your own contributions
+Retired
+You have stopped working and receive, or have applied for, a pension
+Do
+Options with descriptions
+What tells the options apart goes in the description, not in a longer label.
+How do you want to receive your pension?
+You can change this later in your profile
+Bank account
+MTN Mobile Money
+Airtel Money
+Error:
+Select how you want to receive your pension
+Save and continue
+Do
+Checked on submit, focus to the first option
+As it looks after Save and continue was pressed with nothing chosen: one message under the options, in the words of the question. Focus moves to the first option.
+Do you have dependants?
+Children under 21, or a spouse who depends on your income
+Yes
+No
+Do
+Yes or No side by side
+Exactly two short answers may sit side by side; on narrow screens they stack.
+Where should we send your refund?
+Mobile money
+Mobile money number
+For example, 0788 123 456
+Bank account
+Account number
+The account must be in your name
+Do
+A follow-up field under the chosen option
+Drawn once the person has chosen Mobile money: one field under the option, with its own hint. It is hidden and not sent while the other option is chosen.
+Which language should we write to you in?
+Kinyarwanda
+English
+French
+Do
+A setting with a safe default
+A setting, not a question, so it may start chosen: the language of letters.
+Has your employer registered you with RSSB?
+Your payslip shows an RSSB deduction if they have
+Yes
+No
+I do not know
+We will check with your employer
+Do
+"I do not know" as a valid answer
+I do not know is the last option, with a description that says what happens next.
+Claim status
+All claims
+Waiting for a decision
+Approved
+Rejected
+Apply filter
+Do
+A dense desktop filter
+The small size in a pointer-first desktop tool, beside a small button. A filter hides (Optional) and starts on All claims.
+
+===== FRAME 08-rssb-screens =====
+08-rssb-screens" id="frame-rssb-screens" aria-label="Radio / 08 In RSSB screens" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Radio
+08 / 09
+Examples
+In RSSB screens
+Radio inside the RSSB app shell at desktop width, as members see it.
+Member: how to receive a pension
+A required question with nothing chosen: the question as the legend, the hint under it, three stacked answers and one button.
+Skip to main content
+Home
+Payments
+Claims
+Card
+Profile
+Language:
+English
+EN
+M
+Mukamana Claudine
+Member
+Pension payment
+How do you want to receive your pension?
+You can change this later in your profile
+Bank account
+MTN Mobile Money
+Airtel Money
+Save and continue
+Member: start a claim
+Five answers that people compare, each told apart by its description, all visible at once.
+Skip to main content
+Home
+Payments
+Claims
+Card
+Profile
+Language:
+English
+EN
+M
+Mukamana Claudine
+Member
+Start a claim
+What do you want to claim?
+Maternity leave benefit
+Paid while you are on maternity leave from work
+Old-age pension
+From age 60, after at least 15 years of contributions
+Refund of contributions
+If you reach 60 with less than 15 years of contributions
+Survivor's benefit
+For the family of a member who has died
+Work injury or illness
+For an accident at work, on the way to work, or an illness caused by your job
+Continue
+Member: download a statement
+A setting with a safe, likely default, so the last 12 months start chosen; the line under the group says what the statement will cover.
+Skip to main content
+Home
+Payments
+Claims
+Card
+Profile
+Language:
+English
+EN
+M
+Mukamana Claudine
+Member
+Statements
+Which period should your statement cover?
+Last 3 months
+Last 6 months
+Last 12 months
+Since you joined RSSB
+From 1 November 2025 to 31 October 2026, all contributions and payments
+Download statement
+
+===== FRAME 09-footer =====
+09-footer" id="frame-footer" aria-label="Radio / 09 Footer" class="figma-frame overflow-hidden rounded-xl bg-surface">RSSB Design System
+Rwanda Social Security Board
+Component
+Radio
+Generated
+29 November 2026

@@ -1,0 +1,995 @@
+
+
+===== FRAME 01-overview =====
+01-overview" id="frame-overview" aria-label="Switch / 01 Overview" class="figma-frame overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Components
+Forms
+Switch
+Overview
+Description
+Turns one setting on or off, and the change applies at once, such as SMS reminders before each contribution is due. A switch never waits for a Save or Submit button; inside a form that is sent, use a checkbox.
+Two sizes; every row is at least 40px tall and the whole row is the target. The state shows three ways: the thumb's place, the track's fill and a tick in the thumb when on, never colour alone.
+Documentation
+/components/switch
+Forms
+Switch
+Approved
+Overview
+At a glance
+2 sizes
+Small 32px by 16px and Medium 40px by 20px tracks, both in a row at least 40px tall
+2 values
+Off and On: on moves the thumb to the end, fills the track and adds a tick
+6 states
+Default, Hover, Pressed, Focus (keyboard), Disabled, Loading
+3 languages
+Kinyarwanda, English and French. Labels and descriptions wrap and the switch stays level with the first line.
+
+===== FRAME 02-anatomy =====
+02-anatomy" id="frame-anatomy" aria-label="Switch / 02 Anatomy and rules" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Switch
+02 / 09
+Anatomy
+Anatomy and rules
+The parts every Switch is made of, and the rules for using one.
+5
+1
+2
+3
+SMS reminders
+We text you 3 days before each due date
+4
+6
+7
+Reminders
+Changes are saved as you make them
+SMS reminders
+We text you 3 days before each due date
+Email statements
+Sent on the first day of each month
+Parts
+1
+Track
+A pill with a 1px edge: 32px by 16px at small, 40px by 20px at medium. Off: white with a soft grey edge. On: solid indigo.
+2
+Thumb
+12px or 16px round, 2px in from the edge. Off: grey, at the start. On: white, at the end, with an indigo tick.
+3
+Label
+Names the setting, not the state, in sentence case: 14px medium text at small, 16px at medium, 8px or 12px from the switch. It never changes when the switch does.
+4
+Description
+Optional: one line under the label that says when, where or how often, in 14px muted grey. It keeps its colour when the switch is disabled, because it says why.
+5
+Focus ring
+On keyboard focus only: 2px wide and 2px away, in indigo, around the track and not the label. Never removed.
+6
+Legend
+In a settings list: a short noun phrase that names what the switches share, drawn as a field label. It never shows (Optional).
+7
+Hint
+Optional: one short sentence under the legend that says how changes apply, such as Changes are saved as you make them.
+The rules
+11 rules for using a Switch. The Don'ts and do's frame shows common mistakes, each with its fix.
+01
+A switch acts at once
+Only for a setting saved the moment it changes, such as notifications or statements by email. A choice that waits for Save, Submit or Continue, or a consent such as I confirm these details are correct, is a checkbox. Never put a switch above a Submit button.
+02
+One setting, two states
+Two named options, such as Monthly or Quarterly, are radios; an action that happens once, such as Download statement, is a button.
+03
+Name the setting
+The label is the thing that is on when the switch is on, such as SMS reminders, in sentence case. Never On, Off, Enable or a question, never a label that changes with the state, and no On or Off word beside it. Details go in the description.
+04
+Switch first, label after
+The default, as a checkbox. Related switches stack with no rule between them. Rows are never shorter than 40px; at medium, labels sit 16px apart. The label first, with the switch at the end of a full-width row, only for a settings list whose switches line up in one column.
+05
+A settings list is a group
+Its legend names what the switches share and its hint says how changes apply. Set the size and label position on the group; it never shows (Optional). On a settings page each group sits in a form section. Consent the account cannot run without is on and disabled, with the reason.
+06
+Save, show progress, recover
+The switch moves at once and shows it is saving. If saving fails it moves back and a status message says what happened, such as Could not turn on SMS reminders. Try again. Never a dialog or Are you sure? for a change that is easy to undo.
+07
+Size by context
+Medium on settings pages and every touch screen; small only in dense desktop settings tables used with a pointer. Both rows are at least 40px tall and the whole row is the target.
+08
+Disable only with a reason
+Only when the setting cannot change here, with the reason in the description, such as Add a phone number to your account to get SMS reminders. A disabled switch is skipped by the keyboard.
+09
+Never restyle or rebuild
+No other colours, sizes or corners, and never a switch drawn from a button or a checkbox: the state must show by position, fill and tick, not colour alone, in both themes.
+10
+Translated words
+Labels and descriptions come from the translation files and wrap; never fix their width or cut them short. A label in another language is marked with its language.
+11
+Sent only when on
+In a form that saves each change on its own, an on switch is sent and an off or disabled one is not. Never in a form with a Submit button.
+
+===== FRAME 03-matrix =====
+03-matrix" id="frame-matrix" aria-label="Switch / 03 Sizes and states" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Switch
+03 / 09
+States
+Sizes and states
+Both sizes, off and on, in every state. Hover and keyboard focus are drawn as they look; pressed keeps the hover look, and loading keeps the look while it ignores presses. A disabled switch has no hover.
+With a label
+The default: the switch first and the label after it; the whole row is the target.
+State
+Default
+Hover
+Pressed
+Focus (keyboard)
+Disabled
+Loading
+Small32px by 16px track
+Off
+SMS reminders
+SMS reminders
+SMS reminders
+SMS reminders
+SMS reminders
+SMS reminders
+On
+SMS reminders
+SMS reminders
+SMS reminders
+SMS reminders
+SMS reminders
+SMS reminders
+Medium40px by 20px track
+Off
+SMS reminders
+SMS reminders
+SMS reminders
+SMS reminders
+SMS reminders
+SMS reminders
+On
+SMS reminders
+SMS reminders
+SMS reminders
+SMS reminders
+SMS reminders
+SMS reminders
+With a description
+One line under the label that says when, where or how often. A disabled switch says why in it, so it keeps its colour.
+State
+Default
+Hover
+Pressed
+Focus (keyboard)
+Disabled
+Loading
+Small32px by 16px track
+Off
+SMS reminders
+We text you 3 days before each due date
+SMS reminders
+We text you 3 days before each due date
+SMS reminders
+We text you 3 days before each due date
+SMS reminders
+We text you 3 days before each due date
+SMS reminders
+Add a phone number to your account to turn this on
+SMS reminders
+We text you 3 days before each due date
+On
+SMS reminders
+We text you 3 days before each due date
+SMS reminders
+We text you 3 days before each due date
+SMS reminders
+We text you 3 days before each due date
+SMS reminders
+We text you 3 days before each due date
+Two-step verification by SMS
+Required on every employer account
+SMS reminders
+We text you 3 days before each due date
+Medium40px by 20px track
+Off
+SMS reminders
+We text you 3 days before each due date
+SMS reminders
+We text you 3 days before each due date
+SMS reminders
+We text you 3 days before each due date
+SMS reminders
+We text you 3 days before each due date
+SMS reminders
+Add a phone number to your account to turn this on
+SMS reminders
+We text you 3 days before each due date
+On
+SMS reminders
+We text you 3 days before each due date
+SMS reminders
+We text you 3 days before each due date
+SMS reminders
+We text you 3 days before each due date
+SMS reminders
+We text you 3 days before each due date
+Two-step verification by SMS
+Required on every employer account
+SMS reminders
+We text you 3 days before each due date
+Label first
+For a settings list whose switches line up in one column at the end of full-width rows.
+State
+Default
+Hover
+Pressed
+Focus (keyboard)
+Disabled
+Loading
+Small32px by 16px track
+Off
+SMS reminders
+SMS reminders
+SMS reminders
+SMS reminders
+SMS reminders
+SMS reminders
+On
+SMS reminders
+SMS reminders
+SMS reminders
+SMS reminders
+SMS reminders
+SMS reminders
+Medium40px by 20px track
+Off
+SMS reminders
+SMS reminders
+SMS reminders
+SMS reminders
+SMS reminders
+SMS reminders
+On
+SMS reminders
+SMS reminders
+SMS reminders
+SMS reminders
+SMS reminders
+SMS reminders
+
+===== FRAME 04-matrix-dark =====
+04-matrix-dark" data-theme="dark" id="frame-matrix-dark" aria-label="Switch / 04 Sizes and states on the dark theme" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Switch
+04 / 09
+States
+Sizes and states on the dark theme
+The same grid on the dark theme.
+With a label
+The default: the switch first and the label after it; the whole row is the target.
+State
+Default
+Hover
+Pressed
+Focus (keyboard)
+Disabled
+Loading
+Small32px by 16px track
+Off
+SMS reminders
+SMS reminders
+SMS reminders
+SMS reminders
+SMS reminders
+SMS reminders
+On
+SMS reminders
+SMS reminders
+SMS reminders
+SMS reminders
+SMS reminders
+SMS reminders
+Medium40px by 20px track
+Off
+SMS reminders
+SMS reminders
+SMS reminders
+SMS reminders
+SMS reminders
+SMS reminders
+On
+SMS reminders
+SMS reminders
+SMS reminders
+SMS reminders
+SMS reminders
+SMS reminders
+With a description
+One line under the label that says when, where or how often. A disabled switch says why in it, so it keeps its colour.
+State
+Default
+Hover
+Pressed
+Focus (keyboard)
+Disabled
+Loading
+Small32px by 16px track
+Off
+SMS reminders
+We text you 3 days before each due date
+SMS reminders
+We text you 3 days before each due date
+SMS reminders
+We text you 3 days before each due date
+SMS reminders
+We text you 3 days before each due date
+SMS reminders
+Add a phone number to your account to turn this on
+SMS reminders
+We text you 3 days before each due date
+On
+SMS reminders
+We text you 3 days before each due date
+SMS reminders
+We text you 3 days before each due date
+SMS reminders
+We text you 3 days before each due date
+SMS reminders
+We text you 3 days before each due date
+Two-step verification by SMS
+Required on every employer account
+SMS reminders
+We text you 3 days before each due date
+Medium40px by 20px track
+Off
+SMS reminders
+We text you 3 days before each due date
+SMS reminders
+We text you 3 days before each due date
+SMS reminders
+We text you 3 days before each due date
+SMS reminders
+We text you 3 days before each due date
+SMS reminders
+Add a phone number to your account to turn this on
+SMS reminders
+We text you 3 days before each due date
+On
+SMS reminders
+We text you 3 days before each due date
+SMS reminders
+We text you 3 days before each due date
+SMS reminders
+We text you 3 days before each due date
+SMS reminders
+We text you 3 days before each due date
+Two-step verification by SMS
+Required on every employer account
+SMS reminders
+We text you 3 days before each due date
+Label first
+For a settings list whose switches line up in one column at the end of full-width rows.
+State
+Default
+Hover
+Pressed
+Focus (keyboard)
+Disabled
+Loading
+Small32px by 16px track
+Off
+SMS reminders
+SMS reminders
+SMS reminders
+SMS reminders
+SMS reminders
+SMS reminders
+On
+SMS reminders
+SMS reminders
+SMS reminders
+SMS reminders
+SMS reminders
+SMS reminders
+Medium40px by 20px track
+Off
+SMS reminders
+SMS reminders
+SMS reminders
+SMS reminders
+SMS reminders
+SMS reminders
+On
+SMS reminders
+SMS reminders
+SMS reminders
+SMS reminders
+SMS reminders
+SMS reminders
+
+===== FRAME 05-properties =====
+05-properties" id="frame-properties" aria-label="Switch / 05 Properties" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Switch
+05 / 09
+Properties
+Properties
+Each property of Switch and its SwitchGroup: the values it takes, its default and what it changes, with live examples.
+label
+Names the setting, in sentence case, never the state. It stays the same when the switch changes.
+Values
+ReactNode
+Default
+required
+SMS reminders before each contribution is due
+the setting
+description
+One line under the label that says when, where or how often, in muted grey.
+Values
+ReactNode
+Default
+not set
+Email statements
+none
+Email statements
+Sent on the first day of each month
+one line
+size
+Small (32px by 16px track) or medium (40px by 20px, the default). The row is at least 40px tall at both. In a settings list the group's size applies.
+Values
+sm
+md
+Default
+"md"
+SMS reminders
+"sm"
+SMS reminders
+"md"
+labelPosition
+The switch first and the label after it (the default), or the label first and the switch at the end of a full-width row, for a settings list.
+Values
+start
+end
+Default
+"end"
+Late declaration alerts
+"end": switch first
+Late declaration alerts
+"start": a settings row
+checked
+On or off, set by the screen as it saves the change.
+Values
+boolean
+Default
+not set: the switch keeps its own state
+Show amounts in RWF
+false
+Show amounts in RWF
+true
+defaultChecked
+How it starts: off unless the setting is already on.
+Values
+boolean
+Default
+false
+disabled
+Faded, skipped by the keyboard and ignores presses. Say why in the description.
+Values
+boolean
+Default
+false
+SMS reminders
+Add a phone number to your account to turn this on
+off, with the reason
+Two-step verification by SMS
+Required on every employer account
+on: required
+loading
+While the change is saved: the switch keeps its new place and ignores further presses.
+Values
+boolean
+Default
+false
+SMS reminders
+We text you 3 days before each due date
+true: saving
+onCheckedChange
+What happens each time the person turns it on or off.
+Values
+(checked: boolean) => void
+Default
+not set
+name
+The form field name, for a form that saves each change on its own. Only an on switch is sent.
+Values
+string
+Default
+not set
+value
+What is sent with the name when the switch is on.
+Values
+string
+Default
+"on"
+Other attributes
+Standard attributes of the element, such as an id or a click handler. Class and style are for layout only, such as margin and width.
+id
+string
+A name for the switch the screen can point to. Made up when left out.
+aria-describedby
+string
+More text that explains the setting, such as why it is unavailable, read after the description.
+onClick
+Runs before the switch changes; the screen can keep the state as it is.
+form
+string
+The form the value belongs to, when the switch sits outside it.
+className
+string
+Layout of the row only: margin, width and placement. Never colour, height, padding or corners.
+style
+Layout of the row only. Never colours or sizes: they come from the state and the size.
+SwitchGroup
+A settings list: the legend names what the switches share, the hint says how changes apply, and the switches stack with no rule between them. It never shows (Optional).
+legend
+A short noun phrase in sentence case, such as Reminders. Drawn as a field label.
+Values
+ReactNode
+Default
+required
+Reminders
+Changes are saved as you make them
+SMS reminders
+Email reminders
+with a hint
+hint
+One short sentence under the legend, such as Changes are saved as you make them.
+Values
+ReactNode
+Default
+not set
+size
+The size of every switch in the list: small or medium.
+Values
+sm
+md
+Default
+"md"
+labelPosition
+Where the label sits on every row: after the switch, or first with the switches lined up at the end.
+Values
+start
+end
+Default
+"end"
+Alerts
+Late declaration alerts
+Failed payment alerts
+"start": switches in one column
+disabled
+Disables every switch. Say why in the hint.
+Values
+boolean
+Default
+false
+children
+The switches, one row each.
+Values
+ReactNode
+Default
+required
+
+===== FRAME 06-spacing-tokens =====
+06-spacing-tokens" id="frame-spacing-tokens" aria-label="Switch / 06 Spacing and tokens" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Switch
+06 / 09
+Specification
+Spacing and tokens
+The measurements of each size and the token behind every part and state. Change a token, never a single switch.
+Sizes
+Track, thumb, gap, label and row per size. Rows are never shorter than 40px; at medium, the labels of stacked switches sit 16px apart.
+40px
+32px
+8px
+14px/20px
+SMS reminders
+Small
+Dense desktop settings used with a pointer: a 32px by 16px track and a 14px label, 8px apart.
+Track width
+32px
+switch-sm-width
+Track height
+16px
+switch-sm-height
+Thumb
+12px, 2px in from the edge
+space-2
+Thumb travel
+16px, track width less height
+switch-sm-width - switch-sm-height
+Tick
+2px stroke
+selection-mark-width
+Label
+14px/20px medium
+caption-medium
+Switch to label
+8px
+space-8
+Row
+40px tall at least
+control-md-height
+Label to description
+0px
+No token
+Description
+14px/20px regular
+caption-regular
+Radius
+Fully round
+radius-full
+40px
+40px
+12px
+16px/24px
+SMS reminders
+Medium
+Default
+The default: settings pages, panels and every touch screen. A 40px by 20px track and a 16px label, 12px apart.
+Track width
+40px
+switch-md-width
+Track height
+20px
+switch-md-height
+Thumb
+16px, 2px in from the edge
+space-2
+Thumb travel
+20px, track width less height
+switch-md-width - switch-md-height
+Tick
+2px stroke
+selection-mark-width
+Label
+16px/24px medium
+content-accent
+Switch to label
+12px
+space-12
+Row
+40px tall at least
+control-md-height
+Label to description
+2px
+space-2
+Description
+14px/20px regular
+caption-regular
+Radius
+Fully round
+radius-full
+Colour tokens
+What changes in each state, and the colour tokens it uses. The focus ring is 2px wide and 2px away from the track.
+Values
+Default
+SMS reminders
+We text you 3 days before each due date
+Off: a white track with a soft grey edge and a grey thumb at the start, no tick. The label in the main text colour, the description in muted grey.
+bg-surface
+track fill
+border-soft
+track edge
+icon-default
+thumb
+text-primary
+label
+text-muted
+description
+On
+SMS reminders
+On: a solid indigo track, a white thumb at the end with an indigo tick. The edge is transparent in the light theme, so the fill runs to the border.
+bg-primary
+track fill and tick
+border-selection-on
+track edge: None (transparent) in the light theme
+text-on-primary
+thumb
+States
+Hover
+Off
+On
+Anywhere on the row. Off: the edge turns indigo. On: the fill and the tick turn a darker indigo. No hover while disabled or loading.
+border-primary
+track edge
+bg-primary-hover
+track fill and tick
+border-selection-on
+track edge: None (transparent) in the light theme
+Pressed
+Off
+On
+Keeps the hover look; the switch changes when the press ends and the thumb slides across.
+Focus (keyboard)
+SMS reminders
+On keyboard focus the switch keeps its colours and the focus ring appears around the track, not the label.
+border-focus
+focus ring
+Disabled
+Off
+On
+Off: a light grey track, a pale edge and a pale thumb. On: a pale indigo track with a faded thumb and tick. The label fades; the description keeps its colour.
+bg-subtle
+track fill
+border-soft-disabled
+track edge
+icon-disabled
+thumb
+bg-primary-disabled
+track fill and tick
+border-selection-on-disabled
+track edge: None (transparent) in the light theme
+text-on-primary-disabled
+thumb
+text-neutral-disabled
+label
+text-muted
+description
+Loading
+SMS reminders
+While the change is saved: the new place and colours stay, further presses are ignored, and there is no hover.
+Other tokens
+Tokens Switch uses that are not in the tables above.
+font-sans
+"DM Sans", system-ui, sans-serif
+border-width
+1px
+focus-ring-width
+2px
+focus-ring-offset
+2px
+duration-fast
+150ms
+ease-standard
+cubic-bezier(0.4, 0, 0.2, 1)
+
+===== FRAME 07-donts-dos =====
+07-donts-dos" id="frame-donts-dos" aria-label="Switch / 07 Don'ts and do's" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Switch
+07 / 09
+Guidelines
+Don'ts and do's
+The mistakes to avoid come first, each beside its fix. Then the patterns to copy.
+Don'ts
+6 mistakes, each with the fix on its right.
+Contact me by SMS
+Contact me by email
+Save preferences
+Don't
+A switch that waits for Save
+Two switches above a Save preferences button. People expect a switch to act at once, so they leave before pressing Save.
+[code] import { Button } from "@/components/ui/button";
+import { Switch } from "@/components/ui/switch";
+export function ContactPreferencesForm() {
+return (
+<form className="grid gap-24">
+<Switch label="Contact me by SMS" name="sms" />
+<Switch label="Contact me by email" name="email" />
+<Button type="submit">Save preferences</Button>
+</form>
+);
+}
+Contact me by SMS
+Contact me by email
+Save preferences
+Do
+The fix
+Keep the Save button and use checkboxes, or drop the Save button and save each switch as it changes, as the notification settings card does.
+Disable email statements
+Don't
+The label says the state, or an action
+Disable email statements while it is on: a label that changes with the state contradicts the switch, and Enable or Disable reads as a button.
+[code] import { Switch } from "@/components/ui/switch";
+export function StatementsSetting({ on, onChange }: { on: boolean; onChange: (on: boolean) => void }) {
+return <Switch label={on ? "Disable email statements" : "Enable email statements"} checked={on} onCheckedChange={onChange} />;
+}
+Email statements every month
+Do
+The fix
+Name the setting once, Email statements every month, and let the switch show the state.
+SMS reminders (required)
+On
+Don't
+State words and extra text beside the switch
+A (required) mark in the label and an On word beside the switch.
+[code] import { Switch } from "@/components/ui/switch";
+export function SmsSetting({ on, onChange }: { on: boolean; onChange: (on: boolean) => void }) {
+return (
+<div className="flex items-center gap-8">
+<Switch label="SMS reminders (required)" checked={on} onCheckedChange={onChange} />
+<span className="text-caption-regular text-muted">{on ? "On" : "Off"}</span>
+</div>
+);
+}
+SMS reminders
+Do
+The fix
+The thumb, the fill and the tick already show the state. A switch is never required: a setting that cannot change is shown disabled, with the reason in its description.
+[code] export function SmsToggle({ on, onToggle }: { on: boolean; onToggle: () => void }) {
+return (
+<button onClick={onToggle} className={on ? "h-[20px] w-[40px] rounded-full bg-[#3725c7]" : "h-[20px] w-[40px] rounded-full bg-[#ebe9f9]"}>
+SMS
+</button>
+);
+}
+Don't
+Colour-only state, hand-drawn
+A button drawn as a pill, with the state shown by colour alone and a pale off track that is barely visible.
+SMS reminders before each contribution is due
+Do
+The fix
+The RSSB switch: a label, a thumb that moves, a tick when on, a 3:1 thumb and on track in both themes, and the focus ring.
+[code] import { Switch } from "@/components/ui/switch";
+export function RwfSetting({ on, setOn }: { on: boolean; setOn: (on: boolean) => void }) {
+return <Switch size="large" label="Show amounts in RWF" isOn={on} onChange={() => setOn(!on)} />;
+}
+Don't
+Props from another library
+Names from another library: a large size, and its own names for the state and the change.
+Show amounts in RWF
+Do
+The fix
+The RSSB names: on or off for the state, and the small and medium sizes.
+[code] import { Switch } from "@/components/ui/switch";
+export function Reminders() {
+return (
+<fieldset className="grid gap-6 divide-y border-default">
+<legend>Reminders</legend>
+<Switch label="SMS reminders" />
+<Switch label="Email reminders" />
+</fieldset>
+);
+}
+Don't
+Switch rows divided by hand
+A plain group with rules drawn between the rows and spacing off the RSSB scale.
+Reminders
+SMS reminders
+Email reminders
+Do
+The fix
+A switch group around the switches: the legend and hint in the RSSB form style, and the rows stacked with no rule between them.
+Do's
+8 patterns from RSSB screens.
+Notifications
+SMS reminders
+We text you 3 days before each due date
+Email statements
+Sent on the first day of each month
+SMS reminders are on.
+Do
+Notification settings card
+Each switch saves the moment it changes and shows it is saving; one status line under the card says what happened.
+Contributions
+Show amounts in RWF
+Do
+Display preference above a table
+One switch beside the heading changes the list below at once.
+SMS reminders
+Add a phone number to your account to turn this on
+Do
+Disabled with the reason beside it
+The setting cannot change yet, and the description says what to do.
+Two-step verification by SMS
+Required on every employer account
+Do
+Required setting: on, disabled, with the reason
+A setting the person cannot turn off here stays visible, on and disabled, and says why. Never hide it, and never leave it enabled and refuse the change afterwards.
+Email statements
+Attach a PDF copy
+Added to each statement email
+Do
+A setting that depends on another
+Drawn with email statements on, so the dependent switch can change. While email statements are off, it is disabled and its description says Turn on email statements first.
+Late declaration alerts
+Failed payment alerts
+Do
+Settings list with the switches at the end
+The label first, so the switches line up in one column at the end of the rows. The small size in a pointer-first desktop tool; the rows are still at least 40px tall.
+How we use your information
+You can change these at any time. Changes are saved as you make them.
+Run my RSSB account
+Needed to pay contributions and benefits, so it cannot be turned off
+Share my medical history with health facilities
+Doctors at a facility you visit can see past visits
+Use my information for research
+With your name and ID removed
+Do
+Consent management as a settings list
+The legend names what the switches share and the hint says how changes apply. Consent the account cannot run without is on and disabled, with the reason. These settings save the moment they change; they are not a confirmation sent with a form.
+Ubutumwa bugufi bukwibutsa mbere y'uko igihe cyo gutanga umusanzu wawe kigera
+Tuzakoherereza ubutumwa bugufi iminsi itatu mbere y'itariki yo kwishyura
+Do
+A label in another language
+A Kinyarwanda label and description wrap under themselves; the switch stays level with the first line.
+
+===== FRAME 08-rssb-screens =====
+08-rssb-screens" id="frame-rssb-screens" aria-label="Switch / 08 In RSSB screens" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Switch
+08 / 09
+Examples
+In RSSB screens
+Switch inside the RSSB app shell at desktop width, as members and employers see it.
+Member: notification settings
+Two switches that save as they change, the switch first and the label after it, and one status line under them that says what happened.
+Skip to main content
+Home
+Payments
+Claims
+Card
+Profile
+Language:
+English
+EN
+M
+Mukamana Claudine
+Member
+Settings
+Notifications
+SMS reminders
+We text you 3 days before each due date
+Email statements
+Sent on the first day of each month
+SMS reminders are on.
+Member: how we use your information
+A settings list: the legend and the hint, then the switches with no rule between them. The consent the account needs is on and disabled, with the reason.
+Skip to main content
+Home
+Payments
+Claims
+Card
+Profile
+Language:
+English
+EN
+M
+Mukamana Claudine
+Member
+Privacy
+How we use your information
+You can change these at any time. Changes are saved as you make them.
+Run my RSSB account
+Needed to pay contributions and benefits, so it cannot be turned off
+Share my medical history with health facilities
+Doctors at a facility you visit can see past visits
+Use my information for research
+With your name and ID removed
+Employer: contributions
+A display preference beside the heading: Show amounts in RWF changes the table below at once, with no Save button.
+Skip to main content
+Employer portal
+Inyange Industries Ltd
+Dashboard
+Declarations
+Contributions
+Employees
+Settings
+Language:
+English
+EN
+U
+Uwase Mutoni
+Employer administrator
+Inyange Industries Ltd
+Contributions
+November 2026, every employee of Inyange Industries Ltd.
+Show amounts in RWF
+Contributions for November 2026EmployeeMember IDAmount (RWF)StatusMukamana Claudine40021734186,400
+Paid
+Niyonzima Jean Bosco40038812412,300
+Paid
+Uwimana Aline4005129094,000
+Overdue
+
+===== FRAME 09-footer =====
+09-footer" id="frame-footer" aria-label="Switch / 09 Footer" class="figma-frame overflow-hidden rounded-xl bg-surface">RSSB Design System
+Rwanda Social Security Board
+Component
+Switch
+Generated
+29 November 2026

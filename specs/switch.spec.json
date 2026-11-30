@@ -61,7 +61,7 @@
         "sm",
         "md"
       ],
-      "default": null,
+      "default": "md",
       "required": false,
       "source": "own",
       "description": "sm (32 x 16 track, caption-medium label) or md (40 x 20 track, content-accent label, the default). The row is at least 40 tall at both. Inside a SwitchGroup the group's size applies."
@@ -73,7 +73,7 @@
         "start",
         "end"
       ],
-      "default": null,
+      "default": "end",
       "required": false,
       "source": "own",
       "description": "\"end\" (the default): switch first, label after it, as a checkbox. \"start\": label first, switch at the end of a full-width row, for a settings list where the switches line up in one column at the end. Inside a SwitchGroup the group's position applies."
@@ -105,7 +105,7 @@
     {
       "name": "disabled",
       "type": "boolean",
-      "default": null,
+      "default": false,
       "required": false,
       "source": "own",
       "description": "Blocks the switch: faded, not focusable, ignores presses. Say why next to it."
@@ -299,7 +299,7 @@
     },
     {
       "name": "md",
-      "default": false,
+      "default": true,
       "use": "Track 40 x 20, label content-accent, 12 from the switch. The default: settings pages, panels and every touch screen.",
       "height": {
         "token": "switch-md-height",

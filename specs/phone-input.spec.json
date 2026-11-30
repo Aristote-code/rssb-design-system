@@ -111,7 +111,7 @@
     {
       "name": "defaultCountry",
       "type": "string",
-      "default": null,
+      "default": "RW",
       "required": false,
       "source": "own",
       "description": "The country at first (uncontrolled): \"RW\" (default)."
@@ -127,7 +127,7 @@
     {
       "name": "countries",
       "type": "PhoneCountry[]",
-      "default": null,
+      "default": "defaultPhoneCountries",
       "required": false,
       "source": "own",
       "description": "The countries in the list, in order. Rwanda and its neighbours first by default (defaultPhoneCountries)."

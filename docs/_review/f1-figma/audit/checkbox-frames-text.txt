@@ -1,0 +1,1053 @@
+
+
+===== FRAME 01-overview =====
+01-overview" id="frame-overview" aria-label="Checkbox / 01 Overview" class="figma-frame overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Components
+Forms
+Checkbox
+Overview
+Description
+A box people tick to answer with a form: a declaration, a consent, a preference in a settings form, or several answers to one question in a group. It never acts on its own.
+Two sizes; every row is at least 40px tall and the whole row is the target. A box is empty, ticked or mixed, the last only for a select all over rows. Hover, focus, error and disabled come from tokens, the same as the radio and the switch.
+Documentation
+/components/checkbox
+Forms
+Checkbox
+Approved
+Overview
+At a glance
+2 sizes
+Small 16px and Medium 20px boxes, both in a row at least 40px tall
+3 values
+Empty, Ticked, Mixed: mixed only for a select all over rows
+5 states
+Default, Hover, Focus (keyboard), Error, Disabled
+3 languages
+Kinyarwanda, English and French. Labels wrap under themselves and the box stays on the first line.
+
+===== FRAME 02-anatomy =====
+02-anatomy" id="frame-anatomy" aria-label="Checkbox / 02 Anatomy and rules" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Checkbox
+02 / 09
+Anatomy
+Anatomy and rules
+The parts every Checkbox is made of, and the rules for using one.
+4
+1
+2
+Old-age pension
+Paid each month from the age of 60
+3
+5
+6
+Which benefits are you applying for? (Required)
+Select all that apply
+Old-age pension
+Maternity leave benefit
+I am not applying for a benefit
+Error:
+Select at least one benefit
+Parts
+1
+Box
+16px at small, 20px at medium, with 4px corners. Empty: white with a soft grey edge. Ticked or mixed: indigo with a white tick or bar.
+2
+Label
+What ticking it means, in sentence case, no full stop: 14px medium text at small, 16px at medium, 8px or 12px from the box.
+3
+Description
+Optional: one line under the label that explains the option, in 14px muted grey. It stays readable when disabled.
+4
+Focus ring
+On keyboard focus only: 2px wide and 2px away, in indigo, around the box and not the label. Never removed.
+5
+Legend
+In a group: the question, drawn as a field label, with the hint under it (Select all that apply). It ends with (Optional) when an answer is not required.
+6
+Group error
+One message under the options that says what to do. Every empty box turns red; the hint stays.
+The rules
+12 rules for using a Checkbox. The Don'ts and do's frame shows common mistakes, each with its fix.
+01
+It waits for the form
+A checkbox is an answer sent with Submit, Save or Continue: a declaration, a consent, a preference or several answers to one question. A setting that applies at once is a switch, one answer from several is a radio, an action is a button.
+02
+Several answers form a group
+The question is the group's legend, ending with a question mark when it is one, and the hint under it is usually Select all that apply. Without an answer required, the legend ends with (Optional); the options never do.
+03
+Errors say what to do
+A group shows one error under its options, such as Select at least one benefit, and every empty box turns red. A single checkbox shows its error under its row. Never This field is required.
+04
+Never force a tick
+Never disable the submit button to force a tick, and never pre-tick a question or a consent. A saved preference in a settings form may start ticked.
+05
+None is an answer
+When none of these is a valid answer, it is the last option and looks like the others. Ticking it clears the others, and ticking another clears it.
+06
+Mixed only for select all
+The mixed state is only for a select all over rows when some rows are ticked, never a third answer.
+07
+Label always visible
+Every checkbox has visible label text, except a row checkbox in a table, which has a name for screen readers such as Select Uwase Aline.
+08
+Size by context
+Medium in forms, settings and on every touch screen; small only in dense desktop tables and filters. Set the size on the group, not on each option. Both rows are at least 40px tall and the whole row is the target.
+09
+Disable only with a reason
+Disable an option only when it cannot apply here, and say why in its description. Often it is better to leave the option out.
+10
+One follow-up question
+An option may reveal one follow-up question under it, never more options.
+11
+Never restyle or rebuild
+No other colours, sizes or corners, and never a checkbox drawn from shapes or icons: the real one has the target, the focus ring, the mixed state and both themes.
+12
+Translated labels
+Labels come from the translation files and wrap under themselves; never fix their width or cut them short.
+
+===== FRAME 03-matrix =====
+03-matrix" id="frame-matrix" aria-label="Checkbox / 03 Sizes and states" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Checkbox
+03 / 09
+States
+Sizes and states
+Both sizes, empty, ticked and mixed, in every state. Hover and keyboard focus are drawn as they look; a disabled box has no hover.
+With a label
+The default: the label is visible text and the whole row is the target.
+State
+Default
+Hover
+Focus (keyboard)
+Error
+Disabled
+Small16px box
+Empty
+Pension
+Pension
+Pension
+Pension
+Pension
+Ticked
+Pension
+Pension
+Pension
+Pension
+Pension
+Mixed
+Pension
+Pension
+Pension
+Pension
+Pension
+Medium20px box
+Empty
+Pension
+Pension
+Pension
+Pension
+Pension
+Ticked
+Pension
+Pension
+Pension
+Pension
+Pension
+Mixed
+Pension
+Pension
+Pension
+Pension
+Pension
+With a description
+One line under the label that explains the option. It keeps its colour when disabled, because it says why.
+State
+Default
+Hover
+Focus (keyboard)
+Error
+Disabled
+Small16px box
+Empty
+Pension
+From the age of 60
+Pension
+From the age of 60
+Pension
+From the age of 60
+Pension
+From the age of 60
+Pension
+From the age of 60
+Ticked
+Pension
+From the age of 60
+Pension
+From the age of 60
+Pension
+From the age of 60
+Pension
+From the age of 60
+Pension
+From the age of 60
+Medium20px box
+Empty
+Pension
+From the age of 60
+Pension
+From the age of 60
+Pension
+From the age of 60
+Pension
+From the age of 60
+Pension
+From the age of 60
+Ticked
+Pension
+From the age of 60
+Pension
+From the age of 60
+Pension
+From the age of 60
+Pension
+From the age of 60
+Pension
+From the age of 60
+Without a visible label
+Only a row checkbox in a table, with a name for screen readers. A 40px by 40px target with the box in its centre.
+State
+Default
+Hover
+Focus (keyboard)
+Error
+Disabled
+Small16px box
+Empty
+Ticked
+Mixed
+Medium20px box
+Empty
+Ticked
+Mixed
+
+===== FRAME 04-matrix-dark =====
+04-matrix-dark" data-theme="dark" id="frame-matrix-dark" aria-label="Checkbox / 04 Sizes and states on the dark theme" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Checkbox
+04 / 09
+States
+Sizes and states on the dark theme
+The same grid on the dark theme.
+With a label
+The default: the label is visible text and the whole row is the target.
+State
+Default
+Hover
+Focus (keyboard)
+Error
+Disabled
+Small16px box
+Empty
+Pension
+Pension
+Pension
+Pension
+Pension
+Ticked
+Pension
+Pension
+Pension
+Pension
+Pension
+Mixed
+Pension
+Pension
+Pension
+Pension
+Pension
+Medium20px box
+Empty
+Pension
+Pension
+Pension
+Pension
+Pension
+Ticked
+Pension
+Pension
+Pension
+Pension
+Pension
+Mixed
+Pension
+Pension
+Pension
+Pension
+Pension
+With a description
+One line under the label that explains the option. It keeps its colour when disabled, because it says why.
+State
+Default
+Hover
+Focus (keyboard)
+Error
+Disabled
+Small16px box
+Empty
+Pension
+From the age of 60
+Pension
+From the age of 60
+Pension
+From the age of 60
+Pension
+From the age of 60
+Pension
+From the age of 60
+Ticked
+Pension
+From the age of 60
+Pension
+From the age of 60
+Pension
+From the age of 60
+Pension
+From the age of 60
+Pension
+From the age of 60
+Medium20px box
+Empty
+Pension
+From the age of 60
+Pension
+From the age of 60
+Pension
+From the age of 60
+Pension
+From the age of 60
+Pension
+From the age of 60
+Ticked
+Pension
+From the age of 60
+Pension
+From the age of 60
+Pension
+From the age of 60
+Pension
+From the age of 60
+Pension
+From the age of 60
+Without a visible label
+Only a row checkbox in a table, with a name for screen readers. A 40px by 40px target with the box in its centre.
+State
+Default
+Hover
+Focus (keyboard)
+Error
+Disabled
+Small16px box
+Empty
+Ticked
+Mixed
+Medium20px box
+Empty
+Ticked
+Mixed
+
+===== FRAME 05-properties =====
+05-properties" id="frame-properties" aria-label="Checkbox / 05 Properties" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Checkbox
+05 / 09
+Properties
+Properties
+Each property of Checkbox and its CheckboxGroup and CheckboxIndicator: the values it takes, its default and what it changes, with live examples.
+label
+What ticking it means: an option name or a statement the person agrees with, in sentence case, no full stop.
+Values
+ReactNode
+Default
+not set
+Old-age pension
+an option
+I confirm that the information I have given is correct
+a statement
+description
+One line under the label that explains the option, in muted grey.
+Values
+ReactNode
+Default
+not set
+Voluntary top-up
+none
+Voluntary top-up
+Add 5,000 RWF to each contribution
+one line
+size
+Small (16px box) or medium (20px box, the default). The row is at least 40px tall at both.
+Values
+sm
+md
+Default
+"md"
+SMS receipts
+sm
+SMS receipts
+md
+checked
+Ticked, empty or mixed, set by the screen. Mixed is only for a select all over rows.
+Values
+boolean | "indeterminate"
+Default
+not set: the checkbox keeps its own state
+Select all statements
+false
+Select all statements
+true
+Select all statements
+"indeterminate"
+defaultChecked
+How it starts. Questions and consent always start empty; a saved preference may start ticked.
+Values
+boolean | "indeterminate"
+Default
+false
+Share my records with the hospital
+false: questions and consent
+Email me my statements
+true: a saved preference
+value
+What the form sends for this option when it is ticked.
+Values
+string
+Default
+not set
+Old-age pension
+"pension": sent as benefits=pension
+error
+A single checkbox's message under its row, saying what to do. In a group, the group carries the error.
+Values
+ReactNode
+Default
+not set
+I confirm that the information is correct
+none
+I confirm that the information is correct
+Error:
+Confirm that the information is correct to continue
+a message
+invalid
+The red edge without a message of its own, for an option in a group whose error names it.
+Values
+boolean
+Default
+the group's error state
+Maternity leave benefit
+false
+Maternity leave benefit
+true
+required
+A single checkbox that must be ticked to continue, such as a declaration. No mark is shown.
+Values
+boolean
+Default
+false
+I accept the terms of the voluntary scheme
+true: no visible mark
+disabled
+Faded, cannot be focused or pressed and is not sent. Say why in the description.
+Values
+boolean
+Default
+false
+SMS receipts
+Add a phone number to get SMS
+empty
+Employer contributions
+Managed by your employer
+ticked
+exclusive
+In a group, the none of these answer: the last option; ticking it clears the others.
+Values
+boolean
+Default
+false
+Which other schemes do you pay into? (Optional)
+Community health insurance
+A private pension
+None of these
+true: the last option
+aria-label
+The name screen readers say for a checkbox with no visible label, a row in a table.
+Values
+string
+Default
+not set
+"Select Uwase Aline": a table row
+Other attributes
+Standard attributes of the element, such as an id or a click handler. Class and style are for layout only, such as margin and width.
+onCheckedChange
+Called with the new state (true or false) when the person ticks or clears the box (click on the row, Space). An indeterminate box becomes true.
+id
+string
+Id of the input. Generated when left out; the label, description and error ids are derived from it.
+name
+string
+Form field name of a single checkbox; a ticked box sends name=value. Inside a CheckboxGroup the group's name applies.
+aria-describedby
+string
+More text that explains the checkbox (such as why it is unavailable); added after the error and description ids.
+aria-controls
+string
+For a conditional follow-up question revealed under the option: the id of what it reveals. Pair with aria-expanded.
+aria-expanded
+For a conditional follow-up question: true while the follow-up shows (the option is ticked), so screen readers announce it.
+onChange
+The native change event, before the checkbox changes. Call event.preventDefault() to keep the state. Prefer onCheckedChange.
+form
+string
+The id of the form the value belongs to, when the checkbox sits outside it.
+className
+string
+Layout of the checkbox (margin, grid placement): goes on its wrapper. Never colour, height, padding or radius.
+style
+Inline styles on the wrapper. Do not restyle a checkbox: colours and sizes come from the state and size.
+CheckboxGroup
+Several answers to one question: the legend is the question, the hint sits under it, and the group's one error sits under the options.
+legend
+The question, in sentence case, ending with a question mark when it is one. Drawn as a field label.
+Values
+ReactNode
+Default
+required
+How should we send your statements? (Optional)
+Select all that apply
+Email
+SMS
+Post
+a question
+hint
+One short sentence under the legend, usually Select all that apply. It stays while the group shows an error.
+Values
+ReactNode
+Default
+not set
+error
+The group's one message, under the options, saying what to do. Every empty box turns red; the hint stays.
+Values
+ReactNode
+Default
+not set
+How should we send your statements? (Required)
+Select all that apply
+Email
+SMS
+Post
+Error:
+Select at least one way
+a message
+required
+At least one option must be ticked. No visible mark; without it the legend ends with (Optional).
+Values
+boolean
+Default
+false
+How should we send your statements? (Optional)
+Email
+SMS
+Post
+false: (Optional)
+How should we send your statements? (Required)
+Email
+SMS
+Post
+true: no mark
+hideNecessity
+Hides (Optional) on the legend.
+Values
+boolean
+Default
+false
+disabled
+Disables every option. Say why in the hint.
+Values
+boolean
+Default
+false
+How should we send your statements? (Optional)
+Not available for this account
+Email
+SMS
+Post
+true
+size
+The size of every option: small or medium. Set it on the group, not on each option.
+Values
+sm
+md
+Default
+"md"
+How should we send your statements?
+Email
+SMS
+Post
+"sm"
+How should we send your statements?
+Email
+SMS
+Post
+"md"
+orientation
+Vertical, one option per row, or horizontal for two or three short options side by side.
+Values
+vertical
+horizontal
+Default
+"vertical"
+How should we send your statements?
+Email
+SMS
+Post
+"vertical"
+How should we send your statements?
+Email
+SMS
+Post
+"horizontal"
+name
+The form field name every option is sent under.
+Values
+string
+Default
+not set
+value
+The ticked options, set by the screen.
+Values
+string[]
+Default
+not set
+defaultValue
+The options ticked at first. Never pre-tick the answer to a question.
+Values
+string[]
+Default
+not set
+onValueChange
+What happens each time the ticked options change.
+Values
+(value: string[]) => void
+Default
+not set
+children
+The options: one checkbox each, with its value. A none of these answer goes last.
+Values
+ReactNode
+Default
+required
+CheckboxIndicator
+The box alone, for a composite row that carries the state itself, such as a tree item. Never a control on its own.
+checked
+Ticked, empty or mixed.
+Values
+CheckedState
+Default
+required
+size
+16px (small) or 20px (medium, the default).
+Values
+sm
+md
+Default
+"md"
+disabled
+Drawn faded, as a disabled checkbox.
+Values
+boolean
+Default
+false
+
+===== FRAME 06-spacing-tokens =====
+06-spacing-tokens" id="frame-spacing-tokens" aria-label="Checkbox / 06 Spacing and tokens" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Checkbox
+06 / 09
+Specification
+Spacing and tokens
+The measurements of each size and the token behind every part and state. Change a token, never a single checkbox.
+Sizes
+Box, gap, label and row per size. The row is at least 40px tall at both sizes, the height of a medium button.
+40px
+16px
+8px
+14px/20px
+Old-age pension
+Small
+Dense desktop tables and filters used with a pointer: a 16px box and a 14px label, 8px apart.
+Box
+16px
+selection-sm-size
+Label
+14px/20px medium
+caption-medium
+Box to label
+8px
+space-8
+Row
+40px tall at least
+control-md-height
+Label to description
+0px
+No token
+Description
+14px/20px regular
+caption-regular
+Radius
+4px
+radius-sm
+Tick
+2px stroke, 2px in
+selection-mark-width
+40px
+20px
+12px
+16px/24px
+Old-age pension
+Medium
+Default
+The default: forms, settings and every touch screen. A 20px box and a 16px label, 12px apart.
+Box
+20px
+selection-md-size
+Label
+16px/24px medium
+content-accent
+Box to label
+12px
+space-12
+Row
+40px tall at least
+control-md-height
+Label to description
+2px
+space-2
+Description
+14px/20px regular
+caption-regular
+Radius
+4px
+radius-sm
+Tick
+2px stroke, 2px in
+selection-mark-width
+Colour tokens
+What changes in each state, and the colour tokens it uses. The focus ring is 2px wide and 2px away from the box.
+States
+Default
+Old-age pension
+Empty: a white box with a soft grey edge and no mark. The label in the main text colour, the description in muted grey.
+bg-surface
+fill
+border-soft
+edge
+text-primary
+text
+text-muted
+text
+Hover
+Empty
+Ticked
+Empty: the edge turns indigo. Ticked or mixed: the fill turns a darker indigo. No hover while disabled; an empty box in error keeps its red edge.
+border-primary
+edge
+bg-primary-hover
+fill
+border-error
+edge
+Focus (keyboard)
+Old-age pension
+On keyboard focus the box keeps its colours and the focus ring appears around the box, not the label.
+border-focus
+focus ring
+Error
+Empty
+Ticked
+The edge turns red, empty or ticked. The message sits under the row, or under a group's options.
+border-error
+edge
+Disabled
+Empty
+Ticked
+Empty: a light grey box with a pale edge. Ticked: a pale indigo box with a faded tick. The label fades; the description keeps its colour.
+bg-subtle
+fill
+border-soft-disabled
+edge
+bg-primary-disabled
+fill
+border-selection-on-disabled
+edge: None (transparent) in the light theme
+text-on-primary-disabled
+text
+text-neutral-disabled
+text
+text-muted
+text
+Values
+Ticked
+Old-age pension
+Ticked: an indigo box with a white tick. Its edge is transparent in the light theme, so the fill runs to the border.
+bg-primary
+fill
+text-on-primary
+text
+border-selection-on
+edge: None (transparent) in the light theme
+Mixed
+Select all
+Mixed: the same indigo box with a white bar instead of the tick. Ticking it makes it ticked.
+Other tokens
+Tokens Checkbox uses that are not in the tables above.
+font-sans
+"DM Sans", system-ui, sans-serif
+
+===== FRAME 07-donts-dos =====
+07-donts-dos" id="frame-donts-dos" aria-label="Checkbox / 07 Don'ts and do's" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Checkbox
+07 / 09
+Guidelines
+Don'ts and do's
+The mistakes to avoid come first, each beside its fix. Then the patterns to copy.
+Don'ts
+6 mistakes, each with the fix on its right.
+Old-age pension
+Error:
+This field is required
+Maternity leave benefit
+Error:
+This field is required
+Continue
+Don't
+An error on every option, and a disabled submit button
+[code] import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
+export function Benefits({ none }: { none: boolean }) {
+return (
+<form className="grid gap-24">
+<Checkbox name="benefits" value="pension" label="Old-age pension" error="This field is required" />
+<Checkbox name="benefits" value="maternity" label="Maternity leave benefit" error="This field is required" />
+<Button type="submit" disabled={none}>
+Continue
+</Button>
+</form>
+);
+}
+Which benefits are you applying for? (Required)
+Select all that apply
+Old-age pension
+Maternity leave benefit
+Error:
+Select at least one benefit
+Continue
+Do
+The fix
+Put the options in a group with the question as its legend and one specific error under the options, such as Select at least one benefit. Keep Continue enabled and check on submit.
+SMS reminders
+Don't
+A checkbox that acts at once
+[code] import { Checkbox } from "@/components/ui/checkbox";
+export function SmsSetting({ save }: { save: (on: boolean) => void }) {
+return <Checkbox label="SMS reminders" onCheckedChange={(next) => save(next)} />;
+}
+SMS reminders before each contribution is due
+Do
+The fix
+A setting that is saved the moment it changes is a switch. Checkboxes are for answers sent with Submit or Save.
+I agree to share my records with King Faisal Hospital
+Don't
+Pre-ticked consent
+[code] import { Checkbox } from "@/components/ui/checkbox";
+export function Consent() {
+return <Checkbox name="share" label="I agree to share my records with King Faisal Hospital" defaultChecked />;
+}
+I agree to share my records with King Faisal Hospital
+Do
+The fix
+Consent and questions start empty; the person ticks them.
+Which benefits are you applying for? (required) (Required)
+Select all that apply
+Old-age pension
+Maternity leave benefit
+or
+None of these
+Don't
+Words around the options
+[code] import { Checkbox, CheckboxGroup } from "@/components/ui/checkbox";
+export function Benefits() {
+return (
+<CheckboxGroup legend="Which benefits are you applying for? (required)" hint="Select all that apply" name="benefits" required>
+<Checkbox value="pension" label="Old-age pension" />
+<Checkbox value="maternity" label="Maternity leave benefit" />
+<p className="m-0 text-caption-regular text-muted">or</p>
+<Checkbox value="none" label="None of these" exclusive />
+</CheckboxGroup>
+);
+}
+Which benefits are you applying for? (Required)
+Select all that apply
+Old-age pension
+Maternity leave benefit
+None of these
+Do
+The fix
+Drop both. A required question shows no mark, and the none of these answer is simply the last option. Keep the label, an optional description and one message under the group.
+[code] export function FakeCheckbox({ on, toggle }: { on: boolean; toggle: () => void }) {
+return (
+<button onClick={toggle} className={on ? "size-[18px] rounded-[3px] bg-[#3725c7]" : "size-[18px] rounded-[3px] border"}>
+{on ? "✓" : ""}
+</button>
+);
+}
+Don't
+Hand-drawn box
+Old-age pension
+Do
+The fix
+Use the RSSB checkbox. It is a real checkbox with a label, a 40px tall target, the focus ring, the mixed state and 3:1 hover, error and checked edges in both themes; a drawing has none of them.
+[code] import { Checkbox } from "@/components/ui/checkbox";
+export function Pension({ on, setOn }: { on: boolean; setOn: (on: boolean) => void }) {
+return <Checkbox size="large" isChecked={on} onChange={() => setOn(!on)} label="Old-age pension" />;
+}
+Don't
+Props from another library
+Old-age pension
+Do
+The fix
+Use the RSSB names: ticked, empty or mixed for the value, and the small and medium sizes.
+Do's
+7 patterns from RSSB screens.
+I confirm that the information I have given is correct
+Giving false information can stop your benefit
+Error:
+Confirm that the information is correct to send your claim
+Send claim
+Do
+Declaration before submitting
+Which benefits are you applying for? (Required)
+Select all that apply
+Old-age pension
+Paid each month from the age of 60
+Maternity leave benefit
+I am not applying for a benefit
+Do
+Benefits applied for, with "none" as an answer
+Maternity leave claim
+Which documents have you attached? (Optional)
+We need the first two to start your claim
+Copy of your national ID
+Birth certificate of the child
+Issued by the sector office
+Letter from your employer confirming your leave dates
+Do
+Documents attached checklist
+How should we tell you about your contributions? (Optional)
+SMS
+To 0788 ••• 245
+Email
+To mukamana@example.rw
+Save preferences
+Do
+Notification channels in a settings form
+Select all employees
+Do
+Select all over rows in an employer table
+The hospital will see your medical scheme membership and the treatments we paid for in the last 2 years.
+I agree to share my medical scheme records with King Faisal Hospital for 30 days
+Do
+Consent to share records with a health facility
+Nemeza ko amakuru natanze ari ukuri kandi ko nzamenyesha RSSB igihe cyose hari ikintu gihindutse
+Do
+Long translated label
+
+===== FRAME 08-rssb-screens =====
+08-rssb-screens" id="frame-rssb-screens" aria-label="Checkbox / 08 In RSSB screens" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Checkbox
+08 / 09
+Examples
+In RSSB screens
+Checkbox inside the RSSB app shell at desktop width, as members and employers see it.
+Member: apply for a benefit
+A required group: the question as the legend, Select all that apply under it, and None as the last, exclusive option.
+Skip to main content
+Home
+Payments
+Claims
+Card
+Profile
+Language:
+English
+EN
+M
+Mukamana Claudine
+Member
+Apply for a benefit
+Step 1 of 3: what you are applying for.
+Which benefits are you applying for? (Required)
+Select all that apply
+Old-age pension
+Paid each month from the age of 60
+Maternity leave benefit
+I am not applying for a benefit
+Continue
+Employer: select employees
+Small row checkboxes, each with a name for screen readers, and a mixed select all in the header while only some rows are ticked.
+Skip to main content
+Employer portal
+Inyange Industries Ltd
+Dashboard
+Declarations
+Contributions
+Employees
+Settings
+Language:
+English
+EN
+U
+Uwase Mutoni
+Employer administrator
+Inyange Industries Ltd
+Employees
+1 of 4 employees selected
+Download payslips
+Employees, November 2026 contributions
+EmployeeMonthly salary in RWF
+Uwase Aline450,000
+Mugisha Eric380,000
+Ingabire Diane520,000
+Habimana Jean310,000
+Member: contact preferences
+A settings form with a Save button, so a saved preference may start ticked; each option explains itself in its description.
+Skip to main content
+Home
+Payments
+Claims
+Card
+Profile
+Language:
+English
+EN
+M
+Mukamana Claudine
+Member
+Settings
+How we reach you about your contributions.
+How should we tell you about your contributions? (Optional)
+SMS
+To 0788 ••• 245
+Email
+To mukamana@example.rw
+Save preferences
+
+===== FRAME 09-footer =====
+09-footer" id="frame-footer" aria-label="Checkbox / 09 Footer" class="figma-frame overflow-hidden rounded-xl bg-surface">RSSB Design System
+Rwanda Social Security Board
+Component
+Checkbox
+Generated
+29 November 2026

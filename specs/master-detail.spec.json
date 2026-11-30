@@ -50,7 +50,7 @@
     {
       "name": "defaultValue",
       "type": "string | null",
-      "default": "null",
+      "default": null,
       "required": false,
       "source": "own",
       "description": "The first selected row (uncontrolled). Leave out to start with nothing selected."

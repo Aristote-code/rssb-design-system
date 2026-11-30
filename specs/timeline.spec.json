@@ -47,7 +47,7 @@
         "sm",
         "md"
       ],
-      "default": null,
+      "default": "md",
       "required": false,
       "source": "own",
       "description": "md (default): 40 indicators. sm: 32 indicators, for a side panel, a Drawer or a phone."
@@ -254,7 +254,7 @@
     },
     {
       "name": "md",
-      "default": false,
+      "default": true,
       "use": "40 indicators (Avatar md, FeaturedIcon md). The default: a history card or a full page.",
       "tokens": [
         "avatar-40"

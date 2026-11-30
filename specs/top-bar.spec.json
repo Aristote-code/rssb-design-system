@@ -57,7 +57,7 @@
         "h1",
         "p"
       ],
-      "default": null,
+      "default": "h1",
       "required": false,
       "source": "own",
       "description": "The title's element: \"h1\" (default, the page's heading). \"p\" when the page already has its <h1> below the bar and the bar repeats the section's name."
@@ -89,7 +89,7 @@
     {
       "name": "menuButton",
       "type": "boolean",
-      "default": null,
+      "default": true,
       "required": false,
       "source": "own",
       "description": "Draw the Menu button that opens the Side navigation drawer (inside a SideNavigationProvider, below 1024). Default true."

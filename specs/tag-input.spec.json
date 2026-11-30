@@ -79,7 +79,7 @@
         "md",
         "lg"
       ],
-      "default": null,
+      "default": "md",
       "required": false,
       "source": "own",
       "description": "sm 36, md 40 (default), lg 48 as the least height; the box grows with its Tags."
@@ -151,7 +151,7 @@
     {
       "name": "normalize",
       "type": "(value: string) => string",
-      "default": null,
+      "default": "(v: string) => v.trim()",
       "required": false,
       "source": "own",
       "description": "Turns a value into the form kept (trimmed by default): lower case for emails, digits only for phone numbers."
@@ -290,7 +290,7 @@
     },
     {
       "name": "md",
-      "default": false,
+      "default": true,
       "use": "40 tall (control-md-height) at least, content-regular text and options. The default: forms, pages and dialogs.",
       "height": {
         "token": "control-md-height",

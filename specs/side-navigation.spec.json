@@ -97,7 +97,7 @@
     {
       "name": "aria-label",
       "type": "string",
-      "default": null,
+      "default": "Main",
       "required": false,
       "source": "own",
       "description": "The landmark's name. Default \"Main\"."

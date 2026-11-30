@@ -1,0 +1,784 @@
+
+
+===== FRAME 01-overview =====
+01-overview" id="frame-overview" aria-label="Button group / 01 Overview" class="figma-frame overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Components
+Actions
+Button group
+Overview
+Description
+Two to five related actions joined into one bar, so they read as one set: Print and Download on a statement, Previous and Next month. Each item acts at once; an item can also be a toggle that stays pressed.
+Three sizes match the buttons beside it. Every item has the outline button's look and shares its edge with the next; there are no primary or red items.
+Documentation
+/components/button-group
+Actions
+Button group
+Approved
+Overview
+At a glance
+3 sizes
+Small 36px, Medium 40px, Large 48px: the button heights
+5 states
+Default, Hover, Focus (keyboard), Pressed, Disabled
+2 to 5 items
+All alike: every item a verb with an icon, a verb alone, or an icon alone
+3 languages
+Kinyarwanda, English and French. Labels never wrap or shrink: on a phone keep to three short labels, or use icons alone.
+
+===== FRAME 02-anatomy =====
+02-anatomy" id="frame-anatomy" aria-label="Button group / 02 Anatomy and rules" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Button group
+02 / 09
+Anatomy
+Anatomy and rules
+The parts every Button group is made of, and the rules for using one.
+1
+2
+Assign
+3
+4
+Assign
+Ask for documents
+Print
+Assign
+5
+Open now
+Pharmacy
+Open now
+6
+7
+Parts
+1
+Bar
+The group: one soft grey 1px edge around every item, 8px corners on the outer ends only, and one light shadow.
+2
+Leading icon
+Optional and decorative: 16px at small, 20px at medium and large, 8px from the label. Linear, and bold while a toggle is on.
+3
+Label
+A verb, one or two words, in sentence case: 14px bold text at small and medium, 16px at large, as on a button. It never wraps or shrinks.
+4
+Shared edge
+Items share their edges: one 1px soft grey line between two items.
+5
+Item
+36px, 40px or 48px tall, 16px from each side to its content; each item is its own button. An item with an icon alone is square.
+6
+Pressed item
+A toggle that is on: a light grey fill, the label in the main text colour and a bold icon. Several toggles may be on.
+7
+Focus ring
+On keyboard focus only: 2px wide and 2px away, around the item and above its neighbours. Never removed.
+The rules
+7 rules for using a Button group. The Don'ts and do's frame shows common mistakes, each with its fix.
+01
+Related actions
+Actions that act at once on the same thing. Choosing one view out of several, such as Month or Year, is a segmented control; an answer in a form is a radio group; Cancel and Submit at the end of a form are separate buttons in the action footer.
+02
+Two to five, on a phone too
+Items never wrap or shrink: on a phone keep to three short labels, drop the icons, or use icons alone. More actions, or rare ones, go in a dropdown menu opened by a button beside the group.
+03
+Name the group
+Every group has a name screen readers say, such as Claim actions or Zoom, and every item with an icon alone has its own, such as Zoom in.
+04
+All items alike
+Every item a verb with an icon, or every item a verb alone, or every item an icon alone.
+05
+Pressed only for a toggle
+Pressed is for a toggle that stays on until it is pressed again, such as Open now or Show map; an action has no pressed state. Several toggles may be on.
+06
+Size matches the row
+Small in a table toolbar or a document viewer, medium beside medium buttons and fields, large beside large buttons.
+07
+One look
+No primary or red items; a removal that needs confirming opens a dialog. Only the group's place may change, never its look.
+
+===== FRAME 03-matrix =====
+03-matrix" id="frame-matrix" aria-label="Button group / 03 Sizes and states" class="figma-frame figma-frame-wide overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Button group
+03 / 09
+States
+Sizes and states
+Every size with each kind of content, in every state. The state is drawn on one item, the middle one of three or the second of two; hover and keyboard focus are drawn as they look, and a disabled item has no hover.
+Small, 36px
+In a dense toolbar: a table toolbar or a document viewer, beside small buttons.
+State
+Default
+Hover
+Focus (keyboard)
+Pressed
+Disabled
+Label and icon
+Assign
+Ask for documents
+Print
+Assign
+Ask for documents
+Print
+Assign
+Ask for documents
+Print
+Assign
+Ask for documents
+Print
+Assign
+Ask for documents
+Print
+Label
+Assign
+Ask for documents
+Print
+Assign
+Ask for documents
+Print
+Assign
+Ask for documents
+Print
+Assign
+Ask for documents
+Print
+Assign
+Ask for documents
+Print
+Icon only
+Medium, 40px
+The default: over a record or a list, beside medium buttons and fields.
+State
+Default
+Hover
+Focus (keyboard)
+Pressed
+Disabled
+Label and icon
+Assign
+Ask for documents
+Print
+Assign
+Ask for documents
+Print
+Assign
+Ask for documents
+Print
+Assign
+Ask for documents
+Print
+Assign
+Ask for documents
+Print
+Label
+Assign
+Ask for documents
+Print
+Assign
+Ask for documents
+Print
+Assign
+Ask for documents
+Print
+Assign
+Ask for documents
+Print
+Assign
+Ask for documents
+Print
+Icon only
+Large, 48px
+Beside large buttons on a phone screen, with large targets.
+State
+Default
+Hover
+Focus (keyboard)
+Pressed
+Disabled
+Label and icon
+Assign
+Ask for documents
+Print
+Assign
+Ask for documents
+Print
+Assign
+Ask for documents
+Print
+Assign
+Ask for documents
+Print
+Assign
+Ask for documents
+Print
+Label
+Assign
+Ask for documents
+Print
+Assign
+Ask for documents
+Print
+Assign
+Ask for documents
+Print
+Assign
+Ask for documents
+Print
+Assign
+Ask for documents
+Print
+Icon only
+
+===== FRAME 04-matrix-dark =====
+04-matrix-dark" data-theme="dark" id="frame-matrix-dark" aria-label="Button group / 04 Sizes and states on the dark theme" class="figma-frame figma-frame-wide overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Button group
+04 / 09
+States
+Sizes and states on the dark theme
+The same grid on the dark theme.
+Small, 36px
+In a dense toolbar: a table toolbar or a document viewer, beside small buttons.
+State
+Default
+Hover
+Focus (keyboard)
+Pressed
+Disabled
+Label and icon
+Assign
+Ask for documents
+Print
+Assign
+Ask for documents
+Print
+Assign
+Ask for documents
+Print
+Assign
+Ask for documents
+Print
+Assign
+Ask for documents
+Print
+Label
+Assign
+Ask for documents
+Print
+Assign
+Ask for documents
+Print
+Assign
+Ask for documents
+Print
+Assign
+Ask for documents
+Print
+Assign
+Ask for documents
+Print
+Icon only
+Medium, 40px
+The default: over a record or a list, beside medium buttons and fields.
+State
+Default
+Hover
+Focus (keyboard)
+Pressed
+Disabled
+Label and icon
+Assign
+Ask for documents
+Print
+Assign
+Ask for documents
+Print
+Assign
+Ask for documents
+Print
+Assign
+Ask for documents
+Print
+Assign
+Ask for documents
+Print
+Label
+Assign
+Ask for documents
+Print
+Assign
+Ask for documents
+Print
+Assign
+Ask for documents
+Print
+Assign
+Ask for documents
+Print
+Assign
+Ask for documents
+Print
+Icon only
+Large, 48px
+Beside large buttons on a phone screen, with large targets.
+State
+Default
+Hover
+Focus (keyboard)
+Pressed
+Disabled
+Label and icon
+Assign
+Ask for documents
+Print
+Assign
+Ask for documents
+Print
+Assign
+Ask for documents
+Print
+Assign
+Ask for documents
+Print
+Assign
+Ask for documents
+Print
+Label
+Assign
+Ask for documents
+Print
+Assign
+Ask for documents
+Print
+Assign
+Ask for documents
+Print
+Assign
+Ask for documents
+Print
+Assign
+Ask for documents
+Print
+Icon only
+
+===== FRAME 05-properties =====
+05-properties" id="frame-properties" aria-label="Button group / 05 Properties" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Button group
+05 / 09
+Properties
+Properties
+Each property of the group, then of each item, ButtonGroupItem: the values it takes, its default and what it changes, with live examples.
+size
+Small, medium or large for every item: the heights of the buttons and fields beside the group.
+Values
+sm
+md
+lg
+Default
+"md"
+Print
+Download
+"sm"
+Print
+Download
+"md"
+Print
+Download
+"lg"
+aria-label
+The name screen readers say for the group, such as Claim actions. Required, unless a visible heading already names the group.
+Values
+string
+Default
+required, or a visible heading
+children
+Two to five items.
+Values
+ReactNode
+Default
+required
+Print
+Download
+two items
+Assign
+Ask for documents
+Print
+three items
+Other attributes
+Standard attributes of the element, such as an id or a click handler. Class and style are for layout only, such as margin and width.
+className
+string
+Layout only: margin and placement. Never colour, height, padding or corners.
+ButtonGroupItem
+One action of the group: a verb with an optional leading icon, or an icon alone. It also takes the standard attributes of a button, such as disabled for an action that cannot be used now.
+leadingIcon
+A decorative RSSB icon before the label, sized by the group: 16px at small, 20px at medium and large. Bold while a toggle is on.
+Values
+an RSSB icon name
+Default
+not set
+Print
+Download
+none
+Print
+Download
+an icon each
+iconOnly
+A square item with one icon and no label. It needs a name screen readers say, such as Zoom in.
+Values
+boolean
+Default
+false
+true: Previous and Next month
+pressed
+Makes the item a toggle that stays on: on or off. Left out for an action that happens once.
+Values
+boolean
+Default
+not set: an action
+Open now
+Pharmacy
+true and false: toggles
+children
+The action's verb, one or two words, such as Archive, Edit or Next; with an icon alone, the icon.
+Values
+ReactNode
+Default
+not set
+
+===== FRAME 06-spacing-tokens =====
+06-spacing-tokens" id="frame-spacing-tokens" aria-label="Button group / 06 Spacing and tokens" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Button group
+06 / 09
+Specification
+Spacing and tokens
+The measurements of each size and the token behind every part and state: the button tokens, so a group lines up with the buttons beside it. Change a token, never a single group.
+Sizes
+Height, padding, icon and label per size, measured on the first item. Padding is measured from the outer edge, border included.
+36px
+16px
+16px
+8px
+14px/20px
+Print
+16px
+Print
+Download
+Small
+In a dense toolbar: a table toolbar or a document viewer, beside small buttons.
+Height
+36px
+button-sm-height
+Padding x
+16px
+button-sm-padding-x
+Icon to label
+8px
+button-sm-gap
+Icon
+16px
+button-sm-icon
+Label
+14px/20px bold
+button-sm-label
+Icon alone
+36px square
+button-sm-height
+Shared edge
+1px
+border-width
+Outer corners
+8px
+button-radius
+40px
+16px
+20px
+8px
+14px/20px
+Print
+16px
+Print
+Download
+Medium
+Default
+The default: over a record or a list, beside medium buttons and fields.
+Height
+40px
+button-md-height
+Padding x
+16px
+button-md-padding-x
+Icon to label
+8px
+button-md-gap
+Icon
+20px
+button-md-icon
+Label
+14px/20px bold
+button-md-label
+Icon alone
+40px square
+button-md-height
+Shared edge
+1px
+border-width
+Outer corners
+8px
+button-radius
+48px
+16px
+20px
+8px
+16px/24px
+Print
+16px
+Print
+Download
+Large
+Beside large buttons on a phone screen, with large targets.
+Height
+48px
+button-lg-height
+Padding x
+16px
+button-lg-padding-x
+Icon to label
+8px
+button-lg-gap
+Icon
+20px
+button-lg-icon
+Label
+16px/24px bold
+button-lg-label
+Icon alone
+48px square
+button-lg-height
+Shared edge
+1px
+border-width
+Outer corners
+8px
+button-radius
+Colour tokens
+What changes in each state, and the colour tokens it uses. The focus ring is 2px wide and 2px away from the item.
+Default
+Print
+Download
+White items with the label and icon in the secondary text colour; the bar shares one soft grey edge and one light shadow.
+text-secondary
+label and icon
+bg-surface
+fill
+border-soft
+edge
+shadow-control
+shadow
+Hover
+Print
+Download
+The item's fill steps to light grey and its label to the main text colour; pressing it down steps the fill one shade darker.
+bg-muted
+fill
+text-primary
+label and icon
+bg-muted-hover
+fill while pressed down
+Focus (keyboard)
+Print
+Download
+On keyboard focus the focus ring appears around the item, above its neighbours. Every item is its own stop.
+border-focus
+focus ring
+Pressed
+Print
+Download
+A toggle that is on stays light grey with the label in the main text colour, and its icon turns bold.
+bg-muted
+fill
+text-primary
+label and icon
+Disabled
+Print
+Download
+The label and icon fade and the item's edge turns pale; no hover, and the keyboard skips it.
+text-neutral-disabled
+label and icon
+border-soft-disabled
+edge
+Other tokens
+Tokens Button group uses that are not in the tables above.
+focus-ring-width
+2px
+focus-ring-offset
+2px
+duration-fast
+150ms
+ease-standard
+cubic-bezier(0.4, 0, 0.2, 1)
+font-sans
+"DM Sans", system-ui, sans-serif
+
+===== FRAME 07-donts-dos =====
+07-donts-dos" id="frame-donts-dos" aria-label="Button group / 07 Don'ts and do's" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Button group
+07 / 09
+Guidelines
+Don'ts and do's
+The mistakes to avoid come first, each beside its fix. Then the patterns to copy.
+Don'ts
+4 mistakes, each with the fix on its right.
+[code] import { ButtonGroup, ButtonGroupItem } from "@/components/ui/button-group";
+export function Actions() {
+return (
+<ButtonGroup variant="primary" aria-label="Claim actions">
+<ButtonGroupItem>Approve</ButtonGroupItem>
+<ButtonGroupItem>Reject</ButtonGroupItem>
+</ButtonGroup>
+);
+}
+Don't
+A variant that does not exist
+A primary look on a group: Approve and Reject read as two equal actions in one bar.
+Reject
+Approve
+Do
+The fix
+A group has one look. A decision with a main action is two separate buttons, outline then primary, or the action footer at the end of the review.
+[code] export function Zoom() {
+return (
+<div role="group" aria-label="Zoom" className="inline-flex">
+<button type="button" className="rounded-s-md border border-soft px-12">Zoom out</button>
+<button type="button" className="rounded-e-md border border-soft px-12">Zoom in</button>
+</div>
+);
+}
+Don't
+A group built from raw buttons
+Two plain buttons styled by hand: no shared edge, no states, and not the RSSB items.
+Zoom out
+Zoom in
+Do
+The fix
+The RSSB button group with two items, named Zoom; items with an icon alone each need a name of their own, such as Zoom in.
+[code] import { ButtonGroup, ButtonGroupItem } from "@/components/ui/button-group";
+export function Actions() {
+return (
+<ButtonGroup size="xs" aria-label="Statement">
+<ButtonGroupItem>Print</ButtonGroupItem>
+<ButtonGroupItem>Download</ButtonGroupItem>
+</ButtonGroup>
+);
+}
+Don't
+A size that does not exist
+An extra-small size the group does not have.
+Print
+Download
+Do
+The fix
+Small, medium or large, matching the buttons beside it.
+Month
+Year
+Don't
+One view out of several as a button group
+Month and Year are two views of one chart, so they are a choice of one, not two actions.
+[code] import { ButtonGroup, ButtonGroupItem } from "@/components/ui/button-group";
+export function ChartRange() {
+return (
+<ButtonGroup aria-label="Range">
+<ButtonGroupItem pressed>Month</ButtonGroupItem>
+<ButtonGroupItem pressed={false}>Year</ButtonGroupItem>
+</ButtonGroup>
+);
+}
+Month
+Year
+Do
+The fix
+A choice of one view is a segmented control: one option is always chosen and the arrow keys move between options.
+Do's
+6 patterns from RSSB screens.
+Assign
+Ask for documents
+Print
+Do
+Actions on a claim
+Three actions on one claim, each a verb with an icon, small in a dense header row.
+Do
+Previous and Next month
+Two icons alone, each with its own name for screen readers.
+Open now
+Pharmacy
+Do
+Toggles on a facility map
+Two toggles that stay on until pressed again: Open now is on, Pharmacy is off. Several can be on.
+Import
+Export
+Do
+Import and Export beside a search
+Two actions on the employee list, at the medium size beside the search field.
+Previous
+Next
+Do
+A disabled item
+On the first page there is no Previous: the item is faded and the keyboard skips it.
+Modifier
+Supprimer
+Do
+French labels
+Two French labels with icons: Modifier and Supprimer.
+
+===== FRAME 08-rssb-screens =====
+08-rssb-screens" id="frame-rssb-screens" aria-label="Button group / 08 In RSSB screens" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Button group
+08 / 09
+Examples
+In RSSB screens
+Button group inside the RSSB app shell at desktop width, as members and employers see it.
+Member: monthly statement
+Previous and Next month as icons alone beside the month, and Print and Download as one group of actions on the statement.
+Skip to main content
+Home
+Payments
+Claims
+Card
+Profile
+Language:
+English
+EN
+M
+Mukamana Claudine
+Member
+Statements
+November 2026
+Print
+Download
+Contributions for November 2026EmployerAmount (RWF)StatusInyange Industries Ltd186,400
+Paid
+Employer: employees
+Import and Export as one group at the medium size, beside the search field, above the list they act on.
+Skip to main content
+Employer portal
+Inyange Industries Ltd
+Dashboard
+Declarations
+Contributions
+Employees
+Settings
+Language:
+English
+EN
+U
+Uwase Mutoni
+Employer administrator
+Inyange Industries Ltd
+Employees
+Everyone who works for Inyange Industries Ltd.
+Search employees
+Import
+Export
+EmployeesEmployeeMember IDMukamana Claudine40021734Niyonzima Jean Bosco40038812Uwimana Aline40051290
+
+===== FRAME 09-footer =====
+09-footer" id="frame-footer" aria-label="Button group / 09 Footer" class="figma-frame overflow-hidden rounded-xl bg-surface">RSSB Design System
+Rwanda Social Security Board
+Component
+Button group
+Generated
+29 November 2026

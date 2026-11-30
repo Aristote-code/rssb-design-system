@@ -35,7 +35,7 @@ export function MonthlyContributions() {
               </th>
               <td className="whitespace-nowrap px-12 py-8 text-end text-caption-regular text-primary">{m.amount}</td>
               <td className="px-12 py-8">
-                <Badge variant={m.variant}>
+                <Badge variant={m.variant} showDot>
                   {m.status}
                 </Badge>
               </td>

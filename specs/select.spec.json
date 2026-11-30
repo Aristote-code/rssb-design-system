@@ -448,11 +448,11 @@
     },
     {
       "name": "hint",
-      "description": "One sentence between the label and the error: what the choice means or where to find it (The main activity on your RDB registration certificate)."
+      "description": "One sentence under the box: what the choice means or where to find it (The main activity on your RDB registration certificate). The error takes its place while there is one."
     },
     {
       "name": "error",
-      "description": "What to choose, between the hint and the box (Select the district you live in)."
+      "description": "What to choose, under the box in place of the hint, with the status-error icon (Select the district you live in)."
     },
     {
       "name": "placeholder",

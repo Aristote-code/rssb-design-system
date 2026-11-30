@@ -1,0 +1,2197 @@
+
+
+===== FRAME 01-overview =====
+01-overview" id="frame-overview" aria-label="Button / 01 Overview" class="figma-frame overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Components
+Actions
+Button
+Overview
+Description
+Starts an action, such as submitting a form, saving changes or opening a dialog. When it takes people to another page, it is drawn the same way but works as a link.
+Eight variants set how loud the action is, from the one primary on a view to a quiet ghost in a table row. Three sizes match the fields beside them, and every state is drawn from tokens.
+Documentation
+/components/button
+Actions
+Button
+Approved
+Overview
+At a glance
+8 variants
+Primary, Secondary, Tertiary, Outline, Ghost, Destructive, Destructive confirm, Link
+3 sizes
+Small 36px, Medium 40px, Large 48px
+6 states
+Default, Hover, Focus (keyboard), Pressed, Disabled, Loading
+3 languages
+Kinyarwanda, English and French. Labels grow in translation, so no button has a fixed width.
+
+===== FRAME 02-anatomy =====
+02-anatomy" id="frame-anatomy" aria-label="Button / 02 Anatomy and rules" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Button
+02 / 09
+Anatomy
+Anatomy and rules
+The parts every Button is made of, and the rules for using one.
+1
+2
+3
+4
+Add dependant
+5
+Parts
+1
+Container
+Fill and edge from the variant, height and padding from the size, and one 8px radius for every variant. The link variant has no height, padding, fill or edge.
+2
+Leading icon
+Optional: an RSSB icon before the label, 16px at small and 20px at medium and large. The loading spinner takes its place.
+3
+Label
+A verb and a noun in sentence case, one to three words, such as Submit claim. Never a fixed width: labels grow in other languages.
+4
+Trailing icon
+Optional: an icon after the label for moving forward, such as the arrow on Continue.
+5
+Focus ring
+On keyboard focus only, 2px wide and 2px away: indigo, and red on the two destructive variants. Never removed.
+The rules
+12 rules for using a Button. The Don'ts and do's frame shows common mistakes, each with its fix.
+01
+One primary per view
+The primary is the action that moves the person forward; every other action uses a quieter variant. In a confirmation dialog the solid red button takes the primary's place.
+02
+Variant by job
+Secondary for a useful second action, outline for neutral ones such as Back and Cancel, tertiary for a lighter action that adds to the task, ghost for actions that repeat in rows and cards, link for an action that lines up with text.
+03
+Red for deleting or irreversible actions
+The outlined red button starts a delete or an irreversible action and opens a confirmation; the solid red button is only the last step inside it. Never solid red as a first step, never red repeated on every row, and never red for something that is not destructive, such as Sign out.
+04
+Size by context
+Medium for forms, pages and dialogs; large for one main action on a phone; small only in dense desktop tables and toolbars used with a pointer. Every control in a row has the same size. The link variant has no control height: it is as tall as its line and never sits in a row of controls.
+05
+Loading while it runs
+After the press the button shows its spinner and ignores more presses, so nothing is sent twice, and the result is announced. It is not disabled while it loads.
+06
+Disable only when unavailable
+Say why next to it. Never disable Submit until a form is valid: keep it enabled and show the errors on submit. The exception is an action that waits for work, such as Approve until every document is reviewed.
+07
+Name icon-only buttons
+A button with only an icon carries a name for screen readers that says the action, such as Search members. Icons beside a label are decoration; the label carries the meaning.
+08
+RSSB icons only
+Icons come from the RSSB set and are drawn at the button's own size: 16px at small, 20px at medium and large. Never an icon from another library.
+09
+Navigation is a link
+A button that goes to another page is drawn as a button but works as a link. Working as a link it cannot show loading, and when disabled it cannot be reached or pressed.
+10
+One submit per form
+Only the button that sends the form submits it; every other button in the form does not.
+11
+Never restyle
+No other colours, edges, shadows, heights, padding, radius or fonts. The soft edges of outline and outlined red are deliberate: never darken them. The focus ring keeps its colour. If no variant fits, ask for one.
+12
+Short labels
+A verb and a noun, sentence case, one to three words, no full stop, from the translation files.
+
+===== FRAME 03-matrix =====
+03-matrix" id="frame-matrix" aria-label="Button / 03 Variants, sizes and states" class="figma-frame figma-frame-wide overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Button
+03 / 09
+Variants
+Variants, sizes and states
+Every variant at every size, in every state, with the label alone, a leading icon, a trailing icon and the icon only (the link has no icon-only form). Hover, pressed and keyboard focus are drawn as they look.
+Primary
+The one action that moves the person forward on a view.
+State
+Default
+Hover
+Focus (keyboard)
+Pressed
+Disabled
+Loading
+Small36px
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Medium40px
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Large48px
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Secondary
+A useful second action beside the primary, such as Save draft.
+State
+Default
+Hover
+Focus (keyboard)
+Pressed
+Disabled
+Loading
+Small36px
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Medium40px
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Large48px
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Tertiary
+A lighter brand action that adds to the task, such as Add another dependant.
+State
+Default
+Hover
+Focus (keyboard)
+Pressed
+Disabled
+Loading
+Small36px
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Medium40px
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Large48px
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Outline
+Neutral actions such as Back and Cancel, and the safe choice beside a red button.
+State
+Default
+Hover
+Focus (keyboard)
+Pressed
+Disabled
+Loading
+Small36px
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Medium40px
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Large48px
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Ghost
+Actions that repeat in table rows, cards and toolbars, such as Edit.
+State
+Default
+Hover
+Focus (keyboard)
+Pressed
+Disabled
+Loading
+Small36px
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Medium40px
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Large48px
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Destructive
+Outlined red: starts a delete or an action that cannot be undone, and opens a confirmation.
+State
+Default
+Hover
+Focus (keyboard)
+Pressed
+Disabled
+Loading
+Small36px
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Medium40px
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Large48px
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Destructive confirm
+Solid red: only the last step of that confirmation, inside the dialog.
+State
+Default
+Hover
+Focus (keyboard)
+Pressed
+Disabled
+Loading
+Small36px
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Medium40px
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Large48px
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Link
+An action that lines up with text, such as the forward action in a card footer. It has no icon-only form.
+State
+Default
+Hover
+Focus (keyboard)
+Pressed
+Disabled
+Loading
+Smallline height
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Mediumline height
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Largeline height
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+
+===== FRAME 04-matrix-dark =====
+04-matrix-dark" data-theme="dark" id="frame-matrix-dark" aria-label="Button / 04 Variants on the dark theme" class="figma-frame figma-frame-wide overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Button
+04 / 09
+Variants
+Variants on the dark theme
+The same grid on the dark theme.
+Primary
+The one action that moves the person forward on a view.
+State
+Default
+Hover
+Focus (keyboard)
+Pressed
+Disabled
+Loading
+Small36px
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Medium40px
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Large48px
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Secondary
+A useful second action beside the primary, such as Save draft.
+State
+Default
+Hover
+Focus (keyboard)
+Pressed
+Disabled
+Loading
+Small36px
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Medium40px
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Large48px
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Tertiary
+A lighter brand action that adds to the task, such as Add another dependant.
+State
+Default
+Hover
+Focus (keyboard)
+Pressed
+Disabled
+Loading
+Small36px
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Medium40px
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Large48px
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Outline
+Neutral actions such as Back and Cancel, and the safe choice beside a red button.
+State
+Default
+Hover
+Focus (keyboard)
+Pressed
+Disabled
+Loading
+Small36px
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Medium40px
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Large48px
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Ghost
+Actions that repeat in table rows, cards and toolbars, such as Edit.
+State
+Default
+Hover
+Focus (keyboard)
+Pressed
+Disabled
+Loading
+Small36px
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Medium40px
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Large48px
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Destructive
+Outlined red: starts a delete or an action that cannot be undone, and opens a confirmation.
+State
+Default
+Hover
+Focus (keyboard)
+Pressed
+Disabled
+Loading
+Small36px
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Medium40px
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Large48px
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Destructive confirm
+Solid red: only the last step of that confirmation, inside the dialog.
+State
+Default
+Hover
+Focus (keyboard)
+Pressed
+Disabled
+Loading
+Small36px
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Medium40px
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Large48px
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Link
+An action that lines up with text, such as the forward action in a card footer. It has no icon-only form.
+State
+Default
+Hover
+Focus (keyboard)
+Pressed
+Disabled
+Loading
+Smallline height
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Mediumline height
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Largeline height
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+Save
+
+===== FRAME 05-properties =====
+05-properties" id="frame-properties" aria-label="Button / 05 Properties" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Button
+05 / 09
+Properties
+Properties
+Each property of Button: the values it takes, its default and what it changes, with live examples.
+variant
+How loud the action is: one primary per view, quieter variants for everything else, red only for deleting.
+Values
+primary
+secondary
+tertiary
+outline
+ghost
+destructive
+destructive-confirm
+link
+Default
+"primary"
+Save
+primary
+Save
+secondary
+Save
+tertiary
+Save
+outline
+Save
+ghost
+Save
+destructive
+Save
+destructive-confirm
+Save
+link
+size
+Small, medium or large, matching the fields beside it. Small only in dense desktop tables and toolbars.
+Values
+sm
+md
+lg
+Default
+"md"
+Submit claim
+sm
+Submit claim
+md
+Submit claim
+lg
+leadingIcon
+An RSSB icon before the label, drawn at the button's size. The spinner takes its place while loading.
+Values
+an RSSB icon name
+Default
+not set
+Add dependant
+none
+Add dependant
+"add"
+trailingIcon
+An RSSB icon after the label, for moving forward.
+Values
+an RSSB icon name
+Default
+not set
+Continue
+none
+Continue
+"arrow-right"
+iconOnly
+A square button with the icon alone. It needs a name for screen readers.
+Values
+boolean
+Default
+false
+Search members
+false
+true
+loading
+Shows the spinner and ignores more presses while the action runs, so nothing is sent twice.
+Values
+boolean
+Default
+false
+Pay contribution
+false
+Pay contribution
+true
+disabled
+Greyed out and cannot be pressed. Only when the action is truly unavailable, with the reason next to it.
+Values
+boolean
+Default
+false
+Upload document
+false
+Upload document
+true
+asChild
+Draws the button on a link instead, for going to another page.
+Values
+boolean
+Default
+false
+View claims
+false: <button>
+View claims
+true: <a>
+type
+Button (the default) does nothing on its own in a form; submit sends the form; reset clears it.
+Values
+submit
+reset
+button
+Default
+"button"
+Save draft
+"button"
+Submit claim
+"submit"
+Clear answers
+"reset"
+children
+The label: a verb and a noun, one to three words. For an icon-only button, the icon.
+Values
+ReactNode
+Default
+required
+Submit claim
+a label
+an <Icon> (iconOnly)
+aria-label
+The name screen readers say for an icon-only button: the action it does.
+Values
+string
+Default
+not set
+"Search members"
+"Download receipt for November 2026"
+Other attributes
+Standard attributes of the element, such as an id or a click handler. Class and style are for layout only, such as margin and width.
+onClick
+Runs on click, Enter or Space. Not called while loading.
+aria-labelledby
+string
+Alternative to aria-label: the id of visible text that names the button.
+aria-describedby
+string
+Points at text that explains the action, such as why it is unavailable.
+form
+string
+The id of the form to submit, when the button sits outside it.
+className
+string
+Layout only (margin, width, flex). Never colour, height, padding or radius.
+style
+Inline styles. Do not restyle a button in product UI: colours, height, padding and radius come from the variant and size.
+
+===== FRAME 06-spacing-tokens =====
+06-spacing-tokens" id="frame-spacing-tokens" aria-label="Button / 06 Spacing and tokens" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Button
+06 / 09
+Specification
+Spacing and tokens
+The measurements of each size and the token behind every part and state. Change a token, never a single button.
+Sizes
+Height, padding, gap, icon and label per size. Padding is measured from the outer edge, border included.
+36px
+16px
+16px
+8px
+14px/20px
+16px
+Add dependant
+Small
+Dense desktop tables and toolbars used with a pointer. Never on touch screens.
+Height
+36px
+button-sm-height
+Padding x
+16px
+button-sm-padding-x
+Padding y
+0px
+button-sm-padding-y
+Gap
+8px
+button-sm-gap
+Icon
+16px
+button-sm-icon
+Radius
+8px
+button-radius
+Label
+14px/20px bold
+button-sm-label
+Icon only
+36px square
+button-sm-height
+40px
+16px
+20px
+8px
+14px/20px
+16px
+Add dependant
+Medium
+Default
+The default: forms, pages and dialogs.
+Height
+40px
+button-md-height
+Padding x
+16px
+button-md-padding-x
+Padding y
+0px
+button-md-padding-y
+Gap
+8px
+button-md-gap
+Icon
+20px
+button-md-icon
+Radius
+8px
+button-radius
+Label
+14px/20px bold
+button-md-label
+Icon only
+40px square
+button-md-height
+48px
+16px
+20px
+8px
+16px/24px
+16px
+Add dependant
+Large
+One main action on a phone, and the stacked footer of a bottom sheet.
+Height
+48px
+button-lg-height
+Padding x
+16px
+button-lg-padding-x
+Padding y
+0px
+button-lg-padding-y
+Gap
+8px
+button-lg-gap
+Icon
+20px
+button-lg-icon
+Radius
+8px
+button-radius
+Label
+16px/24px bold
+button-lg-label
+Icon only
+48px square
+button-lg-height
+Link variant
+No height, padding, fill or edge: the label sets the line. The icon sits 4px from the label at every size.
+Pay contribution
+Small
+Label
+14px/20px bold
+caption-bold
+Icon
+16px
+icon-16
+Gap
+4px
+space-4
+Target
+24px tall
+space-2 above and below
+Pay contribution
+Medium
+Label
+16px/24px bold
+content-bold
+Icon
+20px
+icon-20
+Gap
+4px
+space-4
+Target
+24px tall
+line height
+Pay contribution
+Large
+Label
+16px/24px bold
+content-bold
+Icon
+20px
+icon-20
+Gap
+4px
+space-4
+Target
+24px tall
+line height
+Colour tokens
+Fill, label and edge of each variant in each state. The focus ring is 2px wide and 2px away.
+Primary
+Add dependant
+Default
+bg-primary
+fill
+text-on-primary
+label
+None (transparent)
+edge
+Hover
+bg-primary-hover
+fill
+text-on-primary
+label
+None (transparent)
+edge
+Focus (keyboard)
+bg-primary
+fill
+text-on-primary
+label
+None (transparent)
+edge
+border-focus
+focus ring
+Pressed
+bg-primary-pressed
+fill
+text-on-primary
+label
+None (transparent)
+edge
+Disabled
+bg-primary-disabled
+fill
+text-on-primary-disabled
+label
+None (transparent)
+edge
+Loading
+bg-primary
+fill
+text-on-primary
+label
+None (transparent)
+edge
+Secondary
+Add dependant
+Default
+bg-secondary
+fill
+text-on-secondary
+label
+None (transparent)
+edge
+Hover
+bg-secondary-hover
+fill
+text-on-secondary-hover
+label
+None (transparent)
+edge
+Focus (keyboard)
+bg-secondary
+fill
+text-on-secondary
+label
+None (transparent)
+edge
+border-focus
+focus ring
+Pressed
+bg-primary-subtle
+fill
+text-on-secondary-hover
+label
+None (transparent)
+edge
+Disabled
+bg-secondary-disabled
+fill
+text-link-disabled
+label
+None (transparent)
+edge
+Loading
+bg-secondary
+fill
+text-on-secondary
+label
+None (transparent)
+edge
+Tertiary
+Add dependant
+Default
+None (transparent)
+fill
+text-on-secondary
+label
+None (transparent)
+edge
+Hover
+bg-primary-subtle
+fill
+text-on-secondary-hover
+label
+None (transparent)
+edge
+Focus (keyboard)
+None (transparent)
+fill
+text-on-secondary
+label
+None (transparent)
+edge
+border-focus
+focus ring
+Pressed
+bg-primary-subtle-pressed
+fill
+text-on-secondary-hover
+label
+None (transparent)
+edge
+Disabled
+None (transparent)
+fill
+text-link-disabled
+label
+None (transparent)
+edge
+Loading
+None (transparent)
+fill
+text-on-secondary
+label
+None (transparent)
+edge
+Outline
+Add dependant
+Default
+bg-surface
+fill
+text-secondary
+label
+border-soft
+edge
+shadow-control
+shadow
+Hover
+bg-muted
+fill
+text-primary
+label
+border-soft
+edge
+shadow-control
+shadow
+Focus (keyboard)
+bg-surface
+fill
+text-secondary
+label
+border-soft
+edge
+shadow-control
+shadow
+border-focus
+focus ring
+Pressed
+bg-muted-hover
+fill
+text-primary
+label
+border-soft
+edge
+shadow-control
+shadow
+Disabled
+bg-surface
+fill
+text-neutral-disabled
+label
+border-soft-disabled
+edge
+None
+shadow
+Loading
+bg-surface
+fill
+text-secondary
+label
+border-soft
+edge
+shadow-control
+shadow
+Ghost
+Add dependant
+Default
+None (transparent)
+fill
+text-secondary
+label
+None (transparent)
+edge
+Hover
+bg-muted
+fill
+text-primary
+label
+None (transparent)
+edge
+Focus (keyboard)
+None (transparent)
+fill
+text-secondary
+label
+None (transparent)
+edge
+border-focus
+focus ring
+Pressed
+bg-muted-hover
+fill
+text-primary
+label
+None (transparent)
+edge
+Disabled
+None (transparent)
+fill
+text-neutral-disabled
+label
+None (transparent)
+edge
+Loading
+None (transparent)
+fill
+text-secondary
+label
+None (transparent)
+edge
+Destructive
+Add dependant
+Default
+bg-surface
+fill
+text-error
+label
+border-error-soft
+edge
+shadow-control
+shadow
+Hover
+bg-error-subtle
+fill
+text-error
+label
+border-error-soft
+edge
+shadow-control
+shadow
+Focus (keyboard)
+bg-surface
+fill
+text-error
+label
+border-error-soft
+edge
+shadow-control
+shadow
+border-focus-error
+focus ring
+Pressed
+bg-error-subtle-pressed
+fill
+text-error-pressed
+label
+border-error-soft
+edge
+shadow-control
+shadow
+Disabled
+bg-surface
+fill
+text-error-disabled
+label
+border-error-disabled
+edge
+None
+shadow
+Loading
+bg-surface
+fill
+text-error
+label
+border-error-soft
+edge
+shadow-control
+shadow
+Destructive confirm
+Add dependant
+Default
+bg-error
+fill
+text-on-error
+label
+None (transparent)
+edge
+Hover
+bg-error-hover
+fill
+text-on-error
+label
+None (transparent)
+edge
+Focus (keyboard)
+bg-error
+fill
+text-on-error
+label
+None (transparent)
+edge
+border-focus-error
+focus ring
+Pressed
+bg-error-pressed
+fill
+text-on-error
+label
+None (transparent)
+edge
+Disabled
+bg-error-disabled
+fill
+text-on-error-disabled
+label
+None (transparent)
+edge
+Loading
+bg-error
+fill
+text-on-error
+label
+None (transparent)
+edge
+Link
+Add dependant
+Default
+None (transparent)
+fill
+text-link
+label
+None (transparent)
+edge
+Hover
+None (transparent)
+fill
+text-link-hover
+label
+None (transparent)
+edge
+Focus (keyboard)
+None (transparent)
+fill
+text-link
+label
+None (transparent)
+edge
+border-focus
+focus ring
+Pressed
+None (transparent)
+fill
+text-link-hover
+label
+None (transparent)
+edge
+Disabled
+None (transparent)
+fill
+text-link-disabled
+label
+None (transparent)
+edge
+Loading
+None (transparent)
+fill
+text-link
+label
+None (transparent)
+edge
+Other tokens
+Tokens Button uses that are not in the tables above.
+font-sans
+"DM Sans", system-ui, sans-serif
+focus-ring-width
+2px
+focus-ring-offset
+2px
+duration-fast
+150ms
+ease-standard
+cubic-bezier(0.4, 0, 0.2, 1)
+
+===== FRAME 07-donts-dos =====
+07-donts-dos" id="frame-donts-dos" aria-label="Button / 07 Don'ts and do's" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Button
+07 / 09
+Guidelines
+Don'ts and do's
+The mistakes to avoid come first, each beside its fix. Then the patterns to copy.
+Don'ts
+6 mistakes, each with the fix on its right.
+YesOK
+Don't
+Two primaries and labels that say nothing
+[code] import { Button } from "@/components/ui/button";
+export function RemoveDependantFooter() {
+return (
+<div className="flex gap-8">
+<Button>Yes</Button>
+<Button>OK</Button>
+</div>
+);
+}
+Keep dependantRemove dependant
+Do
+The fix
+One confirm button that repeats the verb, solid red because it is the last step of a destructive confirmation, and a safe outline choice before it.
+[code] import { Button } from "@/components/ui/button";
+export function RemoveDependantFooter() {
+return (
+<div className="flex gap-8">
+<Button variant="outline">Keep dependant</Button>
+<Button variant="destructive-confirm">Remove dependant</Button>
+</div>
+);
+}
+Claim CL-2026-0412
+Delete
+Don't
+Solid red as the first step
+Solid red in a table row deletes on one press and shouts on every row.
+[code] import { Button } from "@/components/ui/button";
+export function ClaimRow({ onDelete }: { onDelete: () => void }) {
+return (
+<div className="flex justify-end gap-4">
+<Button variant="destructive-confirm" size="sm" onClick={onDelete}>
+Delete
+</Button>
+</div>
+);
+}
+Claim CL-2026-0412
+Delete claim
+Do
+The fix
+The row offers a quiet action that opens the confirmation: a small ghost button, or an item in the row's actions menu. The solid red button lives only in that dialog. The outlined red button is for a single delete on a page, a card or a menu, never on every row.
+[code] import { Button } from "@/components/ui/button";
+export function ClaimRow({ claimId, onAskDelete }: { claimId: string; onAskDelete: () => void }) {
+return (
+<div className="flex justify-end gap-4">
+<Button variant="ghost" size="sm" onClick={onAskDelete} aria-describedby={`claim-${claimId}`}>
+Delete claim
+</Button>
+</div>
+);
+}
+[code] export function SubmitClaim() {
+return <button className="h-[40px] rounded-[8px] bg-[#3725c7] px-[16px] text-white">Submit Claim</button>;
+}
+Don't
+A hand-styled button
+Submit claim
+Do
+The fix
+The component carries the colours, height, radius and focus ring; the label is sentence case.
+[code] import { Button } from "@/components/ui/button";
+export function SubmitClaim() {
+return <Button type="submit">Submit claim</Button>;
+}
+BackSubmit claim
+Don't
+A link Button as the main action of a form
+A link has no control height, so it does not line up with the medium field and button around it, and it reads as a way out, not the step forward.
+[code] import { Button } from "@/components/ui/button";
+export function ClaimFooter({ onBack }: { onBack: () => void }) {
+return (
+<div className="flex items-center gap-8">
+<Button variant="outline" onClick={onBack}>
+Back
+</Button>
+<Button variant="link" type="submit">
+Submit claim
+</Button>
+</div>
+);
+}
+BackSubmit claim
+Do
+The fix
+The step forward is the primary; a link button is only for an action that lines up with text, in a card footer or a sentence.
+[code] import { Button } from "@/components/ui/button";
+export function ClaimFooter({ onBack }: { onBack: () => void }) {
+return (
+<div className="flex items-center gap-8">
+<Button variant="outline" onClick={onBack}>
+Back
+</Button>
+<Button type="submit">Submit claim</Button>
+</div>
+);
+}
+[code] import { Button } from "@/components/ui/button";
+import { X } from "lucide-react";
+export function CancelPayment({ busy }: { busy: boolean }) {
+return (
+<Button variant="danger" size="large" isLoading={busy} icon={<X />}>
+Cancel payment
+</Button>
+);
+}
+Don't
+Props from another library
+Cancel payment
+Do
+The fix
+Use the RSSB names for the variant, the size, the loading state and the icon, never names or icons from another library.
+[code] import { Button } from "@/components/ui/button";
+export function CancelPayment({ busy }: { busy: boolean }) {
+return (
+<Button variant="destructive" size="lg" loading={busy} leadingIcon="close">
+Cancel payment
+</Button>
+);
+}
+Don't
+An unlabelled icon button that navigates
+[code] import { Button } from "@/components/ui/button";
+import { Icon } from "@/components/ui/icon";
+export function SearchMembers({ go }: { go: (href: string) => void }) {
+return (
+<Button iconOnly variant="ghost" onClick={() => go("/members/search")}>
+<Icon name="search-normal" />
+</Button>
+);
+}
+Do
+The fix
+Going to another page is a link drawn as a button, and the icon-only button has a name for screen readers.
+[code] import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import { Icon } from "@/components/ui/icon";
+export function SearchMembers() {
+return (
+<Button asChild iconOnly variant="ghost" aria-label="Search members">
+<Link href="/members/search">
+<Icon name="search-normal" />
+</Link>
+</Button>
+);
+}
+Do's
+11 patterns from RSSB screens.
+BackSave draft
+Submit claim
+Do
+Claim form actions
+Back, save, submit: one primary, the others quieter, submit shows progress.
+You are paying 45,000 RWF for November 2026.
+Change amount
+Pay 45,000 RWF
+Do
+Contribution payment confirmation
+The pay button loads while the payment runs and the result is announced.
+Deleting a draft claim removes its answers and attachments.
+Delete claim
+Do
+Starting a destructive action
+On the claim page the button is outlined red and only opens the confirmation; nothing is deleted yet.
+Keep claimDelete claim
+Do
+Dialog footer: the last step of a confirmation
+The dialog title asks "Delete claim?" and its body names what will be lost. The confirm button is solid red, repeats the verb, comes last and loads while the claim is deleted; the safe choice is outline.
+Keza Uwase
+Daughter
+EditView details
+Do
+Table row actions
+Repeated actions are small ghost buttons; each one is tied to its row for screen readers.
+No claims yet
+When you claim a medical or pension benefit, it appears here.
+Start a claim
+Do
+Empty state call to action
+One primary action in the empty state. It opens another page, so it works as a link.
+English
+BackSave draftSubmit claim
+Kinyarwanda
+Subira inyumaBika by'agateganyoOhereza ubusabe
+Français
+RetourEnregistrer le brouillonSoumettre la demande
+Do
+Labels in Kinyarwanda and French
+Labels grow by half or more in translation. No button has a fixed width: the row wraps, and on a phone the buttons stack at full width in the same order.
+National ID
+16 digits, on the front of your ID card
+Sign in
+Do
+Sign in with national ID
+A full-width primary under the field it submits; the field and the button share one size. Submit stays enabled: an empty or short ID shows an error on submit.
+Pay contributionPayments open on 1 December.
+Do
+Toolbar search and an unavailable action
+Icon-only buttons carry a name for screen readers; a disabled button says why next to it.
+Pension
+November 2026 contribution
+Declared by Inyange Industries Ltd
+RWF 45,000 due by 15 December
+Pay contribution
+Do
+Card footer link
+The forward action of a card is a link button: its label starts at the content edge, in line with the title and text above it, and its arrow icon trails the label. It goes to another page, so it works as a link.
+Your contribution is paid on the 10th each month. Change date
+Do
+A follow-up action in a line of text
+A link button inside a sentence takes the size of the text around it (small in caption text, medium in body text), so the line keeps its height and the label sits on the text's baseline.
+
+===== FRAME 08-rssb-screens =====
+08-rssb-screens" id="frame-rssb-screens" aria-label="Button / 08 In RSSB screens" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Button
+08 / 09
+Examples
+In RSSB screens
+Button inside the RSSB app shell at desktop width, as members and employers see it.
+Member: maternity leave claim
+The form's footer: Back is outline, Save draft is secondary, and Submit claim is the one primary, which loads while the claim is sent.
+Skip to main content
+Home
+Payments
+Claims
+Card
+Profile
+Language:
+English
+EN
+M
+Mukamana Claudine
+Member
+Maternity leave claim
+Step 3 of 3: check your answers and send the claim.
+Your leave
+First day of leave
+Expected date of birth
+BackSave draft
+Submit claim
+Member: contribution payment
+Pay names the amount and loads while the payment runs; Change amount is the neutral way back.
+Skip to main content
+Home
+Payments
+Claims
+Card
+Profile
+Language:
+English
+EN
+M
+Mukamana Claudine
+Member
+Pay your contribution
+Voluntary pension savings, November 2026.
+Confirm your payment
+Contribution
+Pension
+Period
+November 2026
+Amount
+45,000 RWF
+Change amount
+Pay 45,000 RWF
+Employer: contribution payments
+Actions that repeat on every row are small ghost buttons; the page's one primary action sits in the page header.
+Skip to main content
+Employer portal
+Umucyo Builders Ltd
+Dashboard
+Declarations
+Contributions
+Employees
+Settings
+Language:
+English
+EN
+U
+Uwase Mutoni
+Employer administrator
+Umucyo Builders Ltd
+Contributions
+Every payment for Umucyo Builders Ltd, newest first.
+Pay contribution
+Contribution paymentsPeriodAmountActionsNovember 202645,000 RWFView
+Download receipt
+October 202645,000 RWFView
+Download receipt
+September 202642,500 RWFView
+Download receipt
+
+===== FRAME 09-footer =====
+09-footer" id="frame-footer" aria-label="Button / 09 Footer" class="figma-frame overflow-hidden rounded-xl bg-surface">RSSB Design System
+Rwanda Social Security Board
+Component
+Button
+Generated
+29 November 2026

@@ -67,8 +67,8 @@
   },
   "slots": {
     "label": "The question, a noun phrase in sentence case (Reason for your appeal). Always visible above the box; an optional field's label ends with \"(Optional)\".",
-    "hint": "One sentence between the label and the error: what to write, what to leave out (Do not include your PIN or password). Says the limit when countThreshold hides the count (Up to 500 characters).",
-    "error": "What went wrong and how to fix it, between the hint and the box (Reason for your appeal must be 1,000 characters or less).",
+    "hint": "One sentence under the box, at the start of the line (the count at its end): what to write, what to leave out (Do not include your PIN or password). Says the limit when countThreshold hides the count (Up to 500 characters). The error takes its place while there is one.",
+    "error": "What went wrong and how to fix it, under the box in place of the hint, with the status-error icon (Reason for your appeal must be 1,000 characters or less). The text stays in the box.",
     "characterLimit": "The count at the end of the line under the box, 4 below it, the hint or error at the start: caption-regular text-muted, text-error when over. Characters typed, then the limit (\"880/1,000\", characterCount); screen readers hear words (\"You have 120 characters remaining\", charactersRemaining and charactersTooMany). All from FieldTextProvider."
   },
   "inheritedProps": {

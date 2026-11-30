@@ -55,7 +55,7 @@
         "h1",
         "h2"
       ],
-      "default": null,
+      "default": "h1",
       "required": false,
       "source": "own",
       "description": "The title's element: \"h1\" (default) on its own page; \"h2\" inside a page that already has an h1 (a docs picture, a step inside a larger page)."

@@ -1,0 +1,2675 @@
+
+
+===== FRAME 01-overview =====
+01-overview" id="frame-overview" aria-label="Select / 01 Overview" class="figma-frame overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Components
+Forms
+Select
+Overview
+Description
+A labelled box that picks one value from a known list of 8 or more: a district, a month, a bank, a document type. The label sits above the box and the hint or the error under it.
+Three sizes match the buttons beside it. A press opens the RSSB list, the same panel, rows and tick as the dropdown menu, drawn from tokens, the same in every browser and in both themes.
+Documentation
+/components/select
+Forms
+Select
+Approved
+Overview
+At a glance
+3 sizes
+Small 36px, Medium 40px, Large 48px: the button heights
+7 states
+Default, Filled, Hover, Focus, Open, Error, Disabled
+8 options or more
+2 options, or 3 to 7 that people compare, are radios; hundreds, or options people search for, need a search field
+3 languages
+Kinyarwanda, English and French. Labels, hints, placeholders and options are translated; a long option ends in an ellipsis in the box and wraps in the list.
+
+===== FRAME 02-anatomy =====
+02-anatomy" id="frame-anatomy" aria-label="Select / 02 Anatomy and rules" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Select
+02 / 09
+Anatomy
+Anatomy and rules
+The parts every Select is made of, and the rules for using one.
+1
+2
+4
+Bank
+Bank of Kigali
+Select a bank
+Bank of Kigali
+BPR Bank Rwanda
+Equity Bank Rwanda
+Your pension is paid here
+3
+6
+7
+Bank
+Bank of Kigali
+Select a bank
+Bank of Kigali
+BPR Bank Rwanda
+Equity Bank Rwanda
+Bank of Kigali
+BPR Bank Rwanda
+Equity Bank Rwanda
+5
+Parts
+1
+Label
+The thing chosen, a noun phrase in sentence case, never an instruction such as Select district. An optional field ends with (Optional); a required one has no mark.
+2
+Box
+White, a soft 1px grey edge, 8px corners and a light shadow; 36px, 40px or 48px tall. It shows the placeholder in muted grey, such as Select a bank, until an option is chosen.
+3
+Chevron
+16px at every size, at the end of the box. The whole box opens the list, the chevron too.
+4
+Hint
+One sentence under the box: what the choice means or where to find it. The error takes its place while there is one.
+5
+Chosen option
+Ends with a 16px tick. When the list opens it is highlighted: a light indigo row with indigo text.
+6
+Option
+A row at least 40px tall (48px on touch screens), text that wraps in full. Options can sit under group headings.
+7
+List
+4px under the box, as wide as the box and at least 192px: a raised white panel with a grey edge and a soft shadow, at most 352px tall, then it scrolls.
+The rules
+16 rules for using a Select. The Don'ts and do's frame shows common mistakes, each with its fix.
+01
+Choose the right control
+One choice from 8 or more known options people can scan, such as districts or months. 2 options, or 3 to 7 that people compare, are radios; several choices are checkboxes; hundreds of options, or options people search for, need a search field or a first question that narrows the list.
+02
+Always a visible label
+The thing chosen, as a noun phrase in sentence case such as District, never an instruction such as Select district and never a placeholder in its place.
+03
+Every question has a placeholder
+Select a and the noun, such as Select a district, in muted grey until an option is chosen. It is never a valid answer and nothing is sent. Never pre-select an answer; only a setting or a filter starts on a sensible value.
+04
+Short options
+Sentence case, with the words that tell options apart first, as the box shows the start of a long one. No descriptions. An icon only when every option has one. A long list goes under headings, one level deep.
+05
+Order as people expect
+Closest relationship first (Spouse, Child, Parent), months in calendar order, recent years first, long neutral lists such as districts alphabetically.
+06
+Label, box, then hint
+The hint sits under the box and says what the choice means or where to find it. While there is an error, the error takes its place, in red with the error icon.
+07
+Mark only optional fields
+An optional select's label ends with (Optional); a required one has no mark. Selects inside a group show no mark, and a filter in a toolbar or table header may hide it.
+08
+Errors say what to choose
+Such as Select the district you live in. Never Invalid selection, This field is required, Please or Sorry.
+09
+Check on submit
+Check when the form is sent and take people to the error summary on a form of more than three fields, or to the first field in error. Never flag a select when someone leaves it; clear the error as soon as an option is chosen. Never disable the submit button.
+10
+Dependent selects
+A district after a province: both in one group. When the first changes, the second goes back to its placeholder and gets new options; it stays disabled until the first is chosen, with a hint that says so.
+11
+No read-only select
+For a value that cannot be changed here, show it as text or in a read-only input. Disabled is only for a choice that does not apply yet, with the reason in the hint.
+12
+Never another list
+Never a list built by hand, and never a dropdown menu to pick a form value: the dropdown menu is for actions. The two share one panel, so they look like one family.
+13
+Size by context
+Medium for forms, pages and dialogs; large for forms on a phone; small only in dense desktop toolbars and tables. A select and the button beside it share one size.
+14
+Never restyle
+Only the field's width and placement may change, never its colours, height, padding, corners or font.
+15
+Translated words
+Labels, hints, errors, placeholders and options are translated, and so are (Optional) and the hidden Error word. Never fix the width of text.
+16
+Fill in what the browser knows
+Province, district and month of birth fields let the browser offer what the person saved before.
+
+===== FRAME 03-matrix =====
+03-matrix" id="frame-matrix" aria-label="Select / 03 Sizes and states" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Select
+03 / 09
+States
+Sizes and states
+Every size, with and without a leading icon, in every state, then the open list at each size. Hover and focus are drawn as they look; the box keeps its focus look while the list is open.
+Small, 36px
+For dense desktop toolbars and tables used with a pointer, beside small buttons. Never on touch screens: its 14px text makes iPhones zoom in.
+State
+Default
+Filled
+Hover
+Focus
+Error
+Disabled
+No icon
+District
+Select a district
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+Where you live now
+District
+Huye
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+Where you live now
+District
+Huye
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+Where you live now
+District
+Huye
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+Where you live now
+District
+Select a district
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+Error:
+Select the district you live in
+District
+Select a district
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+Select your province first, then your district
+Leading icon
+District
+Select a district
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+Where you live now
+District
+Huye
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+Where you live now
+District
+Huye
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+Where you live now
+District
+Huye
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+Where you live now
+District
+Select a district
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+Error:
+Select the district you live in
+District
+Select a district
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+Select your province first, then your district
+Medium, 40px
+The default: forms, pages and dialogs, beside medium buttons.
+State
+Default
+Filled
+Hover
+Focus
+Error
+Disabled
+No icon
+District
+Select a district
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+Where you live now
+District
+Huye
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+Where you live now
+District
+Huye
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+Where you live now
+District
+Huye
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+Where you live now
+District
+Select a district
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+Error:
+Select the district you live in
+District
+Select a district
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+Select your province first, then your district
+Leading icon
+District
+Select a district
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+Where you live now
+District
+Huye
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+Where you live now
+District
+Huye
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+Where you live now
+District
+Huye
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+Where you live now
+District
+Select a district
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+Error:
+Select the district you live in
+District
+Select a district
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+Select your province first, then your district
+Large, 48px
+Forms on a phone, beside large buttons.
+State
+Default
+Filled
+Hover
+Focus
+Error
+Disabled
+No icon
+District
+Select a district
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+Where you live now
+District
+Huye
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+Where you live now
+District
+Huye
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+Where you live now
+District
+Huye
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+Where you live now
+District
+Select a district
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+Error:
+Select the district you live in
+District
+Select a district
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+Select your province first, then your district
+Leading icon
+District
+Select a district
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+Where you live now
+District
+Huye
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+Where you live now
+District
+Huye
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+Where you live now
+District
+Huye
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+Where you live now
+District
+Select a district
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+Error:
+Select the district you live in
+District
+Select a district
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+Select your province first, then your district
+Open
+The list opens 4px under the box, as wide as the box and at least 192px; the chosen option is highlighted and ticked. Rows are 40px tall, 48px on touch screens.
+State
+Open
+Small
+District
+Huye
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Medium
+District
+Huye
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Large
+District
+Huye
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+
+===== FRAME 04-matrix-dark =====
+04-matrix-dark" data-theme="dark" id="frame-matrix-dark" aria-label="Select / 04 Sizes and states on the dark theme" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Select
+04 / 09
+States
+Sizes and states on the dark theme
+The same grid on the dark theme.
+Small, 36px
+For dense desktop toolbars and tables used with a pointer, beside small buttons. Never on touch screens: its 14px text makes iPhones zoom in.
+State
+Default
+Filled
+Hover
+Focus
+Error
+Disabled
+No icon
+District
+Select a district
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+Where you live now
+District
+Huye
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+Where you live now
+District
+Huye
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+Where you live now
+District
+Huye
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+Where you live now
+District
+Select a district
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+Error:
+Select the district you live in
+District
+Select a district
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+Select your province first, then your district
+Leading icon
+District
+Select a district
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+Where you live now
+District
+Huye
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+Where you live now
+District
+Huye
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+Where you live now
+District
+Huye
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+Where you live now
+District
+Select a district
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+Error:
+Select the district you live in
+District
+Select a district
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+Select your province first, then your district
+Medium, 40px
+The default: forms, pages and dialogs, beside medium buttons.
+State
+Default
+Filled
+Hover
+Focus
+Error
+Disabled
+No icon
+District
+Select a district
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+Where you live now
+District
+Huye
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+Where you live now
+District
+Huye
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+Where you live now
+District
+Huye
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+Where you live now
+District
+Select a district
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+Error:
+Select the district you live in
+District
+Select a district
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+Select your province first, then your district
+Leading icon
+District
+Select a district
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+Where you live now
+District
+Huye
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+Where you live now
+District
+Huye
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+Where you live now
+District
+Huye
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+Where you live now
+District
+Select a district
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+Error:
+Select the district you live in
+District
+Select a district
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+Select your province first, then your district
+Large, 48px
+Forms on a phone, beside large buttons.
+State
+Default
+Filled
+Hover
+Focus
+Error
+Disabled
+No icon
+District
+Select a district
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+Where you live now
+District
+Huye
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+Where you live now
+District
+Huye
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+Where you live now
+District
+Huye
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+Where you live now
+District
+Select a district
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+Error:
+Select the district you live in
+District
+Select a district
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+Select your province first, then your district
+Leading icon
+District
+Select a district
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+Where you live now
+District
+Huye
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+Where you live now
+District
+Huye
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+Where you live now
+District
+Huye
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+Where you live now
+District
+Select a district
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+Error:
+Select the district you live in
+District
+Select a district
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+Select your province first, then your district
+Open
+The list opens 4px under the box, as wide as the box and at least 192px; the chosen option is highlighted and ticked. Rows are 40px tall, 48px on touch screens.
+State
+Open
+Small
+District
+Huye
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Medium
+District
+Huye
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Large
+District
+Huye
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+
+===== FRAME 05-properties =====
+05-properties" id="frame-properties" aria-label="Select / 05 Properties" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Select
+05 / 09
+Properties
+Properties
+Each property of Select, then of its options, SelectItem, and its option groups, SelectGroup: the values it takes, its default and what it changes, with live examples. The rule between two groups, SelectSeparator, has no properties.
+label
+The thing chosen, a noun phrase in sentence case above the box. Always visible.
+Values
+ReactNode
+Default
+required
+District
+Select a district
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+"District"
+hint
+One sentence under the box: what the choice means or where to find it.
+Values
+ReactNode
+Default
+not set
+District
+Select a district
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+none
+District
+Select a district
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+Where you live now
+one sentence
+error
+What to choose, in place of the hint. The box turns red.
+Values
+ReactNode
+Default
+not set
+District
+Select a district
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+Where you live now
+none
+District
+Select a district
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+Error:
+Select the district you live in
+a message
+placeholder
+Select a and the noun, in muted grey until an option is chosen. Every question has one; never a valid answer.
+Values
+string
+Default
+not set
+District
+Select a district
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+"Select a district"
+Period
+Last 12 months
+This month
+Last 3 months
+Last 6 months
+Last 12 months
+2025
+2024
+2023
+2022
+none: a filter on a sensible value
+size
+Small, medium or large, the heights of the buttons beside it.
+Values
+sm
+md
+lg
+Default
+"md"
+District
+Huye
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+"sm"
+District
+Huye
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+"md"
+District
+Huye
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+"lg"
+required
+No mark on the label when required; without it the label ends with (Optional).
+Values
+boolean
+Default
+false
+District (Optional)
+Select a district
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+false: (Optional)
+District
+Select a district
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+true: no mark
+hideNecessity
+Hides (Optional) on a filter in a toolbar or table header.
+Values
+boolean
+Default
+false
+Period
+Last 12 months
+This month
+Last 3 months
+Last 6 months
+Last 12 months
+2025
+2024
+2023
+2022
+true: a filter
+invalid
+The red error look without a message of its own, for a select in a group whose error names it.
+Values
+boolean
+Default
+the group's error state
+District
+Huye
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+false
+District
+Huye
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+true: no message of its own
+disabled
+Greyed out, cannot be focused and is not sent. Say why in the hint.
+Values
+boolean
+Default
+false
+District
+Select a district
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+Select your province first, then your district
+true, with the reason
+leadingIcon
+A decorative RSSB icon at the start of the box. Most selects need none.
+Values
+an RSSB icon name
+Default
+not set
+District
+Huye
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+none
+District
+Huye
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+"location"
+value
+The chosen option, set by the screen; empty shows the placeholder.
+Values
+string
+Default
+not set
+defaultValue
+The option chosen at first. Only for a setting or a filter, never the answer to a question.
+Values
+string
+Default
+not set
+District
+Select a district
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+not set: a question
+Period
+Last 12 months
+This month
+Last 3 months
+Last 6 months
+Last 12 months
+2025
+2024
+2023
+2022
+"last-12-months": a filter
+onValueChange
+What happens each time the person chooses an option.
+Values
+(value: string) => void
+Default
+not set
+name
+The form field name the chosen option is sent under. Nothing is sent while the placeholder shows.
+Values
+string
+Default
+not set
+autoComplete
+What the browser may fill for personal data: province, district, month of birth.
+Values
+string
+Default
+not set
+form
+The form the value belongs to, when the select sits outside it.
+Values
+string
+Default
+not set
+open
+Whether the list is open, set by the screen. Usually left to the select itself.
+Values
+boolean
+Default
+not set
+defaultOpen
+Opens the list at first. For pictures in the documentation only, never in a product form.
+Values
+boolean
+Default
+not set
+onOpenChange
+What happens each time the list opens or closes.
+Values
+(open: boolean) => void
+Default
+not set
+children
+The options, option groups and the rules between groups.
+Values
+ReactNode
+Default
+required
+Other attributes
+Standard attributes of the element, such as an id or a click handler. Class and style are for layout only, such as margin and width.
+id
+string
+A name for the select the screen can point to. Made up when left out.
+onBlur
+Runs when focus leaves. A select is never flagged then, only when the form is sent.
+aria-describedby
+string
+More text that describes the select, read after its error and hint.
+className
+string
+Layout only, on the whole field: margin, placement and width. Never colour, height, padding, corners or font.
+style
+Layout only. Never colours or sizes: the size and the state set them.
+SelectItem
+One option of the list: short text in sentence case, the chosen one ticked.
+value
+What the form sends when this option is chosen. Never empty: empty is the placeholder.
+Values
+string
+Default
+required
+children
+The text people see, in the list and in the box once chosen.
+Values
+string
+Default
+required
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+short text, the chosen one ticked
+disabled
+Shown faded and cannot be chosen. Prefer leaving the option out.
+Values
+boolean
+Default
+false
+August 2026
+September 2026
+October 2026
+November 2026
+December 2026
+true: months not yet ended
+leadingIcon
+A decorative 16px icon before the text, in the list only. Every option has one, or none does.
+Values
+an RSSB icon name
+Default
+not set
+SelectGroup
+A labelled group of options under a heading, one level deep, with a rule between groups.
+label
+The heading of the group, shown in the list and not selectable, such as Commercial banks.
+Values
+string
+Default
+required
+Commercial banks
+Bank of Kigali
+BPR Bank Rwanda
+Equity Bank Rwanda
+I&M Bank Rwanda
+Microfinance banks
+Unguka Bank
+Urwego Bank
+two groups
+disabled
+Every option in the group is shown faded and cannot be chosen.
+Values
+boolean
+Default
+false
+children
+The options of the group.
+Values
+ReactNode
+Default
+required
+
+===== FRAME 06-spacing-tokens =====
+06-spacing-tokens" id="frame-spacing-tokens" aria-label="Select / 06 Spacing and tokens" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Select
+06 / 09
+Specification
+Spacing and tokens
+The measurements of each size and of the list, and the token behind every part and state. Change a token, never a single select.
+Sizes
+Height, padding, icons and value per size. Padding is measured from the outer edge, border included; the label and the hint are the same at every size.
+36px
+District
+Huye
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+12px
+16px
+8px
+14px/20px
+8px
+16px
+12px
+Small
+For dense desktop toolbars and tables used with a pointer, beside small buttons. Never on touch screens: its 14px text makes iPhones zoom in.
+Height
+36px
+control-sm-height
+Padding x
+12px
+space-12
+Icon
+16px
+icon-16
+Gap
+8px
+space-8
+Value and options
+14px/20px regular
+caption-regular
+Chevron
+16px
+icon-16
+Radius
+8px
+radius-md
+Label to box
+4px
+space-4
+Box to hint
+4px
+space-4
+40px
+District
+Huye
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+12px
+20px
+8px
+16px/24px
+8px
+16px
+12px
+Medium
+Default
+The default: forms, pages and dialogs, beside medium buttons.
+Height
+40px
+control-md-height
+Padding x
+12px
+space-12
+Icon
+20px
+icon-20
+Gap
+8px
+space-8
+Value and options
+16px/24px regular
+content-regular
+Chevron
+16px
+icon-16
+Radius
+8px
+radius-md
+Label to box
+4px
+space-4
+Box to hint
+4px
+space-4
+48px
+District
+Huye
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+12px
+20px
+8px
+16px/24px
+8px
+16px
+12px
+Large
+Forms on a phone, beside large buttons.
+Height
+48px
+control-lg-height
+Padding x
+12px
+space-12
+Icon
+20px
+icon-20
+Gap
+8px
+space-8
+Value and options
+16px/24px regular
+content-regular
+Chevron
+16px
+icon-16
+Radius
+8px
+radius-md
+Label to box
+4px
+space-4
+Box to hint
+4px
+space-4
+The list
+The same at every size; only the option text follows the size of the box.
+Commercial banks
+Bank of Kigali
+BPR Bank Rwanda
+Equity Bank Rwanda
+I&M Bank Rwanda
+Microfinance banks
+Unguka Bank
+Urwego Bank
+Below the box
+4px
+space-4
+Padding inside
+4px
+space-4
+Width at least
+192px
+menu-min-width
+Height at most
+352px, then it scrolls
+menu-max-height
+Radius
+8px
+radius-md
+Option row
+40px tall at least
+control-md-height
+Option row on touch screens
+48px tall at least
+control-lg-height
+Option padding
+8px across, 8px above and below (12px on touch screens)
+space-8
+Option radius
+4px
+radius-sm
+Group heading
+14px/20px bold
+caption-bold
+Colour tokens
+What changes in each state, and the colour tokens it uses. The focus ring is 2px wide and 2px away.
+Default
+District
+Select a district
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+Where you live now
+Nothing chosen: white fill, a soft grey edge with a light shadow, the placeholder in muted grey and a grey chevron.
+bg-surface
+fill
+border-soft
+edge
+shadow-control
+shadow
+text-muted
+placeholder
+icon-default
+chevron
+Filled
+District
+Huye
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+Where you live now
+An option is chosen: its text in the main text colour, on one line, ending in an ellipsis when it is longer than the box.
+text-primary
+value
+Hover
+District
+Huye
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+Where you live now
+The edge turns indigo; nothing else changes.
+border-primary
+edge
+Focus
+District
+Huye
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+Where you live now
+The edge turns indigo and the focus ring appears around the box, from the keyboard or a click, and stays while the list is open. With an error the edge stays red.
+border-primary
+edge
+border-focus
+focus ring
+border-error
+edge
+Open
+District
+Huye
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+The list opens 4px under the box, as wide as the box and at least 192px: a raised panel with a grey edge and a soft shadow. The highlighted row is light indigo with indigo text; disabled options are faded; group headings are muted grey.
+bg-raised
+list fill
+border-default
+list edge
+shadow-float
+list shadow
+bg-primary-subtle
+highlighted row
+text-link
+highlighted row text
+text-neutral-disabled
+disabled option
+text-muted
+group heading
+Error
+District
+Select a district
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+Error:
+Select the district you live in
+A red edge at rest, on hover and on focus, and the message with the error icon in place of the hint.
+border-error
+edge
+text-error
+message and its icon
+Disabled
+District
+Select a district
+Select a district
+Bugesera
+Burera
+Gakenke
+Gasabo
+Gatsibo
+Gicumbi
+Gisagara
+Huye
+Kamonyi
+Karongi
+Select your province first, then your district
+A light grey fill, a pale edge, no shadow, and the value, placeholder and icons faded. The label keeps its colour.
+bg-subtle
+fill
+border-soft-disabled
+edge
+text-neutral-disabled
+value, placeholder and icons
+text-secondary
+label
+Other tokens
+Tokens Select uses that are not in the tables above.
+border-width
+1px
+focus-ring-width
+2px
+focus-ring-offset
+2px
+duration-fast
+150ms
+ease-standard
+cubic-bezier(0.4, 0, 0.2, 1)
+font-sans
+"DM Sans", system-ui, sans-serif
+
+===== FRAME 07-donts-dos =====
+07-donts-dos" id="frame-donts-dos" aria-label="Select / 07 Don'ts and do's" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Select
+07 / 09
+Guidelines
+Don'ts and do's
+The mistakes to avoid come first, each beside its fix. Then the patterns to copy.
+Don'ts
+6 mistakes, each with the fix on its right.
+[code] export function District() {
+return (
+<select className="h-[44px] rounded-md border border-strong">
+<option>Gasabo</option>
+<option>Kicukiro</option>
+</select>
+);
+}
+Don't
+A hand-made select
+A plain browser list with a height typed in: no label, no placeholder, the browser's own grey list.
+District
+Select a district
+Select a district
+Gasabo
+Kicukiro
+Nyarugenge
+Do
+The fix
+The RSSB select draws the label, box, chevron, height and states, and each option is a select item.
+[code] import { Select, SelectItem } from "@/components/ui/select";
+export function District() {
+return (
+<Select label="District" required placeholder="Select a district" name="district">
+<SelectItem value="Gasabo">Gasabo</SelectItem>
+<SelectItem value="Kicukiro">Kicukiro</SelectItem>
+<SelectItem value="Nyarugenge">Nyarugenge</SelectItem>
+</Select>
+);
+}
+[code] import { Select } from "@/components/ui/select";
+const options = [{ value: "bk", label: "Bank of Kigali" }];
+export function Bank() {
+return <Select label="Bank" options={options} isSearchable helperText="Your pension is paid here" size="large" />;
+}
+Don't
+Props from another library
+Names from another library: the options passed as a list, a search setting, a helper text and a size it does not have.
+Bank
+Select a bank
+Select a bank
+Bank of Kigali
+BPR Bank Rwanda
+Equity Bank Rwanda
+Your pension is paid here
+Do
+The fix
+One select item per option, a hint, and a size the select has. A list people search needs a search field.
+[code] import { Select, SelectItem } from "@/components/ui/select";
+const options = [
+{ value: "bk", label: "Bank of Kigali" },
+{ value: "bpr", label: "BPR Bank Rwanda" },
+{ value: "equity", label: "Equity Bank Rwanda" },
+];
+export function Bank() {
+return (
+<Select label="Bank" hint="Your pension is paid here" required placeholder="Select a bank" size="lg" name="bank">
+{options.map((o) => (
+<SelectItem key={o.value} value={o.value}>
+{o.label}
+</SelectItem>
+))}
+</Select>
+);
+}
+[code] import { Select, SelectItem } from "@/components/ui/select";
+export function SectorReadOnly({ sector }: { sector: string }) {
+return (
+<Select label="Sector of activity" readOnly name="sector" value={sector}>
+<SelectItem value="agriculture">Agriculture, forestry and fishing</SelectItem>
+<SelectItem value="manufacturing">Manufacturing</SelectItem>
+<SelectItem value="construction">Construction</SelectItem>
+</Select>
+);
+}
+Don't
+A read-only Select
+Select has no read-only state.
+Sector of activity
+From your registration with RDB. Contact RSSB to change it.
+Do
+The fix
+Show the value as text, or use a read-only input with the chosen option's label.
+Select your sex
+Female
+Female
+Male
+Don't
+Two options in a select, with an instruction as the label
+Two options hidden in a list, the first chosen for the person, and a label that gives an instruction.
+[code] import { Select, SelectItem } from "@/components/ui/select";
+export function Sex() {
+return (
+<Select label="Select your sex" required name="sex">
+<SelectItem value="female">Female</SelectItem>
+<SelectItem value="male">Male</SelectItem>
+</Select>
+);
+}
+Sex
+Female
+Male
+Do
+The fix
+Two options are radios, so both show at once and nothing is chosen for the person; the label names the thing.
+Relationship
+Spouse
+Spouse
+Child
+Adopted child
+Stepchild
+Grandchild
+Parent
+Brother or sister
+Child in your legal care
+Error:
+Invalid selection
+Don't
+A pre-selected answer and a generic error
+Spouse chosen for the person, and an error that does not say what to choose.
+[code] import { Select, SelectItem } from "@/components/ui/select";
+export function Relationship() {
+return (
+<Select label="Relationship" required defaultValue="spouse" error="Invalid selection" name="relationship">
+<SelectItem value="spouse">Spouse</SelectItem>
+<SelectItem value="child">Child</SelectItem>
+<SelectItem value="adopted-child">Adopted child</SelectItem>
+<SelectItem value="stepchild">Stepchild</SelectItem>
+<SelectItem value="grandchild">Grandchild</SelectItem>
+<SelectItem value="parent">Parent</SelectItem>
+<SelectItem value="sibling">Brother or sister</SelectItem>
+<SelectItem value="child-in-care">Child in your legal care</SelectItem>
+</Select>
+);
+}
+Relationship to you
+Select a relationship
+Select a relationship
+Spouse
+Child
+Adopted child
+Stepchild
+Child in your legal care
+Grandchild
+Parent
+Brother or sister
+Error:
+Select how this dependant is related to you
+Do
+The fix
+A placeholder in place of a default answer, and an error that says what to choose.
+[code] import { Select, SelectItem } from "@/components/ui/select";
+export function Relationship({ error }: { error?: string }) {
+return (
+<Select label="Relationship to you" required placeholder="Select a relationship" error={error} name="relationship">
+<SelectItem value="spouse">Spouse</SelectItem>
+<SelectItem value="child">Child</SelectItem>
+<SelectItem value="adopted-child">Adopted child</SelectItem>
+<SelectItem value="stepchild">Stepchild</SelectItem>
+<SelectItem value="child-in-care">Child in your legal care</SelectItem>
+<SelectItem value="grandchild">Grandchild</SelectItem>
+<SelectItem value="parent">Parent</SelectItem>
+<SelectItem value="sibling">Brother or sister</SelectItem>
+</Select>
+);
+}
+Month
+Don't
+A dropdown menu as a form value picker
+A button that opens a menu of actions to pick a month: no label, no placeholder, and nothing sent with the form.
+[code] import { Button } from "@/components/ui/button";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+export function MonthPicker({ onPick }: { onPick: (month: string) => void }) {
+return (
+<DropdownMenu>
+<DropdownMenuTrigger asChild>
+<Button variant="outline" trailingIcon="chevron-down">
+Month
+</Button>
+</DropdownMenuTrigger>
+<DropdownMenuContent>
+<DropdownMenuItem onSelect={() => onPick("1")}>January</DropdownMenuItem>
+<DropdownMenuItem onSelect={() => onPick("2")}>February</DropdownMenuItem>
+</DropdownMenuContent>
+</DropdownMenu>
+);
+}
+Month
+Select a month
+Select a month
+January
+February
+March
+April
+May
+June
+July
+August
+September
+October
+November
+December
+Do
+The fix
+A form value is a select, with a label, a placeholder and the value sent with the form. The dropdown menu is for actions.
+Do's
+8 patterns from RSSB screens.
+Where do you live?
+Select your province first, then your district
+Province
+Select a province
+Select a province
+City of Kigali
+Southern Province
+District
+Select a district
+Select a district
+Gasabo
+Do
+Province, then district
+One question in two dependent selects: the district stays disabled until a province is chosen, and empties when the province changes.
+Bank account for your pension
+The account must be in your name
+Bank
+Select a bank
+Select a bank
+Bank of Kigali
+BPR Bank Rwanda
+Equity Bank Rwanda
+I&M Bank Rwanda
+Unguka Bank
+Urwego Bank
+Account number
+Do
+Bank for pension payments, grouped
+The banks under two headings, with a rule between the groups.
+Contribution period
+The month and year the salaries were earned
+Month
+Select a month
+Select a month
+January
+February
+March
+April
+May
+June
+July
+August
+September
+October
+November
+December
+Year
+Select a year
+Select a year
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+Do
+Month and year of a contribution period
+Months in calendar order, recent years first, each with a placeholder.
+Relationship to you
+Select a relationship
+Select a relationship
+Spouse
+Child
+Adopted child
+Stepchild
+Child in your legal care
+Grandchild
+Parent
+Brother or sister
+Error:
+Select how this dependant is related to you
+Add dependant
+Do
+Relationship of a dependant, checked on submit
+As it looks after Add dependant was pressed with nothing chosen. Closest relationship first; the error clears as soon as an option is chosen.
+Period
+Last 12 months
+This month
+Last 3 months
+Last 6 months
+Last 12 months
+2025
+2024
+2023
+2022
+Download statement
+Do
+A statement filter in a toolbar
+A filter starts on a sensible value, so it has no placeholder; small, beside a small button, for a pointer-first desktop table.
+Document type
+Select a document type
+Select a document type
+Accident report from your employer
+Medical report
+Hospital discharge note
+Receipts for medical costs
+Police report
+Witness statement
+National ID
+Last payslip before the accident
+Add each document for your occupational hazard claim one at a time
+Do
+Document type for a claim
+A placeholder, a hint that explains the step, and options whose first words tell them apart.
+Sector of activity
+From your registration with RDB. Contact RSSB to change it.
+Do
+A sector people can read but not change
+A select cannot be read-only: a read-only input shows the chosen option's label.
+Banque sur laquelle votre pension est versée
+Sélectionnez une banque
+Sélectionnez une banque
+Bank of Kigali
+BPR Bank Rwanda
+Equity Bank Rwanda
+I&M Bank Rwanda
+Do
+Translated words
+The label and the placeholder in French; the bank names stay as they are.
+
+===== FRAME 08-rssb-screens =====
+08-rssb-screens" id="frame-rssb-screens" aria-label="Select / 08 In RSSB screens" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Select
+08 / 09
+Examples
+In RSSB screens
+Select inside the RSSB app shell at desktop width, as members and employers see it.
+Member: where you live
+Two dependent selects in one group: the district stays disabled, with the group's hint saying why, until a province is chosen.
+Skip to main content
+Home
+Payments
+Claims
+Card
+Profile
+Language:
+English
+EN
+M
+Mukamana Claudine
+Member
+Contact details
+Where do you live?
+Select your province first, then your district
+Province
+Select a province
+Select a province
+City of Kigali
+Southern Province
+District
+Select a district
+Select a district
+Gasabo
+Save details
+Member: add a dependant
+After Add dependant with nothing chosen: the error says what to choose, in place of the hint, and the placeholder is still in the box.
+Skip to main content
+Home
+Payments
+Claims
+Card
+Profile
+Language:
+English
+EN
+M
+Mukamana Claudine
+Member
+Add a dependant
+Relationship to you
+Select a relationship
+Select a relationship
+Spouse
+Child
+Adopted child
+Stepchild
+Child in your legal care
+Grandchild
+Parent
+Brother or sister
+Error:
+Select how this dependant is related to you
+Add dependant
+Employer: contributions
+A dense desktop toolbar: a small filter on a sensible value, with no placeholder and no (Optional), beside a small button, above the table it filters.
+Skip to main content
+Employer portal
+Inyange Industries Ltd
+Dashboard
+Declarations
+Contributions
+Employees
+Settings
+Language:
+English
+EN
+U
+Uwase Mutoni
+Employer administrator
+Inyange Industries Ltd
+Contributions
+Every employee of Inyange Industries Ltd.
+Period
+This month
+This month
+Last 3 months
+Last 6 months
+Last 12 months
+2025
+2024
+2023
+2022
+Download statement
+Contributions for November 2026EmployeeMember IDAmount (RWF)StatusMukamana Claudine40021734186,400
+Paid
+Niyonzima Jean Bosco40038812412,300
+Paid
+Uwimana Aline4005129094,000
+Overdue
+
+===== FRAME 09-footer =====
+09-footer" id="frame-footer" aria-label="Select / 09 Footer" class="figma-frame overflow-hidden rounded-xl bg-surface">RSSB Design System
+Rwanda Social Security Board
+Component
+Select
+Generated
+29 November 2026

@@ -22,7 +22,7 @@ export function MemberSearch() {
 8. **No results is a status, not an error.** Say what was searched and what to try ("No members match "Mukamanaa". Check the spelling or search by member ID."), and offer Clear search. `error` is only for a rule the search needs ("Enter at least 3 letters of the name"); it sits under the box.
 9. **Size by context, and match the row.** `md` (40, default) on pages and panels; `lg` (48) on mobile screens and for a page's main search (the help centre); `sm` (36) only in pointer-first desktop table toolbars. Filter, Download and Cancel Buttons beside it take the same `size`.
 10. **On a phone**, open the search full width at `lg` with a ghost Button "Cancel" beside it, same size; Cancel closes the search and puts focus back on what opened it.
-11. **Suggestions under the box are a combobox**, which the system does not have: report the gap. Never build a suggestion list on SearchField.
+11. **Suggestions under the box are a [Combobox](combobox.md)**: a list of matches to choose one from as people type. Never build a suggestion list on SearchField.
 12. **Words come from the translation files:** `label`, `placeholder` and `submitLabel` on the field; Clear's name ("Clear search") is `clearSearch` in the one `FieldTextProvider` that translates every form control (`clearLabel` only to name one search on its own, "Clear member search"). Set `lang` on a passage in another language.
 13. **Never restyle.** `className` is layout only, on the landmark: margin, grid placement, `min-w-0 flex-1` in a toolbar. Never colour, height, padding, radius or font.
 

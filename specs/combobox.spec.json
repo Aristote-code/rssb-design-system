@@ -80,7 +80,7 @@
         "md",
         "lg"
       ],
-      "default": null,
+      "default": "md",
       "required": false,
       "source": "own",
       "description": "sm 36, md 40 (default), lg 48: the Button heights. lg for mobile forms; sm only in pointer-first desktop toolbars."
@@ -137,7 +137,7 @@
     {
       "name": "filter",
       "type": "boolean",
-      "default": null,
+      "default": true,
       "required": false,
       "source": "own",
       "description": "false when the product filters (a server search): every option passed is listed as it is. Default true."
@@ -153,7 +153,7 @@
     {
       "name": "loading",
       "type": "boolean",
-      "default": null,
+      "default": false,
       "required": false,
       "source": "own",
       "description": "Options are loading: \"Searching\" and a Spinner in the list, and announced. Keep passing the last options, or none."
@@ -193,7 +193,7 @@
     {
       "name": "defaultOpen",
       "type": "boolean",
-      "default": null,
+      "default": false,
       "required": false,
       "source": "own",
       "description": "Open the list on first render. For documentation pictures; never in a product form."
@@ -328,7 +328,7 @@
             "md",
             "lg"
           ],
-          "default": null,
+          "default": "md",
           "required": false,
           "source": "own",
           "description": "sm 36, md 40 (default), lg 48: the Button heights. lg for mobile forms; sm only in pointer-first desktop toolbars."
@@ -385,7 +385,7 @@
         {
           "name": "filter",
           "type": "boolean",
-          "default": null,
+          "default": true,
           "required": false,
           "source": "own",
           "description": "false when the product filters (a server search): every option passed is listed as it is. Default true."
@@ -401,7 +401,7 @@
         {
           "name": "loading",
           "type": "boolean",
-          "default": null,
+          "default": false,
           "required": false,
           "source": "own",
           "description": "Options are loading: \"Searching\" and a Spinner in the list, and announced. Keep passing the last options, or none."
@@ -441,7 +441,7 @@
         {
           "name": "defaultOpen",
           "type": "boolean",
-          "default": null,
+          "default": false,
           "required": false,
           "source": "own",
           "description": "Open the list on first render. For documentation pictures; never in a product form."
@@ -578,7 +578,7 @@
     },
     {
       "name": "md",
-      "default": false,
+      "default": true,
       "use": "40 tall (control-md-height) at least, content-regular text and options. The default: forms, pages and dialogs.",
       "height": {
         "token": "control-md-height",

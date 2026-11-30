@@ -81,7 +81,7 @@
         "h3",
         "h4"
       ],
-      "default": null,
+      "default": "h2",
       "required": false,
       "source": "own",
       "description": "The title's heading element, by the page outline: h2 (default) under the page h1, h3 under a section h2."

@@ -286,7 +286,7 @@ export default function SearchFieldPage() {
           "Announce results in a polite role=\"status\" region (\"12 members found\"), 300 ms after typing stops for a live search. Never move focus to the results.",
           "No results is a status, not an error: say what was searched and what to try. error is only for a rule the search needs (\"Enter at least 3 letters of the name\").",
           "Size: md by default, lg on mobile screens and for a page's main search, sm only in pointer-first desktop table toolbars. Filter and Download buttons beside it take the same size.",
-          "Search with suggestions in a list under the box is a combobox, which the system does not have: report the gap rather than building one on SearchField.",
+          "Suggestions in a list under the box, to choose one from as people type, are a Combobox; never build a suggestion list on SearchField.",
           "className is layout only (margin, width, flex-1 in a toolbar). Never colour, height, padding, radius or font.",
         ],
       }}

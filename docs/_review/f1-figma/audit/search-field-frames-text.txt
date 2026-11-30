@@ -1,0 +1,950 @@
+
+
+===== FRAME 01-overview =====
+01-overview" id="frame-overview" aria-label="Search field / 01 Overview" class="figma-frame overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Components
+Forms
+Search field
+Overview
+Description
+A search box for a list, a table or a page: find a member by name or member ID, filter a claims list, search the help centre. A magnifier at the start, Clear at the end once there is a value, and Escape empties it too.
+It runs live as people type, or on submit with a button beside the box at the same size. The label is for screen readers unless the page needs it shown; the placeholder says what can be typed. Three sizes match the buttons beside it.
+Documentation
+/components/search-field
+Forms
+Search field
+Approved
+Overview
+At a glance
+3 sizes
+Small 36px, Medium 40px, Large 48px: the button heights
+6 states
+Default, Filled, Hover, Focus, Error, Disabled
+2 ways to search
+Live, filtering a list as people type, or on submit, with a button beside the box
+3 languages
+Kinyarwanda, English and French. The label, placeholder, button and Clear's hidden name are translated; a long button label wraps under the box.
+
+===== FRAME 02-anatomy =====
+02-anatomy" id="frame-anatomy" aria-label="Search field / 02 Anatomy and rules" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Search field
+02 / 09
+Anatomy
+Anatomy and rules
+The parts every Search field is made of, and the rules for using one.
+1
+2
+Find a member
+Find member
+3
+Mukamana Claudine
+4
+5
+Find member
+6
+7
+Search beneficiaries
+Searches names, member IDs and national ID numbers
+8
+Search members by name
+Error:
+Enter at least 3 letters of the name
+Parts
+1
+Label
+What is searched, such as Search members, never Search alone. Hidden from sight unless the page needs it, as here; screen readers always read it. Never (Optional).
+2
+Box
+White, a soft 1px grey edge, 8px corners and a light shadow; 36px, 40px or 48px tall. The edge turns indigo on hover and focus.
+3
+Magnifier
+Decorative: 16px at small, 20px at medium and large, 12px from the edge and 8px from the text.
+4
+Value or placeholder
+What people type, or a short placeholder that says what can be typed, such as Member ID or name. 14px text at small, 16px at medium and large.
+5
+Clear
+Shows once there is a value: a square as tall as the box inside its edge, the only action in the box. Escape clears too, and focus stays in the box.
+6
+Submit button
+Only for a search that runs on submit: 8px after the box, at the field's size, with a verb such as Find member. It wraps under the box in a row too narrow for both.
+7
+Hint
+Rare: one short sentence under the box on what matches.
+8
+Error message
+In place of the hint, only for a rule the search needs, such as Enter at least 3 letters of the name. Never for no results.
+The rules
+13 rules for using a Search field. The Don'ts and do's frame shows common mistakes, each with its fix.
+01
+For finding things
+A search field finds things in a list, a table or a page. An answer someone gives in a form, such as their own member ID, is a text field.
+02
+Say what is searched
+The label names it, such as Search members, never Search alone. It is hidden from sight by default and read by screen readers; show it where the page does not already make the purpose clear. No (Optional): a search is never a question.
+03
+A short placeholder
+Say what can be typed, such as Member ID or name, or e.g. pension age. Never Search or Search anything, and keep it short: a placeholder cannot wrap.
+04
+Live or on submit
+A search that filters a list already on the page runs as people type, with no button. A search on the server runs on submit, with a button such as Search or Find member, which Enter also runs.
+05
+The button sits beside the box
+Never inside it, at the field's size: primary when finding is the view's main action, outline or secondary when the view already has a primary button. Clear is the only action inside the box. The box keeps at least 192px; in a row too narrow for both, the button wraps under it. Keep its label to a word or two on phones.
+06
+One search area per search
+A page's or a panel's search is a search area of its own for screen readers. A search in a table toolbar that filters the table beside it is not.
+07
+Announce results, keep focus
+Say the count in a status line, such as 12 members found, 300 ms after typing stops for a live search. Focus stays in the box.
+08
+No results is not an error
+Say what was searched and what to try, and offer Clear search. An error is only for a rule the search needs, such as Enter at least 3 letters of the name; it sits under the box.
+09
+Size by context
+Medium on pages and panels; large on phones and for a page's main search, such as the help centre; small only in desktop table toolbars used with a pointer. Buttons beside it take the same size.
+10
+On a phone
+Open the search full width at large, with a quiet Cancel button of the same size beside it. Cancel closes the search and goes back to what opened it.
+11
+Suggestions are a combobox
+A list of matches under the box, to choose one from as people type, is a combobox. Never build a suggestion list on a search field.
+12
+Translated words
+The label, placeholder and button label are translated, and so is Clear's hidden name, Clear search. Mark a passage in another language.
+13
+Never restyle
+Only the margin, placement and width may change, such as filling a toolbar row; never the colours, height, padding, corners or font.
+
+===== FRAME 03-matrix =====
+03-matrix" id="frame-matrix" aria-label="Search field / 03 Sizes and states" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Search field
+03 / 09
+States
+Sizes and states
+Every size, live and with a submit button, in every state. The label is hidden, as it is by default. Hover and focus are drawn as they look; Clear shows once there is a value.
+Small, 36px
+Table toolbars on desktop screens used with a pointer, beside small buttons. Never on touch screens: its 14px text makes iPhones zoom in.
+State
+Default
+Filled
+Hover
+Focus
+Error
+Disabled
+Live, as people type
+Search members
+Search members
+Search members
+Search members
+Search members
+Error:
+Enter at least 3 letters of the name
+Search statements
+Choose an employer above to search its statements
+With a submit button
+Find a member
+Find member
+Find a member
+Find member
+Find a member
+Find member
+Find a member
+Find member
+Find a member
+Find member
+Error:
+Enter at least 3 letters of the name
+Search statements
+Find member
+Choose an employer above to search its statements
+Medium, 40px
+The default: page and panel searches, beside medium buttons.
+State
+Default
+Filled
+Hover
+Focus
+Error
+Disabled
+Live, as people type
+Search members
+Search members
+Search members
+Search members
+Search members
+Error:
+Enter at least 3 letters of the name
+Search statements
+Choose an employer above to search its statements
+With a submit button
+Find a member
+Find member
+Find a member
+Find member
+Find a member
+Find member
+Find a member
+Find member
+Find a member
+Find member
+Error:
+Enter at least 3 letters of the name
+Search statements
+Find member
+Choose an employer above to search its statements
+Large, 48px
+Phones, and a search that is the main thing on the page, such as the help centre, beside large buttons.
+State
+Default
+Filled
+Hover
+Focus
+Error
+Disabled
+Live, as people type
+Search members
+Search members
+Search members
+Search members
+Search members
+Error:
+Enter at least 3 letters of the name
+Search statements
+Choose an employer above to search its statements
+With a submit button
+Find a member
+Find member
+Find a member
+Find member
+Find a member
+Find member
+Find a member
+Find member
+Find a member
+Find member
+Error:
+Enter at least 3 letters of the name
+Search statements
+Find member
+Choose an employer above to search its statements
+
+===== FRAME 04-matrix-dark =====
+04-matrix-dark" data-theme="dark" id="frame-matrix-dark" aria-label="Search field / 04 Sizes and states on the dark theme" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Search field
+04 / 09
+States
+Sizes and states on the dark theme
+The same grid on the dark theme.
+Small, 36px
+Table toolbars on desktop screens used with a pointer, beside small buttons. Never on touch screens: its 14px text makes iPhones zoom in.
+State
+Default
+Filled
+Hover
+Focus
+Error
+Disabled
+Live, as people type
+Search members
+Search members
+Search members
+Search members
+Search members
+Error:
+Enter at least 3 letters of the name
+Search statements
+Choose an employer above to search its statements
+With a submit button
+Find a member
+Find member
+Find a member
+Find member
+Find a member
+Find member
+Find a member
+Find member
+Find a member
+Find member
+Error:
+Enter at least 3 letters of the name
+Search statements
+Find member
+Choose an employer above to search its statements
+Medium, 40px
+The default: page and panel searches, beside medium buttons.
+State
+Default
+Filled
+Hover
+Focus
+Error
+Disabled
+Live, as people type
+Search members
+Search members
+Search members
+Search members
+Search members
+Error:
+Enter at least 3 letters of the name
+Search statements
+Choose an employer above to search its statements
+With a submit button
+Find a member
+Find member
+Find a member
+Find member
+Find a member
+Find member
+Find a member
+Find member
+Find a member
+Find member
+Error:
+Enter at least 3 letters of the name
+Search statements
+Find member
+Choose an employer above to search its statements
+Large, 48px
+Phones, and a search that is the main thing on the page, such as the help centre, beside large buttons.
+State
+Default
+Filled
+Hover
+Focus
+Error
+Disabled
+Live, as people type
+Search members
+Search members
+Search members
+Search members
+Search members
+Error:
+Enter at least 3 letters of the name
+Search statements
+Choose an employer above to search its statements
+With a submit button
+Find a member
+Find member
+Find a member
+Find member
+Find a member
+Find member
+Find a member
+Find member
+Find a member
+Find member
+Error:
+Enter at least 3 letters of the name
+Search statements
+Find member
+Choose an employer above to search its statements
+
+===== FRAME 05-properties =====
+05-properties" id="frame-properties" aria-label="Search field / 05 Properties" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Search field
+05 / 09
+Properties
+Properties
+Each property of Search field: the values it takes, its default and what it changes, with live examples.
+label
+What is searched, such as Search members, never Search alone. It names the search for screen readers.
+Values
+string
+Default
+required
+Search members
+"Search members", hidden
+hideLabel
+Keeps the label for screen readers only, the default. Show it where the page does not already say what the box searches.
+Values
+boolean
+Default
+true
+Search members
+true: for screen readers only
+Search members
+false: shown
+placeholder
+What can be typed, short, such as Member ID or name. Never Search.
+Values
+string
+Default
+not set
+Search members
+"Member ID or name"
+hint
+Rare: one short sentence under the box on what matches.
+Values
+ReactNode
+Default
+not set
+Search members
+not set
+Search beneficiaries
+Searches names, member IDs and national ID numbers
+what matches
+error
+Only for a rule the search needs, in place of the hint. The box turns red. Never for no results.
+Values
+ReactNode
+Default
+not set
+Search members by name
+Error:
+Enter at least 3 letters of the name
+a rule the search needs
+invalid
+The red error look without a message of its own.
+Values
+boolean
+Default
+the group's error state
+Search members
+false
+Search members
+true: no message of its own
+size
+Small, medium or large, the heights of the buttons beside it. The submit button takes the same size.
+Values
+sm
+md
+lg
+Default
+"md"
+Search members
+"sm"
+Search members
+"md"
+Search members
+"lg"
+submitLabel
+A button beside the box for a search that runs on submit, a verb such as Search or Find member. Left out for a live search.
+Values
+string
+Default
+not set
+Search members
+not set: a live search
+Find a member
+Find member
+"Find member"
+submitVariant
+The submit button's look: primary when finding is the view's main action, outline or secondary when the view already has a primary button.
+Values
+primary
+secondary
+outline
+Default
+"primary"
+Search help
+Search
+"primary"
+Search help
+Search
+"outline"
+Search help
+Search
+"secondary"
+landmark
+Makes the search a search area of its own for screen readers. Off for a search in a table toolbar that filters the table beside it.
+Values
+boolean
+Default
+true
+disabled
+Greyed out, no Clear, cannot be focused and is not sent; the submit button is off too. Say why in the hint.
+Values
+boolean
+Default
+false
+Search statements
+Choose an employer above to search its statements
+true, with the reason
+clearLabel
+Clear's hidden name, to name one search on its own, such as Clear member search.
+Values
+string
+Default
+not set: "Clear search", translated
+value
+The text in the box, set by the screen.
+Values
+string
+Default
+not set
+defaultValue
+The text in the box at first; Clear shows with it.
+Values
+string
+Default
+not set
+Search members
+not set: no Clear
+Search members
+"40021734": Clear shows
+onValueChange
+What happens each time the text changes: typing, Clear and Escape.
+Values
+(value: string) => void
+Default
+not set
+onSearch
+Runs the search: Enter in the box, or a press on the submit button.
+Values
+(value: string) => void
+Default
+not set
+onClear
+What happens after Clear or Escape empties the box.
+Values
+() => void
+Default
+not set
+Other attributes
+Standard attributes of the element, such as an id or a click handler. Class and style are for layout only, such as margin and width.
+id
+string
+A name for the box the screen can point to. Made up when left out.
+name
+string
+The form field name the text is sent under.
+onChange
+Runs on typing. The field's own change, which also runs on Clear and Escape, is preferred.
+onKeyDown
+Runs before the field's own keys, Enter and Escape.
+autoComplete
+Off unless set, so the browser does not offer past searches over the results.
+inputMode
+"none" | "text" | "tel" | "url" | "email" | "numeric" | "decimal" | "search"
+The keyboard a phone shows: numbers only when the box takes numbers alone, such as a receipt number.
+enterKeyHint
+"enter" | "done" | "go" | "next" | "previous" | "search" | "send"
+The enter key a phone shows: search unless set.
+spellCheck
+Off unless set: names and IDs are not words.
+maxLength
+number
+A hard limit on characters, rarely needed.
+aria-describedby
+string
+More text that describes the box, such as a results status, read after its error and hint.
+className
+string
+Layout only, on the whole search: margin, placement and width, such as filling a toolbar row. Never colour, height, padding, corners or font.
+style
+Layout only. Never colours or sizes: the size and the state set them.
+
+===== FRAME 06-spacing-tokens =====
+06-spacing-tokens" id="frame-spacing-tokens" aria-label="Search field / 06 Spacing and tokens" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Search field
+06 / 09
+Specification
+Spacing and tokens
+The measurements of each size and of the row with its button, and the token behind every part and state. Change a token, never a single search.
+Sizes
+Height, padding, icons and text per size, with a value so Clear shows. Clear's square fills the end of the box inside its edge; padding is measured from the outer edge, border included.
+36px
+Search members
+12px
+16px
+8px
+14px/20px
+34px
+1px
+Small
+Table toolbars on desktop screens used with a pointer, beside small buttons. Never on touch screens: its 14px text makes iPhones zoom in.
+Height
+36px
+control-sm-height
+Padding start
+12px
+space-12
+Magnifier
+16px
+icon-16
+Magnifier to text
+8px
+space-8
+Text
+14px/20px regular
+caption-regular
+Clear, square
+34px
+control-sm-height − 2 × border-width
+Clear icon
+16px
+icon-16
+Padding end, no value
+12px
+space-12
+Radius
+8px
+radius-md
+Box to button
+8px
+space-8
+40px
+Search members
+12px
+20px
+8px
+16px/24px
+38px
+1px
+Medium
+Default
+The default: page and panel searches, beside medium buttons.
+Height
+40px
+control-md-height
+Padding start
+12px
+space-12
+Magnifier
+20px
+icon-20
+Magnifier to text
+8px
+space-8
+Text
+16px/24px regular
+content-regular
+Clear, square
+38px
+control-md-height − 2 × border-width
+Clear icon
+20px
+icon-20
+Padding end, no value
+12px
+space-12
+Radius
+8px
+radius-md
+Box to button
+8px
+space-8
+48px
+Search members
+12px
+20px
+8px
+16px/24px
+46px
+1px
+Large
+Phones, and a search that is the main thing on the page, such as the help centre, beside large buttons.
+Height
+48px
+control-lg-height
+Padding start
+12px
+space-12
+Magnifier
+20px
+icon-20
+Magnifier to text
+8px
+space-8
+Text
+16px/24px regular
+content-regular
+Clear, square
+46px
+control-lg-height − 2 × border-width
+Clear icon
+20px
+icon-20
+Padding end, no value
+12px
+space-12
+Radius
+8px
+radius-md
+Box to button
+8px
+space-8
+The row and Clear
+The same at every size.
+Box, at least
+192px beside a button
+search-field-min-width
+Button wraps under the box
+8px below it, at its start
+space-8
+Clear's hover square, inset
+4px
+space-4
+Clear's hover square radius
+4px
+radius-sm
+Box to hint
+4px
+space-4
+Colour tokens
+What changes in each state, and the colour tokens it uses. The focus ring is 2px wide and 2px away.
+Default
+Search members
+Empty: white fill, a soft grey edge with a light shadow, a grey magnifier and the placeholder in muted grey. No Clear.
+bg-surface
+fill
+border-soft
+edge
+shadow-control
+shadow
+icon-default
+magnifier
+text-muted
+placeholder
+Filled
+Search members
+A value: the text in the main text colour and Clear at the end, a dark close icon in a square as tall as the box inside its edge.
+text-primary
+value
+icon-strong
+Clear
+Hover
+Search members
+The edge turns indigo. Over Clear, a light grey square shows inside it.
+border-primary
+edge
+bg-muted
+Clear's hover square
+Focus
+Search members
+The edge turns indigo and the focus ring appears around the box, from the keyboard or a click. Keyboard focus on Clear rings only Clear's square.
+border-primary
+edge
+border-focus
+focus ring
+Error
+Search members
+Error:
+Enter at least 3 letters of the name
+A red edge at rest, on hover and on focus, and the message with the error icon under the box. The value is kept.
+border-error
+edge
+text-error
+message and its icon
+border-focus
+focus ring
+Disabled
+Search statements
+Choose an employer above to search its statements
+A light grey fill, a pale edge, no shadow, the value and magnifier faded and no Clear; the submit button is off too.
+bg-subtle
+fill
+border-soft-disabled
+edge
+text-neutral-disabled
+value and magnifier
+Other tokens
+Tokens Search field uses that are not in the tables above.
+focus-ring-width
+2px
+focus-ring-offset
+2px
+duration-fast
+150ms
+ease-standard
+cubic-bezier(0.4, 0, 0.2, 1)
+font-sans
+"DM Sans", system-ui, sans-serif
+
+===== FRAME 07-donts-dos =====
+07-donts-dos" id="frame-donts-dos" aria-label="Search field / 07 Don'ts and do's" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Search field
+07 / 09
+Guidelines
+Don'ts and do's
+The mistakes to avoid come first, each beside its fix. Then the patterns to copy.
+Don'ts
+4 mistakes, each with the fix on its right.
+[code] import { Icon } from "@/components/ui/icon";
+export function MemberSearch() {
+return (
+<div className="relative">
+<Icon name="search-normal" size={20} className="absolute" />
+<input type="search" placeholder="Search" className="h-[42px] w-full rounded-md" />
+</div>
+);
+}
+Don't
+A hand-made search box
+A magnifier laid over a plain field with a typed height, the placeholder Search, and no label.
+Search members
+Do
+The fix
+The search field draws the box, the magnifier, Clear and the search area, and its label says what is searched.
+[code] import { SearchField } from "@/components/ui/search-field";
+export function MemberSearch() {
+return <SearchField label="Search members" placeholder="Member ID or name" name="q" />;
+}
+[code] import { SearchField } from "@/components/ui/search-field";
+export function ClaimSearch({ onSubmit }: { onSubmit: (q: string) => void }) {
+return <SearchField label="Search claims" placeholder="Claim number" allowClear enterButton="Search" onSubmit={onSubmit} size="small" />;
+}
+Don't
+Props from another library
+Settings from another library: a clear setting, an enter button, a submit handler and a size named small.
+Search claims
+Search
+Do
+The fix
+Clear is built in; the submit button, the search on Enter and the size are the field's own settings.
+[code] import { SearchField } from "@/components/ui/search-field";
+export function ClaimSearch({ onSearch }: { onSearch: (q: string) => void }) {
+return <SearchField label="Search claims" placeholder="Claim number or member name" submitLabel="Search" onSearch={onSearch} size="sm" />;
+}
+[code] import { SearchField } from "@/components/ui/search-field";
+export function EmployerSearch() {
+return <SearchField label="Search employers" placeholder="Employer name or TIN" className="h-[42px] rounded-full bg-subtle" />;
+}
+Don't
+A search restyled as a grey pill
+A typed height, full rounding and a grey fill put on the field with class names.
+Search employers
+Do
+The fix
+One look for every field: white with a soft grey edge, a light shadow and 8px corners. The height comes from the size.
+[code] import { SearchField } from "@/components/ui/search-field";
+export function EmployerSearch() {
+return <SearchField label="Search employers" placeholder="Employer name or TIN" />;
+}
+Search
+Error:
+No results
+Don't
+A generic label, and no results shown as an error
+The label and the placeholder say only Search, and no results is shown as an error under the box.
+[code] import { SearchField } from "@/components/ui/search-field";
+export function MemberSearch({ count }: { count: number }) {
+return <SearchField label="Search" placeholder="Search" error={count === 0 ? "No results" : undefined} />;
+}
+Search members
+No members match "Mukamanaa". Check the spelling or search by member ID.
+Do
+The fix
+A label and a placeholder that say what is searched, and no results as a status line with a suggestion.
+[code] import { SearchField } from "@/components/ui/search-field";
+export function MemberSearch({ count, query }: { count: number; query: string }) {
+return (
+<div className="grid gap-8">
+<SearchField label="Search members" placeholder="Member ID or name" />
+<p role="status" className="text-caption-regular text-secondary">
+{count === 0 ? `No members match "${query}". Check the spelling or search by member ID.` : ""}
+</p>
+</div>
+);
+}
+Do's
+7 patterns from RSSB screens.
+Find a member
+Find member
+1 member found
+Do
+Find a member on submit
+A staff tool searches the member register on the server, with Find member beside the box. The count is announced in a status line; an empty search gets an error.
+Search claims
+1 claim
+Do
+Filter claims as people type
+No button: the list filters as people type, and the count settles 300 ms after the last key.
+Search employees
+Filter
+Download
+Do
+A table toolbar
+Small controls in one row; the search filters the table beside it, so it is not a search area of its own.
+Search help
+Search
+Do
+The help centre's main search
+The search is the page's purpose: large, with a Search button and an example in the placeholder.
+Search members by name
+No members match "Mukamanaa"
+Check the spelling or search by member ID.
+Clear search
+Do
+No results, with a way back
+No results is a status, not an error: what was searched and what to try, then Clear search, which puts focus back in the box.
+Search your contributions
+Cancel
+Do
+Search on a phone, with Cancel
+Full width at large; Cancel is a quiet button of the same size, outside the box.
+Rechercher des membres
+Rechercher
+Do
+Translated words
+The label, placeholder and button in French; Clear's hidden name is translated with the words of every other form field.
+
+===== FRAME 08-rssb-screens =====
+08-rssb-screens" id="frame-rssb-screens" aria-label="Search field / 08 In RSSB screens" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Search field
+08 / 09
+Examples
+In RSSB screens
+Search field inside the RSSB app shell at desktop width, as members and employers see it.
+Member: help centre
+The search is the page's purpose: large, with a Search button beside the box, and the count of articles found in a status line under it.
+Skip to main content
+Home
+Payments
+Claims
+Card
+Profile
+Language:
+English
+EN
+M
+Mukamana Claudine
+Member
+Help
+Answers about pensions, contributions and claims.
+Search help
+Search
+2 articles about "pension"
+Old-age pension: who can get it and how to apply
+The pension age, the years of contributions you need and the documents to bring.
+Check your contribution statement
+See every month your employer declared for you, and what to do if one is missing.
+Employer: employees
+A desktop table toolbar: a small live search filling the row, with small Filter and Download buttons beside it, above the table it filters.
+Skip to main content
+Employer portal
+Inyange Industries Ltd
+Dashboard
+Declarations
+Contributions
+Employees
+Settings
+Language:
+English
+EN
+U
+Uwase Mutoni
+Employer administrator
+Inyange Industries Ltd
+Employees
+Everyone working for Inyange Industries Ltd.
+Search employees
+Filter
+Download
+Employees of Inyange Industries LtdEmployeeMember IDContribution (RWF)StatusMukamana Claudine40021734186,400
+Paid
+Niyonzima Jean Bosco40038812412,300
+Paid
+Uwimana Aline4005129094,000
+Overdue
+
+===== FRAME 09-footer =====
+09-footer" id="frame-footer" aria-label="Search field / 09 Footer" class="figma-frame overflow-hidden rounded-xl bg-surface">RSSB Design System
+Rwanda Social Security Board
+Component
+Search field
+Generated
+29 November 2026

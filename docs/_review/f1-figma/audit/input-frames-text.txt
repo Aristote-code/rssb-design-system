@@ -1,0 +1,1367 @@
+
+
+===== FRAME 01-overview =====
+01-overview" id="frame-overview" aria-label="Input / 01 Overview" class="figma-frame overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Components
+Forms
+Input
+Overview
+Description
+A labelled box for one line of text: a member ID, a phone number, an amount, a password. The label sits above the box and the hint or the error under it.
+Three sizes match the buttons beside it. A leading icon, a leading or trailing text such as RWF, and the password's Show action are built in; every state, from hover to read-only, is drawn from tokens.
+Documentation
+/components/input
+Forms
+Input
+Approved
+Overview
+At a glance
+3 sizes
+Small 36px, Medium 40px, Large 48px: the button heights
+6 states
+Default, Hover, Focus, Error, Disabled, Read-only
+5 kinds of text
+text, email, phone number, password, web address. Amounts and IDs are text with a number keyboard.
+3 languages
+Kinyarwanda, English and French. Labels, hints and the Show action are translated and wrap; nothing has a fixed width.
+
+===== FRAME 02-anatomy =====
+02-anatomy" id="frame-anatomy" aria-label="Input / 02 Anatomy and rules" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Input
+02 / 09
+Anatomy
+Anatomy and rules
+The parts every Input is made of, and the rules for using one.
+1
+2
+Monthly salary in RWF
+RWF
+3
+4
+5
+6
+Member ID
+8 digits, on your RSSB membership card
+7
+National ID number
+Error:
+Enter all 16 digits of your national ID
+Parts
+1
+Label
+The question, a noun phrase in sentence case, always visible. An optional field ends with (Optional); a required one has no mark.
+2
+Box
+White, a soft 1px grey edge, 8px corners and a light shadow; 36px, 40px or 48px tall. The edge turns indigo on hover and focus.
+3
+Leading icon
+Optional and decorative: 16px at small, 20px at medium and large, 12px from the edge and 8px from the value.
+4
+Value
+What people type: 14px text at small, 16px at medium and large. A phone number is never reformatted as people type.
+5
+Trailing text
+Optional fixed text such as RWF or %, in a muted grey. Screen readers skip it, so the label says the unit too.
+6
+Hint
+One sentence under the box: the format, or where to find the answer. Better than a placeholder.
+7
+Error message
+In place of the hint: what went wrong and how to fix it, with the error icon. The edge turns red.
+The rules
+15 rules for using an Input. The Don'ts and do's frame shows common mistakes, each with its fix.
+01
+Always a visible label
+A short noun phrase above the box, in sentence case and with no colon, such as Member ID. Never a placeholder or a floating label instead.
+02
+Label, box, then hint
+The hint sits under the box and gives the format or where to find the answer. While there is an error, the error takes the hint's place and the box turns red.
+03
+Mark only optional fields
+An optional field's label ends with (Optional); a required field has no mark, never an asterisk. Read-only fields and the fields inside a group show no mark either, and filters in a toolbar may hide it. Ask only what the service needs.
+04
+Errors say how to fix it
+In the words of the label, such as Enter all 16 digits of your national ID. Never Invalid input or This field is required, and keep what the person typed.
+05
+Check on submit
+Check every field when the form is sent, then take people to the first field in error, or to the error summary on a form of more than three fields. A field is checked on its own only after someone leaves it with a value; the submit button is never disabled.
+06
+Numbers are text
+IDs and amounts are text fields with a number keyboard, never a number field, which drops leading zeros and changes on scroll.
+07
+Phone numbers in any format
+No fixed country code and no reformatting. The hint says how to enter a number from outside Rwanda.
+08
+Units in the label
+Screen readers skip leading and trailing text such as RWF, so the label says the unit too: Contribution amount in RWF.
+09
+Passwords have Show built in
+A password field has its own Show and Hide action. No extra icon or button goes inside a box.
+10
+Size by context
+Medium for forms, pages and dialogs; large for forms on a phone; small only in dense desktop tables and toolbars. A field and the button beside it share one size.
+11
+Group one question's fields
+Fields that answer one question, such as a date of birth, sit in a group with one legend, one hint and one error; the parts that are right stay neutral.
+12
+Read-only is not disabled
+A read-only field can be focused and is sent, but not changed. A disabled field does not apply yet, says why in its hint, and is skipped.
+13
+Never restyle
+Only the field's width and placement may change, never its colours, height, padding, corners or font.
+14
+Translated words
+Labels, hints and errors are translated, and so are (Optional), Error, Show and Hide. Never fix the width of text.
+15
+Fill in what the browser knows
+Name, email, phone, password and date of birth fields let the browser offer what the person saved before.
+
+===== FRAME 03-matrix =====
+03-matrix" id="frame-matrix" aria-label="Input / 03 Sizes and states" class="figma-frame figma-frame-wide overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Input
+03 / 09
+States
+Sizes and states
+Every size with each kind of content, in every state. Hover and focus are drawn as they look; a read-only field takes focus but has no hover.
+Small, 36px
+For dense desktop tables and toolbars used with a pointer, beside small buttons. Never on touch screens: its 14px text makes iPhones zoom in.
+State
+Default
+Hover
+Focus
+Error
+Disabled
+Read-only
+Text
+Member ID
+8 digits, on your card
+Member ID
+8 digits, on your card
+Member ID
+8 digits, on your card
+Member ID
+Error:
+Enter all 8 digits
+Member ID
+Not needed for this claim
+Member ID
+8 digits, on your card
+Leading icon
+Phone number
+Mobile or landline
+Phone number
+Mobile or landline
+Phone number
+Mobile or landline
+Phone number
+Error:
+Enter a full phone number
+Phone number
+Not needed for this claim
+Phone number
+Mobile or landline
+Leading text
+Amount in RWFRWF
+At least 1,000
+Amount in RWFRWF
+At least 1,000
+Amount in RWFRWF
+At least 1,000
+Amount in RWFRWF
+Error:
+Enter at least 1,000
+Amount in RWFRWF
+Not needed for this claim
+Amount in RWFRWF
+At least 1,000
+Trailing text
+Contribution rate in %
+%
+Of the gross salary
+Contribution rate in %
+%
+Of the gross salary
+Contribution rate in %
+%
+Of the gross salary
+Contribution rate in %
+%
+Error:
+Enter a rate up to 20
+Contribution rate in %
+%
+Not needed for this claim
+Contribution rate in %
+%
+Of the gross salary
+Password
+Password
+Show
+At least 8 characters
+Password
+Show
+At least 8 characters
+Password
+Show
+At least 8 characters
+Password
+Show
+Error:
+Use at least 8 characters
+Password
+Show
+Not needed for this claim
+Password
+Show
+At least 8 characters
+Medium, 40px
+The default: forms, pages and dialogs, beside medium buttons.
+State
+Default
+Hover
+Focus
+Error
+Disabled
+Read-only
+Text
+Member ID
+8 digits, on your card
+Member ID
+8 digits, on your card
+Member ID
+8 digits, on your card
+Member ID
+Error:
+Enter all 8 digits
+Member ID
+Not needed for this claim
+Member ID
+8 digits, on your card
+Leading icon
+Phone number
+Mobile or landline
+Phone number
+Mobile or landline
+Phone number
+Mobile or landline
+Phone number
+Error:
+Enter a full phone number
+Phone number
+Not needed for this claim
+Phone number
+Mobile or landline
+Leading text
+Amount in RWFRWF
+At least 1,000
+Amount in RWFRWF
+At least 1,000
+Amount in RWFRWF
+At least 1,000
+Amount in RWFRWF
+Error:
+Enter at least 1,000
+Amount in RWFRWF
+Not needed for this claim
+Amount in RWFRWF
+At least 1,000
+Trailing text
+Contribution rate in %
+%
+Of the gross salary
+Contribution rate in %
+%
+Of the gross salary
+Contribution rate in %
+%
+Of the gross salary
+Contribution rate in %
+%
+Error:
+Enter a rate up to 20
+Contribution rate in %
+%
+Not needed for this claim
+Contribution rate in %
+%
+Of the gross salary
+Password
+Password
+Show
+At least 8 characters
+Password
+Show
+At least 8 characters
+Password
+Show
+At least 8 characters
+Password
+Show
+Error:
+Use at least 8 characters
+Password
+Show
+Not needed for this claim
+Password
+Show
+At least 8 characters
+Large, 48px
+Forms on a phone, beside large buttons.
+State
+Default
+Hover
+Focus
+Error
+Disabled
+Read-only
+Text
+Member ID
+8 digits, on your card
+Member ID
+8 digits, on your card
+Member ID
+8 digits, on your card
+Member ID
+Error:
+Enter all 8 digits
+Member ID
+Not needed for this claim
+Member ID
+8 digits, on your card
+Leading icon
+Phone number
+Mobile or landline
+Phone number
+Mobile or landline
+Phone number
+Mobile or landline
+Phone number
+Error:
+Enter a full phone number
+Phone number
+Not needed for this claim
+Phone number
+Mobile or landline
+Leading text
+Amount in RWFRWF
+At least 1,000
+Amount in RWFRWF
+At least 1,000
+Amount in RWFRWF
+At least 1,000
+Amount in RWFRWF
+Error:
+Enter at least 1,000
+Amount in RWFRWF
+Not needed for this claim
+Amount in RWFRWF
+At least 1,000
+Trailing text
+Contribution rate in %
+%
+Of the gross salary
+Contribution rate in %
+%
+Of the gross salary
+Contribution rate in %
+%
+Of the gross salary
+Contribution rate in %
+%
+Error:
+Enter a rate up to 20
+Contribution rate in %
+%
+Not needed for this claim
+Contribution rate in %
+%
+Of the gross salary
+Password
+Password
+Show
+At least 8 characters
+Password
+Show
+At least 8 characters
+Password
+Show
+At least 8 characters
+Password
+Show
+Error:
+Use at least 8 characters
+Password
+Show
+Not needed for this claim
+Password
+Show
+At least 8 characters
+
+===== FRAME 04-matrix-dark =====
+04-matrix-dark" data-theme="dark" id="frame-matrix-dark" aria-label="Input / 04 Sizes and states on the dark theme" class="figma-frame figma-frame-wide overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Input
+04 / 09
+States
+Sizes and states on the dark theme
+The same grid on the dark theme.
+Small, 36px
+For dense desktop tables and toolbars used with a pointer, beside small buttons. Never on touch screens: its 14px text makes iPhones zoom in.
+State
+Default
+Hover
+Focus
+Error
+Disabled
+Read-only
+Text
+Member ID
+8 digits, on your card
+Member ID
+8 digits, on your card
+Member ID
+8 digits, on your card
+Member ID
+Error:
+Enter all 8 digits
+Member ID
+Not needed for this claim
+Member ID
+8 digits, on your card
+Leading icon
+Phone number
+Mobile or landline
+Phone number
+Mobile or landline
+Phone number
+Mobile or landline
+Phone number
+Error:
+Enter a full phone number
+Phone number
+Not needed for this claim
+Phone number
+Mobile or landline
+Leading text
+Amount in RWFRWF
+At least 1,000
+Amount in RWFRWF
+At least 1,000
+Amount in RWFRWF
+At least 1,000
+Amount in RWFRWF
+Error:
+Enter at least 1,000
+Amount in RWFRWF
+Not needed for this claim
+Amount in RWFRWF
+At least 1,000
+Trailing text
+Contribution rate in %
+%
+Of the gross salary
+Contribution rate in %
+%
+Of the gross salary
+Contribution rate in %
+%
+Of the gross salary
+Contribution rate in %
+%
+Error:
+Enter a rate up to 20
+Contribution rate in %
+%
+Not needed for this claim
+Contribution rate in %
+%
+Of the gross salary
+Password
+Password
+Show
+At least 8 characters
+Password
+Show
+At least 8 characters
+Password
+Show
+At least 8 characters
+Password
+Show
+Error:
+Use at least 8 characters
+Password
+Show
+Not needed for this claim
+Password
+Show
+At least 8 characters
+Medium, 40px
+The default: forms, pages and dialogs, beside medium buttons.
+State
+Default
+Hover
+Focus
+Error
+Disabled
+Read-only
+Text
+Member ID
+8 digits, on your card
+Member ID
+8 digits, on your card
+Member ID
+8 digits, on your card
+Member ID
+Error:
+Enter all 8 digits
+Member ID
+Not needed for this claim
+Member ID
+8 digits, on your card
+Leading icon
+Phone number
+Mobile or landline
+Phone number
+Mobile or landline
+Phone number
+Mobile or landline
+Phone number
+Error:
+Enter a full phone number
+Phone number
+Not needed for this claim
+Phone number
+Mobile or landline
+Leading text
+Amount in RWFRWF
+At least 1,000
+Amount in RWFRWF
+At least 1,000
+Amount in RWFRWF
+At least 1,000
+Amount in RWFRWF
+Error:
+Enter at least 1,000
+Amount in RWFRWF
+Not needed for this claim
+Amount in RWFRWF
+At least 1,000
+Trailing text
+Contribution rate in %
+%
+Of the gross salary
+Contribution rate in %
+%
+Of the gross salary
+Contribution rate in %
+%
+Of the gross salary
+Contribution rate in %
+%
+Error:
+Enter a rate up to 20
+Contribution rate in %
+%
+Not needed for this claim
+Contribution rate in %
+%
+Of the gross salary
+Password
+Password
+Show
+At least 8 characters
+Password
+Show
+At least 8 characters
+Password
+Show
+At least 8 characters
+Password
+Show
+Error:
+Use at least 8 characters
+Password
+Show
+Not needed for this claim
+Password
+Show
+At least 8 characters
+Large, 48px
+Forms on a phone, beside large buttons.
+State
+Default
+Hover
+Focus
+Error
+Disabled
+Read-only
+Text
+Member ID
+8 digits, on your card
+Member ID
+8 digits, on your card
+Member ID
+8 digits, on your card
+Member ID
+Error:
+Enter all 8 digits
+Member ID
+Not needed for this claim
+Member ID
+8 digits, on your card
+Leading icon
+Phone number
+Mobile or landline
+Phone number
+Mobile or landline
+Phone number
+Mobile or landline
+Phone number
+Error:
+Enter a full phone number
+Phone number
+Not needed for this claim
+Phone number
+Mobile or landline
+Leading text
+Amount in RWFRWF
+At least 1,000
+Amount in RWFRWF
+At least 1,000
+Amount in RWFRWF
+At least 1,000
+Amount in RWFRWF
+Error:
+Enter at least 1,000
+Amount in RWFRWF
+Not needed for this claim
+Amount in RWFRWF
+At least 1,000
+Trailing text
+Contribution rate in %
+%
+Of the gross salary
+Contribution rate in %
+%
+Of the gross salary
+Contribution rate in %
+%
+Of the gross salary
+Contribution rate in %
+%
+Error:
+Enter a rate up to 20
+Contribution rate in %
+%
+Not needed for this claim
+Contribution rate in %
+%
+Of the gross salary
+Password
+Password
+Show
+At least 8 characters
+Password
+Show
+At least 8 characters
+Password
+Show
+At least 8 characters
+Password
+Show
+Error:
+Use at least 8 characters
+Password
+Show
+Not needed for this claim
+Password
+Show
+At least 8 characters
+
+===== FRAME 05-properties =====
+05-properties" id="frame-properties" aria-label="Input / 05 Properties" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Input
+05 / 09
+Properties
+Properties
+Each property of Input: the values it takes, its default and what it changes, with live examples.
+label
+The question above the box, a noun phrase in sentence case. Always visible; it carries the unit of a leading or trailing text.
+Values
+ReactNode
+Default
+required
+Member ID
+"Member ID"
+Contribution amount in RWF
+RWF
+with its unit
+hint
+One sentence under the box: the format, or where to find the answer.
+Values
+ReactNode
+Default
+not set
+Full name
+none
+Member ID
+8 digits, on your card
+"8 digits, on your card"
+error
+What went wrong and how to fix it, in place of the hint. The box turns red.
+Values
+ReactNode
+Default
+not set
+Member ID
+8 digits, on your card
+none
+Member ID
+Error:
+Enter all 8 digits
+a message
+size
+Small, medium or large, the heights of the buttons beside it.
+Values
+sm
+md
+lg
+Default
+"md"
+Member ID
+sm
+Member ID
+md
+Member ID
+lg
+type
+The kind of text: plain text, email, phone number, password (with Show built in) or web address. Never a number field.
+Values
+text
+email
+tel
+password
+url
+Default
+"text"
+Company name
+"text"
+Email address
+"email"
+Phone number
+"tel"
+Password
+Show
+"password"
+Company website (Optional)
+"url"
+required
+No mark on the label when required; without it the label ends with (Optional).
+Values
+boolean
+Default
+false
+Email address (Optional)
+false: (Optional)
+Email address
+true: no mark
+hideNecessity
+Hides (Optional) on a filter in a toolbar, where every field is optional.
+Values
+boolean
+Default
+false
+Member ID (Optional)
+false
+Member ID
+true: a toolbar filter
+invalid
+The red error look without a message of its own, for a field in a group whose error names it.
+Values
+boolean
+Default
+the group's error state
+Year
+false
+Year
+true: no message of its own
+disabled
+Greyed out, cannot be focused and is not sent. Say why in the hint.
+Values
+boolean
+Default
+false
+Mobile money number
+false
+Mobile money number
+true
+readOnly
+Shown with no fill: people can focus it and it is sent, but they cannot change it.
+Values
+boolean
+Default
+false
+Employer
+false
+Employer
+true
+leadingIcon
+A decorative RSSB icon at the start of the box.
+Values
+an RSSB icon name
+Default
+not set
+Phone number
+none
+Phone number
+"call"
+leadingText
+Fixed text before the value, such as a currency. Screen readers skip it, so the label says it too.
+Values
+string
+Default
+not set
+Gross salary in RWF
+none
+Gross salary in RWFRWF
+"RWF"
+trailingText
+Fixed text after the value, such as RWF or %. Screen readers skip it, so the label says it too.
+Values
+string
+Default
+not set
+Contribution rate in %
+none
+Contribution rate in %
+%
+"%"
+inputMode
+The keyboard a phone shows: numbers for IDs and amounts.
+Values
+none
+text
+tel
+url
+email
+numeric
+decimal
+search
+Default
+not set
+Member ID
+"numeric": IDs and amounts
+placeholder
+An example only, never the label or an instruction; it disappears as people type, so the hint carries the format.
+Values
+string
+Default
+not set
+Date of payment
+For example, 15 12 2026
+none: the hint carries the format
+Phone number
+"0788 123 456": an example only
+Other attributes
+Standard attributes of the element, such as an id or a click handler. Class and style are for layout only, such as margin and width.
+id
+string
+The input's id; the label points at it. Generated when left out.
+name
+string
+Field name in the submitted form data.
+value
+Controlled value. Pair with onChange.
+defaultValue
+Starting value of an uncontrolled input.
+onChange
+Runs on every change. Once a field shows an error, validate here and clear the error as soon as the value is valid.
+onBlur
+Runs when focus leaves. Check the format of a value here; never flag an empty required field on blur, only on submit.
+autoComplete
+What the browser may fill: tel for phone numbers, email, given-name, family-name, current-password, new-password, one-time-code. Required by WCAG 1.3.5 for personal data.
+maxLength
+number
+Hard limit on characters. For known-length values; say the length in the hint.
+pattern
+string
+Native pattern. Forms use noValidate and show RSSB errors, so it only feeds your own validation.
+spellCheck
+Off by default for password and email; set it false for IDs and names.
+autoCapitalize
+Off by default for password and email; set off for IDs and email-like values.
+aria-describedby
+string
+Extra ids to describe the input. Added after the field's own error and hint ids.
+className
+string
+Layout only, on the field (label, hint, error and box): margin, grid placement, width for a known-length value. Never colour, height, padding, radius or font.
+style
+Inline styles on the field. Do not restyle the field: colours, height, padding and radius come from the size and state.
+
+===== FRAME 06-spacing-tokens =====
+06-spacing-tokens" id="frame-spacing-tokens" aria-label="Input / 06 Spacing and tokens" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Input
+06 / 09
+Specification
+Spacing and tokens
+The measurements of each size and the token behind every part and state. Change a token, never a single field.
+Sizes
+Height, padding, icon and value per size. Padding is measured from the outer edge, border included; the label and the hint are the same at every size.
+36px
+Member ID
+12px
+16px
+8px
+14px/20px
+12px
+Small
+For dense desktop tables and toolbars used with a pointer, beside small buttons. Never on touch screens: its 14px text makes iPhones zoom in.
+Height
+36px
+control-sm-height
+Padding x
+12px
+space-12
+Icon
+16px
+icon-16
+Icon to value
+8px
+space-8
+Value
+14px/20px regular
+caption-regular
+Radius
+8px
+radius-md
+Label to box
+4px
+space-4
+Box to hint
+4px
+space-4
+40px
+Member ID
+12px
+20px
+8px
+16px/24px
+12px
+Medium
+Default
+The default: forms, pages and dialogs, beside medium buttons.
+Height
+40px
+control-md-height
+Padding x
+12px
+space-12
+Icon
+20px
+icon-20
+Icon to value
+8px
+space-8
+Value
+16px/24px regular
+content-regular
+Radius
+8px
+radius-md
+Label to box
+4px
+space-4
+Box to hint
+4px
+space-4
+48px
+Member ID
+12px
+20px
+8px
+16px/24px
+12px
+Large
+Forms on a phone, beside large buttons.
+Height
+48px
+control-lg-height
+Padding x
+12px
+space-12
+Icon
+20px
+icon-20
+Icon to value
+8px
+space-8
+Value
+16px/24px regular
+content-regular
+Radius
+8px
+radius-md
+Label to box
+4px
+space-4
+Box to hint
+4px
+space-4
+Colour tokens
+What changes in each state, and the colour tokens it uses. The focus ring is 2px wide and 2px away.
+Default
+Member ID
+8 digits, on your card
+White fill, a soft grey edge with a light shadow, the value in the main text colour and any placeholder in a muted grey.
+bg-surface
+fill
+border-soft
+edge
+shadow-control
+shadow
+text-primary
+text
+text-muted
+text
+Hover
+Member ID
+8 digits, on your card
+The edge turns indigo; nothing else changes.
+border-primary
+edge
+Focus
+Member ID
+8 digits, on your card
+The edge turns indigo and the focus ring appears around the box, from the keyboard or a click. With an error the edge stays red.
+border-primary
+edge
+border-focus
+focus ring
+border-error
+edge
+Error
+Member ID
+Error:
+Enter all 8 digits
+A red edge at rest, on hover and on focus, and the message with the error icon in place of the hint. The value is kept.
+border-error
+edge
+text-error
+text
+border-focus
+focus ring
+Disabled
+Member ID
+Not needed for this claim
+A light grey fill, a pale edge, no shadow and faded text. The label keeps its colour.
+bg-subtle
+fill
+border-soft-disabled
+edge
+text-neutral-disabled
+text
+text-secondary
+text
+Read-only
+Member ID
+8 digits, on your card
+No fill, a grey edge and the value in the main text colour. No hover change; it still takes focus.
+border-default
+edge
+text-primary
+text
+
+===== FRAME 07-donts-dos =====
+07-donts-dos" id="frame-donts-dos" aria-label="Input / 07 Don'ts and do's" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Input
+07 / 09
+Guidelines
+Don'ts and do's
+The mistakes to avoid come first, each beside its fix. Then the patterns to copy.
+Don'ts
+5 mistakes, each with the fix on its right.
+[code] export function MemberIdField() {
+return <input placeholder="Member ID" className="h-[44px] rounded-[6px] border border-default p-6" />;
+}
+Don't
+A hand-made field with the placeholder as its label
+Member ID
+8 digits, on your RSSB membership card
+Do
+The fix
+The RSSB field draws the label, box, height and states. A placeholder disappears as people type, so the hint carries the format.
+[code] import { Input } from "@/components/ui/input";
+export function MemberIdField() {
+return <Input label="Member ID" hint="8 digits, on your RSSB membership card" required inputMode="numeric" spellCheck={false} />;
+}
+[code] import { Input } from "@/components/ui/input";
+export function NationalId() {
+return <Input label="National ID number" helperText="The 16 digits on your national ID" errorMessage="Invalid input" isRequired size="large" />;
+}
+Don't
+Props from another library
+National ID number
+Error:
+Enter all 16 digits of your national ID
+Do
+The fix
+Use the RSSB field's own hint, error, required and size settings, and an error that says how to fix it.
+[code] import { Input } from "@/components/ui/input";
+export function NationalId() {
+return <Input label="National ID number" hint="The 16 digits on your national ID" error="Enter all 16 digits of your national ID" required size="lg" inputMode="numeric" />;
+}
+[code] import { Input } from "@/components/ui/input";
+export function Amount() {
+return <Input label="Amount" type="number" trailingText="RWF" />;
+}
+Don't
+A number input for an amount
+Contribution amount in RWF
+RWF
+Do
+The fix
+A text field with a number keyboard, and the unit in the label.
+[code] import { Input } from "@/components/ui/input";
+export function Amount() {
+return <Input label="Contribution amount in RWF" required inputMode="numeric" trailingText="RWF" />;
+}
+Phone number+250
+Don't
+A fixed country code and a button inside the box
+[code] import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+export function PhoneNumber({ onClear }: { onClear: () => void }) {
+return (
+<Input
+label="Phone number"
+type="tel"
+leadingText="+250"
+trailingAction={<Button variant="ghost" size="sm" onClick={onClear}>Clear</Button>}
+/>
+);
+}
+Phone number
+For a number outside Rwanda, start with + and the country code
+Do
+The fix
+Any format, with a hint for numbers from abroad. Nothing but the built-in password action goes inside a box.
+[code] import { Input } from "@/components/ui/input";
+export function PhoneNumber() {
+return <Input label="Phone number" hint="For a number outside Rwanda, start with + and the country code" required type="tel" name="phone" autoComplete="tel" />;
+}
+Email *
+Error:
+This field is required
+Don't
+An asterisk and a generic error
+[code] import { Input } from "@/components/ui/input";
+export function EmailField() {
+return <Input label="Email *" hideNecessity type="email" error="This field is required" />;
+}
+Email address
+Error:
+Enter an email address with an @, like name@example.com
+Do
+The fix
+No symbol: a required field has no mark, and screen readers are told it is required. The message says what to do.
+[code] import { Input } from "@/components/ui/input";
+export function EmailField() {
+return <Input label="Email address" required type="email" autoComplete="email" error="Enter an email address with an @, like name@example.com" />;
+}
+Do's
+12 patterns from RSSB screens.
+Phone number
+Error:
+Enter a phone number, like 0788 123 456 or +250 788 123 456
+Email address (Optional)
+Error:
+Enter an email address with an @, like name@example.com
+Save details
+Do
+Contact details with errors
+Each message comes from the form's checks; on submit, focus moves to the first field in error.
+Contribution amount in RWF
+RWF
+At least 1,000 RWF
+Do
+Contribution amount in RWF
+The unit is in the label and shown after the value; a numeric keyboard, not a number input.
+Member ID
+Password
+Show
+Sign in
+Do
+Sign in
+Both fields are required, so neither shows a mark. The password gets Show / Hide on its own.
+Member ID
+Error:
+Enter your member ID as it appears on your card: 8 digits
+Find member
+Do
+Validate on submit, then as people fix
+Format checks on leaving a field that has a value; an error clears as soon as the value is right; submit focuses the first field in error.
+Employer TIN
+Filter
+Do
+A field and a button in one toolbar row
+Same size on both, aligned on the bottom edge so the boxes line up, with no hint in the row. Every filter in a toolbar is optional, so (Optional) is hidden on them.
+Date of birthFor example, 27 3 1985
+Day
+Month
+Year
+Error:
+Date of birth must include a year
+Do
+Date of birth as one group
+One question, three inputs. Only the year is wrong, so only the year is red.
+Member ID
+Your member ID cannot be changed here. Contact RSSB if it is wrong.
+Do
+A value people can read but not change
+Numéro de membre
+Mot de passe
+Afficher
+Do
+Translated words
+National ID number
+The 16 digits on the front of your national ID
+Do
+National ID number, pasted with spaces
+No length limit: people paste "1 1985 8 0123456 7 89", so the check counts digits and the field keeps what they typed. The same shape fits a bank account number or an employer TIN.
+Email for your statements (Optional)
+We send your contribution statements here
+Do
+An optional email, checked only when filled
+(Optional) shows because the field is not required. An empty value is never an error; a value is checked when someone leaves the field.
+National ID number
+The 16 digits on your national ID
+Phone number
+For a number outside Rwanda, start with + and the country code
+Email address (Optional)
+Continue
+Do
+A form on a phone
+Forms on a phone use the large size on every control, the button too, and the button may take the full width.
+Member ID
+Error:
+Enter your member ID
+Member ID
+Error:
+Enter your member ID as it appears on your card: 8 digits
+National ID number
+Error:
+Enter all 16 digits of your national ID
+Phone number
+Error:
+Enter a phone number, like 0788 123 456 or +250 788 123 456
+Amount in RWF
+RWF
+Error:
+Enter an amount of at least 1,000 RWF
+Amount in RWF
+RWF
+Error:
+Enter the amount in numbers, like 25,000
+Employer TIN
+Error:
+Enter the employer's TIN as it appears on the certificate: 9 digits
+Email address
+Error:
+Enter an email address with an @, like name@example.com
+Do
+Error messages for common RSSB fields
+Write the message for the mistake, in the words of the label.
+
+===== FRAME 08-rssb-screens =====
+08-rssb-screens" id="frame-rssb-screens" aria-label="Input / 08 In RSSB screens" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Input
+08 / 09
+Examples
+In RSSB screens
+Input inside the RSSB app shell at desktop width, as members and employers see it.
+Member: contact details
+Two medium fields side by side, each with its error under it in place of the hint; what the member typed stays in the box.
+Skip to main content
+Home
+Payments
+Claims
+Card
+Profile
+Language:
+English
+EN
+M
+Mukamana Claudine
+Member
+Contact details
+We use these to send your statements and payment receipts.
+Phone number
+Error:
+Enter a phone number, like 0788 123 456 or +250 788 123 456
+Email address (Optional)
+Error:
+Enter an email address with an @, like name@example.com
+Save details
+Employer: register an employee
+Required fields carry no mark, the optional one ends with (Optional); the salary takes its unit as trailing text.
+Skip to main content
+Employer portal
+Umucyo Builders Ltd
+Dashboard
+Declarations
+Contributions
+Employees
+Settings
+Language:
+English
+EN
+U
+Uwase Mutoni
+Employer administrator
+Umucyo Builders Ltd
+Register an employee
+Add someone who started working for Umucyo Builders Ltd.
+Employee
+National ID number
+The 16 digits on their national ID
+Phone number (Optional)
+Gross monthly salary in RWF
+RWF
+Start date
+For example, 1 12 2026
+Employer: filter contributions
+A dense desktop toolbar: small fields beside a small button, no (Optional) on filters, above the table they filter.
+Skip to main content
+Employer portal
+Umucyo Builders Ltd
+Dashboard
+Declarations
+Contributions
+Employees
+Settings
+Language:
+English
+EN
+U
+Uwase Mutoni
+Employer administrator
+Umucyo Builders Ltd
+Contributions
+November 2026, every employee.
+Employer TIN
+Member ID
+FilterContributions for November 2026EmployeeMember IDAmount (RWF)StatusMukamana Claudine40021734186,400
+Paid
+Niyonzima Jean Bosco40038812412,300
+Paid
+Uwimana Aline4005129094,000
+Overdue
+
+===== FRAME 09-footer =====
+09-footer" id="frame-footer" aria-label="Input / 09 Footer" class="figma-frame overflow-hidden rounded-xl bg-surface">RSSB Design System
+Rwanda Social Security Board
+Component
+Input
+Generated
+29 November 2026

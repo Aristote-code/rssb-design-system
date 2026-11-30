@@ -199,7 +199,7 @@
     },
     {
       "name": "onChange",
-      "type": "ChangeEventHandler<HTMLButtonElement>",
+      "type": "ChangeEventHandler<HTMLInputElement>",
       "default": null,
       "required": false,
       "source": "inherited",
@@ -207,7 +207,7 @@
     },
     {
       "name": "onBlur",
-      "type": "FocusEventHandler<HTMLButtonElement>",
+      "type": "FocusEventHandler<HTMLInputElement>",
       "default": null,
       "required": false,
       "source": "inherited",
@@ -396,7 +396,7 @@
     },
     {
       "name": "hint",
-      "description": "One sentence between the label and the error: the format or where to find the answer (8 digits, on your RSSB membership card)."
+      "description": "One sentence under the box: the format or where to find the answer (8 digits, on your RSSB membership card). The error takes its place."
     },
     {
       "name": "error",

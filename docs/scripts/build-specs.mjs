@@ -127,7 +127,13 @@ function reactInterfaces() {
   for (const k of ["ButtonHTMLAttributes", "HTMLAttributes", "AriaAttributes", "DOMAttributes"]) if (!out.has(k)) fail(`@types/react: interface ${k} not found`);
   return out;
 }
-const cleanType = (t) => t.replace(/\s*\|\s*undefined\b/g, "").replace(/<T>/g, "<HTMLButtonElement>").trim();
+/** "input" -> "HTMLInputElement": the DOM interface of the element a component renders, for the
+    generic <T> in an inherited attribute's type (onChange: ChangeEventHandler<HTMLInputElement>). */
+function domInterfaceOf(element) {
+  const special = { p: "HTMLParagraphElement", a: "HTMLAnchorElement", img: "HTMLImageElement", ol: "HTMLOListElement", ul: "HTMLUListElement", li: "HTMLLIElement", td: "HTMLTableCellElement", th: "HTMLTableCellElement", h1: "HTMLHeadingElement", h2: "HTMLHeadingElement", h3: "HTMLHeadingElement", fieldset: "HTMLFieldSetElement", textarea: "HTMLTextAreaElement", svg: "SVGSVGElement", dl: "HTMLDListElement", tr: "HTMLTableRowElement", table: "HTMLTableElement", header: "HTMLElement", footer: "HTMLElement", nav: "HTMLElement", section: "HTMLElement", main: "HTMLElement", aside: "HTMLElement", article: "HTMLElement" };
+  return special[element] ?? `HTML${element.charAt(0).toUpperCase()}${element.slice(1)}Element`;
+}
+const cleanType = (t, element = "button") => t.replace(/\s*\|\s*undefined\b/g, "").replace(/<T>/g, `<${domInterfaceOf(element)}>`).trim();
 const unionValues = (t) => {
   const parts = cleanType(t).split("|").map((s) => s.trim());
   return parts.every((p) => /^"[^"]*"$/.test(p)) ? parts.map((p) => p.slice(1, -1)) : null;
@@ -138,8 +144,66 @@ function literalValue(node, sf) {
   if (ts.isStringLiteralLike(node)) return node.text;
   if (node.kind === ts.SyntaxKind.TrueKeyword) return true;
   if (node.kind === ts.SyntaxKind.FalseKeyword) return false;
+  // A default of null is no default at all (defaultValue = null: nothing until set).
+  if (node.kind === ts.SyntaxKind.NullKeyword) return null;
   if (ts.isNumericLiteral(node)) return Number(node.text);
   return node.getText(sf);
+}
+
+/** Defaults of a render function: its destructured first parameter, and a destructuring of that
+    parameter in its body (function Control(props, ref) { const { size = "md" } = props; }). */
+function bodyDefaultsOf(fn, sf) {
+  const d = defaultsOf(fn, sf);
+  const param = fn?.parameters?.[0];
+  if (!param || !ts.isIdentifier(param.name) || !fn.body || !ts.isBlock(fn.body)) return d;
+  for (const st of fn.body.statements) {
+    if (!ts.isVariableStatement(st)) continue;
+    for (const decl of st.declarationList.declarations) {
+      if (!ts.isObjectBindingPattern(decl.name) || !decl.initializer || !ts.isIdentifier(decl.initializer) || decl.initializer.text !== param.name.text) continue;
+      for (const el of decl.name.elements) {
+        if (!el.initializer || el.dotDotDotToken) continue;
+        const key = (el.propertyName ?? el.name).getText(sf).replace(/^"|"$/g, "");
+        if (!d.has(key)) d.set(key, literalValue(el.initializer, sf));
+      }
+    }
+  }
+  return d;
+}
+
+/** Every component-like function of a file (a function declaration, or a const holding a function
+    or a forwardRef of one) by name, with its defaults. */
+function innerDefaultsOf(sf) {
+  const out = new Map();
+  const visit = (n) => {
+    if (ts.isFunctionDeclaration(n) && n.name) out.set(n.name.text, bodyDefaultsOf(n, sf));
+    if (ts.isVariableDeclaration(n) && ts.isIdentifier(n.name) && n.initializer) {
+      let fn = n.initializer;
+      if (ts.isCallExpression(fn) && /(^|\.)forwardRef$/.test(fn.expression.getText(sf))) fn = fn.arguments[0];
+      if (fn && (ts.isFunctionExpression(fn) || ts.isArrowFunction(fn))) out.set(n.name.text, bodyDefaultsOf(fn, sf));
+    }
+    ts.forEachChild(n, visit);
+  };
+  visit(sf);
+  return out;
+}
+
+/** A component's defaults plus those of an inner part it renders with its props spread in
+    (<AmountControl ref={ref} size={size} {...props} />): the inner part's default for a prop the
+    component neither sets itself nor passes by name is the prop's real default (currency "RWF"). */
+function withPassedDefaults(fn, defaults, inner, sf) {
+  const out = new Map(defaults);
+  const visit = (n) => {
+    if ((ts.isJsxSelfClosingElement(n) || ts.isJsxOpeningElement(n)) && n.attributes.properties.some(ts.isJsxSpreadAttribute)) {
+      const own = inner.get(n.tagName.getText(sf));
+      if (own) {
+        const named = new Set(n.attributes.properties.filter(ts.isJsxAttribute).map((a) => a.name.getText(sf)));
+        for (const [k, v] of own) if (!out.has(k) && !named.has(k)) out.set(k, v);
+      }
+    }
+    ts.forEachChild(n, visit);
+  };
+  if (fn) visit(fn);
+  return out;
 }
 
 /** One prop of a props type literal: name, type, allowed values, default, required, JSDoc. */
@@ -243,6 +307,7 @@ function parseParts(file, mainName, aliases, react) {
   };
 
   const found = [];
+  const inner = innerDefaultsOf(sf);
   for (const st of sf.statements) {
     if (!exported(st)) continue;
     if (ts.isFunctionDeclaration(st) && st.name && isComponentName(st.name.text)) {
@@ -261,7 +326,7 @@ function parseParts(file, mainName, aliases, react) {
     .filter((f) => f.name !== mainName)
     .map((f) => {
       const r = resolveType(f.typeNode);
-      const defaults = defaultsOf(f.fn, sf);
+      const defaults = withPassedDefaults(f.fn, defaultsOf(f.fn, sf), inner, sf);
       const typeName = f.typeNode && ts.isTypeReferenceNode(f.typeNode) && typeAliases.has(f.typeNode.typeName.getText(sf)) ? f.typeNode.typeName.getText(sf) : null;
       if (r.inherits.length > 1) fail(`${rel(file)}: ${f.name} inherits from more than one element (${r.inherits.map((i) => i.iface).join(", ")})`);
       const inherit = r.inherits[0] ?? null;
@@ -353,6 +418,11 @@ function parseComponent(file, propsTypeName) {
   const consts = new Map(); // const name -> initializer node
   let propsType = null;
   let defaults = new Map();
+  // Props renamed in the destructuring (size: sizeProp) and the ?? fallbacks that give them a value
+  // later (const size = group?.size ?? sizeProp ?? "md"): that literal is the prop's real default.
+  let renamed = new Map();
+  let ownDefaults = null;
+  const fallbacks = [];
   const warnings = [];
 
   const visit = (n) => {
@@ -365,13 +435,34 @@ function parseComponent(file, propsTypeName) {
       if (n.name.text === propsTypeName) propsType = n.type;
     }
     if (ts.isVariableDeclaration(n) && ts.isIdentifier(n.name) && n.initializer) consts.set(n.name.text, n.initializer);
-    // Defaults: the destructured first parameter of the render function.
+    // Defaults: the destructured first parameter of the render function: the destructuring with the
+    // most defaults, and over it the component's own render function (forwardRef<El, Props>(function
+    // ...) or a parameter typed Props), whose defaults win (a file can hold other parts with props of
+    // their own and more defaults, such as ButtonGroupItem beside ButtonGroup).
     if ((ts.isFunctionExpression(n) || ts.isFunctionDeclaration(n) || ts.isArrowFunction(n)) && n.parameters[0] && ts.isObjectBindingPattern(n.parameters[0].name)) {
       const d = new Map();
+      const r = new Map();
       for (const el of n.parameters[0].name.elements) {
-        if (el.initializer && ts.isIdentifier(el.name)) d.set(el.name.text, literalValue(el.initializer, sf));
+        // Keyed by the prop name, also when it is renamed (disabled: disabledProp = false).
+        if (el.initializer && ts.isIdentifier(el.name)) d.set((el.propertyName ?? el.name).getText(sf).replace(/^"|"$/g, ""), literalValue(el.initializer, sf));
+        if (el.propertyName && ts.isIdentifier(el.name) && !el.initializer) r.set(el.name.text, el.propertyName.getText(sf).replace(/^"|"$/g, ""));
       }
-      if (d.size > defaults.size) defaults = d;
+      const call = n.parent && ts.isCallExpression(n.parent) && n.parent.arguments[0] === n ? n.parent : null;
+      const own = (call?.typeArguments ?? []).some((a) => a.getText(sf) === propsTypeName) || n.parameters[0].type?.getText(sf) === propsTypeName;
+      if (own && !ownDefaults) ownDefaults = { d, r, fn: n };
+      if (d.size > defaults.size) {
+        defaults = d;
+        renamed = r;
+      }
+    }
+    if (ts.isVariableDeclaration(n) && n.initializer && ts.isBinaryExpression(n.initializer) && n.initializer.operatorToken.kind === ts.SyntaxKind.QuestionQuestionToken && ts.isStringLiteralLike(n.initializer.right)) {
+      const names = [];
+      for (let e = n.initializer.left; ; e = e.left) {
+        const operand = ts.isBinaryExpression(e) && e.operatorToken.kind === ts.SyntaxKind.QuestionQuestionToken ? e.right : e;
+        if (ts.isIdentifier(operand)) names.push(operand.text);
+        if (!(ts.isBinaryExpression(e) && e.operatorToken.kind === ts.SyntaxKind.QuestionQuestionToken)) break;
+      }
+      fallbacks.push({ names, value: n.initializer.right.text });
     }
     if (ts.isCallExpression(n) && n.expression.getText(sf) === "console.warn" && n.arguments[0] && ts.isStringLiteralLike(n.arguments[0])) {
       warnings.push(n.arguments[0].text);
@@ -380,6 +471,17 @@ function parseComponent(file, propsTypeName) {
   };
   visit(sf);
   if (!propsType) fail(`${rel(file)}: type ${propsTypeName} not found`);
+  if (ownDefaults) {
+    defaults = new Map([...defaults, ...ownDefaults.d]);
+    renamed = new Map([...renamed, ...ownDefaults.r]);
+    defaults = withPassedDefaults(ownDefaults.fn, defaults, innerDefaultsOf(sf), sf);
+  }
+  for (const { names, value } of fallbacks) {
+    for (const local of names) {
+      const prop = renamed.get(local);
+      if (prop && local === `${prop}Prop` && !defaults.has(prop)) defaults.set(prop, value);
+    }
+  }
 
   // Own props: the type literal inside the intersection; the rest is what it extends.
   const parts = ts.isIntersectionTypeNode(propsType) ? propsType.types : [propsType];
@@ -471,7 +573,7 @@ function build({ id, source, propsType, meta }, react) {
     const values = unionValues(t);
     return {
       name,
-      type: cleanType(t).replace(/^React\./, ""),
+      type: cleanType(t, element).replace(/^React\./, ""),
       ...(values ? { values } : {}),
       default: c.defaults.has(name) ? c.defaults.get(name) : null,
       required: Boolean(m.required),
@@ -510,11 +612,14 @@ function build({ id, source, propsType, meta }, react) {
 
   // Sizes: the size-named tokens (<anything>-<size>-<role>) in the classes the source keys by size;
   // a source with none (Input) takes them from the registry files it imports (field.tsx). A role is
-  // the token's suffix; the component's own token (<id>-<size>-<role>) wins over a shared one.
+  // the token's suffix; the component's own token (<id>-<size>-<role>) wins over a shared one. A
+  // control drawn in the field box (it imports field.tsx) takes the field's sizes only, never those of
+  // a Button it also draws beside or inside the box (SearchField's submit, DatePicker's month Buttons).
   let keyed = sizeKeyedTokens(file, sizeValues);
   if (sizeValues.length && sizeValues.every((s) => !keyed.tokens.get(s).size)) {
     const merged = new Map(sizeValues.map((s) => [s, new Set()]));
-    for (const f of keyed.imports) for (const [s, set] of sizeKeyedTokens(f, sizeValues).tokens) for (const t of set) merged.get(s).add(t);
+    const fieldFile = keyed.imports.find((f) => path.basename(f) === "field.tsx");
+    for (const f of fieldFile ? [fieldFile] : keyed.imports) for (const [s, set] of sizeKeyedTokens(f, sizeValues).tokens) for (const t of set) merged.get(s).add(t);
     keyed = { tokens: merged, imports: keyed.imports };
   }
   const ROLES = { height: "height", width: "width", paddingX: "padding-x", paddingY: "padding-y", gap: "gap", icon: "icon", box: "size" };

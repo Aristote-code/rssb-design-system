@@ -36,3 +36,15 @@ File structure: Cover → How to use this file → Foundations (tokens as **Figm
 4. Try the way back once: edit in the Code Layer → Update code layer → diff that code with the repo; and a `#ds-change` comment read via the Figma API.
 5. Push tokens.json as Figma Variables (light/dark), so designers' new work uses tokens.
 Then: all components and patterns in batches (one at a time), and the change loop + `rssb figma-diff`.
+
+## Build spec for the worker (2026-11-29)
+Destination file (user-provided): DS TEST `PmLgEyzQvQUOY0DgyaUaTV`. The boss sends it; the worker only builds.
+
+Deliverable: a **self-contained static folder** `figma/button/` at the repo root (`index.html` + one CSS file + any assets; no build step, no external network, DM Sans may load from Google Fonts), produced by a script `docs/scripts/figma-export.mjs button` so later components reuse it.
+- Author the page as a docs route `docs/app/figma/[id]/page.tsx` (hidden from the sidebar, nav, search, llms and sitemap checks; noindex) that renders the 8 frames from `specs/button.spec.json`, `specs/button.md` and the real `docs/registry/ui/button.tsx`. Only RSSB preset classes in the frames (lint:usage + `rssb check` clean); no docs chrome inside the frames.
+- The export script opens the route in Playwright (headless is fine), inlines the computed CSS it needs, and writes the static folder. Icons render as inline SVG inside the export (fine: product-internal file, not served on the public site; do NOT commit `figma/` to the served docs folder; add `figma/` to `.gitignore` only if the icon licence needs it, and say so).
+- Each frame is a top-level `<section data-frame="NN-name">` 1440px wide, stacked with 80px gaps on a neutral canvas; plus a small top nav (anchor links to each frame) so Record flow can step through them. Light theme; the matrix frame also shows a dark copy.
+- Frames: 1 Header banner · 2 Overview (description · component on a stage · Parts list) · 3 Matrix (variant × size × state, icon options; every state from the spec) · 4 Properties (each prop, values, default, what it changes, a live example per value) · 5 Spacing & tokens (redlines: height, padding, gap, radius, icon size per size; token name per part and state) · 6 Don'ts then Do's (from button.md, each with a small live example; Don'ts first) · 7 In RSSB screens (2–3 from the docs' RSSB examples, inside AppShell at desktop width) · 8 Footer (RSSB logo, DS version from package.json, generated date).
+- Our own look: RSSB tokens, DM Sans, Untitled/AlignUI structure only. No "draft/proposed/Figma/audit" wording.
+- Check: screenshot each frame at full size into `docs/_review/f1-figma/`; run lint:usage on the new route, `rssb check`, `check:docs`, and `site.test.mjs` (route must not break nav tests). Use your own port + `NEXT_DIST_DIR`, stop the server and clean up after. Do not run the full verify.
+- Report: files, commands + results, screenshot paths, anything in the spec you could not show.

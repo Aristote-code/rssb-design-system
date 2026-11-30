@@ -16,16 +16,16 @@ const words: Record<Lang, Partial<FieldText>> = {
     optional: "(Si ngombwa)",
     errorPrefix: "Ikosa:",
     characterCount: (n, limit) => `${n.toLocaleString("en")}/${limit.toLocaleString("en")}`,
-    charactersRemaining: (n) => `Usigaje inyuguti ${n}`,
-    charactersTooMany: (n) => `Warengejeho inyuguti ${n}`,
+    charactersRemaining: (n) => `Usigaje inyuguti ${n.toLocaleString("en")}`,
+    charactersTooMany: (n) => `Warengejeho inyuguti ${n.toLocaleString("en")}`,
   },
   en: {},
   fr: {
     optional: "(Facultatif)",
     errorPrefix: "Erreur :",
     characterCount: (n, limit) => `${n.toLocaleString("fr")}/${limit.toLocaleString("fr")}`,
-    charactersRemaining: (n) => `Il vous reste ${n} ${n <= 1 ? "caractère" : "caractères"}`,
-    charactersTooMany: (n) => `Vous avez ${n} ${n <= 1 ? "caractère" : "caractères"} en trop`,
+    charactersRemaining: (n) => `Il vous reste ${n.toLocaleString("fr")} ${n <= 1 ? "caractère" : "caractères"}`,
+    charactersTooMany: (n) => `Vous avez ${n.toLocaleString("fr")} ${n <= 1 ? "caractère" : "caractères"} en trop`,
   },
 };
 

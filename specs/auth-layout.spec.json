@@ -77,7 +77,7 @@
         "h1",
         "h2"
       ],
-      "default": null,
+      "default": "h1",
       "required": false,
       "source": "own",
       "description": "The title's element: \"h1\" (default) on a sign-in page of its own; \"h2\" when the card sits under another h1 (signing in again inside a public page, a help article showing the step)."

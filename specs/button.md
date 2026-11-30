@@ -94,7 +94,7 @@ export function ConfirmContributionPayment({ amount, pay, onCancel }: { amount: 
           Change amount
         </Button>
         <Button loading={paying} onClick={confirm}>
-          Pay contribution
+          Pay {amount}
         </Button>
       </div>
       <p role="status" className="text-primary">
@@ -238,7 +238,7 @@ export function NationalIdSignIn({ error, checking, onSubmit }: { error?: string
     <form noValidate onSubmit={onSubmit} className="flex w-full max-w-measure-narrow flex-col gap-24">
       <Input label="National ID" hint="16 digits, on the front of your ID card" hideNecessity name="nationalId" inputMode="numeric" autoComplete="username" spellCheck={false} error={error} />
       <Button type="submit" leadingIcon="personalcard" loading={checking} className="w-full">
-        Continue with national ID
+        Sign in
       </Button>
     </form>
   );
@@ -272,7 +272,7 @@ export function StatementToolbar({ onSearch, periodOpen }: { onSearch: () => voi
 
 ### Card footer link
 
-The forward action of a card is a `link` Button: its icon starts at the content edge, in line with the title and text above it. It goes to another page, so it renders an `<a>`.
+The forward action of a card is a `link` Button: its label starts at the content edge, in line with the title and text above it, and its arrow icon trails the label. It goes to another page, so it renders an `<a>`.
 
 ```tsx
 import { Button } from "@/components/ui/button";
@@ -367,7 +367,7 @@ export function ClaimRow({ onDelete }: { onDelete: () => void }) {
 }
 ```
 
-Fix: the row offers a quiet action that opens the confirmation; the solid red button lives only in that dialog (see "Dialog footer: the last step of a confirmation"). Table rows keep delete in their actions menu when there is one.
+Fix: the row offers a quiet action that opens the confirmation: a `ghost` `sm` button, or an item in the row's actions menu when there is one. The solid red button lives only in that dialog (see "Dialog footer: the last step of a confirmation"). The outlined red `destructive` button is for a single destructive action on a page, a card or a menu, never repeated on every row.
 
 ```tsx
 import { Button } from "@/components/ui/button";
@@ -375,7 +375,7 @@ import { Button } from "@/components/ui/button";
 export function ClaimRow({ claimId, onAskDelete }: { claimId: string; onAskDelete: () => void }) {
   return (
     <div className="flex justify-end gap-4">
-      <Button variant="destructive" size="sm" onClick={onAskDelete} aria-describedby={`claim-${claimId}`}>
+      <Button variant="ghost" size="sm" onClick={onAskDelete} aria-describedby={`claim-${claimId}`}>
         Delete claim
       </Button>
     </div>

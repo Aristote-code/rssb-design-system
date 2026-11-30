@@ -8,15 +8,12 @@ export function MaternityDocuments() {
       </h3>
       <CheckboxGroup
         legend="Which documents have you attached?"
-        hint="Tick each one you have uploaded. We need the first three to start your claim."
+        hint="We need the first two to start your claim"
         name="attached"
-        defaultValue={["id", "birth"]}
-        hideNecessity
       >
         <Checkbox value="id" label="Copy of your national ID" />
         <Checkbox value="birth" label="Birth certificate of the child" description="Issued by the sector office" />
         <Checkbox value="leave" label="Letter from your employer confirming your leave dates" />
-        <Checkbox value="bank" label="Bank statement showing your account number" description="Only if your account has changed since your last claim" />
       </CheckboxGroup>
     </section>
   );

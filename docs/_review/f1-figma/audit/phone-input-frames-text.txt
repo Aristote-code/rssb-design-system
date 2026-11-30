@@ -1,0 +1,964 @@
+
+
+===== FRAME 01-overview =====
+01-overview" id="frame-overview" aria-label="Phone input / 01 Overview" class="figma-frame overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Components
+Forms
+Phone input
+Overview
+Description
+A labelled box for a phone number with its country code: a member's mobile number, an employer's contact number, a next of kin abroad. The code sits at the start of the box as a button that opens the list of countries.
+Rwanda's +250 is chosen at first. The number is grouped as people type (788 123 456), a leading 0 is dropped, and its length is checked for the country when people leave the box. Three sizes match the buttons beside it.
+Documentation
+/components/phone-input
+Forms
+Phone input
+Approved
+Overview
+At a glance
+3 sizes
+Small 36px, Medium 40px, Large 48px: the button heights
+7 states
+Default, Hover, Focus, Error, Disabled, Read-only, Open
+12 countries
+Rwanda first, then its neighbours and the countries RSSB members most often live in
+3 languages
+Kinyarwanda, English and French. Labels, hints, country names and messages are translated.
+
+===== FRAME 02-anatomy =====
+02-anatomy" id="frame-anatomy" aria-label="Phone input / 02 Anatomy and rules" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Phone input
+02 / 09
+Anatomy
+Anatomy and rules
+The parts every Phone input is made of, and the rules for using one.
+1
+2
+Mobile number
++250
++250
+3
+788 123 456
+4
+5
+Next of kin's phone number (Optional)
++254
+A number abroad is fine
+6
+Mobile number
++250
+Rwanda +250
+Burundi +257
+DR Congo +243
+Kenya +254
+7
+Parts
+1
+Label
+The question, a noun phrase in sentence case, such as Mobile number, always visible. An optional field ends with (Optional); a required one has no mark.
+2
+Box
+White, a soft 1px grey edge, 8px corners and a light shadow; 36px, 40px or 48px tall. The edge turns indigo on hover and focus.
+3
+Country code
+A button at the start of the box: the code, +250 unless changed, and a 16px chevron. A light grey square shows behind them on hover; a press opens the list.
+4
+Number
+Grouped as people type, the way the country writes it (788 123 456); a leading 0 is dropped. 14px text at small, 16px at medium and large.
+5
+Hint
+One short sentence under the box: what the number is for, never its format. The error takes its place while there is one.
+6
+Country list
+4px under the box, at its start, at least 192px wide: the select's raised panel, at most 352px tall, then it scrolls.
+7
+Chosen country
+Its row is highlighted, light indigo with indigo text, and ends with a 16px tick. Choosing a country puts people back in the number.
+The rules
+7 rules for using a Phone input. The Don'ts and do's frame shows common mistakes, each with its fix.
+01
+Every phone number
+Any phone number is a phone input, never a text field with a fixed +250 in front: members and next of kin abroad need their own code.
+02
+Rwanda first
++250 is chosen at first. Start on another country only when most people answering live there.
+03
+Keep the international form
+The form receives the whole number with its code, such as +250788123456; it is stored and sent as it is.
+04
+The hint says what it is for
+Such as We send payment updates by SMS, never the format: the box groups the digits and drops a leading 0.
+05
+Your own list
+A list of countries of your own still puts Rwanda first, with the country names translated.
+06
+Messages say what to do
+Such as Enter your mobile number. The field checks the number's length for the country when people leave the box.
+07
+Never restyle
+Only the width and placement may change. The sizes are small, medium and large, with large for forms on a phone.
+
+===== FRAME 03-matrix =====
+03-matrix" id="frame-matrix" aria-label="Phone input / 03 Sizes and states" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Phone input
+03 / 09
+States
+Sizes and states
+Every size in every state, with the words of a member's mobile number, then the list of countries open at each size. Hover and focus are drawn as they look; a read-only field takes focus but has no hover.
+State
+Default
+Hover
+Focus
+Error
+Disabled
+Read-only
+Small36px
+Mobile number
++250
+We send payment updates to this number by SMS
+Mobile number
++250
+We send payment updates to this number by SMS
+Mobile number
++250
+We send payment updates to this number by SMS
+Mobile number
++250
+Error:
+Enter a phone number with 9 digits after +250, like 788 123 456
+Registered mobile number
+Country code: Rwanda +250
++250
+To change it, visit an RSSB branch with your ID
+Mobile number
+Country code: Rwanda +250
++250
+We send payment updates to this number by SMS
+Medium40px
+Mobile number
++250
+We send payment updates to this number by SMS
+Mobile number
++250
+We send payment updates to this number by SMS
+Mobile number
++250
+We send payment updates to this number by SMS
+Mobile number
++250
+Error:
+Enter a phone number with 9 digits after +250, like 788 123 456
+Registered mobile number
+Country code: Rwanda +250
++250
+To change it, visit an RSSB branch with your ID
+Mobile number
+Country code: Rwanda +250
++250
+We send payment updates to this number by SMS
+Large48px
+Mobile number
++250
+We send payment updates to this number by SMS
+Mobile number
++250
+We send payment updates to this number by SMS
+Mobile number
++250
+We send payment updates to this number by SMS
+Mobile number
++250
+Error:
+Enter a phone number with 9 digits after +250, like 788 123 456
+Registered mobile number
+Country code: Rwanda +250
++250
+To change it, visit an RSSB branch with your ID
+Mobile number
+Country code: Rwanda +250
++250
+We send payment updates to this number by SMS
+Open
+The list of countries opens 4px under the box, lined up with its start and at least 192px wide; the chosen country is highlighted and ticked. Rows are 40px tall, 48px on touch screens.
+State
+Open
+Small36px
+Mobile number
++250
+Rwanda +250
+Burundi +257
+DR Congo +243
+Kenya +254
+Tanzania +255
+Uganda +256
+Medium40px
+Mobile number
++250
+Rwanda +250
+Burundi +257
+DR Congo +243
+Kenya +254
+Tanzania +255
+Uganda +256
+Large48px
+Mobile number
++250
+Rwanda +250
+Burundi +257
+DR Congo +243
+Kenya +254
+Tanzania +255
+Uganda +256
+
+===== FRAME 04-matrix-dark =====
+04-matrix-dark" data-theme="dark" id="frame-matrix-dark" aria-label="Phone input / 04 Sizes and states on the dark theme" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Phone input
+04 / 09
+States
+Sizes and states on the dark theme
+The same grid on the dark theme.
+State
+Default
+Hover
+Focus
+Error
+Disabled
+Read-only
+Small36px
+Mobile number
++250
+We send payment updates to this number by SMS
+Mobile number
++250
+We send payment updates to this number by SMS
+Mobile number
++250
+We send payment updates to this number by SMS
+Mobile number
++250
+Error:
+Enter a phone number with 9 digits after +250, like 788 123 456
+Registered mobile number
+Country code: Rwanda +250
++250
+To change it, visit an RSSB branch with your ID
+Mobile number
+Country code: Rwanda +250
++250
+We send payment updates to this number by SMS
+Medium40px
+Mobile number
++250
+We send payment updates to this number by SMS
+Mobile number
++250
+We send payment updates to this number by SMS
+Mobile number
++250
+We send payment updates to this number by SMS
+Mobile number
++250
+Error:
+Enter a phone number with 9 digits after +250, like 788 123 456
+Registered mobile number
+Country code: Rwanda +250
++250
+To change it, visit an RSSB branch with your ID
+Mobile number
+Country code: Rwanda +250
++250
+We send payment updates to this number by SMS
+Large48px
+Mobile number
++250
+We send payment updates to this number by SMS
+Mobile number
++250
+We send payment updates to this number by SMS
+Mobile number
++250
+We send payment updates to this number by SMS
+Mobile number
++250
+Error:
+Enter a phone number with 9 digits after +250, like 788 123 456
+Registered mobile number
+Country code: Rwanda +250
++250
+To change it, visit an RSSB branch with your ID
+Mobile number
+Country code: Rwanda +250
++250
+We send payment updates to this number by SMS
+Open
+The list of countries opens 4px under the box, lined up with its start and at least 192px wide; the chosen country is highlighted and ticked. Rows are 40px tall, 48px on touch screens.
+State
+Open
+Small36px
+Mobile number
++250
+Rwanda +250
+Burundi +257
+DR Congo +243
+Kenya +254
+Tanzania +255
+Uganda +256
+Medium40px
+Mobile number
++250
+Rwanda +250
+Burundi +257
+DR Congo +243
+Kenya +254
+Tanzania +255
+Uganda +256
+Large48px
+Mobile number
++250
+Rwanda +250
+Burundi +257
+DR Congo +243
+Kenya +254
+Tanzania +255
+Uganda +256
+
+===== FRAME 05-properties =====
+05-properties" id="frame-properties" aria-label="Phone input / 05 Properties" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Phone input
+05 / 09
+Properties
+Properties
+Each property of Phone input: the values it takes, its default and what it changes, with live examples.
+label
+The question above the box, a noun phrase in sentence case. Always visible.
+Values
+ReactNode
+Default
+required
+Mobile number
++250
+"Mobile number"
+hint
+One short sentence under the box: what the number is for, never its format.
+Values
+ReactNode
+Default
+not set
+Mobile number
++250
+not set
+Mobile number
++250
+We send payment updates to this number by SMS
+what the number is for
+error
+What to do, in place of the hint, such as for a required number left empty when the form is sent. The box turns red.
+Values
+ReactNode
+Default
+not set
+Mobile number
++250
+We send payment updates to this number by SMS
+not set
+Mobile number
++250
+Error:
+Enter your mobile number
+a number left empty
+size
+Small, medium or large, the heights of the buttons beside it.
+Values
+sm
+md
+lg
+Default
+"md"
+Mobile number
++250
+"sm"
+Mobile number
++250
+"md"
+Mobile number
++250
+"lg"
+required
+No mark on the label when required; without it the label ends with (Optional).
+Values
+boolean
+Default
+false
+Phone number (Optional)
++250
+false: (Optional)
+Mobile number
++250
+true: no mark
+hideNecessity
+Hides (Optional) on a filter in a toolbar.
+Values
+boolean
+Default
+false
+Phone number (Optional)
++250
+false
+Phone number
++250
+true: a filter
+invalid
+The red error look without a message of its own, for a number in a group whose error names it.
+Values
+boolean
+Default
+the group's error state
+Mobile number
++250
+false
+Mobile number
++250
+true: no message of its own
+disabled
+Greyed out with the code button off, cannot be focused and is not sent. Say why in the hint.
+Values
+boolean
+Default
+false
+Registered mobile number (Optional)
+Country code: Rwanda +250
++250
+To change it, visit an RSSB branch with your ID
+true, with the reason
+readOnly
+Shown with no fill and the code as plain text: people can focus it and it is sent, but they cannot change it.
+Values
+boolean
+Default
+false
+Employer contact number
+Country code: Rwanda +250
++250
+true: the code is plain text
+defaultCountry
+The country chosen at first, by its two-letter code. Change it only when most people answering live elsewhere.
+Values
+string
+Default
+"RW"
+Mobile number
++250
+"RW": +250, the default
+Mobile number
++254
+"KE": +254
+country
+The chosen country, set by the screen.
+Values
+string
+Default
+not set: the field keeps its own
+onCountryChange
+What happens when the country changes, from the list or from a pasted number with its code.
+Values
+(code: string) => void
+Default
+not set
+countries
+The countries in the list, in order, Rwanda first, with translated names.
+Values
+PhoneCountry[]
+Default
+12 countries, Rwanda first
+Phone number (Optional)
++250
+Rwanda +250
+Burundi +257
+DR Congo +243
+Kenya +254
+Tanzania +255
+Uganda +256
+the six East African Community countries, open
+value
+The whole number with its code, set by the screen; empty when not set.
+Values
+string | null
+Default
+not set
+defaultValue
+The number at first, with its code; its code picks the country.
+Values
+string | null
+Default
+not set
+Mobile number
++250
+not set
+Next of kin's phone number (Optional)
++254
+"+254712345678": Kenya
+onValueChange
+What happens each time the number changes: it receives the whole number with its code, or nothing while the box is empty.
+Values
+(value: string | null) => void
+Default
+not set
+text
+The code button's name, the list's name and the length message in another language.
+Values
+Partial<PhoneInputText>
+Default
+not set: English
+Numéro de téléphone mobile (Optional)
++250
+Nous envoyons les avis de paiement par SMS
+French
+Other attributes
+Standard attributes of the element, such as an id or a click handler. Class and style are for layout only, such as margin and width.
+id
+string
+A name for the field the screen can point to. Made up when left out.
+className
+string
+Layout only, on the whole field: margin, placement and width. Never colour, height, padding, corners or font.
+name
+string
+The form field name the whole number is sent under, with its code (+250788123456).
+autoComplete
+What the browser may fill in: the national number unless set otherwise.
+
+===== FRAME 06-spacing-tokens =====
+06-spacing-tokens" id="frame-spacing-tokens" aria-label="Phone input / 06 Spacing and tokens" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Phone input
+06 / 09
+Specification
+Spacing and tokens
+The measurements of each size, of the code button and of the list, and the token behind every part and state. Change a token, never a single field.
+Sizes
+Height, the code button and text per size. The code button is as tall as the box inside its edge; padding is measured from the outer edge, border included; the label and the hint are the same at every size.
+36px
+Mobile number
++250
+13px
++250
++250
+4px
+16px
+20px
+14px/20px
+12px
+Small
+For dense desktop toolbars and filters used with a pointer, beside small buttons. Never on touch screens: its 14px text makes iPhones zoom in.
+Height
+36px
+control-sm-height
+Code from the outer edge
+13px
+border-width + space-12
+Code to chevron
+4px
+space-4
+Chevron
+16px
+icon-16
+Chevron to number
+20px
+space-12 + space-8
+Code button, at least
+34px wide
+control-sm-height − 2 × border-width
+Code and number
+14px/20px regular
+caption-regular
+Padding end
+12px
+space-12
+Radius
+8px
+radius-md
+Label to box
+4px
+space-4
+Box to hint
+4px
+space-4
+40px
+Mobile number
++250
+13px
++250
++250
+4px
+16px
+20px
+16px/24px
+12px
+Medium
+Default
+The default: forms, pages and dialogs, beside medium buttons.
+Height
+40px
+control-md-height
+Code from the outer edge
+13px
+border-width + space-12
+Code to chevron
+4px
+space-4
+Chevron
+16px
+icon-16
+Chevron to number
+20px
+space-12 + space-8
+Code button, at least
+38px wide
+control-md-height − 2 × border-width
+Code and number
+16px/24px regular
+content-regular
+Padding end
+12px
+space-12
+Radius
+8px
+radius-md
+Label to box
+4px
+space-4
+Box to hint
+4px
+space-4
+48px
+Mobile number
++250
+13px
++250
++250
+4px
+16px
+20px
+16px/24px
+12px
+Large
+Forms on a phone and touch-first screens, beside large buttons.
+Height
+48px
+control-lg-height
+Code from the outer edge
+13px
+border-width + space-12
+Code to chevron
+4px
+space-4
+Chevron
+16px
+icon-16
+Chevron to number
+20px
+space-12 + space-8
+Code button, at least
+46px wide
+control-lg-height − 2 × border-width
+Code and number
+16px/24px regular
+content-regular
+Padding end
+12px
+space-12
+Radius
+8px
+radius-md
+Label to box
+4px
+space-4
+Box to hint
+4px
+space-4
+The code button on hover
+A light grey square inside the button, the same at every size.
+Hover square, inset
+4px
+space-4
+Hover square radius
+4px
+radius-sm
+The list
+The same at every size; only the country text follows the size of the box.
+Rwanda +250
+Burundi +257
+DR Congo +243
+Kenya +254
+Tanzania +255
+Uganda +256
+Below the box
+4px
+space-4
+Padding inside
+4px
+space-4
+Width at least
+192px
+menu-min-width
+Height at most
+352px, then it scrolls
+menu-max-height
+Radius
+8px
+radius-md
+Country row
+40px tall at least
+control-md-height
+Country row on touch screens
+48px tall at least
+control-lg-height
+Row padding
+8px across, 8px above and below (12px above and below on touch screens)
+space-8
+Row radius
+4px
+radius-sm
+Colour tokens
+What changes in each state, and the colour tokens it uses. The focus ring is 2px wide and 2px away.
+Default
+Mobile number
++250
+We send payment updates to this number by SMS
+Empty or filled: white fill, a soft grey edge with a light shadow, the code and the number in the main text colour and a grey chevron.
+bg-surface
+fill
+border-soft
+edge
+shadow-control
+shadow
+text-primary
+code and number
+icon-default
+chevron
+text-secondary
+label
+text-muted
+hint and (Optional)
+Hover
+Mobile number
++250
+We send payment updates to this number by SMS
+The edge turns indigo. Over the code button, a light grey square shows inside it.
+border-primary
+edge
+bg-muted
+code button's hover square
+Focus
+Mobile number
++250
+We send payment updates to this number by SMS
+The edge turns indigo and the focus ring appears around the box, from the keyboard or a click. With an error the edge stays red. Keyboard focus on the code button rings its square.
+border-primary
+edge
+border-error
+edge
+border-focus
+focus ring
+Error
+Mobile number
++250
+Error:
+Enter a phone number with 9 digits after +250, like 788 123 456
+A red edge at rest, on hover and on focus, and the message with the error icon in place of the hint. The number is kept, and the message clears as soon as it is right.
+border-error
+edge
+text-error
+message and its icon
+border-focus
+focus ring
+Disabled
+Registered mobile number
+Country code: Rwanda +250
++250
+To change it, visit an RSSB branch with your ID
+A light grey fill, a pale edge, no shadow, the code button off and the code, chevron and number faded. The label keeps its colour.
+bg-subtle
+fill
+border-soft-disabled
+edge
+text-neutral-disabled
+code, chevron and number
+Read-only
+Mobile number
+Country code: Rwanda +250
++250
+We send payment updates to this number by SMS
+No fill, a grey edge, the code as plain text with no chevron and the number in the main text colour. It still takes focus and is sent.
+border-default
+edge
+text-primary
+code and number
+Open
+Mobile number
++250
+Rwanda +250
+Burundi +257
+DR Congo +243
+Kenya +254
+Tanzania +255
+Uganda +256
+The list opens 4px under the box, at its start, at least 192px wide: a raised panel with a grey edge and a soft shadow. The chosen country's row is light indigo with indigo text and a tick.
+bg-raised
+list fill
+border-default
+list edge
+shadow-float
+list shadow
+bg-primary-subtle
+highlighted row
+text-link
+highlighted row text
+Other tokens
+Tokens Phone input uses that are not in the tables above.
+focus-ring-width
+2px
+focus-ring-offset
+2px
+duration-fast
+150ms
+ease-standard
+cubic-bezier(0.4, 0, 0.2, 1)
+font-sans
+"DM Sans", system-ui, sans-serif
+
+===== FRAME 07-donts-dos =====
+07-donts-dos" id="frame-donts-dos" aria-label="Phone input / 07 Don'ts and do's" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Phone input
+07 / 09
+Guidelines
+Don'ts and do's
+The mistakes to avoid come first, each beside its fix. Then the patterns to copy.
+Don'ts
+3 mistakes, each with the fix on its right.
+[code] export function Phone() {
+return <input type="tel" placeholder="+250" name="phone" />;
+}
+Don't
+A fixed country code on an Input
+A plain phone field with +250 as its placeholder: no label, no other country, and the code disappears as people type.
+Mobile number (Optional)
++250
+Do
+The fix
+A phone input with a label: +250 is a button people can change, and the number is grouped as they type.
+[code] import { PhoneInput } from "@/components/ui/phone-input";
+export function Restyled() {
+return <PhoneInput label="Mobile number" className="border-[#3725c7]" />;
+}
+Don't
+Restyled box
+An indigo edge typed onto the box as a colour code.
+Mobile number (Optional)
++250
+Do
+The fix
+Leave the colours to the component; class names are for layout only.
+[code] import { PhoneInput } from "@/components/ui/phone-input";
+export function Kenya() {
+return <PhoneInput label="Mobile number" dialCode="+254" />;
+}
+Don't
+A dial code prop
+A dial code setting the phone input does not have, used to start on Kenya's +254.
+Mobile number (Optional)
++254
+Do
+The fix
+Set the starting country by its two-letter code: KE for Kenya.
+Do's
+4 patterns from RSSB screens.
+Mobile number
++250
+We send payment updates to this number by SMS
+Do
+Member's mobile number
+The hint says what the number is for, not its format: the box groups the digits.
+Next of kin's phone number (Optional)
++254
+Do
+Next of kin abroad
+A number with Kenya's code starts on +254, grouped the way Kenyan numbers are written.
+Phone number (Optional)
++250
+Rwanda +250
+Burundi +257
+DR Congo +243
+Kenya +254
+Tanzania +255
+Uganda +256
+Do
+East African Community only
+A list of your own, Rwanda first: here the six East African Community countries, drawn open.
+Mobile money number
++250
+MTN or Airtel, in your name
+Do
+Mobile money at lg
+Large, for a form on a phone, with a hint that says which numbers work.
+
+===== FRAME 08-rssb-screens =====
+08-rssb-screens" id="frame-rssb-screens" aria-label="Phone input / 08 In RSSB screens" class="figma-frame  overflow-hidden rounded-xl bg-surface text-primary">RSSB Design System
+Phone input
+08 / 09
+Examples
+In RSSB screens
+Phone input inside the RSSB app shell at desktop width, as members and employers see it.
+Member: contact details
+A medium phone input on +250 with a hint that says what the number is for; the member's next of kin abroad keeps the code of the country they live in.
+Skip to main content
+Home
+Payments
+Claims
+Card
+Profile
+Language:
+English
+EN
+M
+Mukamana Claudine
+Member
+Contact details
+We use these to send your statements and payment updates.
+Mobile number
++250
+We send payment updates to this number by SMS
+Next of kin's phone number (Optional)
++254
+A number abroad is fine
+Save details
+Employer: contact person
+The phone input sits among text fields of the same size, on +250; the optional email ends with (Optional).
+Skip to main content
+Employer portal
+Inyange Industries Ltd
+Dashboard
+Declarations
+Contributions
+Employees
+Settings
+Language:
+English
+EN
+U
+Uwase Mutoni
+Employer administrator
+Inyange Industries Ltd
+Contact person
+Who RSSB calls about Inyange Industries Ltd's declarations.
+Contact person's full name
+Contact person's phone number
++250
+Contact person's email (Optional)
+
+===== FRAME 09-footer =====
+09-footer" id="frame-footer" aria-label="Phone input / 09 Footer" class="figma-frame overflow-hidden rounded-xl bg-surface">RSSB Design System
+Rwanda Social Security Board
+Component
+Phone input
+Generated
+29 November 2026

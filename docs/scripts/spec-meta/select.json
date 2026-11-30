@@ -77,8 +77,8 @@
   },
   "slots": {
     "label": "The thing chosen, a noun phrase in sentence case (District), never an instruction (Select district). Always visible above the box; an optional select's label ends with \"(Optional)\".",
-    "hint": "One sentence between the label and the error: what the choice means or where to find it (The main activity on your RDB registration certificate).",
-    "error": "What to choose, between the hint and the box (Select the district you live in).",
+    "hint": "One sentence under the box: what the choice means or where to find it (The main activity on your RDB registration certificate). The error takes its place while there is one.",
+    "error": "What to choose, under the box in place of the hint, with the status-error icon (Select the district you live in).",
     "placeholder": "Shown in the box in text-muted while the value is empty: \"Select a\" + the noun (Select a district). Never a valid answer, fails required, never sent.",
     "leadingIcon": "An RSSB icon name drawn at the start of the box (16 at sm, 20 at md and lg), icon-default. Decorative.",
     "children": "SelectItem (an option: value, text, optional 16 leadingIcon), SelectGroup (a labelled group) and SelectSeparator (a rule between groups)."

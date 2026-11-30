@@ -55,7 +55,7 @@
         "h2",
         "h3"
       ],
-      "default": null,
+      "default": "h2",
       "required": false,
       "source": "own",
       "description": "The heading's element: h2 (default) under the page's h1, h3 inside a section."

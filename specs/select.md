@@ -462,7 +462,7 @@ export function Relationship({ error }: { error?: string }) {
 }
 ```
 
-### A DropdownMenu as a form value picker
+### A dropdown menu as a form value picker
 
 The linter cannot catch this; review does.
 

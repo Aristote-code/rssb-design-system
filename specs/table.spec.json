@@ -46,7 +46,7 @@
         "comfortable",
         "compact"
       ],
-      "default": null,
+      "default": "comfortable",
       "required": false,
       "source": "own",
       "description": "comfortable (rows 56) or compact (rows 44)."
