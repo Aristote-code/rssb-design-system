@@ -3,9 +3,6 @@ import { DocTable } from "@/components/docs/DocTable";
 import { ExampleWidth } from "@/components/docs/ExampleWidth";
 import { PatternDocPage, patternSource, type Pattern } from "@/components/docs/PatternDocPage";
 import { Code, P } from "@/components/docs/Typography";
-import { Phone, Screen } from "../_patterns/shell";
-import { InjuryInvestigation } from "./_examples/desktop";
-import { EmployerRegistrationPhone } from "./_examples/phone";
 import { LongFormErrors, LongFormLoading, LongFormLocked, LongFormReadOnly, LongFormSaveStatus } from "./_examples/states";
 
 export const metadata: Metadata = { title: "Long form" };
@@ -21,32 +18,18 @@ const pattern: Pattern = {
   examples: [
     {
       id: "investigation",
-      title: "Staff: injury investigation at 1280",
+      title: "Staff: injury investigation",
       notes: [
         "A SectionNav beside FormSections, so the officer can jump to any part. Type in a field: the footer's start says Saving…, then Saved with the time.",
         "Press Submit report with the time and What happened empty: the ErrorSummary appears on top and takes focus, each error is under its field in the same words, and the rail counts the sections with errors.",
       ],
       code: src("desktop"),
-      render: (
-        <ExampleWidth id="investigation" width="full">
-          <Screen id="long-form-desktop" variant="staff" current="queue">
-            <InjuryInvestigation />
-          </Screen>
-        </ExampleWidth>
-      ),
     },
     {
       id: "employer-phone",
       title: "Employer: registration at 390",
       notes: ["Below 1024 the SectionNav is a row above the form and the fields are one column; the saved status and Submit stay in the sticky footer."],
       code: src("phone"),
-      render: (
-        <ExampleWidth id="employer-phone" width="form">
-          <Phone id="long-form-phone" variant="employer" current="dashboard">
-            <EmployerRegistrationPhone />
-          </Phone>
-        </ExampleWidth>
-      ),
     },
   ],
   donts: [
@@ -91,7 +74,7 @@ const pattern: Pattern = {
     },
   ],
   anatomy: [
-    { part: "PageHeader", what: "The way back to the record, the form's name as the h1, one sentence that says it saves as you type." },
+    { part: "PageHeader", what: "The form's name as the h1 (the Top bar's breadcrumb leads back to the record), one sentence that says it saves as you type." },
     { part: "SectionNav (sticky rail)", what: "One item per FormSection, the labels word for word; error counts after a submit." },
     { part: "ErrorSummary", what: "On top of the form after a failed submit, focused, one link per error." },
     { part: "FormSection", what: "id, a heading, one or two columns of fields." },

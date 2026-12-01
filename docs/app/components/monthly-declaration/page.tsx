@@ -2,9 +2,6 @@ import type { Metadata } from "next";
 import { ExampleWidth } from "@/components/docs/ExampleWidth";
 import { PatternDocPage, patternSource, type Pattern } from "@/components/docs/PatternDocPage";
 import { Code } from "@/components/docs/Typography";
-import { Phone, Screen } from "../_patterns/shell";
-import { NovemberDeclaration } from "./_examples/desktop";
-import { DeclarationFixPhone } from "./_examples/phone";
 import { DeclarationAlreadySent, DeclarationChecking, DeclarationNoAccess, DeclarationNoEmployees, DeclarationWrongFile } from "./_examples/states";
 
 export const metadata: Metadata = { title: "Monthly declaration" };
@@ -20,32 +17,18 @@ const pattern: Pattern = {
   examples: [
     {
       id: "employer",
-      title: "Employer: declaring November at 1280",
+      title: "Employer: declaring November",
       notes: [
         "Three steps in a FormWizard: Upload payroll, Fix errors, Review and submit. The rows that failed are listed with their row number, the employee and what to fix, as text the employer can match to their file.",
         "Continue to Fix errors, press Upload corrected file, then review the totals. Submit declaration asks in a Modal; the result is the Confirmation with the amount to pay.",
       ],
       code: src("desktop"),
-      render: (
-        <ExampleWidth id="employer" width="full">
-          <Screen id="declaration-desktop" variant="employer" current="declarations">
-            <NovemberDeclaration />
-          </Screen>
-        </ExampleWidth>
-      ),
     },
     {
       id: "fix-phone",
       title: "Employer: the Fix errors step at 390",
       notes: ["The Stepper shrinks to the step count; the errors and the corrected file share the step; Back and Continue stay in the sticky footer."],
       code: src("phone"),
-      render: (
-        <ExampleWidth id="fix-phone" width="form">
-          <Phone id="declaration-phone" variant="employer" current="declarations">
-            <DeclarationFixPhone />
-          </Phone>
-        </ExampleWidth>
-      ),
     },
   ],
   donts: [

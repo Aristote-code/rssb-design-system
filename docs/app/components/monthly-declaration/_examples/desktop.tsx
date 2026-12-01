@@ -30,7 +30,6 @@ export function NovemberDeclaration() {
   if (sent)
     return (
       <Confirmation
-        titleAs="h2"
         title="November declaration submitted"
         description="Umucyo Builders Ltd declared 24 employees and RWF 2,184,000 in contributions."
         reference="DCL-2026-11-00418"
@@ -110,7 +109,7 @@ export function NovemberDeclaration() {
         {step === 3 && (
           <SummaryTotal
             title="What you declare"
-            titleAs="h3"
+            titleAs="h2"
             items={[
               { label: "Employees", value: "24" },
               { label: "Gross salaries", value: "RWF 14,560,000" },

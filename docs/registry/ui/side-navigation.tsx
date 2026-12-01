@@ -8,7 +8,7 @@
  *
  *   <SideNavigationProvider>
  *     <TopBar title="Contributions">…</TopBar>            // TopBar shows the "Menu" button below 1024
- *     <SideNavigation className="lg:sticky lg:top-16 lg:h-[calc(100dvh_-_var(--rssb-space-32))]">
+ *     <SideNavigation className="lg:sticky lg:top-0 lg:h-dvh">
  *       <SideNavigationHeader logo={<img src="/rssb-logo.svg" alt="" />} title="Employer portal" subtitle="Umucyo Builders Ltd" />
  *       <SideNavigationSection>
  *         <SideNavigationItem href="/" icon="home-3">Dashboard</SideNavigationItem>
@@ -18,9 +18,19 @@
  *     </SideNavigation>
  *   </SideNavigationProvider>
  *
- * From breakpoint-lg (1024) the navigation is an always-visible floating panel: bg-surface, a
- * border-default edge, radius-lg, w-sidenav-width (272); the header and footer stay in place and the
- * items scroll between them. Below 1024 it is a modal drawer (the WAI-ARIA APG Dialog (Modal)
+ * From breakpoint-lg (1024) the navigation is an always-visible panel, full height and flush to the
+ * start edge of the window, top to bottom (the App shell places it): a quiet bg-canvas fill against
+ * the bg-page page, no border, no radius, never a card floating inside the window, w-sidenav-width
+ * (272); the header and footer stay in place and the items scroll between them. In the App shell
+ * the window itself is that canvas (bg-canvas) from 1024, so the menu has no fill or edge of its own:
+ * it is the canvas, beside the page's white panel.
+ *
+ * Every side menu starts with the RSSB logo: SideNavigationHeader with logo (the RSSB logo,
+ * public/rssb-logo.svg, drawn logo-height tall), then the product's name and, under it, the
+ * organisation or the person's role: space-24 above the logo, its start edge on the same line as
+ * the items' icons (space-16 + space-12; centred in the collapsed rail), space-32 from the logo block
+ * to the first item. Collapsed, the logo alone. In development
+ * the header warns when it has no logo; npm run lint:usage flags it (side-nav-logo). Below 1024 it is a modal drawer (the WAI-ARIA APG Dialog (Modal)
  * pattern) opened by SideNavigationTrigger, a "Menu" Button that TopBar draws for you: it slides in
  * from the left over bg-scrim, flush to the edge, 272 wide (never wider than the window minus
  * space-48); focus is trapped; Escape, a tap on the scrim, the close button or following a link
@@ -28,9 +38,10 @@
  * navigation takes over (the App shell's member variant). There is no automatic rail. mode="panel"
  * or mode="drawer" pin one of the two.
  *
- * Items: a link in a list (<ul>), 40 tall at least (control-md-height), radius-md, a 20 icon then the
+ * Items: a link in a list (<ul>), 48 tall at least (control-lg-height: space-12 above and below a 24
+ * line), space-4 apart, space-24 between sections, radius-md, a 20 icon then the
  * label in content-accent; labels wrap, never cut. Rest: no fill, text-secondary, icon-default.
- * Hover: bg-subtle, text-primary, icon-strong. Current (aria-current="page"): bg-primary-subtle with
+ * Hover: bg-muted (one step above the bg-canvas panel), text-primary, icon-strong. Current (aria-current="page"): bg-primary-subtle with
  * the label and icon in text-link. A count is a Badge sm after the label (primary; error for
  * overdue or failed work) and part of the link's name ("Declarations, 2 new").
  *
@@ -39,7 +50,8 @@
  * at the end of the header opening a Dropdown menu of the products as links, the current one marked
  * "Current". Collapsed, it sits under the logo.
  *
- * collapsible (officer tools) adds a "Collapse menu" / "Expand menu" button at the foot: collapsed,
+ * collapsible (officer tools) adds a "Collapse menu" / "Expand menu" button at the foot, at the end
+ * of the bottom link's line (Help and support at the start, the button at the end): collapsed,
  * the panel is w-sidenav-collapsed-width (80) and shows icons only, each with its label as a tooltip
  * and as the link's accessible name; a count becomes a dot on the icon.
  *
@@ -64,21 +76,21 @@ export type SideNavigationCountTone = "primary" | "error";
 
 /**
  * Colour classes per part and state, read by npm run check:contrast and npm run specs. Each class is
- * a semantic token of the same name. The panel is bg-surface with a border-default edge; items have
- * no fill at rest (bg-transparent: the panel shows through), bg-subtle on hover and bg-primary-subtle
- * when current, with the label in text-secondary, text-primary on hover and text-link when current.
- * Icons follow: icon-default, icon-strong on hover, text-link when current.
+ * a semantic token of the same name. The panel is bg-canvas (a quiet tint against the bg-page page),
+ * with no border; items have no fill at rest (bg-transparent: the
+ * panel shows through), bg-muted on hover and bg-primary-subtle when current, with the label in
+ * text-secondary, text-primary on hover and text-link when current. Icons follow: icon-default,
+ * icon-strong on hover, text-link when current.
  */
 const colours = {
   panel: {
-    bg: "bg-surface",
+    bg: "bg-canvas",
     fg: "text-primary",
-    border: "border-default",
   },
   item: {
-    bg: "bg-surface",
+    bg: "bg-canvas",
     fg: "text-secondary",
-    bgHover: "hover:bg-subtle",
+    bgHover: "hover:bg-muted",
     fgHover: "hover:text-primary",
   },
   current: {
@@ -86,11 +98,11 @@ const colours = {
     fg: "text-link",
   },
   sectionLabel: {
-    bg: "bg-surface",
+    bg: "bg-canvas",
     fg: "text-secondary",
   },
   subtitle: {
-    bg: "bg-surface",
+    bg: "bg-canvas",
     fg: "text-secondary",
   },
 };
@@ -225,16 +237,21 @@ function partition(children: React.ReactNode) {
   let header: React.ReactNode = null;
   let footer: React.ReactNode = null;
   const body: React.ReactNode[] = [];
-  React.Children.forEach(children, (child) => {
-    if (React.isValidElement(child) && child.type === SideNavigationHeader) header = child;
-    else if (React.isValidElement(child) && child.type === SideNavigationFooter) footer = child;
-    else body.push(child);
-  });
+  /* A fragment (the App shell's navigation={<>…</>}) is opened, so its header and footer are found. */
+  const walk = (nodes: React.ReactNode): void =>
+    React.Children.toArray(nodes).forEach((child) => {
+      if (React.isValidElement<{ children?: React.ReactNode }>(child) && child.type === React.Fragment) walk(child.props.children);
+      else if (React.isValidElement(child) && child.type === SideNavigationHeader) header = child;
+      else if (React.isValidElement(child) && child.type === SideNavigationFooter) footer = child;
+      else body.push(child);
+    });
+  walk(children);
   return { header, body, footer };
 }
 
-/* The panel: bg-surface, border-default, radius-lg. Header, a scrolling body, footer. */
-const panelBase = "flex min-h-0 flex-col overflow-hidden rounded-lg border font-sans transition-[width] duration-fast ease-standard motion-reduce:transition-none";
+/* The panel: bg-canvas, no border, no radius (it is flush to the window's edges, top to bottom).
+   Header, a scrolling body, footer. */
+const panelBase = "flex min-h-0 flex-col overflow-hidden font-sans transition-[width] duration-fast ease-standard motion-reduce:transition-none";
 
 /* The drawer is the RSSB Drawer with side="start": flush with the start edge, full height, sliding in
    from the start (reduced motion: no slide). Its width is the navigation's, 272, but never wider than
@@ -267,23 +284,30 @@ function Inner({
   drawer: boolean;
   closeLabel: string;
 }) {
-  /* Panel padding: space-16 across (space-12 collapsed, so the 56 rail holds the User chip's avatar). */
+  /* Panel padding: space-16 across (space-12 collapsed, so the 56 rail holds the User chip's avatar).
+     The header row: space-24 above the logo, the logo on the items' icon line (the panel's space-16
+     plus the item's space-12; collapsed, centred in the rail), and space-24 under it
+     plus the body's space-8 (32) before the first item (collapsed: centred in the rail). The footer
+     ends space-24 above the bottom edge. */
   const inset = collapsed ? "px-12" : "px-16";
   return (
     <>
       {header || drawer ? (
-        <div data-part="header-row" className={cn("flex shrink-0 items-center gap-8 pt-16 pb-8", inset, drawer && "pe-64 min-h-[calc(var(--rssb-control-md-height)_+_var(--rssb-space-24))]")}>
-          <div className="min-w-0 flex-1">{header}</div>
+        <div data-part="header-row" className={cn("flex shrink-0 items-center gap-8 pt-24 pb-24", inset, drawer && "pe-64 min-h-[calc(var(--rssb-control-md-height)_+_var(--rssb-space-24))]")}>
+          <div className={cn("min-w-0 flex-1", !collapsed && "ps-12")}>{header}</div>
         </div>
       ) : null}
-      <div data-part="body" className={cn("flex min-h-0 flex-1 flex-col gap-16 overflow-y-auto py-8", inset)}>
+      <div data-part="body" className={cn("flex min-h-0 flex-1 flex-col gap-24 overflow-y-auto py-8", inset)}>
         {body}
       </div>
       {footer || (collapsible && !drawer) ? (
-        <div data-part="footer-row" className={cn("flex shrink-0 flex-col gap-8 pt-8 pb-16", inset)}>
-          {footer}
+        /* The footer row, space-24 from the bottom edge. Expanded, the bottom link sits at the start and
+           the collapse button at the end of the same line, centred on the last link (the 40 button
+           sits space-4 above the 48 item's foot); collapsed, they stack, centred. */
+        <div data-part="footer-row" className={cn("flex shrink-0 gap-8 pt-8 pb-24", collapsed || drawer || !collapsible ? "flex-col" : "flex-row items-end", inset)}>
+          {footer ? <div className={cn("min-w-0", !collapsed && !drawer && collapsible && "flex-1")}>{footer}</div> : null}
           {collapsible && !drawer ? (
-            <div data-part="toggle" className={cn("flex", collapsed ? "justify-center" : "justify-end")}>
+            <div data-part="toggle" className={cn("flex shrink-0", collapsed ? "justify-center" : "mb-4 justify-end")}>
               <Button
                 variant="ghost"
                 size="md"
@@ -377,7 +401,6 @@ export const SideNavigation = React.forwardRef<HTMLElement, SideNavigationProps>
               panelBase,
               c.bg,
               c.fg,
-              c.border,
               collapsed ? "w-sidenav-collapsed-width" : "w-sidenav-width",
               mode === "auto" ? "hidden lg:flex" : "flex",
               className,
@@ -453,7 +476,7 @@ export type SideNavigationApp = {
 };
 
 export type SideNavigationHeaderProps = Omit<React.HTMLAttributes<HTMLDivElement>, "title" | "children"> & {
-  /** The logo: an <img> (alt="" when the title names the product) or the product's mark. Drawn logo-height (40) tall. */
+  /** The RSSB logo, always: <img src="/rssb-logo.svg" alt="" /> (alt="" because the title names the product). Drawn logo-height (40) tall; collapsed, it is all the header shows. Warns in development when left out. */
   logo?: React.ReactNode;
   /** The product's name ("Employer portal", "Ishema"). In content-bold text-primary. */
   title: string;
@@ -469,13 +492,16 @@ export type SideNavigationHeaderProps = Omit<React.HTMLAttributes<HTMLDivElement
   currentLabel?: string;
 };
 
-/** The product's logo, name and organisation at the top of the navigation. Collapsed, only the logo shows. */
+/** The RSSB logo, the product's name and the organisation or role at the top of the navigation. Collapsed, only the logo shows. */
 export const SideNavigationHeader = React.forwardRef<HTMLDivElement, SideNavigationHeaderProps>(function SideNavigationHeader(
   { logo, title, subtitle, href, apps, appsLabel = "Switch product", currentLabel = "Current", className, ...props },
   ref,
 ) {
   const { collapsed } = React.useContext(NavContext);
   if (process.env.NODE_ENV !== "production" && apps && apps.length < 2) console.warn("SideNavigationHeader: the app switcher needs two products or more.");
+  React.useEffect(() => {
+    if (process.env.NODE_ENV !== "production" && !logo) console.warn('SideNavigationHeader: every side menu starts with the RSSB logo. Pass logo={<img src="/rssb-logo.svg" alt="" />}.');
+  }, [logo]);
   const switcher =
     apps && apps.length > 1 ? (
       <DropdownMenu>
@@ -569,10 +595,10 @@ export const SideNavigationSection = React.forwardRef<HTMLDivElement, SideNaviga
 
 /* ---- Item --------------------------------------------------------------------------------------- */
 
-/* 40 tall at least (content line 24 + space-8 x 2 = control-md-height); radius-md; space-12 across;
+/* 48 tall at least (content line 24 + space-12 x 2 = control-lg-height); radius-md; space-12 across;
    20 icon, space-8, the label in content-accent, the count at the end. Labels wrap; the item grows. */
 const itemBase = [
-  "group/item relative flex w-full items-center gap-8 rounded-md px-12 py-8 text-left font-sans text-content-accent no-underline",
+  "group/item relative flex w-full items-center gap-8 rounded-md px-12 py-12 text-left font-sans text-content-accent no-underline",
   "transition-colors duration-fast ease-standard motion-reduce:transition-none outline-none focus-visible:focus-ring",
 ].join(" ");
 
@@ -640,6 +666,7 @@ export const SideNavigationItem = React.forwardRef<HTMLAnchorElement, SideNaviga
 
   const inner = (
     <>
+      {nested && !icon ? <span data-part="dot" aria-hidden="true" className="shrink-0 rounded-full bg-current p-2" /> : null}
       {icon ? (
         <span data-part="icon" aria-hidden="true" className={cn("relative flex shrink-0", iconColour(current))}>
           <Icon name={icon} size={20} />
@@ -666,7 +693,7 @@ export const SideNavigationItem = React.forwardRef<HTMLAnchorElement, SideNaviga
     "data-rssb": "side-navigation-item",
     "data-current": current ? "" : undefined,
     "aria-current": current ? ("page" as const) : undefined,
-    className: cn(itemBase, itemColours(current), nested && "pl-40", rail && "justify-center px-0", className),
+    className: cn(itemBase, itemColours(current), nested && "pl-24", rail && "justify-center px-0", className),
   };
 
   const link = child ? (
@@ -714,7 +741,8 @@ function hasCurrent(children: React.ReactNode): boolean {
 
 /**
  * A collapsible group of sub-pages (the WAI-ARIA APG Disclosure pattern): a button with the group's
- * icon, name and a chevron-down that turns over when open, then its items indented under the label.
+ * icon, name and a chevron-down that turns over when open, then its items indented under it, each
+ * with a small dot (decorative, in the label's colour) before its label.
  * Opens on its own when one of its items is current. Collapsed panel: the button expands the panel
  * and opens the group.
  */

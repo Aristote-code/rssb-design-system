@@ -3,6 +3,7 @@ import { Button } from "@/registry/ui/button";
 import { Fieldset, FieldTextProvider } from "@/registry/ui/field";
 import { Input, type InputProps } from "@/registry/ui/input";
 import "../states.css";
+import { SuccessToggle } from "./success-toggle";
 
 /**
  * Test fixture (not in the nav, not indexed): every Input size x state x slot, one per [data-case]
@@ -12,8 +13,8 @@ import "../states.css";
 export const metadata: Metadata = { title: "Input fixtures", robots: { index: false } };
 
 const SIZES = ["sm", "md", "lg"] as const;
-const STATES = ["default", "filled", "error", "disabled", "readonly"] as const;
-const SLOTS = ["plain", "leading-icon", "leading-text", "trailing-text", "password", "all"] as const;
+const STATES = ["default", "filled", "error", "success", "disabled", "readonly"] as const;
+const SLOTS = ["plain", "leading-icon", "leading-text", "trailing-text", "trailing-icon", "password", "all"] as const;
 
 function stateProps(state: (typeof STATES)[number]): Partial<InputProps> {
   switch (state) {
@@ -21,6 +22,8 @@ function stateProps(state: (typeof STATES)[number]): Partial<InputProps> {
       return { defaultValue: "40021734" };
     case "error":
       return { defaultValue: "4002173", error: "Enter your member ID as it appears on your card: 8 digits" };
+    case "success":
+      return { defaultValue: "40021734", success: "Found in the RSSB member register" };
     case "disabled":
       return { defaultValue: "40021734", disabled: true };
     case "readonly":
@@ -38,6 +41,8 @@ function slotProps(slot: (typeof SLOTS)[number]): Partial<InputProps> & { label:
       return { label: "Amount in RWF", leadingText: "RWF", inputMode: "numeric" };
     case "trailing-text":
       return { label: "Contribution amount in RWF", trailingText: "RWF", inputMode: "numeric" };
+    case "trailing-icon":
+      return { label: "Health facility", trailingIcon: "hospital" };
     case "password":
       return { label: "Password", type: "password" };
     case "all":
@@ -73,6 +78,15 @@ export default function InputFixtures() {
         <div className="flex items-end">
           <Button id="fx-after">Save details</Button>
         </div>
+      </section>
+
+      <section aria-label="Success and copy" data-case="success-copy" className="grid gap-16 sm:grid-cols-2">
+        <Input id="fx-success" label="National ID number" hint="16 digits, as on the ID card" required inputMode="numeric" defaultValue="1 1990 8 0012345 0 12" trailingIcon="personalcard" success="Matches the national ID register: Ineza Julie" />
+        <Input id="fx-success-error" label="National ID number" hint="16 digits, as on the ID card" required inputMode="numeric" defaultValue="1 1990 8 0012345 0" success="Matches the national ID register" error="Enter all 16 digits of your national ID" />
+        <SuccessToggle />
+        <Input id="fx-copy" label="Payment reference" hint="Write it in the description of your bank transfer" readOnly copyable defaultValue="PAY-2026-11-03318" />
+        <Input id="fx-copy-sm" size="sm" label="USSD code" readOnly copyable defaultValue="*876#" />
+        <Input id="fx-copy-editable" label="Reference" copyable defaultValue="PAY-2026-11-03318" />
       </section>
 
       <section aria-label="Long translated label" data-case="long-label" className="grid gap-16">

@@ -9,14 +9,17 @@
  *     variant="staff"
  *     navigation={
  *       <>
- *         <SideNavigationHeader title="Claims desk" subtitle="RSSB" />
+ *         <SideNavigationHeader logo={<img src="/rssb-logo.svg" alt="" />} title="Claims desk" subtitle="RSSB" />
  *         <SideNavigationSection>
  *           <SideNavigationItem href="/queue" icon="task-square" current count={4}>My queue</SideNavigationItem>
  *         </SideNavigationSection>
  *         <SideNavigationFooter>…</SideNavigationFooter>
  *       </>
  *     }
- *     topBar={<TopBar search={<TopBarSearchTrigger label="Search by case ID, name or ID number" />}>…</TopBar>}
+ *     topBar={
+ *       <TopBar breadcrumbs={<Breadcrumbs><BreadcrumbItem>My queue</BreadcrumbItem></Breadcrumbs>}
+ *         search={<TopBarSearchTrigger label="Search by case ID, name or ID number" />}>…</TopBar>
+ *     }
  *   >
  *     <PageHeader title="My queue" />
  *     …
@@ -32,11 +35,32 @@
  *             the page so the bar never covers the last line.
  *   public    No navigation: the Top bar with the product's logo, the page, and a footer.
  *
- * Layout: the page is bg-page and the window scrolls. From breakpoint-lg (1024) the Side navigation
- * floats space-16 from the window's edges and stays in place (sticky) while the page scrolls under the
- * Top bar, which sticks to the top (z-sticky). The page's <main id="main" tabIndex={-1}> is padded
- * space-16 across and space-24 down (space-32 both from 1024), and its children stack space-24 apart
- * (space-32 from 1024): the PageHeader first, then the page's sections.
+ * Layout, the canvas (staff, employer and member alike; from breakpoint-lg, 1024): the window is one
+ * tinted canvas, bg-canvas. The Side navigation sits directly on it (the same tint, no edge of its
+ * own), full height, flush to the start edge, the RSSB logo at its top (SideNavigationHeader logo),
+ * and stays in place (sticky) while the page scrolls. The Top bar is a thin strip on the same canvas,
+ * no fill of its own and no line, space-16 above and below its controls (80 tall with the 48 User
+ * chip), sticky at the top (z-sticky): where you are (TopBar breadcrumbs) at its start, on the
+ * panel's start edge + space-40 (the content's start line up to the 1600 cap); the search, notifications, language and the User chip at its end, on the
+ * panel's end edge. On the canvas the search and the chip are bg-surface. The page's content is a
+ * panel set into the canvas: bg-page, radius-xl on all four corners, no border, no shadow, from the
+ * menu's end edge, directly under the strip, space-12 from the window's end and bottom edges, at
+ * least as tall as the window allows. The document scrolls, never the panel (find-in-page, anchors,
+ * the skip link, scroll restoration and printing keep working); a radius-xl band under the strip
+ * keeps the panel's top corners round while the page scrolls under it. Below breakpoint-lg there is
+ * no canvas: the page is bg-page edge to edge, under the Top bar as before (Menu button, search,
+ * chip; no breadcrumb). The public variant has no canvas.
+ *
+ * Spacing, one rhythm: 8 inside a group, 16 between related things, 24 inside cards and between cards,
+ * 48 between a page's sections from 1024 (32 below). From 1024, inside the panel: space-40 at the
+ * start and the end, space-32 above the first block (the PageHeader, or the first block of a page
+ * whose title is hidden) and space-48 under the last. The content fills the panel, space-40 from each
+ * edge, up to a cap of 1600; on a wider panel it is centred, equal room at the start and the end. The
+ * strip follows the panel: the breadcrumb starts space-40 from the panel's start edge and the User
+ * chip ends on the panel's end edge, at every width. Below 1024: space-16 at the sides,
+ * space-24 above the page, space-32 between sections and under the last one. The page's <main
+ * id="main" tabIndex={-1}> holds the PageHeader first, then the page's sections, as its direct
+ * children (a page returns them in a fragment).
  *
  * Accessibility: the Skip link comes first, then the navigation, the Top bar and the main region.
  * One <main>, one banner (the Top bar's <header>), the navigation landmarks named (navigationLabel;
@@ -68,7 +92,9 @@ export type AppShellLayout = "auto" | "wide" | "compact";
 /**
  * Colour classes per variant, read by npm run check:contrast and npm run specs. Each class is a
  * semantic token of the same name. Every variant is the page level: bg-page with text-primary (the
- * Side navigation, Top bar and Bottom navigation bring their own bg-surface).
+ * page's panel, and the whole window below breakpoint-lg). From breakpoint-lg the signed-in
+ * variants lay the canvas, bg-canvas, under it (canvasColours); the Side navigation brings the same
+ * bg-canvas, the Bottom navigation its bg-surface.
  */
 const colours: Record<AppShellVariant, { bg: string; fg: string }> = {
   staff: {
@@ -88,6 +114,31 @@ const colours: Record<AppShellVariant, { bg: string; fg: string }> = {
     fg: "text-primary",
   },
 };
+
+/* The canvas (from breakpoint-lg in a signed-in shell): the window is one tint, bg-canvas, the same
+   fill as the Side navigation, so the menu and the Top bar's strip read as one surface with no edge.
+   The page is a bg-page panel set into it (canvas.panel). Below breakpoint-lg there is no canvas:
+   the page is bg-page edge to edge. */
+const canvasColours = { canvas: "bg-canvas", panel: "bg-page" };
+
+/* The Top bar inside a signed-in shell: no fill or line of its own (the strip it sits in paints the
+   canvas, or the page below breakpoint-lg). The child selectors restyle the bar from its parent, so
+   the bar keeps its own look anywhere else. */
+const barColours = "[&>header]:border-b-0 [&>header]:bg-transparent";
+
+/* The page's content fills the panel, space-40 from each edge, up to a cap of 1600 (space-64 x 25)
+   plus the page margins; on a panel wider than that it is centred, with equal room at the start and
+   the end. The Top bar's strip follows the panel, not the content: the breadcrumb starts space-40
+   from the panel's start edge at every width (so on a very wide window it no longer shares the
+   content's start line, by design) and the User chip ends on the panel's end edge. */
+/* RSSB-GAP: token · content-max-width (1600) · app-shell.tsx · calc on space-64 and space-40 · no width token for a page's content column */
+const contentCap = "mx-auto w-full max-w-[calc(var(--rssb-space-64)_*_25_+_var(--rssb-space-40)_*_2)]";
+
+/* measure="form", a page for filling in: a reading measure, centred in the panel the same way. A
+   column of fields as wide as the Form wizard's step (dialog-lg-width, 640) plus room for one
+   companion column beside it (a Section nav or an aside: sidenav-width, 272) and the gap between
+   them (space-32), plus the page margins: 944 of content. */
+const formCap = "mx-auto w-full max-w-[calc(var(--rssb-dialog-lg-width)_+_var(--rssb-sidenav-width)_+_var(--rssb-space-32)_+_var(--rssb-space-40)_*_2)]";
 
 /* The public footer: bg-surface with a border-default line on top, its words in text-secondary. */
 const footerColours = { bg: "bg-surface", fg: "text-secondary", border: "border-default" };
@@ -127,7 +178,7 @@ export type AppShellProps = Omit<React.HTMLAttributes<HTMLDivElement>, "children
   navigationLabel?: string;
   /** member: three to five BottomNavigationItem, the same destinations as the Side navigation, shown below 1024. */
   bottomNavigation?: React.ReactNode;
-  /** The product's TopBar: search or nothing at the start (the PageHeader holds the page title), then language, notifications and the UserChip. public: the TopBar with logo. */
+  /** The product's TopBar: where you are (breadcrumbs) at the start, then the search, language, notifications and the UserChip at the end (the PageHeader holds the page title). public: the TopBar with logo. */
   topBar?: React.ReactNode;
   /** public: the footer's content (links to help, privacy and terms, the copyright line), in a <footer>. */
   footer?: React.ReactNode;
@@ -149,6 +200,8 @@ export type AppShellProps = Omit<React.HTMLAttributes<HTMLDivElement>, "children
   onNavigationOpenChange?: (open: boolean) => void;
   /** "auto" (default) switches at 1024; "wide" or "compact" pins one layout, for a box narrower or wider than the window. */
   layout?: AppShellLayout;
+  /** "page" (default): the content fills the panel up to 1600, then centres. "form": a page for filling in (a long form, a single task, a booking, a payment, a declaration, settings, a task list): its column of fields keeps a reading measure (640, plus a Section nav or an aside beside it: 944 in all), centred in the panel. */
+  measure?: "page" | "form";
   /** Draws the shell inside a box of a set height (previews): the page scrolls inside it and the main region is a named region, not a second <main>. Products leave it off. */
   contained?: boolean;
   /** The id of the main region, the skip link's target. Default "main". */
@@ -158,21 +211,38 @@ export type AppShellProps = Omit<React.HTMLAttributes<HTMLDivElement>, "children
 };
 
 /* Literal class strings per layout (Tailwind reads them from the source; never build them). */
+/* The canvas parts per layout:
+   canvas   the window's fill (the root and the strip): bg-page, bg-canvas from breakpoint-lg.
+   panel    the page's panel: bg-page, radius-xl on all four corners, space-12 from the window's end
+            and bottom edges, starting at the menu's end edge, directly under the strip.
+   bar      the strip: space-16 above and below its controls; the breadcrumb on the content's start
+            line (the panel's start edge + space-40, at every width), the User chip on the panel's
+            end edge (the strip ends space-12 from the window, as the panel does).
+   corners  a band as tall as radius-xl under the strip, the canvas with the panel's rounded top
+            edge drawn in it, so the panel keeps its top corners while the page scrolls under the strip. */
 const LAYOUT = {
   auto: {
-    body: "lg:gap-16",
-    nav: "lg:my-16 lg:ms-16",
-    navSticky: "lg:sticky lg:top-16 lg:h-[calc(100dvh_-_var(--rssb-space-32))]",
-    main: "px-16 py-24 gap-24 lg:px-32 lg:py-32 lg:gap-32",
-    bottomClearance: "pb-[calc(var(--rssb-space-64)_+_var(--rssb-space-24)_+_env(safe-area-inset-bottom))] lg:pb-32",
+    body: "",
+    nav: "",
+    navSticky: "lg:sticky lg:top-0 lg:h-dvh",
+    main: "px-16 pt-24 pb-32 gap-32 lg:px-40 lg:pt-32 lg:pb-48 lg:gap-48",
+    canvas: "lg:bg-canvas",
+    panel: "lg:me-12 lg:mb-12 lg:rounded-xl",
+    bar: "[&>header]:px-16 lg:pe-12 lg:[&>header]:py-16 lg:[&>header]:px-0 lg:[&>header>[data-part=breadcrumbs]]:ps-40",
+    corners: "hidden lg:block",
+    bottomClearance: "pb-[calc(var(--rssb-space-64)_+_var(--rssb-space-24)_+_env(safe-area-inset-bottom))] lg:pb-48",
     bottomBar: "lg:hidden",
     memberPanel: "hidden lg:flex",
   },
   wide: {
-    body: "gap-16",
-    nav: "my-16 ms-16",
-    navSticky: "sticky top-16 h-[calc(100dvh_-_var(--rssb-space-32))]",
-    main: "px-32 py-32 gap-32",
+    body: "",
+    nav: "",
+    navSticky: "sticky top-0 h-dvh",
+    main: "px-40 pt-32 pb-48 gap-48",
+    canvas: "bg-canvas",
+    panel: "me-12 mb-12 rounded-xl",
+    bar: "pe-12 [&>header]:py-16 [&>header]:px-0 [&>header>[data-part=breadcrumbs]]:ps-40",
+    corners: "block",
     bottomClearance: "",
     bottomBar: "hidden",
     memberPanel: "",
@@ -181,7 +251,11 @@ const LAYOUT = {
     body: "",
     nav: "",
     navSticky: "",
-    main: "px-16 py-24 gap-24",
+    main: "px-16 pt-24 pb-32 gap-32",
+    canvas: "",
+    panel: "",
+    bar: "[&>header]:px-16",
+    corners: "hidden",
     bottomClearance: "pb-[calc(var(--rssb-space-64)_+_var(--rssb-space-24)_+_env(safe-area-inset-bottom))]",
     bottomBar: "",
     memberPanel: "hidden",
@@ -236,6 +310,7 @@ export const AppShell = React.forwardRef<HTMLDivElement, AppShellProps>(function
     defaultNavigationOpen,
     onNavigationOpenChange,
     layout = "auto",
+    measure = "page",
     contained = false,
     mainId = "main",
     text: textProp,
@@ -266,12 +341,14 @@ export const AppShell = React.forwardRef<HTMLDivElement, AppShellProps>(function
     "relative flex w-full flex-col font-sans",
     contained ? "h-full min-h-0 overflow-hidden" : "min-h-dvh",
     c.bg,
+    !isPublic && L.canvas,
     c.fg,
     className,
   );
 
   const mainClasses = cn(
     "flex min-w-0 flex-1 flex-col outline-none [&_h1:focus]:outline-none",
+    !isPublic && (measure === "form" ? formCap : contentCap),
     L.main,
     member && !contained && L.bottomClearance,
   );
@@ -285,11 +362,25 @@ export const AppShell = React.forwardRef<HTMLDivElement, AppShellProps>(function
     </main>
   );
 
-  /* The Top bar sticks to the top of the page (or of the box when contained). */
+  /* The Top bar sticks to the top of the page (or of the box when contained). Signed-in variants: it
+     is a strip on the canvas (bg-page below breakpoint-lg) with no fill or line of its own, ever:
+     space, not rules, separates the parts of a page. data-canvas tells the controls in it (the Top
+     bar search, the User chip) that they stand on the canvas, so they take bg-surface. The corners
+     band keeps the panel's rounded top edge under the strip while the page scrolls. Public keeps the
+     bar's own look. */
   const bar = topBar ? (
-    <div data-part="top-bar" className="sticky top-0 z-sticky">
-      {topBar}
-    </div>
+    isPublic ? (
+      <div data-part="top-bar" className="sticky top-0 z-sticky">
+        {topBar}
+      </div>
+    ) : (
+      <div data-part="top-bar" data-canvas={layout === "compact" ? undefined : layout} className={cn("sticky top-0 z-sticky", c.bg, L.canvas, barColours, L.bar)}>
+        {topBar}
+        <div aria-hidden="true" data-part="corners" className={cn("pointer-events-none absolute start-0 end-12 top-full h-16", canvasColours.canvas, L.corners)}>
+          <div className={cn("h-full rounded-t-xl", canvasColours.panel)} />
+        </div>
+      </div>
+    )
   ) : null;
 
   if (isPublic) {
@@ -338,7 +429,12 @@ export const AppShell = React.forwardRef<HTMLDivElement, AppShellProps>(function
         {member && layout === "compact" ? null : sideNavigation}
         <div data-part="column" className={cn("flex min-w-0 flex-1 flex-col", contained ? "min-h-0 overflow-y-auto" : "self-stretch")}>
           {bar}
-          {main}
+          {/* The panel: grows to the foot of the window, so a short page still shows a whole panel. The
+              document scrolls (never the panel), so find-in-page, anchors, the skip link, scroll
+              restoration and printing keep working. */}
+          <div data-part="panel" className={cn("flex min-w-0 flex-1 flex-col", canvasColours.panel, L.panel)}>
+            {main}
+          </div>
         </div>
       </div>
       {showBottom ? (

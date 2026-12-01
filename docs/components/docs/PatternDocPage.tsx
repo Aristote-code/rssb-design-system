@@ -6,6 +6,7 @@ import { DocPage } from "./DocPage";
 import { Example } from "./Example";
 import type { TocItem } from "./OnThisPage";
 import { H2, P, PageHeader } from "./Typography";
+import { Screen, screenOf } from "@/app/components/_patterns/shell";
 
 /**
  * A pattern page: one RSSB screen type built from one page layout (L1-L12). A pattern is a
@@ -16,7 +17,8 @@ import { H2, P, PageHeader } from "./Typography";
  *
  * Order, the same on every pattern page:
  * 1. one line: what the screen is for, and its layout (linked to Page layouts);
- * 2. the live screen inside the App shell at 1280 (DesktopFrame) and at 390;
+ * 2. each screen as the real page it is (app/screens/<pattern>/<example>, listed in the pattern's
+ *    _screens.ts), in a frame at 1440 scaled to the column, or at 390, with "Open full page";
  * 3. Don'ts, first and longest: each one checkable, tagged lint, render or review, with its rule id;
  * 4. Do's, anatomy, states, breakpoints, writing, accessibility;
  * 5. the prompts the pattern answers.
@@ -27,7 +29,8 @@ export type PatternCheck = "lint" | "render" | "review";
 
 export type PatternDont = { rule: string; check: PatternCheck; text: ReactNode };
 
-export type PatternExample = { id: string; title: string; notes?: ReactNode[]; a11y?: ReactNode; code: string; render: ReactNode };
+/** An example: a screen (its id is a key of the pattern's _screens.ts; the preview is the real page) or, with render, a part drawn in place (a state of the table). */
+export type PatternExample = { id: string; title: string; notes?: ReactNode[]; a11y?: ReactNode; code: string; render?: ReactNode };
 
 export type Pattern = {
   id: string;
@@ -102,7 +105,7 @@ export function PatternDocPage({ pattern: p }: { pattern: Pattern }) {
   ];
   const counts = (["lint", "render", "review"] as const).map((c) => `${p.donts.filter((d) => d.check === c).length} ${c}`).join(", ");
   return (
-    <DocPage href={href} toc={toc}>
+    <DocPage href={href} toc={toc} rail={false}>
       <PageHeader
         eyebrow="Patterns"
         title={p.title}
@@ -122,12 +125,15 @@ export function PatternDocPage({ pattern: p }: { pattern: Pattern }) {
       />
 
       <H2 id="examples">Examples</H2>
-      <P>The code is the page&apos;s content. In a product it sits inside the AppShell of the product&apos;s layout, so the shell is not repeated in each page.</P>
-      {p.examples.map((e) => (
-        <Example key={e.id} id={e.id} title={e.title} notes={e.notes} a11y={e.a11y} code={e.code} label={e.title}>
-          {e.render}
-        </Example>
-      ))}
+      <P>Each example is a real page in the product&apos;s App shell, drawn here at its window width and scaled to fit. The code is the page&apos;s content: in a product it sits inside the AppShell of the product&apos;s layout, so the shell is not repeated in each page.</P>
+      {p.examples.map((e) => {
+        const screen = screenOf(p.id, e.id);
+        return (
+          <Example key={e.id} id={e.id} title={e.title} notes={e.notes} a11y={e.a11y} code={e.code} label={e.title} fullPage={screen?.path}>
+            {screen ? <Screen pattern={p.id} example={e.id} /> : e.render}
+          </Example>
+        );
+      })}
 
       <H2 id="donts">Don&apos;ts</H2>
       <P>

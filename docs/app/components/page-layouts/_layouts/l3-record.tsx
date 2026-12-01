@@ -21,7 +21,7 @@ export function RecordLayout() {
         badge={<Badge size="md" variant="success" showIcon>Active</Badge>}
         meta={["RSSB number 10467015E", "National ID 1 1958 8 0023450 0 22"]}
         actions={<Button variant="outline" leadingIcon="edit">Edit details</Button>}
-        divider={false}
+       
       />
       <Tabs defaultValue="overview">
         <TabsList aria-label="Member record">

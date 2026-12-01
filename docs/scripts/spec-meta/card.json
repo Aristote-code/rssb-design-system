@@ -72,10 +72,15 @@
     "disabled": {
       "trigger": "disabled on the Radio or Checkbox inside a CardSelectable, or on its group.",
       "behaviour": "bg-subtle fill, border-default edge, no hover; the control and label draw their disabled look and the description keeps text-muted, because it says why. A static or link card is never disabled. A price after the label fades with it (text-neutral-disabled)."
+    },
+    "media": {
+      "trigger": "media given.",
+      "behaviour": "The card clips to its own corners and has no padding of its own: the picture runs to the edges and the header, body and footer sit in a padded body under it (or beside it with mediaPosition=\"start\" from 640)."
     }
   },
   "slots": {
-    "children": "CardHeader, then any content (text, a definition list, figures, a Badge), then an optional CardFooter."
+    "children": "CardHeader, then any content (text, a definition list, figures, a Badge), then an optional CardFooter.",
+    "media": "One CardMedia: a picture with a fixed ratio (16:9 or 4:3), cropped to cover, at the top (running to the card's edges under its top corners) or at the start from 640 (two fifths of the card, at least its ratio's height). alt required, or decorative. In a link card the title's link covers it."
   },
   "inheritedProps": {
     "id": {
@@ -158,7 +163,10 @@
     "headingLevel": "as (on CardTitle)",
     "level": "as (on CardTitle)",
     "leadingIcon": "icon (on CardSelectable)",
-    "media": "icon (on CardSelectable)",
+    "image": "media (a CardMedia)",
+    "picture": "media (a CardMedia)",
+    "cover": "media (a CardMedia)",
+    "imagePosition": "mediaPosition",
     "amount": "price (on CardSelectable)",
     "cost": "price (on CardSelectable)",
     "sublabel": "price (on CardSelectable), or the Radio or Checkbox description"

@@ -27,7 +27,6 @@ export function MedicalBoardBooking() {
   if (booked && value.date)
     return (
       <Confirmation
-        titleAs="h2"
         title="Assessment booked"
         description={`Uwimana Claudine is expected at ${PLACES[place]} on ${value.date.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })} at ${value.time}.`}
         reference="APT-2026-01187"
@@ -42,13 +41,9 @@ export function MedicalBoardBooking() {
     );
 
   return (
-    <div className="flex flex-col gap-24">
+    <>
       <PageHeader
-        titleAs="h2"
-        backHref="#case"
-        backLabel="Case INV-2026-0087"
         title="Book a medical board assessment"
-        description="For Uwimana Claudine's invalidity claim. Each assessment lasts 30 minutes."
       />
       <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-24">
         <form
@@ -90,7 +85,7 @@ export function MedicalBoardBooking() {
         </form>
         <Card className="w-sidenav-width">
           <CardHeader>
-            <CardTitle as="h3">The member</CardTitle>
+            <CardTitle as="h2">The member</CardTitle>
           </CardHeader>
           <DescriptionList aria-label="The member">
             <DescriptionItem label="Name">Uwimana Claudine</DescriptionItem>
@@ -100,6 +95,6 @@ export function MedicalBoardBooking() {
           </DescriptionList>
         </Card>
       </div>
-    </div>
+    </>
   );
 }

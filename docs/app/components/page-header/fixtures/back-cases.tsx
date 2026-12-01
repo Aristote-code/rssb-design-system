@@ -13,7 +13,7 @@ export function BackCases() {
         <PageHeader titleAs="h2" backHref="#claims" backAs={NextLink} backLabel="Claims" title="CLM-2026-0142" />
       </div>
       <div data-case="back-button">
-        <PageHeader titleAs="h2" onBack={() => setBacks((n) => n + 1)} backLabel="Your bank" title="Account number" divider={false} />
+        <PageHeader titleAs="h2" onBack={() => setBacks((n) => n + 1)} backLabel="Your bank" title="Account number" />
         <output data-part="backs">{backs}</output>
       </div>
     </>

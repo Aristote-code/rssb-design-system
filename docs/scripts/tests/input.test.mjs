@@ -15,6 +15,11 @@
 // 4. Keyboard: Tab order input -> Show password -> next input; disabled skipped; read-only reached and
 //    not editable; the action is named "Show password" and toggles type, name and the polite status,
 //    keeps focus; a pointer press keeps focus and the caret in the input.
+// 4b. trailingIcon (decorative, icon-default, after the value); success (the sentence in the hint's
+//    place in text-success with status-success, the tick at the end of the box, the edge unchanged,
+//    error wins, announced politely when it appears and not on load); copyable (a real "Copy {label}"
+//    button on a read-only field only, the clipboard gets the value, a tick for 2 seconds, "Copied"
+//    announced; a refused clipboard shows and announces "Could not copy").
 // 5. Layout: a long translated label, hint and error wrap at 390 wide with no sideways overflow.
 // 6. No console errors on the page and fixtures; axe on the Input page (AXE_PATH), light and dark,
 //    1440 and 390.
@@ -261,6 +266,126 @@ const tokenColour = (page, token) =>
   const bb = await box.boundingBox();
   await page.mouse.click(bb.x + bb.width - 4, bb.y + bb.height / 2);
   check(await page.evaluate(() => document.activeElement?.closest("[data-case]")?.dataset.case === "md-filled-trailing-text" && document.activeElement.tagName === "INPUT"), "a press on the trailing text focuses the input");
+  await ctx.close();
+}
+
+// ---- 4b. Trailing icon, success and copy --------------------------------------------------------
+{
+  section("TRAILING ICON, SUCCESS AND COPY");
+  const { ctx, page } = await open(browser, FIXTURES);
+  await ctx.grantPermissions(["clipboard-read", "clipboard-write"], { origin: new URL(page.url()).origin });
+  const soft = await tokenColour(page, "border-soft");
+  const success = await tokenColour(page, "text-success");
+  const iconDefault = await tokenColour(page, "icon-default");
+
+  const ti = await page.evaluate(() => {
+    const box = document.querySelector('[data-case="md-default-trailing-icon"] [data-rssb="field-box"]');
+    const icon = box.querySelector('[data-part="trailing-icon"]');
+    const input = box.querySelector("input");
+    return { hidden: icon?.getAttribute("aria-hidden"), colour: icon ? getComputedStyle(icon).color : null, w: icon?.querySelector("svg").getBoundingClientRect().width, after: icon ? input.compareDocumentPosition(icon) & Node.DOCUMENT_POSITION_FOLLOWING : 0 };
+  });
+  check(ti.hidden === "true" && ti.colour === iconDefault && ti.w === 20 && ti.after, `trailingIcon: a 20 icon in icon-default after the value, hidden from screen readers (${JSON.stringify(ti)})`);
+
+  const ok = await page.evaluate(() => {
+    const input = document.getElementById("fx-success");
+    const field = input.closest("[data-rssb='field']");
+    const box = input.closest("[data-rssb='field-box']");
+    const ids = (input.getAttribute("aria-describedby") ?? "").split(/\s+/);
+    const msg = document.getElementById(ids[0]);
+    const mark = box.querySelector('[data-part="success-mark"]');
+    return {
+      ids: ids.length,
+      kind: msg?.dataset.rssb,
+      text: msg?.textContent.replace(/\s+/g, " ").trim(),
+      hint: field.querySelector("[data-rssb='field-hint']") !== null,
+      msgColour: msg ? getComputedStyle(msg).color : null,
+      msgIcon: msg?.querySelector("svg[data-icon]")?.dataset.icon,
+      mark: Boolean(mark),
+      markHidden: mark?.getAttribute("aria-hidden"),
+      markIcon: mark?.querySelector("svg[data-icon]")?.dataset.icon,
+      markColour: mark ? getComputedStyle(mark).color : null,
+      trailingIcon: box.querySelector('[data-part="trailing-icon"]') !== null,
+      edge: getComputedStyle(box).borderTopColor,
+      invalid: input.getAttribute("aria-invalid"),
+      below: msg ? msg.getBoundingClientRect().top >= box.getBoundingClientRect().bottom : false,
+    };
+  });
+  check(ok.ids === 1 && ok.kind === "field-success" && ok.text === "Matches the national ID register: Ineza Julie" && !ok.hint && ok.below, `success: the sentence sits under the box in the hint's place and is the one id in aria-describedby ("${ok.text}")`);
+  check(ok.msgColour === success && ok.msgIcon === "status-success", `success: the sentence in text-success after the status-success tick (${ok.msgColour}, ${ok.msgIcon})`);
+  check(ok.mark && ok.markHidden === "true" && ok.markIcon === "status-success" && ok.markColour === success && !ok.trailingIcon, "success: a decorative status-success tick in text-success at the end of the box, in the trailing icon's place");
+  check(ok.edge === soft && ok.invalid === null, `success: the edge stays border-soft (${ok.edge}), no aria-invalid`);
+
+  const both = await page.evaluate(() => {
+    const input = document.getElementById("fx-success-error");
+    const field = input.closest("[data-rssb='field']");
+    return { success: field.querySelector("[data-rssb='field-success']") !== null, mark: field.querySelector('[data-part="success-mark"]') !== null, error: field.querySelector("[data-rssb='field-error']") !== null };
+  });
+  check(!both.success && !both.mark && both.error, "error wins over success: no tick, no success sentence, the error shows");
+
+  const live = () => page.evaluate(() => document.getElementById("fx-success-late").closest("[data-rssb='field']").querySelector('[role="status"]')?.textContent ?? null);
+  check((await live()) === "", "the success field's polite status region exists and is empty at first");
+  check((await page.evaluate(() => document.getElementById("fx-success").closest("[data-rssb='field']").querySelector('[role="status"]')?.textContent)) === "", "a field that opens already checked does not announce on load");
+  await page.click("#fx-success-toggle");
+  await page.waitForTimeout(100);
+  check((await live()) === "Found in the RSSB member register", `the success is announced politely when it appears ("${await live()}")`);
+
+  // Copy.
+  const copyBtn = page.locator('[data-case="success-copy"] #fx-copy').locator("xpath=ancestor::*[@data-rssb='field-box']").locator("[data-rssb='field-action']");
+  const c0 = await page.evaluate(() => {
+    const input = document.getElementById("fx-copy");
+    const btn = input.closest("[data-rssb='field-box']").querySelector("[data-rssb='field-action']");
+    const editable = document.getElementById("fx-copy-editable").closest("[data-rssb='field-box']").querySelector("[data-rssb='field-action']");
+    return { name: btn?.getAttribute("aria-label"), icon: btn?.querySelector("svg[data-icon]")?.dataset.icon, tag: btn?.tagName, type: btn?.getAttribute("type"), editable: editable !== null, readOnly: input.readOnly, select: getComputedStyle(input).userSelect };
+  });
+  check(c0.name === "Copy Payment reference" && c0.icon === "copy" && c0.tag === "BUTTON" && c0.type === "button", `copyable: a real button "${c0.name}" with the copy icon at the end of the read-only box`);
+  check(!c0.editable, "copyable without readOnly draws no Copy action");
+  check(c0.readOnly && c0.select !== "none", "the value stays selectable as text");
+  // Quiet at rest (icon-default), icon-strong on hover and on keyboard focus.
+  const tone = (t) =>
+    page.evaluate((t) => {
+      const d = document.createElement("div");
+      document.body.append(d);
+      d.style.color = `var(--rssb-${t})`;
+      const c = getComputedStyle(d).color;
+      d.remove();
+      return c;
+    }, t);
+  const copyColour = () => copyBtn.evaluate((b) => getComputedStyle(b).color);
+  const [copyRest, copyActive] = [await tone("icon-default"), await tone("icon-strong")];
+  const rest = await copyColour();
+  await copyBtn.hover();
+  const hovered = await copyColour();
+  await page.mouse.move(0, 0);
+  await page.focus("#fx-copy");
+  await page.keyboard.press("Tab");
+  const focused = await copyColour();
+  check(rest === copyRest && hovered === copyActive && focused === copyActive, `the Copy icon is icon-default at rest, icon-strong on hover and focus (${rest} | ${hovered} | ${focused})`);
+  check(await page.evaluate(() => document.activeElement?.getAttribute("aria-label") === "Copy Payment reference"), "Tab reaches Copy after the read-only input");
+  await page.keyboard.press("Enter");
+  await page.waitForTimeout(150);
+  const c1 = await page.evaluate(async () => {
+    const input = document.getElementById("fx-copy");
+    const field = input.closest("[data-rssb='field']");
+    const btn = field.querySelector("[data-rssb='field-action']");
+    return { clip: await navigator.clipboard.readText(), icon: btn.querySelector("svg[data-icon]")?.dataset.icon, status: field.querySelector('[role="status"]')?.textContent, focus: document.activeElement === btn };
+  });
+  check(c1.clip === "PAY-2026-11-03318", `Enter copies the value to the clipboard ("${c1.clip}")`);
+  check(c1.icon === "tick-circle" && c1.status === "Copied" && c1.focus, `the icon turns to a tick, "Copied" is announced politely, focus stays (${c1.icon}, "${c1.status}")`);
+  await page.waitForTimeout(2100);
+  check((await page.evaluate(() => document.getElementById("fx-copy").closest("[data-rssb='field-box']").querySelector("[data-rssb='field-action'] svg[data-icon]")?.dataset.icon)) === "copy", "after 2 seconds the copy icon is back");
+
+  // A refused clipboard: "Could not copy" is announced and shown as the hint.
+  await page.evaluate(() => {
+    navigator.clipboard.writeText = () => Promise.reject(new Error("refused"));
+  });
+  await copyBtn.click();
+  await page.waitForTimeout(150);
+  const c2 = await page.evaluate(() => {
+    const input = document.getElementById("fx-copy");
+    const field = input.closest("[data-rssb='field']");
+    return { hint: field.querySelector("[data-rssb='field-hint']")?.textContent, status: field.querySelector('[role="status"]')?.textContent, described: document.getElementById((input.getAttribute("aria-describedby") ?? "").split(" ")[0])?.textContent };
+  });
+  check(c2.hint === "Could not copy" && c2.status === "Could not copy" && c2.described === "Could not copy", `a refused clipboard: "Could not copy" is announced and shown as the hint (${JSON.stringify(c2)})`);
   await ctx.close();
 }
 

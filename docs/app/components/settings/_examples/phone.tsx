@@ -9,7 +9,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/registry/ui/tabs";
 export function SettingsPhoneRw() {
   return (
     <div lang="rw" className="flex flex-col gap-24">
-      <PageHeader titleAs="h2" title="Igenamiterere" description="Aho tukwandikira, ururimi n'ubutumwa RSSB ikoherereza." divider={false} />
+      <PageHeader title="Igenamiterere" hideTitle />
       <Tabs defaultValue="messages">
         <TabsList aria-label="Igenamiterere">
           <TabsTrigger value="details">Aho tukwandikira</TabsTrigger>

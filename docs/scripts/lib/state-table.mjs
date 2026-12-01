@@ -3,7 +3,7 @@
 //   primary: { bg: "bg-primary", bgHover: "hover:bg-primary-hover", fgDisabled: "data-[disabled]:text-on-primary-disabled", ... }
 // The class name is the token name; bg-transparent / border-transparent / shadow-none mean none (null).
 // Keys: bg fg border (default), bgHover fgHover, bgPressed fgPressed, bgDisabled fgDisabled
-// borderDisabled. Only bg and fg are required; a component without hover or pressed leaves them out.
+// borderDisabled, bgSolid fgSolid (a second appearance of the variant: Badge appearance="solid"). Only bg and fg are required; a component without hover or pressed leaves them out.
 // Optional: bgDark, the fill in the dark theme when it is another token than bg (Card subtle:
 // bg-subtle in light, bg-page in dark); shadow, shadowDisabled (shadow tokens) and ring, the focus ring when it is not
 // border-focus: "focus-visible:focus-ring-error" reads border-focus-error (focus-ring-X -> border-focus-X).

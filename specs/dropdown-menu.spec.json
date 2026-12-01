@@ -32,6 +32,7 @@
       "@/lib/cn (docs/lib/cn.ts)",
       "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)",
       "RSSB Icon: icon.tsx and icon-data.ts (docs/registry/ui/), beside dropdown-menu.tsx",
+      "RSSB Avatar (docs/registry/ui/avatar.tsx), for an item's avatar",
       "RSSB Button (docs/registry/ui/button.tsx) as the trigger",
       "Exports: DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuCheckboxItem, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuGroup, DropdownMenuLabel, DropdownMenuSeparator"
     ]
@@ -62,6 +63,14 @@
       "required": false,
       "source": "own",
       "description": "RSSB icon name drawn before the label at 16 (icon-16), linear. Decorative. Give every item in the menu an icon, or none."
+    },
+    {
+      "name": "avatar",
+      "type": "DropdownMenuItemAvatar",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "A person, in place of the icon: a 24 Avatar (decorative; the label is the name) for choosing a person (assign to an officer, switch account). { name, src }. Pair it with description for their email or role. Give every item in the menu an avatar, or none."
     },
     {
       "name": "description",
@@ -703,6 +712,10 @@
       "description": "An RSSB icon name drawn before the label at 16 (icon-16, linear), 8 from the label, decorative (aria-hidden). All items in a menu have one, or none do; checkbox and radio items count as having one (their tick slot)."
     },
     {
+      "name": "avatar",
+      "description": "A person in place of the icon: { name, src } draws a 24 Avatar (avatar-24), decorative, centred on the label (the person's full name) and its description (their role or email), 8 from the label. For choosing a person (assign to an officer, switch account). All items in the menu have one, or none; never with leadingIcon."
+    },
+    {
       "name": "description",
       "description": "A second line under the label (caption-regular, text-muted) when the choice needs explaining; read after the label (aria-describedby)."
     },
@@ -788,6 +801,7 @@
     "DropdownMenu: give every item in a menu a leadingIcon, or none, so the labels line up (checkbox and radio items keep a tick slot before the label, so a menu that has them gives its other items icons).",
     "DropdownMenu: one destructive item at most, last in the menu, after a DropdownMenuSeparator.",
     "DropdownMenuTrigger: the trigger must be one RSSB Button (<Button> from @/components/ui/button) or the RSSB UserChip, not another element.",
+    "DropdownMenuItem: give avatar or leadingIcon, not both; the avatar is shown.",
     "DropdownMenuItem: description is not shown on an asChild (link) item; keep a link item to a label."
   ],
   "related": [

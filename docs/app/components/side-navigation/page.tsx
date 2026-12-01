@@ -194,7 +194,7 @@ export default function SideNavigationPage() {
       id: "app-shell",
       title: "With the top bar",
       notes: [
-        "The parts the App shell puts together: SideNavigationProvider around the navigation and the TopBar. From 1024 the navigation floats beside the page; below 1024 it becomes the drawer, opened by the Menu button at the start of the top bar. Products use the App shell rather than this layout by hand.",
+        "The parts the App shell puts together: SideNavigationProvider around the navigation and the TopBar. From 1024 the navigation is a full-height panel flush to the window's start edge, on the App shell's canvas (bg-canvas) (no fill or edge of its own); below 1024 it becomes the drawer, opened by the Menu button at the start of the top bar. Products use the App shell rather than this layout by hand.",
       ],
       code: source("app-shell"),
       render: <ExampleWidth id="app-shell" width="full"><AppShell /></ExampleWidth>,

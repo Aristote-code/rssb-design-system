@@ -8,10 +8,10 @@ import { TaskList, TaskListItem } from "@/registry/ui/task-list";
 export function EjoHezaJoinPhone() {
   return (
     <div lang="rw" className="flex flex-col gap-24">
-      <PageHeader titleAs="h2" backHref="#home" backLabel="Ahabanza" title="Iyandikishe muri Ejo Heza" description="Kora imirimo uko ubishaka. Tubika buri murimo uko uwurangije." />
+      <PageHeader title="Iyandikishe muri Ejo Heza" />
       <TaskList
         title="Imirimo yo kwiyandikisha"
-        titleAs="h3"
+        titleAs="h2"
         text={{
           status: { "not-started": "Ntibiratangira", "in-progress": "Birakorwa", completed: "Byarangiye", "cannot-start": "Ntibirashoboka" },
           summary: (done, total) => `Imirimo ${done} kuri ${total} yarangiye`,

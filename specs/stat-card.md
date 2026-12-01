@@ -17,10 +17,11 @@ export function ToReview() {
 3. **Label** says what is counted and when ("Approved this month"); **value** is formatted as people read it ("RWF 4.2B", "94%", "1,046"), the same unit across a row.
 4. **Change** needs `trend` and `changeContext` ("vs last month"). No comparison, no change. The direction is the arrow and a hidden word, never the colour alone.
 5. **Tone by meaning:** `tone="positive"` when down is good (fewer overdue declarations), `"negative"` when up is bad, `"neutral"` for a count that is neither.
-6. **Featured icon** names the subject (document-text for applications, wallet-money for payments): on every card in a row or on none.
-7. **One action** at most, at the top end: a standalone sm Link ("View all"), or a ghost sm icon Button opening a Dropdown menu, named for the figure.
-8. **Tile** (`variant="tile"`) for a row of small counts or the parts of a figure inside a card; label and value only. **Never restyle:** `className` is for layout only.
-9. **Banner** (`variant="banner"`) for the one count at the top of a work page ("Pension applications to review 128"), full width, with an optional featured icon, a `description` line and the page's next step as the action (a primary Button, with a secondary before it). One per page; it has no change.
+6. **The number leads.** The card is a fill tile (`bg-subtle`, no edge, no shadow, `radius-xl`): the figure is the boldest thing in it, `heading-4` (32/38) from 640 and `hero-bold` below, in tabular figures. Never wrap a StatCard in a Card or give it an edge.
+7. **Icon** names the subject (document-text for applications, wallet-money for payments): a 20 outline icon on the label's line, 8 before it, in `icon-default`. Never a round two-tone disc. On every card in a row or on none. The comparison line ("12 vs last week") sits under the figure in `caption-regular`; on a phone the card keeps the same layout, so a row of figures stays short.
+8. **One action** at most, at the top end: a standalone sm Link ("View all"), or a ghost sm icon Button opening a Dropdown menu, named for the figure.
+9. **Tile** (`variant="tile"`) for a row of small counts or the parts of a figure inside a card; label and value only. **Never restyle:** `className` is for layout only.
+10. **Banner** (`variant="banner"`): the page's one hero block ("Cases waiting for you 14"), full width: a `bg-primary-subtle` fill, no edge, `radius-xl`, the figure in `heading-3` (40/48), an optional icon on the label line, a `description` line and the page's one filled Button at its end ("Open my queue"). One per page, or none; it has no change. The brand tint is for this block only, never for an ordinary card.
 
 ## Good examples
 
@@ -185,3 +186,20 @@ export function ColourOnly() {
 ```
 
 Fix: a `StatCard` with `change`, `trend` and `changeContext`; the value stays text-primary and the change carries the arrow and words.
+
+### A figure tile wrapped in a card (review only)
+
+```tsx bad
+import { Card } from "@/components/ui/card";
+import { StatCard } from "@/components/ui/stat-card";
+
+export function Boxed() {
+  return (
+    <Card>
+      <StatCard icon="document-text" label="Pending" value="54" />
+    </Card>
+  );
+}
+```
+
+Fix: the StatCard is its own fill tile; put it straight in the Grid's list item. A box around a fill is a box in a box.

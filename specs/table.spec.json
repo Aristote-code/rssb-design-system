@@ -211,7 +211,7 @@
     },
     {
       "name": "TableHead",
-      "description": "A column header (<th scope=\"col\">): caption-bold text-secondary on bg-subtle, sentence case, the unit in the label (\"Amount (RWF)\").",
+      "description": "A column header (<th scope=\"col\">): caption-medium text-secondary over a border-default hairline, no fill band, 48 tall; sentence case, the unit in the label (\"Amount (RWF)\"). align=\"end\" for a numeric column, as its cells.",
       "propsType": "TableHeadProps",
       "extends": [
         "Omit<React.ThHTMLAttributes<HTMLTableCellElement>, \"align\">"

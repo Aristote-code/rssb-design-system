@@ -9,16 +9,16 @@ import { PageHeader } from "@/registry/ui/page-header";
    the one Button takes the full width. */
 export function NoClaimsYet() {
   return (
-    <div className="flex flex-col gap-24">
-      <PageHeader titleAs="h2" title="Claims" description="Your medical, maternity and pension claims." />
+    <>
+      <PageHeader title="Claims" hideTitle />
       <EmptyState
-        titleAs="h3"
+        titleAs="h2"
         icon="receipt-text"
         media={<NoClaimsIllustration />}
         title="No claims yet"
         description="When you claim a medical refund or maternity leave, you can follow it here."
         actions={<Button leadingIcon="add">Make a claim</Button>}
       />
-    </div>
+    </>
   );
 }

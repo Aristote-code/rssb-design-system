@@ -10,6 +10,7 @@ import {
   ColumnVisibilityExample,
   ContextMenuExample,
   DescriptionExample,
+  PeopleExample,
   DestructiveExample,
   DisabledItemsExample,
   DisabledTriggerExample,
@@ -138,6 +139,26 @@ const descriptionCode = `<DropdownMenu>
     <DropdownMenuItem leadingIcon="card-add" description="For refunds and benefits" onSelect={addBankAccount}>
       Add bank account
     </DropdownMenuItem>
+  </DropdownMenuContent>
+</DropdownMenu>`;
+
+const peopleCode = `<DropdownMenu>
+  <DropdownMenuTrigger>
+    <Button variant="outline" trailingIcon="chevron-down">Assign</Button>
+  </DropdownMenuTrigger>
+  <DropdownMenuContent>
+    <DropdownMenuGroup>
+      <DropdownMenuLabel>Assign to</DropdownMenuLabel>
+      <DropdownMenuItem avatar={{ name: "Mukamana Alice" }} description="Senior claims officer" onSelect={() => assign("alice")}>
+        Mukamana Alice
+      </DropdownMenuItem>
+      <DropdownMenuItem avatar={{ name: "Habineza Patrick" }} description="Claims officer" onSelect={() => assign("patrick")}>
+        Habineza Patrick
+      </DropdownMenuItem>
+      <DropdownMenuItem avatar={{ name: "Uwera Claudine", src: claudine.photo }} description="uwera.claudine@rssb.rw" onSelect={() => assign("claudine")}>
+        Uwera Claudine
+      </DropdownMenuItem>
+    </DropdownMenuGroup>
   </DropdownMenuContent>
 </DropdownMenu>`;
 
@@ -806,6 +827,19 @@ export default function DropdownMenuPage() {
           notes: "A second line in caption-regular text-muted, for a choice the label cannot explain alone. Read after the label.",
           code: descriptionCode,
           render: <ExampleWidth id="descriptions" width="fit"><DescriptionExample /></ExampleWidth>,
+        },
+        {
+          id: "people",
+          title: "Choosing a person",
+          notes: (
+            <>
+              <Code>avatar</Code> (<Code>{"{ name, src }"}</Code>) puts a 24 Avatar in place of the icon, centred on the name and its second line (a
+              role or an email in <Code>description</Code>). For choosing a person: assign to an officer, switch account. The label is the name, so the
+              avatar is decorative. Give every item an avatar, or none.
+            </>
+          ),
+          code: peopleCode,
+          render: <ExampleWidth id="people" width="fit"><PeopleExample /></ExampleWidth>,
         },
         {
           id: "trailing-text",

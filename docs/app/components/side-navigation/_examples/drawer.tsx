@@ -2,6 +2,7 @@
 
 import {
   SideNavigation,
+  SideNavigationHeader,
   SideNavigationItem,
   SideNavigationProvider,
   SideNavigationSection,
@@ -13,6 +14,7 @@ export function Drawer() {
     <SideNavigationProvider>
       <SideNavigationTrigger />
       <SideNavigation mode="drawer" aria-label="Member menu">
+        <SideNavigationHeader logo={<img src="/rssb-logo.svg" alt="" />} title="My RSSB" subtitle="Member" />
         <SideNavigationSection>
           <SideNavigationItem href="#dashboard" icon="home-3" current>
             Dashboard

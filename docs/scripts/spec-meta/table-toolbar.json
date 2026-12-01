@@ -31,7 +31,7 @@
   "states": {
     "default": {
       "trigger": "No row selected.",
-      "behaviour": "The title (feature-bold) with the count (caption-regular text-secondary), then the tools in a wrapping row of sm controls (gap space-8), TableToolbarActions at the end."
+      "behaviour": "One row: the title (content-bold, the default CardTitle style) with the count (caption-regular text-secondary) at the start, and at the end of the same row the tools, sm controls space-8 apart (the search 320 wide, the filters, TableToolbarActions); the tools wrap to a line of their own under the title, the search full width, only when the row cannot hold both."
     },
     "bulk": {
       "trigger": "selectedCount is more than 0.",

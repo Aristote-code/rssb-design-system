@@ -22,17 +22,16 @@ export function CallCentreRecord() {
   const [query, setQuery] = React.useState("10467015E");
   const [notes, setNotes] = React.useState(NOTES);
   return (
-    <div className="flex flex-col gap-24">
+    <>
       <Lookup label="National ID, RSSB number or phone" value={query} onValueChange={setQuery} onLookup={() => {}} />
       <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-start gap-24">
         <div className="flex flex-col gap-24">
           <PageHeader
-            titleAs="h2"
             icon="profile-circle"
             title="Kamikazi Eliane"
             badge={<Badge size="md" variant="success" showIcon>Receiving pension</Badge>}
             meta={["RSSB number 10467015E", "+250 788 552 019"]}
-            divider={false}
+           
           />
           <Tabs defaultValue="overview">
             <TabsList aria-label="Member record">
@@ -43,7 +42,7 @@ export function CallCentreRecord() {
             <TabsContent value="overview">
               <Card>
                 <CardHeader>
-                  <CardTitle as="h3">Pension</CardTitle>
+                  <CardTitle as="h2">Pension</CardTitle>
                 </CardHeader>
                 <DescriptionList aria-label="Pension">
                   <DescriptionItem label="Monthly pension" amount={184500} />
@@ -83,7 +82,7 @@ export function CallCentreRecord() {
         </div>
         <Card>
           <CardHeader>
-            <CardTitle as="h3">Call notes</CardTitle>
+            <CardTitle as="h2">Call notes</CardTitle>
           </CardHeader>
           <CommentThread
             label="Call notes for Kamikazi Eliane"
@@ -95,6 +94,6 @@ export function CallCentreRecord() {
           />
         </Card>
       </div>
-    </div>
+    </>
   );
 }

@@ -3,7 +3,7 @@
   "name": "Link",
   "title": "Link",
   "status": "approved",
-  "summary": "An underlined text link that takes the reader to another page, a file or another site: inline in a sentence, or standalone with an optional arrow.",
+  "summary": "A text link that takes the reader to another page, a file or another site: inline in a sentence, standalone with an optional arrow (both underlined), or a cell link for a record's reference in a table's first column.",
   "group": "navigation",
   "page": "/components/link",
   "keywords": [
@@ -36,6 +36,11 @@
       "intent": "A link on its own: at the end of a card, a row or a list, or a back link. Its own size (sm 14/20 or md 16/24, bold), text-link, underlined, optional arrow.",
       "use": "\"View all claims →\", \"← Claims\", \"Download the 2026 rates (PDF)\".",
       "avoid": "Inside a sentence (use inline); the main action of a page (use a Button)."
+    },
+    "cell": {
+      "intent": "The record's reference alone in the first cell of a table row (\"PA-2026-1042\"): caption-medium, text-link, no underline at rest, underlined on hover and on keyboard focus.",
+      "use": "The application, claim or declaration reference in a table's first column (TableCell primary).",
+      "avoid": "Running text or a card footer (use inline or standalone: they keep the underline); an action (use a Button)."
     }
   },
   "sizes": {

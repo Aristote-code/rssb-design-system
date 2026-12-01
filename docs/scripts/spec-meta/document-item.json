@@ -25,13 +25,23 @@
     "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)",
     "@/components/ui/icon (docs/registry/ui/icon.tsx + icon-data.ts)",
     "@/components/ui/badge (docs/registry/ui/badge.tsx)",
-    "@/components/ui/button (docs/registry/ui/button.tsx)"
+    "@/components/ui/button (docs/registry/ui/button.tsx)",
+    "@/components/ui/file-upload (docs/registry/ui/file-upload.tsx): checkFiles and its words",
+    "@/components/ui/progress-bar (docs/registry/ui/progress-bar.tsx)"
   ],
   "sizes": {},
   "states": {
     "default": {
       "trigger": "No status.",
       "behaviour": "A bg-surface row with a border-default edge, radius-lg, padding 16: file tile, name and meta, actions at the end (below the text under 640)."
+    },
+    "to-upload": {
+      "trigger": "status \"to-upload\", with onUpload.",
+      "behaviour": "A bg-subtle tile with no edge, radius-lg, padding 16: a 20 outline document-upload icon in icon-default, the document's name in caption-medium text-primary (\"(Optional)\" after it in text-secondary unless required), the accepted types and size in caption-regular text-secondary, and an Upload Button outline sm. A refused file shows FileUpload's message under the name with the status-error icon. No Badge."
+    },
+    "uploading": {
+      "trigger": "status \"to-upload\" with progress (0 to 100).",
+      "behaviour": "The name over a ProgressBar sm with the percent, as FileUpload shows a file on its way; Upload is hidden."
     },
     "to-review": {
       "trigger": "status \"to-review\".",
@@ -43,14 +53,15 @@
     },
     "rejected": {
       "trigger": "status \"rejected\", with the reason in note.",
-      "behaviour": "An error Badge \"Rejected\" after the name and the reason under the meta in text-error."
+      "behaviour": "An error Badge \"Rejected\" after the name and the reason under the meta in text-error. With onUpload, \"Upload again\" (Button outline sm) comes first among the actions."
     }
   },
   "slots": {
     "name": "The file name as uploaded: \"medical-report.pdf\". Wraps anywhere; never cut.",
     "fileSize": "The type and size as people read them: \"PDF, 85 KB\".",
     "date": "When it was uploaded or issued: \"12 Nov 2026\".",
-    "note": "The reviewer's reason when rejected, and what to do: \"The scan is blurred. Ask for a new copy\"."
+    "note": "The reviewer's reason when rejected, and what to do: \"The scan is blurred. Ask for a new copy\".",
+    "hint": "to-upload: what is accepted, in words: \"PDF or photo, up to 5 MB\"."
   },
   "inheritedProps": {
     "id": {
@@ -67,6 +78,8 @@
   "accessibility": [
     "Put rows in a list (<ul> with an <li> per row) under a heading that names the documents, so the count is read.",
     "View is named by its word and the file name (aria-labelledby: \"View medical-report.pdf\"), so several View buttons in a list are told apart; translate text.view and the name follows.",
+    "Upload and Upload again are named by their word and the document (aria-labelledby: \"Upload Work cease letter\"). The file input is hidden from the tab order; the Button opens it. A refused file's message is said once in a polite status region and stays under the name.",
+    "A document to upload has no Badge: its Upload button and \"(Optional)\" are words, so its state is never colour alone.",
     "Download and Remove are icon-only Buttons named with the file: text.download(name) \"Download medical-report.pdf\", text.remove(name) \"Remove medical-report.pdf\". Download with downloadHref is a real link with the download attribute.",
     "The status is a Badge: the word carries it, never the colour alone. A rejection gives its reason in words under the meta.",
     "The file tile is decorative and hidden; the meta separator is hidden.",
@@ -105,7 +118,7 @@
     "uploadedAt": "date",
     "createdAt": "date",
     "meta": "fileSize and date",
-    "description": "note",
+    "description": "note (a rejection reason) or hint (what a document to upload accepts)",
     "reason": "note",
     "error": "note (with status=\"rejected\")",
     "badge": "status",
@@ -118,7 +131,13 @@
     "url": "downloadHref",
     "onDelete": "onRemove",
     "onDismiss": "onRemove",
-    "labels": "text"
+    "labels": "text",
+    "onFileSelect": "onUpload",
+    "onFilesChange": "onUpload",
+    "maxFileSize": "maxSize",
+    "acceptedTypes": "accept",
+    "isRequired": "required",
+    "uploadProgress": "progress"
   },
   "valueAliases": {
     "status": {
@@ -129,7 +148,10 @@
       "accepted": "reviewed",
       "done": "reviewed",
       "declined": "rejected",
-      "refused": "rejected"
+      "refused": "rejected",
+      "missing": "to-upload",
+      "empty": "to-upload",
+      "required": "to-upload"
     },
     "fileType": {
       "pdf": "document",

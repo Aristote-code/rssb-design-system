@@ -60,9 +60,7 @@ for (const scheme of ["light", "dark"]) {
       tag: chip.tagName,
     };
   });
-  const surface = await token(page, "backgroundColor", "bg-surface");
-  const soft = await token(page, "borderTopColor", "border-soft");
-  const shadow = await token(page, "boxShadow", "shadow-control");
+  const subtle = await token(page, "backgroundColor", "bg-subtle");
   const muted = await token(page, "backgroundColor", "bg-muted");
   const avatarFill = await token(page, "backgroundColor", "bg-avatar");
   const primary = await token(page, "color", "text-primary");
@@ -71,9 +69,9 @@ for (const scheme of ["light", "dark"]) {
   check(m.tag === "BUTTON" && m.type === "button", `a <button type="button"> (${m.tag} ${m.type})`);
   check(m.h === 48, `48 tall, control-lg-height (${m.h})`);
   check(m.radius >= 24, `fully round (radius-full, a pill) (${m.radius})`);
-  check(m.bg === surface, `rest: fill bg-surface (${m.bg})`);
-  check(m.edge[0] === "1px" && m.edge[2] === "1px" && m.edge[1] === soft, `rest: 1px border-soft edge (${m.edge.join(" ")})`);
-  check(m.shadow.includes(shadow), `rest: shadow-control (${shadow})`);
+  check(m.bg === subtle, `rest: a quiet bg-subtle fill (${m.bg})`);
+  check(m.edge[1] === "rgba(0, 0, 0, 0)", `rest: no visible edge (a transparent 1px keeps the size) (${m.edge.join(" ")})`);
+  check(m.shadow === "none", `rest: no shadow (it rests on the page) (${m.shadow})`);
   check(m.outer.join() === "8,16,8,8", `from the outer edge: avatar 8 top, bottom and start; chevron 16 from the end (${m.outer.join()})`);
   check(m.avatar.join() === "32,8,8", `avatar sm 32, 8 from the start and the top, concentric with the round end (${m.avatar.join()})`);
   check(m.gapText === 8 && m.gapChevron === 8, `avatar to text 8, text to chevron 8 (${m.gapText}, ${m.gapChevron})`);
@@ -81,7 +79,7 @@ for (const scheme of ["light", "dark"]) {
   check(m.name.slice(0, 3).join() === "14,20,700" && m.name[3] === primary, `name caption-bold text-primary (${m.name.join(" ")})`);
   check(m.role.slice(0, 3).join() === "14,20,400" && m.role[3] === secondary, `role caption-regular text-secondary (${m.role.join(" ")})`);
 
-  // Hover and open: bg-muted, as the Outline Button; the edge and the shadow stay; the avatar stays apart.
+  // Hover and open: bg-muted; still no edge or shadow; the avatar stays apart.
   const hover = muted;
   await page.getByTestId("chip").hover();
   await page.waitForTimeout(250);
@@ -89,7 +87,7 @@ for (const scheme of ["light", "dark"]) {
     const s = getComputedStyle(el);
     return [s.backgroundColor, s.borderTopColor, s.boxShadow, getComputedStyle(el.querySelector('[data-rssb="avatar"]')).backgroundColor];
   });
-  check(hs[0] === hover && hs[1] === soft && hs[2].includes(shadow), `hover: fill bg-muted, edge and shadow kept (${hs.slice(0, 2).join(" ")})`);
+  check(hs[0] === hover && hs[1] === "rgba(0, 0, 0, 0)" && hs[2] === "none", `hover: fill bg-muted, no edge or shadow (${hs.slice(0, 3).join(" ")})`);
   check(hs[3] === avatarFill && hs[3] !== hs[0], `hover: the avatar (bg-avatar ${hs[3]}) differs from the chip fill`);
   await page.mouse.move(0, 0);
   await ctx.close();
@@ -99,7 +97,7 @@ for (const scheme of ["light", "dark"]) {
   await opened.page.mouse.move(0, 0);
   await opened.page.waitForTimeout(250);
   const oBg = await opened.page.getByTestId("chip").evaluate((el) => [getComputedStyle(el).backgroundColor, getComputedStyle(el).borderTopColor]);
-  check(oBg[0] === hover && oBg[1] === soft, `open: keeps the hover fill bg-muted and the border-soft edge (${oBg.join(" ")})`);
+  check(oBg[0] === hover && oBg[1] === "rgba(0, 0, 0, 0)", `open: keeps the hover fill bg-muted, no edge (${oBg.join(" ")})`);
   await opened.ctx.close();
 }
 
@@ -130,6 +128,73 @@ for (const scheme of ["light", "dark"]) {
   check(o.role === "menu" && o.labelledby === o.tid, `the menu is role="menu", named by the chip`);
   check(o.expanded === "true" && o.controls === o.id, `open: aria-expanded="true", aria-controls is the menu`);
   await ctx.close();
+}
+
+// ---- 2b. Status ---------------------------------------------------------------------------------
+{
+  section("STATUS");
+  const { ctx, page } = await open(browser, FIXTURES);
+  const colour = (t) =>
+    page.evaluate((t) => {
+      const d = document.createElement("div");
+      document.body.append(d);
+      d.style.color = `var(--rssb-${t})`;
+      const c = getComputedStyle(d).color;
+      d.remove();
+      return c;
+    }, t);
+  const read = (tid) =>
+    page.getByTestId(tid).evaluate((el) => {
+      const line = el.querySelector('[data-part="status"]');
+      const dot = line?.querySelector('[data-part="status-dot"]');
+      const name = el.getAttribute("aria-label") ?? (el.getAttribute("aria-labelledby") ?? "").split(" ").map((id) => document.getElementById(id)?.textContent.trim()).join(" ");
+      const described = (el.getAttribute("aria-describedby") ?? "").split(" ").map((id) => document.getElementById(id)?.textContent).join(" | ");
+      const nameEl = el.querySelector('[data-part="name"]').getBoundingClientRect();
+      return {
+        text: line?.textContent.replace(/\s+/g, " ").trim(),
+        colour: line ? getComputedStyle(line).color : null,
+        dotColour: dot ? getComputedStyle(dot).color : null,
+        dotHidden: dot?.getAttribute("aria-hidden"),
+        dotSize: dot?.firstElementChild?.getBoundingClientRect().width,
+        role: el.querySelector('[data-part="role"]') !== null,
+        name,
+        described,
+        under: line ? line.getBoundingClientRect().top >= nameEl.bottom - 0.5 : false,
+        h: el.getBoundingClientRect().height,
+      };
+    });
+  const ok = await read("chip-status");
+  check(ok.text === "RAMA eligible" && ok.colour === (await colour("text-secondary")) && ok.under && !ok.role, `the status takes the role's line, under the name, in text-secondary ("${ok.text}")`);
+  check(ok.dotColour === (await colour("text-success")) && ok.dotHidden === "true" && ok.dotSize === 6, `success: a 6 dot in text-success, decorative (${ok.dotColour})`);
+  check(ok.name === "Julie Ineza, RAMA eligible", `the words are part of the chip's name: "${ok.name}"`);
+  check(ok.described === "Member | Umucyo Builders Ltd", `the role moves to the description (${ok.described})`);
+  check(ok.h === 48, `the chip stays 48 tall (${ok.h})`);
+  check((await page.getByRole("button", { name: "Julie Ineza, RAMA eligible" }).count()) === 1, "found by its spoken name");
+  const warn = await read("chip-status-warning");
+  const neutral = await read("chip-status-neutral");
+  check(warn.dotColour === (await colour("text-warning")) && neutral.dotColour === (await colour("text-muted")), "warning: text-warning dot; neutral: text-muted dot");
+  const plain = await read("chip");
+  check(plain.text === undefined && plain.role && plain.name === "Uwase Mutoni", "without status nothing changes: the role line, the name alone");
+  await ctx.close();
+
+  const opened = await open(browser, `${FIXTURES}?open=status`);
+  const id = await opened.page.evaluate(() => document.querySelector('[data-part="identity"] [data-part="status"]')?.textContent.replace(/^,\s*/, "").trim());
+  check(id === "RAMA eligible", `the menu's identity block shows the status too ("${id}")`);
+  await opened.ctx.close();
+
+  // On the canvas shell's top strip: the member's chip is white on the tint, with its status.
+  const shell = await open(browser, "/screens/single-task/pensioner");
+  const sc = await shell.page.evaluate(() => {
+    const chip = document.querySelector('[data-rssb="user-chip"]');
+    const probe = document.createElement("div");
+    document.body.append(probe);
+    probe.style.backgroundColor = "var(--rssb-bg-surface)";
+    const surface = getComputedStyle(probe).backgroundColor;
+    probe.remove();
+    return { bg: getComputedStyle(chip).backgroundColor, surface, status: chip.querySelector('[data-part="status"]')?.textContent.replace(/^,\s*/, "").trim(), visible: chip.querySelector('[data-part="status"]')?.getBoundingClientRect().width > 0 };
+  });
+  check(sc.bg === sc.surface && sc.status === "Medical cover active" && sc.visible, `canvas shell top strip: the chip is bg-surface on the tint and shows "${sc.status}"`);
+  await shell.ctx.close();
 }
 
 // ---- 3. Keyboard (APG menu button) -------------------------------------------------------------
@@ -240,6 +305,26 @@ for (const scheme of ["light", "dark"]) {
     check(p.hidden && p.w === 80 && p.h === 48, `390 ${scheme}: avatar and chevron only, 80 x 48 (${p.w} x ${p.h})`);
     check(named === 1, `390 ${scheme}: still named "Uwase Mutoni"`);
     check(p.over <= 0, `390 ${scheme}: no sideways scroll (${p.over})`);
+    // With a status: the tone's dot at the avatar's end corner; the words stay in the spoken name.
+    const dots = await phone.page.evaluate(() =>
+      ["chip-status", "chip-status-warning", "chip-status-neutral", "chip"].map((tid) => {
+        const chip = document.querySelector(`[data-testid="${tid}"]`);
+        const dot = chip.querySelector('[data-part="status-badge"]');
+        const av = chip.querySelector('[data-rssb="avatar"]').getBoundingClientRect();
+        if (!dot) return { tid, none: true };
+        const r = dot.getBoundingClientRect();
+        const probe = document.createElement("div");
+        document.body.append(probe);
+        const tone = dot.dataset.tone;
+        probe.style.color = `var(--rssb-${tone === "neutral" ? "text-muted" : `text-${tone}`})`;
+        const want = getComputedStyle(probe).color;
+        probe.remove();
+        return { tid, w: r.width, corner: Math.abs(r.right - av.right) < 0.5 && Math.abs(r.bottom - av.bottom) < 0.5, colour: getComputedStyle(dot).backgroundColor === want, hidden: dot.getAttribute("aria-hidden") === "true", shown: getComputedStyle(dot).display !== "none" };
+      }),
+    );
+    for (const d of dots.slice(0, 3)) check(d.shown && d.w === 8 && d.corner && d.colour && d.hidden, `390 ${scheme}: ${d.tid} shows its tone's 8 dot at the avatar's end corner, decorative (${JSON.stringify(d)})`);
+    check(dots[3].none, `390 ${scheme}: no status, no dot`);
+    check((await phone.page.getByRole("button", { name: "Julie Ineza, RAMA eligible" }).count()) === 1, `390 ${scheme}: the status words stay in the chip's name`);
     await phone.page.getByTestId("chip").click();
     await phone.page.locator(MENU).waitFor();
     const fit = await phone.page.evaluate((sel) => {

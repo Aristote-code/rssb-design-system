@@ -36,6 +36,25 @@ const m = (loc) =>
     };
   });
 
+section("CELL (a table reference: caption-medium, no underline at rest, underlined on hover and focus)");
+{
+  const { ctx, page } = await open(browser, FIX);
+  const c = link(page, "cell");
+  const r = await m(c);
+  check(r.tag === "A" && r.font === "14px" && r.weight === "500" && r.colour === (await tokenColour(page, "text-link")), `cell: caption-medium text-link (${r.font}/${r.weight})`);
+  check(r.deco === "none", `cell: no underline at rest (${r.deco})`);
+  await c.hover();
+  await page.waitForTimeout(300);
+  check((await c.evaluate((el) => getComputedStyle(el).textDecorationLine)) === "underline", "cell: underlined on hover");
+  await page.mouse.move(0, 0);
+  await page.waitForTimeout(300);
+  await c.focus();
+  await page.keyboard.press("Shift+Tab");
+  await page.keyboard.press("Tab");
+  check((await c.evaluate((el) => getComputedStyle(el).textDecorationLine)) === "underline", "cell: underlined on keyboard focus");
+  await ctx.close();
+}
+
 section("INLINE (takes its sentence's type; underlined; text-link)");
 {
   const { ctx, page } = await open(browser, FIX);

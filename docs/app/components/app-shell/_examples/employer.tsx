@@ -1,6 +1,7 @@
 "use client";
 
 import { AppShell } from "@/registry/ui/app-shell";
+import { BreadcrumbItem, Breadcrumbs } from "@/registry/ui/breadcrumbs";
 import { Badge } from "@/registry/ui/badge";
 import { Button } from "@/registry/ui/button";
 import { DropdownMenuItem } from "@/registry/ui/dropdown-menu";
@@ -15,7 +16,7 @@ import {
 import { TopBar, TopBarLanguage, TopBarNotifications } from "@/registry/ui/top-bar";
 import { UserChip } from "@/registry/ui/user-chip";
 
-/* A docs preview: on a product screen leave contained, mainId, navigationLabel, text and titleAs out. */
+/* A docs preview: on a product screen leave contained, mainId, navigationLabel, the Breadcrumbs label, text and titleAs out. */
 export function EmployerPortal() {
   return (
     <div className="h-[calc(var(--rssb-space-64)_*_10)] w-full overflow-hidden rounded-lg border border-solid border-default">
@@ -27,7 +28,7 @@ export function EmployerPortal() {
         text={{ main: "Employer portal page" }}
         navigation={
           <>
-            <SideNavigationHeader title="Employer portal" subtitle="Umucyo Builders Ltd" href="#home" />
+            <SideNavigationHeader logo={<img src="/rssb-logo.svg" alt="" />} title="Employer portal" subtitle="Umucyo Builders Ltd" href="#home" />
             <SideNavigationSection>
               <SideNavigationItem href="#dashboard" icon="home-3">
                 Dashboard
@@ -52,7 +53,13 @@ export function EmployerPortal() {
           </>
         }
         topBar={
-          <TopBar>
+          <TopBar
+            breadcrumbs={
+              <Breadcrumbs label="Employer portal breadcrumb">
+                <BreadcrumbItem>Declarations</BreadcrumbItem>
+              </Breadcrumbs>
+            }
+          >
             <TopBarLanguage defaultValue="en" setDocumentLang={false} />
             <TopBarNotifications count={3} />
             <UserChip name="Uwase Mutoni" role="Employer administrator" organisation="Umucyo Builders Ltd">
@@ -64,7 +71,7 @@ export function EmployerPortal() {
         <PageHeader
           titleAs="h2"
           title="Declarations"
-          description="Declare your employees' salaries every month, by the 15th."
+          hideTitle
           actions={<Button leadingIcon="add">New declaration</Button>}
         />
         <ListRowCardGroup aria-label="Declarations">

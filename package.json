@@ -1,0 +1,34 @@
+{
+  "name": "rs-design-system",
+  "version": "0.1.0",
+  "private": true,
+  "description": "RS Design System foundations: theme tokens and Tailwind CSS 3.4 preset.",
+  "license": "UNLICENSED",
+  "files": [
+    "docs/app/tokens.css",
+    "docs/registry/tailwind/rssb-preset.cjs",
+    "docs/registry/tailwind/rssb-preset.d.cts"
+  ],
+  "exports": {
+    "./tokens.css": "./docs/app/tokens.css",
+    "./tailwind": {
+      "types": "./docs/registry/tailwind/rssb-preset.d.cts",
+      "default": "./docs/registry/tailwind/rssb-preset.cjs"
+    }
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "peerDependencies": {
+    "tailwindcss": "~3.4.0"
+  },
+  "peerDependenciesMeta": {
+    "tailwindcss": {
+      "optional": true
+    }
+  },
+  "scripts": {
+    "tokens": "npm --prefix docs run tokens",
+    "pack:check": "npm pack --dry-run --ignore-scripts"
+  }
+}

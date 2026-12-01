@@ -37,7 +37,7 @@ export function ClaimActions() {
 | DropdownMenuTrigger | Wraps one RSSB Button; adds aria-haspopup, aria-expanded, aria-controls; adds no element | children: one Button |
 | DropdownMenuContextTrigger | Opens the same menu at the pointer on a right-click of an area (or Shift+F10 / the menu key inside it); a shortcut beside the more Button | children: one element, or targetRef; label; disabled |
 | DropdownMenuContent | The menu panel, in a portal at `z-popover` | align: "start" (default) or "end"; side: "bottom" (default) or "top" |
-| DropdownMenuItem | One action (menuitem) | `variant`, `leadingIcon`, `description`, `trailingText`, `disabled`, `onSelect`, `textValue`, `asChild` (spec) |
+| DropdownMenuItem | One action (menuitem) | `variant`, `leadingIcon`, `avatar`, `description`, `trailingText`, `disabled`, `onSelect`, `textValue`, `asChild` (spec) |
 | DropdownMenuCheckboxItem | A view setting turned on and off at once (menuitemcheckbox) | checked, onCheckedChange, description, disabled, onSelect |
 | DropdownMenuRadioGroup | One choice of several, applied at once (the language) | value, onValueChange |
 | DropdownMenuRadioItem | One option of a radio group (menuitemradio) | value, description, disabled, lang |
@@ -60,6 +60,7 @@ There is no separate ContextMenu component: a context menu is this menu opened f
 9. **Language menus** write each language in its own language with `lang` on the item: Kinyarwanda (rw), English (en), Français (fr).
 10. **Context menus repeat a visible menu.** `DropdownMenuContextTrigger` goes in the same `DropdownMenu` as the area's more Button, so a right-click opens the same items at the pointer. Never a right-click-only menu: touch screens and keyboards without a menu key cannot reach it. In a table use `TableRowActions contextMenu`. A right-click on a link, a field or selected text keeps the browser's menu.
 11. **Never restyle.** `className` on an item is for layout only; colours, height, padding, radius and type come from the component.
+12. **Choosing a person: an avatar in place of the icon.** `avatar` (`{ name, src }`) puts a 24 Avatar at the start of the item, centred on the name and its second line: the person's role or email in `description`. Use it where the menu picks a person (assign a case to an officer, switch account); the label is the person's full name, so the avatar is decorative. Give every item in the menu an avatar or none, never with `leadingIcon`. A long list of people (more than about eight) is a Combobox, not a menu. Select and Combobox options have their own rows and take no avatar.
 
 ## Good examples
 
@@ -402,6 +403,34 @@ export function SelectedClaimsBar({ count, onDownload, onPrint }: { count: numbe
 
 `side="top"` only where above is the expected place; every menu already flips above its trigger by itself when there is no room below.
 
+### Assign a case to an officer
+
+```tsx
+import { Button } from "@/components/ui/button";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+
+export function Reassign({ assign }: { assign: (id: string) => void }) {
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger>
+        <Button variant="outline" trailingIcon="chevron-down">Reassign</Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end">
+        <DropdownMenuGroup>
+          <DropdownMenuLabel>Reassign to</DropdownMenuLabel>
+          <DropdownMenuItem avatar={{ name: "Mukamana Alice" }} description="Senior claims officer" onSelect={() => assign("alice")}>
+            Mukamana Alice
+          </DropdownMenuItem>
+          <DropdownMenuItem avatar={{ name: "Habineza Patrick" }} description="Claims officer" onSelect={() => assign("patrick")}>
+            Habineza Patrick
+          </DropdownMenuItem>
+        </DropdownMenuGroup>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
+```
+
 ## Bad examples, with the fix
 
 ### Red for an action that deletes nothing
@@ -577,3 +606,32 @@ export function DependantMenu({ remove }: { remove: () => void }) {
 ```
 
 Fix: `variant="destructive"` and `onSelect` (it also runs on Enter and Space).
+
+### An avatar drawn inside the label
+
+```tsx bad
+import { Avatar } from "@/components/ui/avatar";
+import { DropdownMenuItem } from "@/components/ui/dropdown-menu";
+
+export function Officer() {
+  return (
+    <DropdownMenuItem leadingIcon="user">
+      <Avatar size="xs" name="Mukamana Alice" /> Mukamana Alice
+    </DropdownMenuItem>
+  );
+}
+```
+
+Review only: the Avatar sits inside the label, so it is read with the name, two leading marks fight for the start and the label no longer lines up. Fix: `avatar` on the item, with the role in `description`.
+
+```tsx
+import { DropdownMenuItem } from "@/components/ui/dropdown-menu";
+
+export function Officer() {
+  return (
+    <DropdownMenuItem avatar={{ name: "Mukamana Alice" }} description="Senior claims officer">
+      Mukamana Alice
+    </DropdownMenuItem>
+  );
+}
+```

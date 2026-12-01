@@ -33,11 +33,8 @@ export function DuplicateMember() {
   const differ = ROWS.filter((r) => r.a !== r.b).length;
 
   return (
-    <div className="flex flex-col gap-24">
+    <>
       <PageHeader
-        titleAs="h2"
-        backHref="#queue"
-        backLabel="Possible duplicates"
         icon="profile-2user"
         title="Possible duplicate member"
         badge={<Badge size="md" variant={merged ? "success" : "warning"} showIcon>{merged ? "Merged" : "To resolve"}</Badge>}
@@ -119,6 +116,6 @@ export function DuplicateMember() {
           </ModalFooter>
         </ModalContent>
       </Modal>
-    </div>
+    </>
   );
 }

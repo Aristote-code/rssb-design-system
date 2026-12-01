@@ -14,10 +14,12 @@ export function Example() {
 
 1. **In a list.** Put rows in a `<ul role="list">`, one `<li>` each, 8 apart, under a heading that names the documents ("Documents", "Attachments (3)").
 2. **Name and meta.** `name` as the file was uploaded; never cut it. `fileSize` as people read it ("PDF, 1.2 MB"), `date` as "3 Nov 2026". Leave out what you do not know.
-3. **Status only where documents are reviewed:** `to-review` (warning Badge), `reviewed` (success), `rejected` (error). A rejection always comes with a `note` that gives the reason and what to do next.
+3. **Status only where documents are reviewed:** `to-review` (warning Badge), `reviewed` (success), `rejected` (error). A rejection always comes with a `note` that gives the reason and what to do next; add `onUpload` and it gets "Upload again" at the end of the first line, with the reason on its own line under the name and its facts, across the row's whole width.
+8. **A document still to upload is `status="to-upload"`:** `name` is the document's name ("Work cease letter"), `hint` says what is accepted ("PDF or photo, up to 5 MB"), `required` when it must be sent (otherwise the name ends with "(Optional)"), `accept` and `maxSize` for the checks, `onUpload(files)` for the file. It draws a quiet `bg-subtle` tile with no visible edge, a 20 outline icon in the same 40 slot as a file's tile (so in a stack every name starts on one line) and one Upload Button (outline sm). The checks and their messages are FileUpload's; while the file is sent, pass `progress` and the name sits over a ProgressBar.
+9. **Required documents are a stack of DocumentItems,** one per document the application needs, each in its own state: to upload, to review, reviewed, rejected. Never one drop zone for several different documents.
 4. **Actions.** `onView` opens the document (in a review screen, in a right-hand Drawer); `downloadHref` is a real link to the file (prefer it to `onDownload`); `onRemove` only while the person can still change the files, before they send them.
 5. **Review screens.** Approve is a work-gated action (DESIGN.md, Forms): it stays disabled until every document is reviewed, with the count in words beside it ("1 of 3 documents reviewed") in a `role="status"` line that describes the Approve button. Each document is reviewed in a Drawer, so the case stays in view; the final decision is a Modal.
-6. **Words** come from the translation files through `text` (`view`, `status`, `download`, `remove`). In a review list set `text={{ view: "Review" }}`.
+6. **Words** come from the translation files through `text` (`view`, `status`, `download`, `remove`, `upload`, `uploadAgain`, `optional`, `tooLarge`, `wrongType`). In a review list set `text={{ view: "Review" }}`.
 7. **Never restyle.** `className` is for layout only; colours, padding and radius come from the component.
 
 ## Good examples
@@ -121,7 +123,102 @@ export function DocumentEnFrancais() {
 }
 ```
 
+### Required documents
+
+A pension application needs four documents; each row shows where that one stands. The bank letter is optional, so its name ends with "(Optional)".
+
+```tsx
+import { DocumentItem } from "@/components/ui/document-item";
+
+const PDF_OR_PHOTO = ".pdf,image/*";
+const FIVE_MB = 5 * 1024 * 1024;
+
+export function PensionDocuments({ onUpload }: { onUpload: (document: string, files: File[]) => void }) {
+  return (
+    <section aria-labelledby="pension-documents" className="flex flex-col gap-12">
+      <h2 id="pension-documents" className="text-highlight-medium text-primary">
+        Documents for your pension
+      </h2>
+      <ul role="list" className="grid gap-8">
+        <li>
+          <DocumentItem status="to-upload" name="Work cease letter" hint="PDF or photo, up to 5 MB" required accept={PDF_OR_PHOTO} maxSize={FIVE_MB} onUpload={(files) => onUpload("cease-letter", files)} />
+        </li>
+        <li>
+          <DocumentItem status="to-upload" name="Letter from your bank" hint="PDF or photo, up to 5 MB" accept={PDF_OR_PHOTO} maxSize={FIVE_MB} onUpload={(files) => onUpload("bank-letter", files)} />
+        </li>
+        <li>
+          <DocumentItem name="national-id.jpg" fileSize="JPG, 820 KB" date="28 Nov 2026" status="reviewed" />
+        </li>
+        <li>
+          <DocumentItem
+            name="last-payslip.jpg"
+            fileSize="JPG, 2.1 MB"
+            date="28 Nov 2026"
+            status="rejected"
+            note="The amounts cannot be read. Upload a clearer photo"
+            accept={PDF_OR_PHOTO}
+            maxSize={FIVE_MB}
+            onUpload={(files) => onUpload("payslip", files)}
+          />
+        </li>
+      </ul>
+    </section>
+  );
+}
+```
+
+### A document while it is sent
+
+```tsx
+import { DocumentItem } from "@/components/ui/document-item";
+
+export function CeaseLetterSending({ progress }: { progress: number }) {
+  return <DocumentItem status="to-upload" name="Work cease letter" hint="PDF or photo, up to 5 MB" required progress={progress} onUpload={() => {}} />;
+}
+```
+
 ## Bad examples, with the fix
+
+### One big drop zone for five different documents
+
+The linter cannot catch this; review does. People cannot tell which file answers which need, nothing says what is still missing, and a reviewer cannot send one back.
+
+```tsx bad
+import { FileUpload } from "@/components/ui/file-upload";
+
+export function PensionDocuments({ onFiles }: { onFiles: (files: File[]) => void }) {
+  return (
+    <FileUpload
+      label="Upload your work cease letter, bank letter, national ID, payslip and marriage certificate"
+      hint="PDF or photo, up to 5 MB each"
+      multiple
+      accept=".pdf,image/*"
+      maxSize={5 * 1024 * 1024}
+      onFilesChange={onFiles}
+    />
+  );
+}
+```
+
+Fix: one DocumentItem per document, in a list, each in its own state.
+
+```tsx
+import { DocumentItem } from "@/components/ui/document-item";
+
+export function PensionDocuments({ onUpload }: { onUpload: (document: string, files: File[]) => void }) {
+  return (
+    <ul role="list" className="grid gap-8">
+      <li>
+        <DocumentItem status="to-upload" name="Work cease letter" hint="PDF or photo, up to 5 MB" required accept=".pdf,image/*" maxSize={5 * 1024 * 1024} onUpload={(files) => onUpload("cease-letter", files)} />
+      </li>
+      <li>
+        <DocumentItem status="to-upload" name="Letter from your bank" hint="PDF or photo, up to 5 MB" required accept=".pdf,image/*" maxSize={5 * 1024 * 1024} onUpload={(files) => onUpload("bank-letter", files)} />
+      </li>
+    </ul>
+  );
+}
+```
+
 
 ### Restyled with a literal colour
 

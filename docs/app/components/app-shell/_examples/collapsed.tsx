@@ -1,6 +1,7 @@
 "use client";
 
 import { AppShell } from "@/registry/ui/app-shell";
+import { BreadcrumbItem, Breadcrumbs } from "@/registry/ui/breadcrumbs";
 import { DropdownMenuItem } from "@/registry/ui/dropdown-menu";
 import { PageHeader } from "@/registry/ui/page-header";
 import {
@@ -12,7 +13,7 @@ import {
 import { TopBar, TopBarNotifications, TopBarSearchTrigger } from "@/registry/ui/top-bar";
 import { UserChip } from "@/registry/ui/user-chip";
 
-/* A docs preview: on a product screen leave contained, persistCollapsed, mainId, navigationLabel,
+/* A docs preview: on a product screen leave contained, persistCollapsed, mainId, navigationLabel, the Breadcrumbs label,
    text and titleAs out, so the officer's choice is saved in the browser. */
 export function CollapsedRail() {
   return (
@@ -27,7 +28,7 @@ export function CollapsedRail() {
         text={{ main: "Benefits desk page" }}
         navigation={
           <>
-            <SideNavigationHeader title="Benefits desk" subtitle="RSSB" />
+            <SideNavigationHeader logo={<img src="/rssb-logo.svg" alt="" />} title="Benefits desk" subtitle="RSSB" />
             <SideNavigationSection>
               <SideNavigationItem href="#queue" icon="task-square" current count={6}>
                 My queue
@@ -50,12 +51,19 @@ export function CollapsedRail() {
           </>
         }
         topBar={
-          <TopBar search={<TopBarSearchTrigger label="Search by member name or RSSB number" shortcut={false} />}>
+          <TopBar
+            breadcrumbs={
+              <Breadcrumbs label="Benefits desk breadcrumb">
+                <BreadcrumbItem>My queue</BreadcrumbItem>
+              </Breadcrumbs>
+            }
+            search={<TopBarSearchTrigger label="Search by member name or RSSB number" shortcut={false} />}
+          >
             <TopBarNotifications />
           </TopBar>
         }
       >
-        <PageHeader titleAs="h2" title="Pension payments" description="December 2026 payroll: 18,402 pensioners, sent on 25 December." />
+        <PageHeader titleAs="h2" title="My queue" hideTitle />
       </AppShell>
     </div>
   );

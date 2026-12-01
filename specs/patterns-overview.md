@@ -42,7 +42,7 @@ Read the left column as "the person wants to…". The first row that fits is the
 
 ## Don'ts for every screen
 
-43 rules (29 lint, 6 render, 8 review) that apply to every screen, on top of each pattern's own. `lint` is caught in the source, `render` in a browser, `review` by a person or agent reading the screen. A rule id without a slash runs today in `npm run lint:usage`; the `global/` rules are the checker's.
+49 rules (31 lint, 6 render, 12 review) that apply to every screen, on top of each pattern's own. `lint` is caught in the source, `render` in a browser, `review` by a person or agent reading the screen. A rule id without a slash runs today in `npm run lint:usage`; the `global/` rules are the checker's.
 
 | Don't | Caught by | Rule |
 |---|---|---|
@@ -81,9 +81,15 @@ Read the left column as "the person wants to…". The first row that fits is the
 |---|---|---|
 | Don't invent a layout or build a screen outside the AppShell: every screen is one of L1 to L12; when none fits, the closest and an `RSSB-GAP` marker. | lint | `global/new-layout` |
 | Don't add a second side navigation or a hamburger of your own in the Top bar: the AppShell has the one navigation. | lint | `global/second-navigation` |
+| Don't draw a side menu without the RSSB logo: every `SideNavigationHeader` takes `logo={<img src="/rssb-logo.svg" alt="" />}`, then the product's name and the organisation or role. | lint | `side-nav-logo` |
+| Don't draw the side menu as a card floating in the window (a margin, a border, a radius around it), or a filled brand bar across the top: the AppShell puts the menu flush to the window's start edge, top to bottom, on one tinted canvas with the Top bar's strip, and the page is the white panel set into it. | review | `global/floating-side-menu` |
+| Don't put a surface with an edge inside another (an outline Card, a ListRowCard or a Table inside an outline Card): inside a card, items are fill tiles (`<Card variant="subtle">`) or plain rows divided by hairlines; figure tiles are fills. | lint | `global/box-in-box` |
+| Don't put lines between the parts of a page (under the Top bar, under the PageHeader, between sections): space separates them. Lines are for rows of data and the edges of cards and fields. | review | `global/rules-between-parts` |
+| Don't show a big title that repeats the menu item: the Top bar's breadcrumb says where you are and is the page's one way back (never a back link and a breadcrumb on the same screen), so on every page reached from the side menu the PageHeader is `<PageHeader title="…" hideTitle />` (the `h1` stays for screen readers) and the page starts with its content; its actions go to the end of the first section's title row. A record page or a step of a flow keeps its title, which names the record or the step. | review | `global/repeated-page-title` |
+| Don't put a sentence under every title (page, section, card, table): a title stands alone; one sentence only when the person needs it to act (a deadline, a consequence). | review | `global/explainer-under-title` |
 | Don't put a page action (Pay, Submit, Export) in the Top bar: it belongs to the page, its footer or its table. | review | `global/action-in-topbar` |
 | Don't give a page two h1s, skip a heading level or leave out the one `<main>`. | render | `global/heading-outline` |
-| Don't mix title styles in one view: card and table titles share one style (a CardTitle beside a TableToolbar title is `size="lg"`); your own section headings are highlight-medium. | render | `global/mixed-card-titles` |
+| Don't mix title styles in one view: card and table titles share one style (`content-bold`: the TableToolbar title and the default CardTitle size; never `size="lg"` beside a table); your own section headings are highlight-medium. | render | `global/mixed-card-titles` |
 | Don't give the Bottom navigation more than five items, or items without labels. | lint | `global/bottom-nav-items` |
 
 | Don't | Caught by | Rule |
@@ -126,13 +132,58 @@ import { PageHeader } from "@/components/ui/page-header";
 export default function ClaimPage() {
   return (
     <div className="flex flex-col gap-24">
-      <PageHeader backHref="/claims" backLabel="Claims" title="Maternity leave" badge={<Badge size="md" variant="warning" showIcon>Changes requested</Badge>} meta={["CLM-2026-0142"]} />
+      <PageHeader title="Maternity leave" badge={<Badge size="md" variant="warning" showIcon>Changes requested</Badge>} meta={["CLM-2026-0142"]} />
     </div>
   );
 }
 ```
 
-The AppShell is in the product's layout, once; each page returns only its pattern's parts.
+The AppShell is in the product's layout, once; each page returns only its pattern's parts. A page about one record keeps its visible title: it names the record.
+
+### A page from the menu starts with its content
+
+```tsx
+import { Grid } from "@/components/ui/grid";
+import { PageHeader } from "@/components/ui/page-header";
+import { StatCard } from "@/components/ui/stat-card";
+
+export default function DashboardPage() {
+  return (
+    <>
+      <PageHeader title="Dashboard" hideTitle />
+      <Grid as="ul" columns={3} aria-label="Your figures">
+        <li className="grid"><StatCard icon="document-text" label="Applications to review" value="54" /></li>
+      </Grid>
+    </>
+  );
+}
+```
+
+The side menu's selected item already says "Dashboard": the title is the page's `h1` for screen readers only, and the first thing under the Top bar is the content.
+
+### Fills inside a card, one edge outside
+
+```tsx
+import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+
+export function Queues() {
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle as="h2">Queues</CardTitle>
+      </CardHeader>
+      <Card variant="subtle" padding="md">
+        <CardHeader>
+          <CardTitle href="/queues/overdue">Overdue</CardTitle>
+          <CardDescription>2 cases past their target date</CardDescription>
+        </CardHeader>
+      </Card>
+    </Card>
+  );
+}
+```
+
+The page-level card keeps its hairline edge; what it holds is a fill tile, never another edged box.
 
 ### Status is a word with its icon
 
@@ -214,3 +265,25 @@ export function Stacked() {
 ```
 
 Fix: one primary per view, and close the Drawer before the Modal opens (`global/two-primaries`, `global/stacked-overlays`).
+
+### A box in a box (the checker's rule)
+
+```tsx bad
+import { Card, CardHeader, CardTitle } from "@/components/ui/card";
+import { ListRowCard, ListRowCardGroup } from "@/components/ui/list-row-card";
+
+export function Queues() {
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle as="h2">Queues</CardTitle>
+      </CardHeader>
+      <ListRowCardGroup aria-label="Queues">
+        <ListRowCard href="/queues/overdue" icon="clock" title="Overdue" description="2 cases past their target date" />
+      </ListRowCardGroup>
+    </Card>
+  );
+}
+```
+
+Fix: the rows inside the card become fill tiles, `<Card variant="subtle" padding="md">` with a link title (`global/box-in-box`).

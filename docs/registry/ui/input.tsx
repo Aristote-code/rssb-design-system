@@ -5,8 +5,9 @@
  * email, password).
  *
  * Built on the RSSB Field parts (field.tsx): the label above the box ("(Optional)" after it on an
- * optional field), the hint or the error under it, the field box and its states, and for type="password" the field's own
- * Show / Hide action. A native <input>: every native attribute passes through (name, value, defaultValue, onChange, autoComplete, inputMode,
+ * optional field), the hint, the success or the error under it, the field box and its states, and for type="password" the field's own
+ * Show / Hide action. A read-only value people must copy exactly (a payment reference, a USSD code)
+ * takes `copyable`: a Copy action at the end of the box. A native <input>: every native attribute passes through (name, value, defaultValue, onChange, autoComplete, inputMode,
  * maxLength, pattern ...), and the ref is the <input>.
  *
  * Needs: field.tsx, icon.tsx and icon-data.ts beside this file, the RSSB tokens (tokens.css) and
@@ -14,7 +15,7 @@
  */
 import * as React from "react";
 import { cn } from "@/lib/cn";
-import { Field, FieldAction, FieldBox, fieldControlClasses, useFieldControl, useFieldText } from "./field";
+import { Field, FieldAction, FieldBox, FieldSuccessMark, fieldControlClasses, useFieldControl, useFieldText, useSuccessAnnouncement } from "./field";
 import { Icon, type IconName } from "./icon";
 
 /* The same three sizes as Button and every RSSB control (ControlSize in field.tsx), declared here
@@ -43,6 +44,25 @@ const colours = {
 /* Icon box per size: 16 at sm, 20 at md and lg (as Button). */
 const iconSize: Record<ControlSize, 16 | 20> = { sm: 16, md: 20, lg: 20 };
 
+/** The Input's own words (the field words, "(Optional)", "Show" ..., come from FieldTextProvider). English by default; pass the translations. */
+export type InputText = {
+  /** The accessible name of the Copy action; {label} is replaced by the field's label: "Copy {label}". */
+  copy: string;
+  /** Announced (polite) after the value went to the clipboard; the action shows a tick for 2 seconds. */
+  copied: string;
+  /** Announced (polite) and shown as the hint when the browser refused the clipboard. */
+  copyFailed: string;
+};
+
+export const defaultInputText: InputText = {
+  copy: "Copy {label}",
+  copied: "Copied",
+  copyFailed: "Could not copy",
+};
+
+/* How long the Copy action shows its tick. */
+const COPIED_MS = 2000;
+
 export type InputProps = Omit<React.InputHTMLAttributes<HTMLInputElement>, "size" | "type" | "required" | "disabled" | "readOnly" | "children"> & {
   /** The question, a noun phrase in sentence case, always visible above the box ("Member ID"). Include the unit of a leadingText / trailingText ("Contribution amount in RWF"): screen readers do not read the affix. */
   label: React.ReactNode;
@@ -68,25 +88,50 @@ export type InputProps = Omit<React.InputHTMLAttributes<HTMLInputElement>, "size
   leadingIcon?: IconName;
   /** Fixed text before the value, such as a currency. Hidden from screen readers: say it in the label. Never a fixed country code on a phone number. */
   leadingText?: string;
-  /** Fixed text after the value, such as "RWF" or "%". Hidden from screen readers: say it in the label. */
+  /** Fixed text after the value, such as "RWF" or "%". Hidden from screen readers: say it in the label. Not with trailingIcon: one thing at the end. */
   trailingText?: string;
+  /** RSSB icon name at the end of the box (16 at sm, 20 at md and lg), icon-default. Decorative: hidden from screen readers. Not with trailingText; a success tick takes its place. */
+  trailingIcon?: IconName;
+  /** What the system checked, in plain words ("Matches the national ID register"): a status-success tick at the end of the box and the sentence under it in text-success, in place of the hint, announced politely when it appears. The edge does not change. error wins over it. Never "Valid" or "OK", and never on every filled field. */
+  success?: React.ReactNode;
+  /** With readOnly only: a Copy action at the end of the box, named "Copy {label}". The value goes to the clipboard; the action shows a tick for 2 seconds and "Copied" is announced. If the browser refuses, "Could not copy" is announced and shown as the hint. */
+  copyable?: boolean;
+  /** The Input's own words (the Copy action), from the translation files; English by default. */
+  text?: Partial<InputText>;
 };
 
-type ControlProps = Omit<InputProps, "label" | "hint" | "error" | "required" | "hideNecessity" | "invalid" | "disabled" | "readOnly" | "className" | "style"> & {
+type ControlProps = Omit<InputProps, "label" | "hint" | "error" | "success" | "required" | "hideNecessity" | "invalid" | "disabled" | "readOnly" | "className" | "style" | "text"> & {
   size: ControlSize;
   type: InputType;
+  /** The success message, for the polite announcement when it appears. */
+  successMessage: React.ReactNode;
+  /** The Input's words, merged with the defaults. */
+  words: InputText;
+  /** The label as text, for the Copy action's name. */
+  labelText: string;
+  /** The clipboard refused the value (true) or took it (false). */
+  onCopyResult: (ok: boolean) => void;
 };
 
 /** The box and the native input, inside a Field: reads its id, aria-describedby and state from the Field. */
 const InputControl = React.forwardRef<HTMLInputElement, ControlProps>(function InputControl(props, ref) {
-  const { size, type, leadingIcon, leadingText, trailingText, "aria-describedby": describedBy, spellCheck, autoCapitalize, autoCorrect, ...rest } = props;
+  const { size, type, leadingIcon, leadingText, trailingText, trailingIcon, copyable, successMessage, words, labelText, onCopyResult, "aria-describedby": describedBy, spellCheck, autoCapitalize, autoCorrect, ...rest } = props;
   const field = useFieldControl();
   const text = useFieldText();
   const inputRef = React.useRef<HTMLInputElement | null>(null);
   const [revealed, setRevealed] = React.useState(false);
-  const [announcement, setAnnouncement] = React.useState("");
+  const [copied, setCopied] = React.useState(false);
+  const [announcement, setAnnouncement] = React.useState<React.ReactNode>("");
   const selection = React.useRef<[number | null, number | null] | null>(null);
+  const copiedTimer = React.useRef<number | undefined>(undefined);
   if (!field) throw new Error("Input: InputControl must be inside a Field.");
+
+  // The success message is announced once when it appears, in the field's one polite region.
+  const successSaid = useSuccessAnnouncement(successMessage, field.success);
+  React.useEffect(() => {
+    if (successSaid) setAnnouncement(successSaid);
+  }, [successSaid]);
+  React.useEffect(() => () => window.clearTimeout(copiedTimer.current), []);
 
   const isPassword = type === "password";
   // Passwords and emails: no spell check, no capitals, no autocorrect (as GOV.UK does), unless set.
@@ -121,6 +166,29 @@ const InputControl = React.forwardRef<HTMLInputElement, ControlProps>(function I
     return () => cancelAnimationFrame(frame);
   }, [revealed]);
 
+  /* Says a message in the polite region, even when it is the same words as last time. */
+  const say = (message: string) => {
+    setAnnouncement("");
+    window.requestAnimationFrame(() => setAnnouncement(message));
+  };
+
+  const copy = async () => {
+    const value = inputRef.current?.value ?? "";
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error("No clipboard");
+      await navigator.clipboard.writeText(value);
+      setCopied(true);
+      onCopyResult(true);
+      say(words.copied);
+      window.clearTimeout(copiedTimer.current);
+      copiedTimer.current = window.setTimeout(() => setCopied(false), COPIED_MS);
+    } catch {
+      setCopied(false);
+      onCopyResult(false);
+      say(words.copyFailed);
+    }
+  };
+
   const toggle = () => {
     const el = inputRef.current;
     if (el && document.activeElement === el) selection.current = [el.selectionStart, el.selectionEnd];
@@ -143,12 +211,35 @@ const InputControl = React.forwardRef<HTMLInputElement, ControlProps>(function I
         ) : null}
       </>
     ) : null;
-  const end = trailingText ? (
-    <span aria-hidden="true" className={cn("shrink-0 whitespace-nowrap", muted)}>
-      {trailingText}
-    </span>
-  ) : null;
-  const action = isPassword ? (
+  // One thing at the end: the trailing text, else the trailing icon; a success tick takes the icon's place.
+  const end =
+    trailingText || trailingIcon || field.success ? (
+      <>
+        {trailingText ? (
+          <span aria-hidden="true" className={cn("shrink-0 whitespace-nowrap", muted)}>
+            {trailingText}
+          </span>
+        ) : trailingIcon && !field.success ? (
+          <span aria-hidden="true" data-part="trailing-icon" className={cn("inline-flex shrink-0", field.disabled ? "text-neutral-disabled" : "text-icon-default")}>
+            <Icon name={trailingIcon} size={iconSize[size]} />
+          </span>
+        ) : null}
+        {field.success ? <FieldSuccessMark size={size} /> : null}
+      </>
+    ) : null;
+  const canCopy = Boolean(copyable && field.readOnly && !field.disabled);
+  const action = canCopy ? (
+    <FieldAction
+      size={size}
+      icon={copied ? "tick-circle" : "copy"}
+      // Quiet at rest (icon-default) so it does not outweigh the read-only value; icon-strong on hover and focus.
+      iconTone="quiet"
+      aria-label={words.copy.replace("{label}", labelText).trim()}
+      aria-controls={field.id}
+      data-copied={copied ? "" : undefined}
+      onClick={copy}
+    />
+  ) : isPassword ? (
     <FieldAction
       size={size}
       aria-label={revealed ? text.hidePassword : text.showPassword}
@@ -184,11 +275,10 @@ const InputControl = React.forwardRef<HTMLInputElement, ControlProps>(function I
           className={fieldControlClasses()}
         />
       </FieldBox>
-      {isPassword ? (
-        <span role="status" className="sr-only">
-          {announcement}
-        </span>
-      ) : null}
+      {/* The field's one polite region: Show / Hide, Copied, and the success message when it appears. */}
+      <span role="status" className="sr-only">
+        {announcement}
+      </span>
     </>
   );
 });
@@ -213,6 +303,10 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(function Inp
     leadingIcon,
     leadingText,
     trailingText,
+    trailingIcon,
+    success,
+    copyable = false,
+    text: textProp,
     id,
     className,
     style,
@@ -220,19 +314,26 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(function Inp
   },
   ref,
 ) {
+  const words = React.useMemo(() => ({ ...defaultInputText, ...textProp }), [textProp]);
+  const [copyFailed, setCopyFailed] = React.useState(false);
+  const onCopyResult = React.useCallback((ok: boolean) => setCopyFailed(!ok), []);
+
   React.useEffect(() => {
     if (process.env.NODE_ENV === "production") return;
     if ((type as string) === "number") console.warn('Input: type="number" drops leading zeros and changes on scroll. Use type="text" with inputMode="numeric".');
     if (type === "tel" && leadingText?.trim().startsWith("+")) console.warn("Input: do not fix a country code on a phone number. Accept any format and say in the hint how to enter a number outside Rwanda.");
     const unit = [leadingText, trailingText].find((t) => t && typeof label === "string" && !label.includes(t.trim()));
     if (unit) console.warn(`Input: say the unit "${unit}" in the label too ("Contribution amount in RWF"); screen readers do not read leadingText or trailingText.`);
-  }, [type, leadingText, trailingText, label]);
+    if (trailingIcon && trailingText) console.warn("Input: trailingIcon and trailingText both sit at the end of the box; use one. The text is shown.");
+    if (copyable && !readOnly) console.warn("Input: copyable is for a read-only value people copy exactly (a payment reference, a USSD code). Add readOnly; the Copy action is not shown on an editable field.");
+  }, [type, leadingText, trailingText, trailingIcon, copyable, readOnly, label]);
 
   return (
     <Field
       label={label}
-      hint={hint}
+      hint={copyFailed && copyable ? words.copyFailed : hint}
       error={error}
+      success={success}
       required={required}
       hideNecessity={hideNecessity}
       invalid={invalid}
@@ -242,7 +343,21 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(function Inp
       className={className}
       style={style}
     >
-      <InputControl ref={ref} size={size} type={type} leadingIcon={leadingIcon} leadingText={leadingText} trailingText={trailingText} {...props} />
+      <InputControl
+        ref={ref}
+        size={size}
+        type={type}
+        leadingIcon={leadingIcon}
+        leadingText={leadingText}
+        trailingText={trailingText}
+        trailingIcon={trailingIcon}
+        copyable={copyable}
+        successMessage={success}
+        words={words}
+        labelText={typeof label === "string" ? label : ""}
+        onCopyResult={onCopyResult}
+        {...props}
+      />
     </Field>
   );
 });

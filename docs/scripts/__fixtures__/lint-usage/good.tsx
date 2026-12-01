@@ -9,6 +9,7 @@ import { Icon, type IconName } from "@/components/ui/icon";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Fieldset } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+import { SideNavigationHeader } from "@/components/ui/side-navigation";
 
 export function ClaimFormActions({ saving }: { saving: boolean }) {
   return (
@@ -178,4 +179,8 @@ export function ContactForm({ token, onDelete }: { token: string; onDelete: () =
       </DropdownMenu>
     </form>
   );
+}
+
+export function DeskHeader() {
+  return <SideNavigationHeader logo={<img src="/rssb-logo.svg" alt="" />} title="Claims desk" subtitle="RSSB" />;
 }

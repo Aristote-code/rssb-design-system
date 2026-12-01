@@ -2,9 +2,8 @@
 
 import { Badge } from "@/registry/ui/badge";
 import { Button } from "@/registry/ui/button";
-import { Card, CardHeader, CardTitle } from "@/registry/ui/card";
+import { Card, CardDescription, CardHeader, CardTitle } from "@/registry/ui/card";
 import { DescriptionItem, DescriptionList } from "@/registry/ui/description-list";
-import { ListRowCard, ListRowCardGroup } from "@/registry/ui/list-row-card";
 import { PageHeader } from "@/registry/ui/page-header";
 import { SectionNav } from "@/registry/ui/section-nav";
 
@@ -12,14 +11,12 @@ import { SectionNav } from "@/registry/ui/section-nav";
    section during an inspection), so the sections stay on one page and the rail jumps between them. */
 export function EmployerAccount() {
   return (
-    <div className="flex flex-col gap-24">
+    <>
       <PageHeader
-        titleAs="h2"
-        backHref="#employers"
-        backLabel="Employers"
         icon="building"
         title="Umucyo Builders Ltd"
-        badge={<Badge size="md" variant="warning" showIcon>Declaration overdue</Badge>}
+        // The one thing staff must see first on this record: a solid badge (overdue is the error tone).
+        badge={<Badge size="md" variant="error" appearance="solid" showIcon>Declaration overdue</Badge>}
         meta={["Employer number 102938", "TIN 103 445 829"]}
         actions={<Button variant="outline" leadingIcon="edit">Edit details</Button>}
       />
@@ -37,7 +34,7 @@ export function EmployerAccount() {
         <div className="flex flex-col gap-24">
           <Card as="section" id="acc-company" aria-label="Company">
             <CardHeader>
-              <CardTitle as="h3">Company</CardTitle>
+              <CardTitle as="h2">Company</CardTitle>
             </CardHeader>
             <DescriptionList columns={2} aria-label="Company">
               <DescriptionItem label="Sector">Construction</DescriptionItem>
@@ -48,15 +45,18 @@ export function EmployerAccount() {
           </Card>
           <Card as="section" id="acc-contacts" aria-label="Contacts">
             <CardHeader>
-              <CardTitle as="h3">Contacts</CardTitle>
+              <CardTitle as="h2">Contacts</CardTitle>
             </CardHeader>
-            <ListRowCardGroup aria-label="Contacts">
-              <ListRowCard icon="user" title="Uwase Mutoni" description="Administrator · 0788 456 120" />
-            </ListRowCardGroup>
+            <Card variant="subtle" padding="md">
+              <CardHeader>
+                <CardTitle>Uwase Mutoni</CardTitle>
+                <CardDescription>Administrator · 0788 456 120</CardDescription>
+              </CardHeader>
+            </Card>
           </Card>
           <Card as="section" id="acc-compliance" aria-label="Compliance">
             <CardHeader>
-              <CardTitle as="h3">Compliance</CardTitle>
+              <CardTitle as="h2">Compliance</CardTitle>
             </CardHeader>
             <DescriptionList aria-label="Compliance">
               <DescriptionItem label="October declaration">Not received</DescriptionItem>
@@ -65,6 +65,6 @@ export function EmployerAccount() {
           </Card>
         </div>
       </div>
-    </div>
+    </>
   );
 }

@@ -5,7 +5,7 @@ import { AppShell } from "@/registry/ui/app-shell";
 import { BottomNavigationItem } from "@/registry/ui/bottom-navigation";
 import { Button } from "@/registry/ui/button";
 import { Confirmation } from "@/registry/ui/confirmation";
-import { SideNavigationItem, SideNavigationSection } from "@/registry/ui/side-navigation";
+import { SideNavigationItem, SideNavigationSection, SideNavigationHeader } from "@/registry/ui/side-navigation";
 import { TopBar, TopBarNotifications } from "@/registry/ui/top-bar";
 
 export function ConfirmationInShell() {
@@ -19,11 +19,14 @@ export function ConfirmationInShell() {
         navigationLabel="Member navigation"
         text={{ main: "Claim sent" }}
         navigation={
-          <SideNavigationSection>
-            <SideNavigationItem href="#home" icon="home-3">Home</SideNavigationItem>
-            <SideNavigationItem href="#claims" icon="receipt-text" current>Claims</SideNavigationItem>
-            <SideNavigationItem href="#profile" icon="profile-circle">Profile</SideNavigationItem>
+          <>
+            <SideNavigationHeader logo={<img src="/rssb-logo.svg" alt="" />} title="My RSSB" subtitle="Member" />
+            <SideNavigationSection  >
+              <SideNavigationItem href="#home" icon="home-3">Home</SideNavigationItem>
+              <SideNavigationItem href="#claims" icon="receipt-text" current>Claims</SideNavigationItem>
+              <SideNavigationItem href="#profile" icon="profile-circle">Profile</SideNavigationItem>
           </SideNavigationSection>
+          </>
         }
         bottomNavigation={
           <>

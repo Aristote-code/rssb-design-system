@@ -20,6 +20,8 @@ import { SurvivorsPensionReview } from "./_examples/review";
 import { NationalId } from "./_examples/reviewed";
 import { ContributionStatements } from "./_examples/statements";
 import { EmploymentContract } from "./_examples/to-review";
+import { WorkCeaseLetter } from "./_examples/to-upload";
+import { RequiredDocuments } from "./_examples/required-documents";
 import { ViewDocument } from "./_examples/view";
 import { MedicalReport } from "./_examples/hero";
 
@@ -78,6 +80,21 @@ export default function DocumentItemPage() {
       render: (
         <ExampleWidth id="file-types" width="form">
           <FileTypes />
+        </ExampleWidth>
+      ),
+    },
+    {
+      id: "to-upload",
+      title: "To upload",
+      notes: [
+        'status="to-upload" is a named slot for one document an application needs: the document\'s name, what is accepted ("PDF or photo, up to 5 MB") and one Upload Button (outline sm) that opens the file picker. A quiet bg-subtle tile with no edge and a 20 outline icon, so it sits inside a Card without making a box in a box. Leave required off and the name ends with "(Optional)".',
+        "The chosen file is checked with FileUpload's own checks and words (accept and maxSize); a refused file says why under the name. While it is sent (progress), the name sits over a ProgressBar, as in FileUpload.",
+      ],
+      a11y: 'Upload is named by its word and the document: "Upload Work cease letter". A refused file\'s message is said once in a polite status region.',
+      code: source("to-upload"),
+      render: (
+        <ExampleWidth id="to-upload" width="form">
+          <WorkCeaseLetter />
         </ExampleWidth>
       ),
     },
@@ -220,12 +237,28 @@ export default function DocumentItemPage() {
     },
     {
       id: "rejected-resend",
-      title: "Send a new copy",
-      notes: ["A refused medical certificate with the reason, and the action to replace it under the row."],
+      title: "Upload again",
+      notes: ['A refused medical certificate with the reason. onUpload on a rejected document adds "Upload again" (Button outline sm) before View; it opens the file picker with the same checks as Upload.'],
+      a11y: 'Named with the file: "Upload again medical-certificate.jpg".',
       code: source("rejected-resend"),
       render: (
         <ExampleWidth id="rejected-resend" width="form">
           <SendANewCopy />
+        </ExampleWidth>
+      ),
+    },
+    {
+      id: "required-documents",
+      title: "Required documents",
+      notes: [
+        "An application's documents are a stack of DocumentItems, one per document, each in its own state: still to upload, being checked, accepted, sent back. Here the work cease letter is missing, the bank letter is optional (choose a file to see it sent), the national ID is accepted and the payslip was sent back with Upload again.",
+        "Not one big drop zone for five different documents: people cannot tell which file is which, and the reviewer cannot ask for one again.",
+      ],
+      a11y: "A list under a heading that names the documents, so the count is read.",
+      code: source("required-documents"),
+      render: (
+        <ExampleWidth id="required-documents" width="form">
+          <RequiredDocuments />
         </ExampleWidth>
       ),
     },

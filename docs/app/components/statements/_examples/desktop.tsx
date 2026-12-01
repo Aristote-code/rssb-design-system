@@ -35,21 +35,18 @@ export function ClaimsPaidReport() {
   const rows = MONTHS[period];
   const total = rows.reduce((s, r) => s + r.paid, 0);
   return (
-    <div className="flex flex-col gap-24">
-      <PageHeader
-        titleAs="h2"
-        title="Medical claims paid"
-        description="Claims from health facilities that RSSB paid, by month."
-        actions={
-          <SegmentedControl aria-label="Period" value={period} onValueChange={(v) => setPeriod(v as "quarter" | "half")}>
-            <SegmentedControlItem value="quarter">Last 3 months</SegmentedControlItem>
-            <SegmentedControlItem value="half">Last 6 months</SegmentedControlItem>
-          </SegmentedControl>
-        }
-      />
+    <>
+      <PageHeader title="Medical claims paid" hideTitle />
       <Card>
-        <CardHeader>
-          <CardTitle as="h3" size="lg">Paid each month</CardTitle>
+        <CardHeader
+          action={
+            <SegmentedControl aria-label="Period" value={period} onValueChange={(v) => setPeriod(v as "quarter" | "half")}>
+              <SegmentedControlItem value="quarter">Last 3 months</SegmentedControlItem>
+              <SegmentedControlItem value="half">Last 6 months</SegmentedControlItem>
+            </SegmentedControl>
+          }
+        >
+          <CardTitle as="h2">Medical claims paid each month</CardTitle>
         </CardHeader>
         <Chart
           hideTitle
@@ -65,7 +62,7 @@ export function ClaimsPaidReport() {
       </Card>
       <Table
         toolbar={
-          <TableToolbar label="Claims paid by month" title="By month" titleAs="h3">
+          <TableToolbar label="Claims paid by month" title="By month" titleAs="h2">
             <DropdownMenu>
               <DropdownMenuTrigger>
                 <Button size="sm" variant="outline" leadingIcon="export" trailingIcon="chevron-down">Export</Button>
@@ -104,6 +101,6 @@ export function ClaimsPaidReport() {
           </TableRow>
         </TableFooter>
       </Table>
-    </div>
+    </>
   );
 }

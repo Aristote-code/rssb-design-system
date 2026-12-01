@@ -3,10 +3,6 @@ import { DocTable } from "@/components/docs/DocTable";
 import { ExampleWidth } from "@/components/docs/ExampleWidth";
 import { PatternDocPage, patternSource, type Pattern } from "@/components/docs/PatternDocPage";
 import { Code, P } from "@/components/docs/Typography";
-import { Phone, Screen } from "../_patterns/shell";
-import { EmployerDashboard } from "./_examples/employer";
-import { MemberHome } from "./_examples/member";
-import { OfficerOverview } from "./_examples/staff";
 import { DashboardCardError, DashboardEmpty, DashboardLoading, DashboardNoAccess, DashboardNoData } from "./_examples/states";
 
 export const metadata: Metadata = { title: "Dashboard" };
@@ -22,44 +18,23 @@ const pattern: Pattern = {
   examples: [
     {
       id: "employer",
-      title: "Employer: dashboard at 1280",
+      title: "Employer: dashboard",
       notes: [
         "The one thing to do now is an Alert above the figures, with its action as a link. Three figures, each leading to its page; then the trend people ask about and the latest declarations with View all.",
       ],
       code: src("employer"),
-      render: (
-        <ExampleWidth id="employer" width="full">
-          <Screen id="dashboard-desktop" variant="employer" current="dashboard">
-            <EmployerDashboard />
-          </Screen>
-        </ExampleWidth>
-      ),
     },
     {
       id: "member-phone",
       title: "Member: home at 390",
       notes: ["A member's home: the task first, as a Card with the page's one primary Button; two figures; the latest claims. No chart: one number says it."],
       code: src("member"),
-      render: (
-        <ExampleWidth id="member-phone" width="form">
-          <Phone id="dashboard-phone" variant="member" current="home">
-            <MemberHome />
-          </Phone>
-        </ExampleWidth>
-      ),
     },
     {
       id: "staff",
-      title: "Staff: work overview at 1280",
+      title: "Staff: work overview",
       notes: ["An officer's dashboard starts with the work waiting for them (a StatCard banner with Open my queue, the page's one primary), then the team's week with each change against last week, the queues as shortcuts and one chart."],
       code: src("staff"),
-      render: (
-        <ExampleWidth id="staff" width="full">
-          <Screen id="dashboard-staff" variant="staff" current="dashboard">
-            <OfficerOverview />
-          </Screen>
-        </ExampleWidth>
-      ),
     },
   ],
   donts: [
@@ -73,7 +48,7 @@ const pattern: Pattern = {
     { rule: "pattern/dashboard-one-for-all", check: "review", text: <>Don&apos;t give every user the same dashboard: members, employers and staff each see their own things (the three variants on this page).</> },
     { rule: "pattern/dashboard-trend-colour-only", check: "lint", text: <>Don&apos;t show a change by colour alone or without a comparison: StatCard <Code>change</Code> with <Code>trend</Code>, <Code>tone</Code> and <Code>changeContext</Code> (&quot;vs last week&quot;).</> },
     { rule: "pattern/dashboard-carousel", check: "review", text: <>Don&apos;t hide what matters in a carousel or behind tabs on the home page: everything important is on screen.</> },
-    { rule: "pattern/dashboard-hero-banner", check: "review", text: <>Don&apos;t open with a greeting banner or picture that pushes the work below the fold: the PageHeader, then the task.</> },
+    { rule: "pattern/dashboard-hero-banner", check: "review", text: <>Don&apos;t open with a greeting banner or picture that pushes the work below the fold: the task comes first.</> },
     { rule: "pattern/dashboard-mixed-titles", check: "render", text: <>Don&apos;t mix title styles in one view: a CardTitle beside a TableToolbar title (feature-bold) is <Code>size=&quot;lg&quot;</Code> too; your own section headings are highlight-medium.</> },
     { rule: "pattern/dashboard-page-spinner", check: "render", text: <>Don&apos;t load the whole dashboard behind one spinner: each card shows its own Skeleton and fails on its own.</> },
   ],
@@ -105,7 +80,7 @@ const pattern: Pattern = {
     },
   ],
   anatomy: [
-    { part: "PageHeader", what: "\"Dashboard\" or \"Home\" as the h1, one sentence. No actions: the task below carries the one primary." },
+    { part: "PageHeader", what: "\"Dashboard\" or \"Home\" as the h1 for screen readers only (hideTitle): the menu already says where the person is, so the task comes first under the Top bar. No actions: the task below carries the one primary." },
     { part: "The thing to do now", what: "One Alert (employer), task Card (member) or StatCard banner (staff). Leave it out when there is nothing to do." },
     { part: "Grid of StatCards", what: "At most four figures for members and employers, at most six for staff, each with its icon, label with unit, value and action or context." },
     { part: "Grid of Cards", what: "A Chart with title and summary, or ListRowCards of shortcuts." },

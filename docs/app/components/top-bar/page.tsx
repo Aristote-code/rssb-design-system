@@ -20,6 +20,7 @@ import { WithSearchField } from "./_examples/search-field";
 import { WithTitle } from "./_examples/title";
 import { Translated } from "./_examples/translated";
 import { ChipOnly } from "./_examples/user-chip";
+import { WhereYouAre } from "./_examples/where-you-are";
 
 export const metadata: Metadata = { title: "Top bar" };
 
@@ -64,6 +65,17 @@ export function PortalTopBar({ title, user, language, onLanguageChange, unread, 
 export default function TopBarPage() {
   const examples: ComponentExample[] = [
     /* ---- Parts ---- */
+    {
+      id: "where-you-are",
+      title: "Where you are",
+      notes: [
+        "In a product with a side navigation the bar starts with breadcrumbs: the menu's section, then the page; Home alone on the home page; a record or a step last. It is not a heading: the page keeps its h1.",
+        "The search then moves to the end, before the notifications and the person. Below 1024 the bar leaves the trail out.",
+        "In the App shell the bar is a strip on the canvas (bg-canvas), where the search and the User chip are bg-surface.",
+      ],
+      code: source("where-you-are"),
+      render: <ExampleWidth id="where-you-are" width="full"><WhereYouAre /></ExampleWidth>,
+    },
     {
       id: "title",
       title: "Page title",
@@ -213,7 +225,8 @@ export default function TopBarPage() {
         ),
         guidance: [
           "One top bar per page, above the content and beside the side navigation.",
-          "Start: the page title or a search. End, in this order: language, notifications, User chip.",
+          "Start: where you are (breadcrumbs) in a product with a side navigation, a search, or the title on a screen with no PageHeader. End, in this order: the search, language, notifications, User chip.",
+          "In the App shell from 1024 the bar is a strip on the canvas (bg-canvas), with no fill or line of its own; the search and the User chip are bg-surface there. Never a coloured or filled bar.",
           "Search's words say what can be found; never a bare \"Search…\" when the product searches one kind of record.",
           "Show the language menu only in products offered in more than one language.",
           "Keep actions for the page (Pay, Submit declaration) in the page, not in the bar.",

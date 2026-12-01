@@ -479,3 +479,17 @@ Checker results: neighbours (bars, stacks, lines, donut, including the 8 to 1 wr
 **Plot heights** (component tokens, no Figma source): `chart-sm-height` 160px (under a StatCard figure), `chart-md-height` 240px (the default; Untitled UI's line, bar and pie charts are 240 tall), `chart-lg-height` 320px (the one chart of a report page).
 
 Gridlines and axes reuse `border-default` (gridlines) and `border-soft` (the baseline); tick labels `text-muted`; values and legend labels `text-secondary` and `text-primary`. Text never takes a series colour.
+
+## 20. App shell canvas (G3)
+
+The window behind the side menu, the top strip and the white content panel (App shell, from breakpoint-lg). Decided by the design lead in the G3 review: in dark, `bg-subtle` (neutral-800) made the panel (`bg-page`, neutral-900) darker than the canvas, so the panel read as a hole and the bg-surface User chip vanished into the strip.
+
+| Token | Light | Dark (proposed) | Used for | Reason | Contrast (lowest) |
+|---|---|---|---|---|---|
+| `bg-canvas` | neutral-50 `#f9f9fb` | neutral-950 `#0b1015` | The App shell's canvas: the window, the side menu and the top strip | The panel (`bg-page`) sits on it in both themes: 1.05:1 light, 1.05:1 dark, with the bg-surface search and chip a step further off it (1.19:1 dark) | text on it from the usage notes of `text-primary`, `text-secondary`, `icon-default`, `icon-strong` and `border-focus` (`npm run check:contrast`) |
+
+New primitive (same value in both themes; only the dark `bg-canvas` points at it):
+
+| Token | Value | OKLCH (L / C / h) | Reason |
+|---|---|---|---|
+| `neutral-950` | `#0b1015` | about 0.16 / 0.013 / 250 | One step below the RSSB black (neutral-900 `#10161d`) on the same cool hue, so a neutral-900 page can sit on it as a panel. |

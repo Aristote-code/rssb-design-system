@@ -4,6 +4,9 @@
 // shadow) has the same room on its left and right, within 2px. A block meant to fill the frame (a
 // table, a toolbar) passes the same check because it spans the frame.
 //
+// A PageHeader that spans a full-width example also passes at any width: its title starts at the
+// start edge and, with no line under it, nothing painted reaches the end edge.
+//
 // At 390 a block that fills the frame (minus its padding) also passes: its text wraps inside it as
 // in a product. Nothing painted may reach into a preview's padding or past it at 390.
 //
@@ -136,7 +139,17 @@ function measure() {
       const r = b.getBoundingClientRect();
       return Math.abs(r.left - box.left) <= 2 && Math.abs(r.right - box.right) <= 2;
     });
-    out.push({ id, gapL: left - box.left, gapR: box.right - right, width: right - left, box: box.right - box.left, overflow, fills, widths: blocks.map((b) => b.dataset.exampleWidth) });
+    // A PageHeader is a full-width row whose title starts at the start edge. It has no line under it
+    // (divider is off by default), so nothing painted reaches the end edge unless it has actions:
+    // when the header itself spans a block that fills the frame, the preview is laid out as intended.
+    const startAligned = fills && blocks.every((b) => {
+      const h = b.querySelector('[data-rssb="page-header"]');
+      if (!h) return false;
+      const hr = h.getBoundingClientRect();
+      const br = b.getBoundingClientRect();
+      return Math.abs(hr.left - br.left) <= 2 && Math.abs(hr.right - br.right) <= 2;
+    });
+    out.push({ id, gapL: left - box.left, gapR: box.right - right, width: right - left, box: box.right - box.left, overflow, fills, startAligned, widths: blocks.map((b) => b.dataset.exampleWidth) });
   }
   return out;
 }
@@ -180,7 +193,7 @@ for (const width of [1440, 390]) {
     for (const m of all) {
       const key = `${url}#${m.id}`;
       // At 390 a block that fills the frame is centred by definition (the brief for narrow screens).
-      const centred = Math.abs(m.gapL - m.gapR) <= TOLERANCE || (width === 390 && m.fills);
+      const centred = Math.abs(m.gapL - m.gapR) <= TOLERANCE || (width === 390 && m.fills) || m.startAligned;
       if (!centred) {
         if (EXCEPTIONS[key]) seenExceptions.add(key);
         else off.push(`${m.id}: left ${m.gapL.toFixed(1)}, right ${m.gapR.toFixed(1)} (content ${m.width.toFixed(0)} of ${m.box.toFixed(0)})`);

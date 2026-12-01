@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
 import { ExampleWidth } from "@/components/docs/ExampleWidth";
 import { PatternDocPage, patternSource, type Pattern } from "@/components/docs/PatternDocPage";
-import { Phone, Screen } from "../_patterns/shell";
-import { EmployerRegistrationHub } from "./_examples/desktop";
-import { EjoHezaJoinPhone } from "./_examples/phone";
 import { HubLoading, HubNoAccess, HubReady, HubReturned, HubSaveFailed } from "./_examples/states";
 
 export const metadata: Metadata = { title: "Task list hub" };
@@ -19,32 +16,18 @@ const pattern: Pattern = {
   examples: [
     {
       id: "employer",
-      title: "Employer: registration hub at 1280",
+      title: "Employer: registration hub",
       notes: [
         "One summary line counts the tasks; the tasks are grouped by what they are about; each row is a link with its status as a word. Check and send cannot start until the rest are done, and says why.",
         "Help sits beside the list. Each task is its own short form (Form or wizard) that comes back here when saved.",
       ],
       code: src("desktop"),
-      render: (
-        <ExampleWidth id="employer" width="full">
-          <Screen id="hub-desktop" variant="employer" current="dashboard">
-            <EmployerRegistrationHub />
-          </Screen>
-        </ExampleWidth>
-      ),
     },
     {
       id: "member-phone",
       title: "Member: joining Ejo Heza in Kinyarwanda at 390",
       notes: ["One TaskList with its own summary, the status words from the translation files, every row a full-width target."],
       code: src("phone"),
-      render: (
-        <ExampleWidth id="member-phone" width="form">
-          <Phone id="hub-phone" variant="member" current="home">
-            <EjoHezaJoinPhone />
-          </Phone>
-        </ExampleWidth>
-      ),
     },
   ],
   donts: [

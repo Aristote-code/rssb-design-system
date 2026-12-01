@@ -36,6 +36,11 @@
       "utility": "background-color"
     },
     {
+      "class": "bg-canvas",
+      "token": "bg-canvas",
+      "utility": "background-color"
+    },
+    {
       "class": "bg-muted",
       "token": "bg-muted",
       "utility": "background-color"

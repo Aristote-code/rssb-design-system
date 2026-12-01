@@ -1,8 +1,9 @@
 /**
  * RSSB Grid: a responsive grid of equal columns for cards, figures and tiles, with the only column
  * changes RSSB screens use. One column on phones, two from sm (640), and the full count from lg
- * (1024): 2, 3 or 4 columns. The gap is a spacing token: 16 (default, related cards), 24 (cards in a
- * section) or 32 (groups of their own).
+ * (1024): 2, 3 or 4 columns. The gap is a spacing token: by default 16 below lg and 24 from lg (the
+ * page rhythm: 24 between cards in a row on a wide screen), or set it: 16 (related cards), 24 (cards
+ * in a section) or 32 (groups of their own) at every width.
  *
  * Why it exists: a hand-written `grid grid-cols-4` keeps four columns on a 390 phone, and a page of
  * hand-written grids collapses at different widths. Grid has no other breakpoint, no other column
@@ -45,7 +46,7 @@ const gapClasses: Record<GridGap, string> = {
 export type GridProps = React.HTMLAttributes<HTMLElement> & {
   /** Columns from lg (1024): 2, 3 (default) or 4. One column below 640, two from 640. */
   columns?: GridColumns;
-  /** Space between items: 16 (default) for related cards and figures, 24 for cards in a section, 32 between groups. */
+  /** Space between items. Left out (default): 16 below 1024 and 24 from 1024, the page rhythm. 16 for related cards at every width, 24 for cards in a section, 32 between groups. */
   gap?: GridGap;
   /** div (default); ul or ol when the items are a list (figures, accounts), with an <li> per item. */
   as?: GridElement;
@@ -54,9 +55,10 @@ export type GridProps = React.HTMLAttributes<HTMLElement> & {
 };
 
 /** Equal columns that go 1, then 2 from 640, then 2, 3 or 4 from 1024, with a token gap. */
-export const Grid = React.forwardRef<HTMLElement, GridProps>(function Grid({ columns = 3, gap = 16, as = "div", className, children, ...props }, ref) {
+export const Grid = React.forwardRef<HTMLElement, GridProps>(function Grid({ columns = 3, gap, as = "div", className, children, ...props }, ref) {
   const cols: GridColumns = columnClasses[columns] ? columns : 3;
-  const g: GridGap = gapClasses[gap] ? gap : 16;
+  /* Left out: the page rhythm, 16 below lg and 24 from lg. */
+  const gapClass = gap && gapClasses[gap] ? gapClasses[gap] : "gap-16 lg:gap-24";
   const Comp = as as React.ElementType;
   return (
     <Comp
@@ -64,8 +66,8 @@ export const Grid = React.forwardRef<HTMLElement, GridProps>(function Grid({ col
       {...props}
       data-rssb="grid"
       data-columns={cols}
-      data-gap={g}
-      className={cn("grid min-w-0 grid-cols-1", columnClasses[cols], gapClasses[g], as !== "div" && "m-0 list-none p-0", className)}
+      data-gap={gap && gapClasses[gap] ? gap : "page"}
+      className={cn("grid min-w-0 grid-cols-1", columnClasses[cols], gapClass, as !== "div" && "m-0 list-none p-0", className)}
     >
       {children}
     </Comp>

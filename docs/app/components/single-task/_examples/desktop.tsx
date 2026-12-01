@@ -22,7 +22,6 @@ export function LifeCertificate() {
   if (sent)
     return (
       <Confirmation
-        titleAs="h2"
         title="Life certificate sent"
         description="We check your photo within 2 working days and tell you by SMS."
         reference="LC-2026-10233419K"
@@ -32,8 +31,8 @@ export function LifeCertificate() {
     );
 
   return (
-    <div className="flex flex-col gap-24">
-      <PageHeader titleAs="h2" backHref="#home" backLabel="Home" title="Send your life certificate" description="Once a year, so we keep paying your pension." />
+    <>
+      <PageHeader title="Send your life certificate" description="Once a year, so we keep paying your pension." />
       <Alert variant="warning" title="Due by 31 December 2026">
         If we do not have it by then, your pension payments pause until you send it.
       </Alert>
@@ -77,7 +76,7 @@ export function LifeCertificate() {
         </form>
         <Card className="w-sidenav-width">
           <CardHeader>
-            <CardTitle as="h3">Cannot take a photo?</CardTitle>
+            <CardTitle as="h2">Cannot take a photo?</CardTitle>
             <CardDescription>Come to any RSSB branch with your National ID. It takes 15 minutes.</CardDescription>
           </CardHeader>
           <CardFooter>
@@ -87,6 +86,6 @@ export function LifeCertificate() {
           </CardFooter>
         </Card>
       </div>
-    </div>
+    </>
   );
 }

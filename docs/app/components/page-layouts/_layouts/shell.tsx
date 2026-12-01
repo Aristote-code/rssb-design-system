@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react";
 import { AppShell, type AppShellVariant } from "@/registry/ui/app-shell";
+import { BreadcrumbItem, Breadcrumbs } from "@/registry/ui/breadcrumbs";
 import { BottomNavigationItem } from "@/registry/ui/bottom-navigation";
 import { DropdownMenuItem } from "@/registry/ui/dropdown-menu";
 import { Icon } from "@/registry/ui/icon";
@@ -13,6 +14,9 @@ import { UserChip } from "@/registry/ui/user-chip";
 /* The App shell every layout picture sits in: the product's navigation for its variant, the Top bar
    and the page. A docs picture (contained, the 1024 layout pinned); a product passes its own
    navigation to AppShell and leaves contained, layout, mainId and navigationLabel out. */
+/* The names of the menu's items, for the Top bar's breadcrumb (where you are). */
+const LABELS: Record<string, string> = { dashboard: "Dashboard", queue: "My queue", members: "Members", reports: "Reports", declarations: "Declarations", employees: "Employees", settings: "Settings", home: "Home", payments: "Payments", claims: "Claims", profile: "Profile" };
+
 export function LayoutShell({ id, variant = "staff", current, children }: { id: string; variant?: AppShellVariant; current?: string; children: ReactNode }) {
   const item = (href: string, icon: Parameters<typeof SideNavigationItem>[0]["icon"], label: string, count?: number) => (
     <SideNavigationItem href={`#${id}-${href}`} icon={icon} current={current === href} count={count}>
@@ -22,7 +26,7 @@ export function LayoutShell({ id, variant = "staff", current, children }: { id: 
   const navigation =
     variant === "staff" ? (
       <>
-        <SideNavigationHeader title="Claims desk" subtitle="RSSB" />
+        <SideNavigationHeader logo={<img src="/rssb-logo.svg" alt="" />} title="Claims desk" subtitle="RSSB" />
         <SideNavigationSection>
           {item("dashboard", "home-3", "Dashboard")}
           {item("queue", "task-square", "My queue", 4)}
@@ -35,7 +39,7 @@ export function LayoutShell({ id, variant = "staff", current, children }: { id: 
       </>
     ) : variant === "employer" ? (
       <>
-        <SideNavigationHeader title="Employer portal" subtitle="Umucyo Builders Ltd" />
+        <SideNavigationHeader logo={<img src="/rssb-logo.svg" alt="" />} title="Employer portal" subtitle="Umucyo Builders Ltd" />
         <SideNavigationSection>
           {item("dashboard", "home-3", "Dashboard")}
           {item("declarations", "document-text", "Declarations", 2)}
@@ -93,7 +97,14 @@ export function LayoutShell({ id, variant = "staff", current, children }: { id: 
             <TopBarLanguage defaultValue="en" setDocumentLang={false} />
           </TopBar>
         ) : (
-          <TopBar search={variant === "staff" ? <TopBarSearchTrigger label="Search by case ID, name or ID number" shortcut={false} /> : undefined}>
+          <TopBar
+            breadcrumbs={
+              <Breadcrumbs label={`${id} breadcrumb`}>
+                <BreadcrumbItem>{LABELS[current ?? (variant === "member" ? "home" : "dashboard")] ?? "Home"}</BreadcrumbItem>
+              </Breadcrumbs>
+            }
+            search={variant === "staff" ? <TopBarSearchTrigger label="Search by case ID, name or ID number" shortcut={false} /> : undefined}
+          >
             <TopBarNotifications count={1} />
             <UserChip name={variant === "member" ? "Habimana Eric" : variant === "employer" ? "Uwase Mutoni" : "Mugisha Patrick"} role={variant === "member" ? "Member" : variant === "employer" ? "Employer administrator" : "Claims officer"}>
               <DropdownMenuItem leadingIcon="logout">Sign out</DropdownMenuItem>

@@ -23,6 +23,7 @@ import { RequestDocuments } from "./_examples/request-documents";
 import { ReviewClaim } from "./_examples/review-submit";
 import { ShareStatement } from "./_examples/share-link";
 import { ClaimSubmitted } from "./_examples/success";
+import { PaymentResults } from "./_examples/result";
 import { UploadMedicalReport } from "./_examples/upload-document";
 import { SignOut } from "./_examples/basic";
 import { CancelPaymentInstruction } from "./_examples/busy";
@@ -396,6 +397,22 @@ export default function ModalPage() {
       ],
       code: source("success"),
       render: fit("success", <ClaimSubmitted />),
+    },
+    {
+      section: CONFIRMING,
+      id: "result",
+      title: "A result",
+      notes: [
+        <>
+          <Code>result</Code> on ModalHeader (<Code>success</Code>, <Code>warning</Code>, <Code>error</Code>) draws the result&apos;s status icon in its
+          tone above the title. The title says what happened in words (&quot;Payment not made&quot;), so the colour is never the only signal; one
+          sentence says what happens next; then the actions. The main button stays primary for every result. No confetti, no coloured strip.
+        </>,
+        "Use a modal result only when the person must acknowledge it before going on (a payment that failed). Otherwise a Toast, or the confirmation page that replaces a finished flow.",
+      ],
+      a11y: "The status icon is decorative: the title names the modal and says the result; the description is read after it. Focus starts on the first button.",
+      code: source("result"),
+      render: fit("result", <PaymentResults />),
     },
     {
       section: CONFIRMING,

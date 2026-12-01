@@ -50,7 +50,7 @@
       "default": "card",
       "required": false,
       "source": "own",
-      "description": "card (default) for a dashboard figure; tile for a compact count in a row or a breakdown inside a card."
+      "description": "card (default) for a dashboard figure; tile for a compact count inside a card; banner for the page's one hero figure with its next step."
     },
     {
       "name": "label",
@@ -75,7 +75,7 @@
       "default": null,
       "required": false,
       "source": "own",
-      "description": "card only: a featured icon that names the subject (document-text for applications, wallet-money for payments). Drawn bulk at 24 on a round bg-primary-subtle holder. Decorative."
+      "description": "card and banner: an icon that names the subject (document-text for applications, wallet-money for payments), drawn as a 20 outline icon 8 before the label, in icon-default (text-primary on the banner). Decorative."
     },
     {
       "name": "change",
@@ -83,7 +83,7 @@
       "default": null,
       "required": false,
       "source": "own",
-      "description": "card only: the amount of change, formatted: \"12%\", \"3\", \"RWF 1.2M\". Needs trend."
+      "description": "card only: the amount of change, formatted: \"12%\", \"3\", \"RWF 1.2M\". Needs trend. Shown on the comparison line under the figure."
     },
     {
       "name": "trend",
@@ -125,7 +125,7 @@
       "default": null,
       "required": false,
       "source": "own",
-      "description": "card: one action at the top end: a \"View all\" Link, or a ghost sm icon Button that opens a Dropdown menu. banner: the page's next step at the end, a Button (\"Start reviewing\")."
+      "description": "card: one action at the end of the label row: a \"View all\" Link, or a ghost sm icon Button that opens a Dropdown menu. banner: the page's next step at the end, the page's one filled Button (\"Open my queue\")."
     },
     {
       "name": "description",
@@ -141,7 +141,7 @@
       "default": null,
       "required": false,
       "source": "own",
-      "description": "card only: a Chart under the figure, 16 below it, filling the card (the figure is its header; give the Chart hideTitle)."
+      "description": "card only: a Chart under the figure, 16 below it, filling the tile (the figure is its header; give the Chart hideTitle)."
     },
     {
       "name": "text",
@@ -214,15 +214,15 @@
     {
       "name": "card",
       "default": true,
-      "intent": "The dashboard figure: a Card (outline, padding md) with an optional featured icon, the label, the value in hero-bold, an optional change and an optional action.",
+      "intent": "The dashboard figure: a Card (outline, padding 24 from 640, 16 on phones) with an optional featured icon, the label, the value in hero-bold, an optional change and an optional action.",
       "use": "Applications to review, contributions received this month, members with an active pension, claims paid: the figures at the top of a dashboard, at most four for members and employers, at most six for staff.",
       "avoid": "Details of one record (use a description list), a figure in a sentence, or more than four cards on a member or employer dashboard (six on a staff one).",
       "tokens": {
         "default": {
           "background": {
-            "token": "bg-surface",
-            "var": "--rssb-bg-surface",
-            "light": "#ffffff",
+            "token": "bg-subtle",
+            "var": "--rssb-bg-subtle",
+            "light": "#f9f9fb",
             "dark": "#1a222c"
           },
           "label": {
@@ -232,17 +232,15 @@
             "dark": "#f9f9fb"
           },
           "border": {
-            "token": "border-default",
-            "var": "--rssb-border-default",
-            "light": "#e4e7ec",
-            "dark": "#414e62"
+            "token": null,
+            "value": "transparent"
           }
         },
         "focus-visible": {
           "background": {
-            "token": "bg-surface",
-            "var": "--rssb-bg-surface",
-            "light": "#ffffff",
+            "token": "bg-subtle",
+            "var": "--rssb-bg-subtle",
+            "light": "#f9f9fb",
             "dark": "#1a222c"
           },
           "label": {
@@ -252,10 +250,8 @@
             "dark": "#f9f9fb"
           },
           "border": {
-            "token": "border-default",
-            "var": "--rssb-border-default",
-            "light": "#e4e7ec",
-            "dark": "#414e62"
+            "token": null,
+            "value": "transparent"
           },
           "outline": {
             "token": "border-focus",
@@ -338,10 +334,8 @@
             "dark": "#f9f9fb"
           },
           "border": {
-            "token": "border-selected",
-            "var": "--rssb-border-selected",
-            "light": "#3725c7",
-            "dark": "#afa8e9"
+            "token": null,
+            "value": "transparent"
           }
         },
         "focus-visible": {
@@ -358,10 +352,8 @@
             "dark": "#f9f9fb"
           },
           "border": {
-            "token": "border-selected",
-            "var": "--rssb-border-selected",
-            "light": "#3725c7",
-            "dark": "#afa8e9"
+            "token": null,
+            "value": "transparent"
           },
           "outline": {
             "token": "border-focus",
@@ -429,7 +421,7 @@
   "related": [
     {
       "id": "card",
-      "relation": "The stat card is a Card (outline, padding md); the tile is a subtle Card.",
+      "relation": "The stat card is a Card (outline, padding responsive); the tile is a subtle Card.",
       "available": true
     },
     {

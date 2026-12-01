@@ -21,7 +21,7 @@
 import * as React from "react";
 import * as Primitive from "@radix-ui/react-select";
 import { cn } from "@/lib/cn";
-import { Field, FieldBox, fieldControlClasses, useFieldControl } from "./field";
+import { Field, FieldBox, FieldSuccessMark, fieldControlClasses, useFieldControl, useSuccessAnnouncement } from "./field";
 import { Icon } from "./icon";
 import { SelectItem, selectListClasses } from "./select";
 
@@ -144,6 +144,8 @@ export type PhoneInputProps = Omit<React.InputHTMLAttributes<HTMLInputElement>, 
   hint?: React.ReactNode;
   /** The product's error (a required number left empty on submit): "Enter your mobile number". Shown in place of the field's own length message. */
   error?: React.ReactNode;
+  /** What the system checked, in plain words ("Registered with MTN MoMo to Umucyo Builders Ltd"): a tick at the end of the box and the sentence in place of the hint, announced politely when it appears. The edge does not change; an error wins over it. */
+  success?: React.ReactNode;
   /** sm 36, md 40 (default), lg 48: the Button heights. */
   size?: ControlSize;
   /** The whole number in international form, "+250788123456" (controlled); null for none. */
@@ -179,7 +181,7 @@ export type PhoneInputProps = Omit<React.InputHTMLAttributes<HTMLInputElement>, 
  * number grouped as people type, the hint or the error under the box. className is layout only.
  */
 export const PhoneInput = React.forwardRef<HTMLInputElement, PhoneInputProps>(function PhoneInput(
-  { label, hint, error, size = "md", required = false, hideNecessity = false, invalid, disabled = false, readOnly = false, id, className, style, ...props },
+  { label, hint, error, success, size = "md", required = false, hideNecessity = false, invalid, disabled = false, readOnly = false, id, className, style, ...props },
   ref,
 ) {
   const [message, setMessage] = React.useState<string | undefined>();
@@ -188,6 +190,7 @@ export const PhoneInput = React.forwardRef<HTMLInputElement, PhoneInputProps>(fu
       label={label}
       hint={hint}
       error={error ?? message}
+      success={success}
       required={required}
       hideNecessity={hideNecessity}
       invalid={invalid}
@@ -197,15 +200,17 @@ export const PhoneInput = React.forwardRef<HTMLInputElement, PhoneInputProps>(fu
       className={className}
       style={style}
     >
-      <PhoneControl ref={ref} size={size} onMessage={setMessage} productError={Boolean(error)} {...props} />
+      <PhoneControl ref={ref} size={size} onMessage={setMessage} productError={Boolean(error)} successMessage={success} {...props} />
     </Field>
   );
 });
 
-type PhoneControlProps = Omit<PhoneInputProps, "label" | "hint" | "error" | "required" | "hideNecessity" | "invalid" | "disabled" | "readOnly" | "className" | "style" | "id" | "size"> & {
+type PhoneControlProps = Omit<PhoneInputProps, "label" | "hint" | "error" | "success" | "required" | "hideNecessity" | "invalid" | "disabled" | "readOnly" | "className" | "style" | "id" | "size"> & {
   size: ControlSize;
   onMessage: (message: string | undefined) => void;
   productError: boolean;
+  /** The success message, announced politely when it appears. */
+  successMessage?: React.ReactNode;
 };
 
 const PhoneControl = React.forwardRef<HTMLInputElement, PhoneControlProps>(function PhoneControl(
@@ -220,7 +225,7 @@ const PhoneControl = React.forwardRef<HTMLInputElement, PhoneControlProps>(funct
     countries = defaultPhoneCountries,
     text: textProp,
     onMessage,
-    productError,
+    productError, successMessage,
     name,
     form,
     onBlur,
@@ -231,6 +236,8 @@ const PhoneControl = React.forwardRef<HTMLInputElement, PhoneControlProps>(funct
 ) {
   const field = useFieldControl();
   if (!field) throw new Error("PhoneInput: PhoneControl must be inside a Field.");
+  // The success message is announced once when it appears (never on first render).
+  const successSaid = useSuccessAnnouncement(successMessage, field.success);
   const t = React.useMemo(() => ({ ...defaultPhoneInputText, ...textProp }), [textProp]);
   const fallback = countries.find((c) => c.code === defaultCountry) ?? countries[0];
 
@@ -383,54 +390,59 @@ const PhoneControl = React.forwardRef<HTMLInputElement, PhoneControlProps>(funct
   );
 
   return (
-    <FieldBox size={size} invalid={field.invalid} disabled={field.disabled} readOnly={field.readOnly} start={countryPart} className="!ps-0">
-      <input
-        ref={setRefs}
-        {...rest}
-        type="tel"
-        inputMode="tel"
-        autoComplete={rest.autoComplete ?? "tel-national"}
-        id={field.id}
-        value={group(digits, country.groups)}
-        required={field.required || undefined}
-        aria-required={field.required || undefined}
-        aria-invalid={field.invalid || undefined}
-        aria-describedby={[field.describedBy, describedBy].filter(Boolean).join(" ") || undefined}
-        disabled={field.disabled || undefined}
-        readOnly={field.readOnly || undefined}
-        data-rssb="phone-input"
-        className={cn(fieldControlClasses(), "tabular-nums")}
-        onChange={(event) => {
-          const el = event.target;
-          const raw = el.value;
-          const split = splitInternational(raw, countries);
-          if (split) {
-            setCountry(split.country);
-            update(split.country, split.digits.slice(0, split.country.length[1] + 2));
-            caret.current = null;
-            return;
-          }
-          const before = (raw.slice(0, el.selectionStart ?? raw.length).match(/\d/g) ?? []).length;
-          let d = raw.replace(/\D/g, "");
-          // The trunk prefix: 0788 123 456 is 788 123 456 after the calling code.
-          const dropped = d.length - d.replace(/^0+/, "").length;
-          d = d.replace(/^0+/, "").slice(0, country.length[1] + 2);
-          const shown = group(d, country.groups);
-          const want = Math.max(0, before - dropped);
-          let pos = 0;
-          for (let i = 0, n = 0; i < shown.length && n < want; i++) {
-            if (/\d/.test(shown[i])) n++;
-            pos = i + 1;
-          }
-          caret.current = pos;
-          update(country, d);
-        }}
-        onBlur={(event) => {
-          onBlur?.(event);
-          setChecked(Boolean(check(country, digits)));
-        }}
-      />
-      {name ? <input type="hidden" name={name} form={form} value={value ?? ""} disabled={field.disabled || undefined} /> : null}
-    </FieldBox>
+    <>
+      <FieldBox size={size} invalid={field.invalid} disabled={field.disabled} readOnly={field.readOnly} start={countryPart} end={field.success ? <FieldSuccessMark size={size} /> : undefined} className="!ps-0">
+        <input
+          ref={setRefs}
+          {...rest}
+          type="tel"
+          inputMode="tel"
+          autoComplete={rest.autoComplete ?? "tel-national"}
+          id={field.id}
+          value={group(digits, country.groups)}
+          required={field.required || undefined}
+          aria-required={field.required || undefined}
+          aria-invalid={field.invalid || undefined}
+          aria-describedby={[field.describedBy, describedBy].filter(Boolean).join(" ") || undefined}
+          disabled={field.disabled || undefined}
+          readOnly={field.readOnly || undefined}
+          data-rssb="phone-input"
+          className={cn(fieldControlClasses(), "tabular-nums")}
+          onChange={(event) => {
+            const el = event.target;
+            const raw = el.value;
+            const split = splitInternational(raw, countries);
+            if (split) {
+              setCountry(split.country);
+              update(split.country, split.digits.slice(0, split.country.length[1] + 2));
+              caret.current = null;
+              return;
+            }
+            const before = (raw.slice(0, el.selectionStart ?? raw.length).match(/\d/g) ?? []).length;
+            let d = raw.replace(/\D/g, "");
+            // The trunk prefix: 0788 123 456 is 788 123 456 after the calling code.
+            const dropped = d.length - d.replace(/^0+/, "").length;
+            d = d.replace(/^0+/, "").slice(0, country.length[1] + 2);
+            const shown = group(d, country.groups);
+            const want = Math.max(0, before - dropped);
+            let pos = 0;
+            for (let i = 0, n = 0; i < shown.length && n < want; i++) {
+              if (/\d/.test(shown[i])) n++;
+              pos = i + 1;
+            }
+            caret.current = pos;
+            update(country, d);
+          }}
+          onBlur={(event) => {
+            onBlur?.(event);
+            setChecked(Boolean(check(country, digits)));
+          }}
+        />
+        {name ? <input type="hidden" name={name} form={form} value={value ?? ""} disabled={field.disabled || undefined} /> : null}
+      </FieldBox>
+      <span role="status" className="sr-only">
+        {successSaid}
+      </span>
+    </>
   );
 });

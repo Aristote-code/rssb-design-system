@@ -11,6 +11,9 @@
  *   FieldHint      the hint under the control (under the legend in a Fieldset)
  *   FieldError     the error under the control, in place of the hint (in a Fieldset: under the controls, its
  *                  hint kept under the legend): status-error icon, hidden "Error:" prefix, message
+ *   FieldSuccess   what the system checked, under the control in place of the hint ("Matches the
+ *                  national ID register"): status-success icon and the sentence in text-success
+ *   FieldSuccessMark  the status-success tick a control draws at the end of its box while the success shows
  *   FieldBox       the field box (border, fill, radius, height, states) a text control sits in
  *   FieldAction    the one action a field may own (password Show / Hide, SearchField clear)
  *   FieldsetReset  ends the Fieldset around it: a follow-up field inside a group's option is its own question
@@ -153,7 +156,7 @@ export function useFieldText(): FieldText {
  *   ("Shown on ...") are checked at 3:1.
  */
 type PartColours = { bg: string; fg: string; border?: string; shadow?: string; bgHover?: string; fgHover?: string; fgDisabled?: string };
-type FieldPart = "box" | "hover" | "focus" | "error" | "readOnly" | "placeholder" | "label" | "legend" | "optional" | "hint" | "message" | "action";
+type FieldPart = "box" | "hover" | "focus" | "error" | "readOnly" | "placeholder" | "label" | "legend" | "optional" | "hint" | "message" | "success" | "action";
 
 const colours: Record<FieldPart, PartColours> = {
   /* The field box at rest, empty or filled: value on the fill, the light edge and the faint lift
@@ -215,6 +218,12 @@ const colours: Record<FieldPart, PartColours> = {
     bg: "bg-transparent",
     fg: "text-error",
   },
+  /* The success message under the box and its status-success icon, and the same tick at the end of the
+     box. The box's edge does not change: green never competes with focus or error. */
+  success: {
+    bg: "bg-transparent",
+    fg: "text-success",
+  },
   /* A text action inside the box (password Show / Hide): link colour, bg-muted square on hover. */
   action: {
     bg: "bg-transparent",
@@ -237,6 +246,8 @@ export type FieldControlState = {
   describedBy: string | undefined;
   /** Error shown, or invalid set (also from an invalid Fieldset): the control sets aria-invalid and draws border-error. */
   invalid: boolean;
+  /** The success message shows (a success, no error, not invalid): the control draws FieldSuccessMark at the end of its box and announces the message (useSuccessAnnouncement). */
+  success: boolean;
   required: boolean;
   /** Also true inside a disabled Fieldset. */
   disabled: boolean;
@@ -360,24 +371,84 @@ export function FieldError({ className, children, ...props }: React.HTMLAttribut
 }
 
 /**
+ * What the system checked, under the control in place of the hint: the status-success tick
+ * (decorative) and the sentence in caption-regular text-success ("Matches the national ID
+ * register"). Named by the control's aria-describedby; the control announces it politely when it
+ * appears (useSuccessAnnouncement), since it arrives on its own after a check, not on submit.
+ */
+export function FieldSuccess({ className, children, ...props }: React.HTMLAttributes<HTMLParagraphElement>) {
+  return (
+    <p {...props} data-rssb="field-success" className={cn(messageClasses, "flex gap-4", colours.success.fg, className)}>
+      {/* 16 icon on a 20 line: space-2 down so it sits on the first line, as the error's. */}
+      <Icon name="status-success" size={16} className="mt-2" />
+      <span className="min-w-0 break-words">{children}</span>
+    </p>
+  );
+}
+
+/* The tick at the end of the box: 16 at sm, 20 at md and lg, as every icon in a field. */
+const markSize: Record<ControlSize, 16 | 20> = { sm: 16, md: 20, lg: 20 };
+
+/** The status-success tick at the end of a field box while its success message shows. Decorative: the message under the box says it in words. */
+export function FieldSuccessMark({ size = "md" }: { size?: ControlSize }) {
+  return (
+    <span aria-hidden="true" data-part="success-mark" className={cn("inline-flex shrink-0", colours.success.fg)}>
+      <Icon name="status-success" size={markSize[size]} />
+    </span>
+  );
+}
+
+/**
+ * What a control's polite status region should say about its success message: the message once it
+ * appears (or changes), nothing while it is hidden, and nothing on the first render, so a page that
+ * opens with a field already checked does not talk. Put the result in a role="status" region that
+ * is always rendered.
+ */
+export function useSuccessAnnouncement(message: React.ReactNode, shown: boolean): React.ReactNode {
+  const [said, setSaid] = React.useState<React.ReactNode>("");
+  const first = React.useRef(true);
+  const key = shown ? (typeof message === "string" || typeof message === "number" ? String(message) : "shown") : "";
+  const latest = React.useRef(message);
+  latest.current = message;
+  React.useEffect(() => {
+    if (first.current) {
+      first.current = false;
+      return;
+    }
+    setSaid(key ? latest.current : "");
+  }, [key]);
+  return said;
+}
+
+/**
  * The line under a control: the error when there is one, else the hint, and an optional part at the
  * end of the line (the Textarea count). Nothing when there is neither.
  */
 function FieldMessage({
   hint,
   error,
+  success,
   hintId,
   errorId,
+  successId,
   end,
 }: {
   hint: React.ReactNode;
   error: React.ReactNode;
+  success?: React.ReactNode;
   hintId: string;
   errorId: string;
+  successId: string;
   end?: React.ReactNode;
 }) {
   const hasError = shown(error);
-  const message = hasError ? <FieldError id={errorId}>{error}</FieldError> : shown(hint) ? <FieldHint id={hintId}>{hint}</FieldHint> : null;
+  const message = hasError ? (
+    <FieldError id={errorId}>{error}</FieldError>
+  ) : shown(success) ? (
+    <FieldSuccess id={successId}>{success}</FieldSuccess>
+  ) : shown(hint) ? (
+    <FieldHint id={hintId}>{hint}</FieldHint>
+  ) : null;
   if (!shown(end)) return message;
   return (
     <div data-part="message" className="flex min-w-0 items-start gap-16">
@@ -396,6 +467,8 @@ export type FieldProps = Omit<React.HTMLAttributes<HTMLDivElement>, "children"> 
   hint?: React.ReactNode;
   /** The error message: what went wrong and how to fix it ("Enter your member ID as it appears on your card: 8 digits"). Shown under the control in place of the hint, with the status-error icon; sets invalid. */
   error?: React.ReactNode;
+  /** What the system checked, in plain words ("Matches the national ID register"): under the control in place of the hint, with the status-success icon in text-success. The edge does not change. An error (or invalid) wins over it. Only for a real check of something the person could have got wrong. */
+  success?: React.ReactNode;
   /** Marks the control required (required and aria-required); the label shows no mark. Without it the label ends with "(Optional)". */
   required?: boolean;
   /** Hides "(Optional)": a filter in a toolbar. Controls inside a Fieldset and read-only controls hide it on their own. */
@@ -422,7 +495,7 @@ export type FieldProps = Omit<React.HTMLAttributes<HTMLDivElement>, "children"> 
  * state. Layout only in className (margin, grid placement, width).
  */
 export const Field = React.forwardRef<HTMLDivElement, FieldProps>(function Field(
-  { label, hint, error, required = false, hideNecessity = false, hideLabel = false, invalid, disabled = false, readOnly = false, controlId, messageEnd, className, children, ...props },
+  { label, hint, error, success, required = false, hideNecessity = false, hideLabel = false, invalid, disabled = false, readOnly = false, controlId, messageEnd, className, children, ...props },
   ref,
 ) {
   const fieldset = useFieldset();
@@ -431,13 +504,18 @@ export const Field = React.forwardRef<HTMLDivElement, FieldProps>(function Field
   const labelId = `${id}-label`;
   const hintId = `${id}-hint`;
   const errorId = `${id}-error`;
+  const successId = `${id}-success`;
   const hasError = shown(error);
-  const hasHint = !hasError && shown(hint);
+  const isInvalid = hasError || (invalid ?? fieldset?.invalid ?? false);
+  // An error (or the invalid look) wins over a success; the success takes the hint's place.
+  const hasSuccess = !isInvalid && !disabled && !fieldset?.disabled && shown(success);
+  const hasHint = !hasError && !hasSuccess && shown(hint);
   const state: FieldControlState = {
     id,
     labelId,
-    describedBy: joinIds(hasError && errorId, hasHint && hintId),
-    invalid: hasError || (invalid ?? fieldset?.invalid ?? false),
+    describedBy: joinIds(hasError && errorId, hasSuccess && successId, hasHint && hintId),
+    invalid: isInvalid,
+    success: hasSuccess,
     required,
     disabled: disabled || Boolean(fieldset?.disabled),
     readOnly,
@@ -453,7 +531,7 @@ export const Field = React.forwardRef<HTMLDivElement, FieldProps>(function Field
           {label}
         </FieldLabel>
         {children}
-        <FieldMessage hint={hint} error={error} hintId={hintId} errorId={errorId} end={messageEnd} />
+        <FieldMessage hint={hint} error={error} success={hasSuccess ? success : undefined} hintId={hintId} errorId={errorId} successId={successId} end={messageEnd} />
       </div>
     </FieldControlContext.Provider>
   );
@@ -671,17 +749,21 @@ export type FieldActionProps = Omit<React.ButtonHTMLAttributes<HTMLButtonElement
   size?: ControlSize;
   /** An icon action (SearchField clear): the icon, icon-strong, 16 at sm and 20 at md and lg. Needs aria-label. */
   icon?: IconName;
+  /** An icon action's colour at rest: "strong" (default, icon-strong) or "quiet" (icon-default at rest, icon-strong on hover and keyboard focus), for an action beside a read-only value it must not outweigh (Input copyable). */
+  iconTone?: "strong" | "quiet";
 };
 
 /**
  * The one action a field owns: a real button at the end of the box, as tall as the box
- * inside its border. A text action ("Show") is text-link; an icon action is icon-strong. Hover
+ * inside its border. A text action ("Show") is text-link; an icon action is icon-strong (iconTone
+ * "quiet": icon-default at rest, icon-strong on hover and focus). Hover
  * fills a radius-sm square inset space-4 with bg-muted; keyboard focus rings that square.
  */
 export const FieldAction = React.forwardRef<HTMLButtonElement, FieldActionProps>(function FieldAction(
-  { size = "md", icon, className, children, ...props },
+  { size = "md", icon, iconTone = "strong", className, children, ...props },
   ref,
 ) {
+  const iconColour = iconTone === "quiet" ? "text-icon-default hover:text-icon-strong focus-visible:text-icon-strong disabled:text-neutral-disabled" : "text-icon-strong disabled:text-neutral-disabled";
   return (
     <button
       ref={ref}
@@ -692,7 +774,7 @@ export const FieldAction = React.forwardRef<HTMLButtonElement, FieldActionProps>
         "group relative inline-flex shrink-0 cursor-pointer select-none items-center justify-center self-stretch whitespace-nowrap border-0 bg-transparent p-0 font-sans outline-none",
         "disabled:cursor-not-allowed",
         actionMin[size],
-        icon ? "text-icon-strong disabled:text-neutral-disabled" : cn(actionText[size], colours.action.fg, colours.action.fgHover, colours.action.fgDisabled),
+        icon ? iconColour : cn(actionText[size], colours.action.fg, colours.action.fgHover, colours.action.fgDisabled),
         className,
       )}
     >

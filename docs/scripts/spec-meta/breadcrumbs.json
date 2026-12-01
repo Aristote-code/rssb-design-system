@@ -3,7 +3,7 @@
   "name": "Breadcrumbs",
   "title": "Breadcrumbs",
   "status": "approved",
-  "summary": "The trail of links from a section down to the current page, directly above the page title, so a person sees where they are and can go back up a level.",
+  "summary": "The trail of links from a menu section through the page the person came from down to the current page, so a person sees where they are and goes back up: at the start of the Top bar in a product with a side navigation, where it is the page's one way back, and directly above the page title on a public page. Below its breakpoint it takes its short form, one back link to the parent.",
   "group": "navigation",
   "page": "/components/breadcrumbs",
   "keywords": [
@@ -28,23 +28,27 @@
   "states": {
     "default": {
       "trigger": "At rest.",
-      "behaviour": "Ancestor links text-secondary, no visible underline; current page text-primary as plain text; chevrons text-icon-default. caption-medium (14/20) throughout."
+      "behaviour": "Ancestor links caption-regular text-secondary with no visible underline; the current page caption-medium text-primary as plain text, cut with an ellipsis past measure-narrow; chevrons 16 in icon-default, space-8 either side; an optional 20 section icon before the first item."
     },
     "hover": {
       "trigger": "Pointer over an ancestor link.",
-      "behaviour": "The link turns text-primary and shows its underline. The current page has no hover."
+      "behaviour": "The link turns text-primary and shows its underline. The current page has no hover; a cut name shows whole in a tooltip."
     },
     "focus-visible": {
       "trigger": "Keyboard focus on an ancestor link or the more Button.",
-      "behaviour": "The RSSB focus ring (border-focus, 2px, offset 2) around the link, radius-sm."
+      "behaviour": "The link turns text-primary with its underline, inside the RSSB focus ring (border-focus, 2px, offset 2), radius-sm. The more and siblings Buttons show the Button's ring."
     },
     "collapsed": {
-      "trigger": "More items than maxItems (4).",
-      "behaviour": "First item, the more Button (ghost sm, icon more), the parent and the current page. The Button opens a Dropdown menu listing the hidden levels as links, in order."
+      "trigger": "More items than maxItems (3).",
+      "behaviour": "The first item, the more Button (ghost sm, icon more), then the last maxItems - 1 items (the parent and the current page at 3). The Button opens a Dropdown menu listing the hidden levels as links, in order."
     },
     "compact": {
-      "trigger": "layout=\"auto\" below 640, or layout=\"compact\".",
-      "behaviour": "One back link to the parent: arrow-left at 16 and the parent's title (the RSSB Link, standalone sm). Never the word Back."
+      "trigger": "layout=\"auto\" below collapseBelow (640; 1024 in the Top bar), or layout=\"compact\".",
+      "behaviour": "One back link to the parent: arrow-left at 16 and the parent's title (the RSSB Link, standalone sm). Never the word Back. Nothing when the trail has no parent."
+    },
+    "siblings": {
+      "trigger": "An item with siblings, its chevron Button pressed.",
+      "behaviour": "A Dropdown menu of the pages beside the item, as links, the current one with aria-current=\"page\"."
     }
   },
   "slots": {
@@ -69,8 +73,10 @@
     "Keyboard: Tab moves through the ancestor links and the more Button; Enter follows a link. The more Button is an APG menu button (aria-haspopup, aria-expanded): Enter, Space or ArrowDown open the menu of hidden levels, the arrows move, Enter follows, Escape closes and returns focus.",
     "The more Button is named by the number it hides (\"Show 2 more levels\", moreLabel with {count}, from the translation files).",
     "Ancestor links are text-secondary (at least 4.5:1 in both themes) and show an underline on hover; their target is 28 tall (a transparent area 4 above and below the 20 line).",
-    "Below 640 the trail becomes one back link to the parent with its title, never \"Back\": the link says where it goes.",
-    "Labels wrap, never truncate, on wider screens; the trail wraps to a second line with space-4 between lines."
+    "Below its breakpoint (640; 1024 in the Top bar) the trail becomes one back link to the parent with its title, never \"Back\": the link says where it goes.",
+    "The current page's name is cut visually only: its whole text stays in the DOM for screen readers, and in a title tooltip on hover. Parents keep their whole names and wrap if they must.",
+    "The siblings Button is an APG menu button named by siblingsLabel (\"Pages beside Pension applications\"), from the translation files; the current page in its menu carries aria-current=\"page\".",
+    "Inside the App shell the trail is the page's one way back: a page sets no back link of its own, so a screen reader meets one way back, not two."
   ],
   "related": [
     {

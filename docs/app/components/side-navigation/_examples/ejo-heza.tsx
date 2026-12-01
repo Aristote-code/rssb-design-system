@@ -1,7 +1,6 @@
 "use client";
 
 import { DropdownMenuItem, DropdownMenuSeparator } from "@/registry/ui/dropdown-menu";
-import { Icon } from "@/registry/ui/icon";
 import {
   SideNavigation,
   SideNavigationFooter,
@@ -15,11 +14,7 @@ export function EjoHezaNavigation() {
   return (
     <SideNavigation mode="panel" aria-label="EjoHeza">
       <SideNavigationHeader
-        logo={
-          <span className="flex size-avatar-40 items-center justify-center rounded-md bg-primary-subtle text-icon-brand">
-            <Icon name="security-safe" variant="bulk" size={24} />
-          </span>
-        }
+        logo={<img src="/rssb-logo.svg" alt="" />}
         title="EjoHeza"
         subtitle="Long-term savings"
       />

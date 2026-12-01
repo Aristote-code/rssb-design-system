@@ -134,6 +134,26 @@ export default async function DropdownMenuFixtures({ searchParams }: { searchPar
         </DropdownMenu>
       </section>
 
+      {/* Choosing a person: avatars in place of icons, with a role or an email under each name. */}
+      <section data-case="people" aria-label="People" className="flex flex-wrap items-center gap-8">
+        <DropdownMenu {...opened("people")}>
+          <DropdownMenuTrigger>
+            <Button variant="outline" trailingIcon="chevron-down" data-testid="people-trigger">
+              Assign
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent>
+            <DropdownMenuItem avatar={{ name: "Mukamana Alice" }} description="Senior claims officer">
+              Mukamana Alice
+            </DropdownMenuItem>
+            <DropdownMenuItem avatar={{ name: "Habineza Patrick" }} description="Claims officer">
+              Habineza Patrick
+            </DropdownMenuItem>
+            <DropdownMenuItem avatar={{ name: "Uwera Claudine", src: "/modal/member-photo.jpg" }}>Uwera Claudine</DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </section>
+
       {/* Settings toggled from a menu, and items with a description. */}
       <section data-case="checkbox" aria-label="Checkbox items" className="flex flex-wrap items-center gap-8">
         <DropdownMenu {...opened("checkbox")}>

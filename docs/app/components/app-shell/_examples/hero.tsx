@@ -1,6 +1,7 @@
 "use client";
 
 import { AppShell } from "@/registry/ui/app-shell";
+import { BreadcrumbItem, Breadcrumbs } from "@/registry/ui/breadcrumbs";
 import { Badge, badgeStatusVariants, type BadgeStatus } from "@/registry/ui/badge";
 import { Button } from "@/registry/ui/button";
 import { DropdownMenuItem } from "@/registry/ui/dropdown-menu";
@@ -25,7 +26,7 @@ const CASES: { id: string; member: string; benefit: string; received: string; st
 
 /* A docs preview: contained draws the shell in this box, and the ids, names and the h2 title keep
    the docs page's own landmarks and outline. On a product screen leave contained, mainId,
-   navigationLabel, text and titleAs out. */
+   navigationLabel, the Breadcrumbs label, text and titleAs out. */
 export function ClaimsOfficerQueue() {
   return (
     <div className="h-[calc(var(--rssb-space-64)_*_10)] w-full overflow-hidden rounded-lg border border-solid border-default">
@@ -38,7 +39,7 @@ export function ClaimsOfficerQueue() {
         text={{ main: "Claims desk page" }}
         navigation={
           <>
-            <SideNavigationHeader
+            <SideNavigationHeader logo={<img src="/rssb-logo.svg" alt="" />}
               title="Claims desk"
               subtitle="RSSB"
               apps={[
@@ -76,7 +77,14 @@ export function ClaimsOfficerQueue() {
           </>
         }
         topBar={
-          <TopBar search={<TopBarSearchTrigger label="Search by case ID, name or ID number" shortcut={false} />}>
+          <TopBar
+            breadcrumbs={
+              <Breadcrumbs label="Claims desk breadcrumb">
+                <BreadcrumbItem>My queue</BreadcrumbItem>
+              </Breadcrumbs>
+            }
+            search={<TopBarSearchTrigger label="Search by case ID, name or ID number" shortcut={false} />}
+          >
             <TopBarNotifications count={2} />
             <UserChip name="Mugisha Patrick" role="Claims officer" organisation="RSSB">
               <DropdownMenuItem leadingIcon="logout">Sign out</DropdownMenuItem>
@@ -84,7 +92,7 @@ export function ClaimsOfficerQueue() {
           </TopBar>
         }
       >
-        <PageHeader titleAs="h2" title="My queue" description="Cases assigned to you, oldest first." actions={<Button leadingIcon="add">New case</Button>} />
+        <PageHeader titleAs="h2" title="My queue" hideTitle actions={<Button leadingIcon="add">New case</Button>} />
         <ul aria-label="My queue figures" className="m-0 grid list-none gap-16 p-0 sm:grid-cols-3">
           <li className="grid">
             <StatCard variant="tile" icon="task-square" label="Assigned to me" value="4" />

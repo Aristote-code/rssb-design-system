@@ -3,9 +3,6 @@ import { DocTable } from "@/components/docs/DocTable";
 import { ExampleWidth } from "@/components/docs/ExampleWidth";
 import { PatternDocPage, patternSource, type Pattern } from "@/components/docs/PatternDocPage";
 import { Code, P } from "@/components/docs/Typography";
-import { Phone, Screen } from "../_patterns/shell";
-import { NoEmployeesYet } from "./_examples/employer";
-import { NoClaimsYet } from "./_examples/phone";
 import { EmptyError, EmptyLoading, EmptyNoAccess, EmptyNoResults, EmptyOffline, EmptyWaiting } from "./_examples/states";
 
 export const metadata: Metadata = { title: "First run and empty" };
@@ -21,31 +18,17 @@ const pattern: Pattern = {
   examples: [
     {
       id: "employer",
-      title: "Employer: no employees yet at 1280",
+      title: "Employer: no employees yet",
       notes: [
         "The PageHeader stays, so the person knows where they are. One EmptyState, centred, with the drawing for this page: what will appear here and how to start. Two ways to start: the main one primary and last, the other secondary.",
       ],
       code: src("employer"),
-      render: (
-        <ExampleWidth id="employer" width="full">
-          <Screen id="first-run-desktop" variant="employer" current="employees">
-            <NoEmployeesYet />
-          </Screen>
-        </ExampleWidth>
-      ),
     },
     {
       id: "member-phone",
       title: "Member: no claims yet at 390",
       notes: ["On a phone the Button takes the full width; below 640 the drawing gives way to the icon holder, so give the EmptyState its icon too."],
       code: src("phone"),
-      render: (
-        <ExampleWidth id="member-phone" width="form">
-          <Phone id="first-run-phone" variant="member" current="claims">
-            <NoClaimsYet />
-          </Phone>
-        </ExampleWidth>
-      ),
     },
   ],
   donts: [

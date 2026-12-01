@@ -1,12 +1,13 @@
 "use client";
 
 import { DropdownMenuItem, DropdownMenuSeparator } from "@/registry/ui/dropdown-menu";
-import { SideNavigation, SideNavigationFooter, SideNavigationItem, SideNavigationSection } from "@/registry/ui/side-navigation";
+import { SideNavigation, SideNavigationFooter, SideNavigationItem, SideNavigationSection, SideNavigationHeader } from "@/registry/ui/side-navigation";
 import { UserChip } from "@/registry/ui/user-chip";
 
 export function Footer() {
   return (
     <SideNavigation mode="panel" aria-label="Member">
+      <SideNavigationHeader logo={<img src="/rssb-logo.svg" alt="" />} title="My RSSB" subtitle="Member" />
       <SideNavigationSection>
         <SideNavigationItem href="#dashboard" icon="home-3" current>
           Dashboard

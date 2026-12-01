@@ -2,12 +2,16 @@
  * RSSB Link.
  *
  * Navigation: an <a href> that takes the reader to another page, another place on the page, a file
- * or another site. Two variants:
+ * or another site. Three variants:
  *
  * - inline (default): a link inside a sentence. It takes the size and weight of the text around it,
  *   in the link colour, underlined, so it is told apart from its sentence by more than colour.
  * - standalone: a link on its own line or at the end of a card or row ("View all claims"), with an
  *   optional arrow, at a size of its own (sm 14/20 or md 16/24, bold like Button variant="link").
+ * - cell: the record's reference standing alone in the first cell of a table row ("PA-2026-1042"):
+ *   caption-medium in the link colour, no underline at rest, underlined on hover and on keyboard
+ *   focus. It is never in running text (there the inline link keeps its underline): in a column of
+ *   references the place and the colour say it is a link, and a column of underlines is noise.
  *
  * `external` opens the page in a new tab: it adds target="_blank" rel="noopener noreferrer", a
  * trailing export icon and the visually hidden words "(opens in a new tab)", so the change of
@@ -26,7 +30,7 @@ import { Slot, Slottable } from "@radix-ui/react-slot";
 import { cn } from "@/lib/cn";
 import { Icon, type IconSize } from "./icon";
 
-export type LinkVariant = "inline" | "standalone";
+export type LinkVariant = "inline" | "standalone" | "cell";
 export type LinkSize = "sm" | "md";
 
 /**
@@ -46,13 +50,19 @@ const colours: Record<LinkVariant, { fg: string; fgHover: string; fgPressed: str
     fgHover: "hover:text-link-hover",
     fgPressed: "active:text-link-hover",
   },
+  cell: {
+    fg: "text-link",
+    fgHover: "hover:text-link-hover",
+    fgPressed: "active:text-link-hover",
+  },
 };
 
-/* Underlined at rest in both variants (colour is never the only cue); the underline sits 4 below
-   the baseline at the text's own thickness and turns to the hover colour with the text. The focus
-   ring is the RSSB ring with radius-sm (4). No visited style. */
+/* Underlined at rest in inline and standalone (colour is never the only cue in text); the underline
+   sits 4 below the baseline at the text's own thickness and turns to the hover colour with the text.
+   cell shows the underline on hover and keyboard focus only. The focus ring is the RSSB ring with
+   radius-sm (4). No visited style. */
 const base = [
-  "rounded-sm underline underline-offset-4 decoration-current font-sans",
+  "rounded-sm underline-offset-4 decoration-current font-sans",
   "focus-visible:focus-ring",
   "transition-colors duration-fast ease-standard motion-reduce:transition-none",
 ].join(" ");
@@ -72,8 +82,12 @@ const sizes: Record<LinkSize, string> = {
 };
 const iconSize: Record<LinkSize, IconSize> = { sm: 16, md: 20 };
 
+/* Cell: the reference in a table's first cell, caption-medium (the cell's caption-regular, one step
+   heavier), no resting underline; underlined on hover and on keyboard focus. */
+const cell = "text-caption-medium no-underline hover:underline focus-visible:underline";
+
 export type LinkProps = React.AnchorHTMLAttributes<HTMLAnchorElement> & {
-  /** "inline" (default) inside a sentence: takes the text's size and weight. "standalone" on its own line, at the end of a card or a row, or as a back link: its own size, optional arrow. */
+  /** "inline" (default) inside a sentence: takes the text's size and weight. "standalone" on its own line, at the end of a card or a row, or as a back link: its own size, optional arrow. "cell": the record's reference alone in a table's first cell: caption-medium, underlined on hover and focus only. */
   variant?: LinkVariant;
   /** Standalone only: "sm" (14/20 bold, 16 icons) beside caption text and in card footers, "md" (16/24 bold, 20 icons, the default) beside body copy. An inline link takes the size of its sentence. */
   size?: LinkSize;
@@ -95,13 +109,15 @@ export const Link = React.forwardRef<HTMLAnchorElement, LinkProps>(function Link
 ) {
   if (process.env.NODE_ENV !== "production") {
     if (variant === "inline" && arrow) console.warn('Link: arrow is for variant="standalone"; an inline link is part of its sentence.');
+    if (variant === "cell" && (arrow || external)) console.warn('Link: a cell link is the record\'s reference alone; leave out arrow and external.');
     if (external && arrow) console.warn("Link: an external link shows the export icon; leave arrow out.");
   }
 
   const c = colours[variant] ?? colours.inline;
   const own = variant === "standalone";
   const icon = own ? iconSize[size] ?? 20 : 16;
-  const classes = cn(base, c.fg, c.fgHover, c.fgPressed, own ? cn(standalone, sizes[size] ?? sizes.md) : inline, className);
+  const look = variant === "cell" ? cell : cn("underline", own ? cn(standalone, sizes[size] ?? sizes.md) : inline);
+  const classes = cn(base, c.fg, c.fgHover, c.fgPressed, look, className);
   const back = own && arrow === "back" && !external ? <Icon name="arrow-left" size={icon} /> : null;
   const forward = own && arrow === "forward" && !external ? <Icon name="arrow-right" size={icon} /> : null;
   const newTab = external ? (

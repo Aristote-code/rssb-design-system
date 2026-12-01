@@ -1,7 +1,7 @@
 "use client";
 
 import { Button } from "@/registry/ui/button";
-import { Card, CardDescription, CardFooter, CardHeader, CardSelectable, CardTitle, type CardPadding, type CardVariant } from "@/registry/ui/card";
+import { Card, CardDescription, CardFooter, CardHeader, CardMedia, CardSelectable, CardTitle, type CardPadding, type CardVariant } from "@/registry/ui/card";
 import { Checkbox, CheckboxGroup } from "@/registry/ui/checkbox";
 import { FieldTextProvider } from "@/registry/ui/field";
 import { Input } from "@/registry/ui/input";
@@ -251,6 +251,29 @@ export function CardCases() {
             <Checkbox value="medical" label="Medical scheme" disabled />
           </CardSelectable>
         </CheckboxGroup>
+      </div>
+      <div data-case="media-top" className="max-w-measure-narrow">
+        <Card as="article" media={<CardMedia src="/modal/evidence-scaffold.jpg" decorative />}>
+          <CardHeader>
+            <CardTitle href="#site-safety">Site safety checks start in January</CardTitle>
+            <CardDescription>28 Nov 2026</CardDescription>
+          </CardHeader>
+        </Card>
+      </div>
+      <div data-case="media-start">
+        <Card media={<CardMedia src="/modal/evidence-ladder.jpg" ratio="4:3" alt="A ladder against a wall on a building site" />} mediaPosition="start">
+          <CardHeader eyebrow="Occupational hazards">
+            <CardTitle>Report an accident at work</CardTitle>
+            <CardDescription>Tell us within 8 days: what happened, where, and who was hurt.</CardDescription>
+          </CardHeader>
+        </Card>
+      </div>
+      <div data-case="media-subtle" className="max-w-measure-narrow">
+        <Card variant="subtle" media={<CardMedia src="/modal/evidence-floor.jpg" ratio="4:3" alt="A wet floor sign on a tiled corridor" />}>
+          <CardHeader>
+            <CardTitle>Wet floors cause one fall in three</CardTitle>
+          </CardHeader>
+        </Card>
       </div>
     </main>
   );

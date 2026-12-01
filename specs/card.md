@@ -20,18 +20,20 @@ export function Example() {
 
 ## Rules
 
-1. **Not every group is a card.** Use a card for one thing (a claim, a dependant, a contribution period) or a group read as one. Page sections are headings and dividers. Never put a card inside a card: the inner group is `variant="subtle"` or a divider.
-2. **Two variants.** `outline` (the default): `bg-surface` with a `border-default` edge, `radius-lg`, no shadow. `subtle`: a quiet fill with no edge, one step darker than the card around it (`bg-subtle` in light, `bg-page` in dark), only for a group inside a card or panel. No shadow on any card: shadows mean "floating" (menus, dialogs).
-3. **Padding:** leave the default `padding="responsive"` (24 from the sm breakpoint up, 16 below). `padding="md"` (16 everywhere) for a dense grid of small cards. Never set padding, gap, radius or colour with `className`.
-4. **The header.** `CardTitle` names the thing, not its type: "Claim CLM-2026-0142", not "Claim card". Pick its heading level with `as` by the page outline (`h3` by default, `h2` when cards are the page's main sections) and its style with `size` by role (`md` for a card, `lg` for a large panel). `eyebrow` is a short category in sentence case: never upper case, never coloured, no dot. `CardDescription` is one line of supporting copy.
-5. **Actions.** A whole-card action ("Change", "View all") goes in `CardHeader action`, usually a `tertiary` `sm` Button. The forward action ("Pay contribution", "Download statement") goes in `CardFooter` as a `link` `sm` Button: it has no padding, so its label (or leading icon) lines up with the title and text above it. A footer action that goes to another page renders an `<a>` (`Button asChild`). One primary Button per view, across all cards. When cards repeat an action, name each with `aria-label` that starts with the visible words ("Change Uwase Diane").
-6. **A card that goes somewhere is a link card:** `CardTitle href`. The whole card becomes one link named by the title; the header ends with a chevron. Nothing else in it may be a link or a button. Never wrap a card in `<a>`, never put `onClick` on a card.
-7. **An option drawn as a card is `CardSelectable`** around one `Radio` (in a `RadioGroup`) or one `Checkbox` with a `value` (in a `CheckboxGroup`). The group is the question (legend, hint, cards, error) and owns the value. The control stays visible in every card. Use it when each option needs a line of explanation (payment methods, plans); short options are plain radios or checkboxes. A follow-up question goes in the Radio's reveal prop.
-8. **Icon and price on a selectable card.** `icon` (an RSSB icon name) draws a bulk icon in a 40 shell at the start and moves the control to the end, as Untitled UI's icon cards: use it when a picture tells the options apart (a bank and a mobile wallet; approve, send back, reject), and give every card in the group an icon or none. `price` puts a short figure inline after the label, one step lighter ("RWF 5,000 a month", "6% of gross salary"); it is part of the option's name. Put both on `CardSelectable`, never on the Radio or Checkbox, and never draw your own icon or price inside the label.
-9. **Spacing of selectable cards:** stacked straight inside the group they sit 12 apart on their own. Side by side, put your own grid inside the group (`grid gap-12 sm:grid-cols-2`).
-10. **Status is a word in a Badge inside the card,** never the colour of the card, its edge or a dot.
-11. **Lists of cards** go in a list (ul) with one item (li) per card. `as="section"` for a card that is a region of the page (named by its title), `as="article"` for a self-contained item in a feed.
-12. **Translations:** titles, eyebrows, descriptions and option labels come from the translation files (Kinyarwanda, English, French) and wrap; never truncate, never fix a card's width or height.
+1. **Not every group is a card.** Use a card for one thing (a claim, a dependant, a contribution period) or a group read as one. Page sections are headings and dividers.
+2. **No boxes in boxes.** A surface with an edge never holds another surface with an edge: no outline Card, ListRowCard or Table inside an outline Card. Inside a card, items are fill tiles (`variant="subtle"`: `bg-subtle`, no edge, `radius-lg`) or plain rows divided by hairlines. `rssb check` flags it (`global/box-in-box`).
+3. **Two variants.** `outline` (the default): the page-level card, the main object of a section (a chart's card, a group of shortcuts): `bg-surface` with a `border-default` hairline, `radius-xl`, no shadow. `subtle`: a fill tile with no edge, one step darker than the card around it (`bg-subtle` in light, `bg-page` in dark), `radius-lg`, only for a tile or group inside a card or panel. No shadow on any card: shadows mean "floating" (menus, dialogs). Never tint an ordinary card with the brand colour: `bg-primary-subtle` is for the selected item, the page's one hero block and information notices.
+4. **Padding:** leave the default `padding="responsive"` (24 from the sm breakpoint up, 16 below). `padding="md"` (16 everywhere) for a dense grid of small cards. Never set padding, gap, radius or colour with `className`.
+5. **The header.** `CardTitle` names the thing, not its type: "Claim CLM-2026-0142", not "Claim card". Pick its heading level with `as` by the page outline (`h3` by default, `h2` when cards are the page's main sections) and its style with `size` by role (`md` for a card, `lg` for a large panel). `eyebrow` is a short category in sentence case: never upper case, never coloured, no dot. `CardDescription` is one line of supporting copy.
+6. **Actions.** A whole-card action ("Change", "View all") goes in `CardHeader action`, usually a `tertiary` `sm` Button. The forward action ("Pay contribution", "Download statement") goes in `CardFooter` as a `link` `sm` Button: it has no padding, so its label (or leading icon) lines up with the title and text above it. A footer action that goes to another page renders an `<a>` (`Button asChild`). One primary Button per view, across all cards. When cards repeat an action, name each with `aria-label` that starts with the visible words ("Change Uwase Diane").
+7. **A card that goes somewhere is a link card:** `CardTitle href`. The whole card becomes one link named by the title; the header ends with a chevron. Nothing else in it may be a link or a button. Never wrap a card in `<a>`, never put `onClick` on a card.
+8. **An option drawn as a card is `CardSelectable`** around one `Radio` (in a `RadioGroup`) or one `Checkbox` with a `value` (in a `CheckboxGroup`). The group is the question (legend, hint, cards, error) and owns the value. The control stays visible in every card. Use it when each option needs a line of explanation (payment methods, plans); short options are plain radios or checkboxes. A follow-up question goes in the Radio's reveal prop.
+9. **Icon and price on a selectable card.** `icon` (an RSSB icon name) draws a bulk icon in a 40 shell at the start and moves the control to the end, as Untitled UI's icon cards: use it when a picture tells the options apart (a bank and a mobile wallet; approve, send back, reject), and give every card in the group an icon or none. `price` puts a short figure inline after the label, one step lighter ("RWF 5,000 a month", "6% of gross salary"); it is part of the option's name. Put both on `CardSelectable`, never on the Radio or Checkbox, and never draw your own icon or price inside the label.
+10. **Spacing of selectable cards:** stacked straight inside the group they sit 12 apart on their own. Side by side, put your own grid inside the group (`grid gap-12 sm:grid-cols-2`).
+11. **Status is a word in a Badge inside the card,** never the colour of the card, its edge or a dot.
+12. **Lists of cards** go in a list (ul) with one item (li) per card. `as="section"` for a card that is a region of the page (named by its title), `as="article"` for a self-contained item in a feed.
+13. **Translations:** titles, eyebrows, descriptions and option labels come from the translation files (Kinyarwanda, English, French) and wrap; never truncate, never fix a card's width or height.
+14. **A picture only where it earns its place:** news, or a service with a recognisable place or thing (a branch, a site). `media` takes one `CardMedia`: a fixed ratio, 16:9 by default or `ratio="4:3"`, cropped to cover, running to the card's edges under its top corners (`mediaPosition="start"`: beside the content from 640, two fifths of the card and at least its ratio's height, on top below). Give `alt` what the picture shows that the words do not, or `decorative` when the title already says it (most link cards). In a link card the title's link covers the picture: the card stays one link, the picture is never a second one. Cards in one row take the same ratio. Never stock pictures as decoration on a data page (a list, a dashboard's figures, a form), never a picture with text in it, never an illustration from the set (those belong to EmptyState and the page intro).
 
 ## Good examples
 
@@ -267,6 +269,81 @@ export function CheckerDecision() {
 }
 ```
 
+### Shortcuts inside a card are fill tiles
+
+```tsx
+import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+
+export function Queues() {
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle as="h2">Queues</CardTitle>
+      </CardHeader>
+      <ul aria-label="Queues" className="m-0 flex list-none flex-col gap-8 p-0">
+        <li>
+          <Card variant="subtle" padding="md">
+            <CardHeader>
+              <CardTitle href="/queues/unassigned">Unassigned</CardTitle>
+              <CardDescription>12 cases, oldest 6 days</CardDescription>
+            </CardHeader>
+          </Card>
+        </li>
+      </ul>
+    </Card>
+  );
+}
+```
+
+The page-level card keeps the one edge; the tiles inside it are fills, so nothing is a box in a box.
+
+### News with a picture
+
+```tsx
+import { Card, CardDescription, CardHeader, CardMedia, CardTitle } from "@/components/ui/card";
+import { Grid } from "@/components/ui/grid";
+
+export function NewsFromRssb() {
+  return (
+    <Grid as="ul" columns={3} aria-label="News from RSSB">
+      <li className="grid">
+        <Card as="article" media={<CardMedia src="/news/site-safety.jpg" decorative />}>
+          <CardHeader>
+            <CardTitle href="/news/site-safety">Site safety checks start in January</CardTitle>
+            <CardDescription>28 Nov 2026</CardDescription>
+          </CardHeader>
+        </Card>
+      </li>
+      <li className="grid">
+        <Card as="article" media={<CardMedia src="/news/ladders.jpg" decorative />}>
+          <CardHeader>
+            <CardTitle href="/news/ladders">Five checks before you climb a ladder</CardTitle>
+            <CardDescription>14 Nov 2026</CardDescription>
+          </CardHeader>
+        </Card>
+      </li>
+    </Grid>
+  );
+}
+```
+
+### A service with a picture at the start
+
+```tsx
+import { Card, CardDescription, CardHeader, CardMedia, CardTitle } from "@/components/ui/card";
+
+export function MusanzeBranch() {
+  return (
+    <Card media={<CardMedia src="/branches/musanze.jpg" ratio="4:3" alt="The RSSB branch on the main road in Musanze" />} mediaPosition="start">
+      <CardHeader eyebrow="Branch">
+        <CardTitle>Musanze</CardTitle>
+        <CardDescription>Monday to Friday, 8:00 to 17:00. Bring your national ID.</CardDescription>
+      </CardHeader>
+    </Card>
+  );
+}
+```
+
 ## Bad examples, with the fix
 
 ### A padded footer action
@@ -406,3 +483,51 @@ export function PlanChoice() {
 ```
 
 Fix: `<CardSelectable icon="wallet" price="RWF 5,000 a month">` around `<Radio value="standard" label="Standard" />`. The card draws the shell and moves the radio to the end, and the price takes its lighter style and stays in the option's name.
+
+### A card inside a card (review and checker)
+
+```tsx bad
+import { Card, CardHeader, CardTitle } from "@/components/ui/card";
+import { ListRowCard, ListRowCardGroup } from "@/components/ui/list-row-card";
+
+export function Queues() {
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle as="h2">Queues</CardTitle>
+      </CardHeader>
+      <ListRowCardGroup aria-label="Queues">
+        <ListRowCard href="/queues/unassigned" icon="clipboard-text" title="Unassigned" description="12 cases, oldest 6 days" />
+      </ListRowCardGroup>
+    </Card>
+  );
+}
+```
+
+Fix: inside an outline card, items are fill tiles with no edge: `<Card variant="subtle" padding="md"><CardHeader><CardTitle href="/queues/unassigned">Unassigned</CardTitle><CardDescription>12 cases, oldest 6 days</CardDescription></CardHeader></Card>` in a list (`global/box-in-box`).
+
+### Stock pictures as decoration on a data page (review only)
+
+```tsx bad
+import { Card, CardHeader, CardMedia, CardTitle } from "@/components/ui/card";
+
+export function ContributionsDue() {
+  return (
+    <Card media={<CardMedia src="/stock/smiling-office-team.jpg" alt="People smiling in an office" />}>
+      <CardHeader>
+        <CardTitle>Contributions due: RWF 2,184,000</CardTitle>
+      </CardHeader>
+    </Card>
+  );
+}
+```
+
+Fix: a figure needs no picture; it is a StatCard. A picture is for news or a recognisable place or thing.
+
+```tsx
+import { StatCard } from "@/components/ui/stat-card";
+
+export function ContributionsDue() {
+  return <StatCard icon="wallet-money" label="Contributions due (RWF)" value="2,184,000" changeContext="By 15 December 2026" />;
+}
+```

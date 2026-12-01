@@ -3,7 +3,7 @@
   "name": "Grid",
   "title": "Grid",
   "status": "approved",
-  "summary": "Equal columns for a set of like things (figures, cards, services): one column on phones, two from 640, and 2, 3 or 4 from 1024, with a 16, 24 or 32 gap. The only column changes RSSB screens use, so every grid changes at the same widths.",
+  "summary": "Equal columns for a set of like things (figures, cards, services): one column on phones, two from 640, and 2, 3 or 4 from 1024, 16 apart below 1024 and 24 from 1024 by default (or a set 16, 24 or 32 gap). The only column changes RSSB screens use, so every grid changes at the same widths.",
   "group": "layout",
   "page": "/components/grid",
   "keywords": [

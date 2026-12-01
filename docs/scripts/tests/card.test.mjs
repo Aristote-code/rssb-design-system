@@ -116,7 +116,8 @@ section("SURFACE, PADDING AND PARTS (1440)");
       const inset = padding === "responsive" ? 24 : 16;
       const edgeOk = variant === "outline" ? m.edge === t["border-default"] : m.edge === "rgba(0, 0, 0, 0)";
       check(m.bg === t[variant === "outline" ? "bg-surface" : "bg-subtle"] && edgeOk && m.edgeWidth === "1px", `${variant}: ${variant === "outline" ? "bg-surface with a 1px border-default edge" : "bg-subtle, transparent edge"}`, [JSON.stringify(m)]);
-      check(m.radius === "12px" && m.shadow === "none", `${variant}: radius-lg (12), no shadow`, [m.radius, m.shadow]);
+      const radius = variant === "outline" ? "16px" : "12px";
+      check(m.radius === radius && m.shadow === "none", `${variant}: ${variant === "outline" ? "radius-xl (16), a page-level card" : "radius-lg (12), a tile inside a card"}, no shadow`, [m.radius, m.shadow]);
       check(m.insetLeft === inset && m.insetTop === inset && m.insetBottom === inset && m.actionRight === inset, `${variant} ${padding}: content ${inset} from the outer edge at 1440 (the edge included)`, [JSON.stringify(m)]);
       check(m.headerToBody === 8 && m.bodyToFooter === 16, `${variant} ${padding}: parts 8 apart, the footer 16 under the content`, [`${m.headerToBody} / ${m.bodyToFooter}`]);
       check(m.stack.join() === "4,4", `${variant} ${padding}: eyebrow, title and description 4 apart`, [m.stack.join()]);
@@ -237,6 +238,71 @@ section("LINK CARD");
   check(staticHover === t["border-default"], "a static card keeps its edge (no hover state)");
   const dropped = await kase(page, "link-with-action").evaluate((el) => ({ action: el.querySelector('[data-part="action"]') !== null, buttons: el.querySelectorAll("button").length }));
   check(!dropped.action && dropped.buttons === 0, "a link card never renders a header action (one link, nothing else interactive)", [JSON.stringify(dropped)]);
+  await ctx.close();
+}
+
+section("MEDIA: A CARD WITH A PICTURE");
+for (const [width, colorScheme] of [[1440, "light"], [1440, "dark"], [390, "light"]]) {
+  const { ctx, page } = await open(browser, FIX, { width, colorScheme });
+  await page.evaluate(() => Promise.all([...document.images].map((i) => (i.complete ? null : new Promise((r) => (i.onload = i.onerror = r))))));
+  const m = await page.evaluate(() => {
+    const read = (k) => {
+      const c = document.querySelector(`[data-case="${k}"] [data-rssb="card"]`);
+      const r = c.getBoundingClientRect();
+      const bw = parseFloat(getComputedStyle(c).borderTopWidth);
+      const box = c.querySelector('[data-rssb="card-media"]');
+      const img = box.querySelector("img");
+      const b = box.getBoundingClientRect();
+      const body = c.querySelector('[data-part="body"]').getBoundingClientRect();
+      const title = c.querySelector('[data-part="title"]').getBoundingClientRect();
+      return {
+        overflow: getComputedStyle(c).overflow,
+        radius: getComputedStyle(c).borderTopLeftRadius,
+        top: Math.round(b.top - r.top - bw),
+        start: Math.round(b.left - r.left - bw),
+        w: Math.round(b.width),
+        h: Math.round(b.height),
+        cardW: Math.round(r.width - 2 * bw),
+        fit: getComputedStyle(img).objectFit,
+        alt: img.getAttribute("alt"),
+        titleInset: Math.round(title.left - body.left - parseFloat(getComputedStyle(c.querySelector('[data-part="body"]')).paddingLeft)),
+        bodyTop: Math.round(body.top - b.bottom),
+        side: Math.round(body.left - b.right),
+        links: c.querySelectorAll("a").length,
+        imgInLink: Boolean(img.closest("a")),
+        cover: (() => {
+          const a = c.querySelector("a");
+          if (!a) return null;
+          box.scrollIntoView({ block: "center" });
+          const bb = box.getBoundingClientRect();
+          return document.elementFromPoint(bb.left + bb.width / 2, bb.top + bb.height / 2) === a;
+        })(),
+      };
+    };
+    return { top: read("media-top"), start: read("media-start"), subtle: read("media-subtle"), over: document.documentElement.scrollWidth - document.documentElement.clientWidth };
+  });
+  const tag = `${width} ${colorScheme}`;
+  check(m.top.overflow === "hidden" && m.top.radius === "16px" && m.top.top === 0 && m.top.start === 0 && m.top.w === m.top.cardW, `${tag}: top: the picture runs to the card's edges under its rounded corners (${JSON.stringify(m.top)})`);
+  check(Math.abs(m.top.h - (m.top.w * 9) / 16) <= 1 && m.top.fit === "cover", `${tag}: 16:9, cropped to cover (${m.top.w} x ${m.top.h})`);
+  check(m.top.alt === "" && m.top.links === 1 && !m.top.imgInLink && m.top.cover === true, `${tag}: a link card stays one link: the picture is decorative (alt="") and the title's link covers it`);
+  check(m.top.bodyTop === 0 && (m.top.titleInset === 0), `${tag}: the content sits in the padded body under the picture`);
+  if (width === 1440) {
+    check(m.start.top === 0 && m.start.start === 0 && Math.abs(m.start.w - (m.start.cardW * 2) / 5) <= 1 && m.start.side === 0 && m.start.h >= (m.start.w * 3) / 4 - 1, `${tag}: start: the picture takes two fifths of the card at its start, at least its 4:3 height (${m.start.w} of ${m.start.cardW}, ${m.start.h} tall)`);
+  } else {
+    check(m.start.top === 0 && m.start.w === m.start.cardW && Math.abs(m.start.h - (m.start.w * 3) / 4) <= 1, `${tag}: start goes on top below 640, at 4:3 (${m.start.w} x ${m.start.h})`);
+  }
+  check(m.start.alt === "A ladder against a wall on a building site", `${tag}: a picture with meaning keeps its alt`);
+  check(m.subtle.radius === "12px" && m.subtle.top === 0 && Math.abs(m.subtle.h - (m.subtle.w * 3) / 4) <= 1, `${tag}: subtle: radius-lg, 4:3 (${m.subtle.w} x ${m.subtle.h})`);
+  check(m.over <= 0, `${tag}: no sideways scroll`);
+  await ctx.close();
+}
+{
+  const { ctx, page } = await open(browser, "/screens/dashboard/employer");
+  const r = await page.evaluate(() => {
+    const cards = [...document.querySelectorAll('[data-rssb="card"][data-media]')];
+    return { n: cards.length, oneLink: cards.every((c) => c.querySelectorAll("a").length === 1), heights: [...new Set(cards.map((c) => Math.round(c.querySelector('[data-rssb="card-media"]').getBoundingClientRect().height)))].length };
+  });
+  check(r.n === 3 && r.oneLink && r.heights === 1, `real page /screens/dashboard/employer: three news link cards, one link each, pictures one height (${JSON.stringify(r)})`);
   await ctx.close();
 }
 

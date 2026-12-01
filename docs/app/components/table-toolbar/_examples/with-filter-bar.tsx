@@ -31,7 +31,7 @@ export function FacilityInvoices() {
     <Table
       toolbar={
         <TableToolbar label="Invoices" title="Invoices" count={`${rows.length} invoices`}>
-          <SearchField size="sm" landmark={false} label="Search invoices" placeholder="Invoice number" value={query} onValueChange={setQuery} className="min-w-0 flex-1" />
+          <SearchField size="sm" landmark={false} label="Search invoices" placeholder="Invoice number" value={query} onValueChange={setQuery} />
           <FilterBar
             label="Filter invoices"
             activeCount={status.length + month.length}

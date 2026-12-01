@@ -32,7 +32,7 @@ Tokens are CSS variables `--rssb-<token>` in `docs/app/tokens.css`. The RSSB Tai
 | Breakpoints `breakpoint-sm/md/lg` (640, 768, 1024) | the only screens: `sm:`, `md:`, `lg:` (no `xl:`) |
 | Stacking `z-sticky`, `z-overlay`, `z-popover`, `z-toast` | the token name: `z-overlay`; never a z-index number |
 
-- Do: `<div className="rounded-lg bg-surface p-24 shadow-subtle" />`
+- Do: `<div className="rounded-xl border border-default bg-surface p-24" />`
   Don't: `<div className="bg-white p-6 rounded-xl" />`
 - Do: `color: var(--rssb-text-primary);`
   Don't: `color: #10161d;`
@@ -56,12 +56,13 @@ Use semantic tokens only. Primitives (`primary-600`, `neutral-500`, `error-700`,
 | Text on a `bg-primary` fill | `text-on-primary` |
 | Error, warning, success, info messages | `text-error`, `text-warning`, `text-success`, `text-info` |
 | Label of a disabled control (not Button) | `text-disabled` |
-| Page background | `bg-page` |
+| Page background; the App shell's content panel (from 1024) | `bg-page` |
 | Cards, panels | `bg-surface` |
 | Dialogs, menus, popovers | `bg-raised` + `shadow-float` |
-| Hover rows, table headers, quiet fills | `bg-subtle` |
+| Hover rows, figure tiles (StatCard), quiet fills (the Top bar search, the User chip, tiles inside a card) | `bg-subtle` |
+| The App shell's canvas from 1024: the window behind the side menu, the Top bar's strip and the page panel (the search and the User chip take `bg-surface` on it) | `bg-canvas` |
 | Chips, tags | `bg-muted` |
-| Selected rows | `bg-primary-subtle` |
+| Brand tint, for exactly these: the selected menu item, selected rows and chips, the page's one hero block, information notices. Never an ordinary card | `bg-primary-subtle` |
 | Error, warning, success, info banners and badges | `bg-error-subtle`, `bg-warning-subtle`, `bg-success-subtle`, `bg-info-subtle` |
 | Behind a modal (the scrim) | `bg-scrim` |
 | Dividers, card and table outlines (decorative) | `border-default` |
@@ -89,12 +90,12 @@ Font: `font-sans` (DM Sans) for all product text. `font-mono` is for code in dev
 
 | Role | Style |
 |---|---|
-| Page title in a product screen | `feature-bold` (24/32), drawn by the PageHeader as the page's `h1` |
+| Page title in a product screen | the PageHeader's `h1`: visually hidden (`<PageHeader title="…" hideTitle />`) on every page reached from the side menu, whose selected item and the Top bar's breadcrumb already say where the person is; `feature-bold` (24/32) on a record page or a step of a flow, where it names the record or the step |
 | Section title in a product screen | the title its component draws (Card, FormSection, TableToolbar); a heading of your own `highlight-medium` (18/24), never larger than the page title |
 | Page title on a public or marketing page; its sections | `heading-3` (40/48); `heading-4` (32/38) |
 | Landing page title; section | `heading-1`; `heading-2` |
 | Marketing hero only | `display-1`, `display-2` |
-| Dashboard total, large figure | `hero-bold` |
+| A figure in a StatCard; the page's one hero figure | `heading-4` (32/38) from 640, `hero-bold` (28/36) below; `heading-3` (40/48) |
 | Card or panel title | `feature-bold` (24/32); small card `content-bold` |
 | Dialog title | `highlight-medium` (18/24) |
 | Lead paragraph | `feature-standard` |
@@ -102,7 +103,7 @@ Font: `font-sans` (DM Sans) for all product text. `font-mono` is for code in dev
 | List item title | `content-accent` |
 | Field label, helper text, dropdown item | `caption-medium` (14/20) |
 | Table cell, secondary line, caption | `caption-regular` |
-| Table header | `caption-bold` |
+| Table header | `caption-medium` in `text-secondary`, no fill band |
 | Badge label (both sizes), counter | `caption-medium` (14/20) |
 | Button label | set by Button `size`; never style it |
 
@@ -111,6 +112,7 @@ Font: `font-sans` (DM Sans) for all product text. `font-mono` is for code in dev
   Do: `<PageHeader title="Claims" />` under a `<TopBar />` with no title
   Don't: `<h1 className="text-heading-3 text-primary">Claims</h1>` in a product screen
 - There is one type ramp (no mobile ramp yet). Do not invent in-between sizes; report the need.
+- Every number that is compared uses tabular figures (`tabular-nums`): figures, amounts, counts, dates, numeric table cells, pagination; a numeric table column aligns to the end, its header too (`align="end"`).
 
 ## Spacing and layout
 
@@ -154,11 +156,11 @@ Container radius goes by size: controls 8, cards 12, modals and large panels 16.
 
 | Use | Token |
 |---|---|
-| Badges, checkboxes, tags, small chips | `radius-sm` (4) |
+| Checkboxes, tags, small chips | `radius-sm` (4) |
 | Controls: buttons, inputs, selects, dropdown menus | `radius-md` (8) |
-| Cards, callouts, empty states | `radius-lg` (12) |
-| Modals (dialog container), drawers (every corner; the top corners of a bottom sheet), large panels | `radius-xl` (16) |
-| Pills, avatars, toggles, status dots | `radius-full` |
+| Tiles inside a card (subtle Card), callouts, empty states | `radius-lg` (12) |
+| Page-level cards (Card outline, a table's frame, a chart's card), figure tiles, the hero block; the App shell's content panel; modals (dialog container), drawers (every corner; the top corners of a bottom sheet) | `radius-xl` (16) |
+| Badges, pills, avatars, toggles, status dots, the User chip | `radius-full` |
 
 - Do: `className="rounded-lg"`
   Don't: `className="rounded-[10px]"`
@@ -166,17 +168,17 @@ Container radius goes by size: controls 8, cards 12, modals and large panels 16.
 
 ## Elevation
 
-Elevation is a background plus a shadow; there are three levels.
+Elevation is a background plus a shadow; there are three levels. Fills, not outlines: a surface with an edge never holds another surface with an edge (inside a Card, items are subtle tiles or plain rows divided by hairlines; figure tiles are fills with no edge), and shadows are only for things that float (menus, popovers, modals, toasts).
 
 | Level | Background | Shadow |
 |---|---|---|
-| Page | `bg-page` | none |
-| Card, panel | `bg-surface` | a `border-default` edge (the Card default), or `shadow-subtle` |
+| Page (from 1024 in the App shell: a `bg-page` panel set into the canvas (`bg-canvas`)) | `bg-page` | none |
+| Card, panel | `bg-surface` | a `border-default` edge (the Card default); no shadow: nothing resting on the page has one |
 | Dialog, drawer, menu, popover | `bg-raised` | `shadow-float` |
 
 A modal sits on a `bg-scrim` layer that covers the page. Stacking, low to high: `z-sticky` (sticky header), `z-overlay` (scrim, dialog, drawer), `z-popover` (menus, so one opened in a dialog shows), `z-toast`.
 
-A modal is centred, padded `space-32`, at most `dialog-max-height` tall with the body scrolling between `border-default` lines. Its icon sits in two shells (a 64 tinted circle, a 32 solid circle, a 16 icon) whose tone matches the main button: primary, `warning` for a time limit or a caution, `error` for a destructive confirmation; `success` is the one exception, a green icon over a primary button when something is done. Details to check sit in a subtle Card with a DescriptionList. Which modal for which task (upload, review, reject with a reason, assign, export, password, session, preview, search) is the table "Which modal pattern" in [specs/modal.md](specs/modal.md); search across the product is the Command menu.
+A modal is centred, padded `space-32`, at most `dialog-max-height` tall with the body scrolling between `border-default` lines. Its icon sits in two shells (a 64 tinted circle, a 32 solid circle, a 16 icon) whose tone matches the main button: primary, `warning` for a time limit or a caution, `error` for a destructive confirmation; `success` is the exception, a green icon over a primary button when something is done, and so is a result the person must acknowledge (ModalHeader `result`: the status icon in the result's tone, success, warning or error, over a primary button; the title says the result in words). Details to check sit in a subtle Card with a DescriptionList. Which modal for which task (upload, review, reject with a reason, assign, export, password, session, preview, search) is the table "Which modal pattern" in [specs/modal.md](specs/modal.md); search across the product is the Command menu.
 
 - Do: `box-shadow: var(--rssb-shadow-float);`
   Don't: `box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);`
@@ -295,7 +297,9 @@ The RSSB illustration set (`docs/registry/illustrations`, [Illustration](docs/ap
 | Location select | forms | [specs/location-select.md](specs/location-select.md) | [specs/location-select.spec.json](specs/location-select.spec.json) | `docs/registry/ui/location-select.tsx` |
 | Lookup and confirm | patterns | [specs/lookup.md](specs/lookup.md) | [specs/lookup.spec.json](specs/lookup.spec.json) | `docs/registry/ui/lookup.tsx` |
 | Master-detail queue | patterns | [specs/master-detail.md](specs/master-detail.md) | [specs/master-detail.spec.json](specs/master-detail.spec.json) | `docs/registry/ui/master-detail.tsx` |
+| Member summary | display | [specs/member-summary.md](specs/member-summary.md) | [specs/member-summary.spec.json](specs/member-summary.spec.json) | `docs/registry/ui/member-summary.tsx` |
 | Modal | overlay | [specs/modal.md](specs/modal.md) | [specs/modal.spec.json](specs/modal.spec.json) | `docs/registry/ui/modal.tsx` |
+| Month status | display | [specs/month-status.md](specs/month-status.md) | [specs/month-status.spec.json](specs/month-status.spec.json) | `docs/registry/ui/month-status.tsx` |
 | Notification center | overlay | [specs/notification-center.md](specs/notification-center.md) | [specs/notification-center.spec.json](specs/notification-center.spec.json) | `docs/registry/ui/notification-center.tsx` |
 | OTP input | forms | [specs/otp-input.md](specs/otp-input.md) | [specs/otp-input.spec.json](specs/otp-input.spec.json) | `docs/registry/ui/otp-input.tsx` |
 | Page header | display | [specs/page-header.md](specs/page-header.md) | [specs/page-header.spec.json](specs/page-header.spec.json) | `docs/registry/ui/page-header.tsx` |

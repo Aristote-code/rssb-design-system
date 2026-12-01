@@ -63,6 +63,14 @@
       "description": "The product's error (a required amount left empty on submit): \"Enter the contribution amount\". Shown in place of the field's own min and max messages."
     },
     {
+      "name": "success",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "What the system checked, in plain words (\"Matches the gross salary on the payslip\"): a tick at the end of the box and the sentence in place of the hint, announced politely when it appears. The edge does not change; an error wins over it."
+    },
+    {
       "name": "size",
       "type": "\"sm\" | \"md\" | \"lg\"",
       "values": [

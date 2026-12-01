@@ -22,7 +22,7 @@ export default function BreadcrumbsFixtures() {
     <main id="main" className="flex flex-col gap-24 bg-page px-16 py-24 text-primary">
       <h1 className="text-heading-4">Breadcrumbs fixtures</h1>
 
-      <section aria-label="Lengths" className="grid gap-16">
+      <section aria-label="Lengths" className="grid min-w-0 grid-cols-1 gap-16">
         <h2 className="text-content-bold">Lengths</h2>
         <div data-case="two">
           <Breadcrumbs layout="full" label="Two levels">
@@ -38,7 +38,7 @@ export default function BreadcrumbsFixtures() {
           </Breadcrumbs>
         </div>
         <div data-case="four">
-          <Breadcrumbs layout="full" label="Four levels">
+          <Breadcrumbs layout="full" maxItems={4} label="Four levels">
             {SIX.slice(0, 4).map(([t, h], i) => (
               <BreadcrumbItem key={t} href={i < 3 ? h : undefined}>
                 {t}
@@ -66,7 +66,56 @@ export default function BreadcrumbsFixtures() {
         </div>
       </section>
 
-      <section aria-label="Layouts" className="grid gap-16">
+      <section aria-label="Section icon, siblings and a long name" className="grid min-w-0 grid-cols-1 gap-16">
+        <h2 className="text-content-bold">Section icon, siblings and a long name</h2>
+        <div data-case="siblings" className="min-w-0">
+          <Breadcrumbs layout="full" label="Siblings">
+            <BreadcrumbItem href="#applications" icon="document-text">
+              Applications
+            </BreadcrumbItem>
+            <BreadcrumbItem
+              siblings={[
+                { label: "Pension applications", href: "#queue", current: true },
+                { label: "Occupational hazards", href: "#hazards" },
+              ]}
+              siblingsLabel="Pages beside Pension applications"
+            >
+              Pension applications
+            </BreadcrumbItem>
+          </Breadcrumbs>
+        </div>
+        <div data-case="truncate" className="min-w-0 max-w-measure-narrow">
+          <Breadcrumbs layout="full" label="Long name">
+            <BreadcrumbItem href="#employers">Employers</BreadcrumbItem>
+            <BreadcrumbItem>Kigali Health Supplies and Medical Equipment Distribution Company Ltd</BreadcrumbItem>
+          </Breadcrumbs>
+        </div>
+        <div data-case="parents" className="min-w-0">
+          <Breadcrumbs parentsOnly label="Parents only">
+            <BreadcrumbItem href="#applications" icon="document-text">
+              Applications
+            </BreadcrumbItem>
+            <BreadcrumbItem href="#duplicates">Possible duplicates</BreadcrumbItem>
+          </Breadcrumbs>
+        </div>
+        <div data-case="fit" className="min-w-0 max-w-measure-narrow">
+          <Breadcrumbs layout="full" label="Fit">
+            <BreadcrumbItem href="#applications">Applications</BreadcrumbItem>
+            <BreadcrumbItem href="#queue">Pension applications</BreadcrumbItem>
+            <BreadcrumbItem href="#case">INV-2026-0087</BreadcrumbItem>
+            <BreadcrumbItem>Book a medical board assessment for the member</BreadcrumbItem>
+          </Breadcrumbs>
+        </div>
+        <div data-case="lg" className="min-w-0">
+          <Breadcrumbs collapseBelow="lg" label="Below lg">
+            <BreadcrumbItem href="#applications">Applications</BreadcrumbItem>
+            <BreadcrumbItem href="#duplicates">Possible duplicates</BreadcrumbItem>
+            <BreadcrumbItem>Possible duplicate member</BreadcrumbItem>
+          </Breadcrumbs>
+        </div>
+      </section>
+
+      <section aria-label="Layouts" className="grid min-w-0 grid-cols-1 gap-16">
         <h2 className="text-content-bold">Layouts</h2>
         <div data-case="auto">
           <Breadcrumbs label="Auto">

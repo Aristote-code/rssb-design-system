@@ -25,7 +25,7 @@ export function MemberBookingPhone() {
         setBooked(problem ? "" : `Booked for ${value.time}. We sent you an SMS.`);
       }}
     >
-      <PageHeader titleAs="h2" backHref="#claims" backLabel="Claims" title="Book your assessment" description="At RSSB Kacyiru, Kigali. 30 minutes." />
+      <PageHeader title="Book your assessment" />
       <Alert variant="info" title="Bring your National ID">
         And every medical report about your condition.
       </Alert>

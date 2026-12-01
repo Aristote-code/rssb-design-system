@@ -8,6 +8,7 @@ import { Button } from "@/registry/ui/button";
 import { DescriptionItem, DescriptionList } from "@/registry/ui/description-list";
 import { DocumentItem } from "@/registry/ui/document-item";
 import { DocumentViewer } from "@/registry/ui/document-viewer";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from "@/registry/ui/dropdown-menu";
 import { Drawer, DrawerBody, DrawerClose, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerTitle } from "@/registry/ui/drawer";
 import { Modal, ModalBody, ModalClose, ModalContent, ModalDescription, ModalFooter, ModalHeader, ModalTitle } from "@/registry/ui/modal";
 import { PageHeader } from "@/registry/ui/page-header";
@@ -38,15 +39,28 @@ export function InjuryClaimReview() {
   const doc = DOCUMENTS.find((d) => d.id === open);
 
   return (
-    <div className="flex flex-col gap-24">
+    <>
       <PageHeader
-        titleAs="h2"
-        backHref="#queue"
-        backLabel="My queue"
         icon="health"
         title="Occupational injury claim"
         badge={<Badge size="md" variant={approved ? "success" : "primary"} showIcon>{approved ? "Approved" : "In review"}</Badge>}
         meta={["Case OH-2026-0412", "Niyonsaba Jean Paul, RSSB number 10233419K"]}
+        actions={
+          /* Choosing a person: each officer is a row with their avatar, name and role. */
+          <DropdownMenu>
+            <DropdownMenuTrigger>
+              <Button variant="outline" trailingIcon="chevron-down">Reassign</Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              <DropdownMenuGroup>
+                <DropdownMenuLabel>Reassign to</DropdownMenuLabel>
+                <DropdownMenuItem avatar={{ name: "Mukamana Alice" }} description="Senior claims officer">Mukamana Alice</DropdownMenuItem>
+                <DropdownMenuItem avatar={{ name: "Habineza Patrick" }} description="Claims officer">Habineza Patrick</DropdownMenuItem>
+                <DropdownMenuItem avatar={{ name: "Uwera Claudine" }} description="Medical adviser">Uwera Claudine</DropdownMenuItem>
+              </DropdownMenuGroup>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        }
       />
       <Alert variant="info" title="Prepared by Ingabire Diane on 26 Nov 2026">
         Check what changed, review each document, then approve or send it back.
@@ -66,7 +80,7 @@ export function InjuryClaimReview() {
         />
         <div className="flex flex-col gap-32">
           <section id="rv-changes" aria-labelledby="rv-changes-title" className="flex flex-col gap-12">
-            <h3 id="rv-changes-title" className="m-0 text-highlight-medium text-primary">What changed</h3>
+            <h2 id="rv-changes-title" className="m-0 text-highlight-medium text-primary">What changed</h2>
             <Table>
               <TableCaption visuallyHidden>Changes the maker made to the case</TableCaption>
               <TableHeader>
@@ -91,7 +105,7 @@ export function InjuryClaimReview() {
             </Table>
           </section>
           <section id="rv-summary" aria-labelledby="rv-summary-title" className="flex flex-col gap-12">
-            <h3 id="rv-summary-title" className="m-0 text-highlight-medium text-primary">Case summary</h3>
+            <h2 id="rv-summary-title" className="m-0 text-highlight-medium text-primary">Case summary</h2>
             <DescriptionList columns={2} aria-label="Case summary">
               <DescriptionItem label="Accident" date="2026-10-12" />
               <DescriptionItem label="Employer">Umucyo Builders Ltd</DescriptionItem>
@@ -100,7 +114,7 @@ export function InjuryClaimReview() {
             </DescriptionList>
           </section>
           <section id="rv-documents" aria-labelledby="rv-documents-title" className="flex flex-col gap-12">
-            <h3 id="rv-documents-title" className="m-0 text-highlight-medium text-primary">Documents</h3>
+            <h2 id="rv-documents-title" className="m-0 text-highlight-medium text-primary">Documents</h2>
             <ul role="list" className="m-0 flex list-none flex-col gap-8 p-0">
               {DOCUMENTS.map((d) => (
                 <li key={d.id}>
@@ -121,7 +135,7 @@ export function InjuryClaimReview() {
             </ul>
           </section>
           <section id="rv-log" aria-labelledby="rv-log-title" className="flex flex-col gap-12">
-            <h3 id="rv-log-title" className="m-0 text-highlight-medium text-primary">Decision log</h3>
+            <h2 id="rv-log-title" className="m-0 text-highlight-medium text-primary">Decision log</h2>
             <Timeline size="sm" aria-label="Decision log">
               {approved && <TimelineItem status="complete" tone="success" icon="tick-circle" title="Approved by Mugisha Patrick" time="Now" />}
               <TimelineItem status="complete" title="Sent for approval by Ingabire Diane" time="26 Nov 2026" dateTime="2026-11-26" />
@@ -201,6 +215,6 @@ export function InjuryClaimReview() {
           </form>
         </ModalContent>
       </Modal>
-    </div>
+    </>
   );
 }

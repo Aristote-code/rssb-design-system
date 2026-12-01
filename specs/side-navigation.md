@@ -15,7 +15,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
       variant="employer"
       navigation={
         <>
-          <SideNavigationHeader title="Employer portal" subtitle="Umucyo Builders Ltd" />
+          <SideNavigationHeader logo={<img src="/rssb-logo.svg" alt="" />} title="Employer portal" subtitle="Umucyo Builders Ltd" />
           <SideNavigationSection>
             <SideNavigationItem href="/" icon="home-3" current>
               Dashboard
@@ -34,7 +34,9 @@ export function Shell({ children }: { children: React.ReactNode }) {
 ## Rules
 
 1. **One per product, for its main destinations.** Views inside a page are Tabs; steps of a process are a Stepper. Never a second side navigation inside the page.
-2. **Below 1024 it depends on who uses the product.** Staff and employer products: a drawer opened by the Menu button the TopBar draws (the `AppShell` wraps them in `SideNavigationProvider` for you). Member apps: no drawer and no Menu button; the [Bottom navigation](bottom-navigation.md) takes over with the same destinations (the App shell's member variant). From 1024 it is always the floating panel. Leave `mode` out ("auto"); use `mode="panel"` only for a desktop-only back-office tool.
+0. **Every side menu starts with the RSSB logo.** The first child is `SideNavigationHeader` with `logo={<img src="/rssb-logo.svg" alt="" />}` (the RSSB logo at `logo-height`), the product's name as `title` and, under it, the organisation or the person's role as `subtitle`: in every product, staff, employer and member. Collapsed, the logo alone; in the drawer below 1024, the same header. Development warns and `npm run lint:usage` flags a header without a logo (`side-nav-logo`).
+1. **A full-height panel flush to the window, never a floating card.** From 1024 the App shell draws it from the top of the window to the bottom, against its start edge, with no margin, border or radius, sections separated by space. Its fill is the App shell's canvas, `bg-canvas`: the window, the menu and the Top bar's strip are one tint, so the menu has no fill or edge of its own, and the page is the white panel beside it. Pin one utility at the foot (Help and support, Settings); the person's User chip sits at the end of the Top bar.
+2. **Below 1024 it depends on who uses the product.** Staff and employer products: a drawer opened by the Menu button the TopBar draws (the `AppShell` wraps them in `SideNavigationProvider` for you). Member apps: no drawer and no Menu button; the [Bottom navigation](bottom-navigation.md) takes over with the same destinations (the App shell's member variant). From 1024 it is always the panel. Leave `mode` out ("auto"); use `mode="panel"` only for a desktop-only back-office tool.
 3. **Items are links.** `href` (or `asChild` with your router's Link), a 20 linear `icon` name, and a label of one or two nouns, the same words as the page title it opens. Set `current` from the router on the page shown now and its sub-pages.
 4. **Counts only for work that needs action** (`count={2}`, read as "2 new"), never totals. `countTone="error"` only for overdue, returned or failed work; give `countLabel` when "new" is not the meaning ("returned", "due").
 5. **Sections and groups.** A `label` on `SideNavigationSection` only when there are two or more real groups, never "Menu". `SideNavigationGroup` gathers sub-pages (no icons) under one item; keep nesting to one level.
@@ -64,7 +66,7 @@ import { UserChip } from "@/components/ui/user-chip";
 export function EmployerNavigation() {
   return (
     <SideNavigation>
-      <SideNavigationHeader title="Employer portal" subtitle="Umucyo Builders Ltd" href="/" />
+      <SideNavigationHeader logo={<img src="/rssb-logo.svg" alt="" />} title="Employer portal" subtitle="Umucyo Builders Ltd" href="/" />
       <SideNavigationSection>
         <SideNavigationItem href="/" icon="home-3">
           Dashboard
@@ -97,11 +99,12 @@ export function EmployerNavigation() {
 ### Member, with a claim that has news
 
 ```tsx
-import { SideNavigation, SideNavigationItem, SideNavigationSection } from "@/components/ui/side-navigation";
+import { SideNavigation, SideNavigationHeader, SideNavigationItem, SideNavigationSection } from "@/components/ui/side-navigation";
 
 export function MemberNavigation() {
   return (
     <SideNavigation>
+      <SideNavigationHeader logo={<img src="/rssb-logo.svg" alt="" />} title="Member portal" subtitle="Habimana Eric" />
       <SideNavigationSection>
         <SideNavigationItem href="/" icon="home-3" current>
           Dashboard
@@ -124,11 +127,12 @@ export function MemberNavigation() {
 ### Health facility, returned claims as an error count
 
 ```tsx
-import { SideNavigation, SideNavigationItem, SideNavigationSection } from "@/components/ui/side-navigation";
+import { SideNavigation, SideNavigationHeader, SideNavigationItem, SideNavigationSection } from "@/components/ui/side-navigation";
 
 export function FacilityNavigation() {
   return (
     <SideNavigation>
+      <SideNavigationHeader logo={<img src="/rssb-logo.svg" alt="" />} title="Health facility" subtitle="King Faisal Hospital" />
       <SideNavigationSection>
         <SideNavigationItem href="/vouchers" icon="receipt" current>
           Vouchers
@@ -151,12 +155,13 @@ export function FacilityNavigation() {
 "use client";
 
 import { useState } from "react";
-import { SideNavigation, SideNavigationGroup, SideNavigationItem, SideNavigationSection } from "@/components/ui/side-navigation";
+import { SideNavigation, SideNavigationHeader, SideNavigationGroup, SideNavigationItem, SideNavigationSection } from "@/components/ui/side-navigation";
 
 export function OfficerNavigation({ initiallyCollapsed }: { initiallyCollapsed: boolean }) {
   const [collapsed, setCollapsed] = useState(initiallyCollapsed);
   return (
     <SideNavigation collapsible collapsed={collapsed} onCollapsedChange={setCollapsed}>
+      <SideNavigationHeader logo={<img src="/rssb-logo.svg" alt="" />} title="Benefits desk" subtitle="Benefits officer" />
       <SideNavigationSection label="Work">
         <SideNavigationGroup icon="briefcase" label="Applications">
           <SideNavigationItem href="/applications/old-age" current>
@@ -185,12 +190,13 @@ export function OfficerNavigation({ initiallyCollapsed }: { initiallyCollapsed: 
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { SideNavigation, SideNavigationItem, SideNavigationSection } from "@/components/ui/side-navigation";
+import { SideNavigation, SideNavigationHeader, SideNavigationItem, SideNavigationSection } from "@/components/ui/side-navigation";
 
 export function RoutedNavigation() {
   const pathname = usePathname();
   return (
     <SideNavigation>
+      <SideNavigationHeader logo={<img src="/rssb-logo.svg" alt="" />} title="Ejo Heza" subtitle="Member" />
       <SideNavigationSection>
         <SideNavigationItem icon="home-3" current={pathname === "/"} asChild>
           <Link href="/">Dashboard</Link>
@@ -207,11 +213,12 @@ export function RoutedNavigation() {
 ### Pensioner, a due life certificate
 
 ```tsx
-import { SideNavigation, SideNavigationItem, SideNavigationSection } from "@/components/ui/side-navigation";
+import { SideNavigation, SideNavigationHeader, SideNavigationItem, SideNavigationSection } from "@/components/ui/side-navigation";
 
 export function PensionerNavigation() {
   return (
     <SideNavigation>
+      <SideNavigationHeader logo={<img src="/rssb-logo.svg" alt="" />} title="Pension" subtitle="Pensioner" />
       <SideNavigationSection>
         <SideNavigationItem href="/payments" icon="money" current>
           Pension payments
@@ -233,7 +240,7 @@ import { SideNavigation, SideNavigationHeader, SideNavigationItem, SideNavigatio
 export function ClaimsDeskNavigation() {
   return (
     <SideNavigation aria-label="Claims desk">
-      <SideNavigationHeader
+      <SideNavigationHeader logo={<img src="/rssb-logo.svg" alt="" />}
         title="Claims desk"
         subtitle="RSSB"
         apps={[
@@ -253,6 +260,51 @@ export function ClaimsDeskNavigation() {
 ```
 
 ## Bad examples, with the fix
+
+### A side menu with no logo
+
+```tsx bad side-nav-logo
+import { SideNavigation, SideNavigationHeader, SideNavigationItem, SideNavigationSection } from "@/components/ui/side-navigation";
+
+export function NoLogo() {
+  return (
+    <SideNavigation>
+      <SideNavigationHeader title="Benefits desk" subtitle="RSSB" />
+      <SideNavigationSection>
+        <SideNavigationItem href="/queue" icon="task-square" current>
+          My queue
+        </SideNavigationItem>
+      </SideNavigationSection>
+    </SideNavigation>
+  );
+}
+```
+
+Fix: pass the RSSB logo, `logo={<img src="/rssb-logo.svg" alt="" />}`; every side menu starts with it.
+
+### A side menu floating as a card (review only)
+
+```tsx bad
+import { SideNavigation, SideNavigationHeader, SideNavigationItem, SideNavigationSection } from "@/components/ui/side-navigation";
+
+export function FloatingCard() {
+  return (
+    <div className="flex gap-16 p-16">
+      <SideNavigation mode="panel" className="sticky top-16">
+        <SideNavigationHeader logo={<img src="/rssb-logo.svg" alt="" />} title="Benefits desk" subtitle="RSSB" />
+        <SideNavigationSection>
+          <SideNavigationItem href="/queue" icon="task-square" current>
+            My queue
+          </SideNavigationItem>
+        </SideNavigationSection>
+      </SideNavigation>
+      <main>…</main>
+    </div>
+  );
+}
+```
+
+Fix: never place it by hand with a margin around it; pass it to the `AppShell` as `navigation`, which draws it flush to the window's start edge, top to bottom.
 
 ### Restyled current item
 

@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import { BreadcrumbItem, Breadcrumbs } from "@/registry/ui/breadcrumbs";
 import { DropdownMenuItem, DropdownMenuSeparator } from "@/registry/ui/dropdown-menu";
-import { SideNavigation, SideNavigationItem, SideNavigationProvider, SideNavigationSection } from "@/registry/ui/side-navigation";
+import { SideNavigation, SideNavigationItem, SideNavigationProvider, SideNavigationSection, SideNavigationHeader } from "@/registry/ui/side-navigation";
 import { TopBar, TopBarLanguage, TopBarNotifications, TopBarSearchTrigger } from "@/registry/ui/top-bar";
 import { UserChip } from "@/registry/ui/user-chip";
 
@@ -30,10 +31,28 @@ export function Fixtures() {
         </TopBar>
         <p data-testid="search-count">{searches}</p>
       </div>
+      <div data-case="where">
+        <TopBar
+          data-testid="where-bar"
+          breadcrumbs={
+            <Breadcrumbs>
+              <BreadcrumbItem href="#queue">Applications</BreadcrumbItem>
+              <BreadcrumbItem>PA-2026-1042</BreadcrumbItem>
+            </Breadcrumbs>
+          }
+          search={<TopBarSearchTrigger data-testid="where-search" label="Search applications" shortcut={false} />}
+        >
+          <TopBarNotifications count={2} data-testid="where-bell" />
+          <UserChip name="Mugisha Patrick" role="Pension officer" data-testid="where-chip">
+            <DropdownMenuItem leadingIcon="logout">Sign out</DropdownMenuItem>
+          </UserChip>
+        </TopBar>
+      </div>
       <div data-case="menu">
         <SideNavigationProvider>
           <TopBar title="Dependants" data-testid="menu-bar" />
           <SideNavigation mode="drawer" aria-label="Drawer">
+            <SideNavigationHeader logo={<img src="/rssb-logo.svg" alt="" />} title="Employer portal" subtitle="Umucyo Builders Ltd" />
             <SideNavigationSection>
               <SideNavigationItem href="#dependants" icon="people" current>
                 Dependants

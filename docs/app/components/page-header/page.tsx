@@ -15,6 +15,8 @@ import { BenefitReviewHeader } from "./_examples/claim-review";
 import { StatementsHeader } from "./_examples/description";
 import { EmployerDashboardHeader } from "./_examples/employer-dashboard";
 import { PensionApplicationsHeader } from "./_examples/hero";
+import { PensionServicesIntro } from "./_examples/intro";
+import { MedicalServicesIntro } from "./_examples/intro-action";
 import { TranslatedHeaders } from "./_examples/long-labels";
 import { MyContributionsHeader } from "./_examples/member-contributions";
 import { MemberTabsHeader } from "./_examples/no-divider";
@@ -62,7 +64,7 @@ export default function PageHeaderPage() {
       title: "Title only",
       notes: [
         <>
-          The least a page header holds: the page&apos;s name, in <Code>feature-bold</Code> (24/32), with the divider 16 under it. Sentence
+          The least a page header holds: the page&apos;s name, in <Code>heading-4</Code> (32/38) from 1024 and <Code>feature-bold</Code> (24/32) below, with no line under it. Sentence
           case, the same words as the side navigation item that opens the page.
         </>,
       ],
@@ -180,17 +182,52 @@ export default function PageHeaderPage() {
     },
     {
       id: "no-divider",
-      title: "Without the divider, above tabs",
+      title: "Above tabs",
       notes: [
         <>
-          <Code>{"divider={false}"}</Code> leaves out the line under the title row when Tabs or a toolbar with its own edge follow, so there are not two
-          lines one above the other.
+          The header draws no line of its own (<Code>divider</Code> is off by default), so the tab list&apos;s line is the only one under the
+          title.
         </>,
       ],
       code: source("no-divider"),
       render: (
         <ExampleWidth id="no-divider" width="full">
           <MemberTabsHeader />
+        </ExampleWidth>
+      ),
+    },
+    {
+      id: "intro",
+      title: "The intro of a landing page",
+      notes: [
+        <>
+          A landing page that opens a group of services (&quot;Apply for services&quot;) starts with an intro: the title, one sentence that says what the
+          page is for and an RSSB illustration at the end (<Code>illustration</Code>). It is not tinted: plain on the page, the illustration carries the
+          colour, so it never competes with the page&apos;s one tinted hero. Below 640 the illustration is left out.
+        </>,
+        "Never on a list, a record or a step of a flow, and never on every page: only on the landing page of a group of services.",
+      ],
+      a11y: "The title stays the page's h1; the illustration is decorative and hidden from screen readers.",
+      code: source("intro"),
+      render: (
+        <ExampleWidth id="intro" width="full">
+          <PensionServicesIntro />
+        </ExampleWidth>
+      ),
+    },
+    {
+      id: "intro-action",
+      title: "An intro with its action",
+      notes: [
+        <>
+          One action, the page&apos;s main one, goes under the sentence (<Code>actions</Code>, 16 below it), not at the end of the row: the end is the
+          illustration&apos;s.
+        </>,
+      ],
+      code: source("intro-action"),
+      render: (
+        <ExampleWidth id="intro-action" width="full">
+          <MedicalServicesIntro />
         </ExampleWidth>
       ),
     },
@@ -379,9 +416,9 @@ export default function PageHeaderPage() {
           "The title is the page's name, the same words as the navigation item that opens it; on a record page, the record's name (the member, the employer, the claim reference). Sentence case, never upper case.",
           "One line of description at most. Status goes in the badge, facts in the meta line, never in the description.",
           "Actions are the page's own: two Buttons at most, the main one last and at most one primary on the page; more go in a Dropdown menu before it. Actions about one row of a table stay in that row.",
-          "A page one level down gets a back link to its parent (backHref; backAs for a router link); deeper pages get Breadcrumbs. Never both, and never a back link on a top-level page.",
+          "Inside the App shell the Top bar's breadcrumb is the way back: no back link. Outside it, a page one level down gets a back link to its parent (backHref; backAs for a router link); deeper pages get Breadcrumbs. Never both, and never a back link on a top-level page.",
           "A step back without an address (a phone flow, a wizard) uses onBack, named after the step it returns to.",
-          "Leave the divider on, except above Tabs or a toolbar that draws its own edge.",
+          "Leave the divider off: space separates the header from the page. A title stands alone; a description only when the person needs it to act (a deadline, a consequence).",
           <>
             The examples on this page set <Code>titleAs=&quot;h2&quot;</Code> because this page already has its <Code>h1</Code>. On a product screen leave it
             out: the title is the screen&apos;s <Code>h1</Code>.

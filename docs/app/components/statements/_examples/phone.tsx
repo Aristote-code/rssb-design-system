@@ -25,8 +25,8 @@ export function MemberStatementPhone() {
   const [year, setYear] = React.useState("2026");
   const rows = YEARS[year];
   return (
-    <div className="flex flex-col gap-24">
-      <PageHeader titleAs="h2" title="Your pension statement" description="Contributions your employers paid for you." />
+    <>
+      <PageHeader title="Your pension statement" hideTitle />
       <SegmentedControl aria-label="Year" value={year} onValueChange={setYear} className="w-full">
         <SegmentedControlItem value="2026">2026</SegmentedControlItem>
         <SegmentedControlItem value="2025">2025</SegmentedControlItem>
@@ -55,6 +55,6 @@ export function MemberStatementPhone() {
         </TableBody>
       </Table>
       <Button variant="outline" leadingIcon="document-download" className="w-full">{`Download ${year} statement (PDF)`}</Button>
-    </div>
+    </>
   );
 }

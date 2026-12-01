@@ -43,7 +43,15 @@ for (const scheme of ["light", "dark"]) {
       w: nav.getBoundingClientRect().width,
       radius: parseFloat(s.borderTopLeftRadius),
       bg: s.backgroundColor,
-      border: [s.borderTopWidth, s.borderTopColor],
+      border: [s.borderTopWidth, s.borderRightWidth, s.borderBottomWidth, s.borderLeftWidth],
+      logo: (() => {
+        const l = nav.querySelector('[data-part="logo"]');
+        if (!l) return null;
+        const r = l.getBoundingClientRect();
+        const n = nav.getBoundingClientRect();
+        const icon = nav.querySelector('[data-rssb="side-navigation-item"] [data-part="icon"]').getBoundingClientRect();
+        return [Math.round(r.height), Math.round(r.left - n.left), Math.round(r.top - n.top), Boolean(l.querySelector('img[src="/rssb-logo.svg"]')), Math.round(icon.left - n.left)];
+      })(),
       itemH: ir.height,
       itemRadius: parseFloat(getComputedStyle(item).borderTopLeftRadius),
       itemBg: getComputedStyle(item).backgroundColor,
@@ -57,18 +65,17 @@ for (const scheme of ["light", "dark"]) {
       inList: item.parentElement.tagName === "LI" && item.closest("ul") !== null,
     };
   });
-  const surface = await token(page, "backgroundColor", "bg-surface");
-  const borderDefault = await token(page, "borderTopColor", "border-default");
-  const subtle = await token(page, "backgroundColor", "bg-subtle");
+  const subtle = await token(page, "backgroundColor", "bg-canvas");
   const primarySubtle = await token(page, "backgroundColor", "bg-primary-subtle");
   const link = await token(page, "color", "text-link");
   const secondary = await token(page, "color", "text-secondary");
   const primary = await token(page, "color", "text-primary");
   check(m.tag === "NAV" && m.name === "Main", `a <nav> named "Main" (${m.tag} ${m.name})`);
   check(m.w === 272, `panel 272 wide, sidenav-width (${m.w})`);
-  check(m.radius === 12 && m.bg === surface && m.border[0] === "1px" && m.border[1] === borderDefault, `panel bg-surface, 1px border-default, radius-lg 12 (${m.radius} ${m.bg} ${m.border})`);
+  check(m.radius === 0 && m.bg === subtle && m.border.every((w) => w === "0px"), `panel bg-canvas (the App shell canvas), no border, no radius: never a floating card (${m.radius} ${m.bg} ${m.border})`);
+  check(Boolean(m.logo) && m.logo[0] === 40 && m.logo[1] === 28 && m.logo[1] === m.logo[4] && m.logo[2] >= 24 && m.logo[2] <= 26 && m.logo[3], `the RSSB logo first: 40 tall, its start edge on the items' icon line (28), 24 from the top (+2 centring it on the two-line title) (${m.logo})`);
   check(m.inList, "items are links in <li> in a <ul>");
-  check(m.itemH === 40, `item 40 tall, control-md-height (${m.itemH})`);
+  check(m.itemH === 48, `item 48 tall, control-lg-height (${m.itemH})`);
   check(m.itemRadius === 8, `item radius-md 8 (${m.itemRadius})`);
   check(m.icon.join() === "20,12,8", `icon 20, space-12 from the edge, space-8 to the label (${m.icon})`);
   check(m.label.join() === "16,24,500", `label content-accent 16/24 500 (${m.label})`);
@@ -80,7 +87,8 @@ for (const scheme of ["light", "dark"]) {
     const s = getComputedStyle(document.querySelector('[data-testid="panel"] [data-testid="item"]'));
     return [s.backgroundColor, s.color];
   });
-  check(hover[0] === subtle && hover[1] === primary, `hover: bg-subtle, text-primary (${hover})`);
+  const muted = await token(page, "backgroundColor", "bg-muted");
+  check(hover[0] === muted && hover[1] === primary, `hover: bg-muted, text-primary (${hover})`);
   await ctx.close();
 }
 
@@ -107,7 +115,7 @@ section("NAMES AND GROUP");
     const btn = document.querySelector('[data-testid="panel"] [data-testid="group"]');
     return [ul.tagName, a.getBoundingClientRect().left - btn.getBoundingClientRect().left, getComputedStyle(a).paddingLeft];
   }, controls);
-  check(nested[0] === "UL" && nested[2] === "40px", `aria-controls points at the sub-list; sub-pages indented 40 to the label (${nested})`);
+  check(nested[0] === "UL" && nested[2] === "24px", `aria-controls points at the sub-list; sub-pages indented 24 to their dot (${nested})`);
   const chevron = await group.locator('[data-part="chevron"]').evaluate((n) => getComputedStyle(n).transform);
   check(chevron !== "none", `chevron turns when open (${chevron})`);
   await page.keyboard.press("Space");
@@ -129,10 +137,24 @@ section("COLLAPSE");
   const nav = page.locator('[data-testid="collapsible"]');
   const toggle = nav.getByRole("button", { name: "Collapse menu" });
   check((await toggle.getAttribute("aria-expanded")) === "true" && (await toggle.getAttribute("aria-controls")) === (await nav.getAttribute("id")), "toggle: aria-expanded true, aria-controls the nav");
+  const foot = () =>
+    nav.evaluate((n) => {
+      const row = n.querySelector('[data-part="footer-row"]');
+      const footer = row.querySelector('[data-part="side-navigation-footer"]');
+      const last = footer.lastElementChild.querySelector("a, button") ?? footer.lastElementChild;
+      const l = (last.closest("li") ?? last).getBoundingClientRect();
+      const t = row.querySelector('[data-part="toggle"] button').getBoundingClientRect();
+      return { lastCentre: Math.round(l.top + l.height / 2), toggleCentre: Math.round(t.top + t.height / 2), toggleTop: Math.round(t.top), lastBottom: Math.round(l.bottom), toggleRight: Math.round(t.right), lastRight: Math.round(l.right), toBottom: Math.round(n.getBoundingClientRect().bottom - row.getBoundingClientRect().bottom + parseFloat(getComputedStyle(row).paddingBottom)) };
+    });
+  const open1 = await foot();
+  check(Math.abs(open1.lastCentre - open1.toggleCentre) <= 1 && open1.toggleRight > open1.lastRight, `expanded: the bottom link and the collapse button share one line, centred (${open1.lastCentre} / ${open1.toggleCentre})`);
+  check(open1.toBottom === 24, `the footer row ends 24 from the bottom edge (${open1.toBottom})`);
   await toggle.click();
   await page.waitForTimeout(300);
   const w = await nav.evaluate((n) => n.getBoundingClientRect().width);
   check(w === 80, `collapsed 80 wide, sidenav-collapsed-width (${w})`);
+  const shut = await foot();
+  check(shut.toggleTop >= shut.lastBottom, `collapsed: the bottom link and the button stack (${shut.lastBottom} / ${shut.toggleTop})`);
   const expandBtn = nav.getByRole("button", { name: "Expand menu" });
   check((await expandBtn.count()) === 1 && (await expandBtn.evaluate((b) => b === document.activeElement)), "toggle renamed Expand menu and keeps focus");
   check((await nav.getByRole("link", { name: "Declarations, 2 new" }).count()) === 1, "collapsed: the link keeps its label and count as its name");
@@ -215,7 +237,7 @@ section("LONG LABELS (390)");
     const l = a.querySelector('[data-part="label"]');
     return [a.getBoundingClientRect().height, l.scrollWidth <= l.clientWidth, getComputedStyle(l).textOverflow, document.documentElement.scrollWidth];
   });
-  check(m[0] > 40 && m[1] && m[2] !== "ellipsis", `Kinyarwanda label wraps, item grows, nothing cut (${m})`);
+  check(m[0] > 48 && m[1] && m[2] !== "ellipsis", `Kinyarwanda label wraps, item grows, nothing cut (${m})`);
   check(m[3] <= 390, `no horizontal scroll at 390 (${m[3]})`);
   await ctx.close();
 }

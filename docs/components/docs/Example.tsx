@@ -15,6 +15,7 @@ export function Example({
   a11y,
   code,
   label,
+  fullPage,
   children,
   after,
 }: {
@@ -27,6 +28,8 @@ export function Example({
   code: string;
   /** Accessible name of the preview, e.g. "Primary button". */
   label: string;
+  /** A pattern's screen: its /screens address. The preview is drawn edge to edge, with "Open full page". */
+  fullPage?: string;
   /** Preview content. */
   children: ReactNode;
   /** Rendered after the preview block (spec tables, figures). */
@@ -44,7 +47,7 @@ export function Example({
           {a11y}
         </Callout>
       )}
-      <ComponentPreview code={code} label={label}>
+      <ComponentPreview code={code} label={label} fullPage={fullPage}>
         {children}
       </ComponentPreview>
       {after}

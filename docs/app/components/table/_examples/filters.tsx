@@ -8,6 +8,7 @@ import { EmptyState } from "@/registry/ui/empty-state";
 import { SearchField } from "@/registry/ui/search-field";
 import { Select, SelectItem } from "@/registry/ui/select";
 import { Table, TableBody, TableCaption, TableCell, TableEmpty, TableHead, TableHeader, TableRow } from "@/registry/ui/table";
+import { Link } from "@/registry/ui/link";
 
 type Status = "Pending" | "In review" | "Changes requested" | "Approved";
 const TONE: Record<Status, BadgeVariant> = { Pending: "neutral", "In review": "primary", "Changes requested": "warning", Approved: "success" };
@@ -91,9 +92,9 @@ export function ApplicationsWithFilters() {
             rows.map((a) => (
               <TableRow key={a.id}>
                 <TableCell primary>
-                  <a href={`#${a.id}`} className="rounded-sm text-caption-medium text-link underline hover:text-link-hover focus-visible:focus-ring">
+                  <Link variant="cell" href={`#${a.id}`}>
                     {a.id}
-                  </a>
+                  </Link>
                 </TableCell>
                 <TableCell>{a.name}</TableCell>
                 <TableCell>{a.benefit}</TableCell>

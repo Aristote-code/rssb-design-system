@@ -3,7 +3,7 @@
   "title": "Side navigation",
   "id": "side-navigation",
   "status": "approved",
-  "summary": "The main navigation of a signed-in product: logo and product name, its destinations as links with 20 linear icons, optional counts, collapsible groups of sub-pages and a footer for Settings and the User chip. A floating panel from 1024, a modal drawer opened by the top bar's Menu button below. Not for tabs inside a page or steps of a process.",
+  "summary": "The main navigation of a signed-in product: the RSSB logo, the product's name and the organisation or role, its destinations as links with 20 linear icons, optional counts, collapsible groups of sub-pages and a footer for Settings and the User chip. A full-height bg-subtle panel flush to the window's start edge from 1024 (in the App shell it is part of the canvas (bg-canvas), with no fill or edge of its own), a modal drawer opened by the top bar's Menu button below. Not for tabs inside a page or steps of a process.",
   "group": "navigation",
   "page": "/components/side-navigation",
   "generated": {
@@ -140,7 +140,7 @@
       "default": null,
       "required": false,
       "source": "inherited",
-      "description": "Layout only: shrink-0, sticky top and the height in the app shell (lg:sticky lg:top-16 lg:h-[calc(100dvh_-_var(--rssb-space-32))]). Never colour, width, padding or radius."
+      "description": "Layout only: shrink-0, sticky top and the height in the app shell (lg:sticky lg:top-0 lg:h-dvh). Never colour, width, padding or radius."
     },
     {
       "name": "lang",
@@ -220,7 +220,7 @@
     },
     {
       "name": "SideNavigationHeader",
-      "description": "The product's logo, name and organisation at the top of the navigation. Collapsed, only the logo shows.",
+      "description": "The RSSB logo, the product's name and the organisation or role at the top of the navigation. Collapsed, only the logo shows.",
       "propsType": "SideNavigationHeaderProps",
       "extends": [
         "Omit<React.HTMLAttributes<HTMLDivElement>, \"title\" | \"children\">"
@@ -232,7 +232,7 @@
           "default": null,
           "required": false,
           "source": "own",
-          "description": "The logo: an <img> (alt=\"\" when the title names the product) or the product's mark. Drawn logo-height (40) tall."
+          "description": "The RSSB logo, always: <img src=\"/rssb-logo.svg\" alt=\"\" /> (alt=\"\" because the title names the product). Drawn logo-height (40) tall; collapsed, it is all the header shows. Warns in development when left out."
         },
         {
           "name": "title",
@@ -413,7 +413,7 @@
     },
     {
       "name": "SideNavigationGroup",
-      "description": "A collapsible group of sub-pages (the WAI-ARIA APG Disclosure pattern): a button with the group's icon, name and a chevron-down that turns over when open, then its items indented under the label. Opens on its own when one of its items is current. Collapsed panel: the button expands the panel and opens the group.",
+      "description": "A collapsible group of sub-pages (the WAI-ARIA APG Disclosure pattern): a button with the group's icon, name and a chevron-down that turns over when open, then its items indented under it, each with a small dot (decorative, in the label's colour) before its label. Opens on its own when one of its items is current. Collapsed panel: the button expands the panel and opens the group.",
       "propsType": "SideNavigationGroupProps",
       "extends": [
         "Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, \"children\" | \"type\">"
@@ -560,13 +560,14 @@
     "A group is the WAI-ARIA APG Disclosure pattern: a <button> with aria-expanded and aria-controls; Enter or Space toggles it.",
     "Below 1024 the navigation is a modal dialog (APG Dialog (Modal)): the Menu button has aria-expanded and aria-controls; opening moves focus into the drawer and traps it; Escape, the scrim, the close button (\"Close menu\") or following a link closes it; focus returns to the Menu button. The drawer is titled \"Menu\" for screen readers.",
     "Collapsed: labels are visually hidden, not removed, so each link keeps its name (and count); a tooltip shows the label on hover and keyboard focus. The collapse button is named \"Collapse menu\" / \"Expand menu\" with aria-expanded and aria-controls, and keeps focus after it changes.",
-    "Items are at least 40 tall (control-md-height) and fill the panel's width; long Kinyarwanda and French labels wrap, never cut.",
+    "Items are at least 48 tall (control-lg-height: space-12 above and below a 24 line), space-4 apart, and fill the panel's width; long Kinyarwanda and French labels wrap, never cut.",
     "Motion (width change, drawer slide, chevron turn) is duration-fast with ease-standard and off under reduced motion.",
     "The app switcher is an APG menu button named by appsLabel (\"Switch product\"); its items are links (role menuitem) to each product, the current one with aria-current=\"page\" and \"Current\" read as part of its name."
   ],
   "devWarnings": [
     "SideNavigation: wrap the app shell in <SideNavigationProvider> so the Menu button can open the drawer below 1024, or set mode=\"panel\".",
     "SideNavigationHeader: the app switcher needs two products or more.",
+    "SideNavigationHeader: every side menu starts with the RSSB logo. Pass logo={<img src=\"/rssb-logo.svg\" alt=\"\" />}.",
     "SideNavigationItem: give every top-level item an icon (a 20 linear Icon name)."
   ],
   "related": [

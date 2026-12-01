@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { Icon } from "@/registry/ui/icon";
 import { SideNavigation, SideNavigationHeader, SideNavigationItem, SideNavigationSection, type SideNavigationApp } from "@/registry/ui/side-navigation";
 
 const APPS: SideNavigationApp[] = [
@@ -15,11 +14,7 @@ export function AppSwitcherCollapsed() {
   return (
     <SideNavigation mode="panel" aria-label="Compliance" collapsible collapsed={collapsed} onCollapsedChange={setCollapsed}>
       <SideNavigationHeader
-        logo={
-          <span className="flex size-avatar-40 items-center justify-center rounded-md bg-primary-subtle text-icon-brand">
-            <Icon name="shield-tick" variant="bulk" size={24} />
-          </span>
-        }
+        logo={<img src="/rssb-logo.svg" alt="" />}
         title="Compliance"
         subtitle="RSSB"
         apps={APPS}

@@ -2,9 +2,6 @@ import type { Metadata } from "next";
 import { ExampleWidth } from "@/components/docs/ExampleWidth";
 import { PatternDocPage, patternSource, type Pattern } from "@/components/docs/PatternDocPage";
 import { Code } from "@/components/docs/Typography";
-import { Phone, Screen } from "../_patterns/shell";
-import { MedicalBoardBooking } from "./_examples/desktop";
-import { MemberBookingPhone } from "./_examples/phone";
 import { BookingAlreadyBooked, BookingLoading, BookingNoAccess, BookingNoTimes, BookingTaken } from "./_examples/states";
 
 export const metadata: Metadata = { title: "Appointment booking" };
@@ -20,32 +17,18 @@ const pattern: Pattern = {
   examples: [
     {
       id: "officer",
-      title: "Staff: booking an assessment for a member at 1280",
+      title: "Staff: booking an assessment for a member",
       notes: [
         "A short form on one page: where (it decides the free times), when (one SlotPicker), a note and the SMS. The member's details sit beside the form so the officer can read the phone number to them.",
         "Press Book assessment without a time: the SlotPicker shows the error. Choose a day and a time, then Book: the page becomes the Confirmation with the reference.",
       ],
       code: src("desktop"),
-      render: (
-        <ExampleWidth id="officer" width="full">
-          <Screen id="booking-desktop" variant="staff" current="queue">
-            <MedicalBoardBooking />
-          </Screen>
-        </ExampleWidth>
-      ),
     },
     {
       id: "member-phone",
       title: "Member: booking their own assessment at 390",
       notes: ["What to bring comes first; the calendar sits over the times; Book stays in the sticky footer with the result beside it."],
       code: src("phone"),
-      render: (
-        <ExampleWidth id="member-phone" width="form">
-          <Phone id="booking-phone" variant="member" current="claims">
-            <MemberBookingPhone />
-          </Phone>
-        </ExampleWidth>
-      ),
     },
   ],
   donts: [
@@ -70,7 +53,7 @@ const pattern: Pattern = {
     "Let staff add a note for the people who will see the member; say who reads it.",
   ],
   anatomy: [
-    { part: "PageHeader", what: "The way back to where the booking started (the case, Claims), the title with the verb (Book a medical board assessment) and the length in the description." },
+    { part: "PageHeader", what: "The title with the verb (Book a medical board assessment) and the length in the description." },
     { part: "Alert (info), optional", what: "What to bring, on the member's own booking." },
     { part: "Select (where)", what: "Only when there is more than one place; it comes before the SlotPicker and a change clears the time." },
     { part: "SlotPicker", what: "The day (calendar with min, max and closed days) and the free times as chips; taken times unavailable." },
@@ -106,7 +89,7 @@ const pattern: Pattern = {
     "The Confirmation's title takes focus when it replaces the form.",
   ],
   prompts: [
-    { prompt: "schedule a medical board appointment", build: "Appointment booking: PageHeader with the way back to the case, Select of places, SlotPicker, note, sticky footer, Confirmation." },
+    { prompt: "schedule a medical board appointment", build: "Appointment booking: PageHeader (the Top bar's breadcrumb leads back to the case), Select of places, SlotPicker, note, sticky footer, Confirmation." },
     { prompt: "let pensioners book a life certificate visit", build: "Appointment booking for the member on a phone, linked from the Single-task flow when a photo will not do." },
     { prompt: "book an inspector visit to an employer", build: "Appointment booking with min and max for the visit window (10 working days)." },
     { prompt: "reschedule an appointment", build: "From the record: an Alert with the booking and Change the time; the SlotPicker in a Modal (lg) with the date kept." },

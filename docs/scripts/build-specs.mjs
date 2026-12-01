@@ -586,7 +586,7 @@ function build({ id, source, propsType, meta }, react) {
     .sort();
 
   // Colours per variant and state (only the states the table has).
-  const STATE_KEYS = { default: ["bg", "fg", "border"], hover: ["bgHover", "fgHover", "border"], pressed: ["bgPressed", "fgPressed", "border"], disabled: ["bgDisabled", "fgDisabled", "borderDisabled"] };
+  const STATE_KEYS = { default: ["bg", "fg", "border"], hover: ["bgHover", "fgHover", "border"], pressed: ["bgPressed", "fgPressed", "border"], disabled: ["bgDisabled", "fgDisabled", "borderDisabled"], solid: ["bgSolid", "fgSolid", "border"] };
   const variants = variantValues.map((v) => {
     const col = c.colours[v];
     const tokensByState = Object.fromEntries(

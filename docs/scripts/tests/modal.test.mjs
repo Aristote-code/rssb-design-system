@@ -363,6 +363,69 @@ const file = (name, mb) => ({ name, mimeType: "application/pdf", buffer: Buffer.
 }
 
 // ---- 7. Console and axe ----------------------------------------------------------------------
+section("RESULT");
+for (const colorScheme of ["light", "dark"]) {
+  const { ctx, page } = await open(browser, FIX, { colorScheme });
+  for (const result of ["success", "warning", "error"]) {
+    await openCase(page, `result-${result}`);
+    const r = await page.evaluate((sel) => {
+      const panel = document.querySelector(sel);
+      const header = panel.querySelector('[data-part="header"]');
+      const fi = header.querySelector('[data-rssb="featured-icon"]');
+      const title = header.querySelector("h2");
+      const t = title.getBoundingClientRect();
+      const f = fi.getBoundingClientRect();
+      const main = panel.querySelector('[data-testid="confirm"]');
+      const strip = [...panel.querySelectorAll("*")].filter((el) => {
+        const r = el.getBoundingClientRect();
+        return r.width >= panel.getBoundingClientRect().width - 2 && r.height > 0 && r.height < 24 && getComputedStyle(el).backgroundColor !== "rgba(0, 0, 0, 0)";
+      }).length;
+      return {
+        result: header.dataset.result,
+        tone: fi.dataset.tone,
+        variant: fi.dataset.variant,
+        icon: fi.querySelector("svg")?.dataset.icon,
+        hidden: fi.getAttribute("aria-hidden"),
+        above: f.bottom <= t.top,
+        size: Math.round(f.width),
+        title: title.textContent,
+        named: document.getElementById(panel.getAttribute("aria-labelledby"))?.textContent,
+        mainBg: main ? getComputedStyle(main).backgroundColor : null,
+        primaryBg: (() => {
+          const probe = document.createElement("span");
+          probe.style.backgroundColor = "var(--rssb-bg-primary)";
+          document.body.append(probe);
+          const c = getComputedStyle(probe).backgroundColor;
+          probe.remove();
+          return c;
+        })(),
+        strip,
+      };
+    }, PANEL);
+    const icons = { success: "status-success", warning: "status-warning", error: "status-error" };
+    check(r.result === result && r.tone === result && r.variant === "ring" && r.icon === icons[result] && r.hidden === "true" && r.size === 64, `${colorScheme} ${result}: the ${icons[result]} FeaturedIcon (ring, 64) in the ${result} tone, decorative (${JSON.stringify(r)})`);
+    check(r.above && r.named === r.title && r.title.length > 0, `${colorScheme} ${result}: above the title, which says the result in words and names the modal ("${r.title}")`);
+    check(r.mainBg === r.primaryBg && r.strip === 0, `${colorScheme} ${result}: the main button stays primary; no coloured strip`);
+    await page.keyboard.press("Escape");
+    await page.waitForTimeout(150);
+  }
+  await ctx.close();
+}
+{
+  const { ctx, page } = await open(browser, "/screens/payment-flow/employer");
+  const phone = page.getByLabel("Mobile money number");
+  await phone.fill("788 111 222");
+  await page.getByRole("button", { name: "Pay RWF 2,184,000" }).click();
+  await page.locator(PANEL).first().waitFor();
+  await page.waitForFunction((sel) => document.querySelector(`${sel} [data-result="error"]`) !== null, PANEL, { timeout: 8000 });
+  const r = await page.evaluate((sel) => {
+    const p = document.querySelector(sel);
+    return { title: p.querySelector("h2")?.textContent, focus: document.activeElement?.textContent };
+  }, PANEL);
+  check(r.title === "Payment not made", `real page /screens/payment-flow/employer: a declined number ends in the error result ("${r.title}", focus on "${r.focus}")`);
+  await ctx.close();
+}
+
 section("CONSOLE");
 await noConsoleErrors(browser, PAGE);
 await noConsoleErrors(browser, FIX);

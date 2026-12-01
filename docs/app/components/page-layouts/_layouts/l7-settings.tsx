@@ -12,7 +12,7 @@ import { LayoutShell } from "./shell";
 export function SettingsLayout() {
   return (
     <LayoutShell id="l7" variant="member" current="profile">
-      <PageHeader titleAs="h2" title="Settings" description="Your contact details, language and the messages RSSB sends you." divider={false} />
+      <PageHeader titleAs="h2" title="Settings" description="Your contact details, language and the messages RSSB sends you." />
       <Tabs defaultValue="messages">
         <TabsList aria-label="Settings">
           <TabsTrigger value="details">Contact details</TabsTrigger>

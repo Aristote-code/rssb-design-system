@@ -1,9 +1,10 @@
-import { SideNavigation, SideNavigationItem, SideNavigationSection } from "@/registry/ui/side-navigation";
+import { SideNavigation, SideNavigationItem, SideNavigationSection, SideNavigationHeader } from "@/registry/ui/side-navigation";
 
 export function Translated() {
   return (
     <div className="flex flex-wrap items-start justify-center gap-24">
       <SideNavigation mode="panel" lang="rw" aria-label="Ibikubiyemo">
+        <SideNavigationHeader logo={<img src="/rssb-logo.svg" alt="" />} title="Serivisi z'abanyamuryango" subtitle="Umunyamuryango" />
         <SideNavigationSection>
           <SideNavigationItem href="#ahabanza" icon="home-3">
             Ahabanza
@@ -17,6 +18,7 @@ export function Translated() {
         </SideNavigationSection>
       </SideNavigation>
       <SideNavigation mode="panel" lang="fr" aria-label="Principal">
+        <SideNavigationHeader logo={<img src="/rssb-logo.svg" alt="" />} title="Services aux membres" subtitle="Membre" />
         <SideNavigationSection>
           <SideNavigationItem href="#tableau" icon="home-3">
             Tableau de bord

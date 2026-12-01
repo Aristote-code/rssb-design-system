@@ -1,0 +1,11 @@
+/* A product screen (app/screens): the docs site's own chrome (its skip link, sidebar and top bar)
+   is left out (components/shell/DocsChrome), so the page is the product's AppShell alone, with its
+   own skip link and <main>. These rules are the fallback, and drop the frame's sidebar padding. */
+body:has([data-screen]) > a[href="#main"]:not([data-rssb]),
+body:has([data-screen]) .docs-sidebar,
+body:has([data-screen]) .docs-frame > header {
+  display: none;
+}
+body:has([data-screen]) .docs-frame {
+  padding-left: 0;
+}

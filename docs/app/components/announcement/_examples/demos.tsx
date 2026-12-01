@@ -12,7 +12,6 @@ import { Avatar } from "@/registry/ui/avatar";
 import { Badge, type BadgeVariant } from "@/registry/ui/badge";
 import { Button } from "@/registry/ui/button";
 import { Card } from "@/registry/ui/card";
-import { Icon } from "@/registry/ui/icon";
 import { PageHeader } from "@/registry/ui/page-header";
 import { SegmentedControl, SegmentedControlItem } from "@/registry/ui/segmented-control";
 import { SideNavigation, SideNavigationHeader, SideNavigationItem, SideNavigationSection } from "@/registry/ui/side-navigation";
@@ -26,11 +25,7 @@ function Shell({ current, children }: { current: "claims" | "statements" | "depe
     <div className="flex size-full gap-24 bg-page p-24">
       <SideNavigation mode="panel" aria-label="Member portal">
         <SideNavigationHeader
-          logo={
-            <span className="flex size-avatar-40 items-center justify-center rounded-md bg-primary-subtle text-icon-brand">
-              <Icon name="security-safe" variant="bulk" size={24} />
-            </span>
-          }
+          logo={<img src="/rssb-logo.svg" alt="" />}
           title="Member portal"
           subtitle="Uwase Mutoni"
         />

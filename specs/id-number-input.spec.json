@@ -78,6 +78,14 @@
       "description": "The error under the box, in place of the hint: the message checkIdNumber returns on submit. Sets aria-invalid and border-error."
     },
     {
+      "name": "success",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "What the system checked once the number was looked up, in plain words (\"Matches the national ID register\"): a tick at the end of the box and the sentence in place of the hint, announced politely. error wins over it."
+    },
+    {
       "name": "size",
       "type": "\"sm\" | \"md\" | \"lg\"",
       "values": [

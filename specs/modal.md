@@ -47,7 +47,7 @@ export function RemoveDependant({ onRemove }: { onRemove: () => void }) {
 | Modal | The root; holds the open state | open, defaultOpen, onOpenChange |
 | ModalTrigger | Wraps the RSSB Button that opens it; adds aria-haspopup, aria-expanded, aria-controls; adds no element | children: one Button |
 | ModalContent | The dialog on the bg-scrim layer (z-overlay), with the close button | `size`, `align`, `role`, `dismissible`, `hideClose`, `closeLabel`, `onEscapeKeyDown`, `onOpenAutoFocus` (spec) |
-| ModalHeader | Icon or media, title and description | icon, iconTone ("primary", "success", "warning", "error"), media |
+| ModalHeader | Icon or media, title and description | icon, iconTone ("primary", "success", "warning", "error"), media, result ("success", "warning", "error") |
 | ModalTitle | The h2 that names the dialog (highlight-medium) | children |
 | ModalDescription | One or two sentences that describe it (caption-regular, text-secondary) | children |
 | ModalBody | Fields, a summary, a list; scrolls on its own when too tall | children |
@@ -57,7 +57,7 @@ export function RemoveDependant({ onRemove }: { onRemove: () => void }) {
 
 ## Which modal pattern
 
-Every pattern is a live example on the Modal page, grouped as here. The icon tone follows the main button, except `success`: a green icon over a primary button.
+Every pattern is a live example on the Modal page, grouped as here. The icon tone follows the main button, except a result (`success`, and `result` "warning" and "error"): its tone is the result's, over a primary button.
 
 | The person is | Pattern | Key rules |
 |---|---|---|
@@ -66,6 +66,7 @@ Every pattern is a live example on the Modal page, grouped as here. The icon ton
 | Changing their photo | Profile photo with crop (`sm`) | Opens on the current photo; drag or arrow keys to move, Buttons or + and - to zoom; Save photo |
 | About to submit something they cannot change | Review before submitting (`md`, alertdialog) | Summary in the subtle Card, the amount first and large, DescriptionList; Edit first and focused, Submit last with loading |
 | Done | Success (`sm`) | `iconTone="success"`, the main button stays primary (Done); a reference in the subtle Card with Copy; say "copied" inside the modal too |
+| Told a result they must acknowledge before going on | A result (`sm`) | `result` "success", "warning" or "error" on ModalHeader: the status icon in the result's tone, a title that says what happened in words ("Payment not made"), one sentence on what happens next, the main button primary. No confetti, no coloured strip. Anything that needs no acknowledgement is a Toast or the confirmation page |
 | Waiting for an outside step (mobile money) | Waiting on the phone (`sm`) | Spinner and time left, Send again once it may have been missed, Cancel; then success or expired (warning) in place, focus on the new main button; the clock is not a live region |
 | Acting on many items | Bulk action (`sm`, alertdialog) | The count in the title and the button ("Delete 12 drafts?" / "Delete 12 drafts"), the safe button names what stays |
 | Refusing a request | Reject with a reason (`md`) | Required Select of reasons, Textarea with characterLimit, ErrorSummary at the top of the body on submit, focus on it; `iconTone="error"` with destructive-confirm |
@@ -95,6 +96,7 @@ Every pattern is a live example on the Modal page, grouped as here. The icon ton
 11. **Content that changes under the person moves focus.** When a step replaces the content (Stop upload?, Payment approved, You were signed out), move focus to its first safe or main button; a clock or a count is never a live region on its own: announce it at steps through a polite status.
 12. **The final decision on a case is a Modal.** Approve, Reject and Request changes open a Modal from the case page once its documents are reviewed (each one in a Drawer, which stays the place for per-document review).
 13. **Never restyle.** `className` is for layout only; colours, width, padding, radius and type come from the component. Translate the close button's name with `closeLabel`.
+14. **A result is a modal only when it must be acknowledged.** A payment the operator declined, a claim sent with a document still missing: `ModalHeader result` ("success", "warning", "error") draws the status icon in the result's tone above the title. The tone is never the only signal: the title says the result in words ("Payment not made", not "Oops"), the description says what happens next in one sentence, then the actions, the main one primary for every result. No confetti, no coloured strip across the top, no illustration. A finished flow ends on its confirmation page; a result that needs no answer is a Toast.
 
 ## Good examples
 
@@ -444,6 +446,31 @@ export function RejectClaim({ open, onOpenChange, reason, onReason, errors, onSu
 }
 ```
 
+### A payment the operator declined (a result)
+
+```tsx
+import { Button } from "@/components/ui/button";
+import { Modal, ModalClose, ModalContent, ModalDescription, ModalFooter, ModalHeader, ModalTitle } from "@/components/ui/modal";
+
+export function PaymentDeclined({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
+  return (
+    <Modal open={open} onOpenChange={onOpenChange}>
+      <ModalContent size="sm">
+        <ModalHeader result="error">
+          <ModalTitle>Payment not made</ModalTitle>
+          <ModalDescription>No money was taken: this number has no mobile money account. Check the number, or pay by bank transfer.</ModalDescription>
+        </ModalHeader>
+        <ModalFooter>
+          <ModalClose>
+            <Button type="button">Check the number</Button>
+          </ModalClose>
+        </ModalFooter>
+      </ModalContent>
+    </Modal>
+  );
+}
+```
+
 ## Bad examples, with the fix
 
 ### A size the modal does not have, and a width set by hand
@@ -588,3 +615,53 @@ export function RejectAndSubmit() {
 ```
 
 Fix (review only): a rejection always asks why: a required Select of reasons and a note to the member, with an ErrorSummary on submit (see Reject with a reason). A submit people cannot undo shows what is submitted in the subtle Card, the amount first, before "Submit claim" (see Review before submitting). Never Yes or No.
+
+### A coloured strip and a lone icon for the result (review only)
+
+```tsx bad
+import { Button } from "@/components/ui/button";
+import { Modal, ModalClose, ModalContent, ModalFooter, ModalHeader, ModalTitle } from "@/components/ui/modal";
+
+export function Failed({ open }: { open: boolean }) {
+  return (
+    <Modal open={open}>
+      <ModalContent>
+        <div className="rounded-xl bg-error-subtle p-16" />
+        <ModalHeader icon="close-circle" iconTone="error">
+          <ModalTitle>Oops!</ModalTitle>
+        </ModalHeader>
+        <ModalFooter>
+          <ModalClose>
+            <Button>OK</Button>
+          </ModalClose>
+        </ModalFooter>
+      </ModalContent>
+    </Modal>
+  );
+}
+```
+
+Fix: `result="error"` (the status icon in its tone, no strip), a title that says what happened, one sentence on what happens next and a button that names the next step.
+
+```tsx
+import { Button } from "@/components/ui/button";
+import { Modal, ModalClose, ModalContent, ModalDescription, ModalFooter, ModalHeader, ModalTitle } from "@/components/ui/modal";
+
+export function Failed({ open }: { open: boolean }) {
+  return (
+    <Modal open={open}>
+      <ModalContent>
+        <ModalHeader result="error">
+          <ModalTitle>Payment not made</ModalTitle>
+          <ModalDescription>No money was taken. Check the mobile money number, or pay by bank transfer.</ModalDescription>
+        </ModalHeader>
+        <ModalFooter>
+          <ModalClose>
+            <Button>Check the number</Button>
+          </ModalClose>
+        </ModalFooter>
+      </ModalContent>
+    </Modal>
+  );
+}
+```

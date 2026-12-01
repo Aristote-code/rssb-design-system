@@ -1,4 +1,3 @@
-import { Icon } from "@/registry/ui/icon";
 import { SideNavigation, SideNavigationHeader, SideNavigationItem, SideNavigationSection, type SideNavigationApp } from "@/registry/ui/side-navigation";
 
 const APPS: SideNavigationApp[] = [
@@ -12,11 +11,7 @@ export function AppSwitcher() {
   return (
     <SideNavigation mode="panel" aria-label="Claims desk">
       <SideNavigationHeader
-        logo={
-          <span className="flex size-avatar-40 items-center justify-center rounded-md bg-primary-subtle text-icon-brand">
-            <Icon name="clipboard-text" variant="bulk" size={24} />
-          </span>
-        }
+        logo={<img src="/rssb-logo.svg" alt="" />}
         title="Claims desk"
         subtitle="RSSB"
         apps={APPS}

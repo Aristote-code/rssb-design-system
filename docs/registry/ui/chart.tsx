@@ -202,6 +202,8 @@ export type ChartProps = Omit<React.HTMLAttributes<HTMLElement>, "title" | "chil
   titleAs?: "h2" | "h3" | "h4";
   /** Hide the title and summary visually (they are still read): when a StatCard above already names the chart. */
   hideTitle?: boolean;
+  /** Show the title, keep the summary for screen readers only: a chart that is the content of a dashboard card, its title the card's title. The title and "View as table" then share one 36 row, as a TableToolbar's title row, so the card lines up with a table card beside it. */
+  hideSummary?: boolean;
   /** One sentence with the point of the chart, shown under the title and read with it: "Contributions rose 18% from January to December, highest in December." */
   summary: string;
   /** The categories (or donut parts) in order, each with a value per series key. Values are 0 or more; null is no value. */
@@ -423,6 +425,7 @@ export const Chart = React.forwardRef<HTMLElement, ChartProps>(function Chart(
     title,
     titleAs: Heading = "h2",
     hideTitle = false,
+    hideSummary = false,
     summary,
     data,
     series,
@@ -477,12 +480,15 @@ export const Chart = React.forwardRef<HTMLElement, ChartProps>(function Chart(
     : series.map((s, i) => ({ label: s.label, colour: seriesColours[i], icon: s.icon, pattern: patternId(i), dash: dashAt(i) }));
 
   const header = (
-    <div data-part="header" className={cn("flex flex-wrap items-start gap-x-16 gap-y-8", hideTitle ? "justify-end" : "justify-between")}>
+    <div
+      data-part="header"
+      className={cn("flex flex-wrap gap-x-16 gap-y-8", hideTitle ? "justify-end" : "justify-between", hideSummary && !hideTitle ? "min-h-control-sm-height items-center" : "items-start")}
+    >
       <div className={hideTitle ? "sr-only" : "flex min-w-0 flex-1 flex-col gap-4"}>
         <Heading id={titleId} data-part="title" className={cn("m-0 break-words text-content-bold", parts.title)}>
           {title}
         </Heading>
-        <p id={summaryId} data-part="summary" className={cn("m-0 break-words text-caption-regular", parts.summary)}>
+        <p id={summaryId} data-part="summary" className={cn("m-0 break-words text-caption-regular", parts.summary, hideSummary && "sr-only")}>
           {summary}
         </p>
       </div>

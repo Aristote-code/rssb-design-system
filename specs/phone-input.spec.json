@@ -64,6 +64,14 @@
       "description": "The product's error (a required number left empty on submit): \"Enter your mobile number\". Shown in place of the field's own length message."
     },
     {
+      "name": "success",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "What the system checked, in plain words (\"Registered with MTN MoMo to Umucyo Builders Ltd\"): a tick at the end of the box and the sentence in place of the hint, announced politely when it appears. The edge does not change; an error wins over it."
+    },
+    {
       "name": "size",
       "type": "\"sm\" | \"md\" | \"lg\"",
       "values": [

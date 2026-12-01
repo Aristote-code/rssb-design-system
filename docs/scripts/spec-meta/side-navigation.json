@@ -3,7 +3,7 @@
   "name": "SideNavigation",
   "title": "Side navigation",
   "status": "approved",
-  "summary": "The main navigation of a signed-in product: logo and product name, its destinations as links with 20 linear icons, optional counts, collapsible groups of sub-pages and a footer for Settings and the User chip. A floating panel from 1024, a modal drawer opened by the top bar's Menu button below. Not for tabs inside a page or steps of a process.",
+  "summary": "The main navigation of a signed-in product: the RSSB logo, the product's name and the organisation or role, its destinations as links with 20 linear icons, optional counts, collapsible groups of sub-pages and a footer for Settings and the User chip. A full-height bg-subtle panel flush to the window's start edge from 1024 (in the App shell it is part of the canvas (bg-canvas), with no fill or edge of its own), a modal drawer opened by the top bar's Menu button below. Not for tabs inside a page or steps of a process.",
   "group": "navigation",
   "page": "/components/side-navigation",
   "keywords": [
@@ -74,7 +74,7 @@
   },
   "inheritedProps": {
     "className": {
-      "description": "Layout only: shrink-0, sticky top and the height in the app shell (lg:sticky lg:top-16 lg:h-[calc(100dvh_-_var(--rssb-space-32))]). Never colour, width, padding or radius."
+      "description": "Layout only: shrink-0, sticky top and the height in the app shell (lg:sticky lg:top-0 lg:h-dvh). Never colour, width, padding or radius."
     },
     "lang": {
       "description": "The language of the labels when it differs from the page's."
@@ -87,7 +87,7 @@
     "A group is the WAI-ARIA APG Disclosure pattern: a <button> with aria-expanded and aria-controls; Enter or Space toggles it.",
     "Below 1024 the navigation is a modal dialog (APG Dialog (Modal)): the Menu button has aria-expanded and aria-controls; opening moves focus into the drawer and traps it; Escape, the scrim, the close button (\"Close menu\") or following a link closes it; focus returns to the Menu button. The drawer is titled \"Menu\" for screen readers.",
     "Collapsed: labels are visually hidden, not removed, so each link keeps its name (and count); a tooltip shows the label on hover and keyboard focus. The collapse button is named \"Collapse menu\" / \"Expand menu\" with aria-expanded and aria-controls, and keeps focus after it changes.",
-    "Items are at least 40 tall (control-md-height) and fill the panel's width; long Kinyarwanda and French labels wrap, never cut.",
+    "Items are at least 48 tall (control-lg-height: space-12 above and below a 24 line), space-4 apart, and fill the panel's width; long Kinyarwanda and French labels wrap, never cut.",
     "Motion (width change, drawer slide, chevron turn) is duration-fast with ease-standard and off under reduced motion.",
     "The app switcher is an APG menu button named by appsLabel (\"Switch product\"); its items are links (role menuitem) to each product, the current one with aria-current=\"page\" and \"Current\" read as part of its name."
   ],

@@ -1,19 +1,19 @@
 "use client";
 
 import { Button } from "@/registry/ui/button";
-import { Card, CardHeader, CardTitle } from "@/registry/ui/card";
+import { Card, CardDescription, CardHeader, CardTitle } from "@/registry/ui/card";
 import { Chart } from "@/registry/ui/chart";
 import { Grid } from "@/registry/ui/grid";
-import { ListRowCard, ListRowCardGroup } from "@/registry/ui/list-row-card";
 import { PageHeader } from "@/registry/ui/page-header";
 import { StatCard } from "@/registry/ui/stat-card";
 
-/* L6 Dashboard, staff: the work waiting for this officer as the banner with its next step, the
-   figures of the team's week, the queues as shortcuts and one chart of the trend. */
+/* L6 Dashboard, staff: the work waiting for this officer as the page's one hero block with its next
+   step, the figures of the team's week as fill tiles, the queues as shortcuts (fill tiles inside the
+   card: no edge inside an edge) and one chart of the trend. */
 export function OfficerOverview() {
   return (
-    <div className="flex flex-col gap-24">
-      <PageHeader titleAs="h2" title="Dashboard" description="Your work and the benefits team's week." />
+    <>
+      <PageHeader title="Dashboard" hideTitle />
       <StatCard
         variant="banner"
         icon="task-square"
@@ -31,19 +31,30 @@ export function OfficerOverview() {
       <Grid columns={2} gap={24}>
         <Card>
           <CardHeader>
-            <CardTitle as="h3">Queues</CardTitle>
+            <CardTitle as="h2">Queues</CardTitle>
           </CardHeader>
-          <ListRowCardGroup aria-label="Queues">
-            <ListRowCard href="#unassigned" icon="clipboard-text" title="Unassigned" description="12 cases, oldest 6 days" />
-            <ListRowCard href="#overdue" icon="clock" title="Overdue" description="2 cases past their target date" />
-          </ListRowCardGroup>
+          <ul aria-label="Queues" className="m-0 flex list-none flex-col gap-8 p-0">
+            <li>
+              <Card variant="subtle" padding="md">
+                <CardHeader>
+                  <CardTitle href="#unassigned">Unassigned</CardTitle>
+                  <CardDescription>12 cases, oldest 6 days</CardDescription>
+                </CardHeader>
+              </Card>
+            </li>
+            <li>
+              <Card variant="subtle" padding="md">
+                <CardHeader>
+                  <CardTitle href="#overdue">Overdue</CardTitle>
+                  <CardDescription>2 cases past their target date</CardDescription>
+                </CardHeader>
+              </Card>
+            </li>
+          </ul>
         </Card>
         <Card>
-          <CardHeader>
-            <CardTitle as="h3">Decisions</CardTitle>
-          </CardHeader>
           <Chart
-            hideTitle
+            hideSummary
             title="Decisions by week"
             summary="The team decided between 58 and 71 cases a week over the last four weeks."
             categoryLabel="Week"
@@ -58,6 +69,6 @@ export function OfficerOverview() {
           />
         </Card>
       </Grid>
-    </div>
+    </>
   );
 }

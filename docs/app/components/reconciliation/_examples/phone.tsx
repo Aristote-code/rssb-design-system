@@ -18,8 +18,8 @@ const DEPENDANTS = [
    a word for the result. The decision stays in the sticky footer. */
 export function SurvivorsComparePhone() {
   return (
-    <div className="flex flex-col gap-24">
-      <PageHeader titleAs="h2" backHref="#case" backLabel="Case SRV-2026-0031" title="Compare the two claims" description="Survivors' benefit for the late Habimana Joseph." />
+    <>
+      <PageHeader title="Compare the two claims" />
       <Alert variant="warning" title="The claims list different dependants">
         Check each one against the civil register.
       </Alert>
@@ -50,6 +50,6 @@ export function SurvivorsComparePhone() {
         <Button variant="outline">Ask for documents</Button>
         <Button>Decide dependants</Button>
       </ActionFooter>
-    </div>
+    </>
   );
 }

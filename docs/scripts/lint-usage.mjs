@@ -53,6 +53,8 @@
 //                           docs chrome (components/icons), lucide, react-icons, heroicons, iconsax,
 //                           .svg files and other icon libraries
 //   raw-svg                 a hand-written <svg> in product UI (draw icons with <Icon>)
+//   side-nav-logo           <SideNavigationHeader> without logo: every side menu starts with the RSSB
+//                           logo (logo={<img src="/rssb-logo.svg" alt="" />}), then the product's name
 //
 // Classes are read from className attributes and cn()/clsx()/cva()/twMerge() arguments, and checked
 // against the RSSB preset (registry/tailwind/rssb-preset.cjs) and the docs config (chrome keys).
@@ -92,6 +94,7 @@ export const RULES = [
   "icon-label",
   "icon-import",
   "raw-svg",
+  "side-nav-logo",
 ];
 
 export const EXCLUDED = [
@@ -650,6 +653,9 @@ function lintScript(ctx, text, file, add) {
           add(at, "unknown-value", `${name}="${lit.value}" is not a ${tag} ${name}`, alias ? `use ${alias}` : `allowed: ${p.values.join(" | ")}`);
         }
       }
+    }
+    if (tag === "SideNavigationHeader" && !hasSpread && !props.has("logo")) {
+      add(node.getStart(sf), "side-nav-logo", "SideNavigationHeader has no logo: every side menu starts with the RSSB logo", 'add logo={<img src="/rssb-logo.svg" alt="" />}');
     }
     const iconOnly = props.get("iconOnly");
     if (tag === "Button" && iconOnly && literalOf(iconOnly.initializer).value !== false && !hasSpread && !props.has("aria-label") && !props.has("aria-labelledby")) {

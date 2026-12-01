@@ -334,7 +334,7 @@ function desktopRules(data, T, add, pattern) {
   for (const level of [2, 3]) for (const view of new Set(data.headings.map((h) => h.view))) {
     const styles = new Map();
     for (const h of data.headings.filter((x) => x.level === level && x.inCard && x.inScope && x.view === view)) styles.set(`${h.size}/${h.weight}`, h);
-    if (styles.size > 1) add("global/mixed-card-titles", [...styles.values()][1].sel, `card and table titles (h${level}) in ${styles.size} styles: ${[...styles.keys()].join(", ")}`, "one title style per view", 'size="lg" on the CardTitle beside a TableToolbar title');
+    if (styles.size > 1) add("global/mixed-card-titles", [...styles.values()][1].sel, `card and table titles (h${level}) in ${styles.size} styles: ${[...styles.keys()].join(", ")}`, "one title style per view", 'the default CardTitle size (content-bold) beside a TableToolbar title, the same style');
   }
   for (const t of data.tables) {
     if (t.rows >= 5 && !t.pagination) add("pattern/list-no-pagination", t.sel, `a table of ${t.rows} rows with no Pagination`, "Pagination (or load more) under the rows, with the summary", "add PaginationSummary and Pagination", { severity: pattern === "list-page" ? "error" : "warning" });

@@ -13,8 +13,8 @@ import { Select, SelectItem } from "@/registry/ui/select";
    in the sticky footer. */
 export function EmployerRegistrationPhone() {
   return (
-    <div className="flex flex-col gap-24">
-      <PageHeader titleAs="h2" title="Register your company" description="Your answers are saved as you type." />
+    <>
+      <PageHeader title="Register your company" description="Your answers are saved as you type." />
       <SectionNav
         label="Registration sections"
         layout="horizontal"
@@ -25,11 +25,11 @@ export function EmployerRegistrationPhone() {
         ]}
       />
       <form className="flex flex-col" onSubmit={(e) => e.preventDefault()}>
-        <FormSection id="reg-company" as="h3" title="Company" layout="stacked">
+        <FormSection id="reg-company" as="h2" title="Company" layout="stacked">
           <Input required label="Company name" defaultValue="Umucyo Builders Ltd" />
           <Input required label="TIN" inputMode="numeric" defaultValue="103445829" />
         </FormSection>
-        <FormSection id="reg-address" as="h3" title="Address" layout="stacked">
+        <FormSection id="reg-address" as="h2" title="Address" layout="stacked">
           <Select required label="District" defaultValue="gasabo">
             <SelectItem value="gasabo">Gasabo</SelectItem>
             <SelectItem value="kicukiro">Kicukiro</SelectItem>
@@ -39,6 +39,6 @@ export function EmployerRegistrationPhone() {
           <Button type="submit">Submit registration</Button>
         </ActionFooter>
       </form>
-    </div>
+    </>
   );
 }

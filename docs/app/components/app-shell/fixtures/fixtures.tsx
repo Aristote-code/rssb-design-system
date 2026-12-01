@@ -2,11 +2,14 @@
 
 import { AppShell, useRouteFocus, type AppShellLayout, type AppShellVariant } from "@/registry/ui/app-shell";
 import { BottomNavigationItem } from "@/registry/ui/bottom-navigation";
+import { BreadcrumbItem, Breadcrumbs } from "@/registry/ui/breadcrumbs";
 import { Button } from "@/registry/ui/button";
+import { DropdownMenuItem } from "@/registry/ui/dropdown-menu";
 import { Link } from "@/registry/ui/link";
 import { PageHeader } from "@/registry/ui/page-header";
 import { SideNavigationFooter, SideNavigationHeader, SideNavigationItem, SideNavigationSection } from "@/registry/ui/side-navigation";
 import { TopBar, TopBarNotifications, TopBarSearchTrigger } from "@/registry/ui/top-bar";
+import { UserChip } from "@/registry/ui/user-chip";
 import { useState } from "react";
 
 export type ShellCase = {
@@ -59,7 +62,7 @@ export function Shell({ variant, layout = "auto", contained = false, defaultColl
       navigation={
         variant === "public" ? undefined : (
           <>
-            <SideNavigationHeader title={rw(kin, "Claims desk", "Ibiro by'ubusabe")} subtitle="RSSB" />
+            <SideNavigationHeader logo={<img src="/rssb-logo.svg" alt="" />} title={rw(kin, "Claims desk", "Ibiro by'ubusabe")} subtitle="RSSB" />
             <SideNavigationSection>
               {item("queue", "task-square", "My queue", "Ibyo nshinzwe")}
               {item("members", "people", "Members", "Abanyamuryango")}
@@ -90,8 +93,18 @@ export function Shell({ variant, layout = "auto", contained = false, defaultColl
         variant === "public" ? (
           <TopBar logo={<span className="text-content-bold text-primary">RSSB</span>} />
         ) : (
-          <TopBar search={<TopBarSearchTrigger label="Search by case ID" shortcut={false} />}>
+          <TopBar
+            breadcrumbs={
+              <Breadcrumbs>
+                <BreadcrumbItem>{rw(kin, route === "queue" ? "My queue" : route.charAt(0).toUpperCase() + route.slice(1), "Ibyo nshinzwe")}</BreadcrumbItem>
+              </Breadcrumbs>
+            }
+            search={<TopBarSearchTrigger label="Search by case ID" shortcut={false} />}
+          >
             <TopBarNotifications count={1} />
+            <UserChip name="Mugisha Patrick" role="Claims officer">
+              <DropdownMenuItem leadingIcon="logout">Sign out</DropdownMenuItem>
+            </UserChip>
           </TopBar>
         )
       }

@@ -2,8 +2,11 @@
 //
 // 0. Source: table.tsx styles itself with RSSB preset classes only.
 // 1. Structure: <table> with <caption>, th scope="col", a focusable role="region" named by the caption.
-// 2. Density: rows at least 56 (comfortable) and 44 (compact), header rows as tall as body rows.
-// 3. Colours: header bg-subtle / text-secondary, selected row bg-primary-subtle.
+// 2. Density: rows at least 56 (comfortable) and 44 (compact); the header row 48 (comfortable) or as
+//    tall as the rows (compact).
+// 3. Colours: no fill band in the header (bg-surface), caption-medium text-secondary over a
+//    border-default hairline; no line under the last row; row hover bg-subtle; selected row
+//    bg-primary-subtle; radius-xl frame.
 // 4. Sorting: the sort button toggles aria-sort ascending / descending.
 // 5. Row actions: the more Button is named for its row and opens a menu (Escape closes it).
 // 6. Expandable rows: aria-expanded / aria-controls; Enter opens and closes the detail row.
@@ -63,12 +66,27 @@ section("STRUCTURE AND DENSITY");
     check(r.named, `${cse}: the scrolling region is focusable and named by the caption`);
     check(r.scope, `${cse}: every header cell is th scope="col"`);
     check(r.rows.every((h) => h >= min - 0.5), `${cse}: body rows at least ${min} (${r.rows.map(Math.round).join(", ")})`);
-    check(Math.abs(r.head - Math.min(...r.rows)) <= 1 || r.head >= min - 0.5, `${cse}: header row ${Math.round(r.head)} at least ${min}`);
+    const headWant = cse.startsWith("comfortable") ? 48 : 44;
+    check(Math.abs(r.head - headWant) <= 0.5, `${cse}: header row ${Math.round(r.head)} tall (want ${headWant})`);
   }
   const headBg = await page.locator('[data-case="comfortable-scroll"] thead th').first().evaluate((el) => getComputedStyle(el).backgroundColor);
-  const headFg = await page.locator('[data-case="comfortable-scroll"] thead th').nth(1).evaluate((el) => getComputedStyle(el).color);
-  check(headBg === (await tokenColour(page, "bg-subtle", "backgroundColor")), "header fill is bg-subtle");
-  check(headFg === (await tokenColour(page, "text-secondary")), "header label is text-secondary");
+  const head = await page.locator('[data-case="comfortable-scroll"] thead th').nth(1).evaluate((el) => {
+    const s = getComputedStyle(el);
+    return { fg: s.color, type: `${s.fontSize}/${s.fontWeight}`, line: [s.borderBottomWidth, s.borderBottomColor] };
+  });
+  check(headBg === (await tokenColour(page, "bg-surface", "backgroundColor")), "no fill band in the header: bg-surface, as the rows");
+  check(head.fg === (await tokenColour(page, "text-secondary")) && head.type === "14px/500", `header label is caption-medium text-secondary (${head.type})`);
+  check(head.line[0] === "1px" && head.line[1] === (await tokenColour(page, "border-default", "borderBottomColor")), "a border-default hairline under the header row");
+  const last = await page.locator('[data-case="comfortable-scroll"] tbody tr:last-child td').first().evaluate((el) => getComputedStyle(el).borderBottomWidth);
+  check(last === "0px", `no hairline under the last row (${last})`);
+  const frame = await page.locator('[data-case="comfortable-scroll"] [data-rssb="table"]').evaluate((el) => [getComputedStyle(el).borderTopLeftRadius, getComputedStyle(el).boxShadow]);
+  check(frame[0] === "16px" && frame[1] === "none", `the frame is a page-level card: radius-xl, no shadow (${frame})`);
+  const row = page.locator('[data-case="comfortable-scroll"] tbody tr:not([data-selected])').first();
+  await row.hover();
+  await page.waitForTimeout(250);
+  const hoverBg = await row.evaluate((el) => getComputedStyle(el).backgroundColor);
+  check(hoverBg === (await tokenColour(page, "bg-subtle", "backgroundColor")), "row hover: bg-subtle across the row");
+  await page.mouse.move(0, 0);
   const selBg = await page.locator('[data-case="comfortable-scroll"] tbody tr[data-selected]').evaluate((el) => getComputedStyle(el).backgroundColor);
   check(selBg === (await tokenColour(page, "bg-primary-subtle", "backgroundColor")), "selected row is bg-primary-subtle");
   const amount = await page.locator('[data-case="comfortable-scroll"] tbody td[data-align="end"]').first().evaluate((el) => ({ a: getComputedStyle(el).textAlign, n: getComputedStyle(el).fontVariantNumeric }));

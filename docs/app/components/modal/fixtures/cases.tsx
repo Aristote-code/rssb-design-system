@@ -87,6 +87,25 @@ export function ModalCases() {
         </Modal>
       </Case>
 
+      {(["success", "warning", "error"] as const).map((result) => (
+        <Case key={result} id={`result-${result}`}>
+          <Modal>
+            <Trigger id={`result-${result}`} label={`Open ${result} result`} />
+            <ModalContent>
+              <ModalHeader result={result}>
+                <ModalTitle>{result === "success" ? "Payment received" : result === "warning" ? "Claim sent, one document missing" : "Payment not made"}</ModalTitle>
+                <ModalDescription>{result === "error" ? "No money was taken. Check the number, or pay by bank transfer." : "We sent the details to your phone."}</ModalDescription>
+              </ModalHeader>
+              <ModalFooter>
+                <ModalClose>
+                  <Button data-testid="confirm">{result === "error" ? "Check the number" : "Done"}</Button>
+                </ModalClose>
+              </ModalFooter>
+            </ModalContent>
+          </Modal>
+        </Case>
+      ))}
+
       <Case id="no-description">
         <Modal>
           <Trigger id="no-description" label="Open title only" />

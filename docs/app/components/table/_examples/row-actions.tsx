@@ -5,6 +5,7 @@ import { Badge } from "@/registry/ui/badge";
 import { Button } from "@/registry/ui/button";
 import { DropdownMenuItem, DropdownMenuSeparator } from "@/registry/ui/dropdown-menu";
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow, TableRowActions } from "@/registry/ui/table";
+import { Link } from "@/registry/ui/link";
 
 const CLAIMS = [
   { id: "CLM-2026-0142", patient: "Uwase Aline", amount: 184_500, status: "Submitted" },
@@ -34,9 +35,9 @@ export function ClaimRowActions() {
           {CLAIMS.map((c) => (
             <TableRow key={c.id}>
               <TableCell primary>
-                <a href={`#${c.id}`} className="rounded-sm text-caption-medium text-link underline hover:text-link-hover focus-visible:focus-ring">
+                <Link variant="cell" href={`#${c.id}`}>
                   {c.id}
-                </a>
+                </Link>
               </TableCell>
               <TableCell>{c.patient}</TableCell>
               <TableCell align="end">{c.amount.toLocaleString("en-US")}</TableCell>

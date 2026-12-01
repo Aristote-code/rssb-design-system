@@ -10,10 +10,10 @@ import { PageHeader } from "@/registry/ui/page-header";
    second way to start is secondary and comes first. No empty Table, no tour. */
 export function NoEmployeesYet() {
   return (
-    <div className="flex flex-col gap-24">
-      <PageHeader titleAs="h2" title="Employees" description="The people you declare and pay contributions for." />
+    <>
+      <PageHeader title="Employees" hideTitle />
       <EmptyState
-        titleAs="h3"
+        titleAs="h2"
         icon="profile-2user"
         media={<NoEmployeesIllustration />}
         title="No employees yet"
@@ -25,6 +25,6 @@ export function NoEmployeesYet() {
           </>
         }
       />
-    </div>
+    </>
   );
 }

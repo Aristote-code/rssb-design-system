@@ -18,16 +18,25 @@
  *     </TableToolbar>
  *   }>
  *
- *   TableToolbar         the named group: title and count, then the tools in a wrapping row; the
- *                        bulk bar in their place while selectedCount is more than 0
+ *   TableToolbar         the named group, one row: title and count at the start, then at the end of
+ *                        the same row the search, the filters and TableToolbarActions; the tools
+ *                        drop under the title only when the row cannot hold both: the search full
+ *                        width, then the filters, then the actions on a line of their own, full
+ *                        width (the filled button last, never alone at the end of a line). The bulk bar takes the whole row's place
+ *                        while selectedCount is more than 0, at the same height
  *   TableToolbarActions  the table's own actions, pushed to the end of the row
  *   TableColumnsMenu     "Columns": an sm outline Button that opens a Dropdown menu with a checkbox
  *                        item per column; a column that must stay (the name) is ticked and disabled,
  *                        and the last shown column cannot be hidden
  *
- * Measured on Untitled UI's tables (title with a count badge, sm 36 controls, search at the start,
- * actions at the end) and filter bars, and on AlignUI's data table (a selection column with a
- * select-all checkbox). Every control in the row is sm (36).
+ * Measured on Untitled UI's tables (title with a count badge, sm 36 controls) and filter bars, on
+ * AlignUI's data table (a selection column with a select-all checkbox) and on Wise's transactions
+ * (title | search | filters on one row). The title is content-bold (16/24), the same style as the
+ * default CardTitle, so a table and the cards beside it read as one set of section titles; the search is 320 wide on the row (it grows when the tools wrap); every control in the
+ * row is sm (36), space-8 apart, space-16 from the title.
+ *
+ * RSSB-GAP: token · table-toolbar-search-width (320) · the search's width on the row · uses
+ * top-bar-search-max-width (the same value and role: one search field in a bar) · no token of its own
  *
  * Keyboard: Tab moves through the tools in order. When the bulk bar replaces the tools, the count
  * is announced (polite); "Clear selection" clears it, and focus then goes to the first tool.
@@ -42,7 +51,7 @@ import { Button } from "./button";
 import { DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuLabel, DropdownMenuTrigger } from "./dropdown-menu";
 
 /**
- * Colour classes per part, read by npm run check:contrast and npm run specs. The title is a card
+ * Colour classes per part, read by npm run check:contrast and npm run specs. The title is a section
  * title on the Table's bg-surface frame; the count text-secondary beside it; the bulk bar's count
  * text-primary. The controls are the components' own.
  */
@@ -84,7 +93,7 @@ export const defaultTableToolbarText: TableToolbarText = {
 export type TableToolbarProps = Omit<React.HTMLAttributes<HTMLDivElement>, "children" | "role" | "title"> & {
   /** What the tools act on, from the translation files ("Claims"). Names the group for screen readers. */
   label: string;
-  /** The table's title, shown at the start (feature-bold): "Claims". Leave out when a heading above the table names it. */
+  /** The table's title, at the start of the row (content-bold, as the default CardTitle), the tools at its end: "Claims". Leave out when a heading above the table names it. */
   title?: React.ReactNode;
   /** The heading level of the title: h2 (default) or h3 under a page section. */
   titleAs?: "h2" | "h3" | "h4";
@@ -102,7 +111,7 @@ export type TableToolbarProps = Omit<React.HTMLAttributes<HTMLDivElement>, "chil
   children?: React.ReactNode;
 };
 
-/** The row above a Table's rows: title and count, then search, filters and actions in a wrapping row of sm controls (gap space-8); the bulk bar while rows are selected. className is layout only. */
+/** The row above a Table's rows: title and count at the start, search, filters and actions at the end of the same row (sm controls, gap space-8), wrapping under the title only when they do not fit; the bulk bar in the row's place while rows are selected. className is layout only. */
 export const TableToolbar = React.forwardRef<HTMLDivElement, TableToolbarProps>(function TableToolbar(
   { label, title, titleAs: Heading = "h2", count, selectedCount = 0, bulkActions, onClearSelection, text: textProp, className, children, ...props },
   ref,
@@ -126,16 +135,51 @@ export const TableToolbar = React.forwardRef<HTMLDivElement, TableToolbarProps>(
     root.current?.querySelector<HTMLElement>("[data-part=tools] input, [data-part=tools] button:not(:disabled)")?.focus();
   }, [bulk]);
 
+  /* One row: the title and count at the start, the tools at the end, centred on one line, the search
+     at its 320. When the row cannot hold the title, space-16 and the tools at their own widths, the
+     tools wrap to a line of their own under the title and the search grows to the full width. The
+     toolbar measures its own width and its content (a ResizeObserver), not the window: a narrow card
+     on a wide screen stacks the same way. Without a title the tools are the row: search at the start,
+     actions at the end. The bulk bar takes the whole row's place at the same height. */
+  const [stacked, setStacked] = React.useState(false);
+  const titled = Boolean(title) && !bulk;
+  const useIsoLayoutEffect = typeof window === "undefined" ? React.useEffect : React.useLayoutEffect;
+  useIsoLayoutEffect(() => {
+    const el = root.current;
+    if (!el || !titled) return;
+    const measure = () => {
+      const css = getComputedStyle(el);
+      const gap = parseFloat(css.columnGap) || 0;
+      const search = parseFloat(css.getPropertyValue("--rssb-top-bar-search-max-width")) || 0;
+      const head = el.querySelector<HTMLElement>("[data-part=title]");
+      const tools = el.querySelector<HTMLElement>("[data-part=tools]");
+      if (!head || !tools) return;
+      const inner = parseFloat(getComputedStyle(tools).columnGap) || 0;
+      const headWidth = [...head.children].reduce((w, c, i) => w + c.getBoundingClientRect().width + (i ? parseFloat(getComputedStyle(head).columnGap) || 0 : 0), 0);
+      const items = [...tools.children] as HTMLElement[];
+      const toolsWidth = items.reduce((w, c, i) => w + (c.dataset.rssb === "search-field" ? search : c.getBoundingClientRect().width) + (i ? inner : 0), 0);
+      setStacked(Math.ceil(headWidth + gap + toolsWidth) > Math.floor(el.clientWidth));
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [titled, count, children]);
+
   return (
-    <div ref={setRefs} role="group" aria-label={label} data-rssb="table-toolbar" data-bulk={bulk ? "" : undefined} {...props} className={cn("flex w-full min-w-0 flex-col gap-16", className)}>
-      {title && !bulk ? (
-        <div data-part="title" className="flex min-w-0 flex-wrap items-baseline gap-8">
-          <Heading className={cn("text-feature-bold", colours.title.fg)}>{title}</Heading>
-          {count ? <span className={cn("text-caption-regular", colours.count.fg)}>{count}</span> : null}
-        </div>
-      ) : null}
+    <div
+      ref={setRefs}
+      role="group"
+      aria-label={label}
+      data-rssb="table-toolbar"
+      data-bulk={bulk ? "" : undefined}
+      data-titled={title ? "" : undefined}
+      {...props}
+      data-stacked={titled && stacked ? "" : undefined}
+      className={cn("flex w-full min-w-0 gap-16", titled && stacked ? "flex-col items-stretch" : "items-center", className)}
+    >
       {bulk ? (
-        <div data-part="bulk" className="flex min-h-control-sm-height min-w-0 flex-wrap items-center gap-8">
+        <div data-part="bulk" className="flex min-h-control-sm-height min-w-0 flex-1 flex-wrap items-center gap-8">
           <p className={cn("me-8 text-content-bold", colours.selected.fg)}>{text.selected(selectedCount)}</p>
           {bulkActions}
           {onClearSelection ? (
@@ -153,9 +197,27 @@ export const TableToolbar = React.forwardRef<HTMLDivElement, TableToolbarProps>(
           ) : null}
         </div>
       ) : (
-        <div data-part="tools" className="flex min-w-0 flex-wrap items-center gap-8">
-          {children}
-        </div>
+        <>
+          {title ? (
+            <div data-part="title" className="flex min-h-control-sm-height min-w-0 flex-1 flex-wrap items-center gap-x-8">
+              <Heading className={cn("m-0 text-content-bold", colours.title.fg)}>{title}</Heading>
+              {count ? <span className={cn("text-caption-regular", colours.count.fg)}>{count}</span> : null}
+            </div>
+          ) : null}
+          <div
+            data-part="tools"
+            className={cn(
+              "flex min-w-0 items-center gap-8",
+              !title
+                ? "flex-1 flex-wrap [&>[data-rssb=search-field]]:flex-[0_1_var(--rssb-top-bar-search-max-width)]"
+                : stacked
+                  ? "flex-wrap [&>[data-rssb=search-field]]:basis-full [&>[data-part=actions]]:ms-0 [&>[data-part=actions]]:basis-full [&>[data-part=actions]>*]:flex-1"
+                  : "shrink-0 justify-end [&>[data-rssb=search-field]]:flex-[0_0_var(--rssb-top-bar-search-max-width)]",
+            )}
+          >
+            {children}
+          </div>
+        </>
       )}
       <span role="status" className="sr-only">
         {bulk ? text.selected(selectedCount) : ""}

@@ -35,7 +35,7 @@
   "states": {
     "default": {
       "trigger": "At rest.",
-      "behaviour": "Title feature-bold in text-primary; description content-regular and meta caption-regular in text-secondary; a border-default divider 16 under the title row. The header itself has no hover, focus or disabled state: the back link, Breadcrumbs, Buttons and menu inside it have their own."
+      "behaviour": "Title feature-bold (24/32) in text-primary (with hideTitle, visually hidden: still the h1); description content-regular and meta caption-regular in text-secondary; no line under the title row by default (divider draws a border-default line 16 under it). The header itself has no hover, focus or disabled state: the back link, Breadcrumbs, Buttons and menu inside it have their own."
     },
     "record": {
       "trigger": "avatar is set (with badge and meta as needed).",
@@ -48,6 +48,10 @@
     "back-button": {
       "trigger": "onBack without backHref.",
       "behaviour": "The back link is a <button> with the back link's look (the RSSB Link, standalone sm, arrow-left), for a step back without an address (router.back(), the previous step of a phone flow)."
+    },
+    "intro": {
+      "trigger": "illustration given.",
+      "behaviour": "The row lays out as an intro: title, sentence and action stacked at the start, the illustration at the end from 640 (hidden below); a dev warning with avatar, icon, badge, meta or hideTitle."
     }
   },
   "slots": {
@@ -55,7 +59,8 @@
     "avatar": "One RSSB Avatar at size xl with the record's name, decorative (the title says the name); kind=\"organisation\" for an employer.",
     "badge": "One RSSB Badge at size md: the record's status, with showIcon for success, warning and error.",
     "actions": "RSSB Buttons at md (sm inside a panel), the main action last, at most one primary; further actions in a Dropdown menu behind an outline icon Button.",
-    "icon": "A record header for a claim, an application or a case: an RSSB icon name (document-text, health, briefcase), drawn bulk at 24 on a 64 round bg-primary-subtle holder (icon-brand), 16 before the text, in place of the avatar. Decorative."
+    "icon": "A record header for a claim, an application or a case: an RSSB icon name (document-text, health, briefcase), drawn bulk at 24 on a 64 round bg-primary-subtle holder (icon-brand), 16 before the text, in place of the avatar. Decorative.",
+    "illustration": "The intro of a landing page that opens a group of services: one RSSB illustration (160 by 120, decorative) at the end of the row, 24 from the text and centred on it; left out below 640. The title, one sentence (description) and at most one action (actions, 16 under the sentence) stack at the start. Not tinted."
   },
   "inheritedProps": {
     "id": {
@@ -113,7 +118,7 @@
     },
     {
       "id": "tabs",
-      "relation": "Tabs under a page header: set divider={false} so the tab list's line is the only one."
+      "relation": "Tabs under a page header: leave divider off, so the tab list's line is the only one."
     },
     {
       "id": "description-list",

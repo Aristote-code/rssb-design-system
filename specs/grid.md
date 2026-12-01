@@ -21,7 +21,7 @@ export function Figures() {
 
 1. **Like things side by side:** figures on a dashboard, cards, services, documents. Use Grid, never a hand-written `grid-cols-3` or `grid-cols-4` (they keep their columns on a phone).
 2. **`columns` is the count from 1024:** 2, 3 (default) or 4. Below 640 there is always one column and from 640 two. There is no other breakpoint and no five or six columns: more items wrap onto the next row.
-3. **`gap` from the spacing scale:** 16 (default) for related cards and figures, 24 for cards in a section, 32 between groups. Never a gap class on the Grid.
+3. **`gap` from the spacing scale:** leave it out for the page rhythm (16 below 1024, 24 from 1024: cards in a row on a wide screen); 16 for related cards at every width, 24 for cards in a section, 32 between groups. Never a gap class on the Grid.
 4. **A list of things is a list:** `as="ul"` with an `<li>` per item and an `aria-label` ("Your figures"). Give each `<li>` `className="grid"` so the card inside is as tall as its row.
 5. **Not a Stack.** A row or column with a gap is a flex parent with a spacing class (`flex flex-col gap-16`, `flex flex-wrap gap-8`); there is no Stack component.
 6. **Not for records or pairs.** Records people compare by column are a Table; label and value pairs are a DescriptionList (it has its own `columns`).

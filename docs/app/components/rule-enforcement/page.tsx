@@ -14,10 +14,10 @@ const today = all.filter((r) => !r.rule.includes("/")).length;
 const byKind = (k: string) => all.filter((r) => r.check === k).length;
 
 // What the checker (checker/ in this repository) runs; checker/test/run.mjs keeps these numbers true.
-const STATIC_RULES = 66; // global/ and pattern/ rules read from the source, each with a failing and a passing case
+const STATIC_RULES = 67; // global/ and pattern/ rules read from the source, each with a failing and a passing case
 const PATTERN_LINT = { total: 64, automated: 47 };
 const PATTERN_RENDER = { total: 24, automated: 3 };
-const PATTERN_REVIEW = 93;
+const PATTERN_REVIEW = 94;
 
 const INSTALL = `# in the product, with the design-system repository beside it
 npm install --save-dev ../rb-design-system/checker

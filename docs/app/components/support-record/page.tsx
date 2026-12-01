@@ -2,9 +2,6 @@ import type { Metadata } from "next";
 import { ExampleWidth } from "@/components/docs/ExampleWidth";
 import { PatternDocPage, patternSource, type Pattern } from "@/components/docs/PatternDocPage";
 import { Code } from "@/components/docs/Typography";
-import { Phone, Screen } from "../_patterns/shell";
-import { CallCentreRecord } from "./_examples/desktop";
-import { FieldRecordPhone } from "./_examples/phone";
 import { SupportLooking, SupportNoAccess, SupportNoNotes, SupportNotFound } from "./_examples/states";
 
 export const metadata: Metadata = { title: "Support record" };
@@ -20,32 +17,18 @@ const pattern: Pattern = {
   examples: [
     {
       id: "call-centre",
-      title: "Staff: call-centre record at 1280",
+      title: "Staff: call-centre record",
       notes: [
         "The Lookup stays at the top for the next caller. The record (header, Tabs) is on the left; the call notes are beside it, so the agent reads the last calls and logs this one on any tab.",
         "Write a note and post it: it appears first, with your name; Internal hides it from the member.",
       ],
       code: src("desktop"),
-      render: (
-        <ExampleWidth id="call-centre" width="full">
-          <Screen id="support-desktop" variant="staff" current="members">
-            <CallCentreRecord />
-          </Screen>
-        </ExampleWidth>
-      ),
     },
     {
       id: "field-phone",
       title: "Staff: a record in the field at 390",
       notes: ["One column in the order of the call: the header, the facts, then the notes with the composer. No Tabs and no side panel on a phone."],
       code: src("phone"),
-      render: (
-        <ExampleWidth id="field-phone" width="form">
-          <Phone id="support-phone" variant="staff" current="members">
-            <FieldRecordPhone />
-          </Phone>
-        </ExampleWidth>
-      ),
     },
   ],
   donts: [
@@ -86,7 +69,7 @@ const pattern: Pattern = {
   breakpoints: [
     { width: "From 1024", what: "The record and the notes Card side by side under the Lookup." },
     { width: "640 to 1023", what: "The notes Card moves under the record; the Tabs scroll sideways." },
-    { width: "Below 640", what: "One column, no Tabs: header, facts, notes; the back link returns to the search." },
+    { width: "Below 640", what: "One column, no Tabs: header, facts, notes; the breadcrumb's short form returns to the list." },
   ],
   writing: [
     "The Lookup's label lists what it takes: \"National ID, RSSB number or phone\".",

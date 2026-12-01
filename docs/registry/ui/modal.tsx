@@ -24,6 +24,11 @@
  * icon.tsx, icon-data.ts, featured-icon.tsx), the RSSB tokens (tokens.css) and Tailwind preset (rssb-preset.cjs), Tailwind CSS
  * 3.4+ and the cn helper. Every class is an RSSB preset class or reads an RSSB token.
  *
+ * A result (ModalHeader result="success" | "warning" | "error"): the FeaturedIcon of the result's
+ * status icon in its tone above the title; the title says what happened in words, one sentence says
+ * what happens next, then the actions (the main one primary for every result). For a result the
+ * person must acknowledge before going on; otherwise a Toast or the confirmation page.
+ *
  * Keyboard (APG Dialog): opening moves focus to the first focusable element inside (the first
  * field of a form; in an alertdialog the first footer button, which is the safe choice); Tab and
  * Shift+Tab cycle inside; Escape closes (in an alertdialog Escape is the safe choice); focus goes
@@ -44,6 +49,17 @@ export type ModalAlign = "start" | "center";
 
 /** Tone of the icon holder in ModalHeader. */
 export type ModalIconTone = "primary" | "success" | "warning" | "error";
+
+/** The result a modal reports (ModalHeader result): success (done), warning (done, with something still to do), error (it failed). */
+export type ModalResult = "success" | "warning" | "error";
+
+/* The one icon of each result: the RSSB status icons, as the Badge and the Alert use them, so a result
+   never gets two different icons. */
+const resultIcons: Record<ModalResult, IconName> = {
+  success: "status-success",
+  warning: "status-warning",
+  error: "status-error",
+};
 
 /**
  * Colour classes per part, read by npm run check:contrast: the panel (bg-raised) under the title
@@ -297,24 +313,32 @@ export type ModalHeaderProps = React.HTMLAttributes<HTMLDivElement> & {
   iconTone?: ModalIconTone;
   /** An illustration above the title in place of the icon (align="center" notices), decorative, up to empty-state-media (64) tall. */
   media?: React.ReactNode;
+  /** A result the person must acknowledge before going on: the FeaturedIcon of the result's status icon in its tone (success, warning, error) above the title, in place of icon and iconTone. The title says in words what happened ("Payment received", "Payment failed"), the description what happens next; the main Button stays primary for every result. No confetti, no coloured strip. */
+  result?: ModalResult;
   /** ModalTitle, then an optional ModalDescription. */
   children: React.ReactNode;
 };
 
 /** The top of the modal: an optional icon or illustration, the title and the description. Leaves room for the close button. */
-export const ModalHeader = React.forwardRef<HTMLDivElement, ModalHeaderProps>(function ModalHeader({ icon, iconTone = "primary", media, className, children, ...props }, ref) {
+export const ModalHeader = React.forwardRef<HTMLDivElement, ModalHeaderProps>(function ModalHeader({ icon: iconProp, iconTone: toneProp = "primary", media, result, className, children, ...props }, ref) {
   const { align, alert } = React.useContext(ModalContext);
+  if (process.env.NODE_ENV !== "production" && result && (iconProp || media != null)) {
+    console.warn("ModalHeader: result draws its own status icon; leave out icon, iconTone and media.");
+  }
+  const icon = result ? resultIcons[result] : iconProp;
+  const iconTone: ModalIconTone = result ?? toneProp;
   const center = align === "center";
-  const hasMedia = media != null || Boolean(icon);
+  const shownMedia = result ? null : media;
+  const hasMedia = shownMedia != null || Boolean(icon);
   /* The close button (40, space-12 from the corner) sits over the header's end: the title keeps
      space-64 clear of that edge. A centred header keeps the same space on both sides, unless an icon
      or illustration pushes the title below the button. */
   const room = alert ? "" : center ? (hasMedia ? "" : "px-64 sm:px-64") : "pe-64 sm:pe-64";
   return (
-    <div ref={ref} {...props} data-part="header" className={cn("flex shrink-0 flex-col gap-16", inset, center ? "items-center text-center" : "items-start", room, className)}>
-      {media != null ? (
+    <div ref={ref} {...props} data-part="header" data-result={result} className={cn("flex shrink-0 flex-col gap-16", inset, center ? "items-center text-center" : "items-start", room, className)}>
+      {shownMedia != null ? (
         <div aria-hidden="true" data-part="media" className="flex shrink-0 items-center justify-center">
-          {media}
+          {shownMedia}
         </div>
       ) : icon ? (
         <FeaturedIcon data-part="icon" icon={icon} variant="ring" tone={iconTone} size="xl" />

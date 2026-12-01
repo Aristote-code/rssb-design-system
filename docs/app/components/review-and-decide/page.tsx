@@ -3,9 +3,6 @@ import { DocTable } from "@/components/docs/DocTable";
 import { ExampleWidth } from "@/components/docs/ExampleWidth";
 import { PatternDocPage, patternSource, type Pattern } from "@/components/docs/PatternDocPage";
 import { Code, P } from "@/components/docs/Typography";
-import { Phone, Screen } from "../_patterns/shell";
-import { InjuryClaimReview } from "./_examples/desktop";
-import { InvalidityReviewPhone } from "./_examples/phone";
 import { ReviewLoading, ReviewLocked, ReviewNoDocuments, ReviewOwnCase, ReviewSaveFailed, ReviewWaiting } from "./_examples/states";
 
 export const metadata: Metadata = { title: "Review and decide" };
@@ -21,32 +18,18 @@ const pattern: Pattern = {
   examples: [
     {
       id: "maker-checker",
-      title: "Staff: maker-checker review at 1280",
+      title: "Staff: maker-checker review",
       notes: [
         "What the maker changed comes first (a Table of before and after), then the case read-only, the documents and the decision log. Press Review on a document: it opens in a Drawer with the case still in view.",
         "Approve stays disabled until every document is reviewed, with the count beside it. Review the two waiting documents, then Approve: the decision opens in a Modal from the page, and the decision log records it.",
       ],
       code: src("desktop"),
-      render: (
-        <ExampleWidth id="maker-checker" width="full">
-          <Screen id="review-desktop" variant="staff" current="queue">
-            <InjuryClaimReview />
-          </Screen>
-        </ExampleWidth>
-      ),
     },
     {
       id: "officer-phone",
       title: "Staff: a case below 1024, at 390",
       notes: ["The section rail becomes a row above the sections; the footer stays at the foot of the screen and keeps the reason beside the disabled Approve (shown alone here; Request changes sits before it). On a phone the footer's Buttons stack, the main one on top."],
       code: src("phone"),
-      render: (
-        <ExampleWidth id="officer-phone" width="form">
-          <Phone id="review-phone" variant="staff" current="queue">
-            <InvalidityReviewPhone />
-          </Phone>
-        </ExampleWidth>
-      ),
     },
   ],
   donts: [
@@ -91,7 +74,7 @@ const pattern: Pattern = {
     },
   ],
   anatomy: [
-    { part: "PageHeader (record header)", what: "The way back to the queue, the case icon, the case name, one status Badge with its icon, the case number and the member as meta." },
+    { part: "PageHeader (record header)", what: "The case icon (the Top bar's breadcrumb leads back to the queue), the case name, one status Badge with its icon, the case number and the member as meta." },
     { part: "Alert (info)", what: "Who prepared the case and when, and what to do. The maker-checker context." },
     { part: "SectionNav (vertical rail)", what: "What changed, Case summary, Documents (count still to review), Decision log." },
     { part: "What changed", what: "A Table of the maker's changes: field, before, after." },

@@ -8,6 +8,9 @@
 // 4. Selection: ticking rows turns the toolbar into the bulk bar with the count announced; select
 //    all; Clear selection clears it and moves focus to the search.
 // 5. Light and dark; 390: the tools wrap, no sideways scroll of the page. No console errors.
+// 6. One row: at 1280 the title and the search share a line (centred on each other, the tools at the
+//    end); at 390 the tools stack under the title with the search full width; the row keeps its
+//    height into and out of the bulk bar.
 import { axe, check, done, loadPlaywright, noConsoleErrors, open, registryUsesPreset, section } from "./_lib.mjs";
 
 const PAGE = "/components/table-toolbar";
@@ -97,6 +100,53 @@ const rows = (page) => page.locator('[data-case="default"] tbody tr').count();
   const r = await m.page.evaluate(() => ({ scroll: document.documentElement.scrollWidth, rows: new Set([...document.querySelectorAll('[data-example="claims-queue"] [data-part="tools"] > *')].map((n) => Math.round(n.getBoundingClientRect().top))).size }));
   check(r.scroll <= 390 && r.rows >= 2, `390: the tools wrap onto ${r.rows} rows, no sideways scroll (${r.scroll})`);
   await m.ctx.close();
+}
+
+{
+  section("ONE ROW (1280), STACKED (390), BULK HEIGHT");
+  const geo = (sel) => {
+    const bar = document.querySelector(sel);
+    const r = (n) => n.getBoundingClientRect();
+    const t = r(bar.querySelector('[data-part="title"] h2'));
+    const s = r(bar.querySelector('[data-rssb="search-field"]'));
+    const tools = r(bar.querySelector('[data-part="tools"]'));
+    return { bar: r(bar).width, barH: Math.round(r(bar).height), tCentre: t.top + t.height / 2, sCentre: s.top + s.height / 2, tRight: t.right, tBottom: t.bottom, sLeft: s.left, sTop: s.top, sW: Math.round(s.width), toolsRight: tools.right, barRight: r(bar).right };
+  };
+  {
+    const { ctx, page } = await open(browser, FIX, { width: 1280 });
+    const g = await page.evaluate(geo, BAR);
+    check(Math.abs(g.tCentre - g.sCentre) <= 1 && g.sLeft > g.tRight, `1280: the title and the search share one line, centred (${Math.round(g.tCentre)} / ${Math.round(g.sCentre)})`);
+    check(Math.abs(g.toolsRight - g.barRight) <= 1 && g.sW === 320, `1280: the tools end at the row's end; the search is 320 wide (${g.sW})`);
+    const before = g.barH;
+    await page.getByRole("checkbox", { name: "Select CL-2026-00418" }).check();
+    await page.waitForTimeout(150);
+    const during = await page.evaluate((sel) => Math.round(document.querySelector(sel).getBoundingClientRect().height), BAR);
+    await page.getByRole("button", { name: "Clear selection" }).click();
+    await page.waitForTimeout(200);
+    const after = await page.evaluate((sel) => Math.round(document.querySelector(sel).getBoundingClientRect().height), BAR);
+    check(before === during && during === after, `the row keeps its height into and out of the bulk bar (${before}, ${during}, ${after})`);
+    const title = await page.evaluate((sel) => {
+      const s = getComputedStyle(document.querySelector(`${sel} h2`));
+      return [s.fontSize, s.lineHeight, s.fontWeight].join("/");
+    }, BAR);
+    check(title === "16px/24px/700", `the title is content-bold 16/24, as the default CardTitle (${title})`);
+    await ctx.close();
+  }
+  {
+    const { ctx, page } = await open(browser, FIX, { width: 390, height: 800 });
+    const g = await page.evaluate(geo, BAR);
+    check(g.sTop >= g.tBottom && Math.abs(g.sW - Math.round(g.bar)) <= 1, `390: the tools stack under the title and the search is full width (${g.sW} of ${Math.round(g.bar)})`);
+    const act = await page.evaluate((sel) => {
+      const bar = document.querySelector(sel);
+      const a = bar.querySelector('[data-part="tools"] > [data-part="actions"]');
+      if (!a) return null;
+      const r = a.getBoundingClientRect();
+      const prev = [...bar.querySelectorAll('[data-part="tools"] > :not([data-part="actions"])')].map((n) => n.getBoundingClientRect().bottom);
+      return { w: Math.round(r.width), bar: Math.round(bar.getBoundingClientRect().width), below: r.top >= Math.max(...prev) };
+    }, BAR);
+    check(!act || (act.below && Math.abs(act.w - act.bar) <= 1), `390: the actions come last, on a line of their own, full width (${JSON.stringify(act)})`);
+    await ctx.close();
+  }
 }
 
 section("CONSOLE");

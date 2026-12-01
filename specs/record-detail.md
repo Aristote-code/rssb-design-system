@@ -16,7 +16,7 @@ Each is checkable. `lint` is caught in the source, `render` in a browser, `revie
 | Don't draw a second side navigation inside the page for the record's views: Tabs or a SectionNav. | review | `pattern/record-second-navigation` |
 | Don't put more than two Buttons in the header: the main one last, the rest behind an outline more Button and a Dropdown menu. | lint | `pattern/record-header-actions` |
 | Don't list status changes as a table or a row of Badges: what happened, when and by whom is a Timeline. | review | `pattern/record-history-as-table` |
-| Don't leave a record without its way back: the back link with the list's name one level down, Breadcrumbs two or more levels down. | render | `pattern/record-no-way-back` |
+| Don't leave a record without its way back: inside the App shell the Top bar's breadcrumb ("Members › Kamikazi Eliane") is it, with no back link on the page; outside the shell, the back link with the list's name. | render | `pattern/record-no-way-back` |
 | Don't turn the record into one big form: it reads first; edits go one card at a time (EditableCard) or in a Drawer form. | review | `pattern/record-all-editable` |
 | Don't hide a tab because it is empty: keep it in place with its EmptyState, so the record looks the same every time. | review | `pattern/record-hidden-empty-tab` |
 | Don't mix what people wrote into the Timeline: notes are a Comment thread; events are the Timeline. | review | `pattern/record-notes-in-timeline` |
@@ -39,7 +39,7 @@ Each is checkable. `lint` is caught in the source, `render` in a browser, `revie
 
 ## Anatomy
 
-1. **PageHeader** as the record header: the way back (or Breadcrumbs), the avatar or icon, the name as the `h1`, one Badge `size="md"` with its icon, meta for IDs, at most two actions.
+1. **PageHeader** as the record header (the way back is the Top bar's breadcrumb, never a back link as well): the avatar or icon, the name as the `h1`, one Badge `size="md"` with its icon, meta for IDs, at most two actions.
 2. **Alert** (optional): what the reader must do now, with its one action.
 3. **Tabs or SectionNav**: the record's views or its sections. The PageHeader divider is off above Tabs.
 4. **Cards with DescriptionList**: one subject per Card, titled with a noun; two columns of facts from 1024.
@@ -104,14 +104,12 @@ import { PageHeader } from "@/components/ui/page-header";
 export function MemberHeader() {
   return (
     <PageHeader
-      backHref="/members"
-      backLabel="Members"
       icon="profile-circle"
       title="Kamikazi Eliane"
       badge={<Badge size="md" variant="success" showIcon>Receiving pension</Badge>}
       meta={["RSSB number 10467015E", "National ID 1 1958 8 0023450 0 22"]}
       actions={<Button variant="outline" leadingIcon="edit">Edit details</Button>}
-      divider={false}
+     
     />
   );
 }

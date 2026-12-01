@@ -4,6 +4,7 @@ import * as React from "react";
 import { Badge } from "@/registry/ui/badge";
 import { DropdownMenuItem, DropdownMenuSeparator } from "@/registry/ui/dropdown-menu";
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow, TableRowActions } from "@/registry/ui/table";
+import { Link } from "@/registry/ui/link";
 
 const FACILITIES = [
   { id: "HF-0311", name: "Kibagabaga District Hospital", district: "Gasabo", claims: 214, status: "Contracted" },
@@ -34,9 +35,9 @@ export function FacilitiesContextMenu() {
           {FACILITIES.map((f) => (
             <TableRow key={f.id}>
               <TableCell primary>
-                <a href={`#${f.id}`} className="rounded-sm text-caption-medium text-link underline hover:text-link-hover focus-visible:focus-ring">
+                <Link variant="cell" href={`#${f.id}`}>
                   {f.name}
-                </a>
+                </Link>
               </TableCell>
               <TableCell>{f.district}</TableCell>
               <TableCell align="end">{f.claims}</TableCell>

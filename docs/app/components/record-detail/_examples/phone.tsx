@@ -12,11 +12,8 @@ import { Timeline, TimelineItem } from "@/registry/ui/timeline";
    must do now, the facts, the history as a Timeline and the documents. One column, no Tabs. */
 export function ClaimRecord() {
   return (
-    <div className="flex flex-col gap-24">
+    <>
       <PageHeader
-        titleAs="h2"
-        backHref="#claims"
-        backLabel="Claims"
         icon="receipt-text"
         title="Maternity leave"
         badge={<Badge size="md" variant={badgeStatusVariants["changes-requested"]} showIcon>Changes requested</Badge>}
@@ -31,7 +28,7 @@ export function ClaimRecord() {
         <DescriptionItem label="Leave pay" amount={1260000} />
       </DescriptionList>
       <section aria-labelledby="claim-history" className="flex flex-col gap-12">
-        <h3 id="claim-history" className="m-0 text-highlight-medium text-primary">History</h3>
+        <h2 id="claim-history" className="m-0 text-highlight-medium text-primary">History</h2>
         <Timeline size="sm" aria-label="Claim history">
           <TimelineItem status="complete" title="Claim sent" time="12 Nov" dateTime="2026-11-12" />
           <TimelineItem status="current" title="Changes requested" time="20 Nov" dateTime="2026-11-20" />
@@ -39,13 +36,13 @@ export function ClaimRecord() {
         </Timeline>
       </section>
       <section aria-labelledby="claim-documents" className="flex flex-col gap-12">
-        <h3 id="claim-documents" className="m-0 text-highlight-medium text-primary">Documents</h3>
+        <h2 id="claim-documents" className="m-0 text-highlight-medium text-primary">Documents</h2>
         <ul role="list" className="m-0 flex list-none flex-col gap-8 p-0">
           <li>
             <DocumentItem name="medical-certificate.pdf" fileSize="PDF, 1.2 MB" date="12 Nov 2026" downloadHref="#medical-certificate" />
           </li>
         </ul>
       </section>
-    </div>
+    </>
   );
 }

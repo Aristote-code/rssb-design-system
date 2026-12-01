@@ -24,7 +24,7 @@ export const AUTOMATED = {
     "global/restyle-component", "global/custom-shadow", "global/z-index-number", "global/xl-breakpoint", "global/clickable-div",
     "global/two-primaries", "global/disabled-submit", "global/new-layout", "global/second-navigation", "global/bottom-nav-items",
     "global/title-case", "global/required-asterisk", "global/missing-lang", "global/truncated-label", "global/status-colour-only",
-    "global/no-focus-ring", "global/stacked-overlays", "pattern/review-stacked-overlays", "global/red-for-emphasis",
+    "global/no-focus-ring", "global/stacked-overlays", "global/box-in-box", "pattern/review-stacked-overlays", "global/red-for-emphasis",
     "pattern/list-clickable-row", "pattern/list-raw-table", "pattern/list-one-primary", "pattern/list-toolbar-size", "pattern/list-no-caption", "pattern/list-icon-row-actions", "pattern/list-grid-cols",
     "pattern/dashboard-too-many-figures", "pattern/dashboard-two-primaries", "pattern/dashboard-grid-cols", "pattern/dashboard-chart-unnamed", "pattern/dashboard-alert-stack", "pattern/dashboard-trend-colour-only",
     "pattern/empty-no-illustration", "pattern/empty-two-primaries", "pattern/empty-hand-built",
@@ -311,6 +311,16 @@ export async function checkText(text, file, options = {}) {
     // statement in a Modal is allowed (document-viewer.md, "In a Modal, with the actions in the footer")
     const docModal = tag === "DocumentViewer" ? inside(new Set(["ModalContent", "Modal"])) : null;
     if (docModal && (pid === "review-and-decide" || /\b(approve|reject|accept|request changes|acceptable|decision)\b/i.test(docModal.node.getText(sf)))) add("pattern/review-document-in-modal", i0, "a document reviewed in a Modal", "a Drawer (size lg), so the case stays in view", "open the document in a Drawer");
+
+    // A surface with an edge inside another: an outline Card holding an outline Card, a ListRowCard or a Table
+    const edged = (t, xa) => (t === "Card" && (xa.get("variant")?.value ?? "outline") === "outline") || t === "ListRowCard" || t === "Table";
+    if (tag === "Card" && isRssb("Card") && edged(tag, a)) {
+      const inner = elements(el).slice(1).find((x) => {
+        const t = tagName(x, sf);
+        return isRssb(t) && edged(t, attrs(x, sf));
+      });
+      if (inner) add("global/box-in-box", at(inner), `a ${tagName(inner, sf)} with an edge inside an outline Card`, 'fill tiles inside a card (<Card variant="subtle">) or plain rows divided by hairlines', 'make the inner items <Card variant="subtle" padding="md">, or rows with hairlines');
+    }
 
     // Tables
     if (tag === "Table" && isRssb("Table") && (LISTY.has(pid) || screen) && !elements(el).some((x) => tagName(x, sf) === "TableCaption")) add("pattern/list-no-caption", i0, "a Table without a TableCaption", "<TableCaption visuallyHidden>…</TableCaption>", "add a TableCaption naming the list");

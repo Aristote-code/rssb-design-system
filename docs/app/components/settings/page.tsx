@@ -3,9 +3,6 @@ import { DocTable } from "@/components/docs/DocTable";
 import { ExampleWidth } from "@/components/docs/ExampleWidth";
 import { PatternDocPage, patternSource, type Pattern } from "@/components/docs/PatternDocPage";
 import { Code, P } from "@/components/docs/Typography";
-import { Phone, Screen } from "../_patterns/shell";
-import { MemberSettings } from "./_examples/member";
-import { SettingsPhoneRw } from "./_examples/phone";
 import { SettingsEmpty, SettingsLoading, SettingsNoAccess, SettingsSaveFailed, SettingsSaving } from "./_examples/states";
 
 export const metadata: Metadata = { title: "Settings" };
@@ -21,31 +18,17 @@ const pattern: Pattern = {
   examples: [
     {
       id: "member",
-      title: "Member: settings at 1280",
+      title: "Member: settings",
       notes: [
         "Tabs for the groups. Messages and Consents are switches that save the moment they change: no Save button, and a status line says it was saved. Contact details is a form of fields that ends with Save changes.",
       ],
       code: src("member"),
-      render: (
-        <ExampleWidth id="member" width="full">
-          <Screen id="settings-desktop" variant="member" current="profile">
-            <MemberSettings />
-          </Screen>
-        </ExampleWidth>
-      ),
     },
     {
       id: "member-phone",
       title: "Member: messages at 390, in Kinyarwanda",
       notes: ["The Tabs scroll sideways; the longer Kinyarwanda labels wrap beside their switch and are never cut."],
       code: src("phone"),
-      render: (
-        <ExampleWidth id="member-phone" width="form">
-          <Phone id="settings-phone" variant="member" current="profile">
-            <SettingsPhoneRw />
-          </Phone>
-        </ExampleWidth>
-      ),
     },
   ],
   donts: [

@@ -1,9 +1,18 @@
 "use client";
 
 /**
- * RSSB Top bar: the header of a signed-in product, above the page. The page title or a search, then
- * at the end the language, the notifications and the signed-in person's User chip. Below 1024 it
- * starts with the "Menu" button that opens the Side navigation drawer.
+ * RSSB Top bar: the header of a signed-in product, above the page. Where you are (breadcrumbs: the
+ * menu's section, then the page) or a search at the start, then at the end the search (when there
+ * is a breadcrumb), the language, the notifications and the signed-in person's User chip. Below
+ * 1024 it starts with the "Menu" button that opens the Side navigation drawer, and the breadcrumb
+ * takes its short form, one back link to the parent, on a row of its own under the controls.
+ *
+ * With a breadcrumb, from 1024, the bar has three places: the trail at the start, the search on the
+ * bar's true centre (equal side columns), the notifications, language and User chip at the end.
+ *
+ * In the App shell (from 1024) the bar is a thin strip on the canvas (bg-canvas): no fill, no line,
+ * space-16 above and below its controls; the search and the User chip take bg-surface there (the
+ * search with its border-default hairline, the chip with no edge), so they stand off the tint.
  *
  *   <SideNavigationProvider>
  *     <TopBar title="Declarations">
@@ -20,16 +29,18 @@
  * actions do not fit beside the title or search they wrap to a row of their own, and the User chip
  * cuts its name with an ellipsis before anything overflows. Controls in it are 40 tall (Button md) beside the 48 chip, space-8 apart.
  *
- * Parts: TopBarSearchTrigger (a search button drawn as a field, with the ⌘K / Ctrl K shortcut, that
- * opens your search), TopBarLanguage (a Dropdown menu: Kinyarwanda, English, Français) and
+ * Parts: TopBarSearchTrigger (a search button drawn as a quiet field, with the ⌘K / Ctrl K shortcut,
+ * that opens your search: a bg-subtle fill with no edge at rest, the field's border-primary edge on
+ * hover and the edge and focus ring on keyboard focus), TopBarLanguage (a Dropdown menu: Kinyarwanda, English, Français) and
  * TopBarNotifications (a ghost icon Button with a dot and the count in its name).
  *
- * Needs: side-navigation.tsx (the Menu button), language-switcher.tsx (and so dropdown-menu.tsx), the RSSB Button and Icon
+ * Needs: breadcrumbs.tsx (the breadcrumbs slot's two forms), side-navigation.tsx (the Menu button), language-switcher.tsx (and so dropdown-menu.tsx), the RSSB Button and Icon
  * (button.tsx, icon.tsx, icon-data.ts), the RSSB Kbd (kbd.tsx), the RSSB tokens (tokens.css) and Tailwind preset
  * (rssb-preset.cjs), Tailwind CSS 3.4+ and the cn helper.
  */
 import * as React from "react";
 import { cn } from "@/lib/cn";
+import { Breadcrumbs, type BreadcrumbsProps } from "./breadcrumbs";
 import { Button, type ButtonProps } from "./button";
 import { Icon } from "./icon";
 import { Kbd } from "./kbd";
@@ -39,10 +50,13 @@ import { SideNavigationTrigger } from "./side-navigation";
 /**
  * Colour classes per part, read by npm run check:contrast and npm run specs. Each class is a semantic
  * token of the same name. The bar: bg-surface, text-primary, a border-default line under it. The
- * search trigger: the field look (bg-surface, the light border-soft edge every control shares, as the
- * User chip beside it, text-secondary placeholder; hover
- * bg-subtle) with its shortcut in text-secondary on a border-default chip. The notification dot is
- * bg-error.
+ * search trigger: a quiet field (bg-subtle, no edge and no shadow at rest, text-secondary placeholder;
+ * the field's border-primary edge on hover and on keyboard focus, with the focus ring) with its
+ * shortcut in text-secondary on a border-default chip. The notification dot is bg-error. On the App
+ * shell's canvas (the strip's wrapper carries data-canvas): the strip is bg-canvas with text-primary;
+ * the search a bg-surface field with a border-default hairline (searchCanvas); the breadcrumb's links
+ * text-secondary (text-primary on hover) and its current page text-primary on bg-canvas; the User
+ * chip bg-surface, bg-muted on hover (user-chip.tsx draws it).
  */
 const colours = {
   bar: {
@@ -51,15 +65,41 @@ const colours = {
     border: "border-default",
   },
   search: {
-    bg: "bg-surface",
+    bg: "bg-subtle",
     fg: "text-secondary",
-    border: "border-soft",
-    bgHover: "hover:bg-subtle",
+    border: "border-transparent",
+    borderHover: "hover:border-primary",
+    borderFocus: "focus-visible:border-primary",
   },
   shortcut: {
     bg: "bg-surface",
     fg: "text-secondary",
     border: "border-default",
+  },
+  canvas: {
+    bg: "bg-canvas",
+    fg: "text-primary",
+  },
+  searchCanvas: {
+    bg: "lg:[:where([data-canvas=auto])_&]:bg-surface lg:[:where([data-canvas=auto])_&]:hover:bg-surface sm:[:where([data-canvas=wide])_&]:bg-surface sm:[:where([data-canvas=wide])_&]:hover:bg-surface",
+    fg: "text-secondary",
+    border: "lg:[:where([data-canvas=auto])_&]:border-default sm:[:where([data-canvas=wide])_&]:border-default",
+  },
+  breadcrumbCanvas: {
+    bg: "bg-canvas",
+    fg: "text-secondary",
+    bgHover: "hover:bg-canvas",
+    fgHover: "hover:text-primary",
+  },
+  breadcrumbCurrentCanvas: {
+    bg: "bg-canvas",
+    fg: "text-primary",
+  },
+  chipCanvas: {
+    bg: "bg-surface",
+    fg: "text-primary",
+    bgHover: "hover:bg-muted",
+    fgHover: "hover:text-primary",
   },
 };
 
@@ -72,6 +112,8 @@ export type TopBarProps = Omit<React.HTMLAttributes<HTMLElement>, "title"> & {
   titleAs?: "h1" | "p";
   /** The product's logo or name, for a product without a Side navigation (a public or single-page tool). */
   logo?: React.ReactNode;
+  /** Where the person is, and the page's one way back: the RSSB Breadcrumbs, from the menu's section through the list the person came from to this page ("Applications › Possible duplicates › Possible duplicate member"; "Home" alone on the home page). From breakpoint-lg the trail starts the bar and the search moves to the end, before the actions; below it the short form, one back link to the parent, on its own row under the bar (the bar sets collapseBelow="lg"). Not a heading: the page keeps its own h1. */
+  breadcrumbs?: React.ReactNode;
   /** A TopBarSearchTrigger (or a SearchField with hideLabel) between the title and the actions. */
   search?: React.ReactNode;
   /** The actions at the end, in this order: TopBarLanguage, TopBarNotifications, UserChip. */
@@ -84,7 +126,7 @@ export type TopBarProps = Omit<React.HTMLAttributes<HTMLElement>, "title"> & {
 
 /** The product header: Menu button (below 1024), logo or title, search, then language, notifications and the User chip. */
 export const TopBar = React.forwardRef<HTMLElement, TopBarProps>(function TopBar(
-  { title, titleAs: TitleTag = "h1", logo, search, children, menuButton = true, menuLabel, className, ...props },
+  { title, titleAs: TitleTag = "h1", logo, breadcrumbs, search, children, menuButton = true, menuLabel, className, ...props },
   ref,
 ) {
   const c = colours.bar;
@@ -93,7 +135,18 @@ export const TopBar = React.forwardRef<HTMLElement, TopBarProps>(function TopBar
       ref={ref}
       data-rssb="top-bar"
       {...props}
-      className={cn("flex w-full min-w-0 flex-wrap items-center gap-x-12 gap-y-8 border-b px-16 py-8 font-sans lg:gap-x-16 lg:px-32", c.bg, c.fg, c.border, className)}
+      className={cn(
+        "flex w-full min-w-0 flex-wrap items-center gap-x-12 gap-y-8 border-b px-16 py-8 font-sans lg:gap-x-16 lg:px-32",
+        /* With a breadcrumb, from breakpoint-lg: three places on a grid whose side columns are equal, so
+           the search sits on the bar's true centre whatever the widths of the two sides: the trail at
+           the start, the search (top-bar-search-max-width) in the centre, the actions at the end,
+           space-24 at least between them. No search: an empty centre. */
+        Boolean(breadcrumbs) && "lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,var(--rssb-top-bar-search-max-width))_minmax(max-content,1fr)] lg:gap-x-24",
+        c.bg,
+        c.fg,
+        c.border,
+        className,
+      )}
     >
       {menuButton ? <SideNavigationTrigger label={menuLabel} /> : null}
       {logo ? (
@@ -106,13 +159,22 @@ export const TopBar = React.forwardRef<HTMLElement, TopBarProps>(function TopBar
           {title}
         </TitleTag>
       ) : null}
+      {breadcrumbs ? (
+        /* From breakpoint-lg the trail takes the start, on one line: the parents keep their names and
+           the current page is cut (Breadcrumbs folds the middle first). Below it the
+           Breadcrumbs take their short form, one back link to the parent, on a row of its own under
+           the Menu button, the search and the chip; a page the menu opens has no parent, so no row. */
+        <div data-part="breadcrumbs" className="hidden min-w-0 items-center has-[[data-part=back]]:flex max-lg:order-last max-lg:w-full lg:col-start-1 lg:row-start-1 lg:flex lg:flex-1 lg:[&_[data-part=trail]>li:not(:has([aria-current]))]:shrink-0 lg:[&_[data-part=trail]]:flex-nowrap">
+          {React.isValidElement<BreadcrumbsProps>(breadcrumbs) && breadcrumbs.type === Breadcrumbs ? React.cloneElement(breadcrumbs, { collapseBelow: "lg" }) : breadcrumbs}
+        </div>
+      ) : null}
       {search ? (
-        <div data-part="search" className="flex min-w-0 flex-1 justify-end sm:max-w-top-bar-search-max-width sm:justify-start">
+        <div data-part="search" className={cn("flex min-w-0 flex-1 justify-end sm:max-w-top-bar-search-max-width sm:justify-start", Boolean(breadcrumbs) && "lg:col-start-2 lg:row-start-1 lg:max-w-none")}>
           {search}
         </div>
       ) : null}
       {children ? (
-        <div data-part="actions" className="ml-auto flex min-w-0 max-w-full items-center gap-8">
+        <div data-part="actions" className={cn("ml-auto flex min-w-0 max-w-full items-center gap-8", Boolean(breadcrumbs) && "lg:col-start-3 lg:row-start-1 lg:justify-self-end")}>
           {children}
         </div>
       ) : null}
@@ -130,7 +192,7 @@ export type TopBarSearchTriggerProps = Omit<React.ButtonHTMLAttributes<HTMLButto
 };
 
 /**
- * A button drawn as a search field (40 tall, control-md-height) that opens the product's search
+ * A button drawn as a quiet search field (40 tall, control-md-height; bg-subtle, no edge at rest) that opens the product's search
  * (a command dialog or a search page): onClick, and the ⌘K / Ctrl K shortcut anywhere on the page.
  * Below breakpoint-sm it is a ghost icon Button with the same name.
  */
@@ -175,10 +237,17 @@ export const TopBarSearchTrigger = React.forwardRef<HTMLButtonElement, TopBarSea
         "transition-colors duration-fast ease-standard motion-reduce:transition-none",
         /* Below breakpoint-sm: a 40 square icon button, as a ghost icon Button. */
         "w-control-md-height justify-center border-transparent bg-transparent px-0",
-        /* From breakpoint-sm: the field look, as wide as the bar allows (min search-field-min-width). */
-        "sm:w-full sm:max-w-measure-narrow sm:justify-start sm:px-12 sm:shadow-control",
-        "sm:bg-surface sm:border-soft",
-        s.bgHover,
+        /* From breakpoint-sm: a quiet field, as wide as the bar allows: the fill, no edge at rest;
+           border-primary on hover and keyboard focus (with the focus ring). Below sm the icon button
+           keeps a bg-subtle hover, as a ghost icon Button. */
+        "sm:w-full sm:max-w-measure-narrow sm:justify-start sm:px-12",
+        "hover:bg-subtle sm:bg-subtle",
+        /* On the App shell's canvas (bg-canvas, from breakpoint-lg): a bg-surface field with a
+           border-default hairline, so it stands off the tint; hover and focus keep border-primary. */
+        colours.searchCanvas.bg,
+        colours.searchCanvas.border,
+        s.borderHover,
+        s.borderFocus,
         className,
       )}
     >

@@ -3,7 +3,7 @@
   "title": "App shell",
   "id": "app-shell",
   "status": "approved",
-  "summary": "The frame of every RSSB product screen: the skip link, the Side navigation, the Top bar and the page's one main region, with the navigation each kind of user gets (staff, employer, member, public). The Side navigation floats beside the page from 1024; below it staff and employers get the drawer and members the Bottom navigation.",
+  "summary": "The frame of every RSSB product screen: the skip link, the Side navigation, the Top bar and the page's one main region, with the navigation each kind of user gets (staff, employer, member, public). From 1024 the window is one canvas (bg-canvas): the Side navigation sits on it full height, flush to the start edge, starting with the RSSB logo; the Top bar is a thin strip on it, where you are at its start and the person at its end; the page is a white radius-xl panel set into it. Below 1024 there is no canvas: staff and employers get the drawer and members the Bottom navigation.",
   "group": "layout",
   "page": "/components/app-shell",
   "generated": {
@@ -86,7 +86,7 @@
       "default": null,
       "required": false,
       "source": "own",
-      "description": "The product's TopBar: search or nothing at the start (the PageHeader holds the page title), then language, notifications and the UserChip. public: the TopBar with logo."
+      "description": "The product's TopBar: where you are (breadcrumbs) at the start, then the search, language, notifications and the UserChip at the end (the PageHeader holds the page title). public: the TopBar with logo."
     },
     {
       "name": "footer",
@@ -172,6 +172,18 @@
       "required": false,
       "source": "own",
       "description": "\"auto\" (default) switches at 1024; \"wide\" or \"compact\" pins one layout, for a box narrower or wider than the window."
+    },
+    {
+      "name": "measure",
+      "type": "\"page\" | \"form\"",
+      "values": [
+        "page",
+        "form"
+      ],
+      "default": "page",
+      "required": false,
+      "source": "own",
+      "description": "\"page\" (default): the content fills the panel up to 1600, then centres. \"form\": a page for filling in (a long form, a single task, a booking, a payment, a declaration, settings, a task list): its column of fields keeps a reading measure (640, plus a Section nav or an aside beside it: 944 in all), centred in the panel."
     },
     {
       "name": "contained",
@@ -477,7 +489,7 @@
     {
       "name": "default",
       "trigger": "From breakpoint-lg (1024), layout auto.",
-      "behaviour": "bg-page; the Side navigation (272) floats space-16 from the window's top, bottom and start edges and stays in place while the window scrolls; the Top bar sticks to the top (z-sticky); the main region is padded space-32 and stacks its children space-32 apart."
+      "behaviour": "The canvas: the window is bg-canvas; the Side navigation (272) sits on it flush to the window's top, bottom and start edges (no fill, margin, border or radius of its own) and stays in place while the document scrolls; the Top bar is a strip on the canvas (no fill, no line, space-16 above and below its controls) that sticks to the top (z-sticky), its breadcrumb space-40 from the panel's start edge at every width and the User chip on the panel's end edge; the page is a bg-page panel, radius-xl, no border or shadow, from the menu's end edge under the strip, space-12 from the window's end and bottom, at least the window's height, its rounded top corners kept under the strip while scrolling. Inside the panel the main region fills the panel space-40 from each edge up to a 1600 cap, centred in a wider panel, is padded space-32 above and space-48 under, and stacks its sections space-48 apart."
     },
     {
       "name": "collapsed",

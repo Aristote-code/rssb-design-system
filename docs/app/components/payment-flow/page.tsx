@@ -2,9 +2,6 @@ import type { Metadata } from "next";
 import { ExampleWidth } from "@/components/docs/ExampleWidth";
 import { PatternDocPage, patternSource, type Pattern } from "@/components/docs/PatternDocPage";
 import { Code } from "@/components/docs/Typography";
-import { Phone, Screen } from "../_patterns/shell";
-import { PayContributions } from "./_examples/desktop";
-import { EjoHezaTopUpPhone } from "./_examples/phone";
 import { PaymentBankPending, PaymentDeclined, PaymentLoading, PaymentNoAccess, PaymentNothingDue } from "./_examples/states";
 
 export const metadata: Metadata = { title: "Payment flow" };
@@ -20,32 +17,18 @@ const pattern: Pattern = {
   examples: [
     {
       id: "employer",
-      title: "Employer: paying contributions at 1280",
+      title: "Employer: paying contributions",
       notes: [
         "What is owed comes first, line by line, with the total (SummaryTotal). How to pay is a choice of two cards; the phone number is a follow-up of Mobile money. Pay repeats the amount.",
         "Press Pay: the waiting Modal cannot be closed by a click outside, says what to do on the phone and how to find the request. After the phone approves, the page becomes the receipt.",
       ],
       code: src("desktop"),
-      render: (
-        <ExampleWidth id="employer" width="full">
-          <Screen id="payment-desktop" variant="employer" current="payments">
-            <PayContributions />
-          </Screen>
-        </ExampleWidth>
-      ),
     },
     {
       id: "member-phone",
       title: "Member: saving in Ejo Heza at 390",
       notes: ["The amount and the number at lg (touch), the total with the government's top-up, and Pay with the amount in the sticky footer."],
       code: src("phone"),
-      render: (
-        <ExampleWidth id="member-phone" width="form">
-          <Phone id="payment-phone" variant="member" current="payments">
-            <EjoHezaTopUpPhone />
-          </Phone>
-        </ExampleWidth>
-      ),
     },
   ],
   donts: [

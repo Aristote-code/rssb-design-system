@@ -22,12 +22,13 @@ export function ClaimsToolbar({ count }: { count: number }) {
 ## Rules
 
 1. **Put it in the Table's `toolbar` slot.** One toolbar per table.
-2. **Order:** title and count, search, filters, then the table's own actions at the end in `TableToolbarActions`.
-3. **Every control is sm (36):** `SearchField size="sm" landmark={false}`, FilterMenu, sm Buttons. One primary Button at most (the table's main action).
-4. **Row selection:** a Checkbox column named per row ("Select CL-2026-00418"), a select-all Checkbox in the header (indeterminate while some are ticked), `selected` on the TableRow, and `selectedCount` on the toolbar.
-5. **Bulk actions** say what they do to the selected rows ("Assign to me", "Export selected"), as sm Buttons; a destructive one last, with a confirmation. Give `onClearSelection`.
-6. **Columns:** `TableColumnsMenu`; mark the column that says what a row is as `required`; keep the person's choice.
-7. **Never restyle.** `className` is layout only.
+2. **One row: the title at the start, the tools at the end.** With a `title`, the title (`content-bold`, the same style as the default CardTitle, so a table and the cards beside it share one section-title style) and its count sit at the start of the row and the tools at its end, in this order: search, filters, then the table's own actions in `TableToolbarActions`, centred on one line with the title. Only when the row cannot hold both (a narrow card, a phone) do the tools stack under the title, in order: the search across the full width, the filters, then the actions on a line of their own, full width (the filled button last); the component does this by wrapping, so never add a breakpoint or a second row yourself. Without a `title` (a heading above the table names it), the search is at the start and the actions at the end.
+3. **The search takes no width class:** the toolbar gives it 320 on the title's row and the full width when the tools wrap, the same on every table. A title stands alone: no sentence under it.
+4. **Every control is sm (36):** `SearchField size="sm" landmark={false}`, FilterMenu, sm Buttons. One primary Button at most (the table's main action).
+5. **Row selection:** a Checkbox column named per row ("Select CL-2026-00418"), a select-all Checkbox in the header (indeterminate while some are ticked), `selected` on the TableRow, and `selectedCount` on the toolbar.
+6. **Bulk actions** say what they do to the selected rows ("Assign to me", "Export selected"), as sm Buttons; a destructive one last, with a confirmation. Give `onClearSelection`.
+7. **Columns:** `TableColumnsMenu`; mark the column that says what a row is as `required`; keep the person's choice.
+8. **Never restyle.** `className` is layout only.
 
 ## Good examples
 
@@ -112,6 +113,27 @@ export function BarreFr({ selected, clear }: { selected: number; clear: () => vo
 ```
 
 ## Bad examples, with the fix
+
+### Search and filters under the title when they fit beside it (review only)
+
+```tsx bad
+import { FilterMenu } from "@/components/ui/filter-bar";
+import { SearchField } from "@/components/ui/search-field";
+
+export function StackedHeader({ status, setStatus }: { status: string[]; setStatus: (v: string[]) => void }) {
+  return (
+    <div className="flex flex-col gap-16">
+      <h2 className="text-feature-bold text-primary">Applications</h2>
+      <div className="flex gap-8">
+        <SearchField size="sm" landmark={false} label="Search applications" placeholder="Application number or name" />
+        <FilterMenu label="Status" options={[{ value: "pending", label: "Pending" }]} value={status} onValueChange={setStatus} />
+      </div>
+    </div>
+  );
+}
+```
+
+Fix: `TableToolbar` with `title="Applications"` and the SearchField and FilterMenu as its children: the title and the tools share one row, and the tools wrap under the title only when they do not fit.
 
 ### md controls and a raw search input
 

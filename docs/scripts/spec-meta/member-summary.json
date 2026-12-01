@@ -1,0 +1,93 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/member-summary.spec.json (scaffolded by npm run new:component). Only judgement lives here; props, values, defaults, tokens and sizes are read from registry/ui/member-summary.tsx and tokens/tokens.json. Set status to \"approved\" when the component is reviewed.",
+  "name": "MemberSummary",
+  "title": "Member summary",
+  "status": "approved",
+  "summary": "The top of a member's home, the page's one tinted hero: the person's avatar and name, their status in words with its dot, and up to four facts as label over value, copyable and maskable where it helps.",
+  "group": "display",
+  "page": "/components/member-summary",
+  "keywords": [
+    "member banner",
+    "member header",
+    "profile summary",
+    "member card",
+    "who am I",
+    "identity block",
+    "RSSB number",
+    "national ID",
+    "cover status",
+    "hero banner",
+    "affiliate summary"
+  ],
+  "element": "section",
+  "importPath": "@/components/ui/member-summary",
+  "dependencies": [
+    "@/lib/cn (docs/lib/cn.ts)",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)",
+    "@/components/ui/avatar (docs/registry/ui/avatar.tsx)",
+    "@/components/ui/badge (docs/registry/ui/badge.tsx)",
+    "@/components/ui/button (docs/registry/ui/button.tsx, with @radix-ui/react-slot)",
+    "@/components/ui/icon (docs/registry/ui/icon.tsx + icon-data.ts)"
+  ],
+  "sizes": {},
+  "states": {
+    "default": {
+      "trigger": "At rest.",
+      "behaviour": "A bg-primary-subtle block with no edge, radius-xl, padding 24: an xl Avatar 16 before the name (feature-bold text-primary) with the status Badge 8 under it; the facts 24 under the head, two columns, four in one row from lg."
+    },
+    "masked": {
+      "trigger": "A fact with sensitive, before Show is pressed.",
+      "behaviour": "The value shows as four dots and its last four characters (•••• 0022) and is read as \"Hidden, ends in 0022\"; a link-style Button sm \"Show\" follows it."
+    },
+    "shown": {
+      "trigger": "Show pressed on a sensitive fact.",
+      "behaviour": "The whole value shows; the Button reads \"Hide\" and masks it again."
+    },
+    "copied": {
+      "trigger": "Copy pressed on a copyable fact.",
+      "behaviour": "The value (copyValue when given, the whole value even while masked) goes to the clipboard; the icon becomes a tick and \"<label> copied\" is announced, for 2 seconds."
+    }
+  },
+  "slots": {
+    "name": "The person's full name: the block's heading (h2, or h3 with nameAs) and the avatar's initials.",
+    "status": "One status in words with its dot, a Badge sm in the tone's variant (success, warning, neutral).",
+    "facts": "Up to four facts, label (caption-medium text-secondary) over value (content-bold text-primary, tabular figures), with Show and Copy after the value when asked for."
+  },
+  "inheritedProps": {
+    "className": {
+      "description": "Layout only (margin, width, flex). Never colour, height, padding or radius."
+    }
+  },
+  "accessibility": [
+    "The block is a region named by the person's name, a heading (h2 by default, h3 inside a section with its own h2).",
+    "The status is words in a Badge; its dot is decorative. Status is never colour alone.",
+    "The facts are a <dl>: each label a <dt>, each value a <dd>, so the pairs are announced as terms and definitions.",
+    "A masked value's dots are hidden from screen readers; it is read as \"Hidden, ends in 0022\". Show and Hide are named with the label (\"Show National ID\").",
+    "Copy is named with the label (\"Copy National ID\"); a copy is announced politely (\"National ID copied\").",
+    "Every word comes from text and your strings; set lang on the content."
+  ],
+  "related": [
+    {
+      "id": "page-header",
+      "relation": "A member's record as staff see it: the PageHeader record form (avatar, name, badge, meta) is the page's h1, with no tint."
+    },
+    {
+      "id": "stat-card",
+      "relation": "The hero of a staff work page is one figure with its next step: the StatCard banner."
+    },
+    {
+      "id": "description-list",
+      "relation": "More than four facts, or the facts on a profile or a modal: a DescriptionList, in a subtle Card inside a modal."
+    },
+    {
+      "id": "user-chip",
+      "relation": "The same status, smaller, on every page: the UserChip's status."
+    }
+  ],
+  "propAliases": {
+    "user": "name",
+    "fields": "facts",
+    "details": "facts"
+  },
+  "valueAliases": {}
+}

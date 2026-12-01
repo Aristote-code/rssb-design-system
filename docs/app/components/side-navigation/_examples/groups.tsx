@@ -1,8 +1,9 @@
-import { SideNavigation, SideNavigationGroup, SideNavigationItem, SideNavigationSection } from "@/registry/ui/side-navigation";
+import { SideNavigation, SideNavigationGroup, SideNavigationItem, SideNavigationSection, SideNavigationHeader } from "@/registry/ui/side-navigation";
 
 export function Groups() {
   return (
     <SideNavigation mode="panel" aria-label="Benefits office">
+      <SideNavigationHeader logo={<img src="/rssb-logo.svg" alt="" />} title="Benefits office" subtitle="Pension officer" />
       <SideNavigationSection>
         <SideNavigationItem href="#home" icon="home-3">
           Home

@@ -17,12 +17,12 @@ export function RatesNote() {
 ## Rules
 
 1. **A Link goes somewhere; a Button does something.** Another page, a place on the page, a file or another site is a `Link`. Something that happens on this page (Resend code, Remove, Show more) is a `Button`; inside a line of text use the Button's link variant (see [button.md](button.md)).
-2. **Variant.** `inline` (default) inside a sentence; it takes the sentence's size. `standalone` on its own line, at the end of a card or row, or as a back link.
+2. **Variant.** `inline` (default) inside a sentence; it takes the sentence's size. `standalone` on its own line, at the end of a card or row, or as a back link. `cell` for the record's reference alone in a table's first cell: `caption-medium`, no underline at rest, underlined on hover and on keyboard focus.
 3. **Size.** Standalone only: `sm` beside caption text and in card footers, `md` beside body copy.
 4. **Arrows.** `arrow="forward"` when the link leads on to a list or the next level; `arrow="back"` before the parent page's title. Never with `external`.
 5. **External.** Only for another site or a file the person keeps open beside a form. It opens a new tab, shows the export icon and says "(opens in a new tab)" to screen readers; translate `newTabLabel`.
 6. **Words.** Say where the link goes and make sense alone: "View all claims", "contribution rates". Never "click here", "read more" or "Back" alone. Name a file's type and size.
-7. **Never restyle.** Links are always underlined and text-link; no visited colour, no disabled link (write plain text). `className` is layout only.
+7. **Never restyle.** Inline and standalone links are always underlined; every link is text-link; no visited colour, no disabled link (write plain text). Only `variant="cell"` drops the resting underline, and only in a table's first cell. `className` is layout only.
 
 ## Good examples
 
@@ -67,6 +67,25 @@ export function BackToClaim() {
   );
 }
 ```
+
+### The reference in a table's first cell
+
+```tsx
+import { Link } from "@/components/ui/link";
+import { TableCell } from "@/components/ui/table";
+
+export function ReferenceCell() {
+  return (
+    <TableCell primary>
+      <Link variant="cell" href="/applications/PA-2026-1042">
+        PA-2026-1042
+      </Link>
+    </TableCell>
+  );
+}
+```
+
+A column of references reads as links by place and colour; the underline shows on hover and keyboard focus.
 
 ### Another site, in a new tab
 

@@ -23,11 +23,8 @@ const NOTES: CommentThreadNote[] = [
 export function MemberRecord() {
   const [notes, setNotes] = React.useState(NOTES);
   return (
-    <div className="flex flex-col gap-24">
+    <>
       <PageHeader
-        titleAs="h2"
-        backHref="#members"
-        backLabel="Members"
         icon="profile-circle"
         title="Kamikazi Eliane"
         badge={<Badge size="md" variant="success" showIcon>Receiving pension</Badge>}
@@ -46,7 +43,7 @@ export function MemberRecord() {
             <Button variant="outline" leadingIcon="edit">Edit details</Button>
           </>
         }
-        divider={false}
+       
       />
       <Tabs defaultValue="overview">
         <TabsList aria-label="Member record">
@@ -59,7 +56,7 @@ export function MemberRecord() {
           <Grid columns={2} gap={24}>
             <Card>
               <CardHeader>
-                <CardTitle as="h3">Personal details</CardTitle>
+                <CardTitle as="h2">Personal details</CardTitle>
               </CardHeader>
               <DescriptionList aria-label="Personal details">
                 <DescriptionItem label="Date of birth" date="1958-03-14" />
@@ -70,7 +67,7 @@ export function MemberRecord() {
             </Card>
             <Card>
               <CardHeader>
-                <CardTitle as="h3">Pension</CardTitle>
+                <CardTitle as="h2">Pension</CardTitle>
               </CardHeader>
               <DescriptionList aria-label="Pension">
                 <DescriptionItem label="Benefit">Old age pension</DescriptionItem>
@@ -82,7 +79,7 @@ export function MemberRecord() {
           </Grid>
           <Card className="mt-24">
             <CardHeader>
-              <CardTitle as="h3">History</CardTitle>
+              <CardTitle as="h2">History</CardTitle>
             </CardHeader>
             <Timeline size="sm" aria-label="Record history">
               <TimelineItem status="complete" title="November pension paid" time="2 Nov 2026" dateTime="2026-11-02" />
@@ -125,6 +122,6 @@ export function MemberRecord() {
           />
         </TabsContent>
       </Tabs>
-    </div>
+    </>
   );
 }

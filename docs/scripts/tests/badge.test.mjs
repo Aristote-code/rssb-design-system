@@ -98,13 +98,13 @@ section("ELEMENT AND KEYBOARD (read-only: no role, not focusable)");
   await ctx.close();
 }
 
-section("SIZES (sm 24, md 28; 14/20 label at both; padding, radius, no edge)");
+section("SIZES (sm 24, md 28; 14/20 label at both; padding, a pill (radius-full), no edge)");
 {
   const { ctx, page } = await open(browser, FIX);
   for (const [size, want] of Object.entries(SIZES))
     for (const v of VARIANTS) {
       const m = await metrics(badge(page, `${v}-${size}`));
-      const ok = m.h === want.h && m.font === want.font && m.line === want.line && m.weight === want.weight && m.pl === want.px && m.pr === want.px && m.pt === want.py && m.pb === want.py && m.radius === "4px" && (m.border === "0px" || m.border === "");
+      const ok = m.h === want.h && m.font === want.font && m.line === want.line && m.weight === want.weight && m.pl === want.px && m.pr === want.px && m.pt === want.py && m.pb === want.py && (m.radius === "9999px" || parseFloat(m.radius) >= 999) && (m.border === "0px" || m.border === "");
       check(ok, `${v} ${size}: ${m.h} tall, ${m.font}/${m.line}/${m.weight}, padding ${m.pt} ${m.pl}, radius ${m.radius}, no edge`, [JSON.stringify(m)]);
     }
   await ctx.close();
@@ -159,6 +159,44 @@ for (const colorScheme of ["light", "dark"]) {
     const fg = await tokenColour(page, table[v].fg);
     check(m.bg === bg && m.fg === fg, `${colorScheme} ${v}: fill ${table[v].bg}, label ${table[v].fg}`, [`got ${m.bg} / ${m.fg}, want ${bg} / ${fg}`]);
   }
+  await ctx.close();
+}
+
+section("SOLID (appearance=\"solid\": primary and error take their strong fill with white text; the others stay soft)");
+for (const colorScheme of ["light", "dark"]) {
+  const { ctx, page } = await open(browser, FIX, { colorScheme });
+  for (const [v, bgT, fgT] of [["primary", "bg-primary", "text-on-primary"], ["error", "bg-error", "text-on-error"]]) {
+    const m = await metrics(badge(page, `solid-${v}`));
+    const app = await badge(page, `solid-${v}`).getAttribute("data-appearance");
+    check(app === "solid" && m.bg === (await tokenColour(page, bgT, "backgroundColor")) && m.fg === (await tokenColour(page, fgT)), `${colorScheme} ${v} solid: fill ${bgT}, label ${fgT}`, [`got ${m.bg} / ${m.fg}`]);
+  }
+  for (const v of ["neutral", "success", "warning"]) {
+    const m = await metrics(badge(page, `solid-${v}`));
+    const app = await badge(page, `solid-${v}`).getAttribute("data-appearance");
+    check(app === "soft" && m.bg === (await tokenColour(page, table[v].bg, "backgroundColor")), `${colorScheme} ${v}: solid falls back to the soft badge (no strong fill carries white text at 4.5:1)`);
+  }
+  const marks = await page.evaluate(() => {
+    const icon = document.querySelector('[data-case="solid-error-icon"] [data-rssb="badge"]');
+    const dot = document.querySelector('[data-case="solid-primary-dot"] [data-rssb="badge"]');
+    return {
+      icon: icon.querySelector("svg")?.dataset.icon,
+      iconColour: getComputedStyle(icon.querySelector("svg")).color,
+      label: getComputedStyle(icon).color,
+      h: Math.round(icon.getBoundingClientRect().height),
+      dot: getComputedStyle(dot.querySelector('[data-part="dot"]')).color,
+      dotLabel: getComputedStyle(dot).color,
+      radius: getComputedStyle(icon).borderTopLeftRadius,
+    };
+  });
+  check(marks.icon === "status-error" && marks.iconColour === marks.label && marks.h === 28, `${colorScheme}: the icon still works and takes the white (${marks.icon}, md ${marks.h})`);
+  check(marks.dot === marks.dotLabel, `${colorScheme}: the dot still works and takes the white`);
+  check(parseFloat(marks.radius) >= 14, `${colorScheme}: still a pill (${marks.radius})`);
+  await ctx.close();
+}
+{
+  const { ctx, page } = await open(browser, "/screens/record-detail/employer-sections");
+  const r = await page.evaluate(() => [...document.querySelectorAll('[data-rssb="badge"][data-appearance="solid"]')].map((b) => b.textContent));
+  check(r.length === 1 && r[0].includes("Declaration overdue"), `real page /screens/record-detail/employer-sections: one solid badge, on the record header (${r.join(", ")})`);
   await ctx.close();
 }
 

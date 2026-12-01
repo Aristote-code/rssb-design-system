@@ -1,7 +1,7 @@
 "use client";
 
+import { BreadcrumbItem, Breadcrumbs } from "@/registry/ui/breadcrumbs";
 import { DropdownMenuItem, DropdownMenuSeparator } from "@/registry/ui/dropdown-menu";
-import { Icon } from "@/registry/ui/icon";
 import {
   SideNavigation,
   SideNavigationFooter,
@@ -10,20 +10,16 @@ import {
   SideNavigationProvider,
   SideNavigationSection,
 } from "@/registry/ui/side-navigation";
-import { TopBar, TopBarLanguage, TopBarNotifications } from "@/registry/ui/top-bar";
+import { TopBar, TopBarNotifications } from "@/registry/ui/top-bar";
 import { UserChip } from "@/registry/ui/user-chip";
 
 export function AppShell() {
   return (
     <SideNavigationProvider>
-      <div className="flex w-full items-start gap-16 bg-page lg:p-16">
+      <div className="flex w-full items-stretch bg-page">
         <SideNavigation className="shrink-0">
           <SideNavigationHeader
-            logo={
-              <span className="flex size-avatar-40 items-center justify-center rounded-md bg-primary-subtle text-icon-brand">
-                <Icon name="security-safe" variant="bulk" size={24} />
-              </span>
-            }
+            logo={<img src="/rssb-logo.svg" alt="" />}
             title="Employer portal"
             subtitle="Umucyo Builders Ltd"
           />
@@ -50,8 +46,13 @@ export function AppShell() {
           </SideNavigationFooter>
         </SideNavigation>
         <div className="flex min-w-0 flex-1 flex-col bg-surface">
-          <TopBar titleAs="p" title="Declarations">
-            <TopBarLanguage defaultValue="en" />
+          <TopBar
+            breadcrumbs={
+              <Breadcrumbs label="Employer portal breadcrumb">
+                <BreadcrumbItem>Declarations</BreadcrumbItem>
+              </Breadcrumbs>
+            }
+          >
             <TopBarNotifications count={3} />
             <UserChip name="Uwase Mutoni" role="Employer administrator" organisation="Umucyo Builders Ltd">
               <DropdownMenuItem leadingIcon="profile-circle">Profile</DropdownMenuItem>

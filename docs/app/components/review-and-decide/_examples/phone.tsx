@@ -13,11 +13,8 @@ import { SectionNav } from "@/registry/ui/section-nav";
    phone preview shows the gate alone. */
 export function InvalidityReviewPhone() {
   return (
-    <div className="flex flex-col gap-24">
+    <>
       <PageHeader
-        titleAs="h2"
-        backHref="#queue"
-        backLabel="My queue"
         icon="health"
         title="Invalidity pension"
         badge={<Badge size="md" variant="primary" showIcon>In review</Badge>}
@@ -33,7 +30,7 @@ export function InvalidityReviewPhone() {
         ]}
       />
       <section id="iv-documents" aria-labelledby="iv-documents-title" className="flex flex-col gap-12">
-        <h3 id="iv-documents-title" className="m-0 text-highlight-medium text-primary">Medical documents</h3>
+        <h2 id="iv-documents-title" className="m-0 text-highlight-medium text-primary">Medical documents</h2>
         <ul role="list" className="m-0 flex list-none flex-col gap-8 p-0">
           <li><DocumentItem name="medical-board-report.pdf" fileSize="PDF, 1.6 MB" date="18 Nov 2026" status="reviewed" text={{ view: "Review" }} onView={() => {}} /></li>
           <li><DocumentItem name="employer-statement.pdf" fileSize="PDF, 0.4 MB" date="20 Nov 2026" status="to-review" text={{ view: "Review" }} onView={() => {}} /></li>
@@ -42,6 +39,6 @@ export function InvalidityReviewPhone() {
       <ActionFooter position="sticky" start={<p id="iv-count" role="status" className="m-0 text-caption-medium text-secondary">1 of 2 documents reviewed</p>}>
         <Button disabled aria-describedby="iv-count">Approve</Button>
       </ActionFooter>
-    </div>
+    </>
   );
 }

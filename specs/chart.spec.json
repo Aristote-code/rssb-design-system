@@ -98,6 +98,14 @@
       "description": "Hide the title and summary visually (they are still read): when a StatCard above already names the chart."
     },
     {
+      "name": "hideSummary",
+      "type": "boolean",
+      "default": false,
+      "required": false,
+      "source": "own",
+      "description": "Show the title, keep the summary for screen readers only: a chart that is the content of a dashboard card, its title the card's title. The title and \"View as table\" then share one 36 row, as a TableToolbar's title row, so the card lines up with a table card beside it."
+    },
+    {
       "name": "summary",
       "type": "string",
       "default": null,

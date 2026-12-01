@@ -38,7 +38,7 @@ export function ClaimsTable() {
 | Frame | `Table`: `bg-surface`, a `border-default` edge, `radius-lg`. Holds the toolbar, the scrolling region with the `<table>`, and the footer. |
 | toolbar | Above the rows, `border-default` under it, padding 16: the title, a SearchField, filters and actions; the selection bar while rows are selected. |
 | TableCaption | Names the table and its scrolling region. `visuallyHidden` when a heading or the toolbar already names it. |
-| TableHead | `caption-bold` `text-secondary` on `bg-subtle`, as tall as the body rows. With `sort`, a button with the sort icon. |
+| TableHead | `caption-medium` `text-secondary`, no fill band, a `border-default` hairline under the header row, 48 tall (44 in compact). `align="end"` on a numeric column, as its cells. With `sort`, a button with the sort icon. |
 | TableCell | `caption-regular` `text-primary`; `align="end"` right-aligns with tabular figures. Rows are divided by `border-default`. |
 | TableRowActions | At most one visible ghost Button `sm`, then a ghost more Button opening a Dropdown menu; with `contextMenu`, the same menu on a right-click of the row. |
 | TableSelectAll / TableSelectRow | The header and row Checkboxes (`sm`) of a selectable table, driven by useTableSelection. |
@@ -57,10 +57,10 @@ export function ClaimsTable() {
 7. **Row actions:** `TableRowActions` with at most one visible labelled ghost Button and the rest in its menu. No eye / pencil / trash icon rows, no red icons in rows; delete is the last menu item and confirms in an alertdialog. `contextMenu` opens the same menu on a right-click of the row, for officer tables people work through all day; the more Button always stays (touch, keyboards).
 8. **Selection:** useTableSelection(keys) with `TableSelectAll` in the first header and `TableSelectRow` in each first cell (named for the row); TableRow selected={selection.isSelected(key)}. The header Checkbox selects the rows shown and shows the mixed state; Shift-click ticks a range. Put selection.count and selection.clear in `TableToolbar` (`selectedCount`, `onClearSelection`): it becomes the bulk bar and announces the count. Turn row actions off while rows are selected.
 9. **Sorting:** useTableSort(rows, { columns }) and {...sortProps("amount")} on sortable columns only. Dates and amounts start descending (firstDirection). The table announces "Sorted by Amount (RWF), descending" itself; a server-sorted table passes `sort` and `onSortChange` from its query.
-10. **Density:** `comfortable` (rows 56) on member screens; `compact` (rows 44) for dense officer tables, with `sm` controls in the cells and toolbar.
+10. **Density:** `comfortable` (rows 56, the default) on every list, officer queues included; `compact` (rows 44) only for a dense comparison where many rows must be read side by side (reconciliation), with `sm` controls in the cells. The first and last cells keep 24 to the frame's edge, the toolbar 24 all round, so the toolbar's title, the first column and the footer's count share one start line.
 11. **Phones:** `responsive="scroll"` (default) keeps the columns and scrolls sideways inside the region. `responsive="stack"` turns rows into cards; use it for member-facing lists with few columns, and `hideInStack` for columns that do not matter on a phone.
 12. **States:** loading is `TableLoading`, shown after the Skeleton loading delay; nothing yet, no results and errors are `TableEmpty` with `EmptyState size="sm"`. The header, the search with its query and the filters stay.
-13. **Toolbar search** is a `SearchField` with `landmark={false}`, at least 440 wide from 640 up (`sm:min-w-dialog-sm-width`), so its placeholder shows.
+13. **Toolbar search** is a `SearchField size="sm"` with `landmark={false}` and no width class: the TableToolbar sets its width (320 on the title's row, the full width when the tools wrap under the title), the same on every table.
 14. **Never restyle.** `className` on `Table` is layout only (margin, width); colours, padding and type come from the component.
 15. **Expandable rows** for a few details people check without leaving the list (a beneficiary's documents, a claim's lines): `TableExpandButton` in the first cell (the chevron at the start, under a header cell named "Details" for screen readers) with `expanded` and `controls`, and the `TableExpandedRow` with that id right after its row. Enter or Space on the chevron opens and closes it; several rows may be open. More than a few facts, or anything to act on, belongs on the record's page or in a Drawer.
 
@@ -140,6 +140,7 @@ export function Contributions() {
 
 ```tsx
 import { DropdownMenuItem, DropdownMenuSeparator } from "@/components/ui/dropdown-menu";
+import { Link } from "@/components/ui/link";
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow, TableRowActions } from "@/components/ui/table";
 
 export function ClaimRow() {
@@ -158,9 +159,9 @@ export function ClaimRow() {
       <TableBody>
         <TableRow>
           <TableCell primary>
-            <a href="/claims/CLM-2026-0142" className="text-link underline">
+            <Link variant="cell" href="/claims/CLM-2026-0142">
               CLM-2026-0142
-            </a>
+            </Link>
           </TableCell>
           <TableCell align="end">184,500</TableCell>
           <TableCell>
@@ -309,6 +310,7 @@ export function PensionPayments({ payments }: { payments: Payment[] }) {
 
 ```tsx
 import { DropdownMenuItem, DropdownMenuSeparator } from "@/components/ui/dropdown-menu";
+import { Link } from "@/components/ui/link";
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow, TableRowActions } from "@/components/ui/table";
 
 export function Facilities() {

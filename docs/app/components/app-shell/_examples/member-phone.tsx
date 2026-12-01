@@ -5,7 +5,7 @@ import { Badge } from "@/registry/ui/badge";
 import { BottomNavigationItem } from "@/registry/ui/bottom-navigation";
 import { ListRowCard, ListRowCardGroup } from "@/registry/ui/list-row-card";
 import { PageHeader } from "@/registry/ui/page-header";
-import { SideNavigationItem, SideNavigationSection } from "@/registry/ui/side-navigation";
+import { SideNavigationItem, SideNavigationSection, SideNavigationHeader } from "@/registry/ui/side-navigation";
 import { TopBar, TopBarNotifications } from "@/registry/ui/top-bar";
 
 /* A docs preview of a 390 phone: layout="compact" pins the phone layout in this box. On a product
@@ -22,14 +22,17 @@ export function MemberClaimsPhone() {
         navigationLabel="Member app"
         text={{ main: "Member app page" }}
         navigation={
-          <SideNavigationSection>
-            <SideNavigationItem href="#home" icon="home-3">
-              Home
-            </SideNavigationItem>
-            <SideNavigationItem href="#claims" icon="receipt-text" current>
-              Claims
-            </SideNavigationItem>
+          <>
+            <SideNavigationHeader logo={<img src="/rssb-logo.svg" alt="" />} title="My RSSB" subtitle="Member" />
+            <SideNavigationSection  >
+              <SideNavigationItem href="#home" icon="home-3">
+                Home
+              </SideNavigationItem>
+              <SideNavigationItem href="#claims" icon="receipt-text" current>
+                Claims
+              </SideNavigationItem>
           </SideNavigationSection>
+          </>
         }
         bottomNavigation={
           <>

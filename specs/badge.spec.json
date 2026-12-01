@@ -82,6 +82,18 @@
       "description": "Draws a 6 dot before the label, in the label colour (text-muted for neutral): the status badge of a list, table or record header. Not with showIcon."
     },
     {
+      "name": "appearance",
+      "type": "\"soft\" | \"solid\"",
+      "values": [
+        "soft",
+        "solid"
+      ],
+      "default": "soft",
+      "required": false,
+      "source": "own",
+      "description": "soft (default): the tinted pill, for every status in lists and tables. solid: the tone's strong fill with white text, for the rare badge that must be seen first (a count on a tab, \"Overdue\" on a record header); primary and error only (success, warning and neutral stay soft). The dot and the icon take the white too. Never down a table column."
+    },
+    {
       "name": "children",
       "type": "ReactNode",
       "default": null,
@@ -194,6 +206,24 @@
             "var": "--rssb-text-info",
             "light": "#2c1e9f",
             "dark": "#c3beee"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          }
+        },
+        "solid": {
+          "background": {
+            "token": "bg-primary",
+            "var": "--rssb-bg-primary",
+            "light": "#3725c7",
+            "dark": "#3725c7"
+          },
+          "label": {
+            "token": "text-on-primary",
+            "var": "--rssb-text-on-primary",
+            "light": "#ffffff",
+            "dark": "#ffffff"
           },
           "border": {
             "token": null,
@@ -353,6 +383,24 @@
             "value": "transparent"
           }
         },
+        "solid": {
+          "background": {
+            "token": "bg-error",
+            "var": "--rssb-bg-error",
+            "light": "#c20a0a",
+            "dark": "#790707"
+          },
+          "label": {
+            "token": "text-on-error",
+            "var": "--rssb-text-on-error",
+            "light": "#ffffff",
+            "dark": "#ffffff"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          }
+        },
         "focus-visible": {
           "background": {
             "token": "bg-error-subtle",
@@ -417,6 +465,11 @@
       "name": "default",
       "trigger": "Always.",
       "behaviour": "Read-only: no hover, focus, pressed, disabled or loading state. A badge that needs one is a Button or a future Tag."
+    },
+    {
+      "name": "solid",
+      "trigger": "appearance=\"solid\" on primary or error.",
+      "behaviour": "The tone's strong fill with white text: bg-primary with text-on-primary, bg-error with text-on-error; the dot and the icon take the white. success, warning and neutral stay soft (a development warning says so)."
     }
   ],
   "slots": [
@@ -440,9 +493,9 @@
       "value": "4px"
     },
     {
-      "token": "radius-sm",
-      "var": "--rssb-radius-sm",
-      "value": "4px"
+      "token": "radius-full",
+      "var": "--rssb-radius-full",
+      "value": "9999px"
     },
     {
       "token": "font-sans",
@@ -486,7 +539,6 @@
     "status": "variant",
     "intent": "variant",
     "type": "variant",
-    "appearance": "nothing: every badge is a tinted fill with a label of the same hue",
     "icon": "showIcon (the variant's own icon; no free icon)",
     "iconLeading": "showIcon",
     "leadingIcon": "showIcon",
@@ -498,7 +550,8 @@
     "onClose": "nothing: a badge is not removable (a future Tag)",
     "onRemove": "nothing: a badge is not removable (a future Tag)",
     "dismissible": "nothing: a badge is not removable (a future Tag)",
-    "filled": "nothing: badges are always a tinted fill",
+    "filled": "appearance=\"solid\" (primary and error only)",
+    "solid": "appearance=\"solid\" (primary and error only)",
     "asChild": "nothing: a badge is always a span"
   },
   "valueAliases": {
@@ -528,6 +581,14 @@
       "xs": "sm",
       "lg": "md (a badge has sm and md)",
       "large": "md"
+    },
+    "appearance": {
+      "filled": "solid",
+      "strong": "solid",
+      "bold": "solid",
+      "light": "soft",
+      "tinted": "soft",
+      "subtle": "soft"
     }
   },
   "htmlAttributes": [

@@ -17,6 +17,7 @@ export const CASES = [
   { rule: "global/truncated-label", bad: `<span className="truncate">Mukamana Josiane</span>`, good: `<span className="break-words">Mukamana Josiane</span>` },
   { rule: "global/status-colour-only", bad: `<Badge variant="success" />`, good: `<Badge variant="success" showIcon>Paid</Badge>` },
   { rule: "global/no-focus-ring", bad: `<a className="focus:outline-none" href="/">Home</a>`, good: `<a className="focus:outline-none focus-visible:focus-ring" href="/">Home</a>` },
+  { rule: "global/box-in-box", bad: `<Card><CardHeader><CardTitle as="h2">Queues</CardTitle></CardHeader><ListRowCard href="/q/1" icon="clock" title="Overdue" /></Card>`, good: `<Card><CardHeader><CardTitle as="h2">Queues</CardTitle></CardHeader><Card variant="subtle" padding="md"><CardHeader><CardTitle href="/q/1">Overdue</CardTitle></CardHeader></Card></Card>` },
   { rule: "global/stacked-overlays", bad: `<Drawer open><DrawerContent><Modal open><ModalContent /></Modal></DrawerContent></Drawer>`, good: `<Drawer open><DrawerContent /></Drawer>` },
   { rule: "pattern/review-stacked-overlays", pattern: "review-and-decide", bad: `<Drawer open><DrawerContent><Modal open><ModalContent /></Modal></DrawerContent></Drawer>`, good: `<Drawer open><DrawerContent /></Drawer>` },
   { rule: "global/red-for-emphasis", bad: `<Button variant="destructive">Cancel</Button>`, good: `<Button variant="outline">Cancel</Button>` },

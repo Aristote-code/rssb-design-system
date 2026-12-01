@@ -53,7 +53,7 @@
       "default": null,
       "required": false,
       "source": "own",
-      "description": "The table's title, shown at the start (feature-bold): \"Claims\". Leave out when a heading above the table names it."
+      "description": "The table's title, at the start of the row (content-bold, as the default CardTitle), the tools at its end: \"Claims\". Leave out when a heading above the table names it."
     },
     {
       "name": "titleAs",
@@ -205,7 +205,7 @@
     {
       "name": "default",
       "trigger": "No row selected.",
-      "behaviour": "The title (feature-bold) with the count (caption-regular text-secondary), then the tools in a wrapping row of sm controls (gap space-8), TableToolbarActions at the end."
+      "behaviour": "One row: the title (content-bold, the default CardTitle style) with the count (caption-regular text-secondary) at the start, and at the end of the same row the tools, sm controls space-8 apart (the search 320 wide, the filters, TableToolbarActions); the tools wrap to a line of their own under the title, the search full width, only when the row cannot hold both."
     },
     {
       "name": "bulk",

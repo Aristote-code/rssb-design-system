@@ -1,6 +1,7 @@
 import { Badge } from "@/registry/ui/badge";
 import { Button } from "@/registry/ui/button";
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "@/registry/ui/table";
+import { Link } from "@/registry/ui/link";
 
 const CLAIMS = [
   { id: "CLM-2026-0142", facility: "CHUK", amount: 184_500, status: "In review" },
@@ -29,9 +30,9 @@ export function ClaimsQueueCompact() {
         {CLAIMS.map((c) => (
           <TableRow key={c.id}>
             <TableCell primary>
-              <a href={`#${c.id}`} className="rounded-sm text-caption-medium text-link underline hover:text-link-hover focus-visible:focus-ring">
+              <Link variant="cell" href={`#${c.id}`}>
                 {c.id}
-              </a>
+              </Link>
             </TableCell>
             <TableCell>{c.facility}</TableCell>
             <TableCell align="end">{c.amount.toLocaleString("en-US")}</TableCell>

@@ -63,6 +63,14 @@
       "description": "The error message: what went wrong and how to fix it (\"Enter your member ID as it appears on your card: 8 digits\"). Shown under the control in place of the hint, with the status-error icon; sets invalid."
     },
     {
+      "name": "success",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "What the system checked, in plain words (\"Matches the national ID register\"): under the control in place of the hint, with the status-success icon in text-success. The edge does not change. An error (or invalid) wins over it. Only for a real check of something the person could have got wrong."
+    },
+    {
       "name": "required",
       "type": "boolean",
       "default": false,
@@ -278,6 +286,42 @@
       }
     },
     {
+      "name": "FieldSuccess",
+      "description": "What the system checked, under the control in place of the hint: the status-success tick (decorative) and the sentence in caption-regular text-success (\"Matches the national ID register\"). Named by the control's aria-describedby; the control announces it politely when it appears (useSuccessAnnouncement), since it arrives on its own after a check, not on submit.",
+      "propsType": null,
+      "extends": [
+        "React.HTMLAttributes<HTMLParagraphElement>"
+      ],
+      "props": [],
+      "htmlAttributes": {
+        "element": "p",
+        "from": "HTMLAttributes",
+        "omit": []
+      }
+    },
+    {
+      "name": "FieldSuccessMark",
+      "description": "The status-success tick at the end of a field box while its success message shows. Decorative: the message under the box says it in words.",
+      "propsType": null,
+      "extends": [],
+      "props": [
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\" | \"lg\"",
+          "values": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "default": "md",
+          "required": false,
+          "source": "own",
+          "description": ""
+        }
+      ],
+      "htmlAttributes": null
+    },
+    {
       "name": "Fieldset",
       "description": "A group of controls under one question: a native fieldset and legend, the hint under the legend (4 for a group of labelled fields, 0 for a set of options), the controls under the hint (16 for labelled fields, 8 for options, whose rows add their own 8), then the error 8 under the controls. People read the group's instruction before they answer, so the hint stays when the error shows; aria-describedby on the fieldset names the hint, then the error.",
       "propsType": "FieldsetProps",
@@ -450,7 +494,7 @@
     },
     {
       "name": "FieldAction",
-      "description": "The one action a field owns: a real button at the end of the box, as tall as the box inside its border. A text action (\"Show\") is text-link; an icon action is icon-strong. Hover fills a radius-sm square inset space-4 with bg-muted; keyboard focus rings that square.",
+      "description": "The one action a field owns: a real button at the end of the box, as tall as the box inside its border. A text action (\"Show\") is text-link; an icon action is icon-strong (iconTone \"quiet\": icon-default at rest, icon-strong on hover and focus). Hover fills a radius-sm square inset space-4 with bg-muted; keyboard focus rings that square.",
       "propsType": "FieldActionProps",
       "extends": [
         "Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, \"type\">"
@@ -477,6 +521,18 @@
           "required": false,
           "source": "own",
           "description": "An icon action (SearchField clear): the icon, icon-strong, 16 at sm and 20 at md and lg. Needs aria-label."
+        },
+        {
+          "name": "iconTone",
+          "type": "\"strong\" | \"quiet\"",
+          "values": [
+            "strong",
+            "quiet"
+          ],
+          "default": "strong",
+          "required": false,
+          "source": "own",
+          "description": "An icon action's colour at rest: \"strong\" (default, icon-strong) or \"quiet\" (icon-default at rest, icon-strong on hover and keyboard focus), for an action beside a read-only value it must not outweigh (Input copyable)."
         }
       ],
       "htmlAttributes": {
@@ -635,6 +691,11 @@
       "behaviour": "The message under the control, in place of the hint: status-error icon, hidden \"Error:\", caption-regular text-error. The control gets aria-invalid and border-error; aria-describedby names the error."
     },
     {
+      "name": "success",
+      "trigger": "success prop, with no error and not invalid.",
+      "behaviour": "The message under the control, in place of the hint: status-success icon and caption-regular text-success. aria-describedby names it; the control draws FieldSuccessMark at the end of its box and announces the message politely when it appears (useSuccessAnnouncement). The control's edge does not change."
+    },
+    {
       "name": "disabled",
       "trigger": "disabled prop, or a disabled Fieldset around the field.",
       "behaviour": "The control is disabled and draws its disabled look; label and hint keep their colours so people can still read what the field was."
@@ -652,6 +713,10 @@
     {
       "name": "error",
       "description": "What went wrong and how to fix it, under the control in place of the hint."
+    },
+    {
+      "name": "success",
+      "description": "What the system checked, in plain words (Matches the national ID register), under the control in place of the hint. An error wins over it."
     },
     {
       "name": "children",
@@ -711,7 +776,9 @@
     "inputId": "controlId",
     "optional": "leave required off: the label then ends with (Optional)",
     "legend": "Fieldset (a group under one question), not Field",
-    "orientation": "nothing: lay the controls out with a className on their container"
+    "orientation": "nothing: lay the controls out with a className on their container",
+    "successMessage": "success",
+    "valid": "success, with the sentence saying what was checked"
   },
   "valueAliases": {},
   "htmlAttributes": [

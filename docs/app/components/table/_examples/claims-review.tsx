@@ -21,6 +21,7 @@ import {
   useTableSort,
 } from "@/registry/ui/table";
 import { TableToolbar } from "@/registry/ui/table-toolbar";
+import { Link } from "@/registry/ui/link";
 
 type Claim = {
   id: string;
@@ -122,9 +123,9 @@ export function ClaimsReviewQueue() {
                   <TableExpandButton label={`claim ${c.id}`} expanded={expanded} controls={panel} onClick={() => toggle(c.id)} />
                 </TableCell>
                 <TableCell primary>
-                  <a href={`#${c.id}`} className="rounded-sm text-caption-medium text-link underline hover:text-link-hover focus-visible:focus-ring">
+                  <Link variant="cell" href={`#${c.id}`}>
                     {c.id}
-                  </a>
+                  </Link>
                 </TableCell>
                 <TableCell>{c.member}</TableCell>
                 <TableCell>{date.format(c.submitted)}</TableCell>

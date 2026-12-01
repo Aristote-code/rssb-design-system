@@ -1,0 +1,103 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/month-status.spec.json (scaffolded by npm run new:component). Only judgement lives here; props, values, defaults, tokens and sizes are read from registry/ui/month-status.tsx and tokens/tokens.json. Set status to \"approved\" when the component is reviewed.",
+  "name": "MonthStatus",
+  "title": "Month status",
+  "status": "approved",
+  "summary": "Twelve months at a glance, for a contributions page: one cell per month with a fill and an icon (paid, due, missed, not expected), the month's name under it, a sentence that says the same in words, and a key.",
+  "group": "display",
+  "page": "/components/month-status",
+  "keywords": [
+    "month strip",
+    "months",
+    "contributions",
+    "payment history",
+    "calendar strip",
+    "paid months",
+    "missed months",
+    "year at a glance",
+    "contribution history"
+  ],
+  "element": "div",
+  "importPath": "@/components/ui/month-status",
+  "dependencies": [
+    "@/lib/cn (docs/lib/cn.ts)",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)",
+    "@/components/ui/icon (docs/registry/ui/icon.tsx + icon-data.ts)"
+  ],
+  "variants": {},
+  "sizes": {},
+  "states": {
+    "default": {
+      "trigger": "At rest.",
+      "behaviour": "The sentence in content-regular text-primary, 16 above the strip; the cells 8 apart in a compact grid (12 from 640, 6 below), rows 12 apart; the key 16 under the strip."
+    },
+    "paid": {
+      "trigger": "A month with status \"paid\".",
+      "behaviour": "bg-success-subtle cell with the status-success tick in text-success; the month name in text-secondary."
+    },
+    "due": {
+      "trigger": "A month with status \"due\".",
+      "behaviour": "bg-warning-subtle cell with the clock in text-warning."
+    },
+    "missed": {
+      "trigger": "A month with status \"missed\".",
+      "behaviour": "bg-error-subtle cell with the close-circle cross in text-error; named in the sentence (Missing: March and July)."
+    },
+    "none": {
+      "trigger": "A month with status \"none\" (not expected).",
+      "behaviour": "bg-subtle cell with no icon, the month name in text-muted; counted out of the sentence."
+    },
+    "link": {
+      "trigger": "A month with href.",
+      "behaviour": "The cell and its name are a link: the name underlines on hover, the focus ring goes round both on keyboard focus."
+    },
+    "grouped": {
+      "trigger": "More than twelve months.",
+      "behaviour": "One row per calendar year with the year as a label-sm label, January in the first column; the sentence names each month with its year."
+    }
+  },
+  "slots": {
+    "summary": "The sentence above the strip, content-regular text-primary, in place of the one built from the months (10 of 12 months paid. Missing: March and July.).",
+    "months": "One cell per month: a 40 square, radius-md, the state's fill and its 20 icon, and the month's short name under it in label-sm, 4 below. The key under the strip shows the states that appear.",
+    "label": "The strip's accessible name: what and when."
+  },
+  "inheritedProps": {
+    "className": {
+      "description": "Layout only (margin, width, flex). Never colour, height, padding or radius."
+    }
+  },
+  "accessibility": [
+    "The strip is a group named by label (Your contributions, December 2025 to November 2026) and described by the sentence, which says the result in words.",
+    "Each cell is named in words from text.cell (March 2026: missed); the fill, the icon and the short month name are hidden, so nothing is read twice.",
+    "Status is never colour alone: every state that matters has its own icon (tick, clock, cross) and the sentence names the missed and due months.",
+    "A month with href is a link with the focus ring; without one the cell is not focusable. Links are named by their cell words.",
+    "The key repeats what the cells say, so it is hidden from screen readers.",
+    "Every word comes from text (month names, key, cell names, list, sentence); set lang on the content."
+  ],
+  "related": [
+    {
+      "id": "badge",
+      "relation": "One month's state, in a table row or beside a title: a Badge with the word."
+    },
+    {
+      "id": "table",
+      "relation": "For the amounts per month: a Table with a status column."
+    },
+    {
+      "id": "chart",
+      "relation": "For how amounts change over months: a Chart."
+    }
+  ],
+  "propAliases": {
+    "data": "months",
+    "items": "months",
+    "values": "months",
+    "title": "label",
+    "caption": "summary",
+    "description": "summary",
+    "showLegend": "nothing: the key always shows the states that appear",
+    "variant": "nothing: there is one look",
+    "size": "nothing: cells are 40"
+  },
+  "valueAliases": {}
+}

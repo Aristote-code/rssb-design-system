@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { NoClaimsIllustration } from "@/registry/illustrations";
 import { Avatar } from "@/registry/ui/avatar";
 import { Badge } from "@/registry/ui/badge";
 import { BreadcrumbItem, Breadcrumbs } from "@/registry/ui/breadcrumbs";
@@ -38,8 +39,11 @@ export default function PageHeaderFixtures() {
           title="CLM-2026-0142"
         />
       </div>
-      <div data-case="no-divider">
-        <PageHeader titleAs="h2" title="Kamikazi Eliane" divider={false} />
+      <div data-case="hide-title">
+        <PageHeader titleAs="h2" title="Pension applications" hideTitle />
+      </div>
+      <div data-case="divider">
+        <PageHeader titleAs="h2" title="Kamikazi Eliane" divider />
       </div>
       <div data-case="record">
         <PageHeader
@@ -88,6 +92,9 @@ export default function PageHeaderFixtures() {
         />
       </div>
       <BackCases />
+      <div data-case="intro">
+        <PageHeader titleAs="h2" title="Pension services" description="Apply for your pension, ask for your contributions back or send your life certificate." illustration={<NoClaimsIllustration />} actions={<Button>Apply for your pension</Button>} />
+      </div>
     </main>
   );
 }

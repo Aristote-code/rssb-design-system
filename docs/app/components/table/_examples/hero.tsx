@@ -22,6 +22,7 @@ import {
   useTableSort,
 } from "@/registry/ui/table";
 import { TableToolbar, TableToolbarActions } from "@/registry/ui/table-toolbar";
+import { Link } from "@/registry/ui/link";
 
 type Status = "Pending" | "In review" | "Changes requested" | "Approved" | "Rejected";
 type Application = { id: string; name: string; rssbNumber: string; benefit: string; submitted: string; day: number; pension: number; status: Status };
@@ -144,9 +145,9 @@ export function PensionApplications() {
               <TableSelectRow selection={selection} value={a.id} label={`application ${a.id}`} />
             </TableCell>
             <TableCell primary>
-              <a href={`#${a.id}`} className="rounded-sm text-caption-medium text-link underline hover:text-link-hover focus-visible:focus-ring">
+              <Link variant="cell" href={`#${a.id}`}>
                 {a.id}
-              </a>
+              </Link>
             </TableCell>
             <TableCell>
               <span className="flex items-center gap-12">

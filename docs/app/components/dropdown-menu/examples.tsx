@@ -136,6 +136,36 @@ export function LeadingIconsExample() {
   );
 }
 
+export function PeopleExample() {
+  const { choose, status } = useChoice();
+  return (
+    <Demo>
+      <DropdownMenu>
+        <DropdownMenuTrigger>
+          <Button variant="outline" trailingIcon="chevron-down">
+            Assign
+          </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent>
+          <DropdownMenuGroup>
+            <DropdownMenuLabel>Assign to</DropdownMenuLabel>
+            <DropdownMenuItem avatar={{ name: "Mukamana Alice" }} description="Senior claims officer" onSelect={choose("Mukamana Alice")}>
+              Mukamana Alice
+            </DropdownMenuItem>
+            <DropdownMenuItem avatar={{ name: "Habineza Patrick" }} description="Claims officer" onSelect={choose("Habineza Patrick")}>
+              Habineza Patrick
+            </DropdownMenuItem>
+            <DropdownMenuItem avatar={{ name: "Uwera Claudine", src: "/modal/member-photo.jpg" }} description="uwera.claudine@rssb.rw" onSelect={choose("Uwera Claudine")}>
+              Uwera Claudine
+            </DropdownMenuItem>
+          </DropdownMenuGroup>
+        </DropdownMenuContent>
+      </DropdownMenu>
+      {status}
+    </Demo>
+  );
+}
+
 export function DescriptionExample() {
   const { choose, status } = useChoice();
   return (

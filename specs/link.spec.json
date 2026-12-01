@@ -3,7 +3,7 @@
   "title": "Link",
   "id": "link",
   "status": "approved",
-  "summary": "An underlined text link that takes the reader to another page, a file or another site: inline in a sentence, or standalone with an optional arrow.",
+  "summary": "A text link that takes the reader to another page, a file or another site: inline in a sentence, standalone with an optional arrow (both underlined), or a cell link for a record's reference in a table's first column.",
   "group": "navigation",
   "page": "/components/link",
   "generated": {
@@ -41,15 +41,16 @@
   "props": [
     {
       "name": "variant",
-      "type": "\"inline\" | \"standalone\"",
+      "type": "\"inline\" | \"standalone\" | \"cell\"",
       "values": [
         "inline",
-        "standalone"
+        "standalone",
+        "cell"
       ],
       "default": "inline",
       "required": false,
       "source": "own",
-      "description": "\"inline\" (default) inside a sentence: takes the text's size and weight. \"standalone\" on its own line, at the end of a card or a row, or as a back link: its own size, optional arrow."
+      "description": "\"inline\" (default) inside a sentence: takes the text's size and weight. \"standalone\" on its own line, at the end of a card or a row, or as a back link: its own size, optional arrow. \"cell\": the record's reference alone in a table's first cell: caption-medium, underlined on hover and focus only."
     },
     {
       "name": "size",
@@ -315,6 +316,85 @@
           }
         }
       }
+    },
+    {
+      "name": "cell",
+      "default": false,
+      "intent": "The record's reference alone in the first cell of a table row (\"PA-2026-1042\"): caption-medium, text-link, no underline at rest, underlined on hover and on keyboard focus.",
+      "use": "The application, claim or declaration reference in a table's first column (TableCell primary).",
+      "avoid": "Running text or a card footer (use inline or standalone: they keep the underline); an action (use a Button).",
+      "tokens": {
+        "default": {
+          "background": {
+            "token": null,
+            "value": "transparent"
+          },
+          "label": {
+            "token": "text-link",
+            "var": "--rssb-text-link",
+            "light": "#3725c7",
+            "dark": "#afa8e9"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          }
+        },
+        "hover": {
+          "background": {
+            "token": null,
+            "value": "transparent"
+          },
+          "label": {
+            "token": "text-link-hover",
+            "var": "--rssb-text-link-hover",
+            "light": "#2c1e9f",
+            "dark": "#c3beee"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          }
+        },
+        "pressed": {
+          "background": {
+            "token": null,
+            "value": "transparent"
+          },
+          "label": {
+            "token": "text-link-hover",
+            "var": "--rssb-text-link-hover",
+            "light": "#2c1e9f",
+            "dark": "#c3beee"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          }
+        },
+        "focus-visible": {
+          "background": {
+            "token": null,
+            "value": "transparent"
+          },
+          "label": {
+            "token": "text-link",
+            "var": "--rssb-text-link",
+            "light": "#3725c7",
+            "dark": "#afa8e9"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          },
+          "outline": {
+            "token": "border-focus",
+            "var": "--rssb-border-focus",
+            "light": "#3725c7",
+            "dark": "#afa8e9"
+          }
+        }
+      }
     }
   ],
   "sizes": [
@@ -432,6 +512,7 @@
   ],
   "devWarnings": [
     "Link: arrow is for variant=\"standalone\"; an inline link is part of its sentence.",
+    "Link: a cell link is the record's reference alone; leave out arrow and external.",
     "Link: an external link shows the export icon; leave arrow out."
   ],
   "related": [

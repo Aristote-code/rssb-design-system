@@ -30,6 +30,7 @@ const usageCode = `"use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AppShell, useRouteFocus } from "@/components/ui/app-shell";
+import { BreadcrumbItem, Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { DropdownMenuItem } from "@/components/ui/dropdown-menu";
 import {
   SideNavigationFooter,
@@ -74,7 +75,13 @@ export function PortalShell({ children }: { children: React.ReactNode }) {
         </>
       }
       topBar={
-        <TopBar>
+        <TopBar
+          breadcrumbs={
+            <Breadcrumbs>
+              <BreadcrumbItem>{ITEMS.find((item) => item.href === pathname)?.label ?? "Settings"}</BreadcrumbItem>
+            </Breadcrumbs>
+          }
+        >
           <TopBarLanguage defaultValue="en" />
           <TopBarNotifications count={3} />
           <UserChip name="Uwase Mutoni" role="Employer administrator">
@@ -97,7 +104,8 @@ export default function AppShellPage() {
       title: "Employer portal",
       notes: [
         "variant=\"employer\": the Side navigation beside the page from 1024 without the collapse button; below 1024 the Top bar's Menu button opens it as a drawer.",
-        "The Top bar holds the language, notifications and the person; the PageHeader holds the page's title and its one primary action.",
+        "From 1024 the window is one canvas (bg-canvas): the menu sits on it, the Top bar is a strip on it with where you are at its start and the language, notifications and the person at its end, and the page is the white radius-xl panel set into it.",
+        "The PageHeader's title is the page's h1, hidden on a page the menu opens; its one primary action stays in the page.",
       ],
       code: source("employer"),
       render: <ExampleWidth id="employer" width="full"><DesktopFrame><EmployerPortal /></DesktopFrame></ExampleWidth>,
@@ -172,7 +180,8 @@ export default function AppShellPage() {
         guidance: [
           "One shell per product, in the layout every signed-in page shares; never hand-write the frame with flex and a sticky panel.",
           "variant by who uses the product: staff for officers, employer for employers and health facilities, member for members and pensioners, public for pages anyone can open.",
-          "The PageHeader's title is the page's h1; leave the TopBar's title out inside the shell and put search there instead.",
+          "The PageHeader's title is the page's h1; leave the TopBar's title out inside the shell: its start is the breadcrumb (where you are), its end the search, language, notifications and the User chip.",
+          "From 1024 the shell draws one canvas for staff, employer and member products: the bg-canvas window with the menu and the Top bar's strip on it, and the page in a white radius-xl panel 12 from the window's end and bottom. The document scrolls, not the panel. Below 1024 the page is white edge to edge.",
           "member needs bottomNavigation with the same three to five destinations as the Side navigation; no other variant takes it.",
           "Call useRouteFocus with the router's path so focus moves to the new page's h1 after a route change.",
           "Every page inside the shell uses one of the page layouts (Patterns, Page layouts).",

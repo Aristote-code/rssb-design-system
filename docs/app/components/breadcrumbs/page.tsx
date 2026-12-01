@@ -23,6 +23,8 @@ import { EmployeeTrail } from "./_examples/three-levels";
 import { TrailsInThreeLanguages } from "./_examples/translated";
 import { DeclarationTrail } from "./_examples/two-levels";
 import { WrappingTrail } from "./_examples/wrapping";
+import { LongNameTrail } from "./_examples/long-name";
+import { SectionAndSiblings } from "./_examples/section-siblings";
 
 export const metadata: Metadata = { title: "Breadcrumbs" };
 
@@ -111,18 +113,25 @@ export default function BreadcrumbsPage() {
 
     /* ---- Long trails ---- */
     example("collapsed", "Collapsed trail", "collapsed", <CollapsedTrail />, [
-      "More than four levels fold the middle into a more Button: the first level, more, the parent and the current page. The Button opens a menu of the hidden levels, in order, each a link.",
+      "More than three levels fold the middle into a more Button: the first level, more, then the parent and the current page. The Button opens a menu of the hidden levels, in order, each a link.",
     ], { a11y: 'The more Button is named by what it hides ("Show 3 more levels") and is a menu button: Enter, Space or ArrowDown open it, the arrows move, Escape closes it and returns focus.' }),
     example("max-items", "More levels before folding", "max-items", <FiveLevelTrail />, [
-      "maxItems sets how many items show before the middle folds (4 by default, at least 3). Raise it where the levels are short and people move between them often, such as an officer's claim tools.",
+      "maxItems sets how many items show before the middle folds (3 by default, at least 3): the first and the last maxItems - 1 stay. Raise it where the levels are short and people move between them often, such as an officer's claim tools.",
     ]),
     example("wrapping", "Long titles wrap", "wrapping", <WrappingTrail />, [
-      "On wider screens a long trail wraps to a second line, 4 below the first; labels are never cut. Keep page titles short so the trail stays on one line in most cases.",
+      "Parents keep their whole names and, on a public page, a long trail wraps to a second line, 4 below the first. The current page is cut instead (see A long name is cut). Keep page titles short so the trail stays on one line.",
     ], { width: "fit" }),
 
     /* ---- Small screens ---- */
+    example("section-siblings", "Section icon and the pages beside", "section-siblings", <SectionAndSiblings />, [
+      "In the Top bar the first item carries its menu section's icon, the same as in the Side navigation, so the trail visibly starts from the menu.",
+      "siblings adds a small chevron Button after an item: it opens a menu of the pages beside it, the current one marked, so a person moves sideways without the side menu. Off unless a product passes the list.",
+    ]),
+    example("long-name", "A long name is cut", "long-name", <LongNameTrail />, [
+      "The current page is cut with an ellipsis past measure-narrow so the trail stays on one line; its whole name is still read out and shows in a tooltip on hover.",
+    ]),
     example("compact", "Back link on phones", "compact", <CompactTrail />, [
-      'Below 640 the trail is one link to the parent: arrow-left and the parent\'s title, never "Back". layout="compact" shows it at every width; this example forces it.',
+      'Below 640 (1024 in the Top bar, collapseBelow="lg") the trail is one link to the parent: arrow-left and the parent\'s title, never "Back". It is the page\'s one way back, so the page shows no back link of its own. layout="compact" shows it at every width; this example forces it.',
       'layout="auto" (the default) switches by itself; layout="full" keeps the whole trail, wrapping, on every screen.',
     ]),
 
@@ -182,7 +191,7 @@ export default function BreadcrumbsPage() {
           "The current page is the last item and is never a link.",
           "Place the trail directly above the page title, 8 above it, never inside a card.",
           "Breadcrumbs show where a page sits, not the steps of a process: steps through a form are a stepper.",
-          "Keep the default layout: the full trail from 640 up, a back link to the parent below.",
+          "Keep the default layout: the full trail from 640 up (1024 in the Top bar), a back link to the parent below. Inside the App shell it is the page's one way back: never a back link on the page as well.",
         ],
       }}
       examples={examples}

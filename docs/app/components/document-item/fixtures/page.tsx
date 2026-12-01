@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { DocumentItem } from "@/registry/ui/document-item";
 import { ActionsHarness } from "./actions-harness";
+import { UploadHarness } from "./upload-harness";
 
 /** Test fixture (not in the nav, not indexed): every status, file type, slot and action, one per [data-case] cell. */
 export const metadata: Metadata = { title: "Document item fixtures", robots: { index: false } };
@@ -41,6 +42,7 @@ export default function DocumentItemFixtures() {
           />
         </div>
         <ActionsHarness />
+        <UploadHarness />
       </div>
     </main>
   );

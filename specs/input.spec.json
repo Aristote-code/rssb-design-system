@@ -163,7 +163,40 @@
       "default": null,
       "required": false,
       "source": "own",
-      "description": "Fixed text after the value, such as \"RWF\" or \"%\". Hidden from screen readers: say it in the label."
+      "description": "Fixed text after the value, such as \"RWF\" or \"%\". Hidden from screen readers: say it in the label. Not with trailingIcon: one thing at the end."
+    },
+    {
+      "name": "trailingIcon",
+      "type": "IconName",
+      "valuesFrom": "icon.spec.json#/names",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "RSSB icon name at the end of the box (16 at sm, 20 at md and lg), icon-default. Decorative: hidden from screen readers. Not with trailingText; a success tick takes its place."
+    },
+    {
+      "name": "success",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "What the system checked, in plain words (\"Matches the national ID register\"): a status-success tick at the end of the box and the sentence under it in text-success, in place of the hint, announced politely when it appears. The edge does not change. error wins over it. Never \"Valid\" or \"OK\", and never on every filled field."
+    },
+    {
+      "name": "copyable",
+      "type": "boolean",
+      "default": false,
+      "required": false,
+      "source": "own",
+      "description": "With readOnly only: a Copy action at the end of the box, named \"Copy {label}\". The value goes to the clipboard; the action shows a tick for 2 seconds and \"Copied\" is announced. If the browser refuses, \"Could not copy\" is announced and shown as the hint."
+    },
+    {
+      "name": "text",
+      "type": "Partial<InputText>",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "The Input's own words (the Copy action), from the translation files; English by default."
     },
     {
       "name": "id",
@@ -313,6 +346,31 @@
     }
   ],
   "parts": [],
+  "words": {
+    "type": "InputText",
+    "defaults": "defaultInputText",
+    "provider": "InputTextProvider",
+    "items": [
+      {
+        "name": "copy",
+        "type": "string",
+        "description": "The accessible name of the Copy action; {label} is replaced by the field's label: \"Copy {label}\".",
+        "default": "Copy {label}"
+      },
+      {
+        "name": "copied",
+        "type": "string",
+        "description": "Announced (polite) after the value went to the clipboard; the action shows a tick for 2 seconds.",
+        "default": "Copied"
+      },
+      {
+        "name": "copyFailed",
+        "type": "string",
+        "description": "Announced (polite) and shown as the hint when the browser refused the clipboard.",
+        "default": "Could not copy"
+      }
+    ]
+  },
   "variants": [],
   "sizes": [
     {
@@ -379,6 +437,11 @@
       "behaviour": "border-error edge at rest, on hover and on focus; aria-invalid; the message with the status-error icon and a hidden \"Error:\" sits under the box in place of the hint, named by aria-describedby. The value is kept."
     },
     {
+      "name": "success",
+      "trigger": "success prop, with no error and not invalid.",
+      "behaviour": "A status-success tick in text-success at the end of the box (in the trailing icon's place) and the sentence under the box in text-success after the same tick, in place of the hint, named by aria-describedby and announced politely when it appears. The edge does not change."
+    },
+    {
       "name": "disabled",
       "trigger": "disabled prop, or a disabled Fieldset.",
       "behaviour": "bg-subtle fill, border-soft-disabled edge, no shadow, value and affixes text-neutral-disabled (3:1 at least), not-allowed pointer; not focusable, not submitted. The label stays text-secondary."
@@ -413,6 +476,18 @@
     {
       "name": "trailingText",
       "description": "Fixed text after the value (RWF, %), text-muted, never wraps. Hidden from screen readers: the label says it."
+    },
+    {
+      "name": "trailingIcon",
+      "description": "An RSSB icon name drawn at the end of the box (16 at sm, 20 at md and lg), icon-default. Decorative. Not with trailingText; the success tick takes its place."
+    },
+    {
+      "name": "success",
+      "description": "What the system checked, in plain words (Matches the national ID register: Ineza Julie): the tick at the end of the box and the sentence under it in text-success, in place of the hint."
+    },
+    {
+      "name": "copyable",
+      "description": "With readOnly: the Copy action at the end of the box (copy icon, icon-strong, a tick for 2 seconds after copying), named Copy {label}."
     }
   ],
   "sharedTokens": [],
@@ -422,16 +497,20 @@
     "The hint sits under the box; the error takes its place (label, box, message). aria-describedby names the message that shows.",
     "An error sets aria-invalid and border-error, and its message starts with a visually hidden \"Error:\" (translated) and the decorative status-error icon; colour is never the only cue.",
     "Field messages are not live regions: on submit the form moves focus to the error summary (forms with more than three fields) or the first invalid field, which reads its error.",
+    "A success message is announced politely once when it appears (not when the page opens with it) and is named by aria-describedby; the tick in the box is decorative. Colour is never the only cue: the sentence says what was checked.",
     "leadingText and trailingText are hidden from screen readers: the label says the unit (Contribution amount in RWF).",
     "type password adds a Show / Hide button inside the box: visible words, accessible name Show password / Hide password, no aria-pressed; a polite status says \"Your password is shown\" or \"hidden\"; spell check and capitalisation are off.",
     "The Show / Hide button is a real button: Tab reaches it after the input; a pointer press keeps focus and the caret in the input.",
+    "copyable adds a real button named \"Copy {label}\" after the read-only input: \"Copied\" (or \"Could not copy\", also shown as the hint) is announced politely in the field's status region; focus stays on the button. Its words come from the text prop.",
     "Disabled inputs are not focusable and are not submitted; read-only inputs are focusable and submitted. Prefer neither: a disabled field cannot explain itself.",
     "Use autoComplete for personal data (WCAG 1.3.5) and inputMode numeric for IDs and amounts; never type number.",
     "Labels, hints and errors come from the translation files (Kinyarwanda, English, French) and wrap; never fix the width of text."
   ],
   "devWarnings": [
     "Input: type=\"number\" drops leading zeros and changes on scroll. Use type=\"text\" with inputMode=\"numeric\".",
-    "Input: do not fix a country code on a phone number. Accept any format and say in the hint how to enter a number outside Rwanda."
+    "Input: do not fix a country code on a phone number. Accept any format and say in the hint how to enter a number outside Rwanda.",
+    "Input: trailingIcon and trailingText both sit at the end of the box; use one. The text is shown.",
+    "Input: copyable is for a read-only value people copy exactly (a payment reference, a USSD code). Add readOnly; the Copy action is not shown on an editable field."
   ],
   "related": [
     {
@@ -494,9 +573,8 @@
     "icon": "leadingIcon=\"<icon name>\"",
     "startIcon": "leadingIcon=\"<icon name>\"",
     "leftIcon": "leadingIcon=\"<icon name>\"",
-    "trailingIcon": "nothing: the end of the box is for trailingText and the built-in password action",
-    "rightIcon": "nothing: the end of the box is for trailingText and the built-in password action",
-    "trailingAction": "nothing: only type password has a built-in action (Show / Hide); a clear action belongs to SearchField",
+    "rightIcon": "trailingIcon=\"<icon name>\"",
+    "trailingAction": "nothing: the built-in actions are Show / Hide (type password) and Copy (copyable on a readOnly field); a clear action belongs to SearchField",
     "showPasswordToggle": "type password (the Show / Hide action is built in)",
     "revealable": "type password (the Show / Hide action is built in)",
     "variant": "nothing: there is one field look",
@@ -504,8 +582,13 @@
     "width": "className with a layout width class",
     "onValueChange": "onChange",
     "loading": "nothing: show an async check's result as the hint or the error",
-    "valid": "nothing: a correct value needs no decoration",
-    "success": "nothing: a correct value needs no decoration"
+    "valid": "success, with the sentence saying what was checked, only after a real check",
+    "endIcon": "trailingIcon=\"<icon name>\"",
+    "copy": "copyable (with readOnly)",
+    "copyButton": "copyable (with readOnly)",
+    "withCopy": "copyable (with readOnly)",
+    "validated": "success, with the sentence saying what was checked",
+    "successMessage": "success"
   },
   "valueAliases": {
     "size": {

@@ -1,7 +1,6 @@
 "use client";
 
 import { DropdownMenuItem, DropdownMenuSeparator } from "@/registry/ui/dropdown-menu";
-import { Icon } from "@/registry/ui/icon";
 import {
   SideNavigation,
   SideNavigationFooter,
@@ -16,14 +15,10 @@ import { UserChip } from "@/registry/ui/user-chip";
 export function AppShell() {
   return (
     <SideNavigationProvider>
-      <div className="flex w-full items-start gap-16 bg-page lg:p-16">
+      <div className="flex w-full items-stretch bg-page">
         <SideNavigation aria-label="Employer portal shell" className="shrink-0">
           <SideNavigationHeader
-            logo={
-              <span className="flex size-avatar-40 items-center justify-center rounded-md bg-primary-subtle text-icon-brand">
-                <Icon name="security-safe" variant="bulk" size={24} />
-              </span>
-            }
+            logo={<img src="/rssb-logo.svg" alt="" />}
             title="Employer portal"
             subtitle="Umucyo Builders Ltd"
           />

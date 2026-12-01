@@ -102,7 +102,7 @@ section("EDIT, CANCEL AND SAVE (keyboard)");
   await page.waitForTimeout(100);
   a = await active(page);
   const after = await c.evaluate((s) => {
-    const st = s.querySelector('[role="status"]');
+    const st = s.querySelector('[data-part="status"][role="status"]');
     const icon = st.querySelector("svg");
     return { value: s.querySelector('[data-part="view"] dd')?.textContent, status: st.textContent, icon: icon?.getAttribute("data-icon"), iconColour: icon ? getComputedStyle(icon).color : null, textColour: getComputedStyle(st).color };
   });
@@ -110,7 +110,7 @@ section("EDIT, CANCEL AND SAVE (keyboard)");
   const secondary = await tokenColour(page, "text-secondary");
   check(after.value === "0788999000" && after.status === "Changes saved" && after.icon === "status-success" && after.iconColour === success && after.textColour === secondary && a.part === "edit", "Enter in a field saves: the new value shows, \"Changes saved\" in the status line (status-success in text-success, text text-secondary), focus on Edit", [JSON.stringify(after), JSON.stringify(a)]);
   await page.keyboard.press("Enter");
-  const cleared = await c.locator('[role="status"]').evaluate((st) => [st.textContent, getComputedStyle(st).display]);
+  const cleared = await c.locator('[data-part="status"][role="status"]').evaluate((st) => [st.textContent, getComputedStyle(st).display]);
   check(cleared[0] === "" && cleared[1] === "none", "the status line empties (and takes no space) when editing starts again", cleared);
   await ctx.close();
 }

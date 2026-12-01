@@ -112,6 +112,33 @@ function accepts(file: File, accept?: string) {
     .some((a) => (a.startsWith(".") ? name.endsWith(a) : a.endsWith("/*") ? type.startsWith(a.slice(0, -1)) : type === a));
 }
 
+/** The outcome of checking chosen files against accept and maxSize: the files taken, the ones refused, and the message for the first refused one. */
+export type FileCheck = { accepted: File[]; rejected: FileRejection[]; message?: string };
+
+/**
+ * Checks chosen or dropped files against accept and maxSize, as FileUpload does: the files taken,
+ * the ones refused (type, then size), and the message for the first refused one ("payslip.pdf is
+ * larger than 5 MB. Choose a smaller file"). Without multiple only the first file is looked at.
+ * DocumentItem's Upload uses it too, so both say the same thing.
+ */
+export function checkFiles(
+  list: FileList | File[] | null,
+  { accept, maxSize, multiple = false, text }: { accept?: string; maxSize?: number; multiple?: boolean; text?: Partial<FileUploadText> } = {},
+): FileCheck {
+  const t = { ...defaultFileUploadText, ...text };
+  const files = Array.from(list ?? []).slice(0, multiple ? undefined : 1);
+  const accepted: File[] = [];
+  const rejected: FileRejection[] = [];
+  for (const f of files) {
+    if (!accepts(f, accept)) rejected.push({ file: f, reason: "type" });
+    else if (maxSize !== undefined && f.size > maxSize) rejected.push({ file: f, reason: "size" });
+    else accepted.push(f);
+  }
+  const first = rejected[0];
+  const message = first ? (first.reason === "size" ? t.tooLarge(first.file.name, formatFileSize(maxSize ?? 0)) : t.wrongType(first.file.name)) : undefined;
+  return { accepted, rejected, message };
+}
+
 /* ---- Colours ---------------------------------------------------------------------------------- */
 
 /**
@@ -246,17 +273,9 @@ export const FileUpload = React.forwardRef<HTMLDivElement, FileUploadProps>(func
   }, [accept, maxSize, hint]);
 
   const take = (list: FileList | File[] | null) => {
-    const files = Array.from(list ?? []).slice(0, multiple ? undefined : 1);
-    if (!files.length) return;
-    const ok: File[] = [];
-    const rejected: FileRejection[] = [];
-    for (const f of files) {
-      if (!accepts(f, accept)) rejected.push({ file: f, reason: "type" });
-      else if (maxSize !== undefined && f.size > maxSize) rejected.push({ file: f, reason: "size" });
-      else ok.push(f);
-    }
-    const first = rejected[0];
-    setOwn(first ? (first.reason === "size" ? t.tooLarge(first.file.name, formatFileSize(maxSize ?? 0)) : t.wrongType(first.file.name)) : undefined);
+    if (!Array.from(list ?? []).length) return;
+    const { accepted: ok, rejected, message: refused } = checkFiles(list, { accept, maxSize, multiple, text: t });
+    setOwn(refused);
     if (ok.length) {
       onFilesChange?.(ok);
       setAnnounce(t.added(ok.length));

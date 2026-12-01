@@ -12,13 +12,14 @@ Each is checkable. `lint` is caught in the source, `render` in a browser, `revie
 | Don't leave a header row over an empty body: nothing yet, no results and errors each show an EmptyState inside TableEmpty. | render | `pattern/list-no-empty-state` |
 | Don't mark status with colour alone (red text, a bare dot, a tinted row): the Status column is a Badge with its word and dot. | lint | `pattern/list-status-colour-only` |
 | Don't make the whole row clickable (`onClick` on a TableRow or a cell): the record's reference or name in the first cell is the link. | lint | `pattern/list-clickable-row` |
-| Don't put a second primary Button on the page: the PageHeader's action is the one; toolbar and row actions are outline, ghost or in a menu. | lint | `pattern/list-one-primary` |
+| Don't put a second primary Button on the page: the one at the end of the Table's toolbar row is the one; other toolbar and row actions are outline, ghost or in a menu. | lint | `pattern/list-one-primary` |
 | Don't draw records people compare by column as cards: that is a Table. ListRowCards are for a short list (up to about ten) a person manages. | review | `pattern/list-cards-for-columns` |
 | Don't hand-build the list with a raw table, input or a styled div grid: Table, TableToolbar, SearchField and FilterMenu. | lint | `pattern/list-raw-table` |
 | Don't mix control sizes in the toolbar: the SearchField, FilterMenus and Buttons there are all `sm`. | lint | `pattern/list-toolbar-size` |
 | Don't put search or filters in the PageHeader or a side panel of their own: they sit in the Table's toolbar, two to four filters, the rest in FilterBarMore. | review | `pattern/list-filters-outside-toolbar` |
 | Don't leave the Table without a TableCaption (visually hidden when the toolbar title says it). | lint | `pattern/list-no-caption` |
-| Don't fill rows with eye, pencil and bin icons: one labelled ghost Button at most, the rest in TableRowActions; delete last, confirmed in an alertdialog. | lint | `pattern/list-icon-row-actions` |
+| Don't fill rows with eye, pencil and bin icons: one labelled Button at most, the rest in TableRowActions; delete last, confirmed in an alertdialog. | lint | `pattern/list-icon-row-actions` |
+| Don't put the same loud button on every row: an `outline` `sm` "Review" only on the rows that wait for the officer (Pending, Changes requested), a `ghost` `sm` "View" on the rest, in the same end-aligned column. | review | `pattern/list-same-row-action` |
 | Don't clear or hide the search words and filters when nothing matches: they stay above the no-results state, with a way to clear them. | render | `pattern/list-lost-query` |
 | Don't lay out the figures with your own `grid-cols-3`: a Grid of StatCard tiles goes to one column on phones. | lint | `pattern/list-grid-cols` |
 
@@ -32,9 +33,9 @@ Each is checkable. `lint` is caught in the source, `render` in a browser, `revie
 
 ## Anatomy
 
-1. **PageHeader**: the records' name as the `h1`, one sentence, at most two actions with one primary.
+1. **PageHeader**: the records' name as the `h1`, for screen readers only (`<PageHeader title="Claims" hideTitle />`): the menu already says where the person is, so the page starts with its figures or its table. No sentence; the page's actions go at the end of the Table's toolbar row, one primary.
 2. **Grid of StatCard tiles** (optional): up to three counts that matter to this list. Not on member lists.
-3. **Table with TableToolbar**: title and count, a SearchField `sm`, two to four FilterMenus, the bulk bar while rows are ticked.
+3. **Table with TableToolbar**: the title and count at the start of one row, a SearchField `sm` and two to four FilterMenus at its end; the bulk bar while rows are ticked. Default density. The reference in the first column is a cell Link (the Link's `cell` variant). **Row actions show where the work is:** a row that needs the officer's action (Pending, Changes requested) has an `outline` `sm` Button "Review"; every other row has a `ghost` `sm` Button "View", in the same place, end-aligned.
 4. **TableCaption and TableHeader**: a caption naming the list; headers of one or two words with the unit.
 5. **Rows**: the reference link in the primary cell, one fact per cell, the status Badge with its dot, TableRowActions at the end.
 6. **Footer**: PaginationSummary and Pagination (load more only on member phones).
@@ -56,7 +57,7 @@ Each is checkable. `lint` is caught in the source, `render` in a browser, `revie
 |---|---|
 | From 1024 | Side navigation beside the page; figures three across; every column shows. |
 | 640 to 1023 | Side navigation in the drawer (staff, employer) or Bottom navigation (member); the toolbar wraps its filters under the search. |
-| Below 640 | Figures in one column; the Table scrolls sideways inside its region, or stacks rows as cards for member lists with few columns; the PageHeader action wraps under the title. |
+| Below 640 | Figures in one column; the Table scrolls sideways inside its region, or stacks rows as cards for member lists with few columns; the toolbar's tools and its action wrap under the table's title. |
 
 ## Writing
 
@@ -77,7 +78,7 @@ Each is checkable. `lint` is caught in the source, `render` in a browser, `revie
 
 | Prompt | What to build |
 |---|---|
-| "build the claims queue" | Staff list page: PageHeader, StatCard tiles, Table (compact) with search, Status and Benefit filters, bulk Assign, Pagination. |
+| "build the claims queue" | Staff list page: PageHeader, StatCard tiles, Table with search, Status and Benefit filters, bulk Assign, Pagination. |
 | "show all pension applications" | The staff queue. To work through them one by one with the details beside the list, use [Master-detail](master-detail.md). |
 | "list of employees for an employer" | Employer list page: PageHeader with Add employees, Table (comfortable) with search and a Status filter. |
 | "contributions history table" | List page of contributions by month, amounts aligned to the end, with a Period filter. A printable statement is [Print document](print-document.md). |
@@ -93,21 +94,24 @@ Each is checkable. `lint` is caught in the source, `render` in a browser, `revie
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Link } from "@/components/ui/link";
 import { PageHeader } from "@/components/ui/page-header";
 import { Pagination } from "@/components/ui/pagination";
 import { SearchField } from "@/components/ui/search-field";
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { TableToolbar } from "@/components/ui/table-toolbar";
+import { TableToolbar, TableToolbarActions } from "@/components/ui/table-toolbar";
 
 export function PensionApplications() {
   return (
     <div className="flex flex-col gap-24">
-      <PageHeader title="Pension applications" description="Applications assigned to your team, newest first." actions={<Button leadingIcon="add">New application</Button>} />
+      <PageHeader title="Pension applications" hideTitle />
       <Table
-        density="compact"
         toolbar={
           <TableToolbar label="Pension applications" title="Applications" count="128 applications">
             <SearchField size="sm" landmark={false} label="Search applications" placeholder="Application number or name" />
+            <TableToolbarActions>
+              <Button size="sm" leadingIcon="add">New application</Button>
+            </TableToolbarActions>
           </TableToolbar>
         }
         footer={<Pagination page={1} pageCount={26} getHref={(p) => `?page=${p}`} label="Applications pages" />}
@@ -117,17 +121,42 @@ export function PensionApplications() {
           <TableRow>
             <TableHead>Application</TableHead>
             <TableHead>Applicant</TableHead>
+            <TableHead align="end">Received</TableHead>
             <TableHead>Status</TableHead>
+            <TableHead>
+              <span className="sr-only">Action</span>
+            </TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
           <TableRow>
             <TableCell primary>
-              <a href="/applications/PA-2026-1042">PA-2026-1042</a>
+              <Link variant="cell" href="/applications/PA-2026-1042">PA-2026-1042</Link>
             </TableCell>
             <TableCell>Uwase Aline</TableCell>
+            <TableCell align="end">26 Nov 2026</TableCell>
+            <TableCell>
+              <Badge variant="neutral" showDot>Pending</Badge>
+            </TableCell>
+            <TableCell align="end">
+              <Button asChild variant="outline" size="sm">
+                <a href="/applications/PA-2026-1042" aria-label="Review PA-2026-1042">Review</a>
+              </Button>
+            </TableCell>
+          </TableRow>
+          <TableRow>
+            <TableCell primary>
+              <Link variant="cell" href="/applications/PA-2026-1039">PA-2026-1039</Link>
+            </TableCell>
+            <TableCell>Niyonzima Jean</TableCell>
+            <TableCell align="end">24 Nov 2026</TableCell>
             <TableCell>
               <Badge variant="primary" showDot>In review</Badge>
+            </TableCell>
+            <TableCell align="end">
+              <Button asChild variant="ghost" size="sm">
+                <a href="/applications/PA-2026-1039" aria-label="View PA-2026-1039">View</a>
+              </Button>
             </TableCell>
           </TableRow>
         </TableBody>
@@ -147,7 +176,7 @@ import { PageHeader } from "@/components/ui/page-header";
 export function MyClaims() {
   return (
     <div className="flex flex-col gap-24">
-      <PageHeader title="Claims" description="Your medical, maternity and pension claims." />
+      <PageHeader title="Claims" hideTitle />
       <ListRowCardGroup aria-label="Your claims">
         <ListRowCard href="/claims/CLM-2026-0142" icon="receipt-text" title="Maternity leave" description="CLM-2026-0142 · Sent 12 Nov 2026" badge={<Badge variant="warning" showDot>Changes requested</Badge>} />
       </ListRowCardGroup>
@@ -213,6 +242,30 @@ export function Claims() {
 ```
 
 Fix: a SearchField in the TableToolbar, a Table with a TableCaption, the reference as the link in the primary cell, the status as `<Badge variant="error" showDot>Rejected</Badge>` (`pattern/list-raw-table`, `pattern/list-clickable-row`, `pattern/list-status-colour-only`).
+
+### The same loud button on every row (review only)
+
+```tsx bad
+import { Button } from "@/components/ui/button";
+import { TableCell, TableRow } from "@/components/ui/table";
+
+export function Rows() {
+  return (
+    <>
+      <TableRow>
+        <TableCell>PA-2026-1042</TableCell>
+        <TableCell align="end"><Button variant="outline" size="sm">Review</Button></TableCell>
+      </TableRow>
+      <TableRow>
+        <TableCell>PA-2026-1036</TableCell>
+        <TableCell align="end"><Button variant="outline" size="sm">Review</Button></TableCell>
+      </TableRow>
+    </>
+  );
+}
+```
+
+Fix: the outline "Review" only on the rows that wait for the officer (Pending, Changes requested); an approved or in-review row gets a ghost "View" in the same place, so the eye finds the work (`pattern/list-same-row-action`).
 
 ### 240 contributions as cards (review only)
 

@@ -7,9 +7,12 @@
  * dependant, an employer. Page sections are headings and dividers, not cards, and a card never sits
  * inside a card (use the subtle variant or a divider for a group inside one).
  *
- *   Card             the surface: bg-surface with a border-default edge (outline, the default), or a
- *                    quiet fill with no edge (subtle: a group inside a card or panel; bg-subtle in
- *                    light, bg-page in dark, one step darker than the card); radius-lg, no shadow. Padding space-24 from the sm breakpoint up and space-16 below it
+ *   Card             the surface: bg-surface with a border-default edge and radius-xl (outline, the
+ *                    default: a page-level card, the main object of a page section), or a quiet fill
+ *                    with no edge and radius-lg (subtle: a tile inside a card or panel; bg-subtle in
+ *                    light, bg-page in dark, one step darker than the card); no shadow. A card with
+ *                    an edge never holds another surface with an edge: inside it, items are subtle
+ *                    tiles or plain rows divided by hairlines. Padding space-24 from the sm breakpoint up and space-16 below it
  *                    (padding="responsive", the default), or space-16 everywhere (padding="md").
  *                    Its parts stack space-8 apart.
  *   CardHeader       the eyebrow (optional), the title and an optional description, with an optional
@@ -22,6 +25,14 @@
  *   CardDescription  supporting copy: caption-regular in text-secondary
  *   CardFooter       the forward action, space-16 under the content: one link sm Button, whose label
  *                    starts at the content edge, in line with the title and text above it
+ *   CardMedia        a picture for the card's media slot (Card media): an image with a fixed ratio
+ *                    (16:9, the default, or 4:3), cropped to cover, on a bg-subtle fill while it
+ *                    loads; alt text required, or decorative. At the top of the card (mediaPosition
+ *                    "top", the default) it runs to the card's edges under its top corners; at the
+ *                    start ("start") it takes two fifths of the card from the sm breakpoint, at
+ *                    least its ratio's height and the card's full height, and sits on top below sm. Never a link of its own: in a
+ *                    link card the stretched title link covers the picture too, so the card stays one
+ *                    target
  *   CardSelectable   a card that is one option of a RadioGroup or CheckboxGroup: it wraps a real
  *                    Radio or Checkbox, shown at the start in every state, and stretches that option's
  *                    <label> over the whole card, so a press anywhere chooses it. Chosen: the checked
@@ -54,6 +65,10 @@ export type CardElement = "div" | "section" | "article";
 export type CardTitleElement = "h2" | "h3" | "h4";
 /** md (default): content-bold, the card title. lg: feature-bold, the title of a large panel. */
 export type CardTitleSize = "md" | "lg";
+/** Where the media slot sits: top (default), or start (beside the content from the sm breakpoint, on top below it). */
+export type CardMediaPosition = "top" | "start";
+/** The picture's ratio: 16:9 (default) or 4:3. */
+export type CardMediaRatio = "16:9" | "4:3";
 
 /**
  * Colour tokens per variant, read by npm run check:contrast and npm run specs. bg = the card's fill,
@@ -112,14 +127,15 @@ const parts = {
   iconShellFill: "bg-surface",
   iconShellEdge: "border-default",
   icon: "text-icon-brand",
+  mediaFill: "bg-subtle",
 };
 
 /* The classes that draw `colours`. subtle takes bg-page in dark under the same two conditions as
    the dark tokens in tokens.css: data-theme="dark" on an ancestor (dark:), or a dark system setting
    when the page has not chosen light. */
 const variantClasses: Record<CardVariant, string> = {
-  outline: "bg-surface text-primary border-default",
-  subtle: "bg-subtle text-primary border-transparent dark:bg-page [@media(prefers-color-scheme:dark)]:[:root:not([data-theme=light])_&]:bg-page",
+  outline: "rounded-xl bg-surface text-primary border-default",
+  subtle: "rounded-lg bg-subtle text-primary border-transparent dark:bg-page [@media(prefers-color-scheme:dark)]:[:root:not([data-theme=light])_&]:bg-page",
 };
 
 /* Padding per value: the space token minus the 1px edge, so the content sits exactly space-16 or
@@ -133,11 +149,25 @@ const paddings: Record<CardPadding, string> = {
    [data-card-link] inside) draws border-strong on hover and the focus ring round the whole card
    while its link has keyboard focus. */
 const base = [
-  "relative flex min-w-0 flex-col gap-8 rounded-lg border border-solid font-sans",
+  "relative flex min-w-0 flex-col border border-solid font-sans",
   "transition-[border-color] duration-fast ease-standard motion-reduce:transition-none",
   "[&:has([data-card-link]):hover]:border-strong",
   "[&:has([data-card-link]:focus-visible)]:focus-ring",
 ].join(" ");
+
+/* A card with a picture: the card clips its children to its own corners (so the picture takes the
+   card's radius on its outer corners and nothing else), no padding of its own and no gap: the
+   picture runs to the edges and the content sits in a padded body. start: a row from sm, the
+   picture two fifths of the card: at least its ratio's height (the card grows to it), and the
+   card's full height when the content is taller (still cropped to cover). */
+const withMedia: Record<CardMediaPosition, string> = {
+  top: "overflow-hidden",
+  start: "overflow-hidden sm:flex-row",
+};
+const mediaSlot: Record<CardMediaPosition, string> = {
+  top: "flex min-w-0 shrink-0 flex-col",
+  start: "flex min-w-0 shrink-0 flex-col sm:w-2/5 sm:[&>[data-rssb=card-media]]:h-full",
+};
 
 /* ---- Context: the title and description ids, for aria-labelledby and aria-describedby ---------- */
 
@@ -154,12 +184,16 @@ const CardContext = React.createContext<CardState | null>(null);
 /* ---- Card ----------------------------------------------------------------------------------------- */
 
 export type CardProps = Omit<React.HTMLAttributes<HTMLElement>, "children"> & {
-  /** outline (default): bg-surface with a border-default edge, radius-lg, no shadow. subtle: a quiet fill one step darker than the card (bg-subtle; bg-page in dark) and no edge, only for a group inside a card or panel. */
+  /** outline (default): bg-surface with a border-default edge, radius-xl, no shadow: a page-level card. subtle: a quiet fill one step darker than the card (bg-subtle; bg-page in dark), no edge, radius-lg, only for a tile or group inside a card or panel. An outline card never holds another outline card, a ListRowCard or a Table. */
   variant?: CardVariant;
   /** responsive (default): space-24 from the sm breakpoint (640) up, space-16 below it. md: space-16 everywhere, for dense grids of small cards. */
   padding?: CardPadding;
   /** The element: div (default); section when the card is a region of the page, named by its CardTitle; article for a self-contained item in a feed. */
   as?: CardElement;
+  /** A picture for the card: one CardMedia. It runs to the card's edges, at the top (or the start, with mediaPosition). Only where a picture earns its place (news, a service with a recognisable place or thing); never stock pictures as decoration. */
+  media?: React.ReactNode;
+  /** top (default): the picture above the content. start: beside it from the sm breakpoint (two fifths of the card, its full height), on top below. */
+  mediaPosition?: CardMediaPosition;
   /** CardHeader, any content (text, a definition list, figures) and CardFooter, in that order. */
   children: React.ReactNode;
 };
@@ -169,7 +203,7 @@ export type CardProps = Omit<React.HTMLAttributes<HTMLElement>, "children"> & {
  * article is named by its CardTitle (aria-labelledby).
  */
 export const Card = React.forwardRef<HTMLElement, CardProps>(function Card(
-  { variant = "outline", padding = "responsive", as = "div", className, children, ...props },
+  { variant = "outline", padding = "responsive", as = "div", media, mediaPosition = "top", className, children, ...props },
   ref,
 ) {
   const auto = React.useId().replace(/:/g, "");
@@ -195,9 +229,21 @@ export const Card = React.forwardRef<HTMLElement, CardProps>(function Card(
         data-rssb="card"
         data-variant={variant}
         data-padding={padding}
-        className={cn(base, variantClasses[variant], paddings[padding], className)}
+        data-media={media ? mediaPosition : undefined}
+        className={cn(base, variantClasses[variant], media ? withMedia[mediaPosition] : cn("gap-8", paddings[padding]), className)}
       >
-        {children}
+        {media ? (
+          <>
+            <div data-part="media" className={mediaSlot[mediaPosition]}>
+              {media}
+            </div>
+            <div data-part="body" className={cn("flex min-w-0 flex-1 flex-col gap-8", paddings[padding])}>
+              {children}
+            </div>
+          </>
+        ) : (
+          children
+        )}
       </Element>
     </CardContext.Provider>
   );
@@ -261,7 +307,7 @@ const titleSizes: Record<CardTitleSize, string> = {
    draws round itself while the link has keyboard focus. */
 const titleLink = [
   "text-primary no-underline",
-  "after:absolute after:inset-0 after:rounded-lg after:content-['']",
+  "after:absolute after:inset-0 after:rounded-xl after:content-[''] [[data-variant=subtle]_&]:after:rounded-lg",
   "focus-visible:outline-none",
 ].join(" ");
 
@@ -325,6 +371,44 @@ export type CardFooterProps = React.HTMLAttributes<HTMLDivElement>;
 /** The card's forward action, space-16 under the content (the card's space-8 gap plus space-8): one link sm Button (`<Button variant="link" size="sm">`), verb and noun ("Pay contribution"), whose label lines up with the content edge. Wraps. */
 export const CardFooter = React.forwardRef<HTMLDivElement, CardFooterProps>(function CardFooter({ className, ...props }, ref) {
   return <div ref={ref} {...props} data-part="footer" className={cn("mt-8 flex min-w-0 flex-wrap items-center gap-8", className)} />;
+});
+
+/* ---- CardMedia ------------------------------------------------------------------------------------ */
+
+/* The picture's box per ratio; the image covers it, cropped. */
+const ratios: Record<CardMediaRatio, string> = {
+  "16:9": "aspect-video",
+  "4:3": "aspect-[4/3]",
+};
+
+export type CardMediaProps = Omit<React.ImgHTMLAttributes<HTMLImageElement>, "alt" | "children"> & {
+  /** The picture's address. */
+  src: string;
+  /** 16:9 (default) or 4:3. The picture is cropped to cover the box. */
+  ratio?: CardMediaRatio;
+  /** What the picture shows that the words do not: "The RSSB branch on the main road in Musanze". Required unless decorative. */
+  alt?: string;
+  /** The picture adds nothing the title does not say (most link cards): alt="" and hidden from screen readers. Give alt or decorative, never neither. */
+  decorative?: boolean;
+};
+
+/**
+ * A picture for a Card's media slot: an <img> with a fixed ratio, cropped to cover, on a bg-subtle
+ * fill while it loads. alt is required, or decorative. Pass it as the Card's media.
+ */
+export const CardMedia = React.forwardRef<HTMLImageElement, CardMediaProps>(function CardMedia(
+  { src, ratio = "16:9", decorative, alt, className, ...props },
+  ref,
+) {
+  if (process.env.NODE_ENV !== "production" && !decorative && !alt?.trim()) {
+    console.warn('CardMedia: say what the picture shows in alt, or mark it decorative (decorative alone, no alt) when the title already says it.');
+  }
+  return (
+    <span data-rssb="card-media" data-ratio={ratio} className={cn("relative block w-full overflow-hidden", parts.mediaFill, ratios[ratio])}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img ref={ref} src={src} alt={decorative ? "" : alt} {...props} data-part="image" className={cn("absolute inset-0 block size-full object-cover", className)} />
+    </span>
+  );
 });
 
 /* ---- CardSelectable ------------------------------------------------------------------------------- */

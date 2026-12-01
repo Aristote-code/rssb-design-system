@@ -31,7 +31,9 @@
       "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)",
       "@/components/ui/icon (docs/registry/ui/icon.tsx + icon-data.ts)",
       "@/components/ui/badge (docs/registry/ui/badge.tsx)",
-      "@/components/ui/button (docs/registry/ui/button.tsx)"
+      "@/components/ui/button (docs/registry/ui/button.tsx)",
+      "@/components/ui/file-upload (docs/registry/ui/file-upload.tsx): checkFiles and its words",
+      "@/components/ui/progress-bar (docs/registry/ui/progress-bar.tsx)"
     ]
   },
   "element": "div",
@@ -79,8 +81,9 @@
     },
     {
       "name": "status",
-      "type": "\"to-review\" | \"reviewed\" | \"rejected\"",
+      "type": "\"to-upload\" | \"to-review\" | \"reviewed\" | \"rejected\"",
       "values": [
+        "to-upload",
         "to-review",
         "reviewed",
         "rejected"
@@ -88,7 +91,55 @@
       "default": null,
       "required": false,
       "source": "own",
-      "description": "The review status Badge: \"to-review\", \"reviewed\" or \"rejected\". Leave it out where documents are not reviewed."
+      "description": "\"to-upload\": a required document not sent yet (the Upload slot, no Badge; name is the document's name, \"Work cease letter\"). \"to-review\", \"reviewed\" or \"rejected\": the review status Badge. Leave it out where documents are not reviewed."
+    },
+    {
+      "name": "hint",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "to-upload: what is accepted, in words, under the name: \"PDF or photo, up to 5 MB\". Always say the types and the size."
+    },
+    {
+      "name": "required",
+      "type": "boolean",
+      "default": false,
+      "required": false,
+      "source": "own",
+      "description": "to-upload: the document must be sent. Without it the name ends with \"(Optional)\"."
+    },
+    {
+      "name": "accept",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "to-upload: the file types taken, as the native accept attribute (\".pdf,image/*\"). Checked as FileUpload checks them."
+    },
+    {
+      "name": "maxSize",
+      "type": "number",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "to-upload: the largest file in bytes (5 * 1024 * 1024). Checked as FileUpload checks it, with its message."
+    },
+    {
+      "name": "onUpload",
+      "type": "(files: File[]) => void",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "to-upload: shows Upload (Button outline sm), which opens the file picker; called with the file once it passes accept and maxSize. rejected: shows \"Upload again\"."
+    },
+    {
+      "name": "progress",
+      "type": "number",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "to-upload: percent sent, 0 to 100, while the chosen file is on its way: the name over a ProgressBar sm, as FileUpload shows it, in place of Upload."
     },
     {
       "name": "note",
@@ -171,8 +222,8 @@
     "items": [
       {
         "name": "status",
-        "type": "Record<DocumentStatus, string>",
-        "description": "The status words: \"To review\", \"Reviewed\", \"Rejected\".",
+        "type": "Record<Exclude<DocumentStatus, \"to-upload\">, string>",
+        "description": "The status Badge words: \"To review\", \"Reviewed\", \"Rejected\". A document to upload has no Badge: its Upload button says it.",
         "default": "{ \"to-review\": \"To review\", reviewed: \"Reviewed\", rejected: \"Rejected\" }"
       },
       {
@@ -192,6 +243,36 @@
         "type": "(name: string) => string",
         "description": "The Remove button's name, with the file: \"Remove medical-report.pdf\".",
         "default": "(name) => `Remove ${name}`"
+      },
+      {
+        "name": "upload",
+        "type": "string",
+        "description": "The Upload button of a document to upload: \"Upload\". Its accessible name adds the document: \"Upload Work cease letter\".",
+        "default": "Upload"
+      },
+      {
+        "name": "uploadAgain",
+        "type": "string",
+        "description": "The button on a rejected document with onUpload: \"Upload again\". Its accessible name adds the document.",
+        "default": "Upload again"
+      },
+      {
+        "name": "optional",
+        "type": "string",
+        "description": "After the name of a document that is not required: \"(Optional)\".",
+        "default": "(Optional)"
+      },
+      {
+        "name": "tooLarge",
+        "type": "(name: string, max: string) => string",
+        "description": "Under the name when the chosen file is too large (FileUpload's words): \"payslip.pdf is larger than 5 MB. Choose a smaller file\".",
+        "default": "defaultFileUploadText.tooLarge"
+      },
+      {
+        "name": "wrongType",
+        "type": "(name: string) => string",
+        "description": "Under the name when the chosen file's type is not accepted (FileUpload's words).",
+        "default": "defaultFileUploadText.wrongType"
       }
     ]
   },
@@ -202,6 +283,16 @@
       "name": "default",
       "trigger": "No status.",
       "behaviour": "A bg-surface row with a border-default edge, radius-lg, padding 16: file tile, name and meta, actions at the end (below the text under 640)."
+    },
+    {
+      "name": "to-upload",
+      "trigger": "status \"to-upload\", with onUpload.",
+      "behaviour": "A bg-subtle tile with no edge, radius-lg, padding 16: a 20 outline document-upload icon in icon-default, the document's name in caption-medium text-primary (\"(Optional)\" after it in text-secondary unless required), the accepted types and size in caption-regular text-secondary, and an Upload Button outline sm. A refused file shows FileUpload's message under the name with the status-error icon. No Badge."
+    },
+    {
+      "name": "uploading",
+      "trigger": "status \"to-upload\" with progress (0 to 100).",
+      "behaviour": "The name over a ProgressBar sm with the percent, as FileUpload shows a file on its way; Upload is hidden."
     },
     {
       "name": "to-review",
@@ -216,7 +307,7 @@
     {
       "name": "rejected",
       "trigger": "status \"rejected\", with the reason in note.",
-      "behaviour": "An error Badge \"Rejected\" after the name and the reason under the meta in text-error."
+      "behaviour": "An error Badge \"Rejected\" after the name and the reason under the meta in text-error. With onUpload, \"Upload again\" (Button outline sm) comes first among the actions."
     }
   ],
   "slots": [
@@ -235,40 +326,33 @@
     {
       "name": "note",
       "description": "The reviewer's reason when rejected, and what to do: \"The scan is blurred. Ask for a new copy\"."
+    },
+    {
+      "name": "hint",
+      "description": "to-upload: what is accepted, in words: \"PDF or photo, up to 5 MB\"."
     }
   ],
   "sharedTokens": [
     {
-      "token": "radius-lg",
-      "var": "--rssb-radius-lg",
-      "value": "12px"
-    },
-    {
       "token": "border-width",
       "var": "--rssb-border-width",
       "value": "1px"
-    },
-    {
-      "token": "space-16",
-      "var": "--rssb-space-16",
-      "value": "16px"
-    },
-    {
-      "token": "font-sans",
-      "var": "--rssb-font-sans",
-      "value": "\"DM Sans\", system-ui, sans-serif"
     }
   ],
   "accessibility": [
     "Put rows in a list (<ul> with an <li> per row) under a heading that names the documents, so the count is read.",
     "View is named by its word and the file name (aria-labelledby: \"View medical-report.pdf\"), so several View buttons in a list are told apart; translate text.view and the name follows.",
+    "Upload and Upload again are named by their word and the document (aria-labelledby: \"Upload Work cease letter\"). The file input is hidden from the tab order; the Button opens it. A refused file's message is said once in a polite status region and stays under the name.",
+    "A document to upload has no Badge: its Upload button and \"(Optional)\" are words, so its state is never colour alone.",
     "Download and Remove are icon-only Buttons named with the file: text.download(name) \"Download medical-report.pdf\", text.remove(name) \"Remove medical-report.pdf\". Download with downloadHref is a real link with the download attribute.",
     "The status is a Badge: the word carries it, never the colour alone. A rejection gives its reason in words under the meta.",
     "The file tile is decorative and hidden; the meta separator is hidden.",
     "Actions are 36 tall (Button sm) and 4 apart; on touch screens give each row room so targets stay apart.",
     "In a review screen, when Approve is disabled until every document is reviewed, say so beside it in words (\"1 of 3 documents reviewed\") in a polite live region and link it with aria-describedby."
   ],
-  "devWarnings": [],
+  "devWarnings": [
+    "DocumentItem: say what is accepted in hint (\"PDF or photo, up to 5 MB\")."
+  ],
   "related": [
     {
       "id": "badge",
@@ -306,7 +390,7 @@
     "uploadedAt": "date",
     "createdAt": "date",
     "meta": "fileSize and date",
-    "description": "note",
+    "description": "note (a rejection reason) or hint (what a document to upload accepts)",
     "reason": "note",
     "error": "note (with status=\"rejected\")",
     "badge": "status",
@@ -319,7 +403,13 @@
     "url": "downloadHref",
     "onDelete": "onRemove",
     "onDismiss": "onRemove",
-    "labels": "text"
+    "labels": "text",
+    "onFileSelect": "onUpload",
+    "onFilesChange": "onUpload",
+    "maxFileSize": "maxSize",
+    "acceptedTypes": "accept",
+    "isRequired": "required",
+    "uploadProgress": "progress"
   },
   "valueAliases": {
     "status": {
@@ -330,7 +420,10 @@
       "accepted": "reviewed",
       "done": "reviewed",
       "declined": "rejected",
-      "refused": "rejected"
+      "refused": "rejected",
+      "missing": "to-upload",
+      "empty": "to-upload",
+      "required": "to-upload"
     },
     "fileType": {
       "pdf": "document",

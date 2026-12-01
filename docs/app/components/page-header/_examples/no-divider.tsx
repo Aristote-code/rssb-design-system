@@ -4,7 +4,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/registry/ui/tabs";
 export function MemberTabsHeader() {
   return (
     <div className="flex flex-col gap-16">
-      <PageHeader titleAs="h2" title="Kamikazi Eliane" description="Old-age pension, member since 1998" divider={false} />
+      <PageHeader titleAs="h2" title="Kamikazi Eliane" />
       <Tabs defaultValue="personal">
         <TabsList aria-label="Member record">
           <TabsTrigger value="personal">Details</TabsTrigger>

@@ -66,6 +66,10 @@
     "error": {
       "trigger": "The action failed.",
       "behaviour": "The modal stays open with what was entered; a message in text-error with the status-error icon, in a role=\"alert\" region, sits above the footer and says what to do. Field errors go under their fields (Field error)."
+    },
+    "result": {
+      "trigger": "ModalHeader result=\"success\" | \"warning\" | \"error\".",
+      "behaviour": "The result's status icon (status-success, status-warning, status-error) in a FeaturedIcon ring of the result's tone above the title, in place of icon, iconTone and media; the main Button stays primary. The title says the result in words."
     }
   },
   "slots": {

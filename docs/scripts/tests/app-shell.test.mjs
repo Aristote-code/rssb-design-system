@@ -1,7 +1,9 @@
 // App shell checks, run by npm run test:components.
 // Full-window cases (fixtures/full/<case>, the shell filling the window as in a product): keyboard
 // order (skip link, then navigation, then the top bar, then the page), the skip link moving focus to
-// main, one main and named landmarks, sticky navigation and top bar, collapse saved across a reload,
+// main, one main and named landmarks, the canvas (bg-subtle window, strip and menu; the bg-page panel
+// with radius-xl, space-12 from the window's end; the breadcrumb on the content's start line, the chip on
+// the panel's end; bg-surface search and chip), sticky navigation and top bar with the corners band, collapse saved across a reload,
 // the drawer below 1024 for staff, the bottom navigation (and no Menu button) for members at 390 with
 // the last line clear of it, the public footer, focus to the h1 on a route change, Kinyarwanda words.
 // Contained cases (fixtures): a named region instead of a second <main>. Console and axe.
@@ -73,9 +75,43 @@ for (const scheme of ["light", "dark"]) {
     const navs = [...root.querySelectorAll("nav")].filter((n) => n.getClientRects().length).map((n) => n.getAttribute("aria-label"));
     const m = main[0];
     const ms = getComputedStyle(m);
+    document.querySelector('[data-case="staff"]')?.scrollTo(0, 0);
+    window.scrollTo(0, 0);
     const nav = root.querySelector('nav[data-rssb="side-navigation"]').getBoundingClientRect();
-    return { mains: main.length, mainTab: m.getAttribute("tabindex"), navs, headers: root.querySelectorAll("header").length, pad: [ms.paddingLeft, ms.paddingTop, ms.rowGap], nav: [nav.left, nav.top, nav.width], bg: getComputedStyle(root).backgroundColor };
+    const navS = getComputedStyle(root.querySelector('nav[data-rssb="side-navigation"]'));
+    const header = root.querySelector('[data-rssb="top-bar"]');
+    const bar = getComputedStyle(header);
+    const strip = root.querySelector('[data-part="top-bar"]');
+    const box = root.getBoundingClientRect();
+    const panelEl = root.querySelector('[data-part="panel"]');
+    const panel = panelEl.getBoundingClientRect();
+    const ps = getComputedStyle(panelEl);
+    const hb = header.getBoundingClientRect();
+    const content = m.getBoundingClientRect().left + parseFloat(ms.paddingLeft);
+    const crumbs = root.querySelector('[data-rssb="breadcrumbs"]').getBoundingClientRect();
+    const chip = root.querySelector('[data-rssb="user-chip"]').getBoundingClientRect();
+    const search = getComputedStyle(root.querySelector('[data-rssb="top-bar-search"]'));
+    const chipS = getComputedStyle(root.querySelector('[data-rssb="user-chip"]'));
+    return {
+      mains: main.length, mainTab: m.getAttribute("tabindex"), navs, headers: root.querySelectorAll("header").length,
+      pad: [ms.paddingLeft, ms.paddingTop, ms.rowGap, ms.paddingBottom], nav: [nav.left - box.left, nav.top - box.top, nav.width], navLook: [navS.borderTopLeftRadius, navS.borderRightWidth],
+      barLine: bar.borderBottomWidth, barBg: bar.backgroundColor, stripBg: getComputedStyle(strip).backgroundColor, bg: getComputedStyle(root).backgroundColor, navBg: navS.backgroundColor,
+      panel: { start: panel.left - nav.right, top: panel.top - hb.bottom, end: box.right - panel.right, radius: ps.borderTopLeftRadius + " " + ps.borderBottomRightRadius, bg: ps.backgroundColor, border: ps.borderTopWidth, shadow: ps.boxShadow },
+      strip: { h: hb.height, padTop: bar.paddingTop, padBottom: bar.paddingBottom },
+      lines: { crumbs: crumbs.left, content, chipEnd: chip.right, panelEnd: panel.right },
+      onCanvas: { search: search.backgroundColor, searchEdge: search.borderTopColor, chip: chipS.backgroundColor, chipEdge: chipS.borderTopColor, chipShadow: chipS.boxShadow },
+    };
   }, shell);
+  const tokenColour = (t) =>
+    page.evaluate((name) => {
+      const p = document.createElement("span");
+      p.style.backgroundColor = `var(--rssb-${name})`;
+      document.body.append(p);
+      const c = getComputedStyle(p).backgroundColor;
+      p.remove();
+      return c;
+    }, t);
+  const [subtleBg, surfaceBg, borderDefault] = [await tokenColour("bg-canvas"), await tokenColour("bg-surface"), await tokenColour("border-default")];
   const pageBg = await page.evaluate(() => {
     const p = document.createElement("span");
     p.style.backgroundColor = "var(--rssb-bg-page)";
@@ -85,10 +121,18 @@ for (const scheme of ["light", "dark"]) {
     return c;
   });
   check(lm.mains === 1 && lm.mainTab === "-1", `one <main tabindex=-1> (${lm.mains}, ${lm.mainTab})`);
-  check(lm.navs.length === 1 && lm.navs[0] === "full-staff navigation" && lm.headers === 1, `one visible navigation landmark, named; one header (${lm.navs}, ${lm.headers})`);
-  check(lm.pad.join() === "32px,32px,32px", `main padded space-32, children space-32 apart from 1024 (${lm.pad})`);
-  check(lm.nav.join() === "16,16,272", `the Side navigation floats space-16 from the edges, 272 wide (${lm.nav})`);
-  check(lm.bg === pageBg, `the page is bg-page (${lm.bg})`);
+  check(lm.navs.join() === "full-staff navigation,Breadcrumb" && lm.headers === 1, `the named navigation and the Top bar's breadcrumb; one header (${lm.navs}, ${lm.headers})`);
+  check(lm.pad.join() === "40px,32px,48px,48px", `main: space-40 margins, space-32 above the first block, sections space-48 apart, space-48 under the last, from 1024 (${lm.pad})`);
+  check(lm.nav.join() === "0,0,272" && lm.navLook.join() === "0px,0px", `the Side navigation is flush to the window's start edge, top to bottom, no radius or border, 272 wide (${lm.nav} ${lm.navLook})`);
+  check(lm.bg === subtleBg && lm.stripBg === subtleBg && lm.navBg === subtleBg, `the canvas: the window, the strip and the menu are one bg-canvas tint (${lm.bg} ${lm.stripBg} ${lm.navBg})`);
+  check(lm.barLine === "0px" && lm.barBg === "rgba(0, 0, 0, 0)", `the Top bar has no fill or line of its own (${lm.barLine} ${lm.barBg})`);
+  check(lm.strip.padTop === "16px" && lm.strip.padBottom === "16px" && lm.strip.h === 80, `the strip: space-16 above and below its 48 controls, 80 tall (${JSON.stringify(lm.strip)})`);
+  const pn = lm.panel;
+  check(pn.start === 0 && pn.top === 0 && pn.end === 12 && pn.radius === "16px 16px" && pn.bg === pageBg && pn.border === "0px" && pn.shadow === "none", `the panel: bg-page, radius-xl, no border or shadow, from the menu's edge, under the strip, space-12 from the window's end (${JSON.stringify(pn)})`);
+  const ln = lm.lines;
+  check(Math.round(ln.crumbs) === Math.round(ln.content) && Math.round(ln.chipEnd) === Math.round(ln.panelEnd), `the breadcrumb starts on the content's start line; the chip ends on the panel's end edge (${JSON.stringify(ln)})`);
+  const oc = lm.onCanvas;
+  check(oc.search === surfaceBg && oc.searchEdge === borderDefault && oc.chip === surfaceBg && oc.chipEdge === "rgba(0, 0, 0, 0)" && oc.chipShadow === "none", `on the canvas the search and the chip are bg-surface; the search has a border-default hairline, the chip no edge or shadow (${JSON.stringify(oc)})`);
   if (scheme === "light") await page.screenshot({ path: "_review/e2/app-shell-staff-1440-light.png" });
   else await page.screenshot({ path: "_review/e2/app-shell-staff-1440-dark.png" });
   // Sticky: scroll the window (the fixture box) and the navigation and top bar stay.
@@ -96,9 +140,19 @@ for (const scheme of ["light", "dark"]) {
   await page.waitForTimeout(150);
   const sticky = await page.evaluate((s) => {
     const root = document.querySelector(s);
-    return { nav: root.querySelector('nav[data-rssb="side-navigation"]').getBoundingClientRect().top, bar: root.querySelector('[data-rssb="top-bar"]').getBoundingClientRect().top, z: getComputedStyle(root.querySelector('[data-part="top-bar"]')).zIndex };
+    const corners = root.querySelector('[data-part="corners"]');
+    const cb = corners.getBoundingClientRect();
+    const inner = getComputedStyle(corners.firstElementChild);
+    return {
+      nav: root.querySelector('nav[data-rssb="side-navigation"]').getBoundingClientRect().top,
+      bar: root.querySelector('[data-rssb="top-bar"]').getBoundingClientRect().top,
+      z: getComputedStyle(root.querySelector('[data-part="top-bar"]')).zIndex,
+      corners: [Math.round(cb.top - root.querySelector('[data-rssb="top-bar"]').getBoundingClientRect().bottom), Math.round(cb.height), inner.borderTopLeftRadius, inner.borderTopRightRadius],
+      panelTop: Math.round(root.querySelector('[data-part="panel"]').getBoundingClientRect().top),
+    };
   }, shell);
-  check(sticky.nav === 16 && sticky.bar === 0 && sticky.z === "10", `scrolled: navigation stays at 16, top bar at 0 on z-sticky (${JSON.stringify(sticky)})`);
+  check(sticky.nav === 0 && sticky.bar === 0 && sticky.z === "10", `scrolled: navigation stays at 0, top bar at 0 on z-sticky (${JSON.stringify(sticky)})`);
+  check(sticky.panelTop < 0 && sticky.corners.join() === "0,16,16px,16px", `scrolled: the document scrolls the panel under the strip, and a radius-xl band under the strip keeps its rounded top corners (${JSON.stringify(sticky)})`);
   await ctx.close();
 }
 
@@ -162,6 +216,17 @@ for (const width of [390, 768]) {
   check(!hScroll, `no horizontal scrolling at ${width}`);
   const pad = await page.evaluate(() => getComputedStyle(document.querySelector("#full-staff-main")).paddingLeft);
   check(pad === "16px", `main padded space-16 across below 1024 (${pad})`);
+  const small = await page.evaluate(() => {
+    const root = document.querySelector('[data-testid="full-staff"]');
+    const p = document.createElement("span");
+    p.style.backgroundColor = "var(--rssb-bg-page)";
+    document.body.append(p);
+    const pageBg = getComputedStyle(p).backgroundColor;
+    p.remove();
+    const panel = getComputedStyle(root.querySelector('[data-part="panel"]'));
+    return { root: getComputedStyle(root).backgroundColor === pageBg, strip: getComputedStyle(root.querySelector('[data-part="top-bar"]')).backgroundColor === pageBg, radius: panel.borderTopLeftRadius, margin: panel.marginRight, crumbs: root.querySelector('[data-rssb="breadcrumbs"]').getClientRects().length, corners: root.querySelector('[data-part="corners"]').getClientRects().length };
+  });
+  check(small.root && small.strip && small.radius === "0px" && small.margin === "0px" && small.crumbs === 0 && small.corners === 0, `below 1024 no canvas: bg-page edge to edge, no panel radius or margin, no breadcrumb (${JSON.stringify(small)})`);
   await ctx.close();
 }
 

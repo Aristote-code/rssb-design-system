@@ -1,8 +1,9 @@
-import { SideNavigation, SideNavigationItem, SideNavigationSection } from "@/registry/ui/side-navigation";
+import { SideNavigation, SideNavigationItem, SideNavigationSection, SideNavigationHeader } from "@/registry/ui/side-navigation";
 
 export function Sections() {
   return (
     <SideNavigation mode="panel" aria-label="Claims office">
+      <SideNavigationHeader logo={<img src="/rssb-logo.svg" alt="" />} title="Claims office" subtitle="Pension officer" />
       <SideNavigationSection label="Claims">
         <SideNavigationItem href="#queue" icon="task-square" current count={12}>
           Review queue

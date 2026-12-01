@@ -3,10 +3,6 @@ import { DocTable } from "@/components/docs/DocTable";
 import { ExampleWidth } from "@/components/docs/ExampleWidth";
 import { PatternDocPage, patternSource, type Pattern } from "@/components/docs/PatternDocPage";
 import { Code, P } from "@/components/docs/Typography";
-import { Phone, Screen } from "../_patterns/shell";
-import { MemberRecord } from "./_examples/desktop";
-import { ClaimRecord } from "./_examples/phone";
-import { EmployerAccount } from "./_examples/sections";
 import { RecordEmptyTab, RecordLoading, RecordNotFound, RecordRestricted, RecordTabError } from "./_examples/states";
 
 export const metadata: Metadata = { title: "Record detail" };
@@ -22,45 +18,24 @@ const pattern: Pattern = {
   examples: [
     {
       id: "staff-member",
-      title: "Staff: a member's record at 1280",
+      title: "Staff: a member's record",
       notes: [
-        "The record's header: the way back, the holder icon, the name as the h1, one status Badge with its icon, the IDs as meta, two actions with the rest in a menu.",
+        "The record's header (the Top bar's breadcrumb is the way back): the holder icon, the name as the h1, one status Badge with its icon, the IDs as meta, two actions with the rest in a menu.",
         "Tabs, because the views are separate and people look at one at a time: overview, contributions, payments, notes. Facts are DescriptionLists in Cards; what happened is a Timeline; what people wrote is a Comment thread.",
       ],
       code: src("desktop"),
-      render: (
-        <ExampleWidth id="staff-member" width="full">
-          <Screen id="record-desktop" variant="staff" current="members">
-            <MemberRecord />
-          </Screen>
-        </ExampleWidth>
-      ),
     },
     {
       id: "member-phone",
       title: "Member: one claim at 390",
       notes: ["On a phone the record is one column, no Tabs: what to do now (an Alert with the action), the facts, the history and the documents."],
       code: src("phone"),
-      render: (
-        <ExampleWidth id="member-phone" width="form">
-          <Phone id="record-phone" variant="member" current="claims">
-            <ClaimRecord />
-          </Phone>
-        </ExampleWidth>
-      ),
     },
     {
       id: "employer-sections",
       title: "Staff: an employer's account with a section nav",
       notes: ["One long page people read top to bottom and check section by section: a SectionNav beside the sections instead of Tabs. A count in the error tone points at the section with a problem."],
       code: src("sections"),
-      render: (
-        <ExampleWidth id="employer-sections" width="full">
-          <Screen id="record-sections" variant="staff" current="members">
-            <EmployerAccount />
-          </Screen>
-        </ExampleWidth>
-      ),
     },
   ],
   donts: [
@@ -72,7 +47,7 @@ const pattern: Pattern = {
     { rule: "pattern/record-second-navigation", check: "review", text: <>Don&apos;t draw a second side navigation inside the page for the record&apos;s views: Tabs or a SectionNav.</> },
     { rule: "pattern/record-header-actions", check: "lint", text: <>Don&apos;t put more than two Buttons in the header: the main one last, the rest behind an outline more Button and a Dropdown menu.</> },
     { rule: "pattern/record-history-as-table", check: "review", text: <>Don&apos;t list status changes as a table or a row of Badges: what happened, when and by whom is a Timeline.</> },
-    { rule: "pattern/record-no-way-back", check: "render", text: <>Don&apos;t leave a record without its way back: <Code>backHref</Code> with the list&apos;s name one level down, Breadcrumbs two or more levels down.</> },
+    { rule: "pattern/record-no-way-back", check: "render", text: <>Don&apos;t leave a record without its way back: inside the App shell the Top bar&apos;s breadcrumb (&quot;Members › Kamikazi Eliane&quot;) is it, with no back link on the page; outside the shell, the back link with the list&apos;s name.</> },
     { rule: "pattern/record-all-editable", check: "review", text: <>Don&apos;t turn the record into one big form: it reads first; edits go one card at a time (EditableCard) or in a Drawer form.</> },
     { rule: "pattern/record-hidden-empty-tab", check: "review", text: <>Don&apos;t hide a tab because it is empty: keep it in place with its EmptyState, so the record looks the same every time.</> },
     { rule: "pattern/record-notes-in-timeline", check: "review", text: <>Don&apos;t mix what people wrote into the Timeline: notes are a Comment thread; events are the Timeline.</> },
@@ -105,7 +80,7 @@ const pattern: Pattern = {
     },
   ],
   anatomy: [
-    { part: "PageHeader (record header)", what: "backHref and backLabel (or Breadcrumbs), the avatar or icon, the name as the h1, one Badge size md with showIcon, meta for IDs, at most two actions." },
+    { part: "PageHeader (record header)", what: "No back link inside the App shell (the Top bar's breadcrumb is the way back); the avatar or icon, the name as the h1, one Badge size md with showIcon, meta for IDs, at most two actions." },
     { part: "Alert (optional)", what: "What the reader must do now, with its one action. Only when there is something to do." },
     { part: "Tabs or SectionNav", what: "The record's views (Tabs) or its sections (SectionNav). PageHeader divider off above Tabs." },
     { part: "Cards with DescriptionList", what: "One subject per Card, titled with a noun; two columns of facts from 1024." },

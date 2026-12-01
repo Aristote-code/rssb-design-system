@@ -536,6 +536,54 @@ for (const colorScheme of ["light", "dark"]) {
   }
 }
 
+// ---- 7b. Person rows: an avatar in place of the icon ---------------------------------------------
+{
+  section("PERSON ROWS (AVATAR)");
+  for (const colorScheme of ["light", "dark"]) {
+    const { ctx, page } = await open(browser, FIXTURES, { colorScheme });
+    await openWithKey(page, "people-trigger", "Enter");
+    const rows = await page.evaluate((sel) =>
+      [...document.querySelectorAll(`${sel} [role="menuitem"]`)].map((item) => {
+        const av = item.querySelector('[data-part="avatar"] [data-rssb="avatar"]');
+        const a = av.getBoundingClientRect();
+        const label = item.querySelector(`[id$="-label"]`);
+        const l = label.getBoundingClientRect();
+        const desc = item.getAttribute("aria-describedby") ? document.getElementById(item.getAttribute("aria-describedby")) : null;
+        const text = l;
+        const block = desc ? { top: l.top, bottom: desc.getBoundingClientRect().bottom } : { top: l.top, bottom: l.bottom };
+        return {
+          size: [Math.round(a.width), Math.round(a.height)],
+          hidden: av.getAttribute("aria-hidden"),
+          gap: Math.round(text.left - a.right),
+          centred: Math.abs((a.top + a.bottom) / 2 - (block.top + block.bottom) / 2) <= 1,
+          name: item.getAttribute("aria-labelledby") ? document.getElementById(item.getAttribute("aria-labelledby")).textContent : item.textContent,
+          desc: desc?.textContent ?? null,
+          icon: item.querySelector("svg[data-icon]")?.dataset.icon ?? null,
+          leading: item.hasAttribute("data-leading-icon"),
+          h: Math.round(item.getBoundingClientRect().height),
+          img: Boolean(av.querySelector("img")),
+        };
+      }),
+    MENU);
+    check(rows.length === 3 && rows.every((r) => r.size[0] === 24 && r.size[1] === 24 && r.hidden === "true" && r.leading), `${colorScheme}: every item starts with a 24 Avatar, decorative (${rows.map((r) => r.size.join("x")).join(", ")})`);
+    check(rows.every((r) => r.gap === 8 && r.centred), `${colorScheme}: 8 before the name, centred on the name and its second line (${rows.map((r) => r.gap).join(", ")})`);
+    check(rows[0].name === "Mukamana Alice" && rows[0].desc === "Senior claims officer" && rows[0].h === 56, `${colorScheme}: named by the person, the role read after it; two lines make a 56 row (${rows[0].h})`);
+    check(rows[2].img && rows[2].h === 40, `${colorScheme}: a photo when given; one line keeps the 40 row (${rows[2].h})`);
+    await press(page, "ArrowDown");
+    const hl = await page.evaluate((sel) => document.querySelector(`${sel} [data-highlighted]`)?.textContent, MENU);
+    check(hl?.includes("Habineza Patrick"), `${colorScheme}: the arrows move through the people (${hl})`);
+    await ctx.close();
+  }
+  {
+    const { ctx, page } = await open(browser, "/screens/review-and-decide/maker-checker");
+    await page.getByRole("button", { name: "Reassign" }).click();
+    await page.locator(MENU).waitFor();
+    const n = await page.evaluate((sel) => document.querySelectorAll(`${sel} [role="menuitem"] [data-part="avatar"]`).length, MENU);
+    check(n === 3, `real page /screens/review-and-decide/maker-checker: Reassign lists three officers with their avatars (${n})`);
+    await ctx.close();
+  }
+}
+
 // ---- 8. Console, warnings, axe -----------------------------------------------------------------------------
 section("CONSOLE");
 await noConsoleErrors(browser, PAGE);

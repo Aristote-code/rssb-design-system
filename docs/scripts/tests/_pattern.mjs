@@ -6,8 +6,8 @@
 //
 // It checks: the page and specs/<id>.md carry the same Don'ts (rule id and check), at least 8,
 // each tagged lint, render or review with a pattern/ rule id; at least 5 prompts in both; the
-// sections in the pattern order; the lead links the layout; the first example is the App shell at
-// 1280 (DesktopFrame, wide layout) and the second the phone layout at most 400 wide; no horizontal
+// sections in the pattern order; the lead links the layout; the first example is
+// a real page (app/screens) in a 1440 frame and the second one in a 390 frame; no horizontal
 // overflow at 390; every preview centred (preview-centre.test.mjs on this page); no console errors;
 // axe in both themes at 1440 and 390.
 import { spawnSync } from "node:child_process";
@@ -74,12 +74,18 @@ export async function patternTest(id, { layout, title }) {
     }
 
     section("EXAMPLES");
-    const shells = await page.locator("[data-preview-block] [data-rssb='app-shell']").evaluateAll((els) =>
-      els.map((e) => ({ layout: e.dataset.layout, variant: e.dataset.variant, w: Math.round(e.getBoundingClientRect().width), frame: e.closest("[style*='zoom']")?.style.width ?? "" })),
+    // Each screen is the real page (app/screens/<pattern>/<example>) in a frame: the desktop one at
+    // a 1440 window, the phone one at 390, each with "Open full page" to its route.
+    const frames = await page.locator("[data-preview-block] [data-screen-frame]").evaluateAll((els) =>
+      els.map((e) => {
+        const f = e.querySelector("iframe");
+        return { device: e.dataset.screenFrame, src: f.getAttribute("src"), w: f.style.width, link: e.closest("[data-preview-block]").querySelector("[data-full-page]")?.getAttribute("href") };
+      }),
     );
-    check(shells.length >= 2, `at least two screens in the App shell (${shells.length})`);
-    check(shells[0]?.layout === "wide" && shells[0]?.frame === "1280px", `the first is the 1280 desktop screen in a DesktopFrame (${JSON.stringify(shells[0])})`);
-    check(shells[1]?.layout === "compact" && shells[1].w <= 400, `the second is the phone screen, at most 400 wide (${JSON.stringify(shells[1])})`);
+    check(frames.length >= 2, `at least two screens, each the real page in a frame (${frames.length})`);
+    check(frames[0]?.device === "desktop" && frames[0]?.w === "1440px" && frames[0]?.src?.startsWith("/screens/"), `the first is the desktop page in a 1440 window (${JSON.stringify(frames[0])})`);
+    check(frames.some((f) => f.device === "phone" && f.w === "390px"), `a phone page in a 390 window (${JSON.stringify(frames.find((f) => f.device === "phone"))})`);
+    check(frames.every((f) => f.link === f.src), "every screen has Open full page to its route");
     await ctx.close();
   }
 

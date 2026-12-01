@@ -25,6 +25,10 @@
       "trigger": "error prop (Field or Fieldset), or invalid.",
       "behaviour": "The message under the control, in place of the hint: status-error icon, hidden \"Error:\", caption-regular text-error. The control gets aria-invalid and border-error; aria-describedby names the error."
     },
+    "success": {
+      "trigger": "success prop, with no error and not invalid.",
+      "behaviour": "The message under the control, in place of the hint: status-success icon and caption-regular text-success. aria-describedby names it; the control draws FieldSuccessMark at the end of its box and announces the message politely when it appears (useSuccessAnnouncement). The control's edge does not change."
+    },
     "disabled": {
       "trigger": "disabled prop, or a disabled Fieldset around the field.",
       "behaviour": "The control is disabled and draws its disabled look; label and hint keep their colours so people can still read what the field was."
@@ -34,6 +38,7 @@
     "label": "The question, a noun phrase in sentence case. An optional field's label ends with \"(Optional)\"; a required one has no mark.",
     "hint": "One short sentence under the control. The error takes its place while there is one.",
     "error": "What went wrong and how to fix it, under the control in place of the hint.",
+    "success": "What the system checked, in plain words (Matches the national ID register), under the control in place of the hint. An error wins over it.",
     "children": "One RSSB control that reads useFieldControl() for its id, aria-describedby and state."
   },
   "inheritedProps": {
@@ -94,7 +99,9 @@
     "inputId": "controlId",
     "optional": "leave required off: the label then ends with (Optional)",
     "legend": "Fieldset (a group under one question), not Field",
-    "orientation": "nothing: lay the controls out with a className on their container"
+    "orientation": "nothing: lay the controls out with a className on their container",
+    "successMessage": "success",
+    "valid": "success, with the sentence saying what was checked"
   },
   "valueAliases": {}
 }

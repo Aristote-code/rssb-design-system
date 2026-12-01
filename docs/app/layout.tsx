@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { DM_Sans, UnifrakturMaguntia } from "next/font/google";
 import "./globals.css";
+import { DocsChrome } from "@/components/shell/DocsChrome";
 import { Sidebar } from "@/components/shell/Sidebar";
 import { TopBar } from "@/components/shell/TopBar";
 import { SearchProvider } from "@/components/shell/Search";
@@ -38,20 +39,26 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             which threw React error 418 on every page. With nothing of ours in <head>, React never walks it.
             npm run check:export serves the export with that injection and fails on any error. */}
         <script dangerouslySetInnerHTML={{ __html: themeInitScript + navInitScript }} />
+        <DocsChrome>
         <a
           href="#main"
           className="sr-only z-dialog rounded-docs-sm bg-surface px-12 py-8 text-sm font-medium text-text-strong shadow-raised focus:not-sr-only focus:fixed focus:left-16 focus:top-16"
         >
           Skip to content
         </a>
+        </DocsChrome>
         <NavProvider nav={getNav()}>
         <SearchProvider>
           {/* Shell (globals.css "Shell"): the sidebar is pinned to the left edge (>= 1024), the
               frame beside it holds the top bar and the page; each page centres only its content
               column and pins its "On this page" rail to the right edge (DocPage). */}
-          <Sidebar />
+          <DocsChrome>
+            <Sidebar />
+          </DocsChrome>
           <div className="docs-frame min-w-0">
-            <TopBar />
+            <DocsChrome>
+              <TopBar />
+            </DocsChrome>
             {children}
           </div>
         </SearchProvider>

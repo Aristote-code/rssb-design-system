@@ -6,6 +6,7 @@ import { ExampleWidth } from "@/components/docs/ExampleWidth";
 import { Code } from "@/components/docs/Typography";
 import { BankAccountForPension } from "./_examples/bank-account";
 import { ContributionAmount } from "./_examples/contribution-amount";
+import { BankTransferReference } from "./_examples/copyable";
 import { FullName } from "./_examples/empty";
 import { MobileMoneyNumber } from "./_examples/disabled";
 import { EmployerTin } from "./_examples/employer-tin";
@@ -37,6 +38,8 @@ import { InputStates } from "./_examples/states";
 import { ContributionsToolbar } from "./_examples/toolbar";
 import { PasswordInKinyarwandaAndFrench } from "./_examples/translated";
 import { ContributionRate } from "./_examples/trailing-text";
+import { HealthFacility } from "./_examples/trailing-icon";
+import { NationalIdChecked } from "./_examples/success";
 import { EmailAddress } from "./_examples/type-email";
 import { NewPassword } from "./_examples/type-password";
 import { PhoneNumber } from "./_examples/type-tel";
@@ -105,7 +108,7 @@ export default function InputPage() {
     {
       id: "filled",
       title: "Filled",
-      notes: ["The same field with a value: the value in text-primary at full contrast, the edge unchanged. Nothing marks a value as right; only a wrong one gets a state."],
+      notes: ["The same field with a value: the value in text-primary at full contrast, the edge unchanged. Nothing marks a value as right unless the system checked it (see Checked); a wrong one gets the error state."],
       code: source("filled"),
       render: <ExampleWidth id="filled" width="field"><FilledFullName /></ExampleWidth>,
     },
@@ -184,6 +187,17 @@ export default function InputPage() {
       render: <ExampleWidth id="error" width="field"><NationalIdWithError /></ExampleWidth>,
     },
     {
+      id: "success",
+      title: "Checked",
+      notes: [
+        'success says what the system checked and against what, in plain words: "Matches the national ID register: Ineza Julie". A status-success tick in text-success sits at the end of the box, and the sentence under it with the same tick, in the hint\'s place. The edge does not change, so green never competes with focus or an error. Press Check ID number, then change a digit: the check is gone until it runs again.',
+        'Use it only when the system really checked something the person could have got wrong: a number found in a register, a phone number confirmed. Never "Valid", "OK" or a lone tick, and never a tick on every filled field. An error wins over it.',
+      ],
+      a11y: "The sentence is announced politely when it appears and is named by aria-describedby, so it is read again with the field. The tick in the box is decorative.",
+      code: source("success"),
+      render: <ExampleWidth id="success" width="field"><NationalIdChecked /></ExampleWidth>,
+    },
+    {
       id: "disabled",
       title: "Disabled",
       notes: [
@@ -236,6 +250,26 @@ export default function InputPage() {
       ],
       code: source("trailing-text"),
       render: <ExampleWidth id="trailing-text" width="field"><ContributionRate /></ExampleWidth>,
+    },
+    {
+      id: "trailing-icon",
+      title: "Trailing icon",
+      notes: [
+        "An RSSB icon name in trailingIcon, in icon-default at the end of the box (16 at sm, 20 at md and lg). Decorative and hidden from screen readers, like the leading icon. One thing at the end: not with trailingText. A success tick takes its place while the field shows a check.",
+      ],
+      code: source("trailing-icon"),
+      render: <ExampleWidth id="trailing-icon" width="field"><HealthFacility /></ExampleWidth>,
+    },
+    {
+      id: "copyable",
+      title: "A value to copy",
+      notes: [
+        "copyable on a readOnly Input adds a quiet Copy action at the end of the box, for a value typed somewhere else exactly as shown: a bank transfer reference, a USSD code like *876#. Press it: the value goes to the clipboard and the icon turns to a tick for 2 seconds. The value stays selectable as text.",
+        "If the browser refuses the clipboard, \"Could not copy\" shows in the hint's place, so people can select the value instead. Only on a value people must copy; never on every read-only field.",
+      ],
+      a11y: 'The action is named "Copy Payment reference" (the label, through text.copy). "Copied" or "Could not copy" is announced politely; focus stays on the action.',
+      code: source("copyable"),
+      render: <ExampleWidth id="copyable" width="field"><BankTransferReference /></ExampleWidth>,
     },
     {
       id: "show-and-hide",
@@ -477,7 +511,8 @@ export default function InputPage() {
           "Show errors on submit, for every field. When someone leaves a field that has a value, check its format only; never flag an empty field before submit. Once a field shows an error, check it on every change and clear it as soon as the value is right.",
           "Amounts and IDs are text fields with inputMode numeric, never type number: it drops leading zeros, adds arrows, changes the value on scroll and accepts e.",
           "A phone field has no fixed +250 prefix: it accepts any format, the hint covers numbers outside Rwanda, and the service normalises the number.",
-          "Nothing goes inside the box except the built-in Show / Hide on a password (and Clear on the SearchField). Put any other action next to the field as a Button of the same size.",
+          "The only actions inside the box are the built-in ones: Show / Hide on a password, Copy on a copyable read-only value (and Clear on the SearchField). Put any other action next to the field as a Button of the same size.",
+          "A success says what the system checked (\"Matches the national ID register\"), only after a real check; never on every filled field.",
           "Read-only shows a value people can read, focus and send but not change (no fill). Disabled is for a field that does not apply yet: grey, not focusable, not sent. To let people check their answers, show a summary instead.",
           "Translate \"(Optional)\", \"Error:\" and \"Show\" by wrapping the app or form in FieldTextProvider with the words from the translation files; labels, hints and errors are your own strings from the same files.",
         ],

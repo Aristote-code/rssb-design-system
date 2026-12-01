@@ -22,7 +22,21 @@
  *               breakpoint up and 16 under the text below it; they wrap. In a narrow column the
  *               text and the actions share the row by their content widths, so the title never
  *               collapses behind the actions
- *   divider     a border-default line 16 under the title row (default on; off when Tabs follow)
+ *   hideTitle   every page reached from the side menu (dashboard, list, settings, statements,
+ *               reports): the title stays the page's h1 for screen readers but is visually hidden,
+ *               because the menu's selected item already says where the person is; with no back
+ *               link and no actions the whole header is visually hidden and the page starts with
+ *               its content. The page's actions go to the end of its first section's title row.
+ *               A record page or a step of a flow keeps its visible title: it names the record or
+ *               the step, which the menu cannot
+ *   divider     a border-default line 16 under the title row: off by default (space separates the
+ *               header from the page); only for the rare page that needs it, never when Tabs follow
+ *   illustration  the intro of a landing page that opens a group of services ("Apply for services"):
+ *               an RSSB illustration (160 by 120, decorative) at the end of the row, 24 from the
+ *               text, centred on it; the title, the one sentence (description) and the action
+ *               (actions, 16 under the sentence) stack at the start. Not tinted: plain on the page,
+ *               the illustration carries the colour. Below breakpoint-sm the illustration is left
+ *               out and the text takes the width. Never on a list, a record or a step of a flow
  *
  * Measured from Untitled UI's page headers (reference/untitledui/components-page-headers): nav 16
  * over the title row, title 20/30 semibold, description 16/24 in a secondary grey 2 under it,
@@ -93,13 +107,17 @@ export type PageHeaderProps = Omit<React.HTMLAttributes<HTMLDivElement>, "title"
   meta?: React.ReactNode[];
   /** The page's actions, most important last: Buttons (one primary at most) and a Dropdown menu for the rest. At the end of the title row from md, under the text below it. */
   actions?: React.ReactNode;
-  /** A border-default line 16 under the title row. Default true; false when Tabs or a toolbar with its own edge follow. */
+  /** Every page reached from the side menu (dashboard, list, settings, statements): the title is for screen readers only (still the page's h1), so the page starts with its content; the menu's selected item says where the person is. A back link and actions, if any, stay visible (better: move the actions to the end of the first section's title row). Not on a record page or a step of a flow, whose title names the record or the step. */
+  hideTitle?: boolean;
+  /** A border-default line 16 under the title row. Default false: space separates the header from the page. Only for the rare page that needs a line; never when Tabs follow (their own line is the only one). */
   divider?: boolean;
+  /** The intro of a landing page that opens a group of services: an RSSB illustration (NoStatementsIllustration ...) at the end of the row, decorative, left out below 640. The title, one sentence in description and an optional action under it stack at the start. Not with avatar, icon, badge, meta or hideTitle; never on a list, a record or a step of a flow. */
+  illustration?: React.ReactNode;
 };
 
 /** The top of a product screen: the way back, the title, a line about it and the page's actions. With avatar, badge and meta, a record header. */
 export const PageHeader = React.forwardRef<HTMLDivElement, PageHeaderProps>(function PageHeader(
-  { title, titleAs = "h1", description, backHref, backAs, onBack, backLabel = "Back", breadcrumbs, avatar, icon, badge, meta, actions, divider = true, className, ...props },
+  { title, titleAs = "h1", description, backHref, backAs, onBack, backLabel = "Back", breadcrumbs, avatar, icon, badge, meta, actions, hideTitle = false, divider = false, illustration, className, ...props },
   ref,
 ) {
   if (process.env.NODE_ENV !== "production" && (backHref || onBack) && breadcrumbs) {
@@ -107,6 +125,10 @@ export const PageHeader = React.forwardRef<HTMLDivElement, PageHeaderProps>(func
   }
   if (process.env.NODE_ENV !== "production" && avatar && icon) {
     console.warn("PageHeader: give avatar or icon, not both; the avatar is shown.");
+  }
+  const intro = illustration != null;
+  if (process.env.NODE_ENV !== "production" && intro && (avatar || icon || badge || meta?.length || hideTitle)) {
+    console.warn("PageHeader: illustration is the intro of a landing page; leave out avatar, icon, badge, meta and hideTitle (those are a record header's or a menu page's).");
   }
   const Heading = titleAs;
   const items = (meta ?? []).filter((m) => m !== null && m !== undefined && m !== false && m !== "");
@@ -132,9 +154,11 @@ export const PageHeader = React.forwardRef<HTMLDivElement, PageHeaderProps>(func
     </Link>
   ) : null;
   const nav = breadcrumbs ?? back;
+  /* hideTitle with nothing else to show: the whole header is for screen readers only (out of the flow). */
+  const hiddenWhole = hideTitle && !nav && !actions && !intro;
 
   return (
-    <div ref={ref} {...props} data-rssb="page-header" data-record={avatar || icon ? "" : undefined} className={cn("flex min-w-0 flex-col gap-16 font-sans", className)}>
+    <div ref={ref} {...props} data-rssb="page-header" data-record={avatar || icon ? "" : undefined} data-intro={intro ? "" : undefined} data-hide-title={hideTitle ? "" : undefined} className={cn("flex min-w-0 flex-col gap-16 font-sans", hiddenWhole && "sr-only", className)}>
       {nav ? (
         <div data-part="nav" className="flex min-w-0">
           {nav}
@@ -143,11 +167,11 @@ export const PageHeader = React.forwardRef<HTMLDivElement, PageHeaderProps>(func
       <div
         data-part="row"
         className={cn(
-          "flex min-w-0 flex-col gap-16 md:flex-row md:items-start",
+          intro ? "flex min-w-0 flex-col gap-24 sm:flex-row sm:items-center" : "flex min-w-0 flex-col gap-16 md:flex-row md:items-start",
           divider && cn("border-0 border-b border-solid pb-16", colours.divider.border),
         )}
       >
-        <div data-part="heading" className="flex min-w-0 flex-auto items-center gap-16">
+        <div data-part="heading" className={cn("flex min-w-0 flex-auto items-center gap-16", hideTitle && !hiddenWhole && !intro && "sr-only")}>
           {avatar ? (
             <div data-part="avatar" className="flex shrink-0">
               {avatar}
@@ -190,11 +214,21 @@ export const PageHeader = React.forwardRef<HTMLDivElement, PageHeaderProps>(func
                 ))}
               </p>
             ) : null}
+            {intro && actions ? (
+              <div data-part="actions" className="mt-12 flex flex-wrap items-center gap-12">
+                {actions}
+              </div>
+            ) : null}
           </div>
         </div>
-        {actions ? (
+        {actions && !intro ? (
           <div data-part="actions" className="flex flex-initial flex-wrap items-center gap-12">
             {actions}
+          </div>
+        ) : null}
+        {intro ? (
+          <div aria-hidden="true" data-part="illustration" className="hidden shrink-0 sm:flex">
+            {illustration}
           </div>
         ) : null}
       </div>

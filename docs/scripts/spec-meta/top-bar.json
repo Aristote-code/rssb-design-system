@@ -3,7 +3,7 @@
   "name": "TopBar",
   "title": "Top bar",
   "status": "approved",
-  "summary": "The header of a signed-in product page: the page title or a search (a ⌘K search trigger or a Search field), then the language menu, the notifications button and the User chip; below 1024 it starts with the Menu button that opens the Side navigation drawer. Not for a marketing site's navigation links.",
+  "summary": "The header of a signed-in product page: where you are (the Breadcrumbs, in the App shell) or a search or the page title at its start, then the search, the language menu, the notifications button and the User chip at its end; below 1024 it starts with the Menu button that opens the Side navigation drawer. Not for a marketing site's navigation links.",
   "group": "navigation",
   "page": "/components/top-bar",
   "keywords": [
@@ -39,7 +39,7 @@
   "states": {
     "default": {
       "trigger": "At rest.",
-      "behaviour": "bg-surface with a border-default line under it; space-8 above and below the 48 User chip, space-16 across (space-32 from breakpoint-lg)."
+      "behaviour": "bg-surface with a border-default line under it; space-8 above and below the 48 User chip, space-16 across (space-32 from breakpoint-lg). Inside the App shell's signed-in variants from breakpoint-lg: a strip on the canvas (bg-canvas) with no fill or line, space-16 above and below its controls, the breadcrumb at its start, the search (bg-surface, border-default hairline) and the User chip (bg-surface) at its end; below breakpoint-lg on bg-page with no line and no breadcrumb."
     },
     "narrow": {
       "trigger": "Below breakpoint-sm (640).",

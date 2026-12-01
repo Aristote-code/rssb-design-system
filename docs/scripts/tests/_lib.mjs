@@ -63,6 +63,21 @@ export function routes() {
 }
 
 /**
+ * Every pattern screen (app/screens/<pattern>/<example>): the keys of each pattern's _screens.ts,
+ * with the device it is drawn for. Not in the nav, search, llms or sitemap.
+ */
+export function screenRoutes() {
+  const dir = path.join(DOCS, "app", "components");
+  const out = [];
+  for (const id of readdirSync(dir)) {
+    const file = path.join(dir, id, "_screens.ts");
+    if (!existsSync(file)) continue;
+    for (const m of readFileSync(file, "utf8").matchAll(/^\s+"([\w-]+)": \{[^}]*device: "(desktop|phone)"/gm)) out.push({ url: `/screens/${id}/${m[1]}`, device: m[2] });
+  }
+  return out;
+}
+
+/**
  * Static check of a registry component: it styles itself with RSSB preset classes, so no
  * arbitrary value where a preset class exists (bg-[color:var(--rssb-bg-surface)]), no literal
  * colour, no palette or chrome class. Uses lint:usage's own class rules.

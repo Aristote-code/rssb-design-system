@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Fieldset } from "@/components/ui/field";
+import { SideNavigationHeader } from "@/components/ui/side-navigation";
 // expect: icon-import
 import { Search } from "lucide-react";
 // expect: icon-import
@@ -131,6 +132,8 @@ export function BadClaimActions({ onPay }: { onPay: () => void }) {
         <span>Day, month and year</span>
       </Fieldset>
       <span>{brandIndigo}</span>
+      {/* expect: side-nav-logo */}
+      <SideNavigationHeader title="Claims desk" subtitle="RSSB" />
     </div>
   );
 }

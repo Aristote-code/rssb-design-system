@@ -59,7 +59,7 @@ export function ClaimsQueue({ caption = "Claims waiting for a decision" }: { cap
             </>
           }
         >
-          <SearchField size="sm" landmark={false} label="Search claims" placeholder="Claim number or member" value={query} onValueChange={setQuery} className="min-w-0 flex-1" />
+          <SearchField size="sm" landmark={false} label="Search claims" placeholder="Claim number or member" value={query} onValueChange={setQuery} />
           <FilterMenu label="Status" options={STATUSES} value={status} onValueChange={setStatus} />
           <TableToolbarActions>
             <TableColumnsMenu columns={columns} onColumnsChange={setColumns} />

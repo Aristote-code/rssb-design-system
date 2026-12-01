@@ -57,7 +57,7 @@ export function ListNoResults() {
     <Table
       toolbar={
         <TableToolbar label="Medical claims" title="Medical claims" titleAs="h4">
-          <SearchField size="sm" landmark={false} label="Search claims" placeholder="Claim number or member" value={query} onValueChange={setQuery} className="sm:min-w-dialog-sm-width" />
+          <SearchField size="sm" landmark={false} label="Search claims" placeholder="Claim number or member" value={query} onValueChange={setQuery} />
           <FilterMenu label="Status" options={[{ value: "paid", label: "Paid" }, { value: "in-review", label: "In review" }]} value={status} onValueChange={setStatus} />
         </TableToolbar>
       }

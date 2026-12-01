@@ -39,6 +39,9 @@ import { SchemesDeclared } from "./_examples/selectable-price-checkbox";
 import { ContributionFrequency } from "./_examples/selectable-radio";
 import { RefundMethod } from "./_examples/selectable-reveal";
 import { Statements } from "./_examples/statements";
+import { NewsFromRssb } from "./_examples/media-grid";
+import { SiteSafetyNews } from "./_examples/media-news";
+import { ReportAnAccident } from "./_examples/media-start";
 import { EmployerAccount } from "./_examples/subtle";
 import { PensionEstimate } from "./_examples/title-lg";
 
@@ -446,6 +449,51 @@ export default function CardPage() {
     },
 
     /* ---- Selectable card ---- */
+    {
+      id: "media",
+      title: "With a picture",
+      notes: [
+        <>
+          <Code>media</Code> takes one <Code>CardMedia</Code>: a picture with a fixed ratio (16:9 by default, or 4:3), cropped to cover, running to
+          the card&apos;s edges under its top corners. alt says what the picture shows; <Code>decorative</Code> when the title already says it.
+        </>,
+        "In a link card the title's link covers the picture too: the card stays one link, the picture is never a second one.",
+      ],
+      a11y: "A decorative picture has an empty alt and is not read; the card is read as its title's link, described by its description.",
+      code: source("media-news"),
+      render: (
+        <ExampleWidth id="media" width="field">
+          <SiteSafetyNews />
+        </ExampleWidth>
+      ),
+    },
+    {
+      id: "media-start",
+      title: "A picture at the start",
+      notes: [
+        <>
+          <Code>mediaPosition=&quot;start&quot;</Code> puts the picture beside the content from 640 (two fifths of the card, its full height) and on
+          top below it. For a service with a recognisable place or thing.
+        </>,
+      ],
+      code: source("media-start"),
+      render: (
+        <ExampleWidth id="media-start" width="form">
+          <ReportAnAccident />
+        </ExampleWidth>
+      ),
+    },
+    {
+      id: "media-grid",
+      title: "A row of news",
+      notes: ["Every card in a row takes the same ratio, so the titles start on one line. Pictures only where they earn their place: news, a service with a recognisable place or thing."],
+      code: source("media-grid"),
+      render: (
+        <ExampleWidth id="media-grid" width="full">
+          <NewsFromRssb />
+        </ExampleWidth>
+      ),
+    },
     {
       id: "selectable",
       title: "Selectable cards, one choice",

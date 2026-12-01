@@ -12,7 +12,7 @@ export function ChangeBankAccountFlow() {
     <div className="flex w-full flex-col gap-24">
       <PageHeader
         titleAs="h2"
-        divider={false}
+       
         onBack={step > 1 ? () => setStep(step - 1) : undefined}
         backLabel={step > 1 ? STEPS[step - 2] : undefined}
         title={STEPS[step - 1]}

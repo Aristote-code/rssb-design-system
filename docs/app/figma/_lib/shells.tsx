@@ -4,6 +4,7 @@
  */
 import type * as React from "react";
 import { AppShell } from "@/registry/ui/app-shell";
+import { BreadcrumbItem, Breadcrumbs } from "@/registry/ui/breadcrumbs";
 import { DropdownMenuItem } from "@/registry/ui/dropdown-menu";
 import { SideNavigationFooter, SideNavigationHeader, SideNavigationItem, SideNavigationSection } from "@/registry/ui/side-navigation";
 import { TopBar, TopBarLanguage, TopBarNotifications } from "@/registry/ui/top-bar";
@@ -33,6 +34,7 @@ export function MemberShell({ id, current, children, heightClass = SHELL_H }: { 
         text={{ main: "Member services page" }}
         navigation={
           <>
+            <SideNavigationHeader logo={<img src="/rssb-logo.svg" alt="" />} title="My RSSB" subtitle="Member" href="#home" />
             <SideNavigationSection>
               {items.map(([href, label, icon]) => (
                 <SideNavigationItem key={href} href={`#${href}`} icon={icon} current={href === current}>
@@ -50,7 +52,13 @@ export function MemberShell({ id, current, children, heightClass = SHELL_H }: { 
           </>
         }
         topBar={
-          <TopBar>
+          <TopBar
+            breadcrumbs={
+              <Breadcrumbs label={`${id} breadcrumb`}>
+                <BreadcrumbItem>{items.find(([href]) => href === current)?.[1] ?? "Home"}</BreadcrumbItem>
+              </Breadcrumbs>
+            }
+          >
             <TopBarLanguage defaultValue="en" setDocumentLang={false} />
             <TopBarNotifications count={1} />
             <UserChip name={MEMBER.name} role={MEMBER.role}>
@@ -83,7 +91,7 @@ export function EmployerShell({ id, current, children, heightClass = SHELL_H }: 
         text={{ main: "Employer portal page" }}
         navigation={
           <>
-            <SideNavigationHeader title="Employer portal" subtitle={EMPLOYER.name} href="#dashboard" />
+            <SideNavigationHeader logo={<img src="/rssb-logo.svg" alt="" />} title="Employer portal" subtitle={EMPLOYER.name} href="#dashboard" />
             <SideNavigationSection>
               {items.map(([href, label, icon]) => (
                 <SideNavigationItem key={href} href={`#${href}`} icon={icon} current={href === current}>
@@ -101,7 +109,13 @@ export function EmployerShell({ id, current, children, heightClass = SHELL_H }: 
           </>
         }
         topBar={
-          <TopBar>
+          <TopBar
+            breadcrumbs={
+              <Breadcrumbs label={`${id} breadcrumb`}>
+                <BreadcrumbItem>{items.find(([href]) => href === current)?.[1] ?? "Home"}</BreadcrumbItem>
+              </Breadcrumbs>
+            }
+          >
             <TopBarLanguage defaultValue="en" setDocumentLang={false} />
             <TopBarNotifications count={3} />
             <UserChip name={EMPLOYER.admin} role={EMPLOYER.adminRole} organisation={EMPLOYER.name}>

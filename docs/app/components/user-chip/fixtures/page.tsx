@@ -38,6 +38,18 @@ export default async function UserChipFixtures({ searchParams }: { searchParams:
         </a>
       </section>
 
+      <section data-case="status" aria-label="With a status" className="flex flex-wrap items-center gap-16">
+        <UserChip data-testid="chip-status" name="Julie Ineza" role="Member" organisation="Umucyo Builders Ltd" status={{ label: "RAMA eligible", tone: "success" }} {...opened("status")}>
+          <Items />
+        </UserChip>
+        <UserChip data-testid="chip-status-warning" name="Habimana Eric" role="Member" status={{ label: "Cover ends 30 Dec", tone: "warning" }}>
+          <Items />
+        </UserChip>
+        <UserChip data-testid="chip-status-neutral" name="Kayitesi Immaculée" status={{ label: "Voluntary saver", tone: "neutral" }}>
+          <Items />
+        </UserChip>
+      </section>
+
       <section data-case="no-role" aria-label="Name only" className="flex">
         <UserChip data-testid="chip-no-role" name="Mukamana Alice" {...opened("no-role")}>
           <Items />

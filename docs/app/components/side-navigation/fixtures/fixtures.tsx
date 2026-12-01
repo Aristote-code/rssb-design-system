@@ -16,7 +16,7 @@ import { UserChip } from "@/registry/ui/user-chip";
 function Body() {
   return (
     <>
-      <SideNavigationHeader title="Employer portal" subtitle="Umucyo Builders Ltd" />
+      <SideNavigationHeader logo={<img src="/rssb-logo.svg" alt="" />} title="Employer portal" subtitle="Umucyo Builders Ltd" />
       <SideNavigationSection label="Work">
         <SideNavigationItem href="#dashboard" icon="home-3" data-testid="item">
           Dashboard
@@ -61,16 +61,16 @@ export function Fixtures() {
       <h1>Side navigation fixtures</h1>
       <div data-case="panel" className="flex flex-wrap items-start gap-24">
         <SideNavigation mode="panel" data-testid="panel">
-          <Body />
+          {Body()}
         </SideNavigation>
         <div data-case="collapsible">
           <SideNavigation mode="panel" collapsible data-testid="collapsible" aria-label="Officer">
-            <Body />
+            {Body()}
           </SideNavigation>
         </div>
         <div data-case="collapsed">
           <SideNavigation mode="panel" collapsible defaultCollapsed data-testid="collapsed" aria-label="Collapsed">
-            <Body />
+            {Body()}
           </SideNavigation>
         </div>
         <div data-case="long" className="flex">
@@ -87,7 +87,7 @@ export function Fixtures() {
         <SideNavigationProvider>
           <SideNavigationTrigger data-testid="trigger" />
           <SideNavigation mode="drawer" aria-label="Drawer">
-            <Body />
+            {Body()}
           </SideNavigation>
         </SideNavigationProvider>
       </div>
@@ -105,7 +105,7 @@ export function Fixtures() {
       </div>
       <div data-case="app-switcher" className="flex gap-24">
         <SideNavigation mode="panel" aria-label="Claims desk">
-          <SideNavigationHeader
+          <SideNavigationHeader logo={<img src="/rssb-logo.svg" alt="" />}
             title="Claims desk"
             subtitle="RSSB"
             apps={[
@@ -121,7 +121,7 @@ export function Fixtures() {
           </SideNavigationSection>
         </SideNavigation>
         <SideNavigation mode="panel" aria-label="Compliance collapsed" collapsible defaultCollapsed>
-          <SideNavigationHeader
+          <SideNavigationHeader logo={<img src="/rssb-logo.svg" alt="" />}
             title="Compliance"
             subtitle="RSSB"
             appsLabel="Hindura serivisi"

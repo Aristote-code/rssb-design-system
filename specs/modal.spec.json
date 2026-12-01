@@ -269,6 +269,19 @@
           "description": "An illustration above the title in place of the icon (align=\"center\" notices), decorative, up to empty-state-media (64) tall."
         },
         {
+          "name": "result",
+          "type": "\"success\" | \"warning\" | \"error\"",
+          "values": [
+            "success",
+            "warning",
+            "error"
+          ],
+          "default": null,
+          "required": false,
+          "source": "own",
+          "description": "A result the person must acknowledge before going on: the FeaturedIcon of the result's status icon in its tone (success, warning, error) above the title, in place of icon and iconTone. The title says in words what happened (\"Payment received\", \"Payment failed\"), the description what happens next; the main Button stays primary for every result. No confetti, no coloured strip."
+        },
+        {
           "name": "children",
           "type": "ReactNode",
           "default": null,
@@ -415,6 +428,11 @@
       "name": "error",
       "trigger": "The action failed.",
       "behaviour": "The modal stays open with what was entered; a message in text-error with the status-error icon, in a role=\"alert\" region, sits above the footer and says what to do. Field errors go under their fields (Field error)."
+    },
+    {
+      "name": "result",
+      "trigger": "ModalHeader result=\"success\" | \"warning\" | \"error\".",
+      "behaviour": "The result's status icon (status-success, status-warning, status-error) in a FeaturedIcon ring of the result's tone above the title, in place of icon, iconTone and media; the main Button stays primary. The title says the result in words."
     }
   ],
   "slots": [
@@ -434,7 +452,9 @@
     "One modal at a time: a second step replaces the content of the first; never open a modal on top of a modal. A Dropdown menu or Select opened inside shows above it (z-popover above z-overlay).",
     "Below breakpoint-sm (640) the modal docks to the bottom, full width minus space-16 a side, and its footer buttons stack full width (a centred modal: the safe one on top, the main action last). Every word comes from the translation files and wraps."
   ],
-  "devWarnings": [],
+  "devWarnings": [
+    "ModalHeader: result draws its own status icon; leave out icon, iconTone and media."
+  ],
   "related": [
     {
       "id": "button",

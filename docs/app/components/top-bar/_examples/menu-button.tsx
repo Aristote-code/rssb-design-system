@@ -1,7 +1,7 @@
 "use client";
 
 import { DropdownMenuItem, DropdownMenuSeparator } from "@/registry/ui/dropdown-menu";
-import { SideNavigation, SideNavigationItem, SideNavigationProvider, SideNavigationSection } from "@/registry/ui/side-navigation";
+import { SideNavigation, SideNavigationItem, SideNavigationProvider, SideNavigationSection, SideNavigationHeader } from "@/registry/ui/side-navigation";
 import { TopBar, TopBarNotifications } from "@/registry/ui/top-bar";
 import { UserChip } from "@/registry/ui/user-chip";
 
@@ -18,6 +18,7 @@ export function MenuButton() {
       </TopBar>
       {/* mode="drawer" keeps the drawer at every width for this preview; in a product leave mode out ("auto"). */}
       <SideNavigation mode="drawer">
+        <SideNavigationHeader logo={<img src="/rssb-logo.svg" alt="" />} title="Employer portal" subtitle="Umucyo Builders Ltd" />
         <SideNavigationSection>
           <SideNavigationItem href="#dashboard" icon="home-3">
             Dashboard

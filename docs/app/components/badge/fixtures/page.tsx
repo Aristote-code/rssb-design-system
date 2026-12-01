@@ -65,6 +65,28 @@ export default function BadgeFixtures() {
           ))}
         </div>
       </section>
+      <section aria-label="Solid" className="grid gap-12">
+        <h2 className="text-content-bold">Solid</h2>
+        <div className="flex flex-wrap items-center gap-12">
+          {(["neutral", "primary", "success", "warning", "error"] as BadgeVariant[]).map((v) => (
+            <div key={v} data-case={`solid-${v}`}>
+              <Badge variant={v} appearance="solid">
+                Solid {v}
+              </Badge>
+            </div>
+          ))}
+          <div data-case="solid-error-icon">
+            <Badge variant="error" appearance="solid" size="md" showIcon>
+              Overdue
+            </Badge>
+          </div>
+          <div data-case="solid-primary-dot">
+            <Badge variant="primary" appearance="solid" showDot>
+              3 new
+            </Badge>
+          </div>
+        </div>
+      </section>
       <section aria-label="Default props" className="grid gap-12">
         <h2 className="text-content-bold">Defaults</h2>
         <div data-case="default">

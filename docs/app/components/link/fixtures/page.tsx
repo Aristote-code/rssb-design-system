@@ -50,6 +50,11 @@ export default function LinkFixtures() {
       </section>
       <section aria-label="Other" className="grid gap-12">
         <h2 className="text-content-bold">Other</h2>
+        <div data-case="cell" className="text-caption-regular">
+          <Link variant="cell" href="#PA-2026-1042">
+            PA-2026-1042
+          </Link>
+        </div>
         <div data-case="router">
           <Link asChild variant="standalone" arrow="forward">
             <NextLink href="#dependants">Manage dependants</NextLink>

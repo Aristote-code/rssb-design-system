@@ -2,9 +2,6 @@ import type { Metadata } from "next";
 import { ExampleWidth } from "@/components/docs/ExampleWidth";
 import { PatternDocPage, patternSource, type Pattern } from "@/components/docs/PatternDocPage";
 import { Code } from "@/components/docs/Typography";
-import { Phone, Screen } from "../_patterns/shell";
-import { LifeCertificate } from "./_examples/desktop";
-import { LifeCertificatePhone } from "./_examples/phone";
 import { TaskLoading, TaskNoAccess, TaskNothingDue, TaskOverdue, TaskPhotoRejected } from "./_examples/states";
 
 export const metadata: Metadata = { title: "Single-task flow" };
@@ -20,32 +17,18 @@ const pattern: Pattern = {
   examples: [
     {
       id: "pensioner",
-      title: "Member: life certificate at 1280",
+      title: "Member: life certificate",
       notes: [
         "Why and by when come first (an Alert), then the one input (a photo of the face), the declaration the pensioner confirms and one Send button. The other way to do it, a branch visit, sits beside the task.",
         "Press Send life certificate with nothing done: both errors show. Add a photo and tick the box, then Send: the page becomes the Confirmation.",
       ],
       code: src("desktop"),
-      render: (
-        <ExampleWidth id="pensioner" width="full">
-          <Screen id="single-desktop" variant="member" current="home">
-            <LifeCertificate />
-          </Screen>
-        </ExampleWidth>
-      ),
     },
     {
       id: "pensioner-phone",
       title: "Member: the same task in Kinyarwanda at 390",
       notes: ["Most pensioners do it on a phone in Kinyarwanda: the longer words wrap, the camera opens the front lens, the branch visit is a link under the task, Send stays in the sticky footer."],
       code: src("phone"),
-      render: (
-        <ExampleWidth id="pensioner-phone" width="form">
-          <Phone id="single-phone" variant="member" current="home">
-            <LifeCertificatePhone />
-          </Phone>
-        </ExampleWidth>
-      ),
     },
   ],
   donts: [

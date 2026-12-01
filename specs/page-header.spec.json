@@ -148,12 +148,28 @@
       "description": "The page's actions, most important last: Buttons (one primary at most) and a Dropdown menu for the rest. At the end of the title row from md, under the text below it."
     },
     {
-      "name": "divider",
+      "name": "hideTitle",
       "type": "boolean",
-      "default": true,
+      "default": false,
       "required": false,
       "source": "own",
-      "description": "A border-default line 16 under the title row. Default true; false when Tabs or a toolbar with its own edge follow."
+      "description": "Every page reached from the side menu (dashboard, list, settings, statements): the title is for screen readers only (still the page's h1), so the page starts with its content; the menu's selected item says where the person is. A back link and actions, if any, stay visible (better: move the actions to the end of the first section's title row). Not on a record page or a step of a flow, whose title names the record or the step."
+    },
+    {
+      "name": "divider",
+      "type": "boolean",
+      "default": false,
+      "required": false,
+      "source": "own",
+      "description": "A border-default line 16 under the title row. Default false: space separates the header from the page. Only for the rare page that needs a line; never when Tabs follow (their own line is the only one)."
+    },
+    {
+      "name": "illustration",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "The intro of a landing page that opens a group of services: an RSSB illustration (NoStatementsIllustration ...) at the end of the row, decorative, left out below 640. The title, one sentence in description and an optional action under it stack at the start. Not with avatar, icon, badge, meta or hideTitle; never on a list, a record or a step of a flow."
     },
     {
       "name": "id",
@@ -195,7 +211,7 @@
     {
       "name": "default",
       "trigger": "At rest.",
-      "behaviour": "Title feature-bold in text-primary; description content-regular and meta caption-regular in text-secondary; a border-default divider 16 under the title row. The header itself has no hover, focus or disabled state: the back link, Breadcrumbs, Buttons and menu inside it have their own."
+      "behaviour": "Title feature-bold (24/32) in text-primary (with hideTitle, visually hidden: still the h1); description content-regular and meta caption-regular in text-secondary; no line under the title row by default (divider draws a border-default line 16 under it). The header itself has no hover, focus or disabled state: the back link, Breadcrumbs, Buttons and menu inside it have their own."
     },
     {
       "name": "record",
@@ -211,6 +227,11 @@
       "name": "back-button",
       "trigger": "onBack without backHref.",
       "behaviour": "The back link is a <button> with the back link's look (the RSSB Link, standalone sm, arrow-left), for a step back without an address (router.back(), the previous step of a phone flow)."
+    },
+    {
+      "name": "intro",
+      "trigger": "illustration given.",
+      "behaviour": "The row lays out as an intro: title, sentence and action stacked at the start, the illustration at the end from 640 (hidden below); a dev warning with avatar, icon, badge, meta or hideTitle."
     }
   ],
   "slots": [
@@ -233,6 +254,10 @@
     {
       "name": "icon",
       "description": "A record header for a claim, an application or a case: an RSSB icon name (document-text, health, briefcase), drawn bulk at 24 on a 64 round bg-primary-subtle holder (icon-brand), 16 before the text, in place of the avatar. Decorative."
+    },
+    {
+      "name": "illustration",
+      "description": "The intro of a landing page that opens a group of services: one RSSB illustration (160 by 120, decorative) at the end of the row, 24 from the text and centred on it; left out below 640. The title, one sentence (description) and at most one action (actions, 16 under the sentence) stack at the start. Not tinted."
     }
   ],
   "sharedTokens": [],
@@ -248,7 +273,8 @@
   ],
   "devWarnings": [
     "PageHeader: give a back link (backHref or onBack) or breadcrumbs, not both; Breadcrumbs already show the way back.",
-    "PageHeader: give avatar or icon, not both; the avatar is shown."
+    "PageHeader: give avatar or icon, not both; the avatar is shown.",
+    "PageHeader: illustration is the intro of a landing page; leave out avatar, icon, badge, meta and hideTitle (those are a record header's or a menu page's)."
   ],
   "related": [
     {
@@ -288,7 +314,7 @@
     },
     {
       "id": "tabs",
-      "relation": "Tabs under a page header: set divider={false} so the tab list's line is the only one.",
+      "relation": "Tabs under a page header: leave divider off, so the tab list's line is the only one.",
       "available": true
     },
     {

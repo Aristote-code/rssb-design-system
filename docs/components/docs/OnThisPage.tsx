@@ -108,12 +108,12 @@ export function Rail({ items }: { items: TocItem[] }) {
 }
 
 /** Below 1280: collapsible "On this page" at the top of the content (not in the reference). */
-export function MobileToc({ items }: { items: TocItem[] }) {
+export function MobileToc({ items, always = false }: { items: TocItem[]; always?: boolean }) {
   const [open, setOpen] = useState(false);
   const active = useActiveHeading(items);
   const bodyId = useId();
   return (
-    <div className="mb-32 rounded-docs-lg bg-bg-subtle ring-1 ring-inset ring-border xl:hidden">
+    <div className={cn("mb-32 rounded-docs-lg bg-bg-subtle ring-1 ring-inset ring-border", !always && "xl:hidden")}>
       <button
         type="button"
         aria-expanded={open}

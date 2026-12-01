@@ -15,6 +15,7 @@ import { LongNameAndRole } from "./_examples/long";
 import { MemberPortalHeader } from "./_examples/member-portal";
 import { NameAndRole } from "./_examples/name-and-role";
 import { NameOnly } from "./_examples/name-only";
+import { WithStatus } from "./_examples/status";
 import { WithOrganisation } from "./_examples/organisation";
 import { PensionerMenu } from "./_examples/pensioner";
 import { InThreeLanguages } from "./_examples/translated";
@@ -68,6 +69,17 @@ export default function UserChipPage() {
       notes: ["Leave role out where the product has one kind of user. The chip keeps its height; the name sits in the middle."],
       code: source("name-only"),
       render: <ExampleWidth id="name-only"><NameOnly /></ExampleWidth>,
+    },
+    {
+      id: "status",
+      title: "With a status",
+      notes: [
+        'status puts what a member needs to see on every page in the role\'s place: a dot in the tone\'s colour (success, warning or neutral) and the words in text-secondary, "RAMA eligible", "Cover ends 30 Dec". The role moves to the menu. The dot is never alone: the words are always there.',
+        'Only for member products, and only for a standing fact about the person (cover active, cover suspended). Never a notification ("3 new messages"): that is the Top bar\'s notifications.',
+      ],
+      a11y: 'The words are part of the chip\'s name: "Julie Ineza, RAMA eligible, menu button"; the role is read as its description. The dot is decorative.',
+      code: source("status"),
+      render: <ExampleWidth id="status" width="fit"><WithStatus /></ExampleWidth>,
     },
     {
       id: "organisation",

@@ -3,7 +3,7 @@
   "title": "Top bar",
   "id": "top-bar",
   "status": "approved",
-  "summary": "The header of a signed-in product page: the page title or a search (a ⌘K search trigger or a Search field), then the language menu, the notifications button and the User chip; below 1024 it starts with the Menu button that opens the Side navigation drawer. Not for a marketing site's navigation links.",
+  "summary": "The header of a signed-in product page: where you are (the Breadcrumbs, in the App shell) or a search or the page title at its start, then the search, the language menu, the notifications button and the User chip at its end; below 1024 it starts with the Menu button that opens the Side navigation drawer. Not for a marketing site's navigation links.",
   "group": "navigation",
   "page": "/components/top-bar",
   "generated": {
@@ -71,6 +71,14 @@
       "description": "The product's logo or name, for a product without a Side navigation (a public or single-page tool)."
     },
     {
+      "name": "breadcrumbs",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "Where the person is, and the page's one way back: the RSSB Breadcrumbs, from the menu's section through the list the person came from to this page (\"Applications › Possible duplicates › Possible duplicate member\"; \"Home\" alone on the home page). From breakpoint-lg the trail starts the bar and the search moves to the end, before the actions; below it the short form, one back link to the parent, on its own row under the bar (the bar sets collapseBelow=\"lg\"). Not a heading: the page keeps its own h1."
+    },
+    {
       "name": "search",
       "type": "ReactNode",
       "default": null,
@@ -122,7 +130,7 @@
   "parts": [
     {
       "name": "TopBarSearchTrigger",
-      "description": "A button drawn as a search field (40 tall, control-md-height) that opens the product's search (a command dialog or a search page): onClick, and the ⌘K / Ctrl K shortcut anywhere on the page. Below breakpoint-sm it is a ghost icon Button with the same name.",
+      "description": "A button drawn as a quiet search field (40 tall, control-md-height; bg-subtle, no edge at rest) that opens the product's search (a command dialog or a search page): onClick, and the ⌘K / Ctrl K shortcut anywhere on the page. Below breakpoint-sm it is a ghost icon Button with the same name.",
       "propsType": "TopBarSearchTriggerProps",
       "extends": [
         "Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, \"children\" | \"type\">"
@@ -253,7 +261,7 @@
     {
       "name": "default",
       "trigger": "At rest.",
-      "behaviour": "bg-surface with a border-default line under it; space-8 above and below the 48 User chip, space-16 across (space-32 from breakpoint-lg)."
+      "behaviour": "bg-surface with a border-default line under it; space-8 above and below the 48 User chip, space-16 across (space-32 from breakpoint-lg). Inside the App shell's signed-in variants from breakpoint-lg: a strip on the canvas (bg-canvas) with no fill or line, space-16 above and below its controls, the breadcrumb at its start, the search (bg-surface, border-default hairline) and the User chip (bg-surface) at its end; below breakpoint-lg on bg-page with no line and no breadcrumb."
     },
     {
       "name": "narrow",

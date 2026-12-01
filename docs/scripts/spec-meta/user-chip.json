@@ -57,13 +57,18 @@
     "narrow": {
       "trigger": "Below breakpoint-sm (640), or a layout that gives the chip less room than its text.",
       "behaviour": "Below 640 the chip shows the avatar and the chevron only (84 across); the name stays its accessible name. In a narrow layout above 640 the name and the role end in an ellipsis; the menu shows them whole."
+    },
+    "status": {
+      "trigger": "status prop.",
+      "behaviour": "The second line shows a 6 dot in the tone's colour (text-success, text-warning, text-muted) and the words in caption-regular text-secondary, in the role's place; the words join the name (Julie Ineza, RAMA eligible), the role becomes the description. The menu's identity block shows the status under the role."
     }
   },
   "slots": {
     "name": "The person's full name as stored (Uwase Mutoni). The chip's accessible name; cut with an ellipsis in a narrow chip, whole and wrapping in the menu.",
     "role": "Their role in this product, sentence case, from the translation files: Member, Employer administrator, Claims officer, Pensioner.",
     "organisation": "The organisation they act for (Umucyo Builders Ltd, RSSB). Shown in the menu's first block only, under the role.",
-    "children": "The menu items after the identity block: DropdownMenuItem, DropdownMenuSeparator, DropdownMenuRadioGroup with a DropdownMenuLabel. Profile and settings first, Sign out last after a separator, as a default item (never red)."
+    "children": "The menu items after the identity block: DropdownMenuItem, DropdownMenuSeparator, DropdownMenuRadioGroup with a DropdownMenuLabel. Profile and settings first, Sign out last after a separator, as a default item (never red).",
+    "status": "A standing status under the name for member products: { label: \"RAMA eligible\", tone: \"success\" }. Dot and words; never a notification."
   },
   "inheritedProps": {
     "className": {
@@ -80,7 +85,8 @@
     "The menu's first block repeats the avatar, full name, role and organisation, untruncated. It is not an item: the arrow keys go from item to item.",
     "48 tall (control-lg-height) and at least 84 across: a touch target in every layout. The avatar inside is decorative.",
     "Name text-primary and role text-secondary on bg-surface and bg-muted; chevron icon-default; focus ring border-focus. The soft edge only has to stay visible: the name and the chevron identify the control, as on the Outline Button.",
-    "Names and roles come from the translation files and the member record; never fix the chip's width: give it room in the layout, and it cuts the text with an ellipsis only when the layout narrows it."
+    "Names and roles come from the translation files and the member record; never fix the chip's width: give it room in the layout, and it cuts the text with an ellipsis only when the layout narrows it.",
+    "A status is part of the chip's name (aria-label: the name, a comma, then the status words: \"Julie Ineza, RAMA eligible\"); its dot is decorative, so the state is never colour alone. The role is then read as the description."
   ],
   "related": [
     {
@@ -100,7 +106,7 @@
     "user": "name, role, organisation and src as separate props",
     "fullName": "name",
     "label": "name",
-    "subtitle": "role",
+    "subtitle": "role, or status for a standing status",
     "description": "role",
     "email": "role (RSSB shows the role in the product, not an email address)",
     "company": "organisation",
@@ -117,7 +123,10 @@
     "showAvatar": "nothing: the chip always shows the avatar",
     "isOpen": "open",
     "onToggle": "onOpenChange",
-    "placement": "align"
+    "placement": "align",
+    "badge": "status={{ label, tone }} for a standing status; a count is the Top bar's notifications",
+    "statusLabel": "status={{ label, tone }}",
+    "presence": "nothing: the chip shows no online presence"
   },
   "valueAliases": {
     "align": {

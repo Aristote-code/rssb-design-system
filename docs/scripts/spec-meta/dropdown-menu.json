@@ -34,6 +34,7 @@
     "@/lib/cn (docs/lib/cn.ts)",
     "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)",
     "RSSB Icon: icon.tsx and icon-data.ts (docs/registry/ui/), beside dropdown-menu.tsx",
+    "RSSB Avatar (docs/registry/ui/avatar.tsx), for an item's avatar",
     "RSSB Button (docs/registry/ui/button.tsx) as the trigger",
     "Exports: DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuCheckboxItem, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuGroup, DropdownMenuLabel, DropdownMenuSeparator"
   ],
@@ -79,6 +80,7 @@
   "slots": {
     "children": "The label (caption-medium): a verb and the thing it acts on, in sentence case, no full stop (Download receipt, Delete claim). Plain text, from the translation files; it wraps onto more lines, never truncates.",
     "leadingIcon": "An RSSB icon name drawn before the label at 16 (icon-16, linear), 8 from the label, decorative (aria-hidden). All items in a menu have one, or none do; checkbox and radio items count as having one (their tick slot).",
+    "avatar": "A person in place of the icon: { name, src } draws a 24 Avatar (avatar-24), decorative, centred on the label (the person's full name) and its description (their role or email), 8 from the label. For choosing a person (assign to an officer, switch account). All items in the menu have one, or none; never with leadingIcon.",
     "description": "A second line under the label (caption-regular, text-muted) when the choice needs explaining; read after the label (aria-describedby).",
     "trailingText": "Short text at the end of the row (caption-regular, text-muted): a file type (PDF) or a keyboard shortcut. Part of the item's name."
   },

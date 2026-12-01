@@ -50,9 +50,9 @@ section("STRUCTURE (APG Breadcrumb)");
     const cs = (n) => getComputedStyle(n);
     const r = (n) => n.getBoundingClientRect();
     const before = getComputedStyle(a, "::before");
-    return { font: cs(ol).fontSize, line: cs(ol).lineHeight, weight: cs(ol).fontWeight, gap: cs(ol).columnGap, rowGap: cs(ol).rowGap, link: cs(a).color, cur: cs(cur).color, deco: cs(a).textDecorationColor, h: r(ol).height, targetTop: before.top, targetBottom: before.bottom };
+    return { font: cs(a).fontSize, line: cs(a).lineHeight, weight: cs(a).fontWeight, curWeight: cs(cur).fontWeight, curFont: cs(cur).fontSize, gap: cs(ol).columnGap, rowGap: cs(ol).rowGap, link: cs(a).color, cur: cs(cur).color, deco: cs(a).textDecorationColor, h: r(ol).height, targetTop: before.top, targetBottom: before.bottom };
   });
-  check(m.font === "14px" && m.line === "20px" && m.weight === "500", "caption-medium 14/20/500", [JSON.stringify(m)]);
+  check(m.font === "14px" && m.line === "20px" && m.weight === "400" && m.curFont === "14px" && m.curWeight === "500", "parents caption-regular 14/20, the current page caption-medium (one weight up)", [JSON.stringify(m)]);
   check(m.gap === "8px" && m.rowGap === "4px", "items 8 apart, wrapped lines 4 apart", [m.gap, m.rowGap]);
   check(m.link === (await tokenColour(page, "text-secondary")) && m.cur === (await tokenColour(page, "text-primary")), "ancestor text-secondary, current text-primary");
   check(m.deco === "rgba(0, 0, 0, 0)", "no visible underline at rest", [m.deco]);
@@ -62,6 +62,13 @@ section("STRUCTURE (APG Breadcrumb)");
   await page.waitForTimeout(300);
   const hov = await a.evaluate((el) => ({ c: getComputedStyle(el).color, d: getComputedStyle(el).textDecorationColor }));
   check(hov.c === (await tokenColour(page, "text-primary")) && hov.d !== "rgba(0, 0, 0, 0)", "hover: text-primary with an underline", [JSON.stringify(hov)]);
+  await page.mouse.move(0, 0);
+  await page.locator('[data-case="two"] a').first().focus();
+  await page.keyboard.press("Shift+Tab");
+  await page.keyboard.press("Tab");
+  await page.waitForTimeout(300);
+  const foc = await page.evaluate(() => ({ c: getComputedStyle(document.activeElement).color, d: getComputedStyle(document.activeElement).textDecorationColor }));
+  check(foc.c === (await tokenColour(page, "text-primary")) && foc.d !== "rgba(0, 0, 0, 0)", "keyboard focus: text-primary with an underline", [JSON.stringify(foc)]);
   await ctx.close();
 }
 
@@ -100,9 +107,40 @@ section("COLLAPSED (more than maxItems)");
   await page.waitForTimeout(150);
   check((await page.evaluate(() => document.activeElement.getAttribute("aria-label"))) === "Show 3 more levels", "Escape closes and returns focus to more");
   const five = await nav(page, "max-five").locator("ol > li").count();
-  check(five === 5, "maxItems=5 shows 5 slots (first, more, 3 last)", [five]);
+  check(five === 6, "maxItems=5 shows 6 slots (first, more, the last 4)", [five]);
   const four = await nav(page, "four").locator("button").count();
   check(four === 0, "4 levels at maxItems 4: no folding");
+  await ctx.close();
+}
+
+section("SECTION ICON, SIBLINGS, LONG NAME");
+{
+  const { ctx, page } = await open(browser, FIX);
+  const icon = await nav(page, "siblings").locator("a").first().evaluate((a) => { const s = a.querySelector("svg"); return { icon: s?.dataset.icon, w: s ? Math.round(s.getBoundingClientRect().width) : 0, hidden: s?.closest("[aria-hidden]") !== null }; });
+  check(icon.icon === "document-text" && icon.w === 20 && icon.hidden, "the first item carries its section's 20 icon, decorative", [JSON.stringify(icon)]);
+  const sib = nav(page, "siblings").getByRole("button", { name: "Pages beside Pension applications" });
+  check((await sib.count()) === 1 && (await sib.getAttribute("aria-haspopup")) === "menu", "siblings: a named menu button after the item");
+  await sib.click();
+  await page.waitForTimeout(200);
+  const items = await page.locator('[role="menu"] [role="menuitem"]').evaluateAll((els) => els.map((e) => [e.tagName, e.textContent, e.getAttribute("href"), e.getAttribute("aria-current")]));
+  check(items.length === 2 && items[0][0] === "A" && items[0][3] === "page" && items[0][1].includes("Current") && items[1][2] === "#hazards", "the menu lists the pages beside it as links, the current one marked", [JSON.stringify(items)]);
+  await page.keyboard.press("Escape");
+  const t = await nav(page, "truncate").evaluate((el) => { const cur = el.querySelector("[aria-current]"); const lab = cur.querySelector('[data-part="label"]'); return { cut: lab.scrollWidth > lab.clientWidth || lab.scrollHeight > lab.clientHeight, h: Math.round(cur.getBoundingClientRect().height), title: cur.title, text: cur.textContent }; });
+  check(t.cut && t.h === 20 && t.title === t.text && t.text.endsWith("Company Ltd"), "a long current name is cut on one line, its whole name in the text and the tooltip", [JSON.stringify(t)]);
+  await ctx.close();
+}
+{
+  const { ctx, page } = await open(browser, FIX, { width: 1440 });
+  const p = await nav(page, "parents").evaluate((el) => ({ links: [...el.querySelectorAll('[data-part="trail"] > li a')].map((a) => a.textContent.trim()), current: el.querySelectorAll("[aria-current]").length, back: el.querySelector('[data-part="back"] a')?.getAttribute("href") }));
+  check(p.links.join() === "Applications,Possible duplicates" && p.current === 0 && p.back === "#duplicates", "parentsOnly: the trail ends at the parent, every item a link, no current page; the short form links to the last item", [JSON.stringify(p)]);
+  const f = await nav(page, "fit").evaluate((el) => ({ lis: el.querySelectorAll('[data-part="trail"] > li').length, more: el.querySelectorAll('[data-part="trail"] button').length, w: Math.round(el.querySelector('[data-part="trail"] > li:last-child').getBoundingClientRect().width) }));
+  check(f.more === 1 && f.w >= 160, "a long trail folds its middle and never leaves the last item under 160 (on a wrapping public trail it takes a line of its own; in the Top bar's one-line strip the screens test checks the fold)", [JSON.stringify(f)]);
+  await ctx.close();
+}
+for (const width of [1440, 768]) {
+  const { ctx, page } = await open(browser, FIX, { width });
+  const v = await nav(page, "lg").evaluate((el) => ({ trail: getComputedStyle(el.querySelector('[data-part="trail"]')).display !== "none", back: getComputedStyle(el.querySelector('[data-part="back"]')).display !== "none", text: el.querySelector('[data-part="back"] a').textContent, href: el.querySelector('[data-part="back"] a').getAttribute("href") }));
+  check(width === 1440 ? v.trail && !v.back : !v.trail && v.back && v.text === "Possible duplicates" && v.href === "#duplicates", `collapseBelow="lg" at ${width}: ${width === 1440 ? "the trail" : "one back link to the parent"}`, [JSON.stringify(v)]);
   await ctx.close();
 }
 

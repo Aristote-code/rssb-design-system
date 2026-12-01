@@ -23,10 +23,14 @@ const TABS: { id: Tab; label: string; icon: ReactNode }[] = [
  * select, one tab stop, aria-selected, aria-controls, role=tabpanel. Every block starts on Preview;
  * nothing is remembered across blocks or pages.
  *
+ * `fullPage` (a pattern's screen): the preview is a real page in a frame, drawn edge to edge with no
+ * padding (the frame's rounded edge is the window's edge), and a plain "Open full page" link beside
+ * the tabs opens the page in a new tab.
+ *
  * Awaiting component: the tab chips are chrome on RSSB preset classes until RSSB has Tabs or a
  * segmented control; swap them then.
  */
-export function ComponentPreview({ code, label, children }: { code: string; label: string; children: ReactNode }) {
+export function ComponentPreview({ code, label, fullPage, children }: { code: string; label: string; fullPage?: string; children: ReactNode }) {
   const [tab, setTab] = useState<Tab>("preview");
   const [frameHeight, setFrameHeight] = useState<number | null>(null);
   const base = useId();
@@ -83,7 +87,14 @@ export function ComponentPreview({ code, label, children }: { code: string; labe
             );
           })}
         </div>
-        <CopyButton text={code} label={`Copy ${label} code`} />
+        <div className="flex items-center gap-16">
+          {fullPage ? (
+            <a href={fullPage} target="_blank" rel="noopener" data-full-page="" className="prose-a text-sm">
+              Open full page<span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          ) : null}
+          <CopyButton text={code} label={`Copy ${label} code`} />
+        </div>
       </div>
 
       {/* One frame; the selected tab decides what fills it. */}
@@ -96,7 +107,7 @@ export function ComponentPreview({ code, label, children }: { code: string; labe
           hidden={tab !== "preview"}
           // Content centred both ways (AlignUI and Untitled). 40 around it; 16 at the sides below md, as Untitled
           // (px-4), so a phone-wide example such as a code input fits the frame at 390 (docs/_review/t15).
-          className={tab === "preview" ? "docs-preview-min flex flex-wrap items-center justify-center gap-16 px-16 py-40 md:px-40" : "hidden"}
+          className={tab === "preview" ? (fullPage ? "block" : "docs-preview-min flex flex-wrap items-center justify-center gap-16 px-16 py-40 md:px-40") : "hidden"}
         >
           {children}
         </div>

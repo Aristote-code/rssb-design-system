@@ -45,7 +45,7 @@ for (const scheme of ["light", "dark"]) {
     check(r.gap === `${g}px` && r.rowGap === `${g}px`, `gap=${g}: ${g} between columns and rows (${r.gap} / ${r.rowGap})`);
   }
   const d = await cols(page, "columns-3");
-  check(d.gap === "16px", "the default gap is 16");
+  check(d.gap === "24px", `the default gap is 24 from 1024 (${d.gap})`);
   check(d.role === null && d.focusable === -1, "no role and no focus of its own");
   const list = await page.locator('[data-case="list"] [data-rssb="grid"]').evaluate((el) => ({ tag: el.tagName, name: el.getAttribute("aria-label"), m: getComputedStyle(el).marginTop, p: getComputedStyle(el).paddingLeft, ls: getComputedStyle(el).listStyleType, li: el.children[0].tagName }));
   check(list.tag === "UL" && list.name === "Figures" && list.m === "0px" && list.p === "0px" && list.ls === "none" && list.li === "LI", `as="ul": a named list with no margin, padding or bullets (${JSON.stringify(list)})`);

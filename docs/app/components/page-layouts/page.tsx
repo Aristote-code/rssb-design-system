@@ -57,7 +57,7 @@ const LAYOUTS: Layout[] = [
       "Don't give members a drawer and a bottom bar at once: variant=\"member\" has the Bottom navigation only.",
     ],
     parts: ["AppShell", "SideNavigation", "TopBar", "BottomNavigation (member)", "SkipLink"],
-    breakpoints: "From 1024 the Side navigation floats beside the page. Below 1024: staff and employer get the drawer behind the Menu button, members the Bottom navigation.",
+    breakpoints: "From 1024 the window is one canvas (bg-canvas): the Side navigation sits on it full height, flush to the start edge, the Top bar is a strip on it with the breadcrumb at its start, and the page is a white radius-xl panel set into it. Below 1024: staff and employer get the drawer behind the Menu button, members the Bottom navigation.",
   },
   {
     id: "l2-list",

@@ -20,8 +20,8 @@ export function MemberSettings() {
     setSaved("Saved");
   };
   return (
-    <div className="flex flex-col gap-24">
-      <PageHeader titleAs="h2" title="Settings" description="Your contact details, language and the messages RSSB sends you." divider={false} />
+    <>
+      <PageHeader title="Settings" hideTitle />
       <Tabs defaultValue="messages">
         <TabsList aria-label="Settings">
           <TabsTrigger value="details">Contact details</TabsTrigger>
@@ -30,11 +30,11 @@ export function MemberSettings() {
         </TabsList>
         <TabsContent value="details">
           <form className="flex flex-col" onSubmit={(e) => e.preventDefault()}>
-            <FormSection title="Contact details" description="We send SMS and letters here.">
+            <FormSection title="Contact details">
               <Input required type="tel" label="Phone number" defaultValue="0788 123 456" autoComplete="tel" />
               <Input type="email" label="Email" defaultValue="habimana.eric@gmail.com" autoComplete="email" />
             </FormSection>
-            <FormSection title="Language" description="The language of messages and letters.">
+            <FormSection title="Language">
               <Select required label="Language" defaultValue="rw">
                 <SelectItem value="rw">Kinyarwanda</SelectItem>
                 <SelectItem value="en">English</SelectItem>
@@ -64,6 +64,6 @@ export function MemberSettings() {
           </SwitchGroup>
         </TabsContent>
       </Tabs>
-    </div>
+    </>
   );
 }

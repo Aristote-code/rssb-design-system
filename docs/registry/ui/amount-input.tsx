@@ -21,7 +21,7 @@
  */
 import * as React from "react";
 import { cn } from "@/lib/cn";
-import { Field, FieldBox, fieldControlClasses, useFieldControl } from "./field";
+import { Field, FieldBox, FieldSuccessMark, fieldControlClasses, useFieldControl, useSuccessAnnouncement } from "./field";
 
 /* The same three sizes as Button and every RSSB control (ControlSize in field.tsx), declared here
    so npm run specs lists the values. */
@@ -134,6 +134,8 @@ export type AmountInputProps = Omit<React.InputHTMLAttributes<HTMLInputElement>,
   hint?: React.ReactNode;
   /** The product's error (a required amount left empty on submit): "Enter the contribution amount". Shown in place of the field's own min and max messages. */
   error?: React.ReactNode;
+  /** What the system checked, in plain words ("Matches the gross salary on the payslip"): a tick at the end of the box and the sentence in place of the hint, announced politely when it appears. The edge does not change; an error wins over it. */
+  success?: React.ReactNode;
   /** sm 36, md 40 (default), lg 48: the Button heights. */
   size?: ControlSize;
   /** The amount (controlled); null for an empty box. */
@@ -170,7 +172,7 @@ export type AmountInputProps = Omit<React.InputHTMLAttributes<HTMLInputElement>,
  * hidden input named `name` submits it without separators. className is layout only.
  */
 export const AmountInput = React.forwardRef<HTMLInputElement, AmountInputProps>(function AmountInput(
-  { label, hint, error, size = "md", required = false, hideNecessity = false, invalid, disabled = false, readOnly = false, id, className, style, ...props },
+  { label, hint, error, success, size = "md", required = false, hideNecessity = false, invalid, disabled = false, readOnly = false, id, className, style, ...props },
   ref,
 ) {
   const [message, setMessage] = React.useState<string | undefined>();
@@ -184,6 +186,7 @@ export const AmountInput = React.forwardRef<HTMLInputElement, AmountInputProps>(
       label={label}
       hint={hint}
       error={error ?? message}
+      success={success}
       required={required}
       hideNecessity={hideNecessity}
       invalid={invalid}
@@ -193,23 +196,27 @@ export const AmountInput = React.forwardRef<HTMLInputElement, AmountInputProps>(
       className={className}
       style={style}
     >
-      <AmountControl ref={ref} size={size} onMessage={setMessage} productError={Boolean(error)} {...props} />
+      <AmountControl ref={ref} size={size} onMessage={setMessage} productError={Boolean(error)} successMessage={success} {...props} />
     </Field>
   );
 });
 
-type AmountControlProps = Omit<AmountInputProps, "label" | "hint" | "error" | "required" | "hideNecessity" | "invalid" | "disabled" | "readOnly" | "className" | "style" | "id" | "size"> & {
+type AmountControlProps = Omit<AmountInputProps, "label" | "hint" | "error" | "success" | "required" | "hideNecessity" | "invalid" | "disabled" | "readOnly" | "className" | "style" | "id" | "size"> & {
   size: ControlSize;
   onMessage: (message: string | undefined) => void;
   productError: boolean;
+  /** The success message, announced politely when it appears. */
+  successMessage?: React.ReactNode;
 };
 
 const AmountControl = React.forwardRef<HTMLInputElement, AmountControlProps>(function AmountControl(
-  { size, value: valueProp, defaultValue = null, onValueChange, currency = "RWF", decimals = 0, min, max, text: textProp, onMessage, productError, name, form, onBlur, "aria-describedby": describedBy, ...rest },
+  { size, value: valueProp, defaultValue = null, onValueChange, currency = "RWF", decimals = 0, min, max, text: textProp, onMessage, productError, successMessage, name, form, onBlur, "aria-describedby": describedBy, ...rest },
   ref,
 ) {
   const field = useFieldControl();
   if (!field) throw new Error("AmountInput: AmountControl must be inside a Field.");
+  // The success message is announced once when it appears (never on first render).
+  const successSaid = useSuccessAnnouncement(successMessage, field.success);
   const t = React.useMemo(() => ({ ...defaultAmountInputText, ...textProp }), [textProp]);
   const sep = React.useMemo<Separators>(() => ({ group: t.groupSeparator, decimal: t.decimalSeparator }), [t.groupSeparator, t.decimalSeparator]);
   const fmt = React.useCallback((n: number) => formatAmount(n, { decimals, groupSeparator: sep.group, decimalSeparator: sep.decimal }), [decimals, sep]);
@@ -264,53 +271,59 @@ const AmountControl = React.forwardRef<HTMLInputElement, AmountControlProps>(fun
   const muted = field.disabled ? "text-neutral-disabled" : colours.currency.fg;
 
   return (
-    <FieldBox
-      size={size}
-      invalid={field.invalid}
-      disabled={field.disabled}
-      readOnly={field.readOnly}
-      start={
-        <span aria-hidden="true" data-part="currency" className={cn("shrink-0 whitespace-nowrap", muted)}>
-          {currency}
-        </span>
-      }
-    >
-      <input
-        ref={setRefs}
-        {...rest}
-        type="text"
-        inputMode={decimals > 0 ? "decimal" : "numeric"}
-        autoComplete={rest.autoComplete ?? "off"}
-        id={field.id}
-        value={typed}
-        required={field.required || undefined}
-        aria-required={field.required || undefined}
-        aria-invalid={field.invalid || undefined}
-        aria-describedby={[field.describedBy, describedBy].filter(Boolean).join(" ") || undefined}
-        disabled={field.disabled || undefined}
-        readOnly={field.readOnly || undefined}
-        data-rssb="amount-input"
-        className={cn(fieldControlClasses(), "text-end tabular-nums")}
-        onChange={(event) => {
-          const el = event.target;
-          const count = significantBefore(el.value, el.selectionStart ?? el.value.length, sep);
-          const cleaned = clean_(el.value, decimals, sep);
-          const next = display(cleaned, sep);
-          caret.current = positionAfter(next, Math.min(count, cleaned.length), sep);
-          setTyped(next);
-          const n = parseAmount(cleaned, { decimals, decimalSeparator: sep.decimal });
-          if (!controlled) setInner(n);
-          onValueChange?.(n);
-          // Once in error, checked on every change: the message clears as soon as the amount is right.
-          if (checked && !check(n)) setChecked(false);
-        }}
-        onBlur={(event) => {
-          onBlur?.(event);
-          if (value !== null && value !== undefined) setTyped(fmt(value));
-          setChecked(Boolean(check(value ?? null)));
-        }}
-      />
-      {name ? <input type="hidden" name={name} form={form} value={value === null || value === undefined ? "" : decimals > 0 ? value.toFixed(decimals) : String(value)} disabled={field.disabled || undefined} /> : null}
-    </FieldBox>
+    <>
+      <FieldBox
+        size={size}
+        invalid={field.invalid}
+        disabled={field.disabled}
+        readOnly={field.readOnly}
+        end={field.success ? <FieldSuccessMark size={size} /> : undefined}
+        start={
+          <span aria-hidden="true" data-part="currency" className={cn("shrink-0 whitespace-nowrap", muted)}>
+            {currency}
+          </span>
+        }
+      >
+        <input
+          ref={setRefs}
+          {...rest}
+          type="text"
+          inputMode={decimals > 0 ? "decimal" : "numeric"}
+          autoComplete={rest.autoComplete ?? "off"}
+          id={field.id}
+          value={typed}
+          required={field.required || undefined}
+          aria-required={field.required || undefined}
+          aria-invalid={field.invalid || undefined}
+          aria-describedby={[field.describedBy, describedBy].filter(Boolean).join(" ") || undefined}
+          disabled={field.disabled || undefined}
+          readOnly={field.readOnly || undefined}
+          data-rssb="amount-input"
+          className={cn(fieldControlClasses(), "text-end tabular-nums")}
+          onChange={(event) => {
+            const el = event.target;
+            const count = significantBefore(el.value, el.selectionStart ?? el.value.length, sep);
+            const cleaned = clean_(el.value, decimals, sep);
+            const next = display(cleaned, sep);
+            caret.current = positionAfter(next, Math.min(count, cleaned.length), sep);
+            setTyped(next);
+            const n = parseAmount(cleaned, { decimals, decimalSeparator: sep.decimal });
+            if (!controlled) setInner(n);
+            onValueChange?.(n);
+            // Once in error, checked on every change: the message clears as soon as the amount is right.
+            if (checked && !check(n)) setChecked(false);
+          }}
+          onBlur={(event) => {
+            onBlur?.(event);
+            if (value !== null && value !== undefined) setTyped(fmt(value));
+            setChecked(Boolean(check(value ?? null)));
+          }}
+        />
+        {name ? <input type="hidden" name={name} form={form} value={value === null || value === undefined ? "" : decimals > 0 ? value.toFixed(decimals) : String(value)} disabled={field.disabled || undefined} /> : null}
+      </FieldBox>
+      <span role="status" className="sr-only">
+        {successSaid}
+      </span>
+    </>
   );
 });

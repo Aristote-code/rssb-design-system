@@ -13,8 +13,12 @@
  *     </DropdownMenuContent>
  *   </DropdownMenu>
  *
+ * A person row: an item's avatar ({ name, src }) puts a 24 Avatar in place of the icon, centred on the
+ * label and its description (the person's email or role), for choosing a person: assign to an
+ * officer, switch account.
+ *
  * Needs: @radix-ui/react-dropdown-menu (focus, keyboard, type-ahead, dismiss, collision handling),
- * @radix-ui/react-slot, the RSSB Icon (icon.tsx + icon-data.ts), the RSSB tokens (tokens.css) and
+ * @radix-ui/react-slot, the RSSB Icon (icon.tsx + icon-data.ts), the RSSB Avatar (avatar.tsx), the RSSB tokens (tokens.css) and
  * Tailwind preset (rssb-preset.cjs), Tailwind CSS 3.4+ and the cn helper. Every class is an RSSB
  * preset class or reads an RSSB token, so every colour, size and space comes from a token.
  *
@@ -37,6 +41,7 @@ import * as Menu from "@radix-ui/react-dropdown-menu";
 import { createPortal } from "react-dom";
 import { Slottable } from "@radix-ui/react-slot";
 import { cn } from "@/lib/cn";
+import { Avatar } from "./avatar";
 import { Icon, type IconName } from "./icon";
 
 /** Item variant. "destructive" is only for an action that deletes or removes data. */
@@ -143,6 +148,10 @@ const base = [
    line. Checkbox and radio items keep the slot empty while unchecked (as Untitled UI), so their labels
    line up with the checked one and with icon items. */
 const iconBox = "mt-2 flex size-icon-16 shrink-0";
+/* A person's 24 Avatar (avatar-24) in place of the icon, 8 before the label, centred on the label and
+   its second line (a person row: a name over an email or a role); a person item centres its row
+   (items-center), so a one-line name is centred on the avatar too. */
+const avatarBox = "flex shrink-0 self-center";
 const trailingBox = "ml-auto flex shrink-0 text-caption-regular";
 
 type Modality = "keyboard" | "pointer";
@@ -531,9 +540,13 @@ export const DropdownMenuContent = React.forwardRef<HTMLDivElement, DropdownMenu
 
 // ---- Items -----------------------------------------------------------------------------------
 
+/** A person at the start of an item: their name (the avatar's initials) and an optional photo. */
+export type DropdownMenuItemAvatar = { name: string; src?: string };
+
 type ItemPartsInput = {
   variant: DropdownMenuVariant;
   leadingIcon?: IconName;
+  avatar?: DropdownMenuItemAvatar;
   description?: string;
   trailingText?: string;
   ids: { label: string; description: string; trailing: string };
@@ -546,8 +559,12 @@ type ItemPartsInput = {
 
 /* The parts of an item, returned as separate nodes (not a component) so that a link item's Slot sees
    the Slottable among its direct children and merges the item's props into the link. */
-function itemParts({ variant, leadingIcon, description, trailingText, ids, children, slot, indicator }: ItemPartsInput) {
-  const icon = leadingIcon ? (
+function itemParts({ variant, leadingIcon, avatar, description, trailingText, ids, children, slot, indicator }: ItemPartsInput) {
+  const icon = avatar ? (
+    <span data-part="avatar" className={avatarBox}>
+      <Avatar size="xs" name={avatar.name} src={avatar.src} decorative />
+    </span>
+  ) : leadingIcon ? (
     <span aria-hidden="true" className={cn(iconBox, iconColour[variant])}>
       <Icon name={leadingIcon} size={16} />
     </span>
@@ -598,6 +615,8 @@ export type DropdownMenuItemProps = Omit<React.HTMLAttributes<HTMLDivElement>, "
   variant?: DropdownMenuVariant;
   /** RSSB icon name drawn before the label at 16 (icon-16), linear. Decorative. Give every item in the menu an icon, or none. */
   leadingIcon?: IconName;
+  /** A person, in place of the icon: a 24 Avatar (decorative; the label is the name) for choosing a person (assign to an officer, switch account). { name, src }. Pair it with description for their email or role. Give every item in the menu an avatar, or none. */
+  avatar?: DropdownMenuItemAvatar;
   /** A second line under the label (caption-regular, text-muted), read after the label. Not on asChild (link) items. */
   description?: string;
   /** Short text at the end of the row: a file type ("PDF") or a keyboard shortcut (then also set aria-keyshortcuts). Part of the item's name. */
@@ -614,16 +633,19 @@ export type DropdownMenuItemProps = Omit<React.HTMLAttributes<HTMLDivElement>, "
 
 /** One action in the menu (role="menuitem"). */
 export const DropdownMenuItem = React.forwardRef<HTMLDivElement, DropdownMenuItemProps>(function DropdownMenuItem(
-  { variant = "default", leadingIcon, description, trailingText, disabled = false, asChild = false, textValue, className, children, ...props },
+  { variant = "default", leadingIcon, avatar, description, trailingText, disabled = false, asChild = false, textValue, className, children, ...props },
   ref,
 ) {
   const ids = useItemIds();
+  React.useEffect(() => {
+    if (process.env.NODE_ENV !== "production" && avatar && leadingIcon) console.warn("DropdownMenuItem: give avatar or leadingIcon, not both; the avatar is shown.");
+  }, [avatar, leadingIcon]);
   React.useEffect(() => {
     if (process.env.NODE_ENV === "production") return;
     if (asChild && description) console.warn("DropdownMenuItem: description is not shown on an asChild (link) item; keep a link item to a label.");
   }, [asChild, description]);
   const c = colours[variant];
-  const parts = itemParts({ variant, leadingIcon, description: asChild ? undefined : description, trailingText, ids, slot: asChild, children });
+  const parts = itemParts({ variant, leadingIcon, avatar, description: asChild ? undefined : description, trailingText, ids, slot: asChild, children });
   return (
     <Menu.Item
       ref={ref}
@@ -631,10 +653,11 @@ export const DropdownMenuItem = React.forwardRef<HTMLDivElement, DropdownMenuIte
       asChild={asChild}
       textValue={textValue ?? textOf(children)}
       data-variant={variant}
-      data-leading-icon={leadingIcon ? "" : undefined}
+      data-leading-icon={leadingIcon || avatar ? "" : undefined}
+      data-avatar={avatar ? "" : undefined}
       {...(asChild ? {} : nameProps(ids, description, trailingText))}
       {...props}
-      className={cn(base, c.bg, c.fg, c.bgHover, c.fgHover, c.bgDisabled, c.fgDisabled, className)}
+      className={cn(base, avatar && "items-center", c.bg, c.fg, c.bgHover, c.fgHover, c.bgDisabled, c.fgDisabled, className)}
     >
       {parts.icon}
       {parts.label}

@@ -281,6 +281,8 @@ const STATES = [
   ["default", "bg", "fg"],
   ["hover", "bgHover", "fgHover"],
   ["pressed", "bgPressed", "fgPressed"],
+  // A second appearance of the same variant (Badge appearance="solid"): its strong fill and label.
+  ["solid", "bgSolid", "fgSolid"],
 ];
 const tokenHex = (name, th) => resolve(name, th);
 // Soft edges: border tokens whose usage note names the surfaces they are "Visible on" (decorative,

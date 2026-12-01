@@ -2,9 +2,6 @@ import type { Metadata } from "next";
 import { ExampleWidth } from "@/components/docs/ExampleWidth";
 import { PatternDocPage, patternSource, type Pattern } from "@/components/docs/PatternDocPage";
 import { Code } from "@/components/docs/Typography";
-import { Phone, Screen } from "../_patterns/shell";
-import { DuplicateMember } from "./_examples/desktop";
-import { SurvivorsComparePhone } from "./_examples/phone";
 import { CompareFailed, CompareLoading, CompareNoAccess, CompareNothing, CompareResolved } from "./_examples/states";
 
 export const metadata: Metadata = { title: "Reconciliation" };
@@ -20,32 +17,18 @@ const pattern: Pattern = {
   examples: [
     {
       id: "duplicates",
-      title: "Staff: resolving a duplicate member at 1280",
+      title: "Staff: resolving a duplicate member",
       notes: [
         "Both records in one Table, one column each, and a word for every row: Same or Differs. The choice is a RadioGroup of selectable cards with what each record holds; the reason goes in the member's history.",
         "Press Merge records without a choice: the group shows its error. Choose a record, then Merge records: a Modal says what moves and that it cannot be undone.",
       ],
       code: src("desktop"),
-      render: (
-        <ExampleWidth id="duplicates" width="full">
-          <Screen id="reconcile-desktop" variant="staff" current="queue">
-            <DuplicateMember />
-          </Screen>
-        </ExampleWidth>
-      ),
     },
     {
       id: "applicants-phone",
       title: "Staff: comparing two survivors' claims at 390",
       notes: ["The Table stacks: one card per dependant, with what each applicant claimed, the civil register and the result in words. The count and the decision stay in the sticky footer."],
       code: src("phone"),
-      render: (
-        <ExampleWidth id="applicants-phone" width="form">
-          <Phone id="reconcile-phone" variant="staff" current="queue">
-            <SurvivorsComparePhone />
-          </Phone>
-        </ExampleWidth>
-      ),
     },
   ],
   donts: [

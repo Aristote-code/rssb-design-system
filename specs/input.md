@@ -20,13 +20,15 @@ export function MemberIdField() {
 6. **IDs and amounts are text with a numeric keyboard:** `inputMode="numeric"`, never the number type (it drops leading zeros and changes on scroll). `spellCheck={false}` on IDs and names.
 7. **Phone numbers take any format.** `type` `tel` with `autoComplete="tel"`, the hint "For a number outside Rwanda, start with + and the country code", no `leadingText` country code, no masking or reformatting: the service normalises.
 8. **Units go in the label.** `trailingText` ("RWF") and `leadingText` are hidden from screen readers, so the label says the unit too: "Contribution amount in RWF".
-9. **Passwords use `type` `password`:** the Show / Hide action is built in. Never add an icon or button inside the box: there is no slot for one. A clear action belongs to SearchField.
+9. **Passwords use `type` `password`:** the Show / Hide action is built in. The box has no slot for an action of your own: the only other built-in one is Copy (rule 17). A clear action belongs to SearchField. A decorative icon may sit at either end (`leadingIcon`, `trailingIcon`); `trailingIcon` never with `trailingText`: one thing at the end.
 10. **Size by context, and match the row.** `md` (40, default) for forms, pages and dialogs; `lg` (48) for mobile forms; `sm` (36) only in dense desktop tables and toolbars used with a pointer. An Input and the Button beside it share one `size`.
 11. **Group one question's fields in a Fieldset** (date of birth, address, bank details): the legend carries "(Optional)" when the group is optional, the group's hint sits under the legend, its error on the Fieldset under the fields (the hint stays), and `invalid` set to false keeps the parts that are fine neutral. See [field.md](field.md).
 12. **Read-only is not disabled.** `readOnly` shows a value people can focus and send but not change (no fill). `disabled` is for a field that does not apply yet, with the reason in the hint; it is not focusable and not sent. To let people check answers, show a summary of labels and values instead.
 13. **Never restyle.** `className` is layout only, on the whole field: margin, grid placement, a narrower width for a known-length value (`sm:col-span-1` in a grid). Never colour, height, padding, radius or font.
-14. **Words come from the translation files:** label, hint and error are your strings; "(Optional)", "Error:", "Show" and "Hide" come from one FieldTextProvider per language. Never fix the width of text.
+14. **Words come from the translation files:** label, hint, error and success are your strings; "(Optional)", "Error:", "Show" and "Hide" come from one FieldTextProvider per language, and the Copy words ("Copy {label}", "Copied", "Could not copy") from the Input's `text` prop. Never fix the width of text.
 15. **`autoComplete` on personal data:** `name`, `email`, `tel`, `current-password`, `new-password`, `bday-day`.
+16. **`success` says what the system checked, and against what.** "Matches the national ID register: Ineza Julie", "Registered with MTN MoMo to Umucyo Builders Ltd". A tick in `text-success` sits at the end of the box and the sentence under it, in the hint's place; the edge does not change. Use it only when the system really checked something the person could have got wrong; never "Valid", "OK" or a lone tick, never on every filled field. Clear it as soon as the value changes. `error` wins over it.
+17. **`copyable` is for a value people copy exactly**, typed somewhere else: a bank transfer reference, a payment code, a USSD code (`*876#`), a portal address. Only with `readOnly`. The Copy action is named "Copy {label}", is quiet at rest (`icon-default`, `icon-strong` on hover and focus) so it never outweighs the value, shows a tick for 2 seconds and announces "Copied"; if the browser refuses, "Could not copy" shows as the hint and the value stays selectable.
 
 ## Good examples
 
@@ -190,6 +192,58 @@ export function DateOfBirth({ error }: { error?: string }) {
       </div>
     </Fieldset>
   );
+}
+```
+
+### A number the system checked
+
+The check ran against the register; the sentence says what matched. It goes as soon as the value changes.
+
+```tsx
+import * as React from "react";
+import { Input } from "@/components/ui/input";
+
+export function NationalIdChecked({ matchedName }: { matchedName?: string }) {
+  const [value, setValue] = React.useState("1 1990 8 0012345 0 12");
+  const [checked, setChecked] = React.useState(Boolean(matchedName));
+  return (
+    <Input
+      label="National ID number"
+      hint="16 digits, as on the ID card"
+      required
+      name="nationalId"
+      inputMode="numeric"
+      spellCheck={false}
+      value={value}
+      onChange={(event) => {
+        setValue(event.target.value);
+        setChecked(false);
+      }}
+      success={checked && matchedName ? `Matches the national ID register: ${matchedName}` : undefined}
+    />
+  );
+}
+```
+
+### A reference to copy
+
+A bank transfer needs the reference exactly as shown: read-only, with the Copy action.
+
+```tsx
+import { Input } from "@/components/ui/input";
+
+export function TransferReference({ reference }: { reference: string }) {
+  return <Input label="Payment reference" hint="Write it in the description of your bank transfer" readOnly copyable name="reference" value={reference} />;
+}
+```
+
+### A decorative icon at the end
+
+```tsx
+import { Input } from "@/components/ui/input";
+
+export function HealthFacility() {
+  return <Input label="Health facility" hint="The hospital or health centre that treated you" required name="facility" trailingIcon="hospital" />;
 }
 ```
 
@@ -409,7 +463,7 @@ export function PhoneNumber({ onClear }: { onClear: () => void }) {
 }
 ```
 
-Fix: any format, with the hint for numbers abroad; nothing but the built-in password action lives inside a box.
+Fix: any format, with the hint for numbers abroad; only the built-in actions (Show / Hide on a password, Copy on a copyable read-only value) live inside a box.
 
 ```tsx
 import { Input } from "@/components/ui/input";
@@ -438,5 +492,69 @@ import { Input } from "@/components/ui/input";
 
 export function EmailField() {
   return <Input label="Email address" required type="email" autoComplete="email" error="Enter an email address with an @, like name@example.com" />;
+}
+```
+
+### A tick on every field
+
+The linter cannot catch this; review does. Nothing was checked: the person typed a name and an email, and a tick says nothing they did not know.
+
+```tsx bad
+import { Input } from "@/components/ui/input";
+
+export function ContactDetails() {
+  return (
+    <div className="grid gap-24">
+      <Input label="Full name" required defaultValue="Ineza Julie" success="Valid" />
+      <Input label="Email address" type="email" defaultValue="julie@example.com" success="OK" />
+    </div>
+  );
+}
+```
+
+Fix: no success on a value nobody checked. Keep it for a real check, and say what was checked.
+
+```tsx
+import { Input } from "@/components/ui/input";
+
+export function ContactDetails() {
+  return (
+    <div className="grid gap-24">
+      <Input label="Full name" required autoComplete="name" defaultValue="Ineza Julie" />
+      <Input label="Email address" type="email" autoComplete="email" defaultValue="julie@example.com" />
+    </div>
+  );
+}
+```
+
+### A copy button on a value nobody needs to copy
+
+The linter cannot catch this; review does. A name and a date are read, not typed somewhere else.
+
+```tsx bad
+import { Input } from "@/components/ui/input";
+
+export function MemberSummary() {
+  return (
+    <div className="grid gap-24">
+      <Input label="Full name" readOnly copyable defaultValue="Ineza Julie" />
+      <Input label="Date of birth" readOnly copyable defaultValue="27 March 1985" />
+    </div>
+  );
+}
+```
+
+Fix: plain read-only values (or a summary list); Copy only on a reference people type into another system.
+
+```tsx
+import { Input } from "@/components/ui/input";
+
+export function MemberSummary() {
+  return (
+    <div className="grid gap-24">
+      <Input label="Full name" readOnly defaultValue="Ineza Julie" />
+      <Input label="Date of birth" readOnly defaultValue="27 March 1985" />
+    </div>
+  );
 }
 ```

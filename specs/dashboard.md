@@ -18,12 +18,13 @@ Each is checkable. `lint` is caught in the source, `render` in a browser, `revie
 | Don't give every user the same dashboard: members, employers and staff each see their own things (the three variants). | review | `pattern/dashboard-one-for-all` |
 | Don't show a change by colour alone or without a comparison: StatCard `change` with `trend`, `tone` and its context ("vs last week"). | lint | `pattern/dashboard-trend-colour-only` |
 | Don't hide what matters in a carousel or behind tabs on the home page: everything important is on screen. | review | `pattern/dashboard-carousel` |
-| Don't open with a greeting banner or picture that pushes the work below the fold: the PageHeader, then the task. | review | `pattern/dashboard-hero-banner` |
+| Don't open with a greeting banner or picture that pushes the work below the fold: the task comes first. | review | `pattern/dashboard-hero-banner` |
 | Don't mix title styles in one view: a CardTitle beside a TableToolbar title (feature-bold) is `size="lg"` too; your own section headings are highlight-medium. | render | `pattern/dashboard-mixed-titles` |
 | Don't load the whole dashboard behind one spinner: each card shows its own Skeleton and fails on its own. | render | `pattern/dashboard-page-spinner` |
 
 ## Do's
 
+- Home and dashboard pages: the title is for screen readers only (`<PageHeader title="Dashboard" hideTitle />`); the first thing under the Top bar is the one thing to do now.
 - Start with the one thing to do now: an Alert (employer), a task Card (member) or a StatCard banner (staff).
 - Label each figure with what is counted and when, the unit in the label ("Contributions due (RWF)").
 - Give every figure people act on a link to the list or task behind it.
@@ -40,7 +41,7 @@ Each is checkable. `lint` is caught in the source, `render` in a browser, `revie
 
 ## Anatomy
 
-1. **PageHeader**: "Dashboard" or "Home" as the `h1`, one sentence, no actions (the task below carries the one primary).
+1. **PageHeader**: "Dashboard" or "Home" as the `h1` for screen readers only (`<PageHeader title="Dashboard" hideTitle />`): the side menu's selected item already says where the person is, so the page starts with its task right under the Top bar. No sentence, no actions (the task below carries the one primary).
 2. **The thing to do now**: one Alert, task Card or StatCard banner. Left out when there is nothing to do.
 3. **Grid of StatCards**: at most four figures for members and employers, at most six for staff, each with its icon, label with unit, value and action or context.
 4. **Grid of Cards**: a Chart with title and summary, or ListRowCards of shortcuts.

@@ -2,9 +2,6 @@ import type { Metadata } from "next";
 import { ExampleWidth } from "@/components/docs/ExampleWidth";
 import { PatternDocPage, patternSource, type Pattern } from "@/components/docs/PatternDocPage";
 import { Code } from "@/components/docs/Typography";
-import { Phone, Screen } from "../_patterns/shell";
-import { ClaimsPaidReport } from "./_examples/desktop";
-import { MemberStatementPhone } from "./_examples/phone";
 import { ReportLoading, ReportNoAccess, StatementEmpty, StatementPrinted } from "./_examples/states";
 
 export const metadata: Metadata = { title: "Statements and reports" };
@@ -20,32 +17,18 @@ const pattern: Pattern = {
   examples: [
     {
       id: "report",
-      title: "Staff: a report at 1280",
+      title: "Staff: a report",
       notes: [
         "The period is chosen once, in the header. The chart answers the question (is it rising?); the Table under it holds the same numbers with a total. Export and Print sit in the Table's toolbar.",
         "Switch to Last 6 months: the chart, its summary, the rows and the total change together.",
       ],
       code: src("desktop"),
-      render: (
-        <ExampleWidth id="report" width="full">
-          <Screen id="statements-desktop" variant="staff" current="reports">
-            <ClaimsPaidReport />
-          </Screen>
-        </ExampleWidth>
-      ),
     },
     {
       id: "statement-phone",
       title: "Member: pension statement at 390",
       notes: ["A year at a time in a full-width SegmentedControl, the totals first, the months as a stacked Table, the year's PDF at the end. No chart: the totals say it."],
       code: src("phone"),
-      render: (
-        <ExampleWidth id="statement-phone" width="form">
-          <Phone id="statements-phone" variant="member" current="payments">
-            <MemberStatementPhone />
-          </Phone>
-        </ExampleWidth>
-      ),
     },
   ],
   donts: [

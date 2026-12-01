@@ -21,7 +21,7 @@ export function ForbiddenInShell() {
         text={{ main: "No access" }}
         navigation={
           <>
-            <SideNavigationHeader title="Claims desk" subtitle="RSSB" />
+            <SideNavigationHeader logo={<img src="/rssb-logo.svg" alt="" />} title="Claims desk" subtitle="RSSB" />
             <SideNavigationSection>
               <SideNavigationItem href="#dashboard" icon="home-3">Dashboard</SideNavigationItem>
               <SideNavigationItem href="#queue" icon="task-square" current>My queue</SideNavigationItem>

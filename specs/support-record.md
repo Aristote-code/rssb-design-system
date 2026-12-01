@@ -55,7 +55,7 @@ Each is checkable. `lint` is caught in the source, `render` in a browser, `revie
 |---|---|
 | From 1024 | The record and the notes Card side by side under the Lookup. |
 | 640 to 1023 | The notes Card moves under the record; the Tabs scroll sideways. |
-| Below 640 | One column, no Tabs: header, facts, notes; the back link returns to the search. |
+| Below 640 | One column, no Tabs: header, facts, notes; the breadcrumb's short form returns to the list. |
 
 ## Writing
 
@@ -109,7 +109,7 @@ export function CallerHeader() {
       title="Kamikazi Eliane"
       badge={<Badge size="md" variant="success" showIcon>Receiving pension</Badge>}
       meta={["RSSB number 10467015E", "+250 788 552 019"]}
-      divider={false}
+     
     />
   );
 }

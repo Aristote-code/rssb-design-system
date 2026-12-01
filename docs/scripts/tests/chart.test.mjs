@@ -161,9 +161,9 @@ for (const scheme of ["light", "dark"]) {
     const chart = root.querySelector('[data-part="chart"] [data-rssb="chart"]');
     const figure = root.querySelector('[data-part="figure"]').getBoundingClientRect();
     const slot = root.querySelector('[data-part="chart"]').getBoundingClientRect();
-    return { inCard: chart?.closest('[data-rssb="card"]') !== null, hidden: getComputedStyle(chart.querySelector('[data-part="title"]').parentElement).position, gap: Math.round(slot.top - figure.bottom) };
+    return { inCard: chart?.closest('[data-rssb="stat-card"]') !== null, hidden: getComputedStyle(chart.querySelector('[data-part="title"]').parentElement).position, gap: Math.round(slot.top - figure.bottom) };
   });
-  check(sc.inCard && sc.hidden === "absolute" && sc.gap === 16, `StatCard chart slot: inside the card, 16 under the figure, title visually hidden (${sc.gap})`);
+  check(sc.inCard && sc.hidden === "absolute" && sc.gap === 16, `StatCard chart slot: inside the figure tile, 16 under the figure, title visually hidden (${sc.gap})`);
   const rw = await page.locator(`${at("kinyarwanda")} [data-part="view-toggle"]`).textContent();
   check(rw === "Reba nk'imbonerahamwe", "the toggle's words come from text");
   await ctx.close();

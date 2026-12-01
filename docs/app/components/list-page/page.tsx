@@ -2,9 +2,6 @@ import type { Metadata } from "next";
 import { ExampleWidth } from "@/components/docs/ExampleWidth";
 import { PatternDocPage, patternSource, type Pattern } from "@/components/docs/PatternDocPage";
 import { Code } from "@/components/docs/Typography";
-import { Phone, Screen } from "../_patterns/shell";
-import { PensionApplications } from "./_examples/desktop";
-import { MyClaims } from "./_examples/phone";
 import { ListEmpty, ListError, ListLoading, ListNoAccess, ListNoResults } from "./_examples/states";
 
 export const metadata: Metadata = { title: "List page" };
@@ -20,32 +17,18 @@ const pattern: Pattern = {
   examples: [
     {
       id: "staff-queue",
-      title: "Staff: pension applications at 1280",
+      title: "Staff: pension applications",
       notes: [
-        "The PageHeader names the records and holds the one primary action. Three figures sit above the Table; the Table's toolbar holds the search, two filters and, while rows are ticked, the bulk bar.",
-        "Each row opens by its reference link in the first cell; the status is a Badge word with its dot; the pages are under the rows.",
+        "Imisanzu's pension applications. The page starts with its figures: the menu already says where the person is, so the PageHeader's title is for screen readers only. The Table's title, search, two filters and the one filled button share one row.",
+        "Each row opens by its reference link in the first cell and has one Review action at its end; the status is a Badge word with its dot; the pages are under the rows.",
       ],
       code: src("desktop"),
-      render: (
-        <ExampleWidth id="staff-queue" width="full">
-          <Screen id="list-desktop" variant="staff" current="queue">
-            <PensionApplications />
-          </Screen>
-        </ExampleWidth>
-      ),
     },
     {
       id: "member-phone",
       title: "Member: my claims at 390",
       notes: ["A member's own claims are a short list they manage: ListRowCards, one link each, not a Table. The Bottom navigation replaces the Side navigation below 1024."],
       code: src("phone"),
-      render: (
-        <ExampleWidth id="member-phone" width="form">
-          <Phone id="list-phone" variant="member" current="claims">
-            <MyClaims />
-          </Phone>
-        </ExampleWidth>
-      ),
     },
   ],
   donts: [
@@ -53,25 +36,26 @@ const pattern: Pattern = {
     { rule: "pattern/list-no-empty-state", check: "render", text: <>Don&apos;t leave a header row over an empty body: nothing yet, no results and errors each show an EmptyState inside <Code>TableEmpty</Code>.</> },
     { rule: "pattern/list-status-colour-only", check: "lint", text: <>Don&apos;t mark status with colour alone (red text, a bare dot, a tinted row): the Status column is a Badge with its word and dot.</> },
     { rule: "pattern/list-clickable-row", check: "lint", text: <>Don&apos;t make the whole row clickable (<Code>onClick</Code> on a TableRow or a cell): the record&apos;s reference or name in the first cell is the link.</> },
-    { rule: "pattern/list-one-primary", check: "lint", text: <>Don&apos;t put a second primary Button on the page: the PageHeader&apos;s action is the one; toolbar and row actions are outline, ghost or in a menu.</> },
+    { rule: "pattern/list-one-primary", check: "lint", text: <>Don&apos;t put a second primary Button on the page: the one at the end of the Table&apos;s toolbar row is the one; other toolbar and row actions are outline, ghost or in a menu.</> },
     { rule: "pattern/list-cards-for-columns", check: "review", text: <>Don&apos;t draw records people compare by column as cards: that is a Table. ListRowCards are for a short list (up to about ten) a person manages.</> },
     { rule: "pattern/list-raw-table", check: "lint", text: <>Don&apos;t hand-build the list with <Code>{"<table>"}</Code>, <Code>{"<input>"}</Code> or a styled div grid: Table, TableToolbar, SearchField and FilterMenu.</> },
     { rule: "pattern/list-toolbar-size", check: "lint", text: <>Don&apos;t mix control sizes in the toolbar: the SearchField, FilterMenus and Buttons there are all <Code>sm</Code>.</> },
     { rule: "pattern/list-filters-outside-toolbar", check: "review", text: <>Don&apos;t put search or filters in the PageHeader or a side panel of their own: they sit in the Table&apos;s toolbar, two to four filters, the rest in FilterBarMore.</> },
     { rule: "pattern/list-no-caption", check: "lint", text: <>Don&apos;t leave the Table without a <Code>TableCaption</Code> (<Code>visuallyHidden</Code> when the toolbar title says it).</> },
-    { rule: "pattern/list-icon-row-actions", check: "lint", text: <>Don&apos;t fill rows with eye, pencil and bin icons: one labelled ghost Button at most, the rest in <Code>TableRowActions</Code>; delete last, confirmed in an alertdialog.</> },
+    { rule: "pattern/list-icon-row-actions", check: "lint", text: <>Don&apos;t fill rows with eye, pencil and bin icons: one labelled Button at most, the rest in <Code>TableRowActions</Code>; delete last, confirmed in an alertdialog.</> },
+    { rule: "pattern/list-same-row-action", check: "review", text: <>Don&apos;t put the same loud button on every row: an <Code>outline</Code> <Code>sm</Code> &ldquo;Review&rdquo; only on the rows that wait for the officer (Pending, Changes requested), a <Code>ghost</Code> <Code>sm</Code> &ldquo;View&rdquo; on the rest, in the same end-aligned column.</> },
     { rule: "pattern/list-lost-query", check: "render", text: <>Don&apos;t clear or hide the search words and filters when nothing matches: they stay above the no-results state, with a way to clear them.</> },
     { rule: "pattern/list-grid-cols", check: "lint", text: <>Don&apos;t lay out the figures with your own <Code>grid-cols-3</Code>: a Grid of StatCard tiles goes to one column on phones.</> },
   ],
   dos: [
     "Name the page by the records, plural (\"Pension applications\"), the same words as the navigation item.",
     "Show figures only when they lead to a filtered list people act on; three at most, as StatCard tiles.",
-    "Sort newest or most urgent first, and say so in the description.",
+    "Sort newest or most urgent first, and say so in the TableCaption.",
     "Use compact density for officer queues and comfortable for member and employer lists.",
     "Keep the search, filters and header on screen in every state.",
   ],
   anatomy: [
-    { part: "PageHeader", what: "The records' name as the h1, one sentence on what is listed, at most two actions with one primary." },
+    { part: "PageHeader", what: "The records' name as the h1, for screen readers only (hideTitle): the page starts with its figures. The page's actions go at the end of the Table's toolbar row, one primary." },
     { part: "Grid of StatCard tiles (optional)", what: "Up to three counts that matter to this list (to review, due this week). Not on member lists." },
     { part: "Table with TableToolbar", what: "The toolbar's title and count, a SearchField sm, two to four FilterMenus, the columns menu and the bulk bar (selectedCount, bulkActions)." },
     { part: "TableCaption, TableHeader", what: "A caption naming the list; headers of one or two words with the unit." },
@@ -105,7 +89,7 @@ const pattern: Pattern = {
     "Pagination is a named navigation (\"Applications pages\"); the current page is marked aria-current.",
   ],
   prompts: [
-    { prompt: "build the claims queue", build: "Staff list page: PageHeader, StatCard tiles, Table (compact) with search, Status and Benefit filters, bulk Assign, Pagination." },
+    { prompt: "build the claims queue", build: "Staff list page: PageHeader (hideTitle), StatCard cards, Table with search, Status and Benefit filters, bulk Assign, Pagination." },
     { prompt: "show all pension applications", build: "The staff queue above. To work through them one by one with the details beside the list, use Master-detail." },
     { prompt: "list of employees for an employer", build: "Employer list page: PageHeader with Add employees, Table (comfortable) of employees with search and a Status filter." },
     { prompt: "contributions history table", build: "List page of contributions by month, amounts aligned to the end, with a Period filter. A printable statement is Print document." },

@@ -37,6 +37,7 @@
   --rssb-neutral-700: #2a3442;
   --rssb-neutral-800: #1a222c;
   --rssb-neutral-900: #10161d;
+  --rssb-neutral-950: #0b1015;
   --rssb-error-50: #fcf1f1;
   --rssb-error-100: #fccfcf;
   --rssb-error-200: #fa9e9e;
@@ -107,6 +108,7 @@
   --rssb-bg-surface: var(--rssb-white);
   --rssb-bg-raised: var(--rssb-white);
   --rssb-bg-subtle: var(--rssb-neutral-50);
+  --rssb-bg-canvas: var(--rssb-neutral-50);
   --rssb-bg-muted: var(--rssb-neutral-100);
   --rssb-bg-muted-hover: var(--rssb-neutral-200);
   --rssb-bg-secondary: var(--rssb-neutral-100);
@@ -561,6 +563,7 @@
   --rssb-bg-surface: var(--rssb-neutral-800);
   --rssb-bg-raised: var(--rssb-neutral-700);
   --rssb-bg-subtle: var(--rssb-neutral-800);
+  --rssb-bg-canvas: var(--rssb-neutral-950);
   --rssb-bg-muted: var(--rssb-neutral-700);
   --rssb-bg-muted-hover: var(--rssb-neutral-600);
   --rssb-bg-secondary: var(--rssb-neutral-600);
@@ -663,6 +666,7 @@
     --rssb-bg-surface: var(--rssb-neutral-800);
     --rssb-bg-raised: var(--rssb-neutral-700);
     --rssb-bg-subtle: var(--rssb-neutral-800);
+    --rssb-bg-canvas: var(--rssb-neutral-950);
     --rssb-bg-muted: var(--rssb-neutral-700);
     --rssb-bg-muted-hover: var(--rssb-neutral-600);
     --rssb-bg-secondary: var(--rssb-neutral-600);

@@ -173,6 +173,8 @@ export type IdNumberInputProps = Omit<
   hint?: React.ReactNode;
   /** The error under the box, in place of the hint: the message checkIdNumber returns on submit. Sets aria-invalid and border-error. */
   error?: React.ReactNode;
+  /** What the system checked once the number was looked up, in plain words ("Matches the national ID register"): a tick at the end of the box and the sentence in place of the hint, announced politely. error wins over it. */
+  success?: React.ReactNode;
   /** sm 36, md 40 (default), lg 48: the Button heights. lg for phone forms; sm only in pointer-first desktop toolbars. */
   size?: ControlSize;
   /** Sets required and aria-required; the label shows no mark. Without it the label ends with "(Optional)". */

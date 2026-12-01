@@ -27,6 +27,8 @@ import { BadgesWithIcons } from "./_examples/with-icon";
 import { BadgesWithDots } from "./_examples/with-dot";
 import { CaseStatuses } from "./_examples/case-statuses";
 import { ClaimsQueue } from "./_examples/claims-queue";
+import { SolidBadges } from "./_examples/solid";
+import { OverdueEmployer } from "./_examples/solid-header";
 
 export const metadata: Metadata = { title: "Badge" };
 
@@ -261,6 +263,35 @@ export default function BadgePage() {
       render: (
         <ExampleWidth id="count">
           <Counts />
+        </ExampleWidth>
+      ),
+    },
+    {
+      id: "solid",
+      title: "Solid",
+      notes: [
+        <>
+          <Code>appearance=&quot;solid&quot;</Code> is the tone&apos;s strong fill with white text, for the rare badge that must be seen first: a count that
+          waits on the person, &quot;Overdue&quot; on a record header. The dot and the icon turn white with the word. The default stays the soft tint.
+        </>,
+        "Primary and error only: the success and warning fills do not carry white text at 4.5:1, so a solid success, warning or neutral badge stays soft.",
+      ],
+      a11y: "The word is still the status; the fill only makes it louder. A count keeps its noun for screen readers.",
+      code: source("solid"),
+      render: (
+        <ExampleWidth id="solid">
+          <SolidBadges />
+        </ExampleWidth>
+      ),
+    },
+    {
+      id: "solid-header",
+      title: "Solid on a record header",
+      notes: ["One solid badge on a page, beside the record's title: the thing staff must see before anything else. Everything else on the page keeps the soft badge."],
+      code: source("solid-header"),
+      render: (
+        <ExampleWidth id="solid-header" width="full">
+          <OverdueEmployer />
         </ExampleWidth>
       ),
     },

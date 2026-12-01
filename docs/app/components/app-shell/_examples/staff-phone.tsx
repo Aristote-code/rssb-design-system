@@ -21,7 +21,7 @@ export function StaffDrawer() {
         text={{ main: "Compliance desk page" }}
         navigation={
           <>
-            <SideNavigationHeader title="Compliance" subtitle="RSSB" />
+            <SideNavigationHeader logo={<img src="/rssb-logo.svg" alt="" />} title="Compliance" subtitle="RSSB" />
             <SideNavigationSection>
               <SideNavigationItem href="#inspections" icon="clipboard-text" current count={3}>
                 Inspections

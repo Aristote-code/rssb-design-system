@@ -11,17 +11,22 @@ import { Footer } from "./Typography";
  *   a readable 720 measure, left-aligned with the headings.
  * - With `toc`: rail from 1280 at the right edge, the collapsible "On this page" below 1280.
  * - `measure="prose"`: a text-only page in one centred 720 column.
+ * - `rail={false}`: no side rail at any width; the collapsible "On this page" stays at the top, so the
+ *   content column takes the whole main area (pattern pages: their screens scale to it).
  */
 export function DocPage({
   href,
   toc,
   measure = "wide",
+  rail = true,
   children,
 }: {
   href: string;
   toc?: TocItem[];
   /** "wide" (default): previews, code and tables use the full column, prose stays at its measure. "prose": a text-only page, one centred prose column (Untitled docs pages). */
   measure?: "wide" | "prose";
+  /** false: no side rail; the collapsible "On this page" at every width. */
+  rail?: boolean;
   children: ReactNode;
 }) {
   return (
@@ -30,13 +35,13 @@ export function DocPage({
       <link rel="alternate" type="text/markdown" href={`${href}.md`} />
       <div className="docs-content">
         <article className="docs-article pt-40" data-measure-page={measure}>
-          {toc && <MobileToc items={toc} />}
+          {toc && <MobileToc items={toc} always={!rail} />}
           {children}
           <PrevNext href={href} />
           <Footer />
         </article>
       </div>
-      {toc && <Rail items={toc} />}
+      {toc && rail && <Rail items={toc} />}
     </main>
   );
 }

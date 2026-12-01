@@ -35,7 +35,7 @@ export function ToolbarInFrench() {
             }
             text={fr}
           >
-            <SearchField size="sm" landmark={false} label="Rechercher des demandes" placeholder="Numéro ou nom du membre" className="min-w-0 flex-1" />
+            <SearchField size="sm" landmark={false} label="Rechercher des demandes" placeholder="Numéro ou nom du membre" />
             <TableToolbarActions>
               <TableColumnsMenu columns={columns} onColumnsChange={setColumns} text={fr} />
             </TableToolbarActions>

@@ -5,18 +5,37 @@ import { Button } from "@/registry/ui/button";
 import { Card, CardDescription, CardFooter, CardHeader, CardTitle } from "@/registry/ui/card";
 import { Grid } from "@/registry/ui/grid";
 import { ListRowCard, ListRowCardGroup } from "@/registry/ui/list-row-card";
+import { MemberSummary } from "@/registry/ui/member-summary";
+import { MonthStatus, type MonthStatusMonth } from "@/registry/ui/month-status";
 import { PageHeader } from "@/registry/ui/page-header";
 import { StatCard } from "@/registry/ui/stat-card";
 
-/* L6 Dashboard, member on a phone: the thing to do now first, two figures, the latest claims.
+/* The last twelve months of pension contributions: every month paid, November not due yet. */
+const contributions: MonthStatusMonth[] = [
+  { year: 2025, month: 12, status: "paid" },
+  ...Array.from({ length: 11 }, (_, i): MonthStatusMonth => ({ year: 2026, month: i + 1, status: i === 10 ? "due" : "paid" })),
+];
+
+/* L6 Dashboard, member on a phone: who they are and whether they are covered (the page's one tinted
+   hero), the thing to do now, two figures, the latest claims.
    No chart: one number says it. The Bottom navigation takes the member to the rest. */
 export function MemberHome() {
   return (
-    <div className="flex flex-col gap-24">
-      <PageHeader titleAs="h2" title="Home" description="Your contributions, claims and medical cover." />
+    <>
+      <PageHeader title="Home" hideTitle />
+      <MemberSummary
+        name="Habimana Eric"
+        status={{ label: "Medical cover active", tone: "success" }}
+        facts={[
+          { label: "RSSB number", value: "10512288K", copyable: true },
+          { label: "National ID", value: "1 1990 8 0145521 0 31", copyValue: "1199080145521031", copyable: true, sensitive: true },
+          { label: "Phone", value: "+250 722 400 118", copyValue: "+250722400118", copyable: true, sensitive: true },
+          { label: "Date of birth", value: "4 Jul 1990" },
+        ]}
+      />
       <Card>
         <CardHeader>
-          <CardTitle as="h3">Your maternity leave claim needs a document</CardTitle>
+          <CardTitle as="h2">Your maternity leave claim needs a document</CardTitle>
           <CardDescription>Add your child&apos;s birth certificate so we can pay your leave.</CardDescription>
         </CardHeader>
         <CardFooter>
@@ -29,10 +48,21 @@ export function MemberHome() {
         <li className="grid"><StatCard icon="wallet-money" label="Pension savings (RWF)" value="1,284,000" changeContext="Paid every month in 2026" /></li>
         <li className="grid"><StatCard icon="health" label="Medical cover" value="Active" changeContext="Until 30 June 2027" /></li>
       </Grid>
+      <Card>
+        <CardHeader>
+          <CardTitle as="h2">Your contributions</CardTitle>
+        </CardHeader>
+        <MonthStatus months={contributions} label="Your pension contributions, December 2025 to November 2026" />
+        <CardFooter>
+          <Button asChild variant="link" size="sm" trailingIcon="arrow-right">
+            <a href="#statement">See your statement</a>
+          </Button>
+        </CardFooter>
+      </Card>
       <ListRowCardGroup aria-label="Recent claims">
         <ListRowCard href="#claim-0142" icon="receipt-text" title="Maternity leave" description="CLM-2026-0142 · Sent 12 Nov 2026" badge={<Badge variant={badgeStatusVariants["changes-requested"]} showDot>Changes requested</Badge>} />
         <ListRowCard href="#claim-0117" icon="receipt-text" title="Medical refund" description="CLM-2026-0117 · Sent 3 Oct 2026" badge={<Badge variant={badgeStatusVariants.paid} showDot>Paid</Badge>} />
       </ListRowCardGroup>
-    </div>
+    </>
   );
 }

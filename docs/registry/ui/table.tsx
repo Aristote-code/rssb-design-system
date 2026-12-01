@@ -7,7 +7,7 @@
  * native HTML table (<table>, <caption>, <th scope="col">), not a data grid: Tab moves through the
  * links, checkboxes and buttons in the cells; the rows themselves are not focusable.
  *
- * Table draws the frame (border-default, radius-lg, bg-surface) with an optional toolbar above the
+ * Table draws the frame (border-default, radius-xl, bg-surface, no shadow: a page-level card) with an optional toolbar above the
  * rows and a footer under them (the summary, rows per page and Pagination). The rows scroll
  * sideways inside a focusable region named by the caption, so a wide table never widens the page.
  * responsive="stack" turns each row into a card of label / value pairs below the md breakpoint
@@ -25,10 +25,16 @@
  * straight into TableToolbar's selectedCount and onClearSelection). A sorted column is announced
  * from the table's own status region ("Sorted by Amount (RWF), descending").
  *
- * Anatomy (Untitled UI's table and AlignUI's data table, measured; RSSB densities): header row
- * bg-subtle with caption-bold text-secondary labels; body rows divided by border-default, cell
- * text caption-regular text-primary; comfortable rows at least 56 (cells 16 / 8 padding), compact
- * rows at least 44 (12 / 4). Header rows are as tall as body rows.
+ * Anatomy (Untitled UI's table and AlignUI's data table, measured; RSSB densities): crisp and dense.
+ * The header row has no fill: caption-medium text-secondary labels over a border-default hairline,
+ * 48 tall (44 in compact); body rows divided by border-default hairlines (the last row has none),
+ * cell text caption-regular text-primary, bg-subtle across the whole row on hover; comfortable rows
+ * at least 56 (cells 16 / 8 padding), compact rows at least 44 (12 / 4). Amounts, counts and dates
+ * compared down a column align to the end, with their header, in tabular figures. The first and
+ * last cells of a row sit space-24 from the frame's outer edge (the edge included, as a Card); the
+ * toolbar has space-24 all round and the footer space-24 across and space-16 down, so the toolbar's
+ * title, the first column and the footer's count share one start line, and a table card beside a
+ * Card lines up with it. Officer queues use the default comfortable density.
  *
  * Needs: button.tsx, checkbox.tsx, dropdown-menu.tsx,
  * icon.tsx, icon-data.ts, skeleton.tsx and spinner.tsx beside this file, the RSSB tokens
@@ -80,7 +86,7 @@ export const defaultTableText: TableText = {
 /**
  * Colour tokens per part and state, read by npm run check:contrast and npm run specs.
  *   frame      the table's surface and its outline (decorative edge)
- *   header     the header row: fill and label
+ *   header     the header row: fill (bg-surface: no band, so a sticky header still covers the rows) and label
  *   cell       a body cell at rest and when its row is hovered
  *   secondary  a second line in a cell (National ID under a name), at rest and on hover
  *   selected   a selected row (its checkbox is ticked): fill and text
@@ -92,7 +98,7 @@ const colours = {
     border: "border-default",
   },
   header: {
-    bg: "bg-subtle",
+    bg: "bg-surface",
     fg: "text-secondary",
   },
   cell: {
@@ -116,16 +122,30 @@ const colours = {
 /* The sort icon: icon-default while the column is not sorted (icon-strong on hover), icon-strong on the sorted column. Icon tokens, held to 3:1 by their own usage notes. */
 const sortIcon = { idle: "text-icon-default group-hover/sort:text-icon-strong", sorted: "text-icon-strong" };
 
-/* Cell box per density: the row height (a minimum: rows grow when text wraps) and the padding. */
+/* Cell box per density: the row height (a minimum: rows grow when text wraps) and the padding. The
+   first and last cells of a row sit space-24 from the frame's outer edge (the 1px edge included, as
+   a Card's padding), so the first column's text lines up with the toolbar's title and the footer's
+   count, and with the content of a Card beside the table. */
 const density: Record<TableDensity, { cell: string; check: string }> = {
-  comfortable: { cell: "h-table-row-comfortable-height px-16 py-8", check: "" },
-  compact: { cell: "h-table-row-compact-height px-12 py-4", check: "has-[[data-rssb=checkbox]]:py-2" },
+  comfortable: { cell: "h-table-row-comfortable-height px-16 py-8 first:ps-[calc(var(--rssb-space-24)_-_var(--rssb-border-width))] last:pe-[calc(var(--rssb-space-24)_-_var(--rssb-border-width))]", check: "" },
+  compact: { cell: "h-table-row-compact-height px-12 py-4 first:ps-[calc(var(--rssb-space-24)_-_var(--rssb-border-width))] last:pe-[calc(var(--rssb-space-24)_-_var(--rssb-border-width))]", check: "has-[[data-rssb=checkbox]]:py-2" },
 };
 
 /* The same boxes behind md: in a stacked table they apply from 768 up only. */
 const densityMd: Record<TableDensity, { cell: string; check: string }> = {
-  comfortable: { cell: "md:h-table-row-comfortable-height md:px-16 md:py-8", check: "" },
-  compact: { cell: "md:h-table-row-compact-height md:px-12 md:py-4", check: "md:has-[[data-rssb=checkbox]]:py-2" },
+  comfortable: { cell: "md:h-table-row-comfortable-height md:px-16 md:py-8 md:first:ps-[calc(var(--rssb-space-24)_-_var(--rssb-border-width))] md:last:pe-[calc(var(--rssb-space-24)_-_var(--rssb-border-width))]", check: "" },
+  compact: { cell: "md:h-table-row-compact-height md:px-12 md:py-4 md:first:ps-[calc(var(--rssb-space-24)_-_var(--rssb-border-width))] md:last:pe-[calc(var(--rssb-space-24)_-_var(--rssb-border-width))]", check: "md:has-[[data-rssb=checkbox]]:py-2" },
+};
+
+/* The header cells: the same padding, 48 tall in comfortable (control-lg-height; RSSB-GAP: token ·
+   table-header-height), as tall as the rows in compact. */
+const densityHead: Record<TableDensity, string> = {
+  comfortable: "h-control-lg-height px-16 py-8 has-[[data-rssb=checkbox]]:py-0 first:ps-[calc(var(--rssb-space-24)_-_var(--rssb-border-width))] last:pe-[calc(var(--rssb-space-24)_-_var(--rssb-border-width))]",
+  compact: "h-table-row-compact-height px-12 py-4 first:ps-[calc(var(--rssb-space-24)_-_var(--rssb-border-width))] last:pe-[calc(var(--rssb-space-24)_-_var(--rssb-border-width))]",
+};
+const densityHeadMd: Record<TableDensity, string> = {
+  comfortable: "md:h-control-lg-height md:px-16 md:py-8 md:has-[[data-rssb=checkbox]]:py-0 md:first:ps-[calc(var(--rssb-space-24)_-_var(--rssb-border-width))] md:last:pe-[calc(var(--rssb-space-24)_-_var(--rssb-border-width))]",
+  compact: "md:h-table-row-compact-height md:px-12 md:py-4 md:first:ps-[calc(var(--rssb-space-24)_-_var(--rssb-border-width))] md:last:pe-[calc(var(--rssb-space-24)_-_var(--rssb-border-width))]",
 };
 
 type TableContextValue = {
@@ -254,11 +274,11 @@ export const Table = React.forwardRef<HTMLTableElement, TableProps>(function Tab
         data-density={densityProp}
         data-responsive={responsive}
         data-sticky-header={stickyHeader ? "" : undefined}
-        className={cn("min-w-0 rounded-lg border font-sans", colours.frame.bg, colours.frame.border, className)}
+        className={cn("min-w-0 rounded-xl border font-sans", colours.frame.bg, colours.frame.border, className)}
         style={style}
       >
         {toolbar ? (
-          <div data-part="toolbar" className={cn("flex flex-wrap items-center justify-between gap-16 border-b px-16 py-16", colours.frame.border)}>
+          <div data-part="toolbar" className={cn("flex flex-wrap items-center justify-between gap-16 border-b p-[calc(var(--rssb-space-24)_-_var(--rssb-border-width))]", colours.frame.border)}>
             {toolbar}
           </div>
         ) : null}
@@ -271,8 +291,8 @@ export const Table = React.forwardRef<HTMLTableElement, TableProps>(function Tab
           className={cn(
             // The region clips the rows to the frame's rounded corners where no toolbar or footer sits between.
             "relative scroll-p-8 overflow-x-auto focus-visible:focus-ring",
-            !toolbar && "rounded-t-lg",
-            !footer && "rounded-b-lg",
+            !toolbar && "rounded-t-xl",
+            !footer && "rounded-b-xl",
             stickyHeader && "max-h-[calc(var(--rssb-table-row-comfortable-height)*9)] overflow-y-auto",
           )}
         >
@@ -294,7 +314,7 @@ export const Table = React.forwardRef<HTMLTableElement, TableProps>(function Tab
           {loading ?? announcement}
         </p>
         {footer ? (
-          <div data-part="footer" className={cn("flex flex-wrap items-center justify-between gap-x-16 gap-y-12 border-t px-16 py-12", colours.frame.border)}>
+          <div data-part="footer" className={cn("flex flex-wrap items-center justify-between gap-x-16 gap-y-12 border-t px-[calc(var(--rssb-space-24)_-_var(--rssb-border-width))] py-16", colours.frame.border)}>
             {footer}
           </div>
         ) : null}
@@ -351,7 +371,7 @@ export const TableFooter = React.forwardRef<HTMLTableSectionElement, TableFooter
       ref={ref}
       {...props}
       data-part="totals"
-      className={cn("text-caption-bold", colours.header.bg, ctx.stack && "block p-12 pt-0 md:table-footer-group md:p-0", className)}
+      className={cn("text-caption-bold bg-subtle", ctx.stack && "block p-12 pt-0 md:table-footer-group md:p-0", className)}
     />
   );
 });
@@ -396,7 +416,7 @@ export type TableHeadProps = Omit<React.ThHTMLAttributes<HTMLTableCellElement>, 
   hideInStack?: boolean;
 };
 
-/** A column header (<th scope="col">): caption-bold text-secondary on bg-subtle, sentence case, the unit in the label ("Amount (RWF)"). */
+/** A column header (<th scope="col">): caption-medium text-secondary over a border-default hairline, no fill band, 48 tall; sentence case, the unit in the label ("Amount (RWF)"). align="end" for a numeric column, as its cells. */
 export const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps>(function TableHead(
   { align = "start", sort, onSortChange, hideInStack = false, scope = "col", className, children, ...props },
   ref,
@@ -431,16 +451,16 @@ export const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps>(
       data-hide-in-stack={hideInStack ? "" : undefined}
       {...props}
       className={cn(
-        "whitespace-nowrap border-b align-middle text-caption-bold has-[[data-rssb=checkbox]]:w-0",
+        "whitespace-nowrap border-b align-middle text-caption-medium has-[[data-rssb=checkbox]]:w-0",
         colours.header.bg,
         colours.header.fg,
         colours.frame.border,
-        d.cell,
+        ctx.stack ? densityHeadMd[ctx.density] : densityHead[ctx.density],
         d.check,
         align === "end" ? "text-end" : "text-start",
         ctx.stickyHeader && "sticky top-0 z-sticky",
         // Stacked below 768: the header row is read by screen readers only, except a select-all Checkbox, which stays visible and focusable.
-        ctx.stack && "sr-only bg-transparent has-[[data-rssb=checkbox]]:not-sr-only has-[[data-rssb=checkbox]]:block has-[[data-rssb=checkbox]]:px-12 has-[[data-rssb=checkbox]]:pt-12 md:not-sr-only md:table-cell md:bg-subtle",
+        ctx.stack && "sr-only bg-transparent has-[[data-rssb=checkbox]]:not-sr-only has-[[data-rssb=checkbox]]:block has-[[data-rssb=checkbox]]:px-12 has-[[data-rssb=checkbox]]:pt-12 md:not-sr-only md:table-cell md:bg-surface",
         className,
       )}
     >
@@ -453,7 +473,7 @@ export const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps>(
             onSortChange?.();
           }}
           className={cn(
-            "group/sort -mx-4 inline-flex items-center gap-4 rounded-sm px-4 text-caption-bold hover:text-primary focus-visible:focus-ring",
+            "group/sort -mx-4 inline-flex items-center gap-4 rounded-sm px-4 text-caption-medium hover:text-primary focus-visible:focus-ring",
             align === "end" && "flex-row-reverse",
           )}
         >
@@ -821,7 +841,7 @@ export type TableExpandedRowProps = React.HTMLAttributes<HTMLTableRowElement> & 
 export const TableExpandedRow = React.forwardRef<HTMLTableRowElement, TableExpandedRowProps>(function TableExpandedRow({ id, expanded, className, children, ...props }, ref) {
   const ctx = useTable("TableExpandedRow");
   return (
-    <tr ref={ref} id={id} hidden={!expanded} data-part="expanded-row" {...props} className={cn(colours.header.bg, ctx.stack && "block rounded-md md:table-row", className)}>
+    <tr ref={ref} id={id} hidden={!expanded} data-part="expanded-row" {...props} className={cn("bg-subtle", ctx.stack && "block rounded-md md:table-row", className)}>
       <td colSpan={ctx.columns} className={cn("border-b p-0 align-top", colours.frame.border, ctx.stack && "block md:table-cell")}>
         <Spanning inset="px-24 py-16">{children}</Spanning>
       </td>

@@ -1,8 +1,8 @@
 // Page header checks, run by npm run test:components (or: npm run test:components -- --only page-header).
 // Fixtures: /components/page-header/fixtures, one [data-case] per slot combination. Covers: one h1 per
-// page (the first case) and titleAs, title type (feature-bold) and colour, description and meta type,
+// page (the first case) and titleAs, title type (feature-bold), hideTitle and colour, description and meta type,
 // the back link (a real link, arrow decorative, named by its words), breadcrumbs above the title,
-// the divider on by default and off on request, the record header (decorative avatar 16 before the
+// the divider off by default and on on request, the record header (decorative avatar 16 before the
 // text, badge on the title line, meta separators hidden from screen readers), actions 12 apart and
 // at the Button height (40) at the end of the row from md, under the text below md, long French text
 // at 390 with no overflow, console errors and axe.
@@ -39,6 +39,11 @@ section("STRUCTURE AND TYPE (1440)");
   });
   const size = await tokenVar(page, "type-feature-bold-size");
   check(title.size === size && title.weight === "700", `title is feature-bold (${title.size}/${title.line}, ${title.weight})`, [`expected ${size}`]);
+  const hidden = await kase(page, "hide-title").evaluate((root) => {
+    const h = root.querySelector('[data-part="title"]');
+    return { tag: h.tagName, pos: getComputedStyle(root).position, w: Math.round(root.getBoundingClientRect().width), text: h.textContent };
+  });
+  check(hidden.tag === "H2" && hidden.pos === "absolute" && hidden.w <= 1 && hidden.text === "Pension applications", `hideTitle: the title stays a heading, visually hidden, out of the flow (${hidden.pos} ${hidden.w})`);
   check(title.color === (await colourOf(page, "text-primary")), "title is text-primary");
 
   const full = kase(page, "full");
@@ -62,9 +67,9 @@ section("STRUCTURE AND TYPE (1440)");
 
   // Divider.
   const border = async (k) => kase(page, k).locator('[data-part="row"]').evaluate((r) => ({ w: getComputedStyle(r).borderBottomWidth, c: getComputedStyle(r).borderBottomColor, pb: getComputedStyle(r).paddingBottom }));
-  const on = await border("title");
-  const off = await border("no-divider");
-  check(on.w === "1px" && on.pb === "16px", `divider on by default: 1px, 16 under the row (${on.w}, ${on.pb})`);
+  const off = await border("title");
+  const on = await border("divider");
+  check(on.w === "1px" && on.pb === "16px", `divider: 1px, 16 under the row (${on.w}, ${on.pb})`);
   const def = await page.evaluate(() => {
     const el = document.createElement("span");
     el.style.color = "var(--rssb-border-default)";
@@ -74,7 +79,7 @@ section("STRUCTURE AND TYPE (1440)");
     return c;
   });
   check(on.c === def, "the divider is border-default");
-  check(off.w === "0px", "divider={false} draws no line");
+  check(off.w === "0px" && off.pb === "0px", "no divider by default: no line, no padding under the row");
 
   // Actions: 12 apart, Button md height, at the end of the row.
   const acts = await full.evaluate((root) => {
@@ -153,6 +158,53 @@ section("BACK LINK KINDS (backAs, onBack)");
   await page.keyboard.press("Space");
   await page.waitForTimeout(100);
   check((await page.locator('[data-case="back-button"] output').textContent()) === "2", "Enter and Space call onBack");
+  await ctx.close();
+}
+
+section("INTRO OF A LANDING PAGE");
+for (const width of [1440, 390]) {
+  const { ctx, page } = await open(browser, FIX, { width });
+  const r = await kase(page, "intro").evaluate((h) => {
+    const box = (sel) => h.querySelector(sel)?.getBoundingClientRect();
+    const ill = h.querySelector('[data-part="illustration"]');
+    const t = box('[data-part="title"]');
+    const d = box('[data-part="description"]');
+    const a = box('[data-part="actions"]');
+    const i = ill.getBoundingClientRect();
+    const cs = getComputedStyle(h);
+    return {
+      shown: getComputedStyle(ill).display !== "none",
+      hidden: ill.getAttribute("aria-hidden"),
+      w: Math.round(i.width),
+      h: Math.round(i.height),
+      gap: Math.round(i.left - Math.max(t.right, d.right, a.right)),
+      centred: Math.abs((i.top + i.bottom) / 2 - (t.top + a.bottom) / 2) <= 1,
+      endAligned: Math.abs(i.right - h.getBoundingClientRect().right) <= 1,
+      actionGap: Math.round(a.top - d.bottom),
+      under: a.left === t.left,
+      bg: cs.backgroundColor,
+      title: getComputedStyle(h.querySelector('[data-part="title"]')).fontSize,
+      over: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    };
+  });
+  if (width === 1440) {
+    check(r.shown && r.hidden === "true" && r.w === 160 && r.h === 120, `1440: the illustration at the end, 160 x 120, decorative (${r.w} x ${r.h})`);
+    check(r.gap >= 24 && r.centred && r.endAligned, `1440: at the row's end, at least 24 from the text, centred on it (${r.gap})`);
+  } else {
+    check(!r.shown, "390: the illustration is left out");
+  }
+  check(r.actionGap === 16 && r.under, `${width}: the action 16 under the sentence, on the text's start line (${r.actionGap})`);
+  check(r.bg === "rgba(0, 0, 0, 0)" && r.title === "24px", `${width}: not tinted (no fill of its own), the title feature-bold`);
+  check(r.over <= 0, `${width}: no sideways scroll`);
+  await ctx.close();
+}
+{
+  const { ctx, page } = await open(browser, "/screens/task-list-hub/employer");
+  const r = await page.evaluate(() => {
+    const h = document.querySelector('[data-rssb="page-header"][data-intro]');
+    return { intro: Boolean(h), h1: h?.querySelector("h1")?.textContent, ill: h ? getComputedStyle(h.querySelector('[data-part="illustration"]')).display !== "none" : false };
+  });
+  check(r.intro && r.h1 === "Register your company" && r.ill, `real page /screens/task-list-hub/employer: the hub opens with the intro, its title the h1 (${r.h1})`);
   await ctx.close();
 }
 
