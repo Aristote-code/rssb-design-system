@@ -5,7 +5,7 @@
  * changed (Applications to review 128, up 12 from yesterday).
  *
  *   card (default)  a figure tile: a quiet fill (bg-subtle), no edge, no shadow, radius-xl, padding
- *                   24 from 640 (16 below). The label row: an optional 20 outline icon in
+ *                   24 from 640 (16 below). The label row: an optional 20 bulk icon in
  *                   icon-default, 8 before the label (caption-medium text-secondary); the figure 8
  *                   under it in heading-4 (32/38) from 640 and hero-bold (28/36) below, tabular
  *                   figures; an optional comparison line under the figure in caption-regular: an
@@ -128,9 +128,11 @@ export type StatCardProps = Omit<React.HTMLAttributes<HTMLDivElement>, "children
   variant?: StatCardVariant;
   /** What the figure counts, in sentence case: "Applications to review", "Contributions received". */
   label: React.ReactNode;
+  /** An InfoTip after the label: a second, optional layer (how the figure is worked out, what a term means). Never the only place a required instruction lives. */
+  info?: React.ReactNode;
   /** The figure, formatted: "128", "RWF 45.2M", "96%". */
   value: React.ReactNode;
-  /** card and banner: an icon that names the subject (document-text for applications, wallet-money for payments), drawn as a 20 outline icon 8 before the label, in icon-default (text-primary on the banner). Decorative. */
+  /** card and banner: an icon that names the subject (document-text for applications, wallet-money for payments), drawn as a 20 bulk icon 8 before the label, in icon-default (text-primary on the banner). Decorative. */
   icon?: IconName;
   /** card only: the amount of change, formatted: "12%", "3", "RWF 1.2M". Needs trend. Shown on the comparison line under the figure. */
   change?: React.ReactNode;
@@ -152,7 +154,7 @@ export type StatCardProps = Omit<React.HTMLAttributes<HTMLDivElement>, "children
 
 /** A dashboard figure with its label and, optionally, an icon on its label line, how it changed and an action. */
 export const StatCard = React.forwardRef<HTMLDivElement, StatCardProps>(function StatCard(
-  { variant = "card", label, value, icon, change, trend = "flat", tone, changeContext, action, description, chart, text, className, ...props },
+  { variant = "card", label, info, value, icon, change, trend = "flat", tone, changeContext, action, description, chart, text, className, ...props },
   ref,
 ) {
   const words = { ...defaultStatCardText, ...text };
@@ -174,7 +176,7 @@ export const StatCard = React.forwardRef<HTMLDivElement, StatCardProps>(function
   const labelIcon =
     icon && !tile ? (
       <span data-part="icon" aria-hidden="true" className={cn("flex shrink-0", banner ? undefined : parts.icon)}>
-        <Icon name={icon} size={20} />
+        <Icon name={icon} size={20} variant="bulk" />
       </span>
     ) : null;
   const hasChange = variant === "card" && change !== undefined && change !== null;
@@ -184,6 +186,7 @@ export const StatCard = React.forwardRef<HTMLDivElement, StatCardProps>(function
       <dt data-part="label" className={cn("m-0 flex min-w-0 items-center gap-8 break-words text-caption-medium", banner ? parts.bannerLabel : parts.label)}>
         {labelIcon}
         <span className="min-w-0">{label}</span>
+        {info}
       </dt>
       <dd data-part="value-row" className="m-0 flex min-w-0 flex-col gap-4">
         <span data-part="value" className={cn("min-w-0 break-words tabular-nums", valueType[variant], parts.value)}>

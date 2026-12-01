@@ -28,6 +28,7 @@ export function MemberName() {
 4. **Leave the timing alone.** openDelay 500 and closeDelay 300 keep a pass across a table from opening cards and let the pointer move onto the card. Keyboard focus opens it the same way; Escape closes it.
 5. **Header by who it is.** `avatar` for a person, `organisation` for an employer, bank or facility with a logo, `icon` when there is no picture. A status Badge goes in `badge`.
 6. **Never restyle.** `className` on HoverCardContent is for layout only; the card's surface, edge, radius, padding and width come from the component.
+7. **`arrow`** on HoverCardContent points the card at its link, as Popover and Tooltip do.
 
 ## Good examples
 

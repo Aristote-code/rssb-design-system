@@ -83,7 +83,10 @@ export default function NotificationCenterPage() {
     {
       id: "mentions",
       title: "Claims officer with mentions",
-      notes: ["showMentions adds a Mentions tab for staff who are mentioned on cases. People take their Avatar."],
+      notes: [
+        "showMentions adds a Mentions tab for staff who are mentioned on cases. People take their Avatar.",
+        "What a person wrote is quoted in a quiet box under the line (quote), and a notification can carry one next step of its own (action), a link reachable by Tab on its own. The panel opens on a press or Enter on the bell, never on hover alone.",
+      ],
       code: source("mentions"),
       render: (
         <ExampleWidth id="mentions">

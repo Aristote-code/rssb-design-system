@@ -30,7 +30,7 @@ export function ClaimsWithMemberPreview() {
                 <HoverCardTrigger>
                   <Link href={`#member-${c.number.replace(/ /g, "")}`}>{c.member}</Link>
                 </HoverCardTrigger>
-                <HoverCardContent>
+                <HoverCardContent arrow>
                   <HoverCardHeader avatar={{ name: c.member }} title={c.member} description={`RSSB ${c.number}`} badge={<Badge variant="success">Active</Badge>} />
                   <HoverCardDetails>
                     <HoverCardDetail label="Employer">{c.employer}</HoverCardDetail>

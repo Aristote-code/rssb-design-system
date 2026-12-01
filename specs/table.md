@@ -63,6 +63,7 @@ export function ClaimsTable() {
 13. **Toolbar search** is a `SearchField size="sm"` with `landmark={false}` and no width class: the TableToolbar sets its width (320 on the title's row, the full width when the tools wrap under the title), the same on every table.
 14. **Never restyle.** `className` on `Table` is layout only (margin, width); colours, padding and type come from the component.
 15. **Expandable rows** for a few details people check without leaving the list (a beneficiary's documents, a claim's lines): `TableExpandButton` in the first cell (the chevron at the start, under a header cell named "Details" for screen readers) with `expanded` and `controls`, and the `TableExpandedRow` with that id right after its row. Enter or Space on the chevron opens and closes it; several rows may be open. More than a few facts, or anything to act on, belongs on the record's page or in a Drawer.
+16. **`info`** on a TableHead puts an [InfoTip](info-tip.md) after the heading, outside the sort button: what the column's figure means.
 
 ## Good examples
 

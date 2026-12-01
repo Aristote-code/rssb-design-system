@@ -61,6 +61,14 @@
       "description": "What the figure counts, in sentence case: \"Applications to review\", \"Contributions received\"."
     },
     {
+      "name": "info",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "An InfoTip after the label: a second, optional layer (how the figure is worked out, what a term means). Never the only place a required instruction lives."
+    },
+    {
       "name": "value",
       "type": "ReactNode",
       "default": null,
@@ -75,7 +83,7 @@
       "default": null,
       "required": false,
       "source": "own",
-      "description": "card and banner: an icon that names the subject (document-text for applications, wallet-money for payments), drawn as a 20 outline icon 8 before the label, in icon-default (text-primary on the banner). Decorative."
+      "description": "card and banner: an icon that names the subject (document-text for applications, wallet-money for payments), drawn as a 20 bulk icon 8 before the label, in icon-default (text-primary on the banner). Decorative."
     },
     {
       "name": "change",

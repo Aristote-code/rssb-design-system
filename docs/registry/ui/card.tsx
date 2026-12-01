@@ -286,11 +286,14 @@ export const CardHeader = React.forwardRef<HTMLDivElement, CardHeaderProps>(func
           {action}
         </div>
       ) : null}
-      {linked ? (
-        <span data-part="chevron" className={cn("flex shrink-0 self-center", parts.chevron)}>
+      {/* The chevron of a link card. Always drawn, shown by CSS when the header holds a card link: a
+          CardTitle passed from a server component reaches this client component as a reference, so
+          comparing child.type with CardTitle cannot see it; the rendered link can. */}
+      {action && !linked ? null : (
+        <span data-part="chevron" className={cn("hidden shrink-0 self-center [[data-part=header]:has([data-card-link])>&]:flex", parts.chevron)}>
           <Icon name="chevron-right" size={20} />
         </span>
-      ) : null}
+      )}
     </div>
   );
 });

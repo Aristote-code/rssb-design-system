@@ -146,6 +146,14 @@
           "required": false,
           "source": "own",
           "description": "Edge of the trigger the card lines up with. Default \"start\"."
+        },
+        {
+          "name": "arrow",
+          "type": "boolean",
+          "default": false,
+          "required": false,
+          "source": "own",
+          "description": "Points the card at its trigger with a small arrow in its fill, edge and shadow (as Popover and Tooltip)."
         }
       ],
       "htmlAttributes": {

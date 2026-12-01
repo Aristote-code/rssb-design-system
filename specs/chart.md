@@ -34,6 +34,8 @@ export function MonthlyContributions() {
 7. **In a card.** A dashboard chart goes in a Card (`padding="md"`), or in a StatCard's `chart` slot with `size="sm"` and `hideTitle`. Never draw a second title above it.
 8. **Never restyle.** `className` is layout only. Never colour text with a series colour, never hide the View as table toggle, and never draw a chart by hand with a raw `<svg>`.
 9. **States.** `state="loading"` while the numbers load (after a second); `state="empty"` (or no data) with an `empty` EmptyState size sm and an RSSB illustration.
+10. **A change and a pinned point.** A datum's `change` (words and a tone) shows as a Badge beside the category in the tooltip and is read in the point's name. A tooltip cannot hold a button: `details` lets a person pin a point (a click, or Enter or Space on it) to open the detail pop-over (the Popover detail form) with the same figures and one action; Escape or a press outside closes it and focus returns to the point. View as table stays the full keyboard route.
+11. **The tooltip glides.** Moving to the next mark, by pointer or by the arrow keys, keeps the one tooltip and moves and resizes it there (`duration-fast`, the new figures fade in); it closes a moment after the pointer leaves and at once when focus leaves the plot. Under reduced motion it appears at the new place. Nothing to set: never draw your own tooltip to get it.
 
 ## Good examples
 

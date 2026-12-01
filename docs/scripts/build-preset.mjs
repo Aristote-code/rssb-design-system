@@ -16,6 +16,9 @@
 //   icon size  icon-16/20/24 -> size-icon-16, w-icon-16, h-icon-16
 //   radius     radius-sm|md|lg|xl|full -> rounded-sm ... rounded-full
 //   shadow     shadow-subtle|float|focus-ring -> the same class
+//   gradient   gradient-brand ... -> bg-gradient-brand (background-image); Tailwind's bg-gradient-to-*
+//              and from-/via-/to- are gone
+//   blur       scrim-blur -> backdrop-blur-scrim
 //   type       each text style -> one class: text-content-regular sets size, line height and
 //              weight. font-sans, font-mono for the families.
 //   motion     duration-fast, ease-standard
@@ -116,6 +119,21 @@ export function buildPreset(json) {
     add(`shadow-${key}`, t.name, "box-shadow");
   }
 
+  // ---- Gradients and backdrop blur --------------------------------------------------------------
+  // Tailwind's gradient helpers (bg-gradient-to-r with from-/via-/to-) are replaced: the only
+  // background images are the RSSB gradient tokens, so a hand-made gradient has no class.
+  const backgroundImage = { none: "none" };
+  for (const t of json.gradient?.tokens ?? []) {
+    backgroundImage[t.name] = v(t.name);
+    add(`bg-${t.name}`, t.name, "background-image");
+  }
+  const backdropBlur = { none: "0" };
+  for (const t of json.blur?.tokens ?? []) {
+    const key = t.name.replace(/-blur$/, "");
+    backdropBlur[key] = v(t.name);
+    add(`backdrop-blur-${key}`, t.name, "backdrop-filter: blur()");
+  }
+
   // ---- Type ----------------------------------------------------------------------------------
   const fontSize = {};
   for (const g of json.type.groups) {
@@ -148,7 +166,11 @@ export function buildPreset(json) {
   for (const n of ["border-width", "focus-ring-width", "focus-ring-offset"]) if (!names.has(n)) throw new Error(`build-preset: tokens.json has no ${n}`);
   add("focus-ring", "focus-ring-width, focus-ring-offset, border-focus", "outline (style, width, offset, colour): use as focus-visible:focus-ring");
   if (!json.color.tokens.some((t) => t.name === "border-focus-error")) throw new Error("build-preset: tokens.json has no border-focus-error");
-  add("focus-ring-error", "border-focus-error", "outline colour of the focus ring on red actions, after focus-ring: use as focus-visible:focus-ring-error");
+  // focus-ring-<x>: the ring in border-focus-<x> (error on red actions, inverse on a brand gradient).
+  for (const t of json.color.tokens.filter((x) => /^border-focus-/.test(x.name))) {
+    const suffix = t.name.slice("border-focus-".length);
+    add(`focus-ring-${suffix}`, t.name, `outline colour of the focus ring (${suffix}), after focus-ring: use as focus-visible:focus-ring-${suffix}`);
+  }
   // Other stroke widths (selection-mark-width): one stroke-* and one border-* class each, full name.
   for (const t of json.border?.tokens ?? []) {
     if (["border-width", "focus-ring-width", "focus-ring-offset"].includes(t.name)) continue;
@@ -192,6 +214,9 @@ export function buildPreset(json) {
     spacing,
     borderRadius,
     boxShadow,
+    backgroundImage,
+    backdropBlur,
+    gradientColorStops: {},
     fontFamily,
     fontSize,
     fontWeight: {},
@@ -251,9 +276,10 @@ module.exports = {
           "outline-offset": "var(--rssb-focus-ring-offset)",
           "outline-color": "var(--rssb-border-focus)",
         },
-        ".focus-ring-error": {
-          "outline-color": "var(--rssb-border-focus-error)",
-        },
+${json.color.tokens
+  .filter((t) => /^border-focus-/.test(t.name))
+  .map((t) => `        ".focus-ring-${t.name.slice("border-focus-".length)}": {\n          "outline-color": "var(--rssb-${t.name})",\n        },`)
+  .join("\n")}
       });
     },
     // Corner smoothing (Figma "corner smoothing", the iOS look): rounded corners ease into the

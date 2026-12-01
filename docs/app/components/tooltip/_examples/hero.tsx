@@ -4,7 +4,7 @@ import { Tooltip } from "@/registry/ui/tooltip";
 
 export function DownloadTooltip() {
   return (
-    <Tooltip content="Download statement">
+    <Tooltip content="Download statement" arrow>
       <Button variant="outline" iconOnly aria-label="Download statement">
         <Icon name="document-download" />
       </Button>

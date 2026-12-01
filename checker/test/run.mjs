@@ -1,6 +1,6 @@
 // Self-test of the RSSB checker. Exit 1 on any failure.
 // Usage: node checker/test/run.mjs (or, from docs/: npm run test:checker)
-//   RULES     the loader reads every source: 49 global rules (31 lint, 6 render, 12 review, as the page
+//   RULES     the loader reads every source: 51 global rules (33 lint, 6 render, 12 review, as the page
 //             states), 65 intents, 15 patterns with their Don'ts, 12 layouts, the lint-usage rules
 //   CASES     every rule the static engine checks has a failing and a passing case
 //   SPECS     every good example in specs/*.md has no static error; every bad example triggers the
@@ -50,14 +50,14 @@ if (run("RULES")) {
   const kinds = { lint: 0, render: 0, review: 0 };
   for (const g of R.global) kinds[g.kind]++;
   const st = R.stated.global;
-  check(R.global.length === 49 && st && st.total === R.global.length && st.lint === kinds.lint && st.render === kinds.render && st.review === kinds.review, `global rules: ${R.global.length} (${kinds.lint} lint, ${kinds.render} render, ${kinds.review} review), as patterns-overview.md states (${st?.total}, ${st?.lint}/${st?.render}/${st?.review})`);
+  check(R.global.length === 51 && st && st.total === R.global.length && st.lint === kinds.lint && st.render === kinds.render && st.review === kinds.review, `global rules: ${R.global.length} (${kinds.lint} lint, ${kinds.render} render, ${kinds.review} review), as patterns-overview.md states (${st?.total}, ${st?.lint}/${st?.render}/${st?.review})`);
   check(R.intents.length === 65 && R.intents.length === R.stated.intents, `intents: ${R.intents.length}, as prompt-to-layout.md states (${R.stated.intents})`);
   check(R.intents.every((i) => i.layout && /^L\d+$/.test(i.layout) && i.pattern && i.components.length), "every intent has a layout, a pattern and components");
   check(R.rewrites.length === 5 && R.steps.length === 5, `vague-prompt rewrites: ${R.rewrites.length}; resolution steps: ${R.steps.length}`);
   check(R.patterns.length === 15 && R.patterns.every((p) => p.rules.length >= 11 && p.layout), `patterns with Don'ts: ${R.patterns.length}; each has 11 or more rules and a layout (${R.patternRules.length} pattern rules)`);
   check(R.layouts.length === 12 && R.layouts.every((l) => l.donts.length >= 3 && l.parts.length), `layouts: ${R.layouts.length} (L1 to L12), each with Don'ts and parts (${R.layoutRules.length} layout review items)`);
   const lu = R.lintUsage.map((r) => r.id);
-  check(lu.length === 20 && lu.every((id) => R.byId.has(id)), `lint-usage rules: ${lu.length}`);
+  check(lu.length === 22 && lu.every((id) => R.byId.has(id)), `lint-usage rules: ${lu.length}`);
   const unknown = [...AUTOMATED.static, ...Object.keys(AUTOMATED.coveredBy), ...Object.values(AUTOMATED.coveredBy)].filter((id) => !R.byId.has(id));
   check(!unknown.length, `every automated rule id exists in a rule source (${AUTOMATED.static.length} static)`, unknown);
   const dup = R.patternRules.map((r) => r.id).filter((id, i, a) => a.indexOf(id) !== i);

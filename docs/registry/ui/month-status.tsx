@@ -7,19 +7,25 @@
  * Status is never colour alone: every state that matters has its own icon (paid a tick, due a clock,
  * missed a cross), the sentence says it in words, and each cell is named ("March 2026: missed").
  * A month with an href is a link (to that month's declaration or payment), with hover and the focus
- * ring; without one it is not focusable.
+ * ring; a month with details is a button that opens the detail pop-over (Popover wash: the
+ * employer, the period, the status Badge and one action); without either it is not focusable.
+ * The strip has one detail pop-over (Popover's PopoverGroup): while it is open, the left and right
+ * arrow keys move it to the previous or next month that has details, and it glides there (it slides
+ * over duration-fast and the new month fades in; under reduced motion it appears at once) instead of
+ * closing and opening. Escape closes it and focus returns to the month it shows.
  *
  * Layout: a compact strip (each column as wide as its cell, 8 apart: twelve take 568), below 640
  * rows of six; from 640 (breakpoint-sm), twelve in a row. More than twelve months
  * are grouped by calendar year, each year a row with the year as a small label, January always in
  * the first column (24 months: two rows of twelve on a wide screen).
  *
- * Needs: icon.tsx and icon-data.ts beside this file, the RSSB tokens (tokens.css) and Tailwind
+ * Needs: icon.tsx and icon-data.ts, popover.tsx (and so @radix-ui/react-popover, for details) beside this file, the RSSB tokens (tokens.css) and Tailwind
  * preset (rssb-preset.cjs), Tailwind CSS 3.4+ and the cn helper.
  */
 import * as React from "react";
 import { cn } from "@/lib/cn";
 import { Icon, type IconName } from "./icon";
+import { PopoverGroup } from "./popover";
 
 /** paid: the month's contribution was received. due: it is expected and not late yet. missed: it was expected and did not come. none: not expected (not yet, or not owed). */
 export type MonthState = "paid" | "due" | "missed" | "none";
@@ -33,6 +39,8 @@ export type MonthStatusMonth = {
   status: MonthState;
   /** The month's declaration or payment: the cell becomes a link to it. */
   href?: string;
+  /** The month's detail: the cell becomes a button that opens the detail pop-over (Popover wash) with this inside: PopoverHeader, PopoverBody and an optional PopoverFooter with one action ("Report issue" for a month with nothing paid). Escape closes it and focus returns to the month. In place of href. */
+  details?: React.ReactNode;
 };
 
 /** Every word the MonthStatus prints or announces, from the product's translation files. */
@@ -115,6 +123,7 @@ export type MonthStatusProps = Omit<React.HTMLAttributes<HTMLDivElement>, "child
 };
 
 const key = (m: MonthStatusMonth) => m.year * 12 + (m.month - 1);
+const monthId = (m: MonthStatusMonth) => `${m.year}-${String(m.month).padStart(2, "0")}`;
 
 /** Twelve months at a glance: a sentence, one cell per month with a fill and an icon, and a key. className is layout only. */
 export const MonthStatus = React.forwardRef<HTMLDivElement, MonthStatusProps>(function MonthStatus({ months, summary, label, text: textProp, id, className, ...props }, ref) {
@@ -155,6 +164,9 @@ export const MonthStatus = React.forwardRef<HTMLDivElement, MonthStatusProps>(fu
     : [{ cells: sorted }];
   const cols = sorted.length <= 6 ? "grid-cols-6" : "grid-cols-6 sm:grid-cols-12";
 
+  // The strip's one detail pop-over (PopoverGroup): the months with details, in order.
+  const details = sorted.filter((m) => m.details).map((m) => ({ key: monthId(m), content: m.details }));
+
   const cell = (m: MonthStatusMonth) => {
     const c = colours[m.status];
     const icon = icons[m.status];
@@ -164,7 +176,7 @@ export const MonthStatus = React.forwardRef<HTMLDivElement, MonthStatusProps>(fu
         <span aria-hidden="true" data-part="cell" className={cn("inline-flex size-avatar-40 shrink-0 items-center justify-center rounded-md", c.bg, c.fg)}>
           {icon ? <Icon name={icon} size={20} /> : null}
         </span>
-        <span aria-hidden="true" data-part="month" className={cn("text-label-sm", m.status === "none" ? colours.none.fg : colours.label.fg, m.href && "group-hover:underline")}>
+        <span aria-hidden="true" data-part="month" className={cn("text-label-sm", m.status === "none" ? colours.none.fg : colours.label.fg, (m.href || m.details) ? "group-hover:underline" : undefined)}>
           {t.monthsShort[m.month - 1]}
         </span>
         <span className="sr-only">{words}</span>
@@ -172,8 +184,19 @@ export const MonthStatus = React.forwardRef<HTMLDivElement, MonthStatusProps>(fu
     );
     const layout = "flex flex-col items-center gap-4";
     return (
-      <li key={key(m)} data-month={`${m.year}-${String(m.month).padStart(2, "0")}`} data-state={m.status} className="flex justify-center">
-        {m.href ? (
+      <li key={key(m)} data-month={monthId(m)} data-state={m.status} className="flex justify-center">
+        {m.details ? (
+          <button
+            type="button"
+            data-part="month-button"
+            data-popover-key={monthId(m)}
+            aria-haspopup="dialog"
+            aria-expanded="false"
+            className={cn(layout, "group cursor-pointer rounded-md border-0 bg-transparent p-0 font-sans focus-visible:focus-ring")}
+          >
+            {inner}
+          </button>
+        ) : m.href ? (
           <a href={m.href} className={cn(layout, "group rounded-md no-underline focus-visible:focus-ring")}>
             {inner}
           </a>
@@ -184,25 +207,29 @@ export const MonthStatus = React.forwardRef<HTMLDivElement, MonthStatusProps>(fu
     );
   };
 
+  const strip = (
+    <div role="group" aria-label={name} aria-describedby={summaryId} className="flex flex-col gap-16">
+      {rows.map((row) => (
+        <div key={row.year ?? "all"} className="flex flex-col gap-8">
+          {row.year !== undefined ? (
+            <p aria-hidden="true" data-part="year" className={cn("m-0 text-label-sm tabular-nums", colours.label.fg)}>
+              {row.year}
+            </p>
+          ) : null}
+          <ol role="list" aria-label={row.year !== undefined ? String(row.year) : undefined} className={cn("m-0 grid w-fit list-none gap-x-8 gap-y-12 p-0", cols)}>
+            {row.cells.map((m, i) => (m ? cell(m) : <li key={`gap-${i}`} aria-hidden="true" data-part="gap" />))}
+          </ol>
+        </div>
+      ))}
+    </div>
+  );
+
   return (
     <div ref={ref} id={id} data-rssb="month-status" className={cn("flex min-w-0 flex-col gap-16 font-sans", className)} {...props}>
       <p id={summaryId} data-part="summary" className="m-0 text-content-regular text-primary">
         {sentence}
       </p>
-      <div role="group" aria-label={name} aria-describedby={summaryId} className="flex flex-col gap-16">
-        {rows.map((row) => (
-          <div key={row.year ?? "all"} className="flex flex-col gap-8">
-            {row.year !== undefined ? (
-              <p aria-hidden="true" data-part="year" className={cn("m-0 text-label-sm tabular-nums", colours.label.fg)}>
-                {row.year}
-              </p>
-            ) : null}
-            <ol role="list" aria-label={row.year !== undefined ? String(row.year) : undefined} className={cn("m-0 grid w-fit list-none gap-x-8 gap-y-12 p-0", cols)}>
-              {row.cells.map((m, i) => (m ? cell(m) : <li key={`gap-${i}`} aria-hidden="true" data-part="gap" />))}
-            </ol>
-          </div>
-        ))}
-      </div>
+      {details.length ? <PopoverGroup details={details}>{strip}</PopoverGroup> : strip}
       {shown.length ? (
         <ul aria-hidden="true" data-part="legend" className="m-0 flex list-none flex-wrap gap-x-16 gap-y-8 p-0">
           {shown.map((s) => (

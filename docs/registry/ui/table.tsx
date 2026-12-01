@@ -414,11 +414,13 @@ export type TableHeadProps = Omit<React.ThHTMLAttributes<HTMLTableCellElement>, 
   onSortChange?: () => void;
   /** In a stacked table (below 768), leave this column out of the cards. */
   hideInStack?: boolean;
+  /** An InfoTip after the heading (what the column's figure means), outside the sort button. */
+  info?: React.ReactNode;
 };
 
 /** A column header (<th scope="col">): caption-medium text-secondary over a border-default hairline, no fill band, 48 tall; sentence case, the unit in the label ("Amount (RWF)"). align="end" for a numeric column, as its cells. */
 export const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps>(function TableHead(
-  { align = "start", sort, onSortChange, hideInStack = false, scope = "col", className, children, ...props },
+  { align = "start", sort, onSortChange, hideInStack = false, scope = "col", info, className, children, ...props },
   ref,
 ) {
   const ctx = useTable("TableHead");
@@ -485,6 +487,7 @@ export const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps>(
       ) : (
         children
       )}
+      {info ? <span className="ms-4 inline-flex align-middle">{info}</span> : null}
     </th>
   );
 });

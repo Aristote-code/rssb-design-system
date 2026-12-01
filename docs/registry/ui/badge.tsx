@@ -3,12 +3,11 @@
  *
  * A short label that states the status or category of one thing: a claim, a contribution, a
  * member ("Paid", "In review", "Overdue", "Dependant"). Read-only: a <span>, never focusable,
- * no role, no states. A tinted pill (radius-full) with text of the same hue, as AlignUI's light
- * Status Badge and Untitled UI's pill badge draw it; the word always carries the status, never the
- * colour alone.
+ * no role, no states. A tinted rectangle with a small corner (radius-sm, 4: the RSSB member portal's
+ * badge) with text of the same hue; the word always carries the status, never the colour alone.
  *
- * appearance="solid" is the tone's strong fill with white text (primary and error), for the rare badge
- * that must be seen first: a count on a tab, "Overdue" on a record header.
+ * appearance="solid" is the tone's strong fill with white text, for the rare badge that must be seen
+ * first: a count on a tab, "Overdue" on a record header.
  *
  * A status badge in a list or table adds a dot before the word (showDot), as AlignUI's Status Badge
  * dot and Untitled UI's badge with dot: a 6 dot in an 8 box, in the label colour (text-muted for
@@ -23,7 +22,7 @@ import { Icon, type IconName } from "./icon";
 
 export type BadgeVariant = "neutral" | "primary" | "success" | "warning" | "error";
 export type BadgeSize = "sm" | "md";
-/** soft (default): the tinted pill. solid: the tone's strong fill with white text, for the rare badge that must be seen first. */
+/** soft (default): the tinted badge. solid: the tone's strong fill with white text, for the rare badge that must be seen first. */
 export type BadgeAppearance = "soft" | "solid";
 
 /**
@@ -33,16 +32,17 @@ export type BadgeAppearance = "soft" | "solid";
  * colour the icon beside their own word). primary is the in-progress or informational tint:
  * text-info, not text-link, because indigo text-link means a link.
  * bgSolid and fgSolid: appearance="solid", the tone's strong fill with white text (a count on a
- * tab, "Overdue" on a record header). Only the tones whose strong fill carries white text at 4.5:1
- * in both themes have it: primary (bg-primary) and error (bg-error). bg-success and bg-warning
- * carry white at about 3.1:1 only (icons, not text), and there is no strong neutral fill, so
- * success, warning and neutral stay soft until the system has those fills (RSSB-GAP below).
+ * tab, "Overdue" on a record header), at least 4.5:1 in both themes: bg-primary and bg-error, and
+ * the badge fills bg-success-strong, bg-warning-strong and bg-neutral-strong (bg-success and
+ * bg-warning carry white at about 3.1:1 only, for icons).
  */
-const colours: Record<BadgeVariant, { bg: string; fg: string; dot: string; bgSolid?: string; fgSolid?: string }> = {
+const colours: Record<BadgeVariant, { bg: string; fg: string; dot: string; bgSolid: string; fgSolid: string }> = {
   neutral: {
     bg: "bg-muted",
     fg: "text-primary",
     dot: "text-muted",
+    bgSolid: "bg-neutral-strong",
+    fgSolid: "text-on-primary",
   },
   primary: {
     bg: "bg-info-subtle",
@@ -55,11 +55,15 @@ const colours: Record<BadgeVariant, { bg: string; fg: string; dot: string; bgSol
     bg: "bg-success-subtle",
     fg: "text-success",
     dot: "text-success",
+    bgSolid: "bg-success-strong",
+    fgSolid: "text-on-success",
   },
   warning: {
     bg: "bg-warning-subtle",
     fg: "text-warning",
     dot: "text-warning",
+    bgSolid: "bg-warning-strong",
+    fgSolid: "text-on-warning",
   },
   error: {
     bg: "bg-error-subtle",
@@ -69,10 +73,6 @@ const colours: Record<BadgeVariant, { bg: string; fg: string; dot: string; bgSol
     fgSolid: "text-on-error",
   },
 };
-/* RSSB-GAP: strong fills that carry white text at 4.5:1 for a solid success, warning and neutral
-   Badge (proposed bg-success-strong = success-800, 6.16:1; bg-warning-strong = warning-800, 6.78:1;
-   bg-neutral-strong = neutral-700, 12.59:1, in both themes). Until they exist, appearance="solid"
-   on those tones draws the soft badge and warns in development. */
 
 /** The case statuses RSSB screens share (applications, claims, benefit payments), from first to last. */
 export type BadgeStatus = "pending" | "in-review" | "changes-requested" | "approved" | "rejected" | "paid";
@@ -105,11 +105,11 @@ export const badgeIcons: Record<BadgeVariant, IconName | null> = {
   error: "status-error",
 };
 
-/* Hug the label on one line; a pill (radius-full), as Untitled UI's and AlignUI's status badges and
-   Shopify's order statuses: a status reads as a soft mark beside the data, apart from the
-   8-radius controls. The height comes from the line height and the padding, as Untitled UI's md and
+/* Hug the label on one line; a rectangle with a 4 corner (radius-sm), as the RSSB member portal draws
+   its badges (845 of 879 badges in Figma): a status reads as a small mark beside the data, a step
+   tighter than the 8-radius controls. The height comes from the line height and the padding, as Untitled UI's md and
    lg: sm 20 + 2 x space-2 = 24, md 20 + 2 x space-4 = 28. */
-const base = "inline-flex items-center gap-4 whitespace-nowrap rounded-full font-sans";
+const base = "inline-flex items-center gap-4 whitespace-nowrap rounded-sm font-sans";
 
 /* Per size: label style and padding. The label is caption-medium (14/20) at both sizes, the icon 16. */
 const sizes: Record<BadgeSize, string> = {
@@ -126,7 +126,7 @@ export type BadgeProps = React.HTMLAttributes<HTMLSpanElement> & {
   showIcon?: boolean;
   /** Draws a 6 dot before the label, in the label colour (text-muted for neutral): the status badge of a list, table or record header. Not with showIcon. */
   showDot?: boolean;
-  /** soft (default): the tinted pill, for every status in lists and tables. solid: the tone's strong fill with white text, for the rare badge that must be seen first (a count on a tab, "Overdue" on a record header); primary and error only (success, warning and neutral stay soft). The dot and the icon take the white too. Never down a table column. */
+  /** soft (default): the tinted badge, for every status in lists and tables. solid: the tone's strong fill with white text, for the rare badge that must be seen first (a count on a tab, "Overdue" on a record header); every variant has one. The dot and the icon take the white too. Never down a table column. */
   appearance?: BadgeAppearance;
   /** The status in one to three words, sentence case: "Paid", "In review", "Overdue". */
   children: React.ReactNode;
@@ -137,10 +137,7 @@ export const Badge = React.forwardRef<HTMLSpanElement, BadgeProps>(function Badg
   ref,
 ) {
   const c = colours[variant] ?? colours.neutral;
-  const solid = appearance === "solid" && Boolean(c.bgSolid && c.fgSolid);
-  if (process.env.NODE_ENV !== "production" && appearance === "solid" && !solid) {
-    console.warn(`Badge: appearance="solid" is for primary and error; the ${variant} badge stays soft (its strong fill does not carry white text at 4.5:1).`);
-  }
+  const solid = appearance === "solid";
   const s = sizes[size] ?? sizes.sm;
   const icon = showIcon ? badgeIcons[variant] : null;
   if (process.env.NODE_ENV !== "production" && showIcon && !badgeIcons[variant]) {

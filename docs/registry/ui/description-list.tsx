@@ -202,6 +202,8 @@ const isEmpty = (node: React.ReactNode) => node === null || node === undefined |
 export type DescriptionItemProps = Omit<React.HTMLAttributes<HTMLDivElement>, "children"> & {
   /** The label, in sentence case, the words of the matching form field: "National ID", "Date of death". */
   label: React.ReactNode;
+  /** An InfoTip after the label: a second, optional layer (how the figure is worked out, what a term means). Never the only place a required instruction lives. */
+  info?: React.ReactNode;
   /** The value: text, a Badge, a Link. Leave it out (or pass amount or date) for an empty value, shown as an em dash and read as "Not provided". */
   children?: React.ReactNode;
   /** A sum of money in Rwandan francs, as a number: drawn as "RWF 694,842" (no decimals) in tabular figures. In place of children. */
@@ -216,7 +218,7 @@ export type DescriptionItemProps = Omit<React.HTMLAttributes<HTMLDivElement>, "c
 
 /** One label and value pair: a <dt> and a <dd> in a <div>. */
 export const DescriptionItem = React.forwardRef<HTMLDivElement, DescriptionItemProps>(function DescriptionItem(
-  { label, children, amount, date, copyable = false, copyValue, className, ...props },
+  { label, info, children, amount, date, copyable = false, copyValue, className, ...props },
   ref,
 ) {
   const { layout, text, locale } = React.useContext(ListContext);
@@ -256,8 +258,9 @@ export const DescriptionItem = React.forwardRef<HTMLDivElement, DescriptionItemP
 
   return (
     <div ref={ref} {...props} data-part="item" className={cn(itemLayouts[layout], className)}>
-      <dt data-part="label" className={cn("m-0 min-w-0 break-words text-caption-medium", colours.label.fg)}>
-        {label}
+      <dt data-part="label" className={cn("m-0 min-w-0 break-words text-caption-medium", colours.label.fg, info != null && "flex items-center gap-4")}>
+        {info != null ? <span className="min-w-0">{label}</span> : label}
+        {info}
       </dt>
       <dd data-part="value" className={cn("m-0 flex min-w-0 items-center gap-4 text-content-regular", colours.value.fg, layout === "inline" && "sm:col-span-2")}>
         {empty ? (

@@ -1,0 +1,588 @@
+{
+  "$comment": "Figma values the RSSB tokens are checked against. Read by docs/scripts/validate-tokens.mjs (a token marked same must equal its Figma value; every other row says why) and by the docs' Same as Figma tables. figma: the value in token notation (hex with alpha, px). source: the Figma file it was read from. node: one Figma node that shows it.",
+  "sources": {
+    "RSSB Design System library": "Design System file (wXMuCSXqDHWSS7UnEGMVko)",
+    "IMISANZU, FRONT OFFICE page": "IMISANZU file (F1tX8Qw1e3zbrN1VJxX3jI), page FRONT OFFICE (611:3102); audit/imisanzu-front-office-foundations.md"
+  },
+  "colour": [
+    {
+      "token": "primary-50",
+      "figma": "#ebe9f9",
+      "source": "RSSB Design System library"
+    },
+    {
+      "token": "primary-100",
+      "figma": "#d7d3f4",
+      "source": "RSSB Design System library"
+    },
+    {
+      "token": "primary-200",
+      "figma": "#c3beee",
+      "source": "RSSB Design System library"
+    },
+    {
+      "token": "primary-300",
+      "figma": "#afa8e9",
+      "source": "RSSB Design System library"
+    },
+    {
+      "token": "primary-400",
+      "figma": "#877cdd",
+      "source": "RSSB Design System library"
+    },
+    {
+      "token": "primary-500",
+      "figma": "#4c3bcd",
+      "source": "RSSB Design System library"
+    },
+    {
+      "token": "primary-600",
+      "figma": "#3725c7",
+      "source": "RSSB Design System library"
+    },
+    {
+      "token": "primary-700",
+      "figma": "#2c1e9f",
+      "source": "RSSB Design System library"
+    },
+    {
+      "token": "neutral-50",
+      "figma": "#f9f9fb",
+      "source": "RSSB Design System library"
+    },
+    {
+      "token": "neutral-100",
+      "figma": "#f2f4f7",
+      "source": "RSSB Design System library"
+    },
+    {
+      "token": "neutral-200",
+      "figma": "#e4e7ec",
+      "source": "RSSB Design System library"
+    },
+    {
+      "token": "neutral-300",
+      "figma": "#ced2da",
+      "source": "RSSB Design System library"
+    },
+    {
+      "token": "neutral-400",
+      "figma": "#97a1af",
+      "source": "RSSB Design System library"
+    },
+    {
+      "token": "neutral-500",
+      "figma": "#637083",
+      "source": "RSSB Design System library"
+    },
+    {
+      "token": "neutral-900",
+      "figma": "#10161d",
+      "source": "RSSB Design System library"
+    },
+    {
+      "token": "error-50",
+      "figma": "#fcf1f1",
+      "source": "RSSB Design System library"
+    },
+    {
+      "token": "error-100",
+      "figma": "#fccfcf",
+      "source": "RSSB Design System library"
+    },
+    {
+      "token": "error-200",
+      "figma": "#fa9e9e",
+      "source": "RSSB Design System library"
+    },
+    {
+      "token": "error-300",
+      "figma": "#f98686",
+      "source": "RSSB Design System library"
+    },
+    {
+      "token": "error-400",
+      "figma": "#f76e6e",
+      "source": "RSSB Design System library"
+    },
+    {
+      "token": "error-500",
+      "figma": "#f64c4c",
+      "source": "RSSB Design System library"
+    },
+    {
+      "token": "error-600",
+      "figma": "#f20d0d",
+      "source": "RSSB Design System library"
+    },
+    {
+      "token": "error-700",
+      "figma": "#c20a0a",
+      "source": "RSSB Design System library"
+    },
+    {
+      "token": "warning-50",
+      "figma": "#fff6e6",
+      "source": "RSSB Design System library"
+    },
+    {
+      "token": "warning-100",
+      "figma": "#ffeccd",
+      "source": "RSSB Design System library"
+    },
+    {
+      "token": "warning-200",
+      "figma": "#ffe3b4",
+      "source": "RSSB Design System library"
+    },
+    {
+      "token": "warning-400",
+      "figma": "#ffc768",
+      "source": "RSSB Design System library"
+    },
+    {
+      "token": "warning-500",
+      "figma": "#ffb536",
+      "source": "RSSB Design System library"
+    },
+    {
+      "token": "warning-600",
+      "figma": "#ffa204",
+      "source": "RSSB Design System library"
+    },
+    {
+      "token": "warning-700",
+      "figma": "#cc8203",
+      "source": "RSSB Design System library"
+    },
+    {
+      "token": "success-50",
+      "figma": "#e8fcf2",
+      "source": "RSSB Design System library"
+    },
+    {
+      "token": "success-100",
+      "figma": "#d1f9e5",
+      "source": "RSSB Design System library"
+    },
+    {
+      "token": "success-200",
+      "figma": "#baf5d8",
+      "source": "RSSB Design System library"
+    },
+    {
+      "token": "success-300",
+      "figma": "#a3f2cb",
+      "source": "RSSB Design System library"
+    },
+    {
+      "token": "success-400",
+      "figma": "#76ecb1",
+      "source": "RSSB Design System library"
+    },
+    {
+      "token": "success-500",
+      "figma": "#48e597",
+      "source": "RSSB Design System library"
+    },
+    {
+      "token": "success-600",
+      "figma": "#1adf7d",
+      "source": "RSSB Design System library"
+    },
+    {
+      "token": "success-700",
+      "figma": "#15a65e",
+      "source": "RSSB Design System library"
+    },
+    {
+      "token": "white",
+      "figma": "#ffffff",
+      "source": "RSSB Design System library"
+    },
+    {
+      "token": "brand-navy",
+      "figma": "#213672",
+      "source": "RSSB Design System library"
+    },
+    {
+      "token": "neutral-75",
+      "figma": "#f4f5f8",
+      "source": "IMISANZU, FRONT OFFICE page",
+      "node": "5669:90277",
+      "note": "page background of 431 screens"
+    },
+    {
+      "token": "bg-canvas",
+      "figma": "#f4f5f8",
+      "source": "IMISANZU, FRONT OFFICE page",
+      "node": "5669:90277",
+      "note": "the page background behind the white page panel"
+    },
+    {
+      "token": "brand-blue",
+      "figma": "#4933ff",
+      "source": "IMISANZU, FRONT OFFICE page",
+      "node": "11417:180664",
+      "note": "1,083 layers: the top bar button, the bell, the promo card's button"
+    },
+    {
+      "token": "neutral-700",
+      "figma": "#10161d",
+      "source": "RSSB Design System library",
+      "reason": "In Figma this step repeats the RSSB black. The black is neutral-900; 700 is a real step between 600 and 800 for dark surfaces."
+    },
+    {
+      "token": "warning-300",
+      "figma": "#ffe3b4",
+      "source": "RSSB Design System library",
+      "reason": "In Figma this step repeats warning-200; ours is the value its swatch label names."
+    },
+    {
+      "token": "bg-scrim",
+      "figma": "#101828b3",
+      "source": "IMISANZU, FRONT OFFICE page",
+      "node": "3844:45861",
+      "note": "96 of 102 modal overlays, with an 8 px backdrop blur"
+    },
+    {
+      "token": "primary-75",
+      "figma": null,
+      "source": "RSSB Design System library",
+      "reason": "The avatar's lavender fill, from the RSSB avatar component."
+    },
+    {
+      "token": "primary-800",
+      "figma": null,
+      "source": "RSSB Design System library",
+      "reason": "Completes the indigo ramp for pressed fills and dark surfaces."
+    },
+    {
+      "token": "primary-900",
+      "figma": null,
+      "source": "RSSB Design System library",
+      "reason": "Completes the indigo ramp for dark tints."
+    },
+    {
+      "token": "neutral-600",
+      "figma": null,
+      "source": "RSSB Design System library",
+      "reason": "Completes the grey ramp: secondary text that passes 4.5:1."
+    },
+    {
+      "token": "neutral-800",
+      "figma": null,
+      "source": "RSSB Design System library",
+      "reason": "Dark theme surface."
+    },
+    {
+      "token": "neutral-950",
+      "figma": null,
+      "source": "RSSB Design System library",
+      "reason": "Dark theme canvas."
+    },
+    {
+      "token": "error-750",
+      "figma": null,
+      "source": "RSSB Design System library",
+      "reason": "Hover fill of the Destructive button."
+    },
+    {
+      "token": "error-800",
+      "figma": null,
+      "source": "RSSB Design System library",
+      "reason": "Completes the red ramp."
+    },
+    {
+      "token": "error-900",
+      "figma": null,
+      "source": "RSSB Design System library",
+      "reason": "Dark theme error tint."
+    },
+    {
+      "token": "warning-800",
+      "figma": null,
+      "source": "RSSB Design System library",
+      "reason": "Warning text that passes 4.5:1 on the warning tints."
+    },
+    {
+      "token": "warning-900",
+      "figma": null,
+      "source": "RSSB Design System library",
+      "reason": "Dark theme warning tint."
+    },
+    {
+      "token": "success-800",
+      "figma": null,
+      "source": "RSSB Design System library",
+      "reason": "Success text that passes 4.5:1 on the success tints."
+    },
+    {
+      "token": "success-900",
+      "figma": null,
+      "source": "RSSB Design System library",
+      "reason": "Dark theme success tint."
+    },
+    {
+      "token": "chart-amber",
+      "figma": null,
+      "source": "RSSB Design System library",
+      "reason": "Chart series colour."
+    },
+    {
+      "token": "chart-magenta",
+      "figma": null,
+      "source": "RSSB Design System library",
+      "reason": "Chart series colour."
+    },
+    {
+      "token": "chart-green",
+      "figma": null,
+      "source": "RSSB Design System library",
+      "reason": "Chart series colour."
+    },
+    {
+      "token": "chart-violet",
+      "figma": null,
+      "source": "RSSB Design System library",
+      "reason": "Chart series colour."
+    },
+    {
+      "token": "chart-orange",
+      "figma": null,
+      "source": "RSSB Design System library",
+      "reason": "Chart series colour."
+    },
+    {
+      "token": "chart-blue",
+      "figma": null,
+      "source": "RSSB Design System library",
+      "reason": "Chart series colour."
+    },
+    {
+      "token": "chart-teal",
+      "figma": null,
+      "source": "RSSB Design System library",
+      "reason": "Chart series colour."
+    },
+    {
+      "token": "disabled-grey",
+      "figma": null,
+      "source": "RSSB Design System library",
+      "reason": "Disabled labels in dark."
+    },
+    {
+      "token": "disabled-indigo",
+      "figma": null,
+      "source": "RSSB Design System library",
+      "reason": "Disabled link in dark."
+    },
+    {
+      "token": "disabled-red",
+      "figma": null,
+      "source": "RSSB Design System library",
+      "reason": "Disabled destructive fill."
+    },
+    {
+      "token": "disabled-red-dark",
+      "figma": null,
+      "source": "RSSB Design System library",
+      "reason": "Disabled destructive fill in dark."
+    }
+  ],
+  "shadow": [
+    {
+      "token": "shadow-control",
+      "figma": "0px 1px 2px 0px #1018280d",
+      "asDrawn": "Shadow/xs: 0 1 2 0 rgba(16, 24, 40, 0.05)",
+      "source": "IMISANZU, FRONT OFFICE page",
+      "node": "I3837:75550;354:1551",
+      "note": "1,815 layers: every button and field box"
+    },
+    {
+      "token": "shadow-subtle",
+      "figma": "0px 4px 30px 0px #1519310d",
+      "asDrawn": "Drop Shadow: 0 4 30 0 rgba(21, 25, 49, 0.05)",
+      "source": "IMISANZU, FRONT OFFICE page",
+      "node": "3859:109533",
+      "note": "1,414 layers"
+    },
+    {
+      "token": "shadow-float",
+      "figma": "0px 0px 26px 0px #0000001c",
+      "asDrawn": "0 0 26 0 rgba(0, 0, 0, 0.11) on modal panels",
+      "source": "IMISANZU, FRONT OFFICE page",
+      "node": "3859:88740",
+      "reason": "Same blur; ours carries the RSSB indigo at 10% and a small offset, shared by menus, popovers and modals."
+    }
+  ],
+  "gradient": [
+    {
+      "token": "gradient-brand",
+      "figma": "linear-gradient(0deg, #4023ff 0%, #2c1e9f 100%)",
+      "source": "IMISANZU, FRONT OFFICE page",
+      "node": "11417:180658",
+      "note": "880 layers: the top bar and the promo card"
+    },
+    {
+      "token": "gradient-brand-deep",
+      "figma": "linear-gradient(180deg, #191970 0%, #2c1e9f 100%)",
+      "source": "IMISANZU, FRONT OFFICE page",
+      "node": "5669:90311",
+      "note": "the sign-in welcome panel"
+    },
+    {
+      "token": "gradient-hero",
+      "figma": "radial-gradient(circle at 50% 50%, #0073aa 0%, #056ca8 22%, #1259a1 53%, #273b96 90%, #2e3192 100%)",
+      "source": "IMISANZU, FRONT OFFICE page",
+      "node": "3751:76064",
+      "note": "the Apply for services banner",
+      "adopted": false,
+      "reason": "Not adopted (owner, 2026-12-01: removed; no replacement). Kept here so parity knows Figma has it."
+    },
+    {
+      "token": "gradient-promo",
+      "figma": "linear-gradient(90deg, #2c1e9f 0%, #b72c8f 100%)",
+      "source": "IMISANZU, FRONT OFFICE page",
+      "node": "3539:56028",
+      "note": "the Voluntary Scheme banner",
+      "adopted": false,
+      "reason": "Not adopted (owner, 2026-12-01: removed; no replacement). Kept here so parity knows Figma has it."
+    },
+    {
+      "token": "gradient-wash",
+      "figma": "linear-gradient(180deg, #afa8e9 0%, #ffffff 24%)",
+      "source": "IMISANZU, FRONT OFFICE page",
+      "node": "5669:90278",
+      "note": "the page title strip, 391 layers"
+    },
+    {
+      "token": "gradient-modal-wash",
+      "figma": "linear-gradient(180deg, #afa8e9 0%, #ffffff 17%)",
+      "source": "IMISANZU, FRONT OFFICE page",
+      "node": "3859:88740",
+      "note": "90 modal panels"
+    },
+    {
+      "token": "gradient-modal-wash-error",
+      "figma": "linear-gradient(180deg, #ff8f8f 0%, #ffffff 22%)",
+      "source": "IMISANZU, FRONT OFFICE page",
+      "node": "11417:157399",
+      "note": "the not-eligible modal"
+    },
+    {
+      "token": "gradient-modal-wash-warning",
+      "figma": null,
+      "source": "IMISANZU, FRONT OFFICE page",
+      "reason": "Ours (owner, 2026-12-01): Figma has no warning wash; its warning pop-ups use the lavender one. Built like the error wash from the warning ramp."
+    },
+    {
+      "token": "gradient-action",
+      "figma": "linear-gradient(0deg, #1c099a 0%, #4023ff 100%)",
+      "source": "IMISANZU, FRONT OFFICE page",
+      "node": "1669:20996",
+      "note": "the Report issue button of the Contribution details pop-over"
+    }
+  ],
+  "radius": [
+    {
+      "token": "radius-sm",
+      "figma": "4px",
+      "source": "IMISANZU, FRONT OFFICE page",
+      "node": "I3850:47721;417:5122",
+      "note": "845 badges; the checkbox in the library"
+    },
+    {
+      "token": "radius-md",
+      "figma": "8px",
+      "source": "IMISANZU, FRONT OFFICE page",
+      "node": "I3837:75550;354:1551",
+      "note": "3,499 buttons; field boxes"
+    },
+    {
+      "token": "button-radius",
+      "figma": "8px",
+      "source": "IMISANZU, FRONT OFFICE page",
+      "node": "I3837:75550;354:1551",
+      "note": "every library button"
+    },
+    {
+      "token": "radius-lg",
+      "figma": "10px",
+      "source": "IMISANZU, FRONT OFFICE page",
+      "node": "3859:88740",
+      "reason": "Figma's 10 (cards, modals, dropdown menus) is off the 4 px grid; 12 is the nearest step on it."
+    },
+    {
+      "token": "radius-xl",
+      "figma": "16px",
+      "source": "RSSB Design System library",
+      "note": "Radius/ml in the library"
+    },
+    {
+      "token": "radius-full",
+      "figma": "9999px",
+      "source": "RSSB Design System library",
+      "note": "Radius/Round; avatars and dots"
+    }
+  ],
+  "blur": [
+    {
+      "token": "scrim-blur",
+      "figma": "8px",
+      "asDrawn": "Background blur/md",
+      "source": "IMISANZU, FRONT OFFICE page",
+      "node": "3844:45861",
+      "note": "96 modal overlays"
+    }
+  ],
+  "border": [
+    {
+      "token": "border-default",
+      "figma": "#e4e7ec",
+      "source": "IMISANZU, FRONT OFFICE page",
+      "node": "3844:77288",
+      "note": "card and divider edges, 5,861 layers"
+    },
+    {
+      "token": "border-soft",
+      "figma": "#e4e7ec",
+      "asDrawn": "the field box edge, 1 px #E4E7EC",
+      "source": "IMISANZU, FRONT OFFICE page",
+      "node": "I8640:158597;374:4259",
+      "reason": "#E4E7EC is the card and divider edge. A control's resting edge is one step darker (#ced2da, the edge Figma gives checkboxes and radios), so a field reads as something to type in; hover and focus draw border-primary at 3:1."
+    }
+  ],
+  "kept": [
+    {
+      "figma": "#838AA2, #707F8A, #97A1AF text",
+      "instead": "text-secondary, text-muted",
+      "why": "3.43, 4.12 and 2.61 to 1 on white: under the 4.5:1 text needs."
+    },
+    {
+      "figma": "#15A65E, #CC8801, #F20D0D text",
+      "instead": "text-success, text-warning, text-error",
+      "why": "3.16, 2.96 and 4.34 to 1: the status words would not pass 4.5:1."
+    },
+    {
+      "figma": "#2A2F4E, #141C24, #101828, #000000 text",
+      "instead": "text-primary",
+      "why": "Four near-blacks for one job; one is enough."
+    },
+    {
+      "figma": "Body text at 8 and 10 px; sizes such as 19.08 and 22.5",
+      "instead": "the type ramp",
+      "why": "Too small to read; no in-between sizes."
+    },
+    {
+      "figma": "Sofia Pro for the language selector's one word",
+      "instead": "font-sans",
+      "why": "One family, DM Sans."
+    },
+    {
+      "figma": "#E4E7EC field edge",
+      "instead": "border-soft",
+      "why": "#E4E7EC is the card and divider edge (1.24:1 on white); a field's edge is one step darker so it reads as a control."
+    }
+  ]
+}

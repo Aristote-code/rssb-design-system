@@ -47,6 +47,9 @@ body:has([data-figma-doc]) .docs-frame {
 [data-figma-doc] .figma-ring-error {
   border-color: var(--rssb-border-focus-error);
 }
+[data-figma-doc] .figma-ring-inverse {
+  border-color: var(--rssb-border-focus-inverse);
+}
 
 /* ---------- forced states of form controls in the matrix (docs only) ----------
    Hover and focus drawn without a pointer or keyboard, from the tokens the spec names for them;

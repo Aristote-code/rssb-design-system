@@ -8,12 +8,31 @@ import { ListRowCard, ListRowCardGroup } from "@/registry/ui/list-row-card";
 import { MemberSummary } from "@/registry/ui/member-summary";
 import { MonthStatus, type MonthStatusMonth } from "@/registry/ui/month-status";
 import { PageHeader } from "@/registry/ui/page-header";
+import { PopoverBody, PopoverDetailRow, PopoverFooter, PopoverHeader, PopoverStatusRow } from "@/registry/ui/popover";
 import { StatCard } from "@/registry/ui/stat-card";
 
 /* The last twelve months of pension contributions: every month paid, November not due yet. */
+/* The due month opens its detail: the employer, the period, the status, and one way to report a problem. */
+const novemberDetails = (
+  <>
+    <PopoverHeader title="Contribution details" description="November 2026, from your employer" />
+    <PopoverBody>
+      <PopoverDetailRow icon="buildings" strong>
+        Umucyo Builders Ltd
+      </PopoverDetailRow>
+      <PopoverDetailRow icon="calendar">Working period: 8 Aug 2020 to today</PopoverDetailRow>
+      <PopoverStatusRow label="Status">
+        <Badge variant="warning">No contribution paid yet</Badge>
+      </PopoverStatusRow>
+    </PopoverBody>
+    <PopoverFooter>
+      <Button leadingIcon="message-question">Report issue</Button>
+    </PopoverFooter>
+  </>
+);
 const contributions: MonthStatusMonth[] = [
   { year: 2025, month: 12, status: "paid" },
-  ...Array.from({ length: 11 }, (_, i): MonthStatusMonth => ({ year: 2026, month: i + 1, status: i === 10 ? "due" : "paid" })),
+  ...Array.from({ length: 11 }, (_, i): MonthStatusMonth => (i === 10 ? { year: 2026, month: 11, status: "due", details: novemberDetails } : { year: 2026, month: i + 1, status: "paid" })),
 ];
 
 /* L6 Dashboard, member on a phone: who they are and whether they are covered (the page's one tinted

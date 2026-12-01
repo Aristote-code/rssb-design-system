@@ -17,7 +17,7 @@
  * caption-regular text-secondary; actions 36 tall (Button sm), 4 apart.
  *
  * A document still to upload (status "to-upload"): a named slot for one required document in an
- * application. A quiet bg-subtle tile with no edge, a 20 outline icon, the document's name
+ * application. A quiet bg-subtle tile with no edge (in dark, the border-default hairline: bg-subtle is bg-surface there), a 20 bulk icon, the document's name
  * ("Work cease letter", with "(Optional)" when it is not required), a line saying what is accepted
  * ("PDF or photo, up to 5 MB") and one Upload Button (outline sm) that opens the file picker. The
  * chosen file is checked against accept and maxSize with FileUpload's own checks and words
@@ -118,7 +118,7 @@ const colours = {
   },
 };
 
-/* A document to upload: its 20 outline icon in text-icon-default (an icon colour, checked against
+/* A document to upload: its 20 bulk icon in text-icon-default (an icon colour, checked against
    bg-subtle from the icon-default token note). */
 const slotIcon = "text-icon-default";
 
@@ -151,8 +151,14 @@ const layout = "grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-12 gap-y-1
 const base = cn(layout, "border border-solid", colours.row.bg, colours.row.border);
 /* A document to upload: a fill tile with no visible edge (no box in a box inside a Card). Its border
    is transparent but there, so its icon slot and name start on the same lines as a bordered row's
-   tile and name in a stack. */
-const slotBase = cn(layout, "border border-solid border-transparent", colours.slot.bg);
+   tile and name in a stack.
+   In dark, bg-subtle is the same colour as bg-surface (neutral-800), so on a Card the tile would
+   vanish, and no fill token separates from both bg-page and bg-surface there while keeping the
+   ProgressBar track (bg-muted) and the Outline Button visible. So in dark only the edge shows: the
+   hairline border-default, as a Card's outline. Dark is data-theme="dark" on an ancestor (dark:), or
+   a dark system setting unless the page forces light (as Card subtle). */
+const slotDarkEdge = "dark:border-default [@media(prefers-color-scheme:dark)]:[:root:not([data-theme=light])_&]:border-default";
+const slotBase = cn(layout, "border border-solid border-transparent", slotDarkEdge, colours.slot.bg);
 
 export type DocumentItemProps = Omit<React.HTMLAttributes<HTMLDivElement>, "children"> & {
   /** The file name as it was uploaded or generated: "medical-report.pdf". Wraps; never cut. */
@@ -260,7 +266,7 @@ export const DocumentItem = React.forwardRef<HTMLDivElement, DocumentItemProps>(
     return (
       <div ref={ref} id={id} data-rssb="document-item" data-status={status} className={cn(slotBase, className)} {...props}>
         <span aria-hidden="true" data-part="icon" className={cn("inline-flex size-avatar-40 shrink-0 items-center justify-center", slotIcon)}>
-          <Icon name="document-upload" size={20} />
+          <Icon name="document-upload" size={20} variant="bulk" />
         </span>
         <div className="flex min-w-0 flex-col gap-4 self-center">
           {sending ? (

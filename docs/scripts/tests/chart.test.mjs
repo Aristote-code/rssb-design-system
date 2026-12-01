@@ -2,7 +2,7 @@
 // Fixtures: /components/chart/fixtures. Covers: the figure is named by its title and the plot by the
 // title and summary; series fills are the bg-chart tokens, gridlines border-default; bars at most 24
 // thick; one Tab stop with arrow keys, Home and End, and the tooltip and focus outline on focus;
-// hover shows the tooltip (and the line crosshair); grouped and stacked bars (legend, patterns, total
+// hover shows the tooltip (and the line crosshair), and moving to the next bar glides the one tooltip there (none under reduced motion); grouped and stacked bars (legend, patterns, total
 // row); horizontal bars with values at the tip; line end labels; the donut centre total and legend
 // shares; the table toggle and the table view; loading, empty and the StatCard chart slot; plot
 // heights per size; 390 (no overflow, horizontal bars for long names, fewer month labels); reduced
@@ -93,7 +93,39 @@ for (const scheme of ["light", "dark"]) {
   await page.locator(`${at("bar")} [data-mark="4-0"]`).hover();
   const hoverTip = await page.locator(`${at("bar")} [data-part="tooltip"]`).evaluate((el) => ({ t: el.textContent, bg: getComputedStyle(el).backgroundColor, hidden: el.getAttribute("aria-hidden") }));
   check(hoverTip.t.startsWith("May") && hoverTip.bg === (await colourOf(page, "bg-raised", "backgroundColor")) && hoverTip.hidden === "true", "hover opens the tooltip: bg-raised, hidden from screen readers");
+
+  // The glide: moving to the next bar keeps the one tooltip element and slides it there.
+  const TT = `${at("bar")} [data-part="tooltip"]`;
+  await page.evaluate((sel) => {
+    const w = window;
+    w.__tt = document.querySelector(sel);
+    w.__ttGone = false;
+    w.__ttSamples = [];
+    new MutationObserver(() => {
+      if (!document.querySelector(sel)) w.__ttGone = true;
+    }).observe(document.body, { childList: true, subtree: true });
+    const t0 = performance.now();
+    const tick = () => {
+      const t = document.querySelector(sel);
+      if (t) w.__ttSamples.push(t.getBoundingClientRect().left);
+      if (performance.now() - t0 < 700) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }, TT);
+  const ttBefore = await page.locator(TT).evaluate((t) => t.getBoundingClientRect().left);
+  const nextBar = await page.locator(`${at("bar")} [data-mark="5-0"]`).boundingBox();
+  await page.mouse.move(nextBar.x + nextBar.width / 2, nextBar.y + nextBar.height - 4, { steps: 8 });
+  await page.waitForTimeout(750);
+  const glide = await page.evaluate((sel) => {
+    const t = document.querySelector(sel);
+    return { same: t === window.__tt, gone: window.__ttGone, count: document.querySelectorAll(sel).length, text: t?.textContent, left: t?.getBoundingClientRect().left, samples: window.__ttSamples, duration: t ? getComputedStyle(t).transitionDuration : null };
+  }, TT);
+  const ttBetween = glide.samples.filter((x) => x > Math.min(ttBefore, glide.left) + 0.5 && x < Math.max(ttBefore, glide.left) - 0.5);
+  check(glide.same && !glide.gone && glide.count === 1, `moving to the next bar keeps one tooltip element, never removed in between (${JSON.stringify({ same: glide.same, gone: glide.gone, count: glide.count })})`);
+  check(glide.text?.startsWith("Jun") && ttBetween.length >= 2 && glide.duration?.startsWith("0.15"), `the tooltip glides to June: ${ttBetween.length} frames between ${Math.round(ttBefore)} and ${Math.round(glide.left)}, transition ${glide.duration}`);
   await page.mouse.move(0, 0);
+  await page.waitForTimeout(400);
+  check((await page.locator(TT).count()) === 0, "the tooltip closes once the pointer has left the plot");
 
   // Grouped and stacked.
   const grouped = await page.locator(at("bar-grouped")).evaluate((root) => ({ legend: root.querySelectorAll('[data-part="legend-item"]').length, marks: root.querySelectorAll('[data-part="mark"]').length, fills: [...root.querySelectorAll('[data-part="category"]')][0].querySelectorAll("g path").length }));
@@ -198,6 +230,73 @@ section("REDUCED MOTION");
   const d2 = await p2.locator(`${at("bar")} [data-part="category"] > g`).first().evaluate((el) => getComputedStyle(el).transitionDuration);
   check(d2 === "0.15s", `and duration-fast otherwise (${d2})`);
   await c2.close();
+}
+
+section("CHANGE AND PIN");
+{
+  const { ctx, page } = await open(browser, "/components/chart");
+  const ex = page.locator('[data-example="pinned"]');
+  await ex.scrollIntoViewIfNeeded();
+  const mark = ex.locator('[data-mark="3-0"]');
+  await mark.hover();
+  await page.waitForTimeout(200);
+  const tip = await ex.locator('[data-part="tooltip"] [data-part="change"]').textContent().catch(() => null);
+  const name = await mark.getAttribute("aria-label");
+  check(tip === "-16% on September" && /-16% on September/.test(name ?? ""), `the tooltip shows the change as a Badge, and the point's name reads it (${tip}; ${name})`);
+  await mark.focus();
+  await page.keyboard.press("Enter");
+  await page.locator('[data-rssb="popover"]').waitFor({ timeout: 3000 });
+  const r = await page.evaluate(() => {
+    const p = document.querySelector('[data-rssb="popover"]');
+    return { wash: p.hasAttribute("data-wash"), title: document.getElementById(p.getAttribute("aria-labelledby"))?.textContent, action: p.querySelector("[data-part='footer'] button")?.textContent };
+  });
+  check(r.wash && r.title === "Oct 2026" && r.action === "Report issue", `Enter on a point pins it: the detail pop-over with one action (${JSON.stringify(r)})`);
+  await page.keyboard.press("Escape");
+  await page.waitForTimeout(200);
+  const back = await page.evaluate(() => document.activeElement?.getAttribute("data-mark"));
+  check(back === "3-0" && (await page.locator('[data-rssb="popover"]').count()) === 0, `Escape closes it and focus returns to the point (${back})`);
+  await mark.click();
+  await page.locator('[data-rssb="popover"]').waitFor({ timeout: 3000 });
+  check((await page.locator('[data-rssb="popover"]').count()) === 1, "a click pins a point too");
+  // Where it opens: beside the point (end side, then start side) when there is room, never over the
+  // bar it belongs to, the chart's title or the other bars.
+  const place = async (pg) =>
+    pg.evaluate(() => {
+      const pop = document.querySelector('[data-rssb="popover"]').getBoundingClientRect();
+      const ex = document.querySelector('[data-example="pinned"]');
+      const bar = ex.querySelector('[data-mark="3-0"]').parentElement.querySelector("path").getBoundingClientRect();
+      const hit = (a, b) => a.left < b.right - 0.5 && b.left < a.right - 0.5 && a.top < b.bottom - 0.5 && b.top < a.bottom - 0.5;
+      const title = [...ex.querySelectorAll("h2, h3, [data-part='title']")].map((t) => t.getBoundingClientRect()).filter((t) => t.width > 0);
+      const bars = [...ex.querySelectorAll('[data-part="category"] path')].map((b) => b.getBoundingClientRect()).filter((b) => b.height > 0);
+      return {
+        side: pop.left >= bar.right ? "end" : pop.right <= bar.left ? "start" : pop.bottom <= bar.top ? "above" : pop.top >= bar.bottom ? "below" : "over",
+        onBar: hit(pop, bar),
+        onTitle: title.some((t) => hit(pop, t)),
+        onBars: bars.filter((b) => hit(pop, b)).length,
+      };
+    });
+  const wide = await place(page);
+  check(wide.side === "end" && !wide.onBar && !wide.onTitle, `at 1440 the pinned pop-over opens beside the point, on the end side, clear of the bar and the chart's title (${JSON.stringify(wide)})`);
+  await ctx.close();
+  const { ctx: c3, page: p3 } = await open(browser, "/components/chart", { width: 390, height: 844 });
+  const ex3 = p3.locator('[data-example="pinned"]');
+  await ex3.scrollIntoViewIfNeeded();
+  await ex3.locator('[data-mark="3-0"]').click();
+  await p3.locator('[data-rssb="popover"]').waitFor({ timeout: 3000 });
+  const narrow = await place(p3);
+  check(narrow.side !== "over" && !narrow.onBar, `at 390, with no room on either side, it goes above or below and never covers its point (${JSON.stringify(narrow)})`);
+  await c3.close();
+}
+
+section("GLIDE, REDUCED MOTION");
+{
+  const rm = await open(browser, FIX, { reducedMotion: "reduce" });
+  await ready(rm.page);
+  await rm.page.locator(`${at("bar")} [data-mark="4-0"]`).hover();
+  await rm.page.waitForTimeout(100);
+  const d = await rm.page.locator(`${at("bar")} [data-part="tooltip"]`).evaluate((t) => getComputedStyle(t).transitionDuration);
+  check(d.split(",").every((v) => parseFloat(v) <= 0.001), `reduced motion: the tooltip does not move, it appears at the new place (${d})`);
+  await rm.ctx.close();
 }
 
 section("CONSOLE");

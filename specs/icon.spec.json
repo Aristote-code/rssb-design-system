@@ -2,7 +2,7 @@
   "name": "Icon",
   "id": "icon",
   "status": "approved",
-  "summary": "Draws one RSSB icon by name, in currentColor, at 16, 20 or 24: linear (default, in controls and text), bulk (two-tone, decorative standalone) or bold (solid, a selected or active state and solid marks). Decorative unless given an aria-label.",
+  "summary": "Draws one RSSB icon by name, in currentColor, at 16, 20 or 24, in the style its place takes: linear (default: direction, field and menu marks, the only icon of a control), bulk (an icon that names a thing: side menu items, a labelled Button's leading icon, cards, rows, modal headers, empty states), twotone (the search trigger) or bold (a selected or active state and solid marks). Decorative unless given an aria-label.",
   "group": "foundations",
   "page": "/foundations/icons",
   "generated": {
@@ -214,15 +214,16 @@
     },
     {
       "name": "variant",
-      "type": "\"linear\" | \"bulk\" | \"bold\"",
+      "type": "\"linear\" | \"bulk\" | \"twotone\" | \"bold\"",
       "values": [
         "linear",
         "bulk",
+        "twotone",
         "bold"
       ],
       "default": "linear",
       "required": false,
-      "description": "\"linear\" (default) inside controls and text: Button, Input, Select, menus, field actions. \"bulk\" (two-tone, decorative) for a standalone icon: feature, category and card icons, empty states, onboarding. \"bold\" (solid) for a selected or active state (the active bottom-nav tab, a filled star) and solid marks (the Avatar's fallback person, the icon in an icon shell); never as default decoration in a control."
+      "description": "\"linear\" (default) for direction and affordance: chevrons, arrows, field and menu marks, and the only icon of an icon-only control (clear at 16 and 20). \"bulk\" for an icon that names a thing: side menu items, the leading icon of a labelled Button (the Button sets it), card, row and modal-header icons, empty states. \"twotone\" for the search trigger. \"bold\" (solid) for a selected or active state (the active bottom-nav tab, a filled star) and solid marks (the Avatar's fallback person, the icon in an icon shell); never as default decoration in a control."
     },
     {
       "name": "aria-label",
@@ -278,14 +279,20 @@
     {
       "name": "linear",
       "default": true,
-      "use": "Default. Every icon in a control or in text: Button leadingIcon, trailingIcon and iconOnly, Input and Select icons, menu items, field actions, chips, table rows and text beside the icon. One crisp stroke stays legible at 16 and 20.",
+      "use": "Default. Direction and affordance: chevrons and arrows, the marks inside fields and menus (Input, Select, DropdownMenu items, field actions), a Button's trailing icon, and every icon that is a control's only content (an iconOnly Button), which must stay clear at 16 and 20.",
       "colour": "The text colour, text-icon-default or text-icon-strong."
     },
     {
       "name": "bulk",
       "default": false,
-      "use": "Bulk (two-tone, decorative): a standalone icon that is not part of a control: feature and benefit icons, category and list icons, card icons, empty states and onboarding steps, usually at 24. The same drawing filled, its back shape at 0.4 of the colour.",
+      "use": "Bulk (filled, its back shape at 0.4 of the colour): an icon that names a thing, as the RSSB member portal draws them (82% of its icons): side menu items, the leading icon of a labelled Button (the Button draws it), card, figure, list-row and modal-header icons, feature and category icons, empty states and onboarding steps. Never the only icon of a control, never inside a field or menu.",
       "colour": "text-icon-brand (the RSSB indigo); a status icon keeps its status text colour."
+    },
+    {
+      "name": "twotone",
+      "default": false,
+      "use": "Twotone (the line drawing, its back part at 0.4 of the colour): the search glyph of a search trigger (the Top bar's search, a SearchField), as the RSSB member portal draws it. Nowhere else.",
+      "colour": "The control's text or icon colour."
     },
     {
       "name": "bold",
@@ -950,8 +957,7 @@
   },
   "valueAliases": {
     "variant": {
-      "twotone": "bulk",
-      "two-tone": "bulk",
+      "two-tone": "twotone",
       "duotone": "bulk",
       "filled": "bold",
       "fill": "bold",

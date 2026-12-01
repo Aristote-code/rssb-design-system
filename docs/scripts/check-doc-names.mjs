@@ -18,6 +18,10 @@
 //                trailingIcon="x" outside ```bad``` blocks must be RSSB icon names (icon.spec.json)
 //   links        relative markdown links must point at files that exist
 //   commands     every `npm run <script>` must be a script in docs/package.json
+//   install      every rssb command and option on the Installation page (docs/app/installation/page.tsx),
+//                AGENTS.md, the AGENTS.md block and How rules are enforced is one the CLI has
+//                (checker/bin/rssb.mjs); the MCP tool names there are the server's (checker/src/mcp.mjs),
+//                and the Installation page lists every tool
 //   budget       DESIGN.md rules stay under 250 lines (the generated Components table is not counted)
 import { existsSync, globSync, readFileSync } from "node:fs";
 import path from "node:path";
@@ -205,11 +209,49 @@ for (const file of files) {
   }
 }
 
+// ---- The Installation page and the CLI and MCP server it sets up --------------------------------------
+// Every rssb command and flag the page (and the setup text agents read) names must be one the CLI
+// really has (checker/bin/rssb.mjs), and the MCP tool names on the page must be exactly the server's
+// tools (checker/src/mcp.mjs): none missing, none invented.
+{
+  const cliSrc = readFileSync(path.join(ROOT, "checker", "bin", "rssb.mjs"), "utf8");
+  const table = /const commands = \{([^}]+)\}/.exec(cliSrc)?.[1] ?? "";
+  const cliCommands = new Set([...table.matchAll(/(\w+):/g)].map((m) => m[1]));
+  if (/cmd === "mcp"/.test(cliSrc)) cliCommands.add("mcp");
+  const help = /const HELP = `([\s\S]*?)`;/.exec(cliSrc)?.[1] ?? "";
+  const cliFlags = new Set([...help.matchAll(/--[a-z][a-z-]*/g)].map((m) => m[0]));
+  const mcpSrc = readFileSync(path.join(ROOT, "checker", "src", "mcp.mjs"), "utf8");
+  const tools = new Set([...mcpSrc.matchAll(/\{ name: "(rssb_[a-z_]+)"/g)].map((m) => m[1]));
+  if (cliCommands.size < 5 || !tools.size) errors.push(`check:docs could not read the CLI commands (${[...cliCommands]}) or the MCP tools (${[...tools]}); update the reader`);
+  const INSTALL = path.join(DOCS, "app", "installation", "page.tsx");
+  const sources = [INSTALL, path.join(ROOT, "AGENTS.md"), path.join(ROOT, "checker", "skill", "AGENTS-block.md"), path.join(DOCS, "app", "components", "rule-enforcement", "page.tsx")].filter(existsSync);
+  let n = 0;
+  for (const file of sources) {
+    const raw = readFileSync(file, "utf8");
+    const name = path.relative(ROOT, file);
+    const lineOf = (i) => raw.slice(0, i).split("\n").length;
+    for (const m of raw.matchAll(/(?:npx (?:--no )?rssb|rssb\.mjs|<Code>rssb|`rssb) ([a-z][\w-]*)([^\n`<]*)/g)) {
+      n++;
+      if (!cliCommands.has(m[1])) errors.push(`${name}:${lineOf(m.index)} rssb ${m[1]}: no such command in checker/bin/rssb.mjs (${[...cliCommands].join(", ")})`);
+      for (const f of m[2].replace(/#.*$/, "").matchAll(/(?<![\w-])--[a-z][a-z-]*/g)) if (!cliFlags.has(f[0])) errors.push(`${name}:${lineOf(m.index)} rssb ${m[1]} ${f[0]}: no such option in the CLI's help`);
+    }
+    for (const m of raw.matchAll(/\brssb_[a-z_]+/g)) if (!tools.has(m[0])) errors.push(`${name}:${lineOf(m.index)} ${m[0]} is not a tool of the MCP server (checker/src/mcp.mjs)`);
+  }
+  if (!existsSync(INSTALL)) errors.push("docs/app/installation/page.tsx is missing");
+  else {
+    const page = readFileSync(INSTALL, "utf8");
+    for (const t of tools) if (!page.includes(t)) errors.push(`docs/app/installation/page.tsx does not list the MCP tool ${t}`);
+    for (const c of ["init", "add", "mcp", "check", "fix", "layout"]) if (!new RegExp(`npx rssb ${c}\\b`).test(page)) errors.push(`docs/app/installation/page.tsx does not show npx rssb ${c}`);
+  }
+  counts.commands += n;
+  counts.tools = tools.size;
+}
+
 if (errors.length) {
   console.log(errors.join("\n"));
   console.log(`\nFAIL  check:docs: ${errors.length} unknown name(s)`);
   process.exit(1);
 }
 console.log(
-  `ok    check:docs: ${files.length} files; ${counts.tokens} token names, ${counts.vars} CSS variables, ${counts.props} props/values, ${counts.values} attribute values, ${counts.icons} icon names, ${counts.links} links, ${counts.commands} commands all exist`,
+  `ok    check:docs: ${files.length} files; ${counts.tokens} token names, ${counts.vars} CSS variables, ${counts.props} props/values, ${counts.values} attribute values, ${counts.icons} icon names, ${counts.links} links, ${counts.commands} commands and the ${counts.tools} MCP tools all exist`,
 );

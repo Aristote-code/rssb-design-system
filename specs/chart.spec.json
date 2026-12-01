@@ -281,6 +281,14 @@
       "description": "Translated words; any left out stay English."
     },
     {
+      "name": "details",
+      "type": "(datum: ChartDatum, index: number) => React.ReactNode",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "Pinning: a click on a point, or Enter or Space on the focused point, opens the detail pop-over (Popover wash) anchored on it, holding what this returns for the point (PopoverHeader, PopoverBody with the same figures, PopoverFooter with one action). Escape or a press outside closes it and focus returns to the point. \"View as table\" stays the full keyboard route."
+    },
+    {
       "name": "id",
       "type": "string",
       "default": null,
@@ -355,8 +363,8 @@
     },
     {
       "name": "ChartTooltip",
-      "description": "The tooltip card: bg-raised with a border-default edge and shadow-float, the Tooltip's surface, with one row per series. Hidden from screen readers: the focused mark's name says the same.",
-      "propsType": "ChartTooltipProps",
+      "description": "The tooltip card: bg-raised with a border-default edge and shadow-float, the Tooltip's surface, with one row per series. Hidden from screen readers: the focused mark's name says the same. With glideKey (the Chart sets it: the category and series it shows), the card keeps an explicit size that follows its content, so moving to the next mark glides it there (place and size ease over duration-fast, the new figures fade in; nothing moves under reduced motion).",
+      "propsType": null,
       "extends": [
         "Omit<React.HTMLAttributes<HTMLDivElement>, \"title\">"
       ],
@@ -368,6 +376,14 @@
           "required": true,
           "source": "own",
           "description": "The category (or part) the tooltip is about."
+        },
+        {
+          "name": "change",
+          "type": "ChartChange",
+          "default": null,
+          "required": false,
+          "source": "own",
+          "description": "How it changed: a Badge beside the title, in its tone (\"+12% on October\")."
         },
         {
           "name": "rows",
@@ -384,6 +400,14 @@
           "required": false,
           "source": "own",
           "description": "A total row under the rows (stacked bars)."
+        },
+        {
+          "name": "glideKey",
+          "type": "string",
+          "default": null,
+          "required": false,
+          "source": "own",
+          "description": ""
         }
       ],
       "htmlAttributes": {

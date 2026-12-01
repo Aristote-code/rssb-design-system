@@ -60,11 +60,3 @@ export function installFiles(id: string): { files: InstallFile[]; npm: string[] 
   const ordered = files.map((f, i) => ({ f, i })).sort((a, b) => rank(a.f) - rank(b.f) || a.i - b.i).map((x) => x.f);
   return { files: ordered, npm: [...npm].sort() };
 }
-
-/** Files every product loads once, whatever it installs: the tokens and the Tailwind preset (both generated). */
-export function foundationFiles(): InstallFile[] {
-  return [
-    { source: "app/tokens.css", target: "/app/tokens.css" },
-    { source: "registry/tailwind/rssb-preset.cjs", target: "/rssb-preset.cjs" },
-  ].map((f) => ({ ...f, code: readFileSync(path.join(docs(), f.source), "utf8") }));
-}

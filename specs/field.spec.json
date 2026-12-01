@@ -135,6 +135,14 @@
       "description": "For RSSB controls: a part at the end of the line under the control, beside the hint or error (the Textarea count)."
     },
     {
+      "name": "info",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "An InfoTip after the label, for a second, optional layer (how a figure is worked out, what a term means). The hint under the control stays the first choice for anything the person needs in order to answer; never put a required instruction only here."
+    },
+    {
       "name": "children",
       "type": "ReactNode",
       "default": null,

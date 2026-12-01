@@ -1,8 +1,9 @@
-import { foundationFiles, installFiles } from "@/lib/registry-deps";
+import Link from "next/link";
+import { installFiles } from "@/lib/registry-deps";
 import type { Lang } from "./CodeBlock";
 import { PackageTabs } from "./PackageTabs";
 import { SourceBlock } from "./SourceBlock";
-import { Code } from "./Typography";
+import { Code, P } from "./Typography";
 
 /** Generated files: the twin names them instead of printing them (lib/md/render.ts, SourceBlock). */
 const GENERATED = new Set(["app/tokens.css", "registry/tailwind/rssb-preset.cjs", "registry/ui/icon-data.ts"]);
@@ -12,20 +13,23 @@ const ICON_DATA_NOTE = `// icon-data.ts holds the RSSB icon drawings. Copy docs/
 // inside RSSB products only (see ICONS-LICENSE.md).`;
 const langOf = (f: string): Lang => (f.endsWith(".css") ? "css" : "tsx");
 
-const tailwindConfig = `// tailwind.config.ts
-import rssb from "./rssb-preset.cjs";
-
-export default { presets: [rssb], content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}"] };`;
-
 /**
  * Installation steps for a registry component, derived from its code (lib/registry-deps.ts): the
- * npm packages it imports, the tokens and preset every product loads once, then every file it
- * needs, the component's own first, each as its own copyable block (AlignUI source blocks).
+ * npm packages it imports, then every file it needs, the component's own first, each as its own
+ * copyable block (AlignUI source blocks). The once-per-product setup (tokens, preset, cn) is on
+ * /installation, linked in one line above the steps, not repeated on every page.
  */
 export function InstallSteps({ id }: { id: string }) {
   const { files, npm } = installFiles(id);
-  const foundation = foundationFiles();
   return (
+    <>
+    <P>
+      Set up the product once first (tokens, Tailwind preset, <Code>cn</Code>):{" "}
+      <Link href="/installation" className="prose-a" data-install-link="">
+        Installation
+      </Link>
+      . With the checker, <Code>npx rssb add {id}</Code> does the steps below.
+    </P>
     <ol className="steps">
       {npm.length > 0 && (
         <li>
@@ -33,17 +37,6 @@ export function InstallSteps({ id }: { id: string }) {
           <PackageTabs commands={{ npm: `npm install ${npm.join(" ")}`, pnpm: `pnpm add ${npm.join(" ")}`, yarn: `yarn add ${npm.join(" ")}` }} />
         </li>
       )}
-      <li>
-        <h3 className="step-title">
-          Load the RSSB tokens and Tailwind preset, once per product: import <Code>tokens.css</Code> at the top of the global
-          CSS and use <Code>rssb-preset.cjs</Code> as the only preset (for a TypeScript config, copy <Code>rssb-preset.d.cts</Code>{" "}
-          beside it).
-        </h3>
-        {foundation.map((f) => (
-          <SourceBlock key={f.source} path={f.target} code={f.code} lang={langOf(f.source)} from={`docs/${f.source}`} />
-        ))}
-        <SourceBlock path="/tailwind.config.ts" code={tailwindConfig} />
-      </li>
       <li>
         <h3 className="step-title">
           Create {files.length === 1 ? "this file" : `these ${files.length} files`} and paste the code into{" "}
@@ -70,5 +63,6 @@ export function InstallSteps({ id }: { id: string }) {
         <h3 className="step-title">Check the import paths match your project setup.</h3>
       </li>
     </ol>
+    </>
   );
 }

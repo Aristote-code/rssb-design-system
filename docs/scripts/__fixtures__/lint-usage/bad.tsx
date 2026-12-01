@@ -89,7 +89,7 @@ export function BadClaimActions({ onPay }: { onPay: () => void }) {
       <Button iconOnly variant="ghost" aria-label="Edit claim"><Icon name="edit" variant="bulk" /></Button>
       {/* expect: icon-bulk-in-control */}
       <DropdownMenuItem><Icon name="eye" variant="bulk" /> View claim</DropdownMenuItem>
-      {/* expect: unknown-value, icon-bulk-in-control */}
+      {/* expect: icon-bulk-in-control */}
       <Button><Icon name="add" variant="twotone" /> Add dependant</Button>
       {/* expect: unknown-value */}
       <Icon name="wallet-money" variant="duotone" size={24} />
@@ -132,8 +132,14 @@ export function BadClaimActions({ onPay }: { onPay: () => void }) {
         <span>Day, month and year</span>
       </Fieldset>
       <span>{brandIndigo}</span>
+      {/* expect: hand-gradient, unknown-class */}
+      <div className="bg-gradient-to-r rounded-xl p-24">Your summary</div>
+      {/* expect: hand-gradient */}
+      <div className="rounded-xl p-24 [background-image:linear-gradient(0deg,var(--rssb-bg-primary),var(--rssb-bg-primary-hover))]">Promo</div>
       {/* expect: side-nav-logo */}
       <SideNavigationHeader title="Claims desk" subtitle="RSSB" />
+      {/* expect: on-brand-surface */}
+      <Button variant="on-brand">Start contributing</Button>
     </div>
   );
 }

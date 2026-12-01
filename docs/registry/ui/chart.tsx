@@ -28,8 +28,11 @@
  * Accessibility: a figure named by the title, described by the summary. The marks are one Tab stop:
  * arrow keys move between them (left and right through categories, up and down through series),
  * Home and End jump to the ends, and each mark is read as "March, Employer share: RWF 412,000,000".
- * The tooltip opens on hover and on focus. "View as table" shows every number in a Table. Hover
- * transitions are off under prefers-reduced-motion; nothing else moves.
+ * The tooltip opens on hover and on focus. Moving to the next mark (pointer or arrow keys) keeps the
+ * one tooltip and glides it there: its place and size ease over duration-fast and the new figures
+ * fade in (Tooltip's useGlide); after the pointer has left for longer than GLIDE_CLOSE_DELAY it
+ * closes, and focus leaving the plot closes it at once. "View as table" shows every number in a
+ * Table. Under prefers-reduced-motion nothing moves: the tooltip appears at the new place.
  *
  * Measured from Untitled UI's line, bar and pie charts (reference/untitledui/components-line-bar-charts,
  * components-pie-charts): a 240 plot, 12 tick labels in a tertiary grey with no axis lines,
@@ -39,15 +42,19 @@
  * toggle (accessibility), patterns past four series.
  *
  * Needs: the RSSB tokens (tokens.css) and Tailwind preset (rssb-preset.cjs), Tailwind CSS 3.4+, the
- * cn helper, and the RSSB Button, Icon, Skeleton, EmptyState and Table beside this file.
+ * cn helper, and the RSSB Button, Icon, Skeleton, EmptyState, Table, Popover and Tooltip (the glide)
+ * beside this file.
  */
 import * as React from "react";
 import { cn } from "@/lib/cn";
+import { Badge } from "./badge";
 import { Button } from "./button";
 import { EmptyState } from "./empty-state";
 import { Icon, type IconName } from "./icon";
+import { Popover, PopoverAnchor, PopoverContent } from "./popover";
 import { Skeleton, SkeletonGroup } from "./skeleton";
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "./table";
+import { glideTransition, useGlide, useGlideTarget } from "./tooltip";
 
 /** bar (default): compare amounts across categories. line: change over time. donut: the parts of one whole. */
 export type ChartVariant = "bar" | "line" | "donut";
@@ -80,7 +87,12 @@ export type ChartDatum = {
   values: Record<string, number | null>;
   colour?: ChartColour;
   icon?: IconName;
+  /** How this category changed, as words and a tone: { label: "+12% on October", tone: "success" }. Shown as a Badge beside the title in the tooltip (and read in the point's name). */
+  change?: ChartChange;
 };
+
+/** A change shown beside a point's figure: the words carry it; the tone backs them up. */
+export type ChartChange = { label: string; tone: "success" | "warning" | "error" | "neutral" };
 
 /**
  * Colour tokens per variant, read by npm run check:contrast and npm run specs: the tooltip surface,
@@ -242,6 +254,8 @@ export type ChartProps = Omit<React.HTMLAttributes<HTMLElement>, "title" | "chil
   empty?: React.ReactNode;
   /** Translated words; any left out stay English. */
   text?: Partial<ChartText>;
+  /** Pinning: a click on a point, or Enter or Space on the focused point, opens the detail pop-over (Popover wash) anchored on it, holding what this returns for the point (PopoverHeader, PopoverBody with the same figures, PopoverFooter with one action). Escape or a press outside closes it and focus returns to the point. "View as table" stays the full keyboard route. */
+  details?: (datum: ChartDatum, index: number) => React.ReactNode;
 };
 
 /* ---------------------------------------------------------------------------------------------- */
@@ -374,42 +388,69 @@ export type ChartTooltipRow = { label: string; value: string; colour?: ChartColo
 export type ChartTooltipProps = Omit<React.HTMLAttributes<HTMLDivElement>, "title"> & {
   /** The category (or part) the tooltip is about. */
   title: string;
+  /** How it changed: a Badge beside the title, in its tone ("+12% on October"). */
+  change?: ChartChange;
   /** One row per series: swatch, name, value. */
   rows: ChartTooltipRow[];
   /** A total row under the rows (stacked bars). */
   total?: { label: string; value: string };
 };
 
-/** The tooltip card: bg-raised with a border-default edge and shadow-float, the Tooltip's surface, with one row per series. Hidden from screen readers: the focused mark's name says the same. */
-export const ChartTooltip = React.forwardRef<HTMLDivElement, ChartTooltipProps>(function ChartTooltip({ title, rows, total, className, ...props }, ref) {
+/** The tooltip card: bg-raised with a border-default edge and shadow-float, the Tooltip's surface, with one row per series. Hidden from screen readers: the focused mark's name says the same.
+ *  With glideKey (the Chart sets it: the category and series it shows), the card keeps an explicit size that follows its content, so moving to the next mark glides it there (place and size ease over duration-fast, the new figures fade in; nothing moves under reduced motion). */
+export const ChartTooltip = React.forwardRef<HTMLDivElement, ChartTooltipProps & { glideKey?: string }>(function ChartTooltip({ title, change, rows, total, glideKey, className, style, ...props }, ref) {
+  const glide = useGlide(glideKey ?? null);
+  const gliding = glideKey !== undefined;
   return (
     <div
-      ref={ref}
+      ref={(el) => {
+        glide.frameRef.current = el;
+        if (typeof ref === "function") ref(el);
+        else if (ref) ref.current = el;
+      }}
       aria-hidden="true"
       data-part="tooltip"
+      data-glide={gliding ? "" : undefined}
       {...props}
+      style={gliding ? { ...style, ...glide.style } : style}
       className={cn(
-        "pointer-events-none flex max-w-menu-max-width flex-col gap-4 rounded-md border px-12 py-8 font-sans text-caption-regular shadow-float",
+        "pointer-events-none rounded-md border font-sans text-caption-regular shadow-float",
+        gliding ? cn("overflow-hidden", glideTransition) : undefined,
         colours.bar.bg,
         colours.bar.fg,
         colours.bar.border,
         className,
       )}
     >
-      <span className="whitespace-nowrap text-caption-medium">{title}</span>
-      {rows.map((r) => (
-        <span key={r.label} data-part="tooltip-row" className="flex items-center gap-8 whitespace-nowrap">
-          {r.colour ? <Swatch colour={r.colour} pattern={r.pattern} dash={r.dash} line={r.line} /> : null}
-          <span className={cn("flex-1", r.active ? parts.title : parts.summary)}>{r.label}</span>
-          <span className="ms-12 tabular-nums text-caption-medium">{r.value}</span>
+      <div
+        ref={(el) => {
+          glide.contentRef.current = el;
+        }}
+        data-part="tooltip-content"
+        className="flex w-max max-w-menu-max-width flex-col gap-4 px-12 py-8"
+      >
+        <span className="flex items-center justify-between gap-12 whitespace-nowrap text-caption-medium">
+          {title}
+          {change ? (
+            <Badge data-part="change" variant={change.tone} size="sm">
+              {change.label}
+            </Badge>
+          ) : null}
         </span>
-      ))}
-      {total ? (
-        <span className="flex items-center gap-8 whitespace-nowrap border-0 border-t border-solid border-default pt-4">
-          <span className={cn("flex-1", parts.summary)}>{total.label}</span>
-          <span className="ms-12 tabular-nums text-caption-medium">{total.value}</span>
-        </span>
-      ) : null}
+        {rows.map((r) => (
+          <span key={r.label} data-part="tooltip-row" className="flex items-center gap-8 whitespace-nowrap">
+            {r.colour ? <Swatch colour={r.colour} pattern={r.pattern} dash={r.dash} line={r.line} /> : null}
+            <span className={cn("flex-1", r.active ? parts.title : parts.summary)}>{r.label}</span>
+            <span className="ms-12 tabular-nums text-caption-medium">{r.value}</span>
+          </span>
+        ))}
+        {total ? (
+          <span className="flex items-center gap-8 whitespace-nowrap border-0 border-t border-solid border-default pt-4">
+            <span className={cn("flex-1", parts.summary)}>{total.label}</span>
+            <span className="ms-12 tabular-nums text-caption-medium">{total.value}</span>
+          </span>
+        ) : null}
+      </div>
     </div>
   );
 });
@@ -445,6 +486,7 @@ export const Chart = React.forwardRef<HTMLElement, ChartProps>(function Chart(
     state = "ready",
     empty,
     text: textProp,
+    details,
     className,
     ...props
   },
@@ -542,7 +584,7 @@ export const Chart = React.forwardRef<HTMLElement, ChartProps>(function Chart(
       <>
         {showLegend && !donut ? <ChartLegend items={legendItems} line={variant === "line"} /> : null}
         <Plot
-          {...{ variant, size, data, series, orientation, stacked, area, fmt, words, titleId, summaryId, keysId, uid, seriesColours, partColours, patternId, dashAt, donutTotal, legendItems, showLegend, total, totalLabel }}
+          {...{ variant, size, data, series, orientation, stacked, area, fmt, words, titleId, summaryId, keysId, uid, seriesColours, partColours, patternId, dashAt, donutTotal, legendItems, showLegend, total, totalLabel, details }}
         />
       </>
     );
@@ -684,15 +726,22 @@ type PlotProps = {
   showLegend: boolean;
   total?: React.ReactNode;
   totalLabel?: React.ReactNode;
+  details?: (datum: ChartDatum, index: number) => React.ReactNode;
 };
 
 function Plot(p: PlotProps) {
   const { variant, size, data, series, orientation, stacked, fmt, uid } = p;
   const [boxRef, box] = useSize<HTMLDivElement>();
-  const [active, setActive] = React.useState<Mark | null>(null);
+  // The hovered or focused mark. Leaving one waits GLIDE_CLOSE_DELAY before it clears, so reaching the
+  // next mark in that time keeps the one tooltip and it glides there (useGlideTarget).
+  const [hovered, setActive] = useGlideTarget<Mark>();
   const [focusMark, setFocusMark] = React.useState<Mark>({ c: 0, s: 0 });
   const [focused, setFocused] = React.useState(false);
   const [focusVisible, setFocusVisible] = React.useState(false);
+  // The pinned point: its detail pop-over is open, anchored on it.
+  const [pinned, setPinned] = React.useState<Mark | null>(null);
+  // While a point is pinned it stays the active one (its pop-over is anchored on it).
+  const active = pinned ?? hovered;
   const markRefs = React.useRef(new Map<string, SVGElement>());
   const donut = variant === "donut";
 
@@ -718,6 +767,12 @@ function Plot(p: PlotProps) {
       if (e.key === nextKey.nextS) next = { c, s: Math.min(markCount.s - 1, s + 1) };
       if (e.key === nextKey.prevS) next = { c, s: Math.max(0, s - 1) };
     }
+    if ((e.key === "Enter" || e.key === " ") && p.details) {
+      e.preventDefault();
+      setPinned(focusMark);
+      setActive(focusMark);
+      return;
+    }
     if (e.key === "Home") next = { c: 0, s: 0 };
     if (e.key === "End") next = { c: markCount.c - 1, s: donut ? 0 : markCount.s - 1 };
     if (!next) return;
@@ -742,11 +797,26 @@ function Plot(p: PlotProps) {
       setFocused(true);
       setFocusVisible(e.currentTarget.matches(":focus-visible"));
     },
-    onBlur: () => {
+    onBlur: (e: React.FocusEvent<SVGElement>) => {
       setFocused(false);
-      setActive(null);
+      // Focus moving to another mark (the arrow keys) glides; focus leaving the plot closes at once.
+      const next = e.relatedTarget as Element | null;
+      const inPlot = Boolean(next && next.closest('[data-part="plot-svg"]') === e.currentTarget.closest('[data-part="plot-svg"]'));
+      if (!pinned) setActive(null, !inPlot);
     },
     onKeyDown: move,
+    ...(p.details
+      ? {
+          "aria-haspopup": "dialog" as const,
+          "aria-expanded": pinned != null && pinned.c === m.c && pinned.s === m.s,
+          onClick: () => {
+            setFocusMark(m);
+            setActive(m);
+            setPinned(m);
+          },
+          style: { cursor: "pointer" },
+        }
+      : {}),
     className: "outline-none",
   });
   const valueOf = (d: ChartDatum, s: ChartSeries) => d.values[s.key];
@@ -754,8 +824,9 @@ function Plot(p: PlotProps) {
     const d = data[c];
     const ser = series[s];
     const v = valueOf(d, ser);
-    if (donut) return `${d.label}: ${fmt.value(v ?? 0)}, ${fmt.share(p.donutTotal ? ((v ?? 0) / p.donutTotal) * 100 : 0)}`;
-    return `${d.label}, ${series.length > 1 ? `${ser.label}: ` : ""}${v == null ? "–" : fmt.value(v)}`;
+    const change = d.change ? `, ${d.change.label}` : "";
+    if (donut) return `${d.label}: ${fmt.value(v ?? 0)}, ${fmt.share(p.donutTotal ? ((v ?? 0) / p.donutTotal) * 100 : 0)}${change}`;
+    return `${d.label}, ${series.length > 1 ? `${ser.label}: ` : ""}${v == null ? "–" : fmt.value(v)}${change}`;
   };
 
   // Tooltip content for the active mark.
@@ -765,17 +836,19 @@ function Plot(p: PlotProps) {
     if (!d) return null;
     if (donut) {
       const v = valueOf(d, series[0]) ?? 0;
-      return { title: d.label, rows: [{ label: series[0].label, value: fmt.value(v), colour: p.partColours[active.c], pattern: p.patternId(active.c) }, { label: p.words.share, value: fmt.share(p.donutTotal ? (v / p.donutTotal) * 100 : 0) }] };
+      return { title: d.label, change: d.change, rows: [{ label: series[0].label, value: fmt.value(v), colour: p.partColours[active.c], pattern: p.patternId(active.c) }, { label: p.words.share, value: fmt.share(p.donutTotal ? (v / p.donutTotal) * 100 : 0) }] };
     }
     const rows: ChartTooltipRow[] = series.map((s, i) => ({ label: s.label, value: valueOf(d, s) == null ? "–" : fmt.value(valueOf(d, s) as number), colour: p.seriesColours[i], pattern: p.patternId(i), dash: p.dashAt(i), line: variant === "line", active: series.length > 1 && focused && i === active.s }));
     const sum = series.reduce((a, s) => a + (valueOf(d, s) ?? 0), 0);
-    return { title: d.label, rows, total: stacked && series.length > 1 ? { label: p.words.total, value: fmt.value(sum) } : undefined };
+    return { title: d.label, change: d.change, rows, total: stacked && series.length > 1 ? { label: p.words.total, value: fmt.value(sum) } : undefined };
   })();
 
   let svg: React.ReactNode = null;
   /* Where the tooltip goes: beside the category (columns, lines), above or below the row (horizontal
      bars) or over the centre of the ring (donut), so it never covers the mark it describes. */
   let anchor: { x: number; y: number; place: "beside" | "above" | "below" | "centre"; gap?: number } | null = null;
+  // What a pinned column's pop-over sits beside: its bar's box (other marks use the tooltip's anchor, a point).
+  let pinAt: { x: number; y: number; w: number; h: number } | null = null;
   let height = 0;
   // The focus outline is drawn last, over every mark, so a neighbour never covers it.
   let focusNode: React.ReactNode = null;
@@ -846,7 +919,10 @@ function Plot(p: PlotProps) {
               const h = Math.max(0, yBase - yTop - (stacked && si > 0 ? GAP : 0));
               const yy = stacked && si > 0 ? yTop : yTop;
               const path = barPath(x, yy, thick, h, "up", isTop);
-              if (active && active.c === c && active.s === si) anchor = { x: cx(c), y: m.top, place: "beside", gap: groupW / 2 + 8 };
+              if (active && active.c === c && active.s === si) {
+                anchor = { x: cx(c), y: m.top, place: "beside", gap: groupW / 2 + 8 };
+                pinAt = { x, y: yy, w: thick, h: Math.max(1, h) };
+              }
               return (
                 <g key={s.key} opacity={dimOthers(c)} className="transition-opacity duration-fast ease-standard motion-reduce:transition-none">
                   <path d={path || `M${x},${yBase}h${thick}`} className={FILL[p.seriesColours[si]]} />
@@ -1063,7 +1139,50 @@ function Plot(p: PlotProps) {
       </svg>
     ) : null;
 
-  const tooltip = tip && tipStyle ? <ChartTooltip title={tip.title} rows={tip.rows} total={"total" in tip ? tip.total : undefined} className="absolute z-popover transition-[left,top] duration-fast ease-standard motion-reduce:transition-none" style={tipStyle} /> : null;
+  const tooltip = tip && tipStyle && !pinned ? <ChartTooltip glideKey={active ? `${active.c}-${active.s}` : undefined} title={tip.title} change={tip.change} rows={tip.rows} total={"total" in tip ? tip.total : undefined} className="absolute z-popover" style={tipStyle} /> : null;
+  /* The pinned point's detail pop-over, anchored on the point (a column's whole bar). It opens beside
+     the point, on the end side, then the start side, and only above (or, flipped, below) when neither
+     side has room for it, so it never covers its own point, the chart's title or the other bars more
+     than it must. Closing returns focus to the point. */
+  const pinBox = pinAt ?? (anchor ? { x: (anchor as { x: number }).x, y: (anchor as { y: number }).y, w: 0, h: 0 } : null);
+  const pinSide = ((): "right" | "left" | "top" => {
+    const el = boxRef.current;
+    if (!pinned || !pinBox || !el || typeof window === "undefined") return "top";
+    const r = el.getBoundingClientRect();
+    const vw = document.documentElement.clientWidth;
+    // The detail pop-over's width: drawer-sm-width (400), never wider than the window less 32.
+    const max = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--rssb-drawer-sm-width")) || 400;
+    const gutter = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--rssb-space-8")) || 8;
+    const want = Math.min(max, vw - 4 * gutter);
+    const start = r.left + pinBox.x;
+    const end = start + pinBox.w;
+    const roomRight = vw - end - 2 * gutter;
+    const roomLeft = start - 2 * gutter;
+    const rtl = getComputedStyle(el).direction === "rtl";
+    const order: Array<["right" | "left", number]> = rtl ? [["left", roomLeft], ["right", roomRight]] : [["right", roomRight], ["left", roomLeft]];
+    const fit = order.find(([, room]) => room >= want);
+    return fit ? fit[0] : "top";
+  })();
+  const pin =
+    p.details && pinned && anchor && pinBox ? (
+      <Popover
+        open
+        onOpenChange={(open) => {
+          if (open) return;
+          const m = pinned;
+          setPinned(null);
+          setActive(null, true);
+          requestAnimationFrame(() => markRefs.current.get(key(m))?.focus());
+        }}
+      >
+        <PopoverAnchor>
+          <span aria-hidden="true" data-part="pin-anchor" data-side={pinSide} className="pointer-events-none absolute" style={{ left: pinBox.x, top: pinBox.y, width: pinBox.w, height: pinBox.h }} />
+        </PopoverAnchor>
+        <PopoverContent wash side={pinSide} align="center">
+          {p.details(data[pinned.c], pinned.c)}
+        </PopoverContent>
+      </Popover>
+    ) : null;
 
   if (donut) {
     const centreBig = size !== "sm";
@@ -1076,6 +1195,7 @@ function Plot(p: PlotProps) {
             <span className={cn("text-caption-regular", parts.centreLabel)}>{p.totalLabel ?? p.words.total}</span>
           </div>
           {tooltip}
+          {pin}
         </div>
         {p.showLegend ? <ChartLegend items={p.legendItems} stacked className="w-full min-w-0 sm:w-auto sm:max-w-measure-narrow sm:flex-1" /> : null}
       </div>
@@ -1086,6 +1206,7 @@ function Plot(p: PlotProps) {
     <div ref={boxRef} data-part="plot" className={cn("relative w-full min-w-0", horizontal ? undefined : heights[size])} data-uid={uid}>
       {plotSvg}
       {tooltip}
+      {pin}
     </div>
   );
 }

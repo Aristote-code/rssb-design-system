@@ -25,12 +25,18 @@
 //            --rssb-{name}: value (border widths in px, durations in ms, easings,
 //            breakpoints in px, z-index as a number)
 //   shadow   string, or {"light","dark"}
+//   gradient {"light","dark"}: a whole linear-gradient() or radial-gradient() with its exact stops
+//            (Figma's, the source); with "ease" it is written eased: 14 stops along the curve,
+//            mixed in OKLab, a wash ending in its surface token (scripts/lib/ease-gradient.mjs)
+//   blur     --rssb-{name}: px (the backdrop blur behind a scrim)
 import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { mkdirSync } from "node:fs";
 import { loadedSansVar, sections } from "./chrome-map.mjs";
 import { PRESET_DIR, PRESET_DTS, classesJson, presetSource } from "./build-preset.mjs";
+import { easedGradient } from "./lib/ease-gradient.mjs";
+import { writeEmailTokens } from "./lib/email-tokens.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const SRC = path.join(here, "..", "..", "tokens", "tokens.json");
@@ -123,6 +129,27 @@ for (const t of json.shadow.tokens) {
   if (val.dark !== val.light) dark.push([`--rssb-${t.name}`, val.dark]);
 }
 
+// ---- Gradient and blur -------------------------------------------------------------
+// Gradients are whole CSS images with their exact stops ({"light","dark"}); blur is a px length.
+group(light, "RSSB gradients (light)");
+group(dark, "RSSB gradients (dark, proposed)");
+// A token with "ease" is written eased (scripts/lib/ease-gradient.mjs): many stops along an ease
+// curve, mixed in OKLab; a wash ends in the surface token of the theme ("end").
+const colourHex = (name, theme) => {
+  const tok = json.color.tokens.find((c) => c.name === name);
+  if (!tok) throw new Error(`gradient end: no colour token ${name}`);
+  const m = /^\{(.+)\}$/.exec(tok.value[theme]);
+  return m ? colourHex(m[1], theme) : tok.value[theme];
+};
+for (const t of json.gradient?.tokens ?? []) {
+  const l = easedGradient(t.value.light, t.ease, (n) => colourHex(n, "light"));
+  const d = easedGradient(t.value.dark, t.ease, (n) => colourHex(n, "dark"));
+  light.push([`--rssb-${t.name}`, l]);
+  if (d !== l) dark.push([`--rssb-${t.name}`, d]);
+}
+group(light, "RSSB blur (behind a scrim)");
+for (const t of json.blur?.tokens ?? []) light.push([`--rssb-${t.name}`, t.value]);
+
 // ---- Docs chrome -----------------------------------------------------------------
 const defined = new Set(light.filter((l) => l[0]).map((l) => l[0]));
 const chromeRef = (value, where) => {
@@ -195,3 +222,5 @@ writeFileSync(path.join(PRESET_DIR(path.join(here, "..")), "rssb-classes.json"),
 const count = (l) => l.filter((x) => x[0]).length;
 console.log(`Wrote ${path.relative(process.cwd(), OUT)}: ${count(light)} variables, ${count(dark)} dark overrides`);
 console.log(`Wrote registry/tailwind/rssb-preset.cjs, rssb-preset.d.cts, rssb-classes.json`);
+writeEmailTokens(json, path.join(here, ".."));
+console.log(`Wrote registry/email/email-tokens.ts (the email's tokens as literals: mail clients have no CSS variables)`);

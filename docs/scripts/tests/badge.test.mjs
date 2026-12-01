@@ -98,13 +98,13 @@ section("ELEMENT AND KEYBOARD (read-only: no role, not focusable)");
   await ctx.close();
 }
 
-section("SIZES (sm 24, md 28; 14/20 label at both; padding, a pill (radius-full), no edge)");
+section("SIZES (sm 24, md 28; 14/20 label at both; padding, radius-sm 4, no edge)");
 {
   const { ctx, page } = await open(browser, FIX);
   for (const [size, want] of Object.entries(SIZES))
     for (const v of VARIANTS) {
       const m = await metrics(badge(page, `${v}-${size}`));
-      const ok = m.h === want.h && m.font === want.font && m.line === want.line && m.weight === want.weight && m.pl === want.px && m.pr === want.px && m.pt === want.py && m.pb === want.py && (m.radius === "9999px" || parseFloat(m.radius) >= 999) && (m.border === "0px" || m.border === "");
+      const ok = m.h === want.h && m.font === want.font && m.line === want.line && m.weight === want.weight && m.pl === want.px && m.pr === want.px && m.pt === want.py && m.pb === want.py && m.radius === "4px" && (m.border === "0px" || m.border === "");
       check(ok, `${v} ${size}: ${m.h} tall, ${m.font}/${m.line}/${m.weight}, padding ${m.pt} ${m.pl}, radius ${m.radius}, no edge`, [JSON.stringify(m)]);
     }
   await ctx.close();
@@ -162,18 +162,37 @@ for (const colorScheme of ["light", "dark"]) {
   await ctx.close();
 }
 
-section("SOLID (appearance=\"solid\": primary and error take their strong fill with white text; the others stay soft)");
+section("SOLID (appearance=\"solid\": every tone takes its strong fill with white text, at least 4.5:1)");
 for (const colorScheme of ["light", "dark"]) {
   const { ctx, page } = await open(browser, FIX, { colorScheme });
-  for (const [v, bgT, fgT] of [["primary", "bg-primary", "text-on-primary"], ["error", "bg-error", "text-on-error"]]) {
+  const SOLID = [
+    ["neutral", "bg-neutral-strong", "text-on-primary"],
+    ["primary", "bg-primary", "text-on-primary"],
+    ["success", "bg-success-strong", "text-on-success"],
+    ["warning", "bg-warning-strong", "text-on-warning"],
+    ["error", "bg-error", "text-on-error"],
+  ];
+  for (const [v, bgT, fgT] of SOLID) {
+    check(table[v].bgSolid === bgT && table[v].fgSolid === fgT, `${v}: the colour table names ${bgT} / ${fgT} for solid (${table[v].bgSolid} / ${table[v].fgSolid})`);
     const m = await metrics(badge(page, `solid-${v}`));
     const app = await badge(page, `solid-${v}`).getAttribute("data-appearance");
     check(app === "solid" && m.bg === (await tokenColour(page, bgT, "backgroundColor")) && m.fg === (await tokenColour(page, fgT)), `${colorScheme} ${v} solid: fill ${bgT}, label ${fgT}`, [`got ${m.bg} / ${m.fg}`]);
+    const ratio = await badge(page, `solid-${v}`).evaluate((el) => {
+      const lum = (c) => {
+        const [r, g, b] = c.match(/\d+(\.\d+)?/g).slice(0, 3).map(Number).map((x) => x / 255).map((x) => (x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4));
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      };
+      const s = getComputedStyle(el);
+      const [a, b] = [lum(s.color), lum(s.backgroundColor)];
+      return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+    });
+    check(ratio >= 4.5, `${colorScheme} ${v} solid: label ${ratio.toFixed(2)}:1 on its fill (4.5:1)`);
   }
-  for (const v of ["neutral", "success", "warning"]) {
-    const m = await metrics(badge(page, `solid-${v}`));
-    const app = await badge(page, `solid-${v}`).getAttribute("data-appearance");
-    check(app === "soft" && m.bg === (await tokenColour(page, table[v].bg, "backgroundColor")), `${colorScheme} ${v}: solid falls back to the soft badge (no strong fill carries white text at 4.5:1)`);
+  {
+    // The solid neutral badge must not look like the soft one (in dark, neutral-700 is both bg-muted and bg-raised).
+    const soft = await metrics(badge(page, "neutral-md"));
+    const solid = await metrics(badge(page, "solid-neutral"));
+    check(soft.bg !== solid.bg, `${colorScheme}: solid neutral fill differs from the soft neutral fill (${solid.bg} vs ${soft.bg})`);
   }
   const marks = await page.evaluate(() => {
     const icon = document.querySelector('[data-case="solid-error-icon"] [data-rssb="badge"]');
@@ -190,7 +209,7 @@ for (const colorScheme of ["light", "dark"]) {
   });
   check(marks.icon === "status-error" && marks.iconColour === marks.label && marks.h === 28, `${colorScheme}: the icon still works and takes the white (${marks.icon}, md ${marks.h})`);
   check(marks.dot === marks.dotLabel, `${colorScheme}: the dot still works and takes the white`);
-  check(parseFloat(marks.radius) >= 14, `${colorScheme}: still a pill (${marks.radius})`);
+  check(marks.radius === "4px", `${colorScheme}: the same 4 corner (${marks.radius})`);
   await ctx.close();
 }
 {

@@ -132,6 +132,8 @@ export type AmountInputProps = Omit<React.InputHTMLAttributes<HTMLInputElement>,
   label: React.ReactNode;
   /** One short sentence under the box: where the amount comes from or its limits ("The gross salary on the payslip"). The error takes its place while there is one. */
   hint?: React.ReactNode;
+  /** An InfoTip after the label: a second, optional layer (how a figure is worked out). The hint stays the first choice. */
+  info?: React.ReactNode;
   /** The product's error (a required amount left empty on submit): "Enter the contribution amount". Shown in place of the field's own min and max messages. */
   error?: React.ReactNode;
   /** What the system checked, in plain words ("Matches the gross salary on the payslip"): a tick at the end of the box and the sentence in place of the hint, announced politely when it appears. The edge does not change; an error wins over it. */
@@ -172,7 +174,7 @@ export type AmountInputProps = Omit<React.InputHTMLAttributes<HTMLInputElement>,
  * hidden input named `name` submits it without separators. className is layout only.
  */
 export const AmountInput = React.forwardRef<HTMLInputElement, AmountInputProps>(function AmountInput(
-  { label, hint, error, success, size = "md", required = false, hideNecessity = false, invalid, disabled = false, readOnly = false, id, className, style, ...props },
+  { label, info, hint, error, success, size = "md", required = false, hideNecessity = false, invalid, disabled = false, readOnly = false, id, className, style, ...props },
   ref,
 ) {
   const [message, setMessage] = React.useState<string | undefined>();
@@ -184,6 +186,7 @@ export const AmountInput = React.forwardRef<HTMLInputElement, AmountInputProps>(
   return (
     <Field
       label={label}
+      info={info}
       hint={hint}
       error={error ?? message}
       success={success}

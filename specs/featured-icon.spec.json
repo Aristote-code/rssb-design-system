@@ -78,17 +78,18 @@
     },
     {
       "name": "size",
-      "type": "\"sm\" | \"md\" | \"lg\" | \"xl\"",
+      "type": "\"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\"",
       "values": [
         "sm",
         "md",
         "lg",
-        "xl"
+        "xl",
+        "2xl"
       ],
       "default": "md",
       "required": false,
       "source": "own",
-      "description": "sm 32, md 40 (default), lg 48, xl 64. Drawer header lg, Modal header xl, a card or list row md, a timeline event sm or md."
+      "description": "sm 32, md 40 (default), lg 48, xl 64, 2xl 96. Drawer header lg, Modal header xl, a result Modal's mark 2xl, a card or list row md, a timeline event sm or md."
     },
     {
       "name": "className",
@@ -140,6 +141,14 @@
       "use": "64 (empty-state-media), a 24 icon. The Modal header (ring) and a centred notice.",
       "tokens": [
         "empty-state-media"
+      ]
+    },
+    {
+      "name": "2xl",
+      "default": false,
+      "use": "96 (two space-48), a bold 24 icon in a 48 solid circle. The result mark of a result Modal only (ModalHeader result), as the RSSB member portal's 93 tick.",
+      "tokens": [
+        "space-48"
       ]
     }
   ],

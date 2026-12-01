@@ -1,0 +1,90 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/sms-preview.spec.json. Only judgement lives here; props, values, defaults and tokens are read from registry/ui/sms-preview.tsx and tokens/tokens.json.",
+  "name": "SmsPreview",
+  "title": "Text message preview",
+  "status": "approved",
+  "summary": "A text message RSSB sends, drawn as Android and iOS show it, with the characters and message parts it takes and the character, if any, that makes it cost more.",
+  "group": "display",
+  "page": "/components/sms-preview",
+  "keywords": [
+    "sms",
+    "text message",
+    "sms preview",
+    "message preview",
+    "short code",
+    "character count",
+    "message parts",
+    "gsm",
+    "ucs-2",
+    "android",
+    "ios",
+    "imessage"
+  ],
+  "element": "figure",
+  "importPath": "@/components/ui/sms-preview",
+  "dependencies": [
+    "icon.tsx and icon-data.ts (docs/registry/ui)",
+    "@/lib/cn (docs/lib/cn.ts)",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)"
+  ],
+  "sizes": {},
+  "states": {
+    "default": {
+      "trigger": "A message of the basic set within maxParts.",
+      "behaviour": "\"112 characters · 1 message (160 per message)\" in text-secondary."
+    },
+    "split": {
+      "trigger": "More than 160 characters of the basic set.",
+      "behaviour": "Counted in parts of 153: \"166 characters · 2 messages (153 each when split)\"."
+    },
+    "outside-basic-set": {
+      "trigger": "A character outside the GSM basic set (a curly quote, a long dash, an accented letter the set lacks, an emoji).",
+      "behaviour": "Counted in parts of 70 (67 when split), and the line names the character."
+    },
+    "over": {
+      "trigger": "More parts than maxParts.",
+      "behaviour": "The warning line in text-warning with the status-warning icon: shorten it."
+    }
+  },
+  "slots": {},
+  "inheritedProps": {
+    "className": {
+      "description": "Layout only (margin, width in its column). Never colour or size."
+    },
+    "ref": {
+      "type": "Ref<HTMLElement>",
+      "description": "Forwarded to the figure."
+    }
+  },
+  "accessibility": [
+    "A figure: the phone drawings are decoration (aria-hidden); the message is read as text, \"Text message from RSSB: ...\".",
+    "The count is the figure's caption and a polite status line (role=\"status\"), so a writer typing in an editor beside it hears the count change.",
+    "Nothing in the drawing is focusable or tappable: the short code is drawn as the platform draws a tappable number, as a picture.",
+    "Every text in the drawings passes 4.5:1 on its platform colour, links included (the increased-contrast blues)."
+  ],
+  "related": [
+    {
+      "id": "email-preview",
+      "relation": "The same message by email: EmailPreview."
+    },
+    {
+      "id": "textarea",
+      "relation": "The box a writer types the message in, beside the preview."
+    }
+  ],
+  "propAliases": {
+    "message": "messages",
+    "body": "messages",
+    "text": "messages",
+    "os": "platform",
+    "limit": "maxParts",
+    "from": "sender"
+  },
+  "valueAliases": {
+    "platform": {
+      "iphone": "ios",
+      "apple": "ios",
+      "google": "android"
+    }
+  }
+}

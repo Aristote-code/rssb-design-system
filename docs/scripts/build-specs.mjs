@@ -82,10 +82,15 @@ function resolveColour(name, theme, seen = new Set()) {
   const m = /^\{(.+)\}$/.exec(v);
   return m ? resolveColour(m[1], theme, seen) : v.toLowerCase();
 }
-const colourRef = (name) =>
-  name === null
-    ? { token: null, value: "transparent" }
-    : { token: name, var: `--rssb-${name}`, light: resolveColour(name, "light"), dark: resolveColour(name, "dark") };
+/* A fill may be a gradient token (the primary Button's bg-gradient-action, MemberSummary's
+   bg-gradient-brand): its source value per theme, marked gradient (npm run tokens writes it eased). */
+const gradientOf = (name) => (tokens.gradient?.tokens ?? []).find((g) => `bg-${g.name}` === name);
+const colourRef = (name) => {
+  if (name === null) return { token: null, value: "transparent" };
+  const g = gradientOf(name);
+  if (g) return { token: g.name, var: `--rssb-${g.name}`, gradient: true, eased: Boolean(g.ease), light: g.value.light, dark: g.value.dark };
+  return { token: name, var: `--rssb-${name}`, light: resolveColour(name, "light"), dark: resolveColour(name, "dark") };
+};
 /** A shadow token with its light and dark value; null is no shadow. */
 const shadowRef = (name) => {
   if (name === null) return { token: null, value: "none" };
@@ -595,7 +600,12 @@ function build({ id, source, propsType, meta }, react) {
         .map(([state, [bg, fg, border]]) => [
           state,
           {
-            background: colourRef(col[bg] ?? null),
+            // A gradient fill (primary): hover and pressed are veils over the gradient, and the solid
+            // fallback (bgBase) is named.
+            ...(col.bgBase && (state === "hover" || state === "pressed")
+              ? { background: colourRef(col.bg), veil: colourRef(col[bg] ?? null) }
+              : { background: colourRef(col[bg] ?? null) }),
+            ...(col.bgBase && state !== "disabled" ? { fallback: colourRef(col.bgBase) } : {}),
             label: colourRef(col[fg]),
             border: colourRef(col[border] ?? null),
             // A variant with a shadow (Outline, Destructive) keeps it while enabled; shadowDisabled when disabled.
@@ -608,7 +618,7 @@ function build({ id, source, propsType, meta }, react) {
     if (meta.states?.loading) tokensByState.loading = tokensByState.default;
     return { name: v, default: c.defaults.get("variant") === v, ...metaVariants[v], tokens: tokensByState };
   });
-  for (const v of variants) for (const s of Object.values(v.tokens)) for (const [part, r] of Object.entries(s)) if (part !== "shadow" && r.token && !isSemanticColour(r.token)) fail(`${v.name} uses primitive ${r.token}`);
+  for (const v of variants) for (const s of Object.values(v.tokens)) for (const [part, r] of Object.entries(s)) if (part !== "shadow" && r.token && !r.gradient && !isSemanticColour(r.token)) fail(`${v.name} uses primitive ${r.token}`);
 
   // Sizes: the size-named tokens (<anything>-<size>-<role>) in the classes the source keys by size;
   // a source with none (Input) takes them from the registry files it imports (field.tsx). A role is

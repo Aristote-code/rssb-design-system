@@ -66,7 +66,7 @@ Every pattern is a live example on the Modal page, grouped as here. The icon ton
 | Changing their photo | Profile photo with crop (`sm`) | Opens on the current photo; drag or arrow keys to move, Buttons or + and - to zoom; Save photo |
 | About to submit something they cannot change | Review before submitting (`md`, alertdialog) | Summary in the subtle Card, the amount first and large, DescriptionList; Edit first and focused, Submit last with loading |
 | Done | Success (`sm`) | `iconTone="success"`, the main button stays primary (Done); a reference in the subtle Card with Copy; say "copied" inside the modal too |
-| Told a result they must acknowledge before going on | A result (`sm`) | `result` "success", "warning" or "error" on ModalHeader: the status icon in the result's tone, a title that says what happened in words ("Payment not made"), one sentence on what happens next, the main button primary. No confetti, no coloured strip. Anything that needs no acknowledgement is a Toast or the confirmation page |
+| Told a result they must acknowledge before going on | A result (`sm`) | `result` "success", "warning" or "error" on ModalHeader: the status icon in the result's tone, a title that says what happened in words ("Payment not made"), one sentence on what happens next, the main button primary; `celebrate` for a milestone the person worked for (confetti around the panel); `reference` for the number the result gave. No coloured strip. Anything that needs no acknowledgement is a Toast or the confirmation page |
 | Waiting for an outside step (mobile money) | Waiting on the phone (`sm`) | Spinner and time left, Send again once it may have been missed, Cancel; then success or expired (warning) in place, focus on the new main button; the clock is not a live region |
 | Acting on many items | Bulk action (`sm`, alertdialog) | The count in the title and the button ("Delete 12 drafts?" / "Delete 12 drafts"), the safe button names what stays |
 | Refusing a request | Reject with a reason (`md`) | Required Select of reasons, Textarea with characterLimit, ErrorSummary at the top of the body on submit, focus on it; `iconTone="error"` with destructive-confirm |
@@ -96,7 +96,11 @@ Every pattern is a live example on the Modal page, grouped as here. The icon ton
 11. **Content that changes under the person moves focus.** When a step replaces the content (Stop upload?, Payment approved, You were signed out), move focus to its first safe or main button; a clock or a count is never a live region on its own: announce it at steps through a polite status.
 12. **The final decision on a case is a Modal.** Approve, Reject and Request changes open a Modal from the case page once its documents are reviewed (each one in a Drawer, which stays the place for per-document review).
 13. **Never restyle.** `className` is for layout only; colours, width, padding, radius and type come from the component. Translate the close button's name with `closeLabel`.
-14. **A result is a modal only when it must be acknowledged.** A payment the operator declined, a claim sent with a document still missing: `ModalHeader result` ("success", "warning", "error") draws the status icon in the result's tone above the title. The tone is never the only signal: the title says the result in words ("Payment not made", not "Oops"), the description says what happens next in one sentence, then the actions, the main one primary for every result. No confetti, no coloured strip across the top, no illustration. A finished flow ends on its confirmation page; a result that needs no answer is a Toast.
+14. **A result is a modal only when it must be acknowledged.** A payment the operator declined, a claim sent with a document still missing: `ModalHeader result` ("success", "warning", "error") draws the status icon in the result's tone above the title. The tone is never the only signal: the title says the result in words ("Payment not made", not "Oops"), the description says what happens next in one sentence, then the actions, the main one primary for every result. The result's mark is the large one (96). A reference the result gave (an application or payment number) goes in `reference` (label and value): its own box on `bg-subtle` under the description, the value bold, selectable and with a Copy button, because people read it out on the phone; the description stays a sentence. No coloured strip across the top, no illustration.
+15. **Celebrate a milestone, never routine success.** `celebrate` (with `result="success"`) draws one still spray of confetti, wider than the panel and rising above it over the scrim, behind the panel's content: for a milestone the person worked for (an application sent, a registration finished, a pension granted). Routine success (a file downloaded, details saved or updated, a reminder set) gets the tick alone, or a Toast. Never on a warning or an error. `rssb check` warns when a celebrating title says downloaded, saved or updated (`global/routine-celebrate`).
+   - Do: `<ModalHeader result="success" celebrate reference={{ label: "Application number", value: "PA2502A014" }}><ModalTitle>Application sent</ModalTitle></ModalHeader>`
+   - Don't: `<ModalHeader result="success" celebrate><ModalTitle>Statement downloaded</ModalTitle></ModalHeader>` A finished flow ends on its confirmation page; a result that needs no answer is a Toast.
+16. **The look is the component's.** Every modal dims and blurs the page behind it (`bg-scrim`, `scrim-blur`), sits on `radius-lg` with `shadow-float`, pads `space-24` on every side and carries the modal wash behind its header (lavender into the panel; amber when the header's tone is warning, red when it is error; success keeps the brand wash: the green is in the mark). Never add another gradient, edge or coloured header to a modal.
 
 ## Good examples
 
@@ -471,7 +475,59 @@ export function PaymentDeclined({ open, onOpenChange }: { open: boolean; onOpenC
 }
 ```
 
+### A pension application sent (a milestone, with its reference)
+
+```tsx
+import { Button } from "@/components/ui/button";
+import { Modal, ModalClose, ModalContent, ModalDescription, ModalFooter, ModalHeader, ModalTitle } from "@/components/ui/modal";
+
+export function ApplicationSent({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
+  return (
+    <Modal open={open} onOpenChange={onOpenChange}>
+      <ModalContent size="sm">
+        <ModalHeader result="success" celebrate reference={{ label: "Application number", value: "PA2502A014" }}>
+          <ModalTitle>Application sent</ModalTitle>
+          <ModalDescription>We will text you when it is reviewed. Keep this number to follow your application.</ModalDescription>
+        </ModalHeader>
+        <ModalFooter>
+          <ModalClose>
+            <Button type="button">Back to home</Button>
+          </ModalClose>
+        </ModalFooter>
+      </ModalContent>
+    </Modal>
+  );
+}
+```
+
 ## Bad examples, with the fix
+
+### Confetti for a download
+
+```tsx bad
+import { Button } from "@/components/ui/button";
+import { Modal, ModalClose, ModalContent, ModalDescription, ModalFooter, ModalHeader, ModalTitle } from "@/components/ui/modal";
+
+export function StatementDownloaded({ open }: { open: boolean }) {
+  return (
+    <Modal open={open}>
+      <ModalContent>
+        <ModalHeader result="success" celebrate>
+          <ModalTitle>Statement downloaded</ModalTitle>
+          <ModalDescription>Your statement for 2026 is in your downloads. Your reference is ST2026-0412.</ModalDescription>
+        </ModalHeader>
+        <ModalFooter>
+          <ModalClose>
+            <Button>Back to statements</Button>
+          </ModalClose>
+        </ModalFooter>
+      </ModalContent>
+    </Modal>
+  );
+}
+```
+
+Fix: a download is routine success: no `celebrate` (`global/routine-celebrate`), and better a Toast than a modal at all. A reference goes in its own box (`reference`), not inside the sentence.
 
 ### A size the modal does not have, and a width set by hand
 

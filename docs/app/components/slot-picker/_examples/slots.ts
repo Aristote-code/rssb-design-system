@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import type { TimeSlot } from "@/registry/ui/date-picker";
 
 /* Made-up availability for the examples: weekdays from 08:30 to 11:30, some times booked, and every
@@ -18,3 +19,12 @@ export const tomorrow = () => {
   t.setDate(t.getDate() + 1);
   return t;
 };
+
+/* Tomorrow, read on the client after the page has loaded: a page built on one day and opened on
+   another must not draw two different calendars (the server's and the browser's). Until then the
+   picker has no first day. A product passes the first bookable day from its booking service. */
+export function useTomorrow(): Date | undefined {
+  const [day, setDay] = useState<Date>();
+  useEffect(() => setDay(tomorrow()), []);
+  return day;
+}

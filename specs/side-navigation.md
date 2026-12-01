@@ -45,6 +45,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
 8. **Collapse only in officer tools** (`collapsible`), and save `collapsed` per person with `onCollapsedChange`.
 9. **Never restyle.** `className` is for layout only (shrink, sticky, height); colours, widths, padding and radius come from the component. Labels come from the translation files and wrap; never fix a width or cut them.
 10. **App switcher only for people in several products** (officers): `apps` on `SideNavigationHeader`, two or more, the current one with `current`. Members and employers never get one.
+11. **One promo card, member menus only:** `SideNavigationFooter promo` takes one compact [PromoCard](promo-card.md), drawn above the footer's links and the User chip. Never in a staff menu. It is not shown in the collapsed rail; in the drawer it sits at the foot; on a short window it gives way first, so the items keep three rows on screen.
 
 ## Good examples
 

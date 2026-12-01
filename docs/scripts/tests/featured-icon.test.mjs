@@ -12,7 +12,7 @@ await registryUsesPreset("featured-icon");
 {
   const modal = readFileSync(new URL("../../registry/ui/modal.tsx", import.meta.url), "utf8");
   const drawer = readFileSync(new URL("../../registry/ui/drawer.tsx", import.meta.url), "utf8");
-  check(/<FeaturedIcon data-part="icon" icon=\{icon\} variant="ring" tone=\{iconTone\} size="xl" \/>/.test(modal) && !/iconShell/.test(modal), "ModalHeader draws its icon with FeaturedIcon (ring, xl)");
+  check(/<FeaturedIcon data-part="icon" icon=\{icon\} variant="ring" tone=\{iconTone\} size=\{result \? "2xl" : "xl"\} \/>/.test(modal) && !/iconShell/.test(modal), "ModalHeader draws its icon with FeaturedIcon (ring, xl; 2xl for a result)");
   check(/<FeaturedIcon data-part="icon" icon=\{icon\} variant="ring" tone=\{iconTone\} size="lg" \/>/.test(drawer) && !/iconShell/.test(drawer), "DrawerHeader draws its icon with FeaturedIcon (ring, lg)");
 }
 

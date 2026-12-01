@@ -405,8 +405,14 @@ export default function ModalPage() {
       notes: [
         <>
           <Code>result</Code> on ModalHeader (<Code>success</Code>, <Code>warning</Code>, <Code>error</Code>) draws the result&apos;s status icon in its
-          tone above the title. The title says what happened in words (&quot;Payment not made&quot;), so the colour is never the only signal; one
-          sentence says what happens next; then the actions. The main button stays primary for every result. No confetti, no coloured strip.
+          tone above the title, at the large size. The title says what happened in words (&quot;Payment not made&quot;), so the colour is never the only signal; one
+          sentence says what happens next; then the actions. The wash follows the tone: amber for a warning, red for an error; success keeps the brand wash (the green is in the mark). The main button stays primary for every result. No coloured strip.
+        </>,
+        <>
+          A reference number gets its own box with <Code>reference</Code>: the label over the value, which people can select or copy to read out on the phone.
+        </>,
+        <>
+          <Code>celebrate</Code> is for a milestone the person worked for (an application sent, a registration finished): one still spray of confetti around and behind the panel. Never for routine success: a file downloaded or details saved get the tick alone.
         </>,
         "Use a modal result only when the person must acknowledge it before going on (a payment that failed). Otherwise a Toast, or the confirmation page that replaces a finished flow.",
       ],

@@ -3,11 +3,28 @@
 import { Button } from "@/registry/ui/button";
 import { Modal, ModalClose, ModalContent, ModalDescription, ModalFooter, ModalHeader, ModalTitle, ModalTrigger } from "@/registry/ui/modal";
 
-/* Three results a person must acknowledge before going on. The title says what happened in words;
-   one sentence says what happens next; the main Button stays primary for every result. */
+/* Results a person must acknowledge before going on. The title says what happened in words;
+   one sentence says what happens next; the main Button stays primary for every result. A milestone
+   the person worked for (an application sent) celebrates, and its reference has its own box. */
 export function PaymentResults() {
   return (
-    <div className="flex flex-wrap gap-8">
+    <div className="flex flex-wrap justify-center gap-8">
+      <Modal>
+        <ModalTrigger>
+          <Button variant="outline">Show application sent</Button>
+        </ModalTrigger>
+        <ModalContent>
+          <ModalHeader result="success" celebrate reference={{ label: "Application number", value: "PA2502A014" }}>
+            <ModalTitle>Application sent</ModalTitle>
+            <ModalDescription>We will text you when it is reviewed. Keep this number to follow your application.</ModalDescription>
+          </ModalHeader>
+          <ModalFooter>
+            <ModalClose>
+              <Button>Back to home</Button>
+            </ModalClose>
+          </ModalFooter>
+        </ModalContent>
+      </Modal>
       <Modal>
         <ModalTrigger>
           <Button variant="outline">Show payment received</Button>

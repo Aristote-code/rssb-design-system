@@ -1,8 +1,8 @@
 // Member summary checks, run by npm run test:components.
 // Fixtures: /components/member-summary/fixtures, one [data-case] per tone, no status, too many facts.
-// Checks: the tinted hero (fill, no edge, radius-xl, padding), the head (xl avatar, h2 name, status
-// Badge with its dot in the tone's variant), the facts (<dl>, label caption-medium text-secondary,
-// value content-bold text-primary, tabular figures), two columns below lg and four from lg, the mask
+// Checks: the gradient surface (bg-gradient-brand, no edge, radius-xl, padding), the head (xl avatar, h2 name, status
+// Badge with its dot in the tone's variant), the facts (<dl>, label caption-medium and value content-bold,
+// both text-on-primary, tabular figures), two columns below lg and four from lg, the mask
 // and Show / Hide (names, words read), Copy (clipboard, tick, announcement, whole value while
 // masked), four facts at most; the real page (member home at 390); console and axe.
 import { axe, check, done, loadPlaywright, noConsoleErrors, open, registryUsesPreset, section } from "./_lib.mjs";
@@ -30,9 +30,9 @@ const token = (page, t, prop = "color") =>
 section("LOOK");
 for (const colorScheme of ["light", "dark"]) {
   const { ctx, page } = await open(browser, FIX, { colorScheme });
-  const tint = await token(page, "bg-primary-subtle", "backgroundColor");
-  const secondary = await token(page, "text-secondary");
-  const primary = await token(page, "text-primary");
+  const gradient = await token(page, "gradient-brand", "backgroundImage");
+  const onBrand = await token(page, "text-on-primary");
+  const underline = await token(page, "shadow-brand-underline", "boxShadow");
   const r = await page.evaluate(() => {
     const s = document.querySelector('[data-case="default"] [data-rssb="member-summary"]');
     const cs = getComputedStyle(s);
@@ -45,7 +45,7 @@ for (const colorScheme of ["light", "dark"]) {
     return {
       tag: s.tagName,
       labelledBy: document.getElementById(s.getAttribute("aria-labelledby"))?.textContent,
-      bg: cs.backgroundColor,
+      bg: cs.backgroundImage,
       border: cs.borderTopWidth,
       radius: cs.borderTopLeftRadius,
       pad: cs.paddingTop,
@@ -70,13 +70,31 @@ for (const colorScheme of ["light", "dark"]) {
     };
   });
   check(r.tag === "SECTION" && r.labelledBy === "Julie Ineza", `${colorScheme}: a region named by the person's name (${r.labelledBy})`);
-  check(r.bg === tint && r.border === "0px" && r.radius === "16px" && r.pad === "24px" && r.shadow === "none", `${colorScheme}: bg-primary-subtle, no edge, radius-xl, padding 24, no shadow (${r.bg} ${r.border} ${r.radius} ${r.pad})`);
+  check(r.bg === gradient && r.bg.startsWith("linear-gradient") && r.border === "0px" && r.radius === "16px" && r.pad === "24px" && r.shadow.endsWith(underline), `${colorScheme}: bg-gradient-brand, no edge, radius-xl, padding 24, the hard indigo underline (shadow-brand-underline) as the promo card has (${r.bg.slice(0, 40)} ${r.border} ${r.radius} ${r.pad} ${r.shadow})`);
   check(r.avatar === 64 && r.nameTag === "H2" && r.nameSize === "24px" && r.nameWeight === "700", `${colorScheme}: xl avatar, the name an h2 in feature-bold (${r.avatar} ${r.nameTag} ${r.nameSize} ${r.nameWeight})`);
   check(r.status === "Medical cover active" && r.statusVariant === "success" && r.statusDot, `${colorScheme}: the status in words, a success Badge with its dot`);
   check(r.dl === "DL" && r.dt === "DT", `${colorScheme}: the facts are a <dl> of <dt> and <dd>`);
-  check(r.dtColour === secondary && r.dtSize === "14px" && r.dtWeight === "500", `${colorScheme}: label caption-medium text-secondary (${r.dtColour})`);
-  check(r.ddColour === primary && r.ddSize === "16px" && r.ddWeight === "700" && r.tnum.includes("tabular-nums"), `${colorScheme}: value content-bold text-primary, tabular figures (${r.ddWeight} ${r.tnum})`);
+  check(r.dtColour === onBrand && r.dtSize === "14px" && r.dtWeight === "500", `${colorScheme}: label caption-medium text-on-primary (${r.dtColour})`);
+  check(r.ddColour === onBrand && r.ddSize === "16px" && r.ddWeight === "700" && r.tnum.includes("tabular-nums"), `${colorScheme}: value content-bold text-on-primary, tabular figures (${r.ddWeight} ${r.tnum})`);
   check(r.gap === 4, `${colorScheme}: label 4 over value (${r.gap})`);
+  const q = await page.evaluate(() => {
+    const s = document.querySelector('[data-rssb="member-summary"]');
+    const btn = s.querySelector('[data-part="reveal"]');
+    const text = btn.parentElement.querySelector('[data-part="text"]');
+    const badge = s.querySelector('[data-part="status"]');
+    // The visible gap: from the value's last letter to the Show label's first (not the button's box).
+    const range = document.createRange();
+    range.selectNodeContents(btn);
+    const label = range.getBoundingClientRect();
+    // A Copy-only fact (the RSSB number): from the value to the copy icon.
+    const copyOnly = [...s.querySelectorAll('[data-part="fact"]')].find((f) => f.querySelector('[data-part="copy"]') && !f.querySelector('[data-part="reveal"]'));
+    const icon = copyOnly?.querySelector('[data-part="copy"] svg')?.getBoundingClientRect();
+    const iconGap = icon ? Math.round(icon.left - copyOnly.querySelector('[data-part="text"]').getBoundingClientRect().right) : null;
+    const b = btn.getBoundingClientRect();
+    return { bg: getComputedStyle(btn).backgroundColor, colour: getComputedStyle(btn).color, gap: Math.round(label.left - text.getBoundingClientRect().right), iconGap, target: [Math.round(b.width), Math.round(b.height)], solid: badge?.dataset.appearance ?? badge?.getAttribute("data-appearance") };
+  });
+  check(q.bg === "rgba(0, 0, 0, 0)" && q.colour === onBrand && q.gap === 8 && q.iconGap === 8, `${colorScheme}: Show and Copy are quiet on the gradient (no fill at rest, white label); the visible gap from the value to the Show label and to the Copy icon is 8 (${JSON.stringify(q)})`);
+  check(q.target[0] >= 24 && q.target[1] >= 24, `${colorScheme}: Show keeps a 24 target at least (${q.target.join(" x ")})`);
   const tones = await page.evaluate(() => ["warning", "neutral", "no-status"].map((c) => document.querySelector(`[data-case="${c}"] [data-part="status"]`)?.dataset.variant ?? null));
   check(tones[0] === "warning" && tones[1] === "neutral" && tones[2] === null, `${colorScheme}: warning and neutral tones, and no Badge without a status (${tones.join(", ")})`);
   await ctx.close();
@@ -148,14 +166,16 @@ for (const colorScheme of ["light", "dark"]) {
     const s = document.querySelector('[data-rssb="member-summary"]');
     const main = document.querySelector("main");
     const first = [...main.querySelectorAll('[data-rssb]')].find((el) => el.getBoundingClientRect().height > 1 && el.dataset.rssb !== "page-header");
-    const tinted = [...main.querySelectorAll("*")].filter((el) => getComputedStyle(el).backgroundColor === getComputedStyle(s).backgroundColor && el !== s && !s.contains(el) && el.getBoundingClientRect().width > 100);
+    // The page's one gradient surface: no other element paints a gradient (a primary Button's fill is not a surface).
+    const tinted = [...main.querySelectorAll("*")].filter((el) => getComputedStyle(el).backgroundImage.includes("gradient") && el.dataset.rssb !== "button" && el !== s && !s.contains(el) && el.getBoundingClientRect().width > 100);
     const rows = [...new Set([...s.querySelectorAll('[data-part="fact"]')].map((f) => Math.round(f.getBoundingClientRect().top)))].length;
-    const wrapped = [...s.querySelectorAll('[data-part="value"]')].some((d) => d.getBoundingClientRect().height > 24);
+    // A value never breaks inside itself; its Show and Copy buttons stay beside it while there is room, then go under it.
+    const wrapped = [...s.querySelectorAll('[data-part="text"]')].some((d) => d.getBoundingClientRect().height > 24);
     return { first: first === s, tinted: tinted.length, rows, wrapped, over: document.documentElement.scrollWidth - document.documentElement.clientWidth };
   });
   check(r.first, `${colorScheme}: the summary is the first thing on the member's home`);
-  check(r.tinted === 0, `${colorScheme}: it is the page's one tinted block (${r.tinted} other)`);
-  check(r.rows === 2 && !r.wrapped && r.over <= 0, `${colorScheme}: the four facts stack two by two, each value with its buttons on one line (${r.rows} rows)`);
+  check(r.tinted === 0, `${colorScheme}: it is the page's one gradient surface (${r.tinted} other)`);
+  check(r.rows === 2 && !r.wrapped && r.over <= 0, `${colorScheme}: the four facts stack two by two, each value on one line (${r.rows} rows)`);
   await ctx.close();
 }
 

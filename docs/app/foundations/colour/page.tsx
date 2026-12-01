@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import { ContrastTable } from "@/components/docs/ContrastTable";
 import { FoundationPage, type Family } from "@/components/docs/FoundationPage";
 import { SemanticColourTable } from "@/components/docs/SemanticColourTable";
+import { DocTable } from "@/components/docs/DocTable";
+import { FigmaParityTable } from "@/components/docs/FigmaParityTable";
+import { figmaKept } from "@/lib/figma-parity";
 import { Code } from "@/components/docs/Typography";
 import { cssVar, primitives, semantic } from "@/lib/rssb";
 import { tokenExcerpt } from "@/lib/tokens";
@@ -28,8 +31,9 @@ const families: Family[] = [
     title: "Neutral",
     description: (
       <>
-        Text, borders and surfaces. <Code>neutral-900</Code> is the RSSB black. Readable grey text starts at{" "}
-        <Code>neutral-500</Code>; steps 700 to 900 are the dark-theme surfaces.
+        Text, borders and surfaces. <Code>neutral-900</Code> is the RSSB black. <Code>neutral-75</Code> is the member
+        portal&apos;s page background, the App shell&apos;s canvas (<Code>bg-canvas</Code>). Readable grey text starts at{" "}
+        <Code>neutral-500</Code>; steps 700 to 950 are the dark-theme surfaces.
       </>
     ),
     tokens: grid("neutral"),
@@ -73,7 +77,8 @@ const families: Family[] = [
     description: (
       <>
         One white. <Code>brand-navy</Code> is the RSSB logo navy: for the logo and header artwork only, never for UI
-        controls.
+        controls. <Code>brand-blue</Code> is the second brand blue, brighter than the primary: through{" "}
+        <Code>bg-brand-accent</Code>, the one action on a brand gradient (white on it is 6.56:1).
       </>
     ),
     tokens: [...primitives("white"), ...primitives("brand")].map((t) => ({ name: t.name, cssVar: cssVar(t.name) })),
@@ -119,6 +124,41 @@ const families: Family[] = [
           caption="Border and icon colour tokens, light and dark"
         />
       </>
+    ),
+  },
+  {
+    id: "same-as-figma",
+    title: "Same as Figma",
+    description: (
+      <>
+        The palette is the RSSB member portal&apos;s. Every value below is checked against it by{" "}
+        <Code>npm run validate:tokens</Code>, which reads the same data as this table; a value that differs says why.
+      </>
+    ),
+    content: (
+      <>
+        <FigmaParityTable family="colour" caption="Colour: ours and Figma's" />
+        <h3 id="same-as-figma-edges" className={h3}>
+          Edges
+        </h3>
+        <FigmaParityTable family="border" caption="Edges: ours and Figma's" />
+      </>
+    ),
+  },
+  {
+    id: "kept",
+    title: "Kept on purpose",
+    description: "Colours and sizes the member portal draws that the system does not take, and why.",
+    content: (
+      <DocTable
+        caption="Figma values the system does not take"
+        columns={[
+          { label: "In Figma", width: "34%" },
+          { label: "Instead", width: "26%" },
+          { label: "Why", width: "40%" },
+        ]}
+        rows={figmaKept().map((k) => ({ key: k.figma, cells: [<Code key="a">{k.figma}</Code>, <Code key="b">{k.instead}</Code>, k.why] }))}
+      />
     ),
   },
   {

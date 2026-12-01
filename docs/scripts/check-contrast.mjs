@@ -32,6 +32,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 import { readStateTables } from "./lib/state-table.mjs";
+import { easedGradient } from "./lib/ease-gradient.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const css = readFileSync(path.join(here, "../app/tokens.css"), "utf8");
@@ -47,7 +48,9 @@ function hexToRgba(hex) {
   return [r, g, b, h.length === 8 ? parseInt(h.slice(6, 8), 16) / 255 : 1];
 }
 // Components whose foreground is only ever an icon, never text: 3:1 (graphics), not 4.5:1.
-const ICON_ONLY = new Set(["featured-icon"]);
+const ICON_ONLY = new Set(["featured-icon", "info-tip"]);
+// Read-only components that never take focus (a Badge is a <span>, never focusable): no focus ring to check.
+const NO_FOCUS = new Set(["badge"]);
 const alphaOf = (hex) => hexToRgba(hex)[3];
 const toHex = (rgb) => "#" + rgb.map((v) => Math.round(v).toString(16).padStart(2, "0")).join("");
 /**
@@ -120,10 +123,12 @@ const resolve = (name, th) => {
 };
 const pairs = [];
 for (const t of json.color.tokens) {
-  const m = /(Read on|Shown on) ((?:`[^`]+`(?:, | and )?)+)/.exec(t.usage);
-  if (!m) continue;
-  const min = m[1] === "Read on" ? 4.5 : 3;
-  for (const bg of m[2].matchAll(/`([^`]+)`/g)) pairs.push([t.name, bg[1], min]);
+  // A note may hold both clauses: white on green is an icon (Shown on `bg-success`, 3:1) and a
+  // label (Read on `bg-success-strong`, 4.5:1). Each clause adds its own pairs.
+  for (const m of t.usage.matchAll(/(Read on|Shown on) ((?:`[^`]+`(?:, | and )?)+)/g)) {
+    const min = m[1] === "Read on" ? 4.5 : 3;
+    for (const bg of m[2].matchAll(/`([^`]+)`/g)) pairs.push([t.name, bg[1], min]);
+  }
 }
 // Pairs that must always be checked, whatever the usage notes say: [fg, surfaces, minimum].
 // The 3:1 rows are disabled or busy values that are exempt from 4.5:1 but must stay legible
@@ -145,6 +150,32 @@ for (const th of ["light", "dark"]) {
   }
 }
 console.log(`\nLowest: light ${summary.light[0].toFixed(2)}:1 (${summary.light[1]}), dark ${summary.dark[0].toFixed(2)}:1 (${summary.dark[1]})`);
+
+/** Every stop of a gradient as npm run tokens writes it (eased: 14 stops along the curve, mixed in OKLab). */
+function easedStops(g, th) {
+  const css = easedGradient(g.value[th], g.ease, (n) => resolve(n, th));
+  return [...css.matchAll(/#[0-9a-f]{6}(?:[0-9a-f]{2})?\b/gi)].map((m) => m[0]);
+}
+
+// ---- 1g. Text on a gradient: every stop ----------------------------------------------------------
+// A gradient token lists the text tokens read on it ("text"); each must keep 4.5:1 against every
+// colour stop of the gradient, in both themes (a stop is where the gradient is lightest or darkest).
+console.log(`\nTEXT ON GRADIENTS (${(json.gradient?.tokens ?? []).length} gradients, every eased stop, 4.5:1)`);
+for (const g of json.gradient?.tokens ?? []) {
+  for (const th of ["light", "dark"]) {
+    const stops = easedStops(g, th);
+    if (!stops.length) fail(`${g.name}.${th}: no hex stops`);
+    for (const fg of g.marks ?? []) {
+      const worst = Math.min(...stops.map((st) => ratio(resolve(fg, th), st, resolve("bg-page", th))));
+      line(worst >= 3, worst, 3, `${th}: ${fg} (a mark: focus ring or icon) on ${g.name}, every stop`);
+    }
+    for (const fg of g.text ?? []) {
+      const worst = Math.min(...stops.map((st) => ratio(resolve(fg, th), st, resolve("bg-page", th))));
+      const at = stops.find((st) => ratio(resolve(fg, th), st, resolve("bg-page", th)) === worst);
+      line(worst >= 4.5, worst, 4.5, `${th}: ${fg} on ${g.name}, lowest at stop ${at}  (${resolve(fg, th)})`);
+    }
+  }
+}
 
 // ---- 1a. Bulk icons: the full-strength mark on its own faded fill ----------------------------
 // A bulk (two-tone) Icon draws its back shape at opacity 0.4 of the icon colour and the mark that
@@ -285,6 +316,11 @@ const STATES = [
   ["solid", "bgSolid", "fgSolid"],
 ];
 const tokenHex = (name, th) => resolve(name, th);
+/** The hex stops of a gradient class (bg-gradient-brand), or null when the class is not a gradient. */
+const gradientStops = (cls, th) => {
+  const g = (json.gradient?.tokens ?? []).find((t) => `bg-${t.name}` === cls);
+  return g ? easedStops(g, th) : null;
+};
 // Soft edges: border tokens whose usage note names the surfaces they are "Visible on" (decorative,
 // section 1b) rather than "Shown on" (3:1): the light resting edge of every control (border-soft,
 // as AlignUI and Untitled). Hover, focus and error carry the 3:1 edge (section 1d).
@@ -296,6 +332,66 @@ for (const comp of components) {
   for (const th of ["light", "dark"]) {
     console.log(`\n${th.toUpperCase()}`);
     for (const { name, c } of comp.variants) {
+      // A variant made for gradient surfaces (Button on-brand, on-brand-ghost: "on" lists the
+      // gradient classes): every state's label, composited over every stop of each gradient, 4.5:1
+      // (disabled 3:1); its focus ring 3:1 against every stop (the offset gap shows the gradient).
+      // A gradient fill (Button primary on bg-gradient-action): the label on every stop, at rest and
+      // under the hover and pressed veils (composited over each stop); the focus ring against every
+      // stop or separated from it by a 3:1 offset gap on each surface; its solid fallback (bgBase)
+      // holds the label too. Disabled is the flat disabled fill, checked below.
+      const fillStops = c.bg && !c.on ? gradientStops(c.bg, th) : null;
+      if (fillStops) {
+        for (const [state, bgKey, fgKey] of STATES) {
+          if (!(fgKey in c)) continue;
+          const veil = bgKey === "bg" ? null : c[bgKey];
+          const worst = Math.min(...fillStops.map((st) => ratio(tokenHex(c[fgKey], th), veil ? composite(tokenHex(veil, th), st) : st)));
+          line(worst >= 4.5, worst, 4.5, `${label} ${name} ${state}: label ${c[fgKey]} on every stop of ${c.bg}${veil ? ` under ${veil}` : ""}`);
+        }
+        if (c.bgBase) line(ratio(tokenHex(c.fg, th), tokenHex(c.bgBase, th)) >= 4.5, ratio(tokenHex(c.fg, th), tokenHex(c.bgBase, th)), 4.5, `${label} ${name}: label ${c.fg} on its fallback fill ${c.bgBase}`);
+        const ringToken = c.ring ?? "border-focus";
+        for (const gap of outer) {
+          const worst = Math.min(...fillStops.map((st) => Math.max(ratio(tokenHex(ringToken, th), st), ratio(tokenHex(gap, th), st))));
+          line(worst >= 3, worst, 3, `${label} ${name}: focus ring ${ringToken} on every stop of ${c.bg}, or the ${gap} offset gap`);
+        }
+        if ("fgDisabled" in c) {
+          const r = ratio(tokenHex(c.fgDisabled, th), tokenHex(c.bgDisabled, th));
+          line(r >= 3, r, 3, `${label} ${name} disabled: label ${c.fgDisabled} on ${c.bgDisabled}`);
+        }
+        continue;
+      }
+      if (c.on) {
+        // onIcon: gradients where the variant only ever holds an icon: 3:1 (graphics), disabled exempt.
+        const grads = [...c.on.split(/\s+/), ...(c.onIcon ?? "").split(/\s+/).map((g) => `icon:${g}`)].filter((g) => g && g !== "icon:");
+        for (const entry of grads) {
+          const iconOnly = entry.startsWith("icon:");
+          const g = entry.replace(/^icon:/, "");
+          const stops = gradientStops(g, th);
+          if (!stops) {
+            line(false, 0, 4.5, `${label} ${name}: "on" names ${g}, which is not a gradient token`);
+            continue;
+          }
+          for (const [state, bgKey, fgKey] of [...STATES, ...(iconOnly ? [] : [["disabled", "bgDisabled", "fgDisabled"]])]) {
+            if (!(fgKey in c)) continue;
+            const min = state === "disabled" || iconOnly ? 3 : 4.5;
+            const worst = Math.min(...stops.map((st) => ratio(tokenHex(c[fgKey], th), c[bgKey] ? composite(tokenHex(c[bgKey], th), st) : st)));
+            line(worst >= min, worst, min, `${label} ${name} ${state}: ${iconOnly ? "icon" : "label"} ${c[fgKey]} on ${c[bgKey] ?? "no fill"} over every stop of ${g}`);
+          }
+          const ringToken = c.ring ?? "border-focus";
+          const ringWorst = Math.min(...stops.map((st) => ratio(tokenHex(ringToken, th), st)));
+          line(ringWorst >= 3, ringWorst, 3, `${label} ${name}: focus ring ${ringToken} on every stop of ${g}`);
+          // The variant's own edge (on-brand: a lit edge all round), seen over its fill at rest, hover and
+          // pressed, is the button's boundary on the gradient: 3:1 against every stop (WCAG 1.4.11).
+          if (!iconOnly && c.border && c.bg && alphaOf(tokenHex(c.border, th)) > 0) {
+            for (const [state, bgKey] of [["default", "bg"], ["hover", "bgHover"], ["pressed", "bgPressed"]]) {
+              if (!c[bgKey]) continue;
+              const seen = composite(tokenHex(c.border, th), composite(tokenHex(c[bgKey], th), stops[0]));
+              const edgeWorst = Math.min(...stops.map((st) => ratio(seen, st)));
+              line(edgeWorst >= 3, edgeWorst, 3, `${label} ${name} ${state}: edge ${c.border} over ${c[bgKey]} (seen as ${seen}) against every stop of ${g}`);
+            }
+          }
+        }
+        continue;
+      }
       for (const [state, bgKey, fgKey] of STATES) {
         if (!(fgKey in c)) continue; // the component has no such state
         // bgDark: the fill in the dark theme when the table names another token for it (Card subtle).
@@ -306,6 +402,14 @@ for (const comp of components) {
           // Label (and a loading spinner, which uses the label colour). A component that only ever
           // draws an icon (never text) is held to the 3:1 rule for graphics (WCAG 1.4.11).
           const fgMin = ICON_ONLY.has(comp.id) ? 3 : 4.5;
+          // A gradient fill (bg-gradient-brand): the label against every colour stop; the part is
+          // a surface, not a control, so no edge or focus ring is checked on it.
+          const stops = gradientStops(fill, th);
+          if (stops) {
+            const worst = Math.min(...stops.map((st) => ratio(tokenHex(c[fgKey], th), st)));
+            line(worst >= fgMin, worst, fgMin, `${label} ${name} ${state}: label ${c[fgKey]} on every stop of ${fill}`);
+            continue;
+          }
           const r = ratio(tokenHex(c[fgKey], th), tokenHex(fill, th));
           line(r >= fgMin, r, fgMin, `${label} ${name} ${state}: ${fgMin === 3 ? "icon" : "label"} ${c[fgKey]} on ${where}`);
           // Border that identifies the control, against its own fill (a fully transparent edge
@@ -316,7 +420,7 @@ for (const comp of components) {
           }
           // Focus ring: 3:1 against the fill, or a 3:1 offset gap (the surface) between ring and fill.
           const ringToken = c.ring ?? "border-focus";
-          for (const gap of outer) {
+          for (const gap of NO_FOCUS.has(comp.id) ? [] : outer) {
             const ringFill = ratio(tokenHex(ringToken, th), tokenHex(fill, th));
             const gapFill = c[bgKey] ? ratio(tokenHex(gap, th), tokenHex(fill, th)) : Infinity;
             const ok = ringFill >= 3 || gapFill >= 3;
@@ -353,7 +457,8 @@ for (const comp of components) {
     }
   }
 }
-const ringTokens = new Set(["border-focus", ...components.flatMap((comp) => comp.variants.map((v) => v.c.ring).filter(Boolean))]);
+// Rings of variants made for gradients ("on") are checked on the gradients' stops above, not on these surfaces.
+const ringTokens = new Set(["border-focus", ...components.flatMap((comp) => comp.variants.filter((v) => !v.c.on).map((v) => v.c.ring).filter(Boolean))]);
 for (const th of ["light", "dark"]) {
   for (const ring of ringTokens) for (const s of outer) {
     const r = ratio(tokenHex(ring, th), tokenHex(s, th));
@@ -398,11 +503,14 @@ const chromaLine = (part, dName, eName, ch) => {
   fadeLine(neutral || d <= e + 1e-9, text);
 };
 console.log(`\nDISABLED FADE (light and dark; chroma <= enabled, contrast < enabled; every component with a disabled state)`);
-for (const th of ["dark", "light"]) for (const { name: variantName, c } of components.flatMap((comp) => comp.variants.filter((v) => "fgDisabled" in v.c).map((v) => ({ ...v, name: `${comp.id} ${v.name}` })))) {
+// Variants made for gradients ("on") are faded on the gradient: their disabled label is held to 3:1 on every stop above.
+for (const th of ["dark", "light"]) for (let { name: variantName, c } of components.flatMap((comp) => comp.variants.filter((v) => "fgDisabled" in v.c && !v.c.on).map((v) => ({ ...v, name: `${comp.id} ${v.name}` })))) {
   const name = variantName;
   fadeTheme = th;
   const hex = (n) => tokenHex(n, th);
   const ch = (n) => oklchChroma(composite(hex(n), hex("bg-page")));
+  // A gradient fill is compared through its solid fallback (bgBase).
+  if (gradientStops(c.bg, th) && c.bgBase) c = { ...c, bg: c.bgBase };
   // Label: chroma, then contrast on its fill (transparent: on each surface behind it).
   chromaLine(`${name}: label`, c.fgDisabled, c.fg, ch);
   const surfaces = c.bg || c.bgDisabled ? [[c.bgDisabled, c.bg]] : outer.map((s) => [s, s]);

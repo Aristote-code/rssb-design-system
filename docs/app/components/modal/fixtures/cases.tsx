@@ -106,6 +106,23 @@ export function ModalCases() {
         </Case>
       ))}
 
+      <Case id="result-celebrate">
+        <Modal>
+          <Trigger id="result-celebrate" label="Open celebrating result" />
+          <ModalContent>
+            <ModalHeader result="success" celebrate reference={{ label: "Application number", value: "PA2502A014" }}>
+              <ModalTitle>Application sent</ModalTitle>
+              <ModalDescription>We will text you when it is reviewed. Keep this number to follow your application.</ModalDescription>
+            </ModalHeader>
+            <ModalFooter>
+              <ModalClose>
+                <Button data-testid="confirm">Back to home</Button>
+              </ModalClose>
+            </ModalFooter>
+          </ModalContent>
+        </Modal>
+      </Case>
+
       <Case id="no-description">
         <Modal>
           <Trigger id="no-description" label="Open title only" />

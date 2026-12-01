@@ -91,7 +91,7 @@ for (const scheme of ["light", "dark"]) {
     const t = document.querySelector('[data-testid="text"]').getBoundingClientRect();
     return {
       ok: cs.backgroundColor === probe("bg-raised", "backgroundColor") && cs.borderTopColor === probe("border-default", "color") && cs.borderTopLeftRadius === probe("radius-lg", "borderTopLeftRadius") && cs.boxShadow !== "none",
-      pad: cs.paddingTop,
+      pad: getComputedStyle(p.firstElementChild).paddingTop, // the padding sits on the scrolling inside, so the arrow is never clipped
       width: Math.round(b.width),
       gap: Math.round(b.top - t.bottom),
       close: p.querySelector('button[aria-label="Close"]') !== null,
@@ -116,6 +116,65 @@ section("390 AND TRANSLATED");
     await page.keyboard.press("Escape");
     await page.waitForTimeout(100);
   }
+  await ctx.close();
+}
+
+section("ARROW");
+for (const side of ["bottom", "top"]) {
+  const { ctx, page } = await open(browser, FIX);
+  await page.getByTestId(`arrow-${side}`).click();
+  await page.locator(PANEL).waitFor();
+  await page.waitForTimeout(150);
+  const r = await page.evaluate((id) => {
+    const t = document.querySelector(`[data-testid="${id}"]`).getBoundingClientRect();
+    const p = document.querySelector('[data-rssb="popover"]');
+    const a = p.querySelector('[data-part="arrow"]').getBoundingClientRect();
+    const pr = p.getBoundingClientRect();
+    const fill = getComputedStyle(p.querySelector('[data-part="arrow"] > span')).backgroundColor;
+    return { panelSide: pr.top >= t.bottom ? "bottom" : "top", tipX: Math.round(a.left + a.width / 2), triggerMid: Math.round(t.left + t.width / 2), triggerSpan: [t.left, t.right], touches: pr.top >= t.bottom ? Math.round(pr.top - a.bottom) : Math.round(a.top - pr.bottom), gap: pr.top >= t.bottom ? Math.round(a.top - t.bottom) : Math.round(t.top - a.bottom), fill, panelFill: getComputedStyle(p).backgroundColor };
+  }, `arrow-${side}`);
+  check(r.tipX >= r.triggerSpan[0] && r.tipX <= r.triggerSpan[1], `${side}: the arrow points at the trigger (${r.tipX} in ${r.triggerSpan.map(Math.round).join("-")})`);
+  check(r.touches <= 0 && r.gap >= 0, `${side}: the arrow sits on the panel's edge, between it and the trigger (${JSON.stringify(r)})`);
+  check(r.fill === r.panelFill, `${side}: the arrow takes the panel's fill (${r.fill})`);
+  await ctx.close();
+}
+
+section("DETAIL FORM");
+for (const colorScheme of ["light", "dark"]) {
+  const { ctx, page } = await open(browser, FIX, { colorScheme, width: 390, height: 900 });
+  await page.getByTestId("detail").click();
+  await page.locator(PANEL).waitFor();
+  await page.waitForTimeout(150);
+  const r = await page.evaluate(() => {
+    const p = document.querySelector('[data-rssb="popover"]');
+    const cs = getComputedStyle(p);
+    const probe = (t, prop) => {
+      const d = document.createElement("div");
+      document.body.append(d);
+      d.style[prop] = `var(--rssb-${t})`;
+      const v = getComputedStyle(d)[prop];
+      d.remove();
+      return v;
+    };
+    const report = p.querySelector('[data-testid="report"]');
+    return {
+      name: document.getElementById(p.getAttribute("aria-labelledby"))?.textContent,
+      wash: cs.backgroundImage === probe("gradient-modal-wash", "backgroundImage"),
+      rim: cs.borderTopWidth, rimColour: cs.borderTopColor === probe("border-rim", "borderTopColor"), clip: cs.backgroundClip,
+      w: Math.round(p.getBoundingClientRect().width), vw: innerWidth,
+      fullWidth: Math.abs(report.getBoundingClientRect().width - p.querySelector('[data-part="footer"]').getBoundingClientRect().width + 32) <= 1,
+      glow: getComputedStyle(report).boxShadow.includes("24px"),
+      badge: p.querySelector('[data-part="status"] [data-rssb="badge"]')?.textContent,
+      rows: p.querySelectorAll('[data-part="row"]').length,
+    };
+  });
+  check(r.name === "Contribution details" && r.wash && r.rim === "2px" && r.rimColour && r.clip === "padding-box", `${colorScheme}: named by its header; the wash inside a 2px rim (${JSON.stringify(r)})`);
+  check(r.w <= 400 && r.w <= r.vw - 32, `${colorScheme}: 400 wide at most, the window less 32 at 390 (${r.w})`);
+  check(r.rows === 2 && r.badge === "No contribution paid" && r.fullWidth && r.glow, `${colorScheme}: icon rows, the status Badge, one full-width main action with its glow`);
+  await page.keyboard.press("Escape");
+  await page.waitForTimeout(150);
+  const back = await page.evaluate(() => document.activeElement?.getAttribute("data-testid"));
+  check(back === "detail", `${colorScheme}: Escape closes it and focus returns to the trigger (${back})`);
   await ctx.close();
 }
 

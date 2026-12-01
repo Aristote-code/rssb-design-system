@@ -98,7 +98,9 @@ const browser = await chromium.launch();
       }
       // A red variant: the destructive label (text-error) or the solid red fill (bg-error).
       const red = /(^|\s)(text-error|bg-error)(\s|$)/.test(String(a.className));
-      return { id: a.dataset.testId, label: a.getAttribute("aria-label") ?? a.textContent.trim(), red, visible: a.matches(":focus-visible"), style: cs.outlineStyle, width: cs.outlineWidth, offset: cs.outlineOffset, color: cs.outlineColor, clippedBy };
+      // A Button made for a brand gradient (on-brand, on-brand-ghost) takes the white ring.
+      const inverse = /^on-brand/.test(a.dataset.variant ?? "");
+      return { id: a.dataset.testId, label: a.getAttribute("aria-label") ?? a.textContent.trim(), red, inverse, visible: a.matches(":focus-visible"), style: cs.outlineStyle, width: cs.outlineWidth, offset: cs.outlineOffset, color: cs.outlineColor, clippedBy };
     });
     if (info === "body" && i > 10) break;
     if (info && info !== "body" && !seen.has(info.id)) seen.set(info.id, info);
@@ -109,7 +111,7 @@ const browser = await chromium.launch();
   check(disabled.every((b) => !seen.has(b.id)), `Tab skips all ${disabled.length} disabled Buttons (aria-disabled links included)`);
   check(all.filter((b) => b.loading).every((b) => seen.has(b.id)), `loading Buttons stay in the tab order (${all.filter((b) => b.loading).length})`);
   const rings = [...seen.values()];
-  const wrongRing = rings.filter((r) => !(r.visible && r.style === "solid" && r.width === "2px" && r.offset === "2px" && r.color === (r.red ? errorRing : focusRing)));
+  const wrongRing = rings.filter((r) => !(r.visible && r.style === "solid" && r.width === "2px" && r.offset === "2px" && r.color === (r.red ? errorRing : r.inverse ? "rgb(255, 255, 255)" : focusRing)));
   check(
     wrongRing.length === 0 && rings.some((r) => r.red) && rings.some((r) => !r.red),
     `every focused Button shows a 2px solid outline, offset 2px: border-focus (${focusRing}) on ${rings.filter((r) => !r.red).length}, border-focus-error (${errorRing}) on the ${rings.filter((r) => r.red).length} red ones`,
@@ -425,6 +427,8 @@ const browser = await chromium.launch();
       }, v);
     // Scan a screenshot of the button plus PAD from each side's midpoint inwards: [outer edge, ring, gap] in CSS px.
     const scan = async (el, ring) => {
+      // Let shadow transitions settle (the primary Button drops its rest shadow on focus).
+      await el.page().waitForTimeout(250);
       const box = await el.boundingBox();
       const png = await page.screenshot({ clip: { x: box.x - PAD, y: box.y - PAD, width: box.width + 2 * PAD, height: box.height + 2 * PAD } });
       const sides = await decoder.evaluate(
@@ -646,6 +650,208 @@ const browser = await chromium.launch();
 }
 
 // ---- 5. Console and axe ---------------------------------------------------------------------------
+section("PRIMARY FINISH (gradient, lit edge, rest shadow)");
+for (const theme of ["light", "dark"]) {
+  const { ctx, page } = await open(browser, FIXTURES, { reducedMotion: "reduce", colorScheme: theme });
+  const sizes = await page.evaluate(() => {
+    const out = {};
+    for (const b of document.querySelectorAll('button[data-rssb="button"][data-variant="primary"]:not([data-disabled]):not([data-loading])')) {
+      const cs = getComputedStyle(b);
+      const h = Math.round(b.getBoundingClientRect().height);
+      if (out[h]) continue;
+      const lit = getComputedStyle(b, "::before");
+      const veil = getComputedStyle(b, "::after");
+      out[h] = { origin: cs.backgroundOrigin, clip: cs.backgroundClip, repeat: cs.backgroundRepeat, image: cs.backgroundImage.startsWith("linear-gradient"), shadow: cs.boxShadow, border: { w: cs.borderTopWidth, colour: cs.borderTopColor, radius: parseFloat(cs.borderTopLeftRadius) }, lit: { w: lit.borderTopWidth, content: lit.content, mask: lit.maskImage || lit.webkitMaskImage, z: lit.zIndex, radius: parseFloat(lit.borderTopLeftRadius) }, veilRadius: parseFloat(veil.borderTopLeftRadius) };
+    }
+    return out;
+  });
+  const probe = await page.evaluate(() => {
+    const d = document.createElement("div");
+    document.body.append(d);
+    d.style.boxShadow = "var(--rssb-shadow-action-rest)";
+    const rest = getComputedStyle(d).boxShadow;
+    // A fresh probe, styled before its first read (a colour set after a read would transition from the old one).
+    const e = document.createElement("div");
+    e.style.cssText = "transition:none;color:var(--rssb-border-action)";
+    document.body.append(e);
+    const edge = getComputedStyle(e).color;
+    e.remove();
+    d.remove();
+    return { rest, edge };
+  });
+  const hs = Object.keys(sizes).map(Number).sort((x, y) => x - y);
+  check(hs.join() === "36,40,48", `${theme}: primary heights unchanged, 36 / 40 / 48 (${hs.join()})`);
+  for (const h of hs) {
+    const r = sizes[h];
+    check(r.image && r.origin === "padding-box" && r.clip === "padding-box" && r.repeat === "no-repeat", `${theme} ${h}: the gradient is drawn once inside the border (padding box), so no bright pixel lies outside it (${r.origin}, ${r.clip}, ${r.repeat})`);
+    check(r.border.w === "1px" && r.border.colour === probe.edge, `${theme} ${h}: the dark edge is the Button's own 1 pixel border in border-action (${JSON.stringify(r.border)}; token ${probe.edge})`);
+    check(r.lit.w === "1px" && r.lit.content !== "none" && /gradient/.test(r.lit.mask ?? "") && r.lit.z === "-1", `${theme} ${h}: a 1 pixel lit inner edge, faded by a mask, under the label (${JSON.stringify(r.lit)})`);
+    check(Math.abs(r.lit.radius - (r.border.radius - 1)) < 0.01 && Math.abs(r.veilRadius - (r.border.radius - 1)) < 0.01, `${theme} ${h}: the lit edge and the veil take the inner radius (button-radius minus the border), concentric with the border (outer ${r.border.radius}, lit ${r.lit.radius}, veil ${r.veilRadius})`);
+    // Tailwind composes the ring layers first (transparent when unused): the token is the last part.
+    check(r.shadow.endsWith(probe.rest) && !r.shadow.includes("inset"), `${theme} ${h}: the small drop (shadow-action-rest) at rest, and no inset ring beside the border (${r.shadow})`);
+  }
+  // Pressed: the drop goes, the ring stays. Disabled: neither, and no lit edge.
+  const btn = page.locator('button[data-rssb="button"][data-variant="primary"]:not([data-disabled]):not([data-loading])').first();
+  const box = await btn.boundingBox();
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.down();
+  const pressed = await btn.evaluate((b) => getComputedStyle(b).boxShadow);
+  await page.mouse.up();
+  check(!pressed.includes("1px 2px") && !pressed.includes("inset"), `${theme}: pressed, the drop goes; no inset ring anywhere (${pressed})`);
+  const dis = await page.evaluate(() => {
+    const b = document.querySelector('button[data-rssb="button"][data-variant="primary"][data-disabled]');
+    return b ? { shadow: getComputedStyle(b).boxShadow, lit: getComputedStyle(b, "::before").display, image: getComputedStyle(b).backgroundImage } : null;
+  });
+  check(dis && (dis.shadow === "none" || dis.shadow.split(/,(?![^(]*\))/).every((x) => x.includes("rgba(0, 0, 0, 0)"))) && dis.lit === "none" && dis.image === "none", `${theme}: disabled is flat, no lit edge and no shadow (${JSON.stringify(dis)})`);
+  // The focus ring shows outside the ring of the rest shadow.
+  await btn.focus();
+  await page.keyboard.press("Shift+Tab");
+  await page.keyboard.press("Tab");
+  const ring = await page.evaluate(() => {
+    const b = document.activeElement;
+    const cs = getComputedStyle(b);
+    return { variant: b.dataset.variant, outline: cs.outlineStyle, w: cs.outlineWidth, offset: cs.outlineOffset };
+  });
+  if (ring.variant === "primary") check(ring.outline === "solid" && ring.w === "2px" && parseFloat(ring.offset) >= 2, `${theme}: the focus ring draws 2 outside the button, clear of its 1 pixel ring (${JSON.stringify(ring)})`);
+  await ctx.close();
+}
+
+section("PRIMARY CORNERS (pixels at 2x and 3x: page, then the border, then the fill; one border row per edge)");
+/* The primary Button is one concentric stack: border, then inside it the gradient, the lit edge and the
+   veils. Read the painted pixels of a clone of each size (fixed at whole CSS pixels on the page colour)
+   at 2x and 3x: along each corner's diagonal from outside in, the pixels go from the page through a
+   blend of page and border (anti-aliasing) to the border, then to the fill, never a fill pixel before
+   the border and never a second dark ring after the fill starts; across the top, start and end edges
+   exactly one CSS pixel (dpr device pixels) of border colour; across the bottom edge no fill outside. */
+for (const theme of ["light", "dark"]) {
+  for (const dpr of [2, 3]) {
+    const ctx = await browser.newContext({ viewport: { width: 900, height: 400 }, colorScheme: theme, deviceScaleFactor: dpr, reducedMotion: "reduce" });
+    const page = await ctx.newPage();
+    await page.goto(base + FIXTURES, { waitUntil: "networkidle", timeout: Number(process.env.PAGE_TIMEOUT ?? 120000) });
+    const rig = await page.evaluate(() => {
+      const pick = (h) => [...document.querySelectorAll('button[data-rssb="button"][data-variant="primary"]:not([data-disabled]):not([data-loading])')].find((b) => Math.round(b.getBoundingClientRect().height) === h);
+      const stage = document.createElement("div");
+      stage.id = "corner-stage";
+      stage.style.cssText = "position:fixed;left:0;top:0;width:900px;height:400px;z-index:2147483647;background:var(--rssb-bg-page)";
+      document.body.append(stage);
+      const out = [];
+      [36, 40, 48].forEach((h, i) => {
+        const src = pick(h);
+        if (!src) return;
+        const b = src.cloneNode(true);
+        b.style.cssText = `position:absolute;left:${40 + i * 240}px;top:40px;width:160px`;
+        b.removeAttribute("id");
+        stage.append(b);
+        out.push({ h, x: 40 + i * 240, y: 40, w: 160 });
+      });
+      const pageColour = getComputedStyle(stage).backgroundColor;
+      const probe = document.createElement("div");
+      probe.style.color = "var(--rssb-border-action)";
+      stage.append(probe);
+      const border = getComputedStyle(probe).color;
+      probe.remove();
+      return { out, pageColour, border };
+    });
+    await page.mouse.move(890, 390);
+    const png = await page.screenshot({ clip: { x: 0, y: 0, width: 900, height: 200 } });
+    const res = await page.evaluate(async ({ b64, rig, dpr }) => {
+      const img = new Image();
+      img.src = "data:image/png;base64," + b64;
+      await img.decode();
+      const cv = document.createElement("canvas");
+      cv.width = img.naturalWidth;
+      cv.height = img.naturalHeight;
+      const g = cv.getContext("2d");
+      g.drawImage(img, 0, 0);
+      const data = g.getImageData(0, 0, cv.width, cv.height).data;
+      const px = (x, y) => [0, 1, 2].map((k) => data[(y * cv.width + x) * 4 + k]);
+      const rgb = (s) => s.match(/\d+/g).slice(0, 3).map(Number);
+      const P = rgb(rig.pageColour), B = rgb(rig.border);
+      // How far a pixel is from the line page -> border (a blend of the two), and where on it.
+      const onLine = (c) => {
+        const d = [0, 1, 2].map((k) => B[k] - P[k]);
+        const len = d.reduce((a, v) => a + v * v, 0);
+        const t = Math.max(0, Math.min(1, [0, 1, 2].reduce((a, k) => a + (c[k] - P[k]) * d[k], 0) / len));
+        const res = Math.hypot(...[0, 1, 2].map((k) => c[k] - (P[k] + t * d[k])));
+        return { t, res };
+      };
+      const sat = (c) => Math.max(...c) - Math.min(...c);
+      const kind = (c) => {
+        const { t, res } = onLine(c);
+        if (res < 22 && t < 0.15) return "page";
+        if (sat(c) < 24 && Math.hypot(...[0, 1, 2].map((k) => c[k] - P[k])) < 60) return "page"; // the grey drop under the button
+        if (res < 22 && t > 0.8) return "border";
+        if (res < 22) return "blend";
+        return "fill";
+      };
+      const bad = [];
+      for (const r of rig.out) {
+        const L = r.x * dpr, T = r.y * dpr, R = (r.x + r.w) * dpr - 1, Bt = (r.y + r.h) * dpr - 1;
+        // Corners: 14 CSS pixels along the diagonal, from 3 device pixels outside.
+        for (const [name, x0, y0, dx, dy] of [["top-start", L - 3, T - 3, 1, 1], ["top-end", R + 3, T - 3, -1, 1], ["bottom-start", L - 3, Bt + 3, 1, -1], ["bottom-end", R + 3, Bt + 3, -1, -1]]) {
+          const seq = [];
+          for (let i = 0; i < 14 * dpr; i++) seq.push(kind(px(x0 + i * dx, y0 + i * dy)));
+          const firstFill = seq.indexOf("fill");
+          const firstBorder = seq.indexOf("border");
+          const lastBorder = seq.lastIndexOf("border");
+          const bottom = name.startsWith("bottom");
+          // The bottom of the gradient is the border's colour: there the fill may read as border.
+          if (firstBorder < 0 || (firstFill >= 0 && firstFill < firstBorder)) bad.push(`${r.h} ${name}: a fill pixel before the border (${seq.join(",")})`);
+          else if (!bottom && firstFill >= 0 && lastBorder > firstFill) bad.push(`${r.h} ${name}: a second dark ring inside the fill (${seq.join(",")})`);
+          else if (firstFill < 0 && !bottom) bad.push(`${r.h} ${name}: no fill reached (${seq.join(",")})`);
+        }
+        // Edges: count the border-coloured pixels across each edge (mid-width for top and bottom, a quarter down for the sides).
+        const across = (x0, y0, dx, dy, n) => {
+          const seq = [];
+          for (let i = 0; i < n; i++) seq.push(kind(px(x0 + i * dx, y0 + i * dy)));
+          return seq;
+        };
+        const mx = Math.round((L + R) / 2), qy = T + Math.round((Bt - T) / 4);
+        for (const [name, seq] of [["top", across(mx, T - 3, 0, 1, 3 + 4 * dpr)], ["start", across(L - 3, qy, 1, 0, 3 + 4 * dpr)], ["end", across(R + 3, qy, -1, 0, 3 + 4 * dpr)]]) {
+          const n = seq.filter((k) => k === "border").length;
+          const ff = seq.indexOf("fill");
+          if (n !== dpr || ff < 0 || seq.slice(0, ff).includes("fill") || seq.slice(ff).includes("border")) bad.push(`${r.h} ${name} edge: ${n} border pixels (want ${dpr}) (${seq.join(",")})`);
+        }
+        const below = across(mx, Bt + 3, 0, -1, 3 + 2 * dpr);
+        if (below.slice(0, 3).some((k) => k === "fill")) bad.push(`${r.h} bottom edge: fill outside the border (${below.join(",")})`);
+      }
+      return { n: rig.out.length, bad };
+    }, { b64: png.toString("base64"), rig, dpr });
+    check(res.n === 3 && res.bad.length === 0, `${theme} ${dpr}x: sm, md and lg primary corners go page, border, fill with one concentric edge; one border pixel row on the top, start and end edges; no fill outside the border`, res.bad.slice(0, 6));
+    await ctx.close();
+  }
+}
+
+section("ON-BRAND FINISH (a boundary on the gradient: lit edge all round and a small drop)");
+for (const theme of ["light", "dark"]) {
+  const { ctx, page } = await open(browser, PAGE, { reducedMotion: "reduce", colorScheme: theme });
+  const probe = await page.evaluate(() => {
+    const d = document.createElement("div");
+    document.body.append(d);
+    d.style.borderColor = "var(--rssb-border-on-brand-edge)";
+    d.style.boxShadow = "var(--rssb-shadow-on-brand-rest)";
+    const out = { edge: getComputedStyle(d).borderTopColor, drop: getComputedStyle(d).boxShadow };
+    d.remove();
+    return out;
+  });
+  const btn = page.locator('button[data-rssb="button"][data-variant="on-brand"]:not([data-disabled])').first();
+  await btn.scrollIntoViewIfNeeded();
+  const rest = await btn.evaluate((b) => {
+    const cs = getComputedStyle(b);
+    return { w: cs.borderTopWidth, edge: [cs.borderTopColor, cs.borderRightColor, cs.borderBottomColor, cs.borderLeftColor], shadow: cs.boxShadow, h: Math.round(b.getBoundingClientRect().height) };
+  });
+  check(rest.w === "1px" && rest.edge.every((c) => c === probe.edge), `${theme}: on-brand has a 1 pixel lit edge all round in border-on-brand-edge (${rest.edge.join(" / ")}; token ${probe.edge})`);
+  check(rest.shadow.endsWith(probe.drop), `${theme}: on-brand has the small drop at rest, shadow-on-brand-rest (${rest.shadow})`);
+  check(rest.h === 40, `${theme}: on-brand md stays 40 high (${rest.h})`);
+  const box = await btn.boundingBox();
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.down();
+  const pressed = await btn.evaluate((b) => ({ shadow: getComputedStyle(b).boxShadow, edge: getComputedStyle(b).borderTopColor }));
+  await page.mouse.up();
+  check(!pressed.shadow.includes("1px 2px") && pressed.edge === probe.edge, `${theme}: pressed, the drop goes and the edge stays (${JSON.stringify(pressed)})`);
+  await ctx.close();
+}
+
 section("CONSOLE");
 await noConsoleErrors(browser, PAGE);
 await noConsoleErrors(browser, FIXTURES);

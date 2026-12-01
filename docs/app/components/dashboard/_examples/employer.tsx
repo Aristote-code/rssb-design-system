@@ -83,7 +83,8 @@ export function EmployerDashboard() {
       </Grid>
       {/* News for a building company: a picture earns its place here (a site, a ladder). Each card is one link. */}
       <section aria-labelledby="employer-news" className="flex flex-col gap-16">
-        <h2 id="employer-news" className="m-0 text-highlight-medium text-primary">
+        {/* The same style as the page's other section titles (the Chart title and the TableToolbar title, content-bold): one section-title style per page. */}
+        <h2 id="employer-news" className="m-0 text-content-bold text-primary">
           From RSSB
         </h2>
         <Grid as="ul" columns={3} aria-labelledby="employer-news">

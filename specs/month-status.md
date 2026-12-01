@@ -21,6 +21,8 @@ export function ContributionsThisYear({ months }: { months: MonthStatusMonth[] }
 7. **`label` names the strip** for screen readers: what and when ("Your contributions, December 2025 to November 2026").
 8. **Words come from the translation files** through `text`: month names, the key, each cell's name, the list and the sentence. Set `lang` on the content.
 9. **Never restyle.** `className` is for layout only (margin, width); fills, icons, sizes and radius come from the component.
+10. **A month's detail.** details on a month makes it a button that opens the detail pop-over (the Popover detail form: the employer, the period, the status Badge and at most one action, such as Report issue for a month with nothing paid). Escape closes it and focus returns to the month. A month has an href or details, never both.
+11. **One detail pop-over for the strip, and it glides.** While it is open the left and right arrow keys move it to the previous or next month with details; it slides there and the new month fades in, focus stays in it, and Escape returns focus to the month it shows. Give every month the same detail shape (header, the same rows, one action) so the pop-over keeps its size as it moves.
 
 ## Good examples
 

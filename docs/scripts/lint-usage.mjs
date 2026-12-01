@@ -34,11 +34,13 @@
 //                           chart). It still draws, but reads wrong (hint: the status-* name)
 //   icon-size               <Icon size> not 16, 20 or 24, or any size on an Icon inside a Button
 //                           (the Button sets it)
-//   icon-bulk-in-control    <Icon variant="bulk"> (or an alias of it: twotone, two-tone, duotone,
-//                           duotone) inside a control: a Button (labelled or iconOnly), a raw
-//                           <button>, a form component's slot (Input, Select, FieldBox
-//                           start/end/action ...) or a menu (DropdownMenuItem ...). Controls keep
-//                           the linear style, crisp at 16 and 20 (hint: drop variant)
+//   icon-bulk-in-control    <Icon variant="bulk"> (or its alias duotone) inside a control: a Button
+//                           (an iconOnly Button's only icon must stay clear at 16 and 20; a labelled
+//                           Button draws its leadingIcon in bulk itself), a raw <button>, a form
+//                           component's slot (Input, Select, FieldBox start/end/action ...) or a
+//                           menu (DropdownMenuItem ...); and <Icon variant="twotone"> inside a
+//                           control on any icon but a search glyph (the search trigger is the one
+//                           two-tone control icon). Hint: drop variant
 //   icon-bold-in-control    <Icon variant="bold"> (or an alias of it: solid, filled, fill) inside a
 //                           control as default decoration. Bold in a control only marks a selected
 //                           or active state: the variant follows the state (variant={active ?
@@ -53,8 +55,16 @@
 //                           docs chrome (components/icons), lucide, react-icons, heroicons, iconsax,
 //                           .svg files and other icon libraries
 //   raw-svg                 a hand-written <svg> in product UI (draw icons with <Icon>)
+//   hand-gradient           a gradient written by hand: linear-/radial-/conic-gradient() in a class,
+//                           style or CSS background, or Tailwind's bg-gradient-to-* (hint: the
+//                           gradient token's class, bg-gradient-brand ...; a mask-image fade is not
+//                           a colour gradient and is not flagged)
 //   side-nav-logo           <SideNavigationHeader> without logo: every side menu starts with the RSSB
 //                           logo (logo={<img src="/rssb-logo.svg" alt="" />}), then the product's name
+//   on-brand-surface        <Button variant="on-brand"> or "on-brand-ghost" outside a gradient surface:
+//                           they are made for one (a PromoCard, a MemberSummary, the brand panel of a
+//                           sign-in page, an element with a bg-gradient-* class around it in the same
+//                           JSX); on white they vanish or glare (hint: variant="primary" off a gradient)
 //
 // Classes are read from className attributes and cn()/clsx()/cva()/twMerge() arguments, and checked
 // against the RSSB preset (registry/tailwind/rssb-preset.cjs) and the docs config (chrome keys).
@@ -94,7 +104,9 @@ export const RULES = [
   "icon-label",
   "icon-import",
   "raw-svg",
+  "hand-gradient",
   "side-nav-logo",
+  "on-brand-surface",
 ];
 
 export const EXCLUDED = [
@@ -113,6 +125,15 @@ const TW_COLOUR_UTIL = /^(bg|text|border(-[trblxyse])?|ring|ring-offset|outline|
 const TW_PALETTE = /(?<![\w-])(?:[\w-]+:)*!?(?:bg|text|border(?:-[trblxyse])?|ring|ring-offset|outline|fill|stroke|decoration|shadow|accent|caret|from|via|to|divide|placeholder)-(?:(?:slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-(?:50|[1-9]00|950)|white|black)(?:\/\d+)?(?![\w-])/g;
 const HEX = /(?<![\w&#])#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})(?![\w-])/g;
 const COLOUR_FN = /\b(rgba?|hsla?|hwb|lab|lch|oklab|oklch|color-mix|color)\(/g;
+const GRADIENT_FN = /\b(?:repeating-)?(?:linear|radial|conic)-gradient\(/g;
+const GRADIENT_HINT = "a gradient comes only from the tokens: bg-gradient-brand, bg-gradient-brand-deep or bg-gradient-wash (var(--rssb-gradient-*) in CSS; the primary Button draws bg-gradient-action itself), only on the surfaces its usage note names; never a field, table, text or a button drawn by hand";
+/** A gradient inside mask-image (a fade mask, as ScrollArea draws) paints no colour: not flagged. */
+const inMask = (raw, at) => /mask(?:-image)?\s*:\s*[^;]*$/i.test(raw.slice(Math.max(0, at - 40), at).replace(/_/g, " "));
+function checkGradients(add, raw, baseIndex, prop = "") {
+  if (/^(?:-webkit-)?mask/i.test(prop)) return;
+  for (const m of raw.matchAll(GRADIENT_FN)) if (!inMask(raw, m.index)) add(baseIndex + m.index, "hand-gradient", `hand-written ${m[0].slice(0, -1)}()`, GRADIENT_HINT);
+  for (const m of raw.matchAll(/(?<![\w-])(?:[\w-]+:)*bg-gradient-to-[a-z]+/g)) add(baseIndex + m.index, "hand-gradient", `Tailwind gradient class ${m[0]}`, GRADIENT_HINT);
+}
 const LENGTH = /(?<![\w.-])-?\d*\.?\d+(px|rem|em)\b/g;
 const VAR_REF = /var\(\s*(--[\w-]+)/g;
 // Style keys whose numbers React writes without a unit.
@@ -291,6 +312,7 @@ function checkVars(ctx, add, raw, baseIndex, localVars) {
 }
 
 function checkColourAndClasses(ctx, add, raw, baseIndex, { skipHex = false } = {}) {
+  checkGradients(add, raw, baseIndex);
   if (!skipHex) for (const m of raw.matchAll(HEX)) add(baseIndex + m.index, "colour-literal", `colour literal ${m[0]}`, hexHint(ctx, m[0]));
   for (const m of raw.matchAll(COLOUR_FN)) add(baseIndex + m.index, "colour-literal", `colour function ${m[1]}()`, "use a semantic colour token: var(--rssb-text-*), var(--rssb-bg-*), var(--rssb-border-*)");
   for (const m of raw.matchAll(TW_PALETTE)) add(baseIndex + m.index, "colour-literal", `Tailwind palette class ${m[0]}`, "palette classes are colour literals; use a semantic class such as bg-surface, text-primary, border-default");
@@ -425,6 +447,7 @@ function lintCss(ctx, text, add) {
     const value = d[4];
     const valueIndex = d.index + d[0].length - value.length;
     checkVars(ctx, add, value, valueIndex, localVars);
+    checkGradients(add, value, valueIndex, prop);
     for (const m of value.matchAll(HEX)) add(valueIndex + m.index, "colour-literal", `colour literal ${m[0]} in ${prop}`, hexHint(ctx, m[0]));
     for (const m of value.matchAll(COLOUR_FN)) add(valueIndex + m.index, "colour-literal", `colour function ${m[1]}() in ${prop}`, "use a semantic colour token");
     if (COLOUR_PROPS.test(prop)) {
@@ -552,7 +575,12 @@ function lintScript(ctx, text, file, add) {
         if (ctx.icon.variants.length && !ctx.icon.variants.includes(v)) add(n.getStart(sf), "unknown-value", `variant="${v}" is not an Icon variant`, alias ? `use variant="${alias}"${alias === "linear" ? " (or leave variant out)" : ""}` : `allowed: ${ctx.icon.variants.join(" | ")} (default linear)`);
       }
       const control = values.some(([, v]) => (ctx.icon.variantAliases[v] ?? v) === "bulk") && controlAround(node);
-      if (control) add(variant.getStart(sf), "icon-bulk-in-control", `bulk (two-tone) Icon inside ${control}`, "remove variant: icons inside Button, Input, Select, menus and field actions use the linear style (the default); bulk is for standalone icons");
+      if (control) add(variant.getStart(sf), "icon-bulk-in-control", `bulk Icon inside ${control}`, "remove variant: the only icon of a control, and the marks inside fields and menus, are linear (clear at 16 and 20); a labelled Button takes leadingIcon and draws it in bulk itself");
+      // Two-tone: the search trigger's glyph only.
+      const nameLit = props.get("name") ? literalOf(props.get("name").initializer) : { value: null };
+      const searchGlyph = typeof nameLit.value === "string" && /^search/.test(nameLit.value);
+      const twoToneCtl = !searchGlyph && values.some(([, v]) => (ctx.icon.variantAliases[v] ?? v) === "twotone") && controlAround(node);
+      if (twoToneCtl) add(variant.getStart(sf), "icon-bulk-in-control", `two-tone Icon inside ${twoToneCtl}`, "remove variant: inside a control only the search glyph is two-tone (search-normal); everything else is linear");
       // Bold in a control: only as the selected or active state, never as its resting look.
       if (values.some(([, v]) => (ctx.icon.variantAliases[v] ?? v) === "bold") && !stateDriven(variant, node)) {
         const ctl = controlNode(node);
@@ -657,10 +685,30 @@ function lintScript(ctx, text, file, add) {
     if (tag === "SideNavigationHeader" && !hasSpread && !props.has("logo")) {
       add(node.getStart(sf), "side-nav-logo", "SideNavigationHeader has no logo: every side menu starts with the RSSB logo", 'add logo={<img src="/rssb-logo.svg" alt="" />}');
     }
+    // on-brand Buttons: only on a gradient surface (a component that is one, or a bg-gradient-* element around them).
+    const v = props.get("variant");
+    const vLit = v ? literalOf(v.initializer).value : null;
+    if (tag === "Button" && (vLit === "on-brand" || vLit === "on-brand-ghost") && !onGradient(node)) {
+      add(node.getStart(sf), "on-brand-surface", `variant="${vLit}" outside a gradient surface`, 'on-brand and on-brand-ghost sit only on a brand gradient (PromoCard, MemberSummary, a sign-in page\'s brand panel); off a gradient use variant="primary" (or "ghost")');
+    }
     const iconOnly = props.get("iconOnly");
     if (tag === "Button" && iconOnly && literalOf(iconOnly.initializer).value !== false && !hasSpread && !props.has("aria-label") && !props.has("aria-labelledby")) {
       add(node.getStart(sf), "button-icon-only-label", "iconOnly Button has no aria-label", 'add aria-label naming the action, e.g. aria-label="Search members"');
     }
+  }
+
+  /** Is this element inside a gradient surface in the same JSX: a PromoCard, MemberSummary or AuthLayout part, or an element with a bg-gradient-* class? */
+  const GRADIENT_SURFACES = /^(PromoCard|MemberSummary|AuthLayout\w*)$/;
+  function onGradient(node) {
+    for (let p = node.parent, depth = 0; p && depth < 40; p = p.parent, depth++) {
+      if (ts.isFunctionLike(p)) return false;
+      const el = ts.isJsxElement(p) ? p.openingElement : ts.isJsxSelfClosingElement(p) ? p : null;
+      if (!el || el === node) continue;
+      if (GRADIENT_SURFACES.test(el.tagName.getText(sf))) return true;
+      const cls = el.attributes.properties.find((a) => ts.isJsxAttribute(a) && attrName(a) === "className");
+      if (cls && /(?:^|[\s:"'])bg-gradient-(?!action)[a-z-]+/.test(cls.getText(sf))) return true;
+    }
+    return false;
   }
 
   if (buttonName && ctx.specs.get("Button") && !componentTags.has(buttonName)) componentTags.set(buttonName, ctx.specs.get("Button"));

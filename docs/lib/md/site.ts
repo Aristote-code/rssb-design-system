@@ -15,10 +15,12 @@ import type { ReactNode } from "react";
 import ColourPage from "@/app/foundations/colour/page";
 import IconsPage from "@/app/foundations/icons/page";
 import IllustrationPage from "@/app/foundations/illustration/page";
+import GradientsPage from "@/app/foundations/gradients/page";
 import RadiusPage from "@/app/foundations/radius/page";
 import ShadowPage from "@/app/foundations/shadow/page";
 import SpacingPage from "@/app/foundations/spacing/page";
 import TypographyPage from "@/app/foundations/typography/page";
+import InstallationPage from "@/app/installation/page";
 import IntroductionPage from "@/app/introduction/page";
 import { SITE } from "@/lib/nav";
 import { getFlatNav, getNav } from "@/lib/nav-server";
@@ -27,9 +29,11 @@ import { renderPage, type PageMarkdown } from "./render";
 /** Fixed nav href -> page component. Component pages are found by convention (below). */
 const PAGES: Record<string, () => ReactNode> = {
   "/introduction": IntroductionPage,
+  "/installation": InstallationPage,
   "/foundations/colour": ColourPage,
   "/foundations/typography": TypographyPage,
   "/foundations/spacing": SpacingPage,
+  "/foundations/gradients": GradientsPage,
   "/foundations/radius": RadiusPage,
   "/foundations/shadow": ShadowPage,
   "/foundations/icons": IconsPage,

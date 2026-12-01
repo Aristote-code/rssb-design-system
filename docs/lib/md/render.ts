@@ -12,6 +12,7 @@
  */
 import { isValidElement, type ReactElement, type ReactNode } from "react";
 import { Callout } from "@/components/docs/Callout";
+import { CodeBlock } from "@/components/docs/CodeBlock";
 import { ComponentPreview } from "@/components/docs/ComponentPreview";
 import { CopyButton } from "@/components/docs/CopyButton";
 import { ChipList, DocTable, type Column, type Row } from "@/components/docs/DocTable";
@@ -342,6 +343,9 @@ const HANDLERS = new Map<unknown, Handler>([
         }),
     ],
   ],
+  // A code block keeps its lines (its <pre> draws each line as its own element, which the generic
+  // <pre> handler would run together).
+  [CodeBlock, (p: { code: string; lang?: string }) => [fence(p.code.replace(/\n$/, ""), p.lang === "tsx" || p.lang === "css" ? p.lang : p.lang === "bash" ? "sh" : "")]],
   [
     SourceBlock,
     (p: { path: string; code: string; lang?: string; from?: string }) =>

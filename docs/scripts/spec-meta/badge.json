@@ -67,8 +67,8 @@
       "behaviour": "Read-only: no hover, focus, pressed, disabled or loading state. A badge that needs one is a Button or a future Tag."
     },
     "solid": {
-      "trigger": "appearance=\"solid\" on primary or error.",
-      "behaviour": "The tone's strong fill with white text: bg-primary with text-on-primary, bg-error with text-on-error; the dot and the icon take the white. success, warning and neutral stay soft (a development warning says so)."
+      "trigger": "appearance=\"solid\".",
+      "behaviour": "The tone's strong fill with white text: bg-primary with text-on-primary, bg-error with text-on-error, bg-success-strong with text-on-success, bg-warning-strong with text-on-warning, bg-neutral-strong with text-on-primary; the dot and the icon take the white."
     }
   },
   "slots": {
@@ -132,8 +132,8 @@
     "onClose": "nothing: a badge is not removable (a future Tag)",
     "onRemove": "nothing: a badge is not removable (a future Tag)",
     "dismissible": "nothing: a badge is not removable (a future Tag)",
-    "filled": "appearance=\"solid\" (primary and error only)",
-    "solid": "appearance=\"solid\" (primary and error only)",
+    "filled": "appearance=\"solid\"",
+    "solid": "appearance=\"solid\"",
     "asChild": "nothing: a badge is always a span"
   },
   "valueAliases": {

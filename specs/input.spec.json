@@ -65,6 +65,14 @@
       "description": "One short sentence under the box: the format, or where to find the answer (\"8 digits, on your RSSB membership card\"). Prefer it to a placeholder. The error takes its place while there is one."
     },
     {
+      "name": "info",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "An InfoTip after the label: a second, optional layer (how a figure is worked out). The hint stays the first choice."
+    },
+    {
       "name": "error",
       "type": "ReactNode",
       "default": null,

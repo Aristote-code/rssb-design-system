@@ -68,6 +68,8 @@ export type InputProps = Omit<React.InputHTMLAttributes<HTMLInputElement>, "size
   label: React.ReactNode;
   /** One short sentence under the box: the format, or where to find the answer ("8 digits, on your RSSB membership card"). Prefer it to a placeholder. The error takes its place while there is one. */
   hint?: React.ReactNode;
+  /** An InfoTip after the label: a second, optional layer (how a figure is worked out). The hint stays the first choice. */
+  info?: React.ReactNode;
   /** The error message, under the box in place of the hint: what went wrong and how to fix it ("Enter your member ID as it appears on your card: 8 digits"). Sets aria-invalid and border-error. Never "Invalid" or "This field is required". */
   error?: React.ReactNode;
   /** sm 36, md 40 (default), lg 48: the Button heights. lg for mobile forms; sm only in pointer-first desktop tables and toolbars. */
@@ -291,6 +293,7 @@ const InputControl = React.forwardRef<HTMLInputElement, ControlProps>(function I
 export const Input = React.forwardRef<HTMLInputElement, InputProps>(function Input(
   {
     label,
+    info,
     hint,
     error,
     size = "md",
@@ -331,6 +334,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(function Inp
   return (
     <Field
       label={label}
+      info={info}
       hint={copyFailed && copyable ? words.copyFailed : hint}
       error={error}
       success={success}

@@ -252,6 +252,18 @@
         "type": "(country: PhoneCountry, example: string) => string",
         "description": "The number is too short or too long for the country.",
         "default": "(c, example) =>\n    c.length[0] === c.length[1]\n      ? `Enter a phone number with ${c.length[0]} digits after +${c.dial}, like ${example}`\n      : `Enter a phone number with ${c.length[0]} to ${c.length[1]} digits after +${c.dial}`"
+      },
+      {
+        "name": "search",
+        "type": "string",
+        "description": "The search box's name and placeholder, at the top of a long list: \"Search countries\".",
+        "default": "Search countries"
+      },
+      {
+        "name": "noMatch",
+        "type": "(query: string) => string",
+        "description": "No country matches the search: \"No country matches “Ghana”\".",
+        "default": "(query) => `No country matches \\u201c${query}\\u201d`"
       }
     ]
   },
@@ -333,7 +345,7 @@
     {
       "name": "open",
       "trigger": "The country code button is pressed (or Enter, Space, ArrowDown on it).",
-      "behaviour": "The RSSB Select list of countries opens 4 under the box, lined up with its start; the chosen country is ticked. Choosing one moves focus back to the number."
+      "behaviour": "The list of countries (the Select's panel and rows) opens 4 under the box, lined up with its start: each row reads flag, country name, the code at the end in text-muted; the chosen country is ticked. With more than 10 countries a search box sits at its top. Choosing one moves focus back to the number."
     }
   ],
   "slots": [
@@ -357,7 +369,7 @@
   "sharedTokens": [],
   "accessibility": [
     "The number input is labelled by the visible label and described by the hint or the error; aria-invalid while in error; required and aria-required when required.",
-    "The country code is a real button with role combobox (Radix Select), named \"Country code: Rwanda +250\"; its list is a listbox named \"Country codes\". The keyboard is Select's: Enter, Space or the arrows open it, typed letters jump, Escape closes.",
+    "The country code is a real button with role combobox, named \"Country code: Rwanda +250\" (the flag is decorative); its list is a listbox named \"Country codes\". Enter, Space or the arrows open it. More than 10 countries: focus goes to a search box (role combobox, aria-activedescendant on the highlighted row), typing narrows by name, ISO code or calling code, the arrows move, Enter chooses. 10 or fewer: the list takes focus, the arrows, Home and End move, typed letters jump, Enter or Space chooses. Escape closes and returns to the button.",
     "type tel and inputMode tel bring up the phone keyboard.",
     "Read-only shows the code as text, with the same name for screen readers."
   ],
@@ -370,12 +382,17 @@
     },
     {
       "id": "select",
-      "relation": "The country list is the RSSB Select list (its rows and panel).",
+      "relation": "The country list uses the Select's panel and rows; each row leads with the country's Flag.",
       "available": true
     },
     {
       "id": "field",
       "relation": "Label, hint, error and the box come from the Field parts.",
+      "available": true
+    },
+    {
+      "id": "flag",
+      "relation": "The round country flag the button and every list row lead with; decorative, the country is always named.",
       "available": true
     }
   ],

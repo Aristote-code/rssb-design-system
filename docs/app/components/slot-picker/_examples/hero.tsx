@@ -3,9 +3,10 @@
 import * as React from "react";
 import { Button } from "@/registry/ui/button";
 import { SlotPicker, type SlotPickerValue } from "@/registry/ui/slot-picker";
-import { sampleSlots, tomorrow, weekend } from "./slots";
+import { sampleSlots, useTomorrow, weekend } from "./slots";
 
 export function MedicalBoard() {
+  const min = useTomorrow();
   const [value, setValue] = React.useState<SlotPickerValue>({ date: null, time: null });
   const [error, setError] = React.useState<string>();
   const [booked, setBooked] = React.useState("");
@@ -26,7 +27,7 @@ export function MedicalBoard() {
         required
         name="assessment"
         getSlots={sampleSlots}
-        min={tomorrow()}
+        min={min}
         isDateUnavailable={weekend}
         value={value}
         onChange={(v) => {

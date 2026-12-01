@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { ComponentDocPage, type ComponentExample } from "@/components/docs/ComponentDocPage";
 import { ExampleWidth } from "@/components/docs/ExampleWidth";
 import { ContributionYear } from "./_examples/hero";
+import { MonthDetails } from "./_examples/details";
 import { DeclarationsByMonth } from "./_examples/links";
 import { JoinedInMay } from "./_examples/new-member";
 import { WithOwnSummary } from "./_examples/own-summary";
@@ -52,6 +53,21 @@ export default function MonthStatusPage() {
       render: (
         <ExampleWidth id="links" width="fit">
           <DeclarationsByMonth />
+        </ExampleWidth>
+      ),
+    },
+    {
+      id: "details",
+      title: "A month's detail",
+      notes: [
+        "Give a month details and its cell is a button that opens the detail pop-over: the employer, the period, the status and one action.",
+        "While it is open, the left and right arrow keys move it to the previous or next month: it glides there instead of closing and opening. Under reduced motion it appears at once.",
+      ],
+      a11y: "Each month is a button with aria-haspopup=\"dialog\". Focus moves into the pop-over and stays there as it moves; Escape closes it and returns focus to the month it shows.",
+      code: source("details"),
+      render: (
+        <ExampleWidth id="details" width="fit">
+          <MonthDetails />
         </ExampleWidth>
       ),
     },

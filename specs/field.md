@@ -46,6 +46,7 @@ export function DateOfBirth() {
 8. **Lay controls out inside the Fieldset with your own grid** (`grid gap-24 sm:grid-cols-2`); the Fieldset adds no columns.
 9. **Words come from the translation files.** Wrap the app or the form in one FieldTextProvider per language: it translates every form control ("(Optional)", "Error:", Show / Hide, the hidden "(Required)" of a CheckboxGroup, Clear search, the Textarea count, the OtpInput words, the ErrorSummary heading). Labels, legends, hints and errors are your own strings. Never fix the width of text: labels wrap.
 10. **Building a control:** render Field with the label, hint, error and success (it lays them out: label, control, message); inside it, read useFieldControl() and put its id, describedBy, invalid, required, disabled and readOnly on the native element (with success, also draw FieldSuccessMark at the end of the box and keep an always-rendered role="status" region for useSuccessAnnouncement); text controls sit in a FieldBox with fieldControlClasses() on that element, and an action in FieldAction. Keep the colour table pattern so check:contrast covers the control's own parts.
+11. **An info mark is a second layer.** `info` (an [InfoTip](info-tip.md)) after the label explains how a figure is worked out or why we ask. What a person needs in order to answer stays in `hint` under the control, the first choice; never put a required instruction only behind the mark.
 
 ## Good examples
 

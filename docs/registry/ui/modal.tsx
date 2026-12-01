@@ -27,7 +27,19 @@
  * A result (ModalHeader result="success" | "warning" | "error"): the FeaturedIcon of the result's
  * status icon in its tone above the title; the title says what happened in words, one sentence says
  * what happens next, then the actions (the main one primary for every result). For a result the
- * person must acknowledge before going on; otherwise a Toast or the confirmation page.
+ * person must acknowledge before going on; otherwise a Toast or the confirmation page. A success that
+ * is a milestone (an application sent, a pension granted) may celebrate: ModalHeader celebrate draws
+ * one still spray of confetti around and behind the panel, over the scrim, as the RSSB member
+ * portal's "Congratulations" pop-ups do; never for routine success (a file downloaded, details
+ * saved). It never moves, so reduced motion changes nothing. A result's reference number gets its
+ * own box (ModalHeader reference) with a Copy button.
+ *
+ * Look (the RSSB member portal's pop-ups): the page behind is dimmed by bg-scrim and blurred by
+ * scrim-blur; the panel is bg-raised with radius-lg and shadow-float, a 2 pixel rim (border-rim,
+ * rim-width) with the fill clipped inside it, and the modal wash (gradient-modal-wash, lavender
+ * eased into the panel, no visible end) behind the header; a red wash
+ * (gradient-modal-wash-error) when the header's tone is error, amber (gradient-modal-wash-warning)
+ * when it is warning; success keeps the brand wash (the green is in the mark). Padding space-24 on every side.
  *
  * Keyboard (APG Dialog): opening moves focus to the first focusable element inside (the first
  * field of a form; in an alertdialog the first footer button, which is the safe choice); Tab and
@@ -64,7 +76,8 @@ const resultIcons: Record<ModalResult, IconName> = {
 /**
  * Colour classes per part, read by npm run check:contrast: the panel (bg-raised) under the title
  * (text-primary) and under the description and body copy (text-secondary). The icon holder pairs
- * are EmptyState's (icon-brand on bg-primary-subtle, text-error on bg-error-subtle).
+ * are EmptyState's (icon-brand on bg-primary-subtle, text-error on bg-error-subtle). The wash behind
+ * the header is checked with its gradient token: the title (text-primary) on every stop.
  */
 const colours = {
   panel: {
@@ -73,6 +86,14 @@ const colours = {
   },
   description: {
     bg: "bg-raised",
+    fg: "text-secondary",
+  },
+  reference: {
+    bg: "bg-subtle",
+    fg: "text-primary",
+  },
+  referenceLabel: {
+    bg: "bg-subtle",
     fg: "text-secondary",
   },
 };
@@ -90,23 +111,31 @@ const sizes: Record<ModalSize, string> = {
    space-32 around it, and below breakpoint-sm docks it to the bottom with space-16 around it, as
    Untitled UI does. The panel's max height is the scrim's inner height, so a tall dialog never runs
    off screen: its body scrolls. */
-const overlayBase = "fixed inset-0 z-overlay flex items-end justify-center bg-scrim p-16 sm:items-center sm:p-32";
+const overlayBase = "fixed inset-0 z-overlay flex items-end justify-center overflow-hidden bg-scrim backdrop-blur-scrim p-16 sm:items-center sm:p-32";
 
-/* Panel: bg-raised + shadow-float + radius-xl (DESIGN.md elevation and radius), padding space-24
-   (space-16 below breakpoint-sm) top and bottom; the parts pad themselves across so the body's scroll
-   bar sits at the panel's edge. Opening fades in over duration-fast (and slides up space-16 below
+/* Panel: bg-raised + shadow-float + radius-lg (the RSSB Figma pop-ups' 10, on the 4px grid), a rim
+   of rim-width (2) in border-rim with the wash and fill clipped inside it (bg-clip-padding: Figma's
+   2px white stroke over the wash, bright where the wash is strongest), padding
+   space-24 top and bottom; the parts pad themselves across so the body's scroll bar sits at the
+   panel's edge. The wash (bg-gradient-modal-wash) paints over the panel's fill and fades into it. Opening fades in over duration-fast (and slides up space-16 below
    breakpoint-sm); reduced motion keeps the fade only. Closing is immediate. */
 const panelBase = [
-  "relative flex max-h-full w-full min-w-0 flex-col overflow-hidden rounded-xl sm:max-h-[min(100%,var(--rssb-dialog-max-height))] py-24 shadow-float font-sans sm:py-32 outline-none",
+  "relative isolate flex max-h-full w-full min-w-0 flex-col rounded-lg border-solid border-[length:var(--rssb-rim-width)] border-rim bg-clip-padding sm:max-h-[min(100%,var(--rssb-dialog-max-height))] py-[calc(var(--rssb-space-24)-var(--rssb-rim-width))] shadow-float font-sans outline-none",
   colours.panel.bg,
   colours.panel.fg,
   "opacity-0 translate-y-16 sm:translate-y-0 data-[entered]:opacity-100 data-[entered]:translate-y-0",
   "transition-[opacity,transform] duration-fast ease-standard motion-reduce:translate-y-0 motion-reduce:transition-opacity",
 ].join(" ");
 
-/* Horizontal padding of every part: space-24, space-16 below breakpoint-sm. */
-/* Even padding on every side: space-32 (space-24 on phones), the breathing room of the RSSB Figma modals. */
-const inset = "px-24 sm:px-32";
+/* Even padding on every side: space-24, as the RSSB Figma pop-ups (24 across on every form and result). */
+/* space-24 from the rim's outer edge: the rim (rim-width) is part of it. */
+const inset = "px-[calc(var(--rssb-space-24)-var(--rssb-rim-width))]";
+
+/* The wash behind the header, by the header's tone: lavender, or red for an error. */
+/* The wash follows the tone: amber for a warning, red for an error; success and the brand tone keep
+   the lavender brand wash (success keeps the brand wash; the green is in the mark). */
+const washes = { brand: "bg-gradient-modal-wash", warning: "bg-gradient-modal-wash-warning", error: "bg-gradient-modal-wash-error" } as const;
+type Wash = keyof typeof washes;
 
 /* ---- Context ---------------------------------------------------------------------------------- */
 
@@ -115,8 +144,13 @@ type ModalContextValue = {
   align: ModalAlign;
   alert: boolean;
   setHasDescription: (has: boolean) => void;
+  setWash: (wash: Wash) => void;
+  setCelebrate: (on: boolean) => void;
+  /* A result modal (ModalHeader result): its footer's one full-width main action takes the deep glow. */
+  result: boolean;
+  setResult: (on: boolean) => void;
 };
-const ModalContext = React.createContext<ModalContextValue>({ size: "sm", align: "start", alert: false, setHasDescription: () => {} });
+const ModalContext = React.createContext<ModalContextValue>({ size: "sm", align: "start", alert: false, setHasDescription: () => {}, setWash: () => {}, setCelebrate: () => {}, result: false, setResult: () => {} });
 
 /* Sets data-entered one frame after the panel mounts, so the opacity (and slide) transition runs. */
 function useEntered(): boolean {
@@ -234,7 +268,10 @@ export const ModalContent = React.forwardRef<HTMLDivElement, ModalContentProps>(
     [ref],
   );
   const [hasDescription, setHasDescription] = React.useState(false);
-  const context = React.useMemo(() => ({ size, align, alert, setHasDescription }), [size, align, alert]);
+  const [wash, setWash] = React.useState<Wash>("brand");
+  const [celebrate, setCelebrate] = React.useState(false);
+  const [result, setResult] = React.useState(false);
+  const context = React.useMemo(() => ({ size, align, alert, setHasDescription, setWash, setCelebrate, result, setResult }), [size, align, alert, result]);
   return (
     <Dialog.Portal>
       <Dialog.Overlay data-rssb="modal-overlay" className={overlayBase}>
@@ -250,7 +287,9 @@ export const ModalContent = React.forwardRef<HTMLDivElement, ModalContentProps>(
             data-size={size}
             data-align={align}
             data-entered={entered ? "" : undefined}
-            className={cn(panelBase, sizes[size], className)}
+            data-wash={wash}
+            data-celebrate={celebrate ? "" : undefined}
+            className={cn(panelBase, washes[wash], sizes[size], celebrate ? "overflow-visible" : "overflow-hidden", className)}
             onOpenAutoFocus={(event) => {
               const el = document.activeElement;
               // Opened from a Dropdown menu item: the item goes away with the menu, so return to the menu's button.
@@ -285,11 +324,12 @@ export const ModalContent = React.forwardRef<HTMLDivElement, ModalContentProps>(
               if (!dismissible || alert) event.preventDefault();
             }}
           >
+            {celebrate ? <Confetti /> : null}
             {children}
             {!alert && !hideClose && (
               /* Last in the DOM, so focus starts on the first field or button, not on Close; drawn in
                  the top-right corner, space-12 from the edges. */
-              <div className="absolute end-16 top-16 flex">
+              <div className="absolute end-[calc(var(--rssb-space-16)-var(--rssb-rim-width))] top-[calc(var(--rssb-space-16)-var(--rssb-rim-width))] flex">
                 <Dialog.Close asChild>
                   <Button variant="ghost" size="md" iconOnly aria-label={closeLabel} disabled={!dismissible} data-part="close">
                     <Icon name="close" />
@@ -304,6 +344,95 @@ export const ModalContent = React.forwardRef<HTMLDivElement, ModalContentProps>(
   );
 });
 
+/* ---- Confetti (the celebration of a milestone result) ------------------------------------------- */
+
+/* One still spray of flecks in the chart colours (magenta, amber, blue, violet, green, as the RSSB
+   "Congratulations" pop-ups and the benchmark's milestone pop-ups), wider than the panel (148%, as
+   Figma's 608 over a 409 panel) and rising space-64 above it, over the scrim: behind every part of
+   the panel (it paints under the header, body and footer, -z in the panel's stacking context) and
+   placed so no fleck falls on the title, the text, the button or the close button (the band from
+   the mark's foot down is clear; the close button's corner is clear). Positions are percent of the
+   spray's box (a few past its foot, beside the panel's upper sides); sizes and turns are on the spacing scale. Decorative, aria-hidden and still: reduced
+   motion changes nothing. Clipped by nothing but the window (the overlay clips at the screen edge,
+   so a phone never scrolls sideways). */
+const flecks: Array<[string, string, string, string]> = [
+  // [position, size, turn, colour]
+  ["start-[53%] top-[2%]", "h-12 w-4", "rotate-12", "bg-chart-3"],
+  ["start-[61%] top-[2%]", "h-4 w-12", "-rotate-45", "bg-chart-7"],
+  ["start-[67%] top-[3%]", "h-8 w-8", "rotate-90", "bg-chart-4"],
+  ["start-[40%] top-[6%]", "h-8 w-4", "rotate-45", "bg-chart-2"],
+  ["start-[32%] top-[7%]", "h-4 w-8", "-rotate-6", "bg-chart-5"],
+  ["start-[57%] top-[7%]", "h-12 w-4", "-rotate-12", "bg-chart-2"],
+  ["start-[69%] top-[12%]", "h-4 w-12", "rotate-6", "bg-chart-5"],
+  ["start-[47%] top-[13%]", "h-12 w-4", "rotate-12", "bg-chart-3"],
+  ["start-[75%] top-[13%]", "h-4 w-12", "-rotate-45", "bg-chart-7"],
+  ["start-[27%] top-[15%]", "h-8 w-8", "rotate-90", "bg-chart-4"],
+  ["start-[37%] top-[16%]", "h-8 w-4", "rotate-45", "bg-chart-7"],
+  ["start-[85%] top-[23%]", "h-4 w-8", "-rotate-6", "bg-chart-4"],
+  ["start-[47%] top-[24%]", "h-12 w-4", "-rotate-12", "bg-chart-2"],
+  ["start-[31%] top-[25%]", "h-4 w-12", "rotate-6", "bg-chart-5"],
+  ["start-[61%] top-[25%]", "h-12 w-4", "rotate-12", "bg-chart-3"],
+  ["start-[70%] top-[26%]", "h-4 w-12", "-rotate-45", "bg-chart-5"],
+  ["start-[91%] top-[30%]", "h-8 w-8", "rotate-90", "bg-chart-3"],
+  ["start-[41%] top-[31%]", "h-8 w-4", "rotate-45", "bg-chart-7"],
+  ["start-[53%] top-[31%]", "h-4 w-8", "-rotate-6", "bg-chart-4"],
+  ["start-[26%] top-[32%]", "h-12 w-4", "-rotate-12", "bg-chart-2"],
+  ["start-[80%] top-[32%]", "h-4 w-12", "rotate-6", "bg-chart-4"],
+  ["start-[61%] top-[33%]", "h-12 w-4", "rotate-12", "bg-chart-2"],
+  ["start-[15%] top-[34%]", "h-4 w-12", "-rotate-45", "bg-chart-5"],
+  ["start-[47%] top-[35%]", "h-8 w-8", "rotate-90", "bg-chart-3"],
+  ["start-[8%] top-[36%]", "h-8 w-4", "rotate-45", "bg-chart-7"],
+  ["start-[32%] top-[36%]", "h-4 w-8", "-rotate-6", "bg-chart-3"],
+  ["start-[88%] top-[36%]", "h-12 w-4", "-rotate-12", "bg-chart-7"],
+  ["start-[56%] top-[38%]", "h-4 w-12", "rotate-6", "bg-chart-4"],
+  ["start-[21%] top-[39%]", "h-12 w-4", "rotate-12", "bg-chart-2"],
+  ["start-[39%] top-[40%]", "h-4 w-12", "-rotate-45", "bg-chart-5"],
+  ["start-[65%] top-[43%]", "h-8 w-8", "rotate-90", "bg-chart-2"],
+  ["start-[33%] top-[44%]", "h-8 w-4", "rotate-45", "bg-chart-5"],
+  ["start-[90%] top-[45%]", "h-4 w-8", "-rotate-6", "bg-chart-3"],
+  ["start-[15%] top-[48%]", "h-12 w-4", "-rotate-12", "bg-chart-7"],
+  ["start-[41%] top-[48%]", "h-4 w-12", "rotate-6", "bg-chart-4"],
+  ["start-[35%] top-[53%]", "h-12 w-4", "rotate-12", "bg-chart-7"],
+  ["start-[24%] top-[55%]", "h-4 w-12", "-rotate-45", "bg-chart-4"],
+  ["start-[66%] top-[56%]", "h-8 w-8", "rotate-90", "bg-chart-2"],
+  ["start-[89%] top-[56%]", "h-8 w-4", "rotate-45", "bg-chart-5"],
+  ["start-[4%] top-[57%]", "h-4 w-8", "-rotate-6", "bg-chart-3"],
+  ["start-[30%] top-[57%]", "h-12 w-4", "-rotate-12", "bg-chart-5"],
+  ["start-[11%] top-[58%]", "h-4 w-12", "rotate-6", "bg-chart-3"],
+  ["start-[18%] top-[58%]", "h-12 w-4", "rotate-12", "bg-chart-7"],
+  ["start-[34%] top-[65%]", "h-4 w-12", "-rotate-45", "bg-chart-4"],
+  ["start-[20%] top-[66%]", "h-8 w-8", "rotate-90", "bg-chart-2"],
+  ["start-[65%] top-[69%]", "h-8 w-4", "rotate-45", "bg-chart-4"],
+  // A few flecks run down beside the panel's upper sides (outside its width, thinning as they fall),
+  // as the Figma spray does: below the spray box's foot too (top over 100%).
+  ["start-[3%] top-[64%]", "h-4 w-12", "rotate-12", "bg-chart-2"],
+  ["start-[9%] top-[71%]", "h-12 w-4", "-rotate-45", "bg-chart-4"],
+  ["start-[5%] top-[81%]", "h-8 w-8", "rotate-45", "bg-chart-3"],
+  ["start-[12%] top-[88%]", "h-4 w-8", "rotate-6", "bg-chart-7"],
+  ["start-[7%] top-[99%]", "h-8 w-4", "-rotate-12", "bg-chart-5"],
+  ["start-[11%] top-[112%]", "h-4 w-4", "rotate-45", "bg-chart-2"],
+  ["start-[88%] top-[66%]", "h-12 w-4", "rotate-12", "bg-chart-5"],
+  ["start-[94%] top-[74%]", "h-4 w-12", "-rotate-6", "bg-chart-2"],
+  ["start-[90%] top-[84%]", "h-8 w-4", "rotate-45", "bg-chart-7"],
+  ["start-[96%] top-[93%]", "h-8 w-8", "-rotate-45", "bg-chart-4"],
+  ["start-[87%] top-[102%]", "h-4 w-8", "rotate-6", "bg-chart-3"],
+  ["start-[93%] top-[115%]", "h-4 w-4", "rotate-12", "bg-chart-5"],
+];
+
+function Confetti() {
+  return (
+    <span
+      aria-hidden="true"
+      data-part="confetti"
+      className="pointer-events-none absolute -top-64 [z-index:-1] h-[calc(var(--rssb-space-64)*3)] start-[-24%] end-[-24%]"
+    >
+      {flecks.map(([at, size, turn, colour], i) => (
+        <span key={i} className={cn("absolute rounded-sm", at, size, turn, colour)} />
+      ))}
+    </span>
+  );
+}
+
 /* ---- Header -------------------------------------------------------------------------------------- */
 
 export type ModalHeaderProps = React.HTMLAttributes<HTMLDivElement> & {
@@ -313,15 +442,92 @@ export type ModalHeaderProps = React.HTMLAttributes<HTMLDivElement> & {
   iconTone?: ModalIconTone;
   /** An illustration above the title in place of the icon (align="center" notices), decorative, up to empty-state-media (64) tall. */
   media?: React.ReactNode;
-  /** A result the person must acknowledge before going on: the FeaturedIcon of the result's status icon in its tone (success, warning, error) above the title, in place of icon and iconTone. The title says in words what happened ("Payment received", "Payment failed"), the description what happens next; the main Button stays primary for every result. No confetti, no coloured strip. */
+  /** A result the person must acknowledge before going on: the large result mark (FeaturedIcon ring, 2xl: 96) of the result's status icon in its tone (success, warning, error) above the title, in place of icon and iconTone. The title says in words what happened ("Payment received", "Payment failed"), the description what happens next; the main Button stays primary for every result. */
   result?: ModalResult;
+  /** With result="success" on a milestone the person worked for (an application sent, a registration finished): one still spray of confetti, wider than the panel and rising above it over the scrim, behind everything in the panel, as the RSSB member portal's "Congratulations" pop-ups. Decorative and still. Never on routine success (a file downloaded, details saved or updated), a warning or an error (rssb check warns: global/routine-celebrate). */
+  celebrate?: boolean;
+  /** The reference the result gave (an application or payment number): its own box under the description, on bg-subtle, radius-sm, the label over the value in text-primary bold, selectable, with a Copy button, because people read it out on the phone or type it elsewhere. The description stays a sentence. */
+  reference?: ModalReference;
   /** ModalTitle, then an optional ModalDescription. */
   children: React.ReactNode;
 };
 
+/** The reference of a result: what it is and the number itself. */
+export type ModalReference = {
+  /** What the number is, in the words of the product: "Application number", "Payment reference". */
+  label: string;
+  /** The number as people read it: "PA2502A014". */
+  value: string;
+  /** The Copy button's name. Default "Copy" + the label ("Copy application number"). */
+  copyLabel?: string;
+  /** Announced, and the Copy button's name, for 2 seconds after a copy. Default the label + " copied". */
+  copiedLabel?: string;
+};
+
+/* The reference box: label over the value, the Copy button at the end. Colours in the colours table
+   (reference, referenceLabel), read by check:contrast. */
+function Reference({ reference }: { reference: ModalReference }) {
+  const [copied, setCopied] = React.useState(false);
+  const timer = React.useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  React.useEffect(() => () => clearTimeout(timer.current), []);
+  const lower = reference.label.charAt(0).toLowerCase() + reference.label.slice(1);
+  const copyName = reference.copyLabel ?? `Copy ${lower}`;
+  const copiedName = reference.copiedLabel ?? `${reference.label} copied`;
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(reference.value);
+      setCopied(true);
+      clearTimeout(timer.current);
+      timer.current = setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // No clipboard (an insecure page, a refused permission): the value stays selectable.
+    }
+  };
+  return (
+    <div data-part="reference" className={cn("flex w-full min-w-0 items-center gap-8 rounded-sm px-16 py-12 text-start", colours.reference.bg)}>
+      <div className="flex min-w-0 flex-1 flex-col gap-2">
+        <span data-part="reference-label" className={cn("text-caption-regular", colours.referenceLabel.fg)}>
+          {reference.label}
+        </span>
+        <span data-part="reference-value" className={cn("min-w-0 select-all break-all text-content-bold tabular-nums", colours.reference.fg)}>
+          {reference.value}
+        </span>
+      </div>
+      <Button type="button" variant="ghost" size="md" iconOnly aria-label={copied ? copiedName : copyName} data-part="reference-copy" onClick={copy} className="shrink-0">
+        <Icon name={copied ? "tick-circle" : "copy"} />
+      </Button>
+      <span role="status" className="sr-only">
+        {copied ? copiedName : ""}
+      </span>
+    </div>
+  );
+}
+
 /** The top of the modal: an optional icon or illustration, the title and the description. Leaves room for the close button. */
-export const ModalHeader = React.forwardRef<HTMLDivElement, ModalHeaderProps>(function ModalHeader({ icon: iconProp, iconTone: toneProp = "primary", media, result, className, children, ...props }, ref) {
-  const { align, alert } = React.useContext(ModalContext);
+export const ModalHeader = React.forwardRef<HTMLDivElement, ModalHeaderProps>(function ModalHeader({ icon: iconProp, iconTone: toneProp = "primary", media, result, celebrate = false, reference, className, children, ...props }, ref) {
+  const { align, alert, setWash, setCelebrate, setResult } = React.useContext(ModalContext);
+  // An error tone (a destructive confirmation, a failed result) turns the wash red.
+  const tone = result ?? toneProp;
+  const washTone: Wash = tone === "error" ? "error" : tone === "warning" ? "warning" : "brand";
+  React.useLayoutEffect(() => {
+    setWash(washTone);
+    return () => setWash("brand");
+  }, [washTone, setWash]);
+  if (process.env.NODE_ENV !== "production" && celebrate && result !== "success") {
+    console.warn('ModalHeader: celebrate is for result="success" only.');
+  }
+  const party = celebrate && result === "success";
+  // A result: the footer's full-width main action takes the deep glow (shadow-action).
+  const isResult = Boolean(result);
+  React.useLayoutEffect(() => {
+    setResult(isResult);
+    return () => setResult(false);
+  }, [isResult, setResult]);
+  // The confetti is drawn by the panel (ModalContent), around and behind it.
+  React.useLayoutEffect(() => {
+    setCelebrate(party);
+    return () => setCelebrate(false);
+  }, [party, setCelebrate]);
   if (process.env.NODE_ENV !== "production" && result && (iconProp || media != null)) {
     console.warn("ModalHeader: result draws its own status icon; leave out icon, iconTone and media.");
   }
@@ -335,15 +541,16 @@ export const ModalHeader = React.forwardRef<HTMLDivElement, ModalHeaderProps>(fu
      or illustration pushes the title below the button. */
   const room = alert ? "" : center ? (hasMedia ? "" : "px-64 sm:px-64") : "pe-64 sm:pe-64";
   return (
-    <div ref={ref} {...props} data-part="header" data-result={result} className={cn("flex shrink-0 flex-col gap-16", inset, center ? "items-center text-center" : "items-start", room, className)}>
+    <div ref={ref} {...props} data-part="header" data-result={result} data-celebrate={party ? "" : undefined} className={cn("relative flex shrink-0 flex-col gap-16", inset, center ? "items-center text-center" : "items-start", room, className)}>
       {shownMedia != null ? (
         <div aria-hidden="true" data-part="media" className="flex shrink-0 items-center justify-center">
           {shownMedia}
         </div>
       ) : icon ? (
-        <FeaturedIcon data-part="icon" icon={icon} variant="ring" tone={iconTone} size="xl" />
+        <FeaturedIcon data-part="icon" icon={icon} variant="ring" tone={iconTone} size={result ? "2xl" : "xl"} />
       ) : null}
       <div className="flex min-w-0 flex-col gap-4 self-stretch break-words">{children}</div>
+      {reference ? <Reference reference={reference} /> : null}
     </div>
   );
 });
@@ -434,7 +641,7 @@ export type ModalFooterProps = React.HTMLAttributes<HTMLDivElement>;
  * Below breakpoint-sm they stack full width with the primary on top.
  */
 export const ModalFooter = React.forwardRef<HTMLDivElement, ModalFooterProps>(function ModalFooter({ className, ...props }, ref) {
-  const { size, align } = React.useContext(ModalContext);
+  const { size, align, result } = React.useContext(ModalContext);
   // Centred sm: full-width buttons stacked (the RSSB Figma notice). Centred md and lg: two equal halves
   // side by side, as the reference detail modals.
   const stack = align === "center" && size === "sm";
@@ -445,6 +652,7 @@ export const ModalFooter = React.forwardRef<HTMLDivElement, ModalFooterProps>(fu
       {...props}
       data-part="footer"
       data-layout={stack ? "stack" : fill ? "fill" : "end"}
+      data-glow={result && (stack || fill) ? "" : undefined}
       className={cn(
         // Centred (the sm default, as the RSSB Figma modals): full-width buttons stacked, the safe or
         // secondary one on top and the main action last, at every width.
@@ -457,6 +665,9 @@ export const ModalFooter = React.forwardRef<HTMLDivElement, ModalFooterProps>(fu
         // flex-1 without min-w-0: equal widths when both labels fit; when they do not, a button never
         // shrinks below its label, so the row wraps to a button per row.
         stack ? "" : fill ? "sm:[&>*]:flex-1" : "sm:justify-end",
+        /* A result pop-up's one full-width main action takes the deep glow under it (shadow-action), as
+           the detail Popover's footer does: only where the buttons fill the width. */
+        result && (stack || fill) ? "[&_[data-variant=primary]]:shadow-action" : "",
         inset,
         className,
       )}

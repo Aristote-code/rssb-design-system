@@ -27,6 +27,7 @@ export function PensionDetails() {
 6. **Copy:** `copyable` only for values people paste elsewhere (references, account numbers, national IDs); `copyValue` for the bare digits when the value is shown spaced.
 7. **Under a heading:** a CardTitle or section heading right above the list; an Edit or Change action for the group goes in the card header, never inside the list.
 8. **Words** (`text.empty`, `text.copy`, `text.copied`, `text.currency`) and `locale` come from the product's translation files. **Never restyle:** `className` is for layout only.
+9. **`info`** on a DescriptionItem puts an [InfoTip](info-tip.md) after the term: what it means.
 
 ## Good examples
 

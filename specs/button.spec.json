@@ -42,7 +42,7 @@
   "props": [
     {
       "name": "variant",
-      "type": "\"primary\" | \"secondary\" | \"tertiary\" | \"outline\" | \"ghost\" | \"destructive\" | \"destructive-confirm\" | \"link\"",
+      "type": "\"primary\" | \"secondary\" | \"tertiary\" | \"outline\" | \"ghost\" | \"destructive\" | \"destructive-confirm\" | \"link\" | \"on-brand\" | \"on-brand-ghost\"",
       "values": [
         "primary",
         "secondary",
@@ -51,12 +51,14 @@
         "ghost",
         "destructive",
         "destructive-confirm",
-        "link"
+        "link",
+        "on-brand",
+        "on-brand-ghost"
       ],
       "default": "primary",
       "required": false,
       "source": "own",
-      "description": "Visual emphasis. Default \"primary\". \"destructive-confirm\" (solid red) only confirms a destructive action, as the last step of a confirmation; \"destructive\" (outlined red) everywhere else. \"link\": an underlined label in the link colour with no padding, for an action that must line up with text (a card footer); navigation uses asChild with an <a>."
+      "description": "Visual emphasis. Default \"primary\". \"destructive-confirm\" (solid red) only confirms a destructive action, as the last step of a confirmation; \"destructive\" (outlined red) everywhere else. \"link\": an underlined label in the link colour with no padding, for an action that must line up with text (a card footer); navigation uses asChild with an <a>. \"on-brand\": the one action on a brand gradient surface (promo card, member summary, a sign-in page's brand panel), bright accent fill; \"on-brand-ghost\": a quiet control there (Show, Copy, Dismiss). Both only on a gradient."
     },
     {
       "name": "size",
@@ -78,7 +80,7 @@
       "default": null,
       "required": false,
       "source": "own",
-      "description": "RSSB icon name drawn before the label, sized by the button. Decorative: hidden from screen readers."
+      "description": "RSSB icon name drawn before the label, sized by the button, in the bulk style (an arrow or chevron stays linear). Decorative: hidden from screen readers."
     },
     {
       "name": "trailingIcon",
@@ -212,12 +214,20 @@
     {
       "name": "primary",
       "default": true,
-      "intent": "The one action that moves the person forward on this view.",
+      "intent": "The one action that moves the person forward on this view: the action gradient (gradient-action, eased) with a white label, over a solid bg-primary fallback; a light veil on hover, a dark one when pressed; flat when disabled.",
       "use": "Submit claim, Continue, Pay contribution, Confirm payment.",
       "avoid": "More than one per view. Destructive actions.",
       "tokens": {
         "default": {
           "background": {
+            "token": "gradient-action",
+            "var": "--rssb-gradient-action",
+            "gradient": true,
+            "eased": true,
+            "light": "linear-gradient(0deg, #1c099a 0%, #4023ff 100%)",
+            "dark": "linear-gradient(0deg, #1c099a 0%, #4023ff 100%)"
+          },
+          "fallback": {
             "token": "bg-primary",
             "var": "--rssb-bg-primary",
             "light": "#3725c7",
@@ -230,16 +240,38 @@
             "dark": "#ffffff"
           },
           "border": {
-            "token": null,
-            "value": "transparent"
+            "token": "border-action",
+            "var": "--rssb-border-action",
+            "light": "#1c099a",
+            "dark": "#1c099a"
+          },
+          "shadow": {
+            "token": "shadow-action-rest",
+            "var": "--rssb-shadow-action-rest",
+            "light": "0px 1px 2px 0px #1519313d",
+            "dark": "0px 1px 2px 0px #0000003d"
           }
         },
         "hover": {
           "background": {
-            "token": "bg-primary-hover",
-            "var": "--rssb-bg-primary-hover",
-            "light": "#2c1e9f",
-            "dark": "#4c3bcd"
+            "token": "gradient-action",
+            "var": "--rssb-gradient-action",
+            "gradient": true,
+            "eased": true,
+            "light": "linear-gradient(0deg, #1c099a 0%, #4023ff 100%)",
+            "dark": "linear-gradient(0deg, #1c099a 0%, #4023ff 100%)"
+          },
+          "veil": {
+            "token": "bg-action-hover",
+            "var": "--rssb-bg-action-hover",
+            "light": "#ffffff1f",
+            "dark": "#ffffff1f"
+          },
+          "fallback": {
+            "token": "bg-primary",
+            "var": "--rssb-bg-primary",
+            "light": "#3725c7",
+            "dark": "#3725c7"
           },
           "label": {
             "token": "text-on-primary",
@@ -248,16 +280,38 @@
             "dark": "#ffffff"
           },
           "border": {
-            "token": null,
-            "value": "transparent"
+            "token": "border-action",
+            "var": "--rssb-border-action",
+            "light": "#1c099a",
+            "dark": "#1c099a"
+          },
+          "shadow": {
+            "token": "shadow-action-rest",
+            "var": "--rssb-shadow-action-rest",
+            "light": "0px 1px 2px 0px #1519313d",
+            "dark": "0px 1px 2px 0px #0000003d"
           }
         },
         "pressed": {
           "background": {
-            "token": "bg-primary-pressed",
-            "var": "--rssb-bg-primary-pressed",
-            "light": "#2c1e9f",
-            "dark": "#2c1e9f"
+            "token": "gradient-action",
+            "var": "--rssb-gradient-action",
+            "gradient": true,
+            "eased": true,
+            "light": "linear-gradient(0deg, #1c099a 0%, #4023ff 100%)",
+            "dark": "linear-gradient(0deg, #1c099a 0%, #4023ff 100%)"
+          },
+          "veil": {
+            "token": "bg-action-pressed",
+            "var": "--rssb-bg-action-pressed",
+            "light": "#00000033",
+            "dark": "#00000033"
+          },
+          "fallback": {
+            "token": "bg-primary",
+            "var": "--rssb-bg-primary",
+            "light": "#3725c7",
+            "dark": "#3725c7"
           },
           "label": {
             "token": "text-on-primary",
@@ -266,8 +320,16 @@
             "dark": "#ffffff"
           },
           "border": {
-            "token": null,
-            "value": "transparent"
+            "token": "border-action",
+            "var": "--rssb-border-action",
+            "light": "#1c099a",
+            "dark": "#1c099a"
+          },
+          "shadow": {
+            "token": "shadow-action-rest",
+            "var": "--rssb-shadow-action-rest",
+            "light": "0px 1px 2px 0px #1519313d",
+            "dark": "0px 1px 2px 0px #0000003d"
           }
         },
         "disabled": {
@@ -286,10 +348,22 @@
           "border": {
             "token": null,
             "value": "transparent"
+          },
+          "shadow": {
+            "token": null,
+            "value": "none"
           }
         },
         "focus-visible": {
           "background": {
+            "token": "gradient-action",
+            "var": "--rssb-gradient-action",
+            "gradient": true,
+            "eased": true,
+            "light": "linear-gradient(0deg, #1c099a 0%, #4023ff 100%)",
+            "dark": "linear-gradient(0deg, #1c099a 0%, #4023ff 100%)"
+          },
+          "fallback": {
             "token": "bg-primary",
             "var": "--rssb-bg-primary",
             "light": "#3725c7",
@@ -302,8 +376,16 @@
             "dark": "#ffffff"
           },
           "border": {
-            "token": null,
-            "value": "transparent"
+            "token": "border-action",
+            "var": "--rssb-border-action",
+            "light": "#1c099a",
+            "dark": "#1c099a"
+          },
+          "shadow": {
+            "token": "shadow-action-rest",
+            "var": "--rssb-shadow-action-rest",
+            "light": "0px 1px 2px 0px #1519313d",
+            "dark": "0px 1px 2px 0px #0000003d"
           },
           "outline": {
             "token": "border-focus",
@@ -314,6 +396,14 @@
         },
         "loading": {
           "background": {
+            "token": "gradient-action",
+            "var": "--rssb-gradient-action",
+            "gradient": true,
+            "eased": true,
+            "light": "linear-gradient(0deg, #1c099a 0%, #4023ff 100%)",
+            "dark": "linear-gradient(0deg, #1c099a 0%, #4023ff 100%)"
+          },
+          "fallback": {
             "token": "bg-primary",
             "var": "--rssb-bg-primary",
             "light": "#3725c7",
@@ -326,8 +416,16 @@
             "dark": "#ffffff"
           },
           "border": {
-            "token": null,
-            "value": "transparent"
+            "token": "border-action",
+            "var": "--rssb-border-action",
+            "light": "#1c099a",
+            "dark": "#1c099a"
+          },
+          "shadow": {
+            "token": "shadow-action-rest",
+            "var": "--rssb-shadow-action-rest",
+            "light": "0px 1px 2px 0px #1519313d",
+            "dark": "0px 1px 2px 0px #0000003d"
           }
         }
       }
@@ -599,7 +697,7 @@
           "shadow": {
             "token": "shadow-control",
             "var": "--rssb-shadow-control",
-            "light": "0px 1px 2px 0px #10161d0d",
+            "light": "0px 1px 2px 0px #1018280d",
             "dark": "0px 1px 2px 0px #0000004d"
           }
         },
@@ -625,7 +723,7 @@
           "shadow": {
             "token": "shadow-control",
             "var": "--rssb-shadow-control",
-            "light": "0px 1px 2px 0px #10161d0d",
+            "light": "0px 1px 2px 0px #1018280d",
             "dark": "0px 1px 2px 0px #0000004d"
           }
         },
@@ -651,7 +749,7 @@
           "shadow": {
             "token": "shadow-control",
             "var": "--rssb-shadow-control",
-            "light": "0px 1px 2px 0px #10161d0d",
+            "light": "0px 1px 2px 0px #1018280d",
             "dark": "0px 1px 2px 0px #0000004d"
           }
         },
@@ -701,7 +799,7 @@
           "shadow": {
             "token": "shadow-control",
             "var": "--rssb-shadow-control",
-            "light": "0px 1px 2px 0px #10161d0d",
+            "light": "0px 1px 2px 0px #1018280d",
             "dark": "0px 1px 2px 0px #0000004d"
           },
           "outline": {
@@ -733,7 +831,7 @@
           "shadow": {
             "token": "shadow-control",
             "var": "--rssb-shadow-control",
-            "light": "0px 1px 2px 0px #10161d0d",
+            "light": "0px 1px 2px 0px #1018280d",
             "dark": "0px 1px 2px 0px #0000004d"
           }
         }
@@ -883,7 +981,7 @@
           "shadow": {
             "token": "shadow-control",
             "var": "--rssb-shadow-control",
-            "light": "0px 1px 2px 0px #10161d0d",
+            "light": "0px 1px 2px 0px #1018280d",
             "dark": "0px 1px 2px 0px #0000004d"
           }
         },
@@ -909,7 +1007,7 @@
           "shadow": {
             "token": "shadow-control",
             "var": "--rssb-shadow-control",
-            "light": "0px 1px 2px 0px #10161d0d",
+            "light": "0px 1px 2px 0px #1018280d",
             "dark": "0px 1px 2px 0px #0000004d"
           }
         },
@@ -935,7 +1033,7 @@
           "shadow": {
             "token": "shadow-control",
             "var": "--rssb-shadow-control",
-            "light": "0px 1px 2px 0px #10161d0d",
+            "light": "0px 1px 2px 0px #1018280d",
             "dark": "0px 1px 2px 0px #0000004d"
           }
         },
@@ -985,7 +1083,7 @@
           "shadow": {
             "token": "shadow-control",
             "var": "--rssb-shadow-control",
-            "light": "0px 1px 2px 0px #10161d0d",
+            "light": "0px 1px 2px 0px #1018280d",
             "dark": "0px 1px 2px 0px #0000004d"
           },
           "outline": {
@@ -1017,7 +1115,7 @@
           "shadow": {
             "token": "shadow-control",
             "var": "--rssb-shadow-control",
-            "light": "0px 1px 2px 0px #10161d0d",
+            "light": "0px 1px 2px 0px #1018280d",
             "dark": "0px 1px 2px 0px #0000004d"
           }
         }
@@ -1249,6 +1347,288 @@
             "var": "--rssb-text-link",
             "light": "#3725c7",
             "dark": "#afa8e9"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          }
+        }
+      }
+    },
+    {
+      "name": "on-brand",
+      "default": false,
+      "intent": "The one action on a brand gradient surface (a promo card, the member summary, a sign-in page's brand panel): the flat bright accent (bg-brand-accent) with a white label and the white focus ring. Flat because a gradient button would vanish on a gradient.",
+      "use": "Start contributing on the side menu's promo card; Join the scheme on a promo banner.",
+      "avoid": "Anywhere off a gradient surface (lint on-brand-surface): there the main action is primary. More than one per surface.",
+      "tokens": {
+        "default": {
+          "background": {
+            "token": "bg-brand-accent",
+            "var": "--rssb-bg-brand-accent",
+            "light": "#4933ff",
+            "dark": "#4933ff"
+          },
+          "label": {
+            "token": "text-on-primary",
+            "var": "--rssb-text-on-primary",
+            "light": "#ffffff",
+            "dark": "#ffffff"
+          },
+          "border": {
+            "token": "border-on-brand-edge",
+            "var": "--rssb-border-on-brand-edge",
+            "light": "#ffffff99",
+            "dark": "#ffffff99"
+          },
+          "shadow": {
+            "token": "shadow-on-brand-rest",
+            "var": "--rssb-shadow-on-brand-rest",
+            "light": "0px 1px 2px 0px #0b073a66",
+            "dark": "0px 1px 2px 0px #00000066"
+          }
+        },
+        "hover": {
+          "background": {
+            "token": "bg-primary-hover",
+            "var": "--rssb-bg-primary-hover",
+            "light": "#2c1e9f",
+            "dark": "#4c3bcd"
+          },
+          "label": {
+            "token": "text-on-primary",
+            "var": "--rssb-text-on-primary",
+            "light": "#ffffff",
+            "dark": "#ffffff"
+          },
+          "border": {
+            "token": "border-on-brand-edge",
+            "var": "--rssb-border-on-brand-edge",
+            "light": "#ffffff99",
+            "dark": "#ffffff99"
+          },
+          "shadow": {
+            "token": "shadow-on-brand-rest",
+            "var": "--rssb-shadow-on-brand-rest",
+            "light": "0px 1px 2px 0px #0b073a66",
+            "dark": "0px 1px 2px 0px #00000066"
+          }
+        },
+        "pressed": {
+          "background": {
+            "token": "bg-primary-pressed",
+            "var": "--rssb-bg-primary-pressed",
+            "light": "#2c1e9f",
+            "dark": "#2c1e9f"
+          },
+          "label": {
+            "token": "text-on-primary",
+            "var": "--rssb-text-on-primary",
+            "light": "#ffffff",
+            "dark": "#ffffff"
+          },
+          "border": {
+            "token": "border-on-brand-edge",
+            "var": "--rssb-border-on-brand-edge",
+            "light": "#ffffff99",
+            "dark": "#ffffff99"
+          },
+          "shadow": {
+            "token": "shadow-on-brand-rest",
+            "var": "--rssb-shadow-on-brand-rest",
+            "light": "0px 1px 2px 0px #0b073a66",
+            "dark": "0px 1px 2px 0px #00000066"
+          }
+        },
+        "disabled": {
+          "background": {
+            "token": "bg-primary-disabled",
+            "var": "--rssb-bg-primary-disabled",
+            "light": "#877cdd",
+            "dark": "#1c1364"
+          },
+          "label": {
+            "token": "text-on-primary-disabled",
+            "var": "--rssb-text-on-primary-disabled",
+            "light": "#ffffff",
+            "dark": "#868686"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          },
+          "shadow": {
+            "token": null,
+            "value": "none"
+          }
+        },
+        "focus-visible": {
+          "background": {
+            "token": "bg-brand-accent",
+            "var": "--rssb-bg-brand-accent",
+            "light": "#4933ff",
+            "dark": "#4933ff"
+          },
+          "label": {
+            "token": "text-on-primary",
+            "var": "--rssb-text-on-primary",
+            "light": "#ffffff",
+            "dark": "#ffffff"
+          },
+          "border": {
+            "token": "border-on-brand-edge",
+            "var": "--rssb-border-on-brand-edge",
+            "light": "#ffffff99",
+            "dark": "#ffffff99"
+          },
+          "shadow": {
+            "token": "shadow-on-brand-rest",
+            "var": "--rssb-shadow-on-brand-rest",
+            "light": "0px 1px 2px 0px #0b073a66",
+            "dark": "0px 1px 2px 0px #00000066"
+          },
+          "outline": {
+            "token": "border-focus-inverse",
+            "var": "--rssb-border-focus-inverse",
+            "light": "#ffffff",
+            "dark": "#ffffff"
+          }
+        },
+        "loading": {
+          "background": {
+            "token": "bg-brand-accent",
+            "var": "--rssb-bg-brand-accent",
+            "light": "#4933ff",
+            "dark": "#4933ff"
+          },
+          "label": {
+            "token": "text-on-primary",
+            "var": "--rssb-text-on-primary",
+            "light": "#ffffff",
+            "dark": "#ffffff"
+          },
+          "border": {
+            "token": "border-on-brand-edge",
+            "var": "--rssb-border-on-brand-edge",
+            "light": "#ffffff99",
+            "dark": "#ffffff99"
+          },
+          "shadow": {
+            "token": "shadow-on-brand-rest",
+            "var": "--rssb-shadow-on-brand-rest",
+            "light": "0px 1px 2px 0px #0b073a66",
+            "dark": "0px 1px 2px 0px #00000066"
+          }
+        }
+      }
+    },
+    {
+      "name": "on-brand-ghost",
+      "default": false,
+      "intent": "A quiet control on a brand gradient surface: no fill at rest, a white label and icon, a white veil on hover and press, the white focus ring.",
+      "use": "Show and Copy on the member summary; Dismiss on the promo card.",
+      "avoid": "Off a gradient surface (lint on-brand-surface): use ghost. The surface's main action (use on-brand).",
+      "tokens": {
+        "default": {
+          "background": {
+            "token": null,
+            "value": "transparent"
+          },
+          "label": {
+            "token": "text-on-primary",
+            "var": "--rssb-text-on-primary",
+            "light": "#ffffff",
+            "dark": "#ffffff"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          }
+        },
+        "hover": {
+          "background": {
+            "token": "bg-on-brand-hover",
+            "var": "--rssb-bg-on-brand-hover",
+            "light": "#ffffff1f",
+            "dark": "#ffffff1f"
+          },
+          "label": {
+            "token": "text-on-primary",
+            "var": "--rssb-text-on-primary",
+            "light": "#ffffff",
+            "dark": "#ffffff"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          }
+        },
+        "pressed": {
+          "background": {
+            "token": "bg-on-brand-pressed",
+            "var": "--rssb-bg-on-brand-pressed",
+            "light": "#ffffff33",
+            "dark": "#ffffff33"
+          },
+          "label": {
+            "token": "text-on-primary",
+            "var": "--rssb-text-on-primary",
+            "light": "#ffffff",
+            "dark": "#ffffff"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          }
+        },
+        "disabled": {
+          "background": {
+            "token": null,
+            "value": "transparent"
+          },
+          "label": {
+            "token": "text-on-brand-disabled",
+            "var": "--rssb-text-on-brand-disabled",
+            "light": "#ffffff99",
+            "dark": "#ffffff99"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          }
+        },
+        "focus-visible": {
+          "background": {
+            "token": null,
+            "value": "transparent"
+          },
+          "label": {
+            "token": "text-on-primary",
+            "var": "--rssb-text-on-primary",
+            "light": "#ffffff",
+            "dark": "#ffffff"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          },
+          "outline": {
+            "token": "border-focus-inverse",
+            "var": "--rssb-border-focus-inverse",
+            "light": "#ffffff",
+            "dark": "#ffffff"
+          }
+        },
+        "loading": {
+          "background": {
+            "token": null,
+            "value": "transparent"
+          },
+          "label": {
+            "token": "text-on-primary",
+            "var": "--rssb-text-on-primary",
+            "light": "#ffffff",
+            "dark": "#ffffff"
           },
           "border": {
             "token": null,

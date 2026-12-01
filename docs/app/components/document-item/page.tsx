@@ -87,7 +87,7 @@ export default function DocumentItemPage() {
       id: "to-upload",
       title: "To upload",
       notes: [
-        'status="to-upload" is a named slot for one document an application needs: the document\'s name, what is accepted ("PDF or photo, up to 5 MB") and one Upload Button (outline sm) that opens the file picker. A quiet bg-subtle tile with no edge and a 20 outline icon, so it sits inside a Card without making a box in a box. Leave required off and the name ends with "(Optional)".',
+        'status="to-upload" is a named slot for one document an application needs: the document\'s name, what is accepted ("PDF or photo, up to 5 MB") and one Upload Button (outline sm) that opens the file picker. A quiet bg-subtle tile with no edge and a 20 outline icon, so it sits inside a Card without making a box in a box; in dark, where bg-subtle is the colour of the Card, it shows the border-default hairline instead. Leave required off and the name ends with "(Optional)".',
         "The chosen file is checked with FileUpload's own checks and words (accept and maxSize); a refused file says why under the name. While it is sent (progress), the name sits over a ProgressBar, as in FileUpload.",
       ],
       a11y: 'Upload is named by its word and the document: "Upload Work cease letter". A refused file\'s message is said once in a polite status region.',

@@ -4,10 +4,20 @@
  * RSSB PhoneInput: a labelled phone number with its country code (+250, Rwanda, by default). A
  * member's mobile number, an employer's contact number, a next of kin abroad.
  *
- * Anatomy (Untitled UI's input with a leading dropdown, AlignUI's input with a compact select): one
- * field box; at its start the country code ("+250" and a 16 chevron), a button that opens the RSSB
- * Select list of countries; then the number, grouped as people type (788 123 456). The label above,
- * the hint or the error under it, as every RSSB field (field.tsx).
+ * Anatomy (AlignUI's input with a select, the common answer of phone fields: flag, code, chevron,
+ * divider, number): one field box; at its start the country button (a 20 round Flag, 8, "+250", 4, a
+ * 16 chevron) that opens the list of countries; a divider in the box's own edge colour (border-soft),
+ * full height, sets the code apart from the number; then the number, grouped as people type
+ * (788 123 456). The label above, the hint or the error under it, as every RSSB field (field.tsx).
+ *
+ * The list is the Select's panel and rows (selectListClasses, selectOptionClasses). Each row reads
+ * flag, country name, then the code at the end in text-muted with tabular figures; the chosen row
+ * keeps its tick. With more than 10 countries a search box sits at the top of the list: the
+ * Combobox's list behaviour (WAI-ARIA APG combobox with a listbox popup: focus stays in the search
+ * box, the arrows move the highlight, Enter chooses), because a Radix Select list cannot hold a text
+ * box. With 10 or fewer the list itself takes focus (APG listbox): the arrows, Home and End move,
+ * typed letters jump to the next country starting with them, Enter or Space chooses. Escape closes
+ * and returns to the button; a choice returns to the number.
  *
  * Typed entry: digits; a leading 0 is dropped (0788 123 456 is 788 123 456 after +250). A pasted
  * international number (+254 712 345 678, or 00254...) picks its country. On blur a filled number is
@@ -15,15 +25,16 @@
  * checked on every change. The value is the whole number in international form, "+250788123456",
  * given to onValueChange and submitted by a hidden input named `name`.
  *
- * Needs: field.tsx, select.tsx, icon.tsx and icon-data.ts beside this file, @radix-ui/react-select,
+ * Needs: field.tsx, select.tsx, flag.tsx and flag-data.ts, icon.tsx and icon-data.ts beside this file, @radix-ui/react-popover,
  * the RSSB tokens (tokens.css) and Tailwind preset (rssb-preset.cjs), Tailwind CSS 3.4+ and the cn helper.
  */
 import * as React from "react";
-import * as Primitive from "@radix-ui/react-select";
+import * as Primitive from "@radix-ui/react-popover";
 import { cn } from "@/lib/cn";
 import { Field, FieldBox, FieldSuccessMark, fieldControlClasses, useFieldControl, useSuccessAnnouncement } from "./field";
+import { Flag } from "./flag";
 import { Icon } from "./icon";
-import { SelectItem, selectListClasses } from "./select";
+import { selectListClasses, selectOptionClasses } from "./select";
 
 /* The same three sizes as Button and every RSSB control (ControlSize in field.tsx), declared here
    so npm run specs lists the values. */
@@ -42,7 +53,28 @@ const colours = {
     bgHover: "group-hover:bg-muted",
     fgDisabled: "disabled:text-neutral-disabled",
   },
+  /* The calling code at the end of a list row: quieter than the name (text-muted), the row's
+     highlight colour when highlighted, as the rest of the row. */
+  code: {
+    bg: "bg-raised",
+    fg: "text-muted",
+  },
 };
+
+/* With more than this many countries, the list gets a search box at its top. */
+const SEARCH_FROM = 10;
+
+/* Radix writes these on the panel while it is open; the Select panel's classes read the
+   --radix-select-* names, so the panel maps them (as Combobox). */
+const RADIX_VARS: Record<string, string> = {
+  "--radix-popover-content-available-width": "room across, from the button to the viewport edge",
+  "--radix-popover-content-available-height": "room down (or up), from the button to the viewport edge",
+};
+const panelVars = {
+  "--radix-select-trigger-width": "var(--rssb-menu-max-width)",
+  "--radix-select-content-available-width": "var(--radix-popover-content-available-width)",
+  "--radix-select-content-available-height": "var(--radix-popover-content-available-height)",
+} as React.CSSProperties;
 
 /* The country button is as tall as the box inside its border, like FieldAction; the hover square
    sits inside it. No preset class: the control height minus the two border widths. */
@@ -100,6 +132,10 @@ export type PhoneInputText = {
   countries: string;
   /** The number is too short or too long for the country. */
   errorLength: (country: PhoneCountry, example: string) => string;
+  /** The search box's name and placeholder, at the top of a long list: "Search countries". */
+  search: string;
+  /** No country matches the search: "No country matches “Ghana”". */
+  noMatch: (query: string) => string;
 };
 
 export const defaultPhoneInputText: PhoneInputText = {
@@ -109,7 +145,17 @@ export const defaultPhoneInputText: PhoneInputText = {
     c.length[0] === c.length[1]
       ? `Enter a phone number with ${c.length[0]} digits after +${c.dial}, like ${example}`
       : `Enter a phone number with ${c.length[0]} to ${c.length[1]} digits after +${c.dial}`,
+  search: "Search countries",
+  noMatch: (query) => `No country matches \u201c${query}\u201d`,
 };
+
+/* Search ignores case and accents and matches the name, the ISO code or the calling code. */
+const fold = (text: string) => text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+function matches(c: PhoneCountry, query: string) {
+  const q = fold(query.trim()).replace(/^\+/, "");
+  if (!q) return true;
+  return fold(c.name).split(/\s+/).some((w) => w.startsWith(q)) || fold(c.name).startsWith(q) || c.code.toLowerCase() === q || c.dial.startsWith(q);
+}
 
 /* ---- Numbers ---------------------------------------------------------------------------------- */
 
@@ -254,8 +300,6 @@ const PhoneControl = React.forwardRef<HTMLInputElement, PhoneControlProps>(funct
   const [checked, setChecked] = React.useState(false);
   const inputRef = React.useRef<HTMLInputElement | null>(null);
   const caret = React.useRef<number | null>(null);
-  const modality = React.useRef<"keyboard" | "pointer">("pointer");
-  const chosen = React.useRef(false);
 
   const setRefs = React.useCallback(
     (node: HTMLInputElement | null) => {
@@ -309,77 +353,23 @@ const PhoneControl = React.forwardRef<HTMLInputElement, PhoneControlProps>(funct
   const interactive = !field.disabled && !field.readOnly;
 
   const countryPart = interactive ? (
-    <Primitive.Root
-      value={country.code}
-      onValueChange={(next) => {
-        const c = countries.find((x) => x.code === next);
-        if (!c) return;
+    <CountryList
+      size={size}
+      countries={countries}
+      country={country}
+      label={t.countryCode(countryName)}
+      text={t}
+      onChoose={(c) => {
         setCountry(c);
         update(c, digits);
-        chosen.current = true;
       }}
-    >
-      <Primitive.Trigger
-        aria-label={t.countryCode(countryName)}
-        data-part="country"
-        className={cn(
-          "group relative inline-flex shrink-0 cursor-pointer select-none items-center justify-center gap-4 self-stretch whitespace-nowrap border-0 bg-transparent px-12 font-sans outline-none tabular-nums",
-          countryMin[size],
-          colours.country.fg,
-        )}
-        onPointerDown={() => {
-          modality.current = "pointer";
-        }}
-        onKeyDown={() => {
-          modality.current = "keyboard";
-        }}
-      >
-        <span aria-hidden="true" className={cn("pointer-events-none absolute inset-4 rounded-sm transition-colors duration-fast ease-standard motion-reduce:transition-none group-focus-visible:focus-ring", colours.country.bgHover)} />
-        <span aria-hidden="true" className="relative">
-          +{country.dial}
-        </span>
-        <span aria-hidden="true" className={cn("relative inline-flex", muted)}>
-          <Icon name="chevron-down" size={16} />
-        </span>
-      </Primitive.Trigger>
-      <Primitive.Portal>
-        <Primitive.Content
-          position="popper"
-          align="start"
-          sideOffset={SIDE_OFFSET + BORDER}
-          alignOffset={-BORDER}
-          collisionPadding={COLLISION_PADDING}
-          aria-label={t.countries}
-          data-rssb="phone-input-countries"
-          className={selectListClasses.content}
-          ref={(node) => {
-            if (node) node.dataset.modality = modality.current;
-          }}
-          onKeyDown={(event) => {
-            event.currentTarget.dataset.modality = "keyboard";
-          }}
-          onPointerMove={(event) => {
-            event.currentTarget.dataset.modality = "pointer";
-          }}
-          onCloseAutoFocus={(event) => {
-            // After a choice, back to the number, where people go next; Escape returns to the button.
-            if (!chosen.current) return;
-            chosen.current = false;
-            event.preventDefault();
-            inputRef.current?.focus();
-          }}
-        >
-          <Primitive.Viewport className={selectListClasses.viewport}>
-            {countries.map((c) => (
-              <SelectItem key={c.code} value={c.code}>{`${c.name} +${c.dial}`}</SelectItem>
-            ))}
-          </Primitive.Viewport>
-        </Primitive.Content>
-      </Primitive.Portal>
-    </Primitive.Root>
+      // After a choice, back to the number, where people go next (Escape returns to the button).
+      returnFocus={() => inputRef.current?.focus()}
+    />
   ) : (
-    <span data-part="country" className={cn("inline-flex shrink-0 items-center gap-4 ps-12 tabular-nums", field.disabled ? "text-neutral-disabled" : colours.country.fg)}>
+    <span data-part="country" className={cn("inline-flex shrink-0 items-center gap-4 me-4 self-stretch border-e px-12 tabular-nums", field.disabled ? "border-soft-disabled text-neutral-disabled" : cn("border-soft", colours.country.fg))}>
       <span className="sr-only">{t.countryCode(countryName)}</span>
+      <Flag code={country.code} size={20} className={cn("me-4", field.disabled && "grayscale")} />
       <span aria-hidden="true">+{country.dial}</span>
       {field.disabled ? (
         <span aria-hidden="true" className={cn("inline-flex", muted)}>
@@ -446,3 +436,247 @@ const PhoneControl = React.forwardRef<HTMLInputElement, PhoneControlProps>(funct
     </>
   );
 });
+
+/* ---- The country button and its list ---------------------------------------------------------- */
+
+type CountryListProps = {
+  size: ControlSize;
+  countries: PhoneCountry[];
+  country: PhoneCountry;
+  /** The button's name: "Country code: Rwanda +250". */
+  label: string;
+  text: PhoneInputText;
+  onChoose: (country: PhoneCountry) => void;
+  /** Where focus goes after a choice (the number). */
+  returnFocus: () => void;
+};
+
+/**
+ * The country button at the start of the box and the list it opens (a Radix Popover holding the
+ * Select's panel). Long lists (more than 10) get a search box that keeps focus (APG combobox); short
+ * ones focus the list itself (APG listbox, typing jumps).
+ */
+function CountryList({ size, countries, country, label, text, onChoose, returnFocus }: CountryListProps) {
+  const [open, setOpen] = React.useState(false);
+  const [query, setQuery] = React.useState("");
+  const [active, setActive] = React.useState<string>(country.code);
+  const searchable = countries.length > SEARCH_FROM;
+  const shown = searchable ? countries.filter((c) => matches(c, query)) : countries;
+  const listId = React.useId().replace(/:/g, "");
+  const listRef = React.useRef<HTMLDivElement | null>(null);
+  const searchRef = React.useRef<HTMLInputElement | null>(null);
+  const panel = React.useRef<HTMLDivElement | null>(null);
+  const modality = React.useRef<"keyboard" | "pointer">("pointer");
+  const typed = React.useRef({ text: "", at: 0 });
+  const chosen = React.useRef(false);
+  const optionCls = selectOptionClasses(size);
+  const activeIndex = shown.findIndex((c) => c.code === active);
+
+  const setModality = (m: "keyboard" | "pointer") => {
+    modality.current = m;
+    if (panel.current) panel.current.dataset.modality = m;
+  };
+  const openList = (by: "keyboard" | "pointer") => {
+    setModality(by);
+    setQuery("");
+    setActive(country.code);
+    setOpen(true);
+  };
+  const choose = (c: PhoneCountry) => {
+    chosen.current = true;
+    setOpen(false);
+    onChoose(c);
+  };
+  // Keep the highlighted row in view.
+  React.useEffect(() => {
+    if (!open) return;
+    const el = document.getElementById(`${listId}-${active}`);
+    el?.scrollIntoView({ block: "nearest" });
+  }, [open, active, listId]);
+  // While searching, the highlight follows the first match.
+  React.useEffect(() => {
+    if (searchable && open && shown.length && !shown.some((c) => c.code === active)) setActive(shown[0].code);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [query]);
+
+  const move = (event: React.KeyboardEvent) => {
+    const last = shown.length - 1;
+    const i = activeIndex;
+    const go = (n: number) => {
+      event.preventDefault();
+      typed.current = { text: "", at: 0 };
+      setModality("keyboard");
+      if (shown[n]) setActive(shown[n].code);
+    };
+    if (event.key === "ArrowDown") return go(i < 0 ? 0 : Math.min(last, i + 1)), true;
+    if (event.key === "ArrowUp") return go(i < 0 ? last : Math.max(0, i - 1)), true;
+    if (event.key === "Home" && !searchable) return go(0), true;
+    if (event.key === "End" && !searchable) return go(last), true;
+    if (event.key === "PageDown") return go(Math.min(last, Math.max(0, i) + 8)), true;
+    if (event.key === "PageUp") return go(Math.max(0, i - 8)), true;
+    if (event.key === "Enter" || (!searchable && event.key === " ")) {
+      event.preventDefault();
+      const c = shown[i];
+      if (c) choose(c);
+      return true;
+    }
+    return false;
+  };
+  // A short list: typed letters jump to the next country whose name starts with them.
+  const jump = (event: React.KeyboardEvent) => {
+    if (event.key.length !== 1 || event.ctrlKey || event.metaKey || event.altKey || event.key === " ") return;
+    const now = Date.now();
+    const buffer = now - typed.current.at < 700 ? typed.current.text + event.key : event.key;
+    typed.current = { text: buffer, at: now };
+    const from = buffer.length === 1 ? activeIndex + 1 : activeIndex;
+    const order = [...shown.slice(Math.max(0, from)), ...shown.slice(0, Math.max(0, from))];
+    const hit = order.find((c) => fold(c.name).startsWith(fold(buffer)));
+    if (hit) {
+      setModality("keyboard");
+      setActive(hit.code);
+    }
+  };
+
+  return (
+    <Primitive.Root open={open} onOpenChange={(next) => (next ? openList(modality.current) : setOpen(false))}>
+      <Primitive.Trigger
+        type="button"
+        role="combobox"
+        aria-label={label}
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-controls={open ? listId : undefined}
+        data-part="country"
+        className={cn(
+          "group relative inline-flex shrink-0 cursor-pointer select-none items-center justify-center gap-4 self-stretch whitespace-nowrap me-4 border-y-0 border-s-0 border-e border-soft bg-transparent px-12 font-sans outline-none tabular-nums",
+          countryMin[size],
+          colours.country.fg,
+        )}
+        onPointerDown={() => setModality("pointer")}
+        onKeyDown={(event) => {
+          setModality("keyboard");
+          // Down and Up open the list too, as a Select's button does.
+          if (!open && (event.key === "ArrowDown" || event.key === "ArrowUp")) {
+            event.preventDefault();
+            openList("keyboard");
+          }
+        }}
+      >
+        <span aria-hidden="true" className={cn("pointer-events-none absolute inset-4 rounded-sm transition-colors duration-fast ease-standard motion-reduce:transition-none group-focus-visible:focus-ring", colours.country.bgHover)} />
+        <Flag code={country.code} size={20} className="relative me-4" />
+        <span aria-hidden="true" className="relative">
+          +{country.dial}
+        </span>
+        <span aria-hidden="true" className="relative inline-flex text-icon-default">
+          <Icon name="chevron-down" size={16} />
+        </span>
+      </Primitive.Trigger>
+      <Primitive.Portal>
+        <Primitive.Content
+          ref={panel}
+          side="bottom"
+          align="start"
+          sideOffset={SIDE_OFFSET + BORDER}
+          alignOffset={-BORDER}
+          collisionPadding={COLLISION_PADDING}
+          aria-label={text.countries}
+          data-rssb="phone-input-countries"
+          data-modality={modality.current}
+          data-searchable={searchable ? "" : undefined}
+          style={panelVars}
+          className={cn(selectListClasses.content, "flex flex-col")}
+          onOpenAutoFocus={(event) => {
+            event.preventDefault();
+            (searchable ? searchRef.current : listRef.current)?.focus();
+          }}
+          onPointerMove={() => setModality("pointer")}
+          onCloseAutoFocus={(event) => {
+            if (!chosen.current) return;
+            chosen.current = false;
+            event.preventDefault();
+            returnFocus();
+          }}
+        >
+          {searchable ? (
+            <div data-part="search" className="shrink-0 border-b border-default p-4">
+              <div className="flex min-h-control-md-height items-center gap-8 rounded-sm px-8">
+                <span aria-hidden="true" className="inline-flex text-icon-default">
+                  <Icon name="search-normal" variant="twotone" size={16} />
+                </span>
+                <input
+                  ref={searchRef}
+                  type="text"
+                  role="combobox"
+                  aria-label={text.search}
+                  aria-autocomplete="list"
+                  aria-expanded="true"
+                  aria-controls={listId}
+                  aria-activedescendant={activeIndex >= 0 ? `${listId}-${active}` : undefined}
+                  placeholder={text.search}
+                  autoComplete="off"
+                  spellCheck={false}
+                  value={query}
+                  data-part="search-input"
+                  className="min-w-0 flex-1 border-0 bg-transparent p-0 font-sans text-caption-regular text-primary outline-none placeholder:text-muted"
+                  onChange={(event) => setQuery(event.target.value)}
+                  onKeyDown={(event) => {
+                    move(event);
+                  }}
+                />
+              </div>
+            </div>
+          ) : null}
+          <div
+            ref={listRef}
+            id={listId}
+            role="listbox"
+            aria-label={text.countries}
+            tabIndex={searchable ? -1 : 0}
+            aria-activedescendant={!searchable && activeIndex >= 0 ? `${listId}-${active}` : undefined}
+            className={cn(selectListClasses.viewport, "min-h-0 flex-1 overflow-y-auto outline-none")}
+            onKeyDown={(event) => {
+              if (!move(event)) jump(event);
+            }}
+          >
+            {shown.map((c) => {
+              const selected = c.code === country.code;
+              return (
+                <div
+                  key={c.code}
+                  id={`${listId}-${c.code}`}
+                  role="option"
+                  aria-selected={selected}
+                  data-highlighted={c.code === active ? "" : undefined}
+                  data-state={selected ? "checked" : "unchecked"}
+                  data-code={c.code}
+                  data-rssb="phone-input-country"
+                  className={cn(optionCls.option, "flex-nowrap items-center")}
+                  onMouseDown={(event) => event.preventDefault()}
+                  onPointerMove={() => {
+                    if (active !== c.code) setActive(c.code);
+                  }}
+                  onClick={() => choose(c)}
+                >
+                  <Flag code={c.code} size={20} />
+                  <span className="min-w-0 flex-1 basis-0">{c.name}</span>
+                  <span data-part="dial" className={cn("shrink-0 tabular-nums group-data-[highlighted]/option:text-link", colours.code.fg)}>
+                    +{c.dial}
+                  </span>
+                  <span aria-hidden="true" data-part="indicator" className="flex size-icon-16 shrink-0">
+                    {/* RSSB-GAP: a plain check mark icon; the RSSB set has only tick-circle and tick-square (as Select). */}
+                    {selected ? <Icon name="tick-circle" size={16} /> : null}
+                  </span>
+                </div>
+              );
+            })}
+            {shown.length === 0 ? (
+              <div data-part="empty" role="presentation" className={cn("flex min-h-control-md-height items-center px-8 py-8 text-caption-regular", colours.code.fg)}>
+                {text.noMatch(query)}
+              </div>
+            ) : null}
+          </div>
+        </Primitive.Content>
+      </Primitive.Portal>
+    </Primitive.Root>
+  );
+}

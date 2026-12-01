@@ -42,7 +42,7 @@ export default function MemberSummaryPage() {
       id: "with-photo",
       title: "With the member's photo",
       notes: [
-        "The page's one tinted hero: a bg-primary-subtle block with no edge and radius-xl. The avatar (the photo, or the initials while it loads) and the name, the status under it in words with its dot, then up to four facts, label over value.",
+        "The page's one gradient surface: a bg-gradient-brand block with no edge and radius-xl, every word in text-on-primary. The avatar (the photo, or the initials while it loads) and the name, the status under it in words with its dot, then up to four facts, label over value.",
         "The national ID and the phone are sensitive: masked to their last four characters until the person presses Show. The RSSB number, the national ID and the phone are copyable; the date of birth is not, nobody types it elsewhere.",
       ],
       a11y: 'The block is a region named by the person\'s name (an h2). A masked value is read as "Hidden, ends in 2104"; Show and Copy are named with the label ("Show National ID", "Copy National ID") and a copy is announced ("National ID copied").',
@@ -104,7 +104,7 @@ export default function MemberSummaryPage() {
         code: usageCode,
         intro: "Put it at the top of a member's home, the first thing they see: who the system thinks they are and whether they are covered.",
         guidance: [
-          "Member products only, once per page, at the top of the home page. It is the page's one tinted hero: nothing else on the page is tinted.",
+          "Member products only, once per page, at the top of the home page. It is the page's one gradient surface: nothing else on the page carries a gradient.",
           "Up to four facts, in the order people ask for them: RSSB number, national ID, phone, date of birth.",
           "copyable on a number the person types somewhere else; sensitive on the national ID and the phone.",
           "The status in words, a few of them, with the tone that fits: success when covered, warning when something ends soon, neutral for a plain fact.",

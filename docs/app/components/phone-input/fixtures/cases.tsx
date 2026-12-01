@@ -1,7 +1,11 @@
 "use client";
 
 import * as React from "react";
-import { PhoneInput } from "@/registry/ui/phone-input";
+import { PhoneInput, defaultPhoneCountries, type PhoneCountry } from "@/registry/ui/phone-input";
+
+/* Six countries (10 or fewer: no search box) and one with no flag drawing (Ghana: its two letters). */
+const SHORT = defaultPhoneCountries.filter((c) => ["RW", "BI", "CD", "KE", "TZ", "UG"].includes(c.code));
+const GHANA: PhoneCountry = { code: "GH", name: "Ghana", dial: "233", length: [9, 9], groups: [2, 3, 4] };
 
 /** Test fixture body for tests/phone-input.test.mjs: a controlled number, sizes, states, another country and French. */
 export function PhoneInputCases() {
@@ -32,6 +36,12 @@ export function PhoneInputCases() {
         </div>
         <div data-case="kenya">
           <PhoneInput label="Next of kin's phone number" defaultValue="+254712345678" hideNecessity />
+        </div>
+        <div data-case="short">
+          <PhoneInput label="Phone number" countries={SHORT} hideNecessity />
+        </div>
+        <div data-case="no-flag">
+          <PhoneInput label="Phone number in Ghana" countries={[GHANA, ...SHORT]} defaultCountry="GH" hideNecessity />
         </div>
         <div data-case="fr">
           <PhoneInput label="Numéro de téléphone mobile de la personne à contacter en cas d'urgence" text={{ countryCode: (c) => `Indicatif du pays : ${c}` }} hideNecessity />

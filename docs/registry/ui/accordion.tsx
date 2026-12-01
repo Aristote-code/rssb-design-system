@@ -362,7 +362,7 @@ export const AccordionTrigger = React.forwardRef<HTMLButtonElement, AccordionTri
           if (!event.defaultPrevented && !disabled) accordion.toggle(item.value);
         }}
       >
-        {icon ? <Icon name={icon} size={20} className={cn("mt-2 shrink-0", disabled ? "text-icon-disabled" : "text-icon-default")} /> : null}
+        {icon ? <Icon name={icon} size={20} variant="bulk" className={cn("mt-2 shrink-0", disabled ? "text-icon-disabled" : "text-icon-default")} /> : null}
         <span data-part="title" className={cn("min-w-0 flex-1 break-words [text-wrap:balance]", accordion.variant === "flush" && !disabled && "group-hover/trigger:underline")}>
           {children}
         </span>

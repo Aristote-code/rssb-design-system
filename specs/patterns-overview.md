@@ -42,7 +42,7 @@ Read the left column as "the person wants to…". The first row that fits is the
 
 ## Don'ts for every screen
 
-49 rules (31 lint, 6 render, 12 review) that apply to every screen, on top of each pattern's own. `lint` is caught in the source, `render` in a browser, `review` by a person or agent reading the screen. A rule id without a slash runs today in `npm run lint:usage`; the `global/` rules are the checker's.
+51 rules (33 lint, 6 render, 12 review) that apply to every screen, on top of each pattern's own. `lint` is caught in the source, `render` in a browser, `review` by a person or agent reading the screen. A rule id without a slash runs today in `npm run lint:usage`; the `global/` rules are the checker's.
 
 | Don't | Caught by | Rule |
 |---|---|---|
@@ -106,6 +106,8 @@ Read the left column as "the person wants to…". The first row that fits is the
 | Don't | Caught by | Rule |
 |---|---|---|
 | Don't show a status by colour alone (an empty Badge, a dot, red text): a word, with its icon. | lint | `global/status-colour-only` |
+| Don't put two gradient surfaces in the content panel, or two promo cards in the side menu: one gradient surface in the content (a MemberSummary, a promo banner, a landing page's intro), and the side menu's one promo card beside it. | lint | `global/two-gradients` |
+| Don't celebrate routine success (a file downloaded, details saved or updated): `celebrate` and its confetti are for a milestone the person worked for (an application sent, a registration finished). | lint | `global/routine-celebrate` |
 | Don't remove the focus ring (`focus:outline-none` with nothing in its place). | lint | `global/no-focus-ring` |
 | Don't pair text and background below 4.5:1, or a control edge below 3:1: use the pairs the token notes list. | render | `global/low-contrast` |
 | Don't lose the skip link or make `<main>` unfocusable: the AppShell provides both. | render | `global/skip-link` |

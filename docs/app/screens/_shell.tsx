@@ -8,6 +8,8 @@ import { DropdownMenuItem } from "@/registry/ui/dropdown-menu";
 import { SideNavigationFooter, SideNavigationGroup, SideNavigationHeader, SideNavigationItem, SideNavigationSection } from "@/registry/ui/side-navigation";
 import { TopBar, TopBarNotifications, TopBarSearchTrigger } from "@/registry/ui/top-bar";
 import { UserChip } from "@/registry/ui/user-chip";
+import { Button } from "@/registry/ui/button";
+import { PromoCard } from "@/registry/ui/promo-card";
 import type { ScreenDef } from "./_types";
 
 /*
@@ -91,7 +93,23 @@ function navigation(variant: Variant, current: string) {
           ),
         )}
       </SideNavigationSection>
-      <SideNavigationFooter>
+      <SideNavigationFooter
+        promo={
+          variant === "member" ? (
+            /* Member products only: one invitation, at the foot of the menu. */
+            <PromoCard
+              size="compact"
+              title="Want to go further?"
+              description="Contribute voluntarily and build a stronger pension."
+              action={
+                <Button variant="on-brand" asChild>
+                  <a href="#voluntary">Start contributing</a>
+                </Button>
+              }
+            />
+          ) : undefined
+        }
+      >
         <SideNavigationSection>
           <SideNavigationItem href="#help" icon="message-question">
             Help and support

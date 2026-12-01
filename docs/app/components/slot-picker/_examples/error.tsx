@@ -1,8 +1,9 @@
 "use client";
 
 import { SlotPicker } from "@/registry/ui/slot-picker";
-import { sampleSlots, tomorrow, weekend } from "./slots";
+import { sampleSlots, useTomorrow, weekend } from "./slots";
 
 export function WithError() {
-  return <SlotPicker legend="When can you come?" required getSlots={sampleSlots} min={tomorrow()} isDateUnavailable={weekend} error="Choose a date for the appointment" />;
+  const min = useTomorrow();
+  return <SlotPicker legend="When can you come?" required getSlots={sampleSlots} min={min} isDateUnavailable={weekend} error="Choose a date for the appointment" />;
 }

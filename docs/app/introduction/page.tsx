@@ -39,6 +39,13 @@ export default function IntroductionPage() {
         <H3 as="h2" id="how-to-start">How to start</H3>
         <ul className="prose-ul">
           <li>
+            Install it: see{" "}
+            <Link href="/installation" className="prose-a">
+              Installation
+            </Link>
+            , which sets up a product, adds components and connects your AI tools.
+          </li>
+          <li>
             Read <a href="/DESIGN.md" className="prose-a">DESIGN.md</a>: the rules for colour, type, spacing,
             radius, elevation, focus and writing.
           </li>

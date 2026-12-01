@@ -8,6 +8,10 @@
 // 4. Look: bg-raised, border-default, text-primary, caption 14/20, radius-md, 4 from the trigger,
 //    max 320 wide; sides; stays inside the viewport at 390. No focusable content inside.
 // 5. No console errors; axe on the page and on an open tooltip.
+// 6. TooltipGroup (a toolbar): one shared tip; moving the pointer or the focus to the next control
+//    keeps that one element (never removed in between) and glides it (its place passes through
+//    the frames between); Tab order unchanged; focus leaving the group or Escape closes it at once;
+//    reduced motion: no transition.
 import { axe, check, done, loadPlaywright, noConsoleErrors, open, registryUsesPreset, section } from "./_lib.mjs";
 
 const FIX = "/components/tooltip/fixtures";
@@ -125,6 +129,79 @@ section("SIDES, WIDTH AND 390");
   const e = await m.page.locator(TIP).filter({ hasText: "Print receipt" }).evaluate((t) => ({ l: t.getBoundingClientRect().left, r: t.getBoundingClientRect().right, vw: innerWidth }));
   check(e.l >= 0 && e.r <= e.vw, `stays inside the viewport at 390 (${Math.round(e.l)}-${Math.round(e.r)})`);
   await m.ctx.close();
+}
+
+section("GROUP: ONE SHARED TIP THAT GLIDES");
+{
+  const G = `${TIP}[data-glide]`;
+  const { ctx, page } = await open(browser, FIX);
+  const eye = page.getByTestId("group-eye");
+  const download = page.getByTestId("group-document-download");
+  await eye.hover();
+  await page.waitForTimeout(600);
+  check((await page.locator(G).count()) === 1 && (await page.locator(G).textContent()) === "View claim", "hover opens the toolbar's one tip after the delay");
+  // Watch the tip element and sample its place every frame while the pointer moves to the next button.
+  await page.evaluate((sel) => {
+    const w = window;
+    w.__tip = document.querySelector(sel);
+    w.__gone = false;
+    w.__samples = [];
+    new MutationObserver(() => {
+      if (!document.querySelector(sel)) w.__gone = true;
+    }).observe(document.body, { childList: true, subtree: true });
+    const t0 = performance.now();
+    const tick = () => {
+      const t = document.querySelector(sel);
+      if (t) w.__samples.push(t.getBoundingClientRect().left);
+      if (performance.now() - t0 < 700) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }, G);
+  const before = await page.locator(G).evaluate((t) => t.getBoundingClientRect().left);
+  const b = await download.boundingBox();
+  await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2, { steps: 4 });
+  await page.waitForTimeout(750);
+  const r = await page.evaluate((sel) => {
+    const t = document.querySelector(sel);
+    return { same: t === window.__tip, gone: window.__gone, count: document.querySelectorAll(sel).length, text: t?.textContent, left: t?.getBoundingClientRect().left, width: t?.getBoundingClientRect().width, samples: window.__samples, duration: t ? getComputedStyle(t).transitionDuration : null };
+  }, G);
+  check(r.same && !r.gone && r.count === 1, `moving to the next button keeps the one tip element, never removed in between (${JSON.stringify({ same: r.same, gone: r.gone, count: r.count })})`);
+  const between = r.samples.filter((x) => (x > Math.min(before, r.left) + 0.5 && x < Math.max(before, r.left) - 0.5));
+  check(r.text === "Download claim CLM-2026-0142 as a PDF" && r.left !== before && between.length >= 2 && r.duration.startsWith("0.15"), `it glides to the next button and takes its words: ${between.length} frames between ${Math.round(before)} and ${Math.round(r.left)}, transition ${r.duration}`);
+  await page.mouse.move(0, 0);
+  await page.waitForTimeout(400);
+  check((await page.locator(G).count()) === 0, "it closes once the pointer has left the toolbar");
+
+  // Keyboard: Shift+Tab from the button after the toolbar reaches its last button; the tip glides back along it.
+  await page.keyboard.press("Escape");
+  await page.getByTestId("after-group").focus();
+  await page.keyboard.press("Shift+Tab");
+  await page.waitForTimeout(100);
+  const k1 = await page.evaluate((sel) => ({ focus: document.activeElement?.getAttribute("data-testid"), text: document.querySelector(sel)?.textContent, el: (window.__k = document.querySelector(sel)) && true }), G);
+  await page.keyboard.press("Shift+Tab");
+  await page.waitForTimeout(250);
+  const k2 = await page.evaluate((sel) => ({ focus: document.activeElement?.getAttribute("data-testid"), text: document.querySelector(sel)?.textContent, same: document.querySelector(sel) === window.__k, described: document.activeElement?.getAttribute("aria-describedby") }), G);
+  check(k1.focus === "group-printer" && k1.text === "Print claim" && k2.focus === "group-document-download" && k2.same && k2.text?.startsWith("Download claim"), `keyboard focus opens the tip at once and glides it to the previous button, same element (${JSON.stringify([k1, k2])})`);
+  check(k2.described === null, "the tip's words are the button's own name, so it is not read twice (no aria-describedby)");
+  await page.keyboard.press("Tab");
+  await page.keyboard.press("Tab");
+  const out = await page.evaluate((sel) => ({ focus: document.activeElement?.getAttribute("data-testid"), count: document.querySelectorAll(sel).length }), G);
+  check(out.focus === "after-group" && out.count === 0, `Tab order is unchanged and focus leaving the toolbar closes the tip at once (${JSON.stringify(out)})`);
+  await page.keyboard.press("Shift+Tab");
+  await page.waitForTimeout(100);
+  await page.keyboard.press("Escape");
+  await page.waitForTimeout(50);
+  const esc = await page.evaluate((sel) => ({ focus: document.activeElement?.getAttribute("data-testid"), count: document.querySelectorAll(sel).length }), G);
+  check(esc.focus === "group-printer" && esc.count === 0, `Escape closes it and focus stays (${JSON.stringify(esc)})`);
+  await ctx.close();
+
+  const rm = await open(browser, FIX, { reducedMotion: "reduce" });
+  await rm.page.getByTestId("after-group").focus();
+  await rm.page.keyboard.press("Shift+Tab");
+  await rm.page.waitForTimeout(100);
+  const d = await rm.page.locator(G).evaluate((t) => getComputedStyle(t).transitionDuration);
+  check(d.split(",").every((v) => parseFloat(v) <= 0.001), `reduced motion: no transition, the tip appears at the new place (${d})`);
+  await rm.ctx.close();
 }
 
 section("CONSOLE");

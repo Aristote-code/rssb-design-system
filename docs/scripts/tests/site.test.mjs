@@ -172,8 +172,11 @@ for (const url of all) {
 {
   const { ctx, page } = await open(browser, "/components/input");
   const paths = await page.$$eval("#installation ~ ol.steps [data-source-path]", (els) => els.map((e) => e.getAttribute("data-source-path")));
-  const need = ["/components/ui/input.tsx", "/components/ui/field.tsx", "/components/ui/icon.tsx", "/components/ui/icon-data.ts", "/lib/cn.ts", "/app/tokens.css", "/rssb-preset.cjs"];
+  const need = ["/components/ui/input.tsx", "/components/ui/field.tsx", "/components/ui/icon.tsx", "/components/ui/icon-data.ts", "/lib/cn.ts"];
   check(need.every((p) => paths.includes(p)), `Input installation lists every file it needs (${paths.join(", ")})`);
+  // The once-per-product setup is on /installation, linked in one line, not printed on every component page.
+  check(!paths.includes("/app/tokens.css") && !paths.includes("/rssb-preset.cjs"), "the component page does not repeat the once-per-product tokens and preset");
+  check((await page.locator("#installation ~ p [data-install-link][href='/installation']").count()) === 1, "one line above the steps links to Installation for the once-per-product setup");
   await ctx.close();
 }
 
@@ -212,8 +215,26 @@ section("FOCUS RINGS IN DEMOS");
   await ctx.close();
 }
 
+section("INSTALLATION (Getting started, second; in llms.txt; linked from the Introduction)");
+{
+  const { ctx, page } = await open(browser, "/installation");
+  const group = await page.evaluate(() => {
+    const links = [...document.querySelectorAll(".docs-sidebar nav a")].map((a) => a.getAttribute("href"));
+    return links.slice(0, 2);
+  });
+  check(group[0] === "/introduction" && group[1] === "/installation", `the sidebar's first two items are Introduction and Installation (${group.join(", ")})`);
+  check((await page.locator("h1").first().textContent())?.trim() === "Installation", "the page's h1 is Installation");
+  await ctx.close();
+  const llms = await (await fetch(`${base}/llms.txt`)).text();
+  check(/## Getting started\n\n- \[Introduction\]\(\/introduction\.md\)[^\n]*\n- \[Installation\]\(\/installation\.md\)/.test(llms), "llms.txt lists Installation second under Getting started");
+  check(twins.get("/installation")?.startsWith("# Installation"), "/installation.md is the page's markdown twin");
+  const intro = await open(browser, "/introduction");
+  check((await intro.page.locator("#how-to-start ~ ul a[href='/installation']").count()) >= 1, "the Introduction's How to start points at Installation");
+  await intro.ctx.close();
+}
+
 section("AXE");
-for (const url of ["/introduction", "/foundations/colour", "/components/button", "/foundations/icons"]) await axe(browser, url);
+for (const url of ["/introduction", "/installation", "/foundations/colour", "/components/button", "/foundations/icons"]) await axe(browser, url);
 
 await browser.close();
 done("site");

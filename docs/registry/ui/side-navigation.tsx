@@ -3,7 +3,7 @@
 /**
  * RSSB Side navigation: the main navigation of a signed-in product (the employer portal, member
  * self-service, Ishema, RSSB's officer tools). The product's logo and name, its sections as links
- * with 20 linear icons, an optional count on an item, collapsible groups of sub-pages, and a footer
+ * with 20 bulk icons, an optional count on an item, collapsible groups of sub-pages, and a footer
  * for Settings and the User chip.
  *
  *   <SideNavigationProvider>
@@ -290,6 +290,34 @@ function Inner({
      plus the body's space-8 (32) before the first item (collapsed: centred in the rail). The footer
      ends space-24 above the bottom edge. */
   const inset = collapsed ? "px-12" : "px-16";
+  /* The footer's promo card (SideNavigationFooter promo) sits in a row of its own above the footer:
+     never in the collapsed rail; in the drawer, at its foot. It gives way first when the window is
+     short: it shows only while the items keep at least three rows (or all of them) on screen, so it
+     never pushes the links or the User chip off screen. */
+  const promo = React.isValidElement<SideNavigationFooterProps>(footer) ? footer.props.promo : null;
+  const bodyRef = React.useRef<HTMLDivElement | null>(null);
+  const promoRef = React.useRef<HTMLDivElement | null>(null);
+  const [roomy, setRoomy] = React.useState(true);
+  React.useLayoutEffect(() => {
+    const body = bodyRef.current;
+    const card = promoRef.current;
+    if (!promo || collapsed || !body || !card) return;
+    let promoHeight = 0;
+    const measure = () => {
+      if (card.offsetHeight) promoHeight = card.offsetHeight;
+      // The room the items have with the card shown, against what three rows (or all) need.
+      const room = body.clientHeight - (card.offsetHeight ? 0 : promoHeight);
+      const items = Array.from(body.querySelectorAll<HTMLElement>("li, [data-part='side-navigation-item']"));
+      const row = items[0]?.offsetHeight || 48;
+      const need = Math.min(body.scrollHeight, row * 3 + 8);
+      setRoomy(room >= need);
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(body.parentElement ?? body);
+    return () => ro.disconnect();
+  }, [promo, collapsed]);
+  const footerShown = React.isValidElement<SideNavigationFooterProps>(footer) && promo ? React.cloneElement(footer, { promo: undefined }) : footer;
   return (
     <>
       {header || drawer ? (
@@ -297,15 +325,20 @@ function Inner({
           <div className={cn("min-w-0 flex-1", !collapsed && "ps-12")}>{header}</div>
         </div>
       ) : null}
-      <div data-part="body" className={cn("flex min-h-0 flex-1 flex-col gap-24 overflow-y-auto py-8", inset)}>
+      <div ref={bodyRef} data-part="body" className={cn("flex min-h-0 flex-1 flex-col gap-24 overflow-y-auto py-8", inset)}>
         {body}
       </div>
+      {promo && !collapsed ? (
+        <div ref={promoRef} data-part="promo-row" data-hidden={roomy ? undefined : ""} className={cn("shrink-0 pt-16", inset, !roomy && "hidden")}>
+          {promo}
+        </div>
+      ) : null}
       {footer || (collapsible && !drawer) ? (
         /* The footer row, space-24 from the bottom edge. Expanded, the bottom link sits at the start and
            the collapse button at the end of the same line, centred on the last link (the 40 button
            sits space-4 above the 48 item's foot); collapsed, they stack, centred. */
         <div data-part="footer-row" className={cn("flex shrink-0 gap-8 pt-8 pb-24", collapsed || drawer || !collapsible ? "flex-col" : "flex-row items-end", inset)}>
-          {footer ? <div className={cn("min-w-0", !collapsed && !drawer && collapsible && "flex-1")}>{footer}</div> : null}
+          {footer ? <div className={cn("min-w-0", !collapsed && !drawer && collapsible && "flex-1")}>{footerShown}</div> : null}
           {collapsible && !drawer ? (
             <div data-part="toggle" className={cn("flex shrink-0", collapsed ? "justify-center" : "mb-4 justify-end")}>
               <Button
@@ -632,7 +665,7 @@ function WithTooltip({ label, enabled, children }: { label: React.ReactNode; ena
 export type SideNavigationItemProps = Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, "children"> & {
   /** Where the item goes. Items are links. With asChild, put the href on your router's link instead. */
   href?: string;
-  /** The item's 20 linear icon. Required at the top level; leave it out for a sub-page inside a SideNavigationGroup. */
+  /** The item's 20 icon, drawn bulk. Required at the top level; leave it out for a sub-page inside a SideNavigationGroup. */
   icon?: IconName;
   /** The page shown now: bg-primary-subtle, text-link and aria-current="page". Set it from the router. */
   current?: boolean;
@@ -656,7 +689,7 @@ export const SideNavigationItem = React.forwardRef<HTMLAnchorElement, SideNaviga
   const { collapsed } = React.useContext(NavContext);
   const nested = React.useContext(NestedContext);
   React.useEffect(() => {
-    if (process.env.NODE_ENV !== "production" && !icon && !nested) console.warn("SideNavigationItem: give every top-level item an icon (a 20 linear Icon name).");
+    if (process.env.NODE_ENV !== "production" && !icon && !nested) console.warn("SideNavigationItem: give every top-level item an icon (a 20 Icon name, drawn bulk).");
   }, [icon, nested]);
 
   const child = asChild ? (React.Children.only(children) as React.ReactElement<{ children?: React.ReactNode; className?: string }>) : null;
@@ -669,7 +702,7 @@ export const SideNavigationItem = React.forwardRef<HTMLAnchorElement, SideNaviga
       {nested && !icon ? <span data-part="dot" aria-hidden="true" className="shrink-0 rounded-full bg-current p-2" /> : null}
       {icon ? (
         <span data-part="icon" aria-hidden="true" className={cn("relative flex shrink-0", iconColour(current))}>
-          <Icon name={icon} size={20} />
+          <Icon name={icon} size={20} variant="bulk" />
           {rail && hasCount ? (
             <span data-part="count-dot" className={cn("absolute -right-2 -top-2 rounded-full p-4", countTone === "error" ? "bg-error" : "bg-primary")} />
           ) : null}
@@ -718,7 +751,7 @@ export const SideNavigationItem = React.forwardRef<HTMLAnchorElement, SideNaviga
 export type SideNavigationGroupProps = Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "children" | "type"> & {
   /** The group's name ("Applications", "Benefits"). The disclosure button's label. */
   label: string;
-  /** The group's 20 linear icon. */
+  /** The group's 20 icon, drawn bulk. */
   icon: IconName;
   /** SideNavigationItem sub-pages, without icons. */
   children: React.ReactNode;
@@ -776,7 +809,7 @@ export const SideNavigationGroup = React.forwardRef<HTMLButtonElement, SideNavig
           className={cn(itemBase, itemColours(false), "cursor-pointer border-0", collapsed && "justify-center px-0", className)}
         >
           <span data-part="icon" aria-hidden="true" className={cn("flex shrink-0", iconColour(false))}>
-            <Icon name={icon} size={20} />
+            <Icon name={icon} size={20} variant="bulk" />
           </span>
           <span data-part="label" className={cn("min-w-0 flex-1 break-words", collapsed && "sr-only")}>
             {label}
@@ -807,14 +840,16 @@ export const SideNavigationGroup = React.forwardRef<HTMLButtonElement, SideNavig
 
 export type SideNavigationFooterProps = React.HTMLAttributes<HTMLDivElement> & {
   /** A SideNavigationSection with Settings and Support, then the UserChip (align="start", className="w-full"). */
-  children: React.ReactNode;
+  children?: React.ReactNode;
+  /** One PromoCard size="compact", above the footer's links and the User chip. Member products only, never a staff menu. Not shown in the collapsed rail; in the drawer, at its foot; on a short window it gives way first, so the items keep three rows on screen. */
+  promo?: React.ReactNode;
 };
 
 /**
  * The foot of the navigation, always visible: Settings and Support, then the signed-in person's
  * User chip. Collapsed, the chip shows the avatar only (its name stays its accessible name).
  */
-export const SideNavigationFooter = React.forwardRef<HTMLDivElement, SideNavigationFooterProps>(function SideNavigationFooter({ className, ...props }, ref) {
+export const SideNavigationFooter = React.forwardRef<HTMLDivElement, SideNavigationFooterProps>(function SideNavigationFooter({ className, promo: _promo, ...props }, ref) {
   const { collapsed } = React.useContext(NavContext);
   return (
     <div

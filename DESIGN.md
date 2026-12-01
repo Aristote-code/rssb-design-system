@@ -25,6 +25,7 @@ Tokens are CSS variables `--rssb-<token>` in `docs/app/tokens.css`. The RSSB Tai
 | Spacing `space-N` | `p-N`, `gap-N`, `m-N` ...: the number is pixels (`p-16` is 16px, `p-4` is 4px) |
 | Radius `radius-*` | `rounded-sm`, `rounded-md`, `rounded-lg`, `rounded-xl`, `rounded-full` |
 | Shadow `shadow-*` | the token name: `shadow-subtle`, `shadow-float` |
+| Gradient `gradient-*`; blur `scrim-blur` | `bg-gradient-brand`, `bg-gradient-wash`; `backdrop-blur-scrim` (behind a scrim only) |
 | Text style | one class: `text-content-regular` sets size, line height and weight |
 | Icon box `icon-16`, `icon-20`, `icon-24` | `size-icon-16`, `size-icon-20`, `size-icon-24` |
 | Motion | `duration-fast`, `ease-standard` |
@@ -60,23 +61,28 @@ Use semantic tokens only. Primitives (`primary-600`, `neutral-500`, `error-700`,
 | Cards, panels | `bg-surface` |
 | Dialogs, menus, popovers | `bg-raised` + `shadow-float` |
 | Hover rows, figure tiles (StatCard), quiet fills (the Top bar search, the User chip, tiles inside a card) | `bg-subtle` |
-| The App shell's canvas from 1024: the window behind the side menu, the Top bar's strip and the page panel (the search and the User chip take `bg-surface` on it) | `bg-canvas` |
+| The App shell's canvas from 1024: the window behind the side menu, the Top bar's strip and the page panel (the search and the User chip take `bg-surface` on it); `#F4F5F8`, the RSSB member portal's page background | `bg-canvas` |
 | Chips, tags | `bg-muted` |
-| Brand tint, for exactly these: the selected menu item, selected rows and chips, the page's one hero block, information notices. Never an ordinary card | `bg-primary-subtle` |
+| Brand tint, for exactly these: the selected menu item, selected rows and chips, the StatCard banner, information notices. Never an ordinary card | `bg-primary-subtle` |
+| A brand gradient surface (see Gradients below): the member summary, the promo card (side menu or banner); the brand panel of a sign-in page; a landing page's intro strip | `bg-gradient-brand`; `bg-gradient-brand-deep`; `bg-gradient-wash` (or none) |
+| The main action: the primary Button's fill (over its `bg-primary` fallback), set by the Button | `bg-gradient-action` |
+| The one action on a brand gradient surface (the `on-brand` Button, the bell on it), with `text-on-primary`; a quiet control there is `on-brand-ghost` | `bg-brand-accent` |
 | Error, warning, success, info banners and badges | `bg-error-subtle`, `bg-warning-subtle`, `bg-success-subtle`, `bg-info-subtle` |
-| Behind a modal (the scrim) | `bg-scrim` |
+| Behind a modal or drawer (the scrim), the page blurred behind it | `bg-scrim` + `backdrop-blur-scrim` |
 | Dividers, card and table outlines (decorative) | `border-default` |
 | Resting edge of every control (Button Outline, input, select, checkbox, radio, switch, tag), set by the component; Destructive Button in red; hover edge of a link or selectable Card | `border-soft`; `border-error-soft`; `border-strong` |
 | Field edge on hover and focus; selected card edge | `border-primary`; `border-selected` |
 | Avatar fallback fill; progress indicator | `bg-avatar`; `bg-progress` |
 | Input in error; callout edges | `border-error`; `border-warning`, `border-success`, `border-info` |
-| Focus ring (only); on the destructive Buttons | `border-focus`; `border-focus-error` |
+| Focus ring (only); on the destructive Buttons; on a control that sits on a brand gradient | `border-focus`; `border-focus-error`; `border-focus-inverse` |
 | Icon beside text; icon that is the action; standalone bulk icon | `icon-default`; `icon-strong`; `icon-brand` |
 
 - Put a text token only on the backgrounds its `usage` note in `tokens.json` names. `text-muted` on `bg-primary-subtle` is not checked: use `text-primary` there.
 - Button state tokens (`bg-secondary`, `bg-primary-hover`, `text-on-secondary`, `bg-error`, `text-on-error`, `border-soft`, `border-error-soft`, `border-focus-error`, `shadow-control`, every `*-hover`, `*-pressed` and `*-disabled` fill) belong to Button and the controls their usage notes name. Use the component; do not rebuild it from them. Every control rests on one light edge, `border-soft` (`border-error-soft` on Destructive), with `shadow-control` under field boxes and the Outline Button: it only has to stay visible. The states carry the strong signal at 3:1: hover and focus `border-primary` with the focus ring, error `border-error`, checked and on fills. Never give a control a `border-strong` or `border-default` resting edge (a read-only field, which is not editable, keeps `border-default`), and never drop a state edge to make it quieter.
 - A token whose note says "Fill only: never a text colour" is never text.
 - `brand-navy` is for the RSSB logo artwork only, never UI.
+- A gradient ([Gradients](docs/app/foundations/gradients/page.tsx)) is a surface with a job, only where the table above names it: one in the content panel, plus the side menu's one promo card (`global/two-gradients`); never the Top bar, a table, a field or text. A gradient fill only through the `primary` Button and the gradient surfaces. Every gradient is eased (no visible end) by `npm run tokens`. Text on a brand gradient is `text-on-primary`; its one action is the `on-brand` Button (flat: a gradient button would vanish on it) and a quiet control is `on-brand-ghost`, both with the white focus ring, and both only on a gradient (lint `on-brand-surface`). Never write one by hand (lint `hand-gradient`): `bg-gradient-brand`, never a Tailwind gradient class.
+  Do: `<PromoCard size="compact" title="Want to go further?" description="Contribute voluntarily and build a stronger pension." action={<Button variant="on-brand">Start contributing</Button>} />`
 - Status is never colour alone: always a word ("Paid", "Overdue"); an icon, if any, is its `status-*` icon beside the word.
 - Red is for errors and for deleting or irreversible actions only, never for emphasis. Sign out, Cancel and Close are not destructive.
 - A callout is its status fill, its status border and its status text: `bg-info-subtle border border-info text-info`. Body copy inside it can be `text-primary`.
@@ -152,15 +158,15 @@ Controls in the same row share one height: sm 36 (`control-sm-height`), md 40 (`
 
 ## Radius
 
-Container radius goes by size: controls 8, cards 12, modals and large panels 16. Corners are smoothed (Figma corner smoothing, the iOS look): the preset adds `corner-shape: superellipse(1.5)` to every `rounded-*` class except `rounded-full`, so use the classes and never a raw border radius.
+Container radius goes by size: badges and checkboxes 4, controls 8, cards and modals 12, page-level cards and large panels 16. Corners are smoothed (Figma corner smoothing, the iOS look): the preset adds `corner-shape: superellipse(1.5)` to every `rounded-*` class except `rounded-full`, so use the classes and never a raw border radius.
 
 | Use | Token |
 |---|---|
-| Checkboxes, tags, small chips | `radius-sm` (4) |
+| Badges, checkboxes, tags, small chips | `radius-sm` (4) |
 | Controls: buttons, inputs, selects, dropdown menus | `radius-md` (8) |
-| Tiles inside a card (subtle Card), callouts, empty states | `radius-lg` (12) |
-| Page-level cards (Card outline, a table's frame, a chart's card), figure tiles, the hero block; the App shell's content panel; modals (dialog container), drawers (every corner; the top corners of a bottom sheet) | `radius-xl` (16) |
-| Badges, pills, avatars, toggles, status dots, the User chip | `radius-full` |
+| Tiles inside a card (subtle Card), callouts, empty states; modals (dialog container) | `radius-lg` (12) |
+| Page-level cards (Card outline, a table's frame, a chart's card), figure tiles, the member summary; the App shell's content panel; drawers (every corner; the top corners of a bottom sheet) | `radius-xl` (16) |
+| Pills, avatars, toggles, status dots, the User chip | `radius-full` |
 
 - Do: `className="rounded-lg"`
   Don't: `className="rounded-[10px]"`
@@ -176,9 +182,9 @@ Elevation is a background plus a shadow; there are three levels. Fills, not outl
 | Card, panel | `bg-surface` | a `border-default` edge (the Card default); no shadow: nothing resting on the page has one |
 | Dialog, drawer, menu, popover | `bg-raised` | `shadow-float` |
 
-A modal sits on a `bg-scrim` layer that covers the page. Stacking, low to high: `z-sticky` (sticky header), `z-overlay` (scrim, dialog, drawer), `z-popover` (menus, so one opened in a dialog shows), `z-toast`.
+A modal or drawer sits on a `bg-scrim` layer that covers the page and blurs it (`backdrop-blur-scrim`, 8). Stacking, low to high: `z-sticky` (sticky header), `z-overlay` (scrim, dialog, drawer), `z-popover` (menus, so one opened in a dialog shows), `z-toast`.
 
-A modal is centred, padded `space-32`, at most `dialog-max-height` tall with the body scrolling between `border-default` lines. Its icon sits in two shells (a 64 tinted circle, a 32 solid circle, a 16 icon) whose tone matches the main button: primary, `warning` for a time limit or a caution, `error` for a destructive confirmation; `success` is the exception, a green icon over a primary button when something is done, and so is a result the person must acknowledge (ModalHeader `result`: the status icon in the result's tone, success, warning or error, over a primary button; the title says the result in words). Details to check sit in a subtle Card with a DescriptionList. Which modal for which task (upload, review, reject with a reason, assign, export, password, session, preview, search) is the table "Which modal pattern" in [specs/modal.md](specs/modal.md); search across the product is the Command menu.
+A modal is centred, `radius-lg`, padded `space-24`, with the modal wash behind its header (red on an error tone), at most `dialog-max-height` tall with the body scrolling between `border-default` lines. Its icon sits in two shells (a 64 tinted circle, a 32 solid circle, a 16 icon) whose tone matches the main button: primary, `warning` for a time limit or a caution, `error` for a destructive confirmation; `success` is the exception, a green icon over a primary button when something is done, and so is a result the person must acknowledge (ModalHeader `result`: the status icon in the result's tone, success, warning or error, over a primary button; the title says the result in words). Details to check sit in a subtle Card with a DescriptionList. Which modal for which task (upload, review, reject with a reason, assign, export, password, session, preview, search) is the table "Which modal pattern" in [specs/modal.md](specs/modal.md); search across the product is the Command menu.
 
 - Do: `box-shadow: var(--rssb-shadow-float);`
   Don't: `box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);`
@@ -187,13 +193,7 @@ A modal is centred, padded `space-32`, at most `dialog-max-height` tall with the
 
 ## Iconography
 
-One icon set, one component: `<Icon name="…" />` from `@/components/ui/icon` ([specs/icon.md](specs/icon.md)). Names come from the `names` list in [specs/icon.spec.json](specs/icon.spec.json): 1.5 line icons on a 24 grid (Iconsax free), drawn in currentColor, in three styles of one drawing. Linear (the default) goes in controls and text: Button, Input, Select, menus, field actions. Bulk (two-tone; the `bulk` variant: the drawing filled, its back shape at 0.4 of the colour) is decoration for a standalone icon (a feature, category or card icon, an empty state, an onboarding step), in `text-icon-brand`; lint flags bulk inside a control. Bold (solid; the `bold` variant: the drawing filled in one tone) marks a selected or active state (the active bottom-nav tab, a filled star: `variant={active ? "bold" : "linear"}` with `aria-current` or `aria-pressed` on the control) and draws solid marks (the Avatar's fallback person, the icon in a Modal or Drawer icon shell); lint flags bold as a control's resting look. In a Button, pass the icon name; the button sizes it (16 at `sm`, 20 at `md` and `lg`). An `iconOnly` child is `<Icon name="…" />` without `size`.
-
-| Use | Size |
-|---|---|
-| Beside caption text, dense table rows, chips, menu items | 16 (`icon-16`) |
-| Beside body text, inputs (default) | 20 (`icon-20`) |
-| Standalone action icon, empty state | 24 (`icon-24`) |
+One icon set, one component: `<Icon name="…" />` from `@/components/ui/icon` ([specs/icon.md](specs/icon.md)). Names come from the `names` list in [specs/icon.spec.json](specs/icon.spec.json): 1.5 line icons on a 24 grid (Iconsax free), drawn in currentColor, in four styles of one drawing; the style follows the place, as the RSSB member portal draws its icons (82% bulk). Bulk (the drawing filled, its back shape at 0.4): side menu items, the leading icon of a labelled Button (pass `leadingIcon`; the Button draws it), card, row and modal-header icons, empty states, in `text-icon-brand` when it stands alone. Linear (the default): chevrons and arrows, the marks inside fields and menus, a trailing icon, and the only icon of an icon-only control, which must stay clear at 16 and 20. Two-tone (`twotone`, the line drawing with a 0.4 part): the search glyph of a search trigger. Bold (solid): a selected or active state (`variant={active ? "bold" : "linear"}` with `aria-current` or `aria-pressed` on the control) and solid marks (the Avatar's fallback person, the icon in a Modal or Drawer icon shell). Lint flags bulk in an icon-only control, a field or a menu, two-tone on anything but search in a control (`icon-bulk-in-control`), and bold as a control's resting look (`icon-bold-in-control`). In a Button, pass the icon name; the button sizes it (16 at `sm`, 20 at `md` and `lg`). An `iconOnly` child is `<Icon name="…" />` without `size`.
 
 - Do: `<Button leadingIcon="add">Add dependant</Button>`
   Don't: `<Button leadingIcon={<Plus size={18} />}>Add dependant</Button>`
@@ -236,12 +236,12 @@ The RSSB illustration set (`docs/registry/illustrations`, [Illustration](docs/ap
 
 ## Writing
 
-- Sentence case for every title, label and button: "Submit claim", not "Submit Claim" or "SUBMIT CLAIM".
-- Buttons start with a verb and name the thing, one to three words: "Pay contribution", "Download statement". Never "OK", "Yes", "Click here", or "Submit" alone.
-- Use the same verb as the page or dialog title: a "Remove dependant?" dialog confirms with "Remove dependant".
-- Plain language: short sentences, everyday words, "you" for the member. Spell out terms on first use.
-- Errors say what happened and how to fix it, next to the field: "Enter a date of birth in the past", not "Invalid input".
-- No full stop on buttons, headings or single-sentence labels.
+- Sentence case for every title, label and button: "Submit claim", not "Submit Claim" or "SUBMIT CLAIM". No full stop on buttons, headings or single-sentence labels.
+- Buttons start with a verb and name the thing, one to three words: "Pay contribution", "Download statement". Never "OK", "Yes", "Click here", or "Submit" alone. Use the same verb as the page or dialog title: a "Remove dependant?" dialog confirms with "Remove dependant".
+- Plain language: short sentences, everyday words, "you" for the member. Spell out terms on first use. Errors say what happened and how to fix it, next to the field: "Enter a date of birth in the past", not "Invalid input".
+- Amounts: "RWF 694,842", the currency first. On a screen a non-breaking space joins them; in a text message a plain space (any special space drops a message to 70 characters). Never "Frw", never decimals for whole francs.
+  Do: `<span className="tabular-nums">RWF&nbsp;694,842</span>`
+  Don't: `<span>694,842.00 Frw</span>`
 - All text comes from the translation files (rw, en, fr). No text in images; leave room for longer strings (principle 4).
 
 ## Components
@@ -277,6 +277,7 @@ The RSSB illustration set (`docs/registry/illustrations`, [Illustration](docs/ap
 | Drawer | overlay | [specs/drawer.md](specs/drawer.md) | [specs/drawer.spec.json](specs/drawer.spec.json) | `docs/registry/ui/drawer.tsx` |
 | Dropdown menu | overlay | [specs/dropdown-menu.md](specs/dropdown-menu.md) | [specs/dropdown-menu.spec.json](specs/dropdown-menu.spec.json) | `docs/registry/ui/dropdown-menu.tsx` |
 | Editable card | forms | [specs/editable-card.md](specs/editable-card.md) | [specs/editable-card.spec.json](specs/editable-card.spec.json) | `docs/registry/ui/editable-card.tsx` |
+| Email preview | display | [specs/email-preview.md](specs/email-preview.md) | [specs/email-preview.spec.json](specs/email-preview.spec.json) | `docs/registry/ui/email-preview.tsx` |
 | Empty state | display | [specs/empty-state.md](specs/empty-state.md) | [specs/empty-state.spec.json](specs/empty-state.spec.json) | `docs/registry/ui/empty-state.tsx` |
 | Error pages | patterns | [specs/error-page.md](specs/error-page.md) | [specs/error-page.spec.json](specs/error-page.spec.json) | `docs/registry/ui/error-page.tsx` |
 | Error summary | forms | [specs/error-summary.md](specs/error-summary.md) | [specs/error-summary.spec.json](specs/error-summary.spec.json) | `docs/registry/ui/error-summary.tsx` |
@@ -284,11 +285,13 @@ The RSSB illustration set (`docs/registry/illustrations`, [Illustration](docs/ap
 | Field | forms | [specs/field.md](specs/field.md) | [specs/field.spec.json](specs/field.spec.json) | `docs/registry/ui/field.tsx` |
 | File upload | forms | [specs/file-upload.md](specs/file-upload.md) | [specs/file-upload.spec.json](specs/file-upload.spec.json) | `docs/registry/ui/file-upload.tsx` |
 | Filter bar | forms | [specs/filter-bar.md](specs/filter-bar.md) | [specs/filter-bar.spec.json](specs/filter-bar.spec.json) | `docs/registry/ui/filter-bar.tsx` |
+| Flag | display | [specs/flag.md](specs/flag.md) | [specs/flag.spec.json](specs/flag.spec.json) | `docs/registry/ui/flag.tsx` |
 | Form section | forms | [specs/form-section.md](specs/form-section.md) | [specs/form-section.spec.json](specs/form-section.spec.json) | `docs/registry/ui/form-section.tsx` |
 | Form wizard | patterns | [specs/form-wizard.md](specs/form-wizard.md) | [specs/form-wizard.spec.json](specs/form-wizard.spec.json) | `docs/registry/ui/form-wizard.tsx` |
 | Grid | layout | [specs/grid.md](specs/grid.md) | [specs/grid.spec.json](specs/grid.spec.json) | `docs/registry/ui/grid.tsx` |
 | Hover card | overlay | [specs/hover-card.md](specs/hover-card.md) | [specs/hover-card.spec.json](specs/hover-card.spec.json) | `docs/registry/ui/hover-card.tsx` |
 | ID number input | forms | [specs/id-number-input.md](specs/id-number-input.md) | [specs/id-number-input.spec.json](specs/id-number-input.spec.json) | `docs/registry/ui/id-number-input.tsx` |
+| Info tip | overlay | [specs/info-tip.md](specs/info-tip.md) | [specs/info-tip.spec.json](specs/info-tip.spec.json) | `docs/registry/ui/info-tip.tsx` |
 | Input | forms | [specs/input.md](specs/input.md) | [specs/input.spec.json](specs/input.spec.json) | `docs/registry/ui/input.tsx` |
 | Kbd | display | [specs/kbd.md](specs/kbd.md) | [specs/kbd.spec.json](specs/kbd.spec.json) | `docs/registry/ui/kbd.tsx` |
 | Language switcher | navigation | [specs/language-switcher.md](specs/language-switcher.md) | [specs/language-switcher.spec.json](specs/language-switcher.spec.json) | `docs/registry/ui/language-switcher.tsx` |
@@ -311,6 +314,7 @@ The RSSB illustration set (`docs/registry/illustrations`, [Illustration](docs/ap
 | Print layout | patterns | [specs/print-document.md](specs/print-document.md) | [specs/print-document.spec.json](specs/print-document.spec.json) | `docs/registry/ui/print-document.tsx` |
 | Progress bar | display | [specs/progress-bar.md](specs/progress-bar.md) | [specs/progress-bar.spec.json](specs/progress-bar.spec.json) | `docs/registry/ui/progress-bar.tsx` |
 | Progress circle | display | [specs/progress-circle.md](specs/progress-circle.md) | [specs/progress-circle.spec.json](specs/progress-circle.spec.json) | `docs/registry/ui/progress-circle.tsx` |
+| Promo card | display | [specs/promo-card.md](specs/promo-card.md) | [specs/promo-card.spec.json](specs/promo-card.spec.json) | `docs/registry/ui/promo-card.tsx` |
 | QR code | display | [specs/qr-code.md](specs/qr-code.md) | [specs/qr-code.spec.json](specs/qr-code.spec.json) | `docs/registry/ui/qr-code.tsx` |
 | Radio | forms | [specs/radio.md](specs/radio.md) | [specs/radio.spec.json](specs/radio.spec.json) | `docs/registry/ui/radio.tsx` |
 | Rating | forms | [specs/rating.md](specs/rating.md) | [specs/rating.spec.json](specs/rating.spec.json) | `docs/registry/ui/rating.tsx` |
@@ -338,6 +342,7 @@ The RSSB illustration set (`docs/registry/illustrations`, [Illustration](docs/ap
 | Tag | display | [specs/tag.md](specs/tag.md) | [specs/tag.spec.json](specs/tag.spec.json) | `docs/registry/ui/tag.tsx` |
 | Tag input | forms | [specs/tag-input.md](specs/tag-input.md) | [specs/tag-input.spec.json](specs/tag-input.spec.json) | `docs/registry/ui/tag-input.tsx` |
 | Task list | navigation | [specs/task-list.md](specs/task-list.md) | [specs/task-list.spec.json](specs/task-list.spec.json) | `docs/registry/ui/task-list.tsx` |
+| Text message preview | display | [specs/sms-preview.md](specs/sms-preview.md) | [specs/sms-preview.spec.json](specs/sms-preview.spec.json) | `docs/registry/ui/sms-preview.tsx` |
 | Textarea | forms | [specs/textarea.md](specs/textarea.md) | [specs/textarea.spec.json](specs/textarea.spec.json) | `docs/registry/ui/textarea.tsx` |
 | Time input | forms | [specs/time-input.md](specs/time-input.md) | [specs/time-input.spec.json](specs/time-input.spec.json) | `docs/registry/ui/time-input.tsx` |
 | Timeline | display | [specs/timeline.md](specs/timeline.md) | [specs/timeline.spec.json](specs/timeline.spec.json) | `docs/registry/ui/timeline.tsx` |

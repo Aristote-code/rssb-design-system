@@ -4,9 +4,10 @@ import * as React from "react";
 import { Button } from "@/registry/ui/button";
 import { Modal, ModalBody, ModalClose, ModalContent, ModalDescription, ModalFooter, ModalHeader, ModalTitle, ModalTrigger } from "@/registry/ui/modal";
 import { SlotPicker, type SlotPickerValue } from "@/registry/ui/slot-picker";
-import { sampleSlots, tomorrow, weekend } from "./slots";
+import { sampleSlots, useTomorrow, weekend } from "./slots";
 
 export function LifeCertificateVisit() {
+  const min = useTomorrow();
   const [open, setOpen] = React.useState(false);
   const [value, setValue] = React.useState<SlotPickerValue>({ date: null, time: null });
   const [error, setError] = React.useState<string>();
@@ -36,7 +37,7 @@ export function LifeCertificateVisit() {
               <ModalDescription>At the RSSB branch in Huye, 15 minutes.</ModalDescription>
             </ModalHeader>
             <ModalBody>
-              <SlotPicker legend="When can you come?" required getSlots={sampleSlots} min={tomorrow()} isDateUnavailable={weekend} value={value} onChange={(v) => { setValue(v); setError(undefined); }} error={error} />
+              <SlotPicker legend="When can you come?" required getSlots={sampleSlots} min={min} isDateUnavailable={weekend} value={value} onChange={(v) => { setValue(v); setError(undefined); }} error={error} />
             </ModalBody>
             <ModalFooter>
               <ModalClose>

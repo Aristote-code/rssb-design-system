@@ -181,6 +181,15 @@ export function ContactForm({ token, onDelete }: { token: string; onDelete: () =
   );
 }
 
+export function SummaryBand() {
+  return (
+    <section className="flex flex-col gap-16 rounded-xl bg-gradient-brand p-24 text-on-primary">
+      <p>Contribute voluntarily and build a stronger pension.</p>
+      <Button variant="on-brand">Start contributing</Button>
+    </section>
+  );
+}
+
 export function DeskHeader() {
   return <SideNavigationHeader logo={<img src="/rssb-logo.svg" alt="" />} title="Claims desk" subtitle="RSSB" />;
 }

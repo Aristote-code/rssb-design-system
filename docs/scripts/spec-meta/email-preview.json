@@ -1,0 +1,84 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/email-preview.spec.json. Only judgement lives here; props, values, defaults and tokens are read from registry/ui/email-preview.tsx and tokens/tokens.json.",
+  "name": "EmailPreview",
+  "title": "Email preview",
+  "status": "approved",
+  "summary": "Shows an RSSB email as the person will get it: the sender, subject and first line, then the email itself at a phone or desktop width, for the docs and for staff checking a message before it goes out.",
+  "group": "display",
+  "page": "/components/email-preview",
+  "keywords": [
+    "email preview",
+    "email",
+    "mail preview",
+    "message preview",
+    "inbox",
+    "newsletter preview",
+    "template preview",
+    "check before sending",
+    "plain text"
+  ],
+  "element": "figure",
+  "importPath": "@/components/ui/email-preview",
+  "dependencies": [
+    "segmented-control.tsx (docs/registry/ui/segmented-control.tsx)",
+    "the email from registry/email (email.ts, templates.ts, email-tokens.ts)",
+    "@/lib/cn (docs/lib/cn.ts)",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)"
+  ],
+  "sizes": {},
+  "states": {
+    "default": {
+      "trigger": "At first (defaultWidth desktop): Desktop chosen.",
+      "behaviour": "The email 600 wide (email-preview-desktop-width), its own width, centred on bg-canvas."
+    },
+    "phone": {
+      "trigger": "Phone chosen.",
+      "behaviour": "The email 360 wide (email-preview-phone-width), fluid as on a phone."
+    },
+    "plain-text": {
+      "trigger": "Plain text chosen (only when text is given).",
+      "behaviour": "The text twin in place of the email, text-primary, wrapped."
+    },
+    "dark": {
+      "trigger": "colorScheme=\"dark\".",
+      "behaviour": "The email's own dark colours (its prefers-color-scheme block) whatever the device prefers."
+    }
+  },
+  "slots": {},
+  "inheritedProps": {
+    "className": {
+      "description": "Layout only (margin, width in its column). Never colour, padding or radius."
+    },
+    "ref": {
+      "type": "Ref<HTMLElement>",
+      "description": "Forwarded to the figure."
+    }
+  },
+  "accessibility": [
+    "A figure whose caption holds the sender, subject and first line as a description list (From, Subject, First line).",
+    "The email is an iframe named \"Email: <subject>\", sandboxed with no scripts, forms, pop-ups or navigation: it is shown, never live.",
+    "The width and view switches are SegmentedControls named \"Width\" and \"View\": arrow keys move, the choice is announced.",
+    "The plain-text view is real text (a pre that wraps), read in order."
+  ],
+  "related": [
+    {
+      "id": "modal",
+      "relation": "A long email checked in a dialog: put the EmailPreview in a Modal lg, with Send in the Modal's footer."
+    },
+    {
+      "id": "segmented-control",
+      "relation": "The Width and View switches."
+    }
+  ],
+  "propAliases": {
+    "email": "html",
+    "body": "html",
+    "sender": "from",
+    "preview": "preheader",
+    "previewText": "preheader",
+    "plainText": "text",
+    "width": "defaultWidth",
+    "theme": "colorScheme"
+  },
+  "valueAliases": {}
+}

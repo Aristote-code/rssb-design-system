@@ -98,9 +98,9 @@
           "name": "title",
           "type": "ReactNode",
           "default": null,
-          "required": true,
+          "required": false,
           "source": "own",
-          "description": "The panel's name, shown at the top in sentence case (\"Filter claims\"). Names the dialog."
+          "description": "The panel's name, shown at the top in sentence case (\"Filter claims\"). Names the dialog. Leave it out in the detail form (wash), whose PopoverHeader carries it."
         },
         {
           "name": "description",
@@ -168,6 +168,55 @@
           "required": false,
           "source": "own",
           "description": "The close button's accessible name, from the translation files."
+        },
+        {
+          "name": "arrow",
+          "type": "boolean",
+          "default": false,
+          "required": false,
+          "source": "own",
+          "description": "Points the panel at its trigger with a small arrow in the panel's fill, edge and shadow. Not with wash."
+        },
+        {
+          "name": "wash",
+          "type": "boolean",
+          "default": false,
+          "required": false,
+          "source": "own",
+          "description": "The detail form: the modal wash behind the header inside a 2 pixel rim, 400 wide at most; children are PopoverHeader, PopoverBody and PopoverFooter."
+        },
+        {
+          "name": "glideKey",
+          "type": "string",
+          "default": null,
+          "required": false,
+          "source": "own",
+          "description": "Detail form only: what the pop-over is showing now (a month: \"2026-11\"). Changing it while open glides the panel to its new anchor and fades the new content in, instead of closing and opening. Never on a pop-over that holds a form."
+        }
+      ],
+      "htmlAttributes": null
+    },
+    {
+      "name": "PopoverAnchor",
+      "description": "Anchors the popover to an element that is not its trigger (a Chart's pinned point): no role, no aria of its own. The popover is then opened with open / onOpenChange. Or, with anchorRef and no children, to whichever element that ref holds now (the open month of a MonthStatus): changing it moves the panel there (with the glide, when PopoverContent has a glideKey), and Tab out of the panel goes on from that element.",
+      "propsType": null,
+      "extends": [],
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactElement",
+          "default": null,
+          "required": false,
+          "source": "own",
+          "description": ""
+        },
+        {
+          "name": "anchorRef",
+          "type": "RefObject<HTMLElement | null>",
+          "default": null,
+          "required": false,
+          "source": "own",
+          "description": ""
         }
       ],
       "htmlAttributes": null
@@ -185,6 +234,189 @@
           "required": true,
           "source": "own",
           "description": ""
+        }
+      ],
+      "htmlAttributes": null
+    },
+    {
+      "name": "PopoverHeader",
+      "description": "The detail form's header: the title (content-bold) and one line (caption-regular, text-secondary) on the wash, a hairline under it, the close button at the end.",
+      "propsType": "PopoverHeaderProps",
+      "extends": [
+        "Omit<React.HTMLAttributes<HTMLDivElement>, \"title\">"
+      ],
+      "props": [
+        {
+          "name": "title",
+          "type": "ReactNode",
+          "default": null,
+          "required": true,
+          "source": "own",
+          "description": "What the detail is about, sentence case (\"November 2026\"). Names the dialog."
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "default": null,
+          "required": false,
+          "source": "own",
+          "description": "One line under it (\"Your contribution for this month\"); describes the dialog."
+        },
+        {
+          "name": "closeLabel",
+          "type": "string",
+          "default": "Close",
+          "required": false,
+          "source": "own",
+          "description": "The close button's accessible name. Default \"Close\"."
+        }
+      ],
+      "htmlAttributes": {
+        "element": "div",
+        "from": "HTMLAttributes",
+        "omit": [
+          "title"
+        ]
+      }
+    },
+    {
+      "name": "PopoverBody",
+      "description": "The detail form's body: rows of facts (PopoverDetailRow), then a status row, 12 apart.",
+      "propsType": "PopoverBodyProps",
+      "extends": [
+        "React.HTMLAttributes<HTMLDivElement>"
+      ],
+      "props": [],
+      "htmlAttributes": {
+        "element": "div",
+        "from": "HTMLAttributes",
+        "omit": []
+      }
+    },
+    {
+      "name": "PopoverDetailRow",
+      "description": "One fact of the detail: a small bulk icon in a bg-subtle disc, then the text.",
+      "propsType": "PopoverDetailRowProps",
+      "extends": [
+        "Omit<React.HTMLAttributes<HTMLDivElement>, \"children\">"
+      ],
+      "props": [
+        {
+          "name": "icon",
+          "type": "IconName",
+          "valuesFrom": "icon.spec.json#/names",
+          "default": null,
+          "required": true,
+          "source": "own",
+          "description": "An RSSB icon that names the fact (building for the employer, calendar for the period): 16, bulk, in a bg-subtle disc. Decorative."
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "default": null,
+          "required": true,
+          "source": "own",
+          "description": "The fact: \"RSSB\", \"Working period: 8 Aug 2020 to 8 Aug 2022\"."
+        },
+        {
+          "name": "strong",
+          "type": "boolean",
+          "default": false,
+          "required": false,
+          "source": "own",
+          "description": "The first row's emphasis: the fact in content-bold (the employer)."
+        }
+      ],
+      "htmlAttributes": {
+        "element": "div",
+        "from": "HTMLAttributes",
+        "omit": [
+          "children"
+        ]
+      }
+    },
+    {
+      "name": "PopoverStatusRow",
+      "description": "The status of the detail: the label at the start, its Badge at the end, on bg-subtle, radius-md.",
+      "propsType": "PopoverStatusRowProps",
+      "extends": [
+        "Omit<React.HTMLAttributes<HTMLDivElement>, \"children\">"
+      ],
+      "props": [
+        {
+          "name": "label",
+          "type": "ReactNode",
+          "default": null,
+          "required": true,
+          "source": "own",
+          "description": "The row's label: \"Status\"."
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "default": null,
+          "required": true,
+          "source": "own",
+          "description": "One Badge with the status in words."
+        }
+      ],
+      "htmlAttributes": {
+        "element": "div",
+        "from": "HTMLAttributes",
+        "omit": [
+          "children"
+        ]
+      }
+    },
+    {
+      "name": "PopoverFooter",
+      "description": "The detail form's footer: one full-width primary Button, the panel's one main action, with the deep glow (shadow-action).",
+      "propsType": "PopoverFooterProps",
+      "extends": [
+        "React.HTMLAttributes<HTMLDivElement>"
+      ],
+      "props": [],
+      "htmlAttributes": {
+        "element": "div",
+        "from": "HTMLAttributes",
+        "omit": []
+      }
+    },
+    {
+      "name": "PopoverGroup",
+      "description": "One detail pop-over (the detail form, wash) shared by a row of like triggers: the months of a MonthStatus. A press on a trigger opens it on that trigger; while it is open, the left and right arrow keys move it to the previous or next one and it glides there (glideKey) instead of closing and opening, with focus kept on the panel's first control. Escape or a press outside closes it and focus returns to the trigger it was showing. The triggers keep their aria-expanded up to date.",
+      "propsType": "PopoverGroupProps",
+      "extends": [],
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "default": null,
+          "required": true,
+          "source": "own",
+          "description": "The row: its triggers are buttons with data-popover-key (and aria-haspopup=\"dialog\"), in any markup."
+        },
+        {
+          "name": "details",
+          "type": "{ key: string; content: React.ReactNode }[]",
+          "default": null,
+          "required": true,
+          "source": "own",
+          "description": "What each trigger opens, in the row's order: the key its button carries and the detail form's children (PopoverHeader, PopoverBody, PopoverFooter)."
+        },
+        {
+          "name": "side",
+          "type": "\"top\" | \"right\" | \"bottom\" | \"left\"",
+          "values": [
+            "top",
+            "right",
+            "bottom",
+            "left"
+          ],
+          "default": "bottom",
+          "required": false,
+          "source": "own",
+          "description": "Preferred side; it flips when there is no room."
         }
       ],
       "htmlAttributes": null
@@ -223,7 +455,9 @@
     "The trigger is an RSSB Button whose label says what opens (\"Filter\"); an icon-only trigger needs aria-label.",
     "For content that is only a label, use a Tooltip; for a list of actions, a Dropdown menu; for a task that must be finished or cancelled before going on, a Dialog."
   ],
-  "devWarnings": [],
+  "devWarnings": [
+    "PopoverContent: arrow is not drawn on the detail form (wash)."
+  ],
   "related": [
     {
       "id": "tooltip",
@@ -536,5 +770,286 @@
     "unselectable",
     "vocab"
   ],
-  "htmlAttributeSets": {}
+  "htmlAttributeSets": {
+    "HTMLAttributes": [
+      "about",
+      "accessKey",
+      "aria-activedescendant",
+      "aria-atomic",
+      "aria-autocomplete",
+      "aria-braillelabel",
+      "aria-brailleroledescription",
+      "aria-busy",
+      "aria-checked",
+      "aria-colcount",
+      "aria-colindex",
+      "aria-colindextext",
+      "aria-colspan",
+      "aria-controls",
+      "aria-current",
+      "aria-describedby",
+      "aria-description",
+      "aria-details",
+      "aria-disabled",
+      "aria-dropeffect",
+      "aria-errormessage",
+      "aria-expanded",
+      "aria-flowto",
+      "aria-grabbed",
+      "aria-haspopup",
+      "aria-hidden",
+      "aria-invalid",
+      "aria-keyshortcuts",
+      "aria-label",
+      "aria-labelledby",
+      "aria-level",
+      "aria-live",
+      "aria-modal",
+      "aria-multiline",
+      "aria-multiselectable",
+      "aria-orientation",
+      "aria-owns",
+      "aria-placeholder",
+      "aria-posinset",
+      "aria-pressed",
+      "aria-readonly",
+      "aria-relevant",
+      "aria-required",
+      "aria-roledescription",
+      "aria-rowcount",
+      "aria-rowindex",
+      "aria-rowindextext",
+      "aria-rowspan",
+      "aria-selected",
+      "aria-setsize",
+      "aria-sort",
+      "aria-valuemax",
+      "aria-valuemin",
+      "aria-valuenow",
+      "aria-valuetext",
+      "autoCapitalize",
+      "autoCorrect",
+      "autoFocus",
+      "autoSave",
+      "children",
+      "className",
+      "color",
+      "content",
+      "contentEditable",
+      "contextMenu",
+      "dangerouslySetInnerHTML",
+      "datatype",
+      "defaultChecked",
+      "defaultValue",
+      "dir",
+      "draggable",
+      "enterKeyHint",
+      "exportparts",
+      "hidden",
+      "id",
+      "inert",
+      "inlist",
+      "inputMode",
+      "is",
+      "itemID",
+      "itemProp",
+      "itemRef",
+      "itemScope",
+      "itemType",
+      "lang",
+      "nonce",
+      "onAbort",
+      "onAbortCapture",
+      "onAnimationEnd",
+      "onAnimationEndCapture",
+      "onAnimationIteration",
+      "onAnimationIterationCapture",
+      "onAnimationStart",
+      "onAnimationStartCapture",
+      "onAuxClick",
+      "onAuxClickCapture",
+      "onBeforeInput",
+      "onBeforeInputCapture",
+      "onBeforeToggle",
+      "onBlur",
+      "onBlurCapture",
+      "onCanPlay",
+      "onCanPlayCapture",
+      "onCanPlayThrough",
+      "onCanPlayThroughCapture",
+      "onChange",
+      "onChangeCapture",
+      "onClick",
+      "onClickCapture",
+      "onCompositionEnd",
+      "onCompositionEndCapture",
+      "onCompositionStart",
+      "onCompositionStartCapture",
+      "onCompositionUpdate",
+      "onCompositionUpdateCapture",
+      "onContextMenu",
+      "onContextMenuCapture",
+      "onCopy",
+      "onCopyCapture",
+      "onCut",
+      "onCutCapture",
+      "onDoubleClick",
+      "onDoubleClickCapture",
+      "onDrag",
+      "onDragCapture",
+      "onDragEnd",
+      "onDragEndCapture",
+      "onDragEnter",
+      "onDragEnterCapture",
+      "onDragExit",
+      "onDragExitCapture",
+      "onDragLeave",
+      "onDragLeaveCapture",
+      "onDragOver",
+      "onDragOverCapture",
+      "onDragStart",
+      "onDragStartCapture",
+      "onDrop",
+      "onDropCapture",
+      "onDurationChange",
+      "onDurationChangeCapture",
+      "onEmptied",
+      "onEmptiedCapture",
+      "onEncrypted",
+      "onEncryptedCapture",
+      "onEnded",
+      "onEndedCapture",
+      "onError",
+      "onErrorCapture",
+      "onFocus",
+      "onFocusCapture",
+      "onGotPointerCapture",
+      "onGotPointerCaptureCapture",
+      "onInput",
+      "onInputCapture",
+      "onInvalid",
+      "onInvalidCapture",
+      "onKeyDown",
+      "onKeyDownCapture",
+      "onKeyPress",
+      "onKeyPressCapture",
+      "onKeyUp",
+      "onKeyUpCapture",
+      "onLoad",
+      "onLoadCapture",
+      "onLoadStart",
+      "onLoadStartCapture",
+      "onLoadedData",
+      "onLoadedDataCapture",
+      "onLoadedMetadata",
+      "onLoadedMetadataCapture",
+      "onLostPointerCapture",
+      "onLostPointerCaptureCapture",
+      "onMouseDown",
+      "onMouseDownCapture",
+      "onMouseEnter",
+      "onMouseLeave",
+      "onMouseMove",
+      "onMouseMoveCapture",
+      "onMouseOut",
+      "onMouseOutCapture",
+      "onMouseOver",
+      "onMouseOverCapture",
+      "onMouseUp",
+      "onMouseUpCapture",
+      "onPaste",
+      "onPasteCapture",
+      "onPause",
+      "onPauseCapture",
+      "onPlay",
+      "onPlayCapture",
+      "onPlaying",
+      "onPlayingCapture",
+      "onPointerCancel",
+      "onPointerCancelCapture",
+      "onPointerDown",
+      "onPointerDownCapture",
+      "onPointerEnter",
+      "onPointerLeave",
+      "onPointerMove",
+      "onPointerMoveCapture",
+      "onPointerOut",
+      "onPointerOutCapture",
+      "onPointerOver",
+      "onPointerOverCapture",
+      "onPointerUp",
+      "onPointerUpCapture",
+      "onProgress",
+      "onProgressCapture",
+      "onRateChange",
+      "onRateChangeCapture",
+      "onReset",
+      "onResetCapture",
+      "onScroll",
+      "onScrollCapture",
+      "onScrollEnd",
+      "onScrollEndCapture",
+      "onSeeked",
+      "onSeekedCapture",
+      "onSeeking",
+      "onSeekingCapture",
+      "onSelect",
+      "onSelectCapture",
+      "onStalled",
+      "onStalledCapture",
+      "onSubmit",
+      "onSubmitCapture",
+      "onSuspend",
+      "onSuspendCapture",
+      "onTimeUpdate",
+      "onTimeUpdateCapture",
+      "onToggle",
+      "onTouchCancel",
+      "onTouchCancelCapture",
+      "onTouchEnd",
+      "onTouchEndCapture",
+      "onTouchMove",
+      "onTouchMoveCapture",
+      "onTouchStart",
+      "onTouchStartCapture",
+      "onTransitionCancel",
+      "onTransitionCancelCapture",
+      "onTransitionEnd",
+      "onTransitionEndCapture",
+      "onTransitionRun",
+      "onTransitionRunCapture",
+      "onTransitionStart",
+      "onTransitionStartCapture",
+      "onVolumeChange",
+      "onVolumeChangeCapture",
+      "onWaiting",
+      "onWaitingCapture",
+      "onWheel",
+      "onWheelCapture",
+      "part",
+      "popover",
+      "popoverTarget",
+      "popoverTargetAction",
+      "prefix",
+      "property",
+      "radioGroup",
+      "rel",
+      "resource",
+      "results",
+      "rev",
+      "role",
+      "security",
+      "slot",
+      "spellCheck",
+      "style",
+      "suppressContentEditableWarning",
+      "suppressHydrationWarning",
+      "tabIndex",
+      "title",
+      "translate",
+      "typeof",
+      "unselectable",
+      "vocab"
+    ]
+  }
 }

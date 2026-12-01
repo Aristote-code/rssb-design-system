@@ -1,9 +1,10 @@
 "use client";
 
 import { SlotPicker } from "@/registry/ui/slot-picker";
-import { sampleSlots, tomorrow, weekend } from "./slots";
+import { sampleSlots, useTomorrow, weekend } from "./slots";
 
 export function SlotPickerFr() {
+  const min = useTomorrow();
   return (
     <div lang="fr">
       <SlotPicker
@@ -11,7 +12,7 @@ export function SlotPickerFr() {
         hint="Chaque rendez-vous dure 30 minutes"
         required
         getSlots={sampleSlots}
-        min={tomorrow()}
+        min={min}
         isDateUnavailable={weekend}
         text={{ dateLabel: "Date du rendez-vous", timeLegend: (day) => `Heure le ${day}`, free: (f, t) => `${f} créneaux libres sur ${t}`, chooseDate: "Choisissez une date pour voir les heures" }}
         calendarText={{

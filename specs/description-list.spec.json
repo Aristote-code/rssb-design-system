@@ -142,6 +142,14 @@
           "description": "The label, in sentence case, the words of the matching form field: \"National ID\", \"Date of death\"."
         },
         {
+          "name": "info",
+          "type": "ReactNode",
+          "default": null,
+          "required": false,
+          "source": "own",
+          "description": "An InfoTip after the label: a second, optional layer (how the figure is worked out, what a term means). Never the only place a required instruction lives."
+        },
+        {
           "name": "children",
           "type": "ReactNode",
           "default": null,

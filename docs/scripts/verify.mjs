@@ -5,7 +5,8 @@
 //  2 validate:tokens   8 test:lint-usage
 //  3 check:tokens      9 test:checker    (the RSSB checker in ../checker: its rules, CLI, MCP, layout
 //  4 check:contrast                       lookup and render checks, and the docs examples)
-//  5 icons --check    10 build           (into .next-build, so a running dev server is untouched)
+//  5 icons --check,   10 build           (into .next-build, so a running dev server is untouched)
+//    flags --check
 //  6 specs --check    11 test:components (every scripts/tests/*.test.mjs, 4 at a time, against a
 //                                         production server started from .next-build on :3318:
 //                                         pages load in milliseconds instead of compiling on
@@ -30,6 +31,7 @@ const STEPS = [
   ["check:tokens"],
   ["check:contrast"],
   ["icons", "--check"],
+  ["flags", "--check"],
   ["specs", "--check"],
   ["check:docs"],
   ["test:lint-usage"],

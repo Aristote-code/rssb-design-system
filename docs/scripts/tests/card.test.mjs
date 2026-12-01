@@ -545,6 +545,24 @@ for (const colorScheme of ["light", "dark"]) {
   await ctx.close();
 }
 
+section("LINK CARDS IN SERVER-RENDERED EXAMPLES (the chevron shows wherever a link card is drawn)");
+{
+  // The docs page's examples are server components: CardTitle reaches the client CardHeader as a
+  // reference, so the chevron must come from the rendered link, not from comparing types.
+  const { ctx, page } = await open(browser, "/components/card");
+  const r = await page.evaluate(() =>
+    [...document.querySelectorAll('[data-rssb="card"] [data-part="header"]')].map((h) => {
+      const chev = h.querySelector(':scope > [data-part="chevron"]');
+      const shown = Boolean(chev) && getComputedStyle(chev).display !== "none" && chev.getBoundingClientRect().width >= 20;
+      return { link: Boolean(h.querySelector("[data-card-link]")), shown, title: h.querySelector('[data-part="title"]')?.textContent?.trim() };
+    }),
+  );
+  const links = r.filter((x) => x.link);
+  check(links.length >= 3 && links.every((x) => x.shown), `every link card on /components/card shows its chevron (${links.filter((x) => x.shown).length} of ${links.length})`, links.filter((x) => !x.shown).map((x) => x.title).slice(0, 4));
+  check(r.filter((x) => !x.link).every((x) => !x.shown), "no card without a link shows a chevron", r.filter((x) => !x.link && x.shown).map((x) => x.title).slice(0, 4));
+  await ctx.close();
+}
+
 section("CONSOLE");
 await noConsoleErrors(browser, "/components/card");
 await noConsoleErrors(browser, FIX);

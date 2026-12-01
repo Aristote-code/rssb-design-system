@@ -22,7 +22,7 @@
   ],
   "variants": {
     "primary": {
-      "intent": "The one action that moves the person forward on this view.",
+      "intent": "The one action that moves the person forward on this view: the action gradient (gradient-action, eased) with a white label, over a solid bg-primary fallback; a light veil on hover, a dark one when pressed; flat when disabled.",
       "use": "Submit claim, Continue, Pay contribution, Confirm payment.",
       "avoid": "More than one per view. Destructive actions."
     },
@@ -60,6 +60,16 @@
       "intent": "An inline or footer action that must line up with text; navigation uses asChild with an <a>. An underlined label in the link colour (text-link) with no padding, fill or edge: its first letter (or leading icon) is its left edge. sm sets caption-bold with 16 icons, md and lg content-bold with 20 icons; the height is the line height (20 or 24), with a 24 target.",
       "use": "The forward action in a card footer (Pay contribution, Download statement); a follow-up action beside a line of text (Change date); a View all link under a list.",
       "avoid": "The main action of a form or dialog (use primary). An action in a row of buttons or a toolbar (use tertiary or ghost, which share the control height). Icon only. Destructive actions."
+    },
+    "on-brand": {
+      "intent": "The one action on a brand gradient surface (a promo card, the member summary, a sign-in page's brand panel): the flat bright accent (bg-brand-accent) with a white label and the white focus ring. Flat because a gradient button would vanish on a gradient.",
+      "use": "Start contributing on the side menu's promo card; Join the scheme on a promo banner.",
+      "avoid": "Anywhere off a gradient surface (lint on-brand-surface): there the main action is primary. More than one per surface."
+    },
+    "on-brand-ghost": {
+      "intent": "A quiet control on a brand gradient surface: no fill at rest, a white label and icon, a white veil on hover and press, the white focus ring.",
+      "use": "Show and Copy on the member summary; Dismiss on the promo card.",
+      "avoid": "Off a gradient surface (lint on-brand-surface): use ghost. The surface's main action (use on-brand)."
     }
   },
   "sizes": {

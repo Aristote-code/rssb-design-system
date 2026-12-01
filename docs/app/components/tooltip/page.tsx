@@ -30,7 +30,8 @@ function source(file: string) {
 }
 
 const PARTS: { name: string; kind: string; what: string }[] = [
-  { name: "TooltipProvider", kind: "component", what: "Optional, around a group of tooltips (a toolbar, a navigation, or the whole app): the first opens after 400 ms, the next at once. A Tooltip outside one makes its own." },
+  { name: "TooltipProvider", kind: "component", what: "Optional, around a group of tooltips (a navigation, or the whole app): the first opens after 400 ms, the next at once. A Tooltip outside one makes its own." },
+  { name: "TooltipGroup", kind: "component", what: "Around a row of like controls (a toolbar of icon-only Buttons): one shared tip that glides from one control to the next, by pointer or by keyboard focus. Under reduced motion it appears at the new place without moving." },
 ];
 
 const KEYS: { key: string; what: string }[] = [
@@ -155,8 +156,8 @@ export default function TooltipPage() {
     },
     {
       id: "toolbar",
-      title: "Toolbar with a shared provider",
-      notes: ["TooltipProvider around a group: after the first tooltip opens, moving to the next shows it at once."],
+      title: "Toolbar with one shared tip",
+      notes: ["TooltipGroup around a toolbar: one tip for the row. Moving the pointer or the focus to the next button moves and resizes the tip there, and the arrow slides with it, instead of one closing and the next opening. After the pointer has been away a moment it closes, and the next opens fresh."],
       code: source("toolbar"),
       render: (
         <ExampleWidth id="toolbar">

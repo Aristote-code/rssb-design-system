@@ -19,6 +19,7 @@ export function Bell({ items }: { items: NotificationItem[] }) {
 5. **Indicator by who did it.** avatar when a person did it, icon with a tone for the system or an organisation (success for a payment, warning for a deadline).
 6. **Not a toast, not a banner.** The result of what the person just did is a Toast; something about the whole service or account is an Alert banner.
 7. **Words from the translation files.** Pass every label through `text`, and give the empty state the RSSB illustration in `emptyMedia`.
+8. **A quoted message and one action.** quote (on an item) puts what a person wrote in a quiet box under the line; action adds one link of its own ("View application"), reachable by Tab apart from the row. The panel opens on a press or Enter on the bell, never on hover alone.
 
 ## Good examples
 

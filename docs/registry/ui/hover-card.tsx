@@ -79,6 +79,19 @@ const contentBase = [
   "w-[min(var(--rssb-menu-max-width),var(--radix-popover-content-available-width))]",
 ].join(" ");
 
+/** The arrow: a 16 by 8 triangle in the surface's fill, edge and shadow (the same as Popover's and
+ *  HoverCard's, so the three look like one family). Radix places it on the trigger and moves it when
+ *  the surface flips. */
+function Arrow() {
+  return (
+    <Primitive.Arrow asChild width={16} height={8}>
+      <span data-part="arrow" aria-hidden="true" className="relative block h-8 w-16 [clip-path:inset(0_-100%_-300%_-100%)]">
+        <span className={cn("absolute start-1/2 top-0 size-[calc(var(--rssb-space-16)*0.7072)] -translate-x-1/2 -translate-y-1/2 rotate-45 rounded-[calc(var(--rssb-space-2)/2)] border shadow-float", colours.card.bg, colours.card.border)} />
+      </span>
+    </Primitive.Arrow>
+  );
+}
+
 type HoverCardState = {
   open: boolean;
   /** Ask to open after openDelay (0: now). */
@@ -216,11 +229,13 @@ export type HoverCardContentProps = Omit<React.HTMLAttributes<HTMLDivElement>, "
   side?: "top" | "right" | "bottom" | "left";
   /** Edge of the trigger the card lines up with. Default "start". */
   align?: "start" | "center" | "end";
+  /** Points the card at its trigger with a small arrow in its fill, edge and shadow (as Popover and Tooltip). */
+  arrow?: boolean;
 };
 
 /** The card, in a portal above the page (z-popover), kept on screen: it flips and shifts. */
 export const HoverCardContent = React.forwardRef<HTMLDivElement, HoverCardContentProps>(function HoverCardContent(
-  { children, side = "bottom", align = "start", className, onPointerEnter, onPointerLeave, ...props },
+  { children, side = "bottom", align = "start", arrow = false, className, onPointerEnter, onPointerLeave, ...props },
   ref,
 ) {
   const state = useHoverCard("HoverCardContent");
@@ -254,6 +269,7 @@ export const HoverCardContent = React.forwardRef<HTMLDivElement, HoverCardConten
         onFocusOutside={(event) => event.preventDefault()}
       >
         {children}
+        {arrow ? <Arrow /> : null}
       </Primitive.Content>
     </Primitive.Portal>
   );

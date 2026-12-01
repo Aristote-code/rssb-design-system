@@ -38,6 +38,9 @@
     },
     "xl": {
       "use": "64 (empty-state-media), a 24 icon. The Modal header (ring) and a centred notice."
+    },
+    "2xl": {
+      "use": "96 (two space-48), a bold 24 icon in a 48 solid circle. The result mark of a result Modal only (ModalHeader result), as the RSSB member portal's 93 tick."
     }
   },
   "states": {

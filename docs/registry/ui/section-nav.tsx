@@ -300,7 +300,7 @@ export const SectionNav = React.forwardRef<HTMLElement, SectionNavProps>(functio
               >
                 {item.icon && variant !== "line" ? (
                   <span data-part="icon" className={cn("flex shrink-0", isCurrent ? "text-link" : "text-icon-default")}>
-                    <Icon name={item.icon} size={20} variant={isCurrent ? "bold" : "linear"} />
+                    <Icon name={item.icon} size={20} variant={isCurrent ? "bold" : "bulk"} />
                   </span>
                 ) : null}
                 <span data-part="label" className="min-w-0 flex-1">

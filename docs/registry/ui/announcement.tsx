@@ -366,9 +366,9 @@ export const Announcement = React.forwardRef<HTMLDivElement, AnnouncementProps>(
         data-step={index + 1}
         data-playing={playing ? "" : undefined}
         data-reduced-motion={reduced ? "" : undefined}
-        // The stage sits space-16 in from the panel's edges, as the panel's own inset; below 640 the
-        // panel is a full-height sheet.
-        className={cn("h-full pt-16 sm:h-auto sm:pt-16", className)}
+        // The stage sits space-16 in from the panel's outer edge (the panel's rim, rim-width, is part
+        // of the 16); below 640 the panel is a full-height sheet.
+        className={cn("h-full pt-[calc(var(--rssb-space-16)-var(--rssb-rim-width))] sm:h-auto", className)}
         onOpenAutoFocus={(event) => {
           event.preventDefault();
           nextRef.current?.focus();
@@ -379,7 +379,7 @@ export const Announcement = React.forwardRef<HTMLDivElement, AnnouncementProps>(
           {/* ---- Stage ---- */}
           <div
             data-part="stage"
-            className={cn("relative mx-16 flex aspect-[16/10] min-h-0 shrink items-center justify-center overflow-hidden rounded-lg", stageGradient)}
+            className={cn("relative mx-[calc(var(--rssb-space-16)-var(--rssb-rim-width))] flex aspect-[16/10] min-h-0 shrink items-center justify-center overflow-hidden rounded-lg", stageGradient)}
           >
             {showProgress && (
               <div aria-hidden="true" data-part="progress" className="absolute inset-x-64 top-16 flex h-8 items-center gap-4">

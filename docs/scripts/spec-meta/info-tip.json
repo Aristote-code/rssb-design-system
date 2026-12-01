@@ -1,0 +1,70 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/info-tip.spec.json (scaffolded by npm run new:component). Only judgement lives here; props, values, defaults, tokens and sizes are read from registry/ui/info-tip.tsx and tokens/tokens.json. Set status to \"approved\" when the component is reviewed.",
+  "name": "InfoTip",
+  "title": "Info tip",
+  "status": "approved",
+  "summary": "The small info mark after a label, a figure, a term or a column heading that opens a few words (a Tooltip) or a sentence or more (a Popover) of optional explanation.",
+  "group": "overlay",
+  "page": "/components/info-tip",
+  "keywords": [
+    "info",
+    "information",
+    "tooltip",
+    "hint",
+    "explain",
+    "help mark",
+    "info icon",
+    "what does this mean"
+  ],
+  "element": "button",
+  "importPath": "@/components/ui/info-tip",
+  "dependencies": [
+    "tooltip.tsx and popover.tsx beside it (@radix-ui/react-tooltip, @radix-ui/react-popover)",
+    "icon.tsx and icon-data.ts",
+    "@/lib/cn (docs/lib/cn.ts)",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)"
+  ],
+  "variants": {},
+  "sizes": {},
+  "states": {
+    "default": {
+      "trigger": "At rest.",
+      "behaviour": "The 16 linear info-circle in icon-default, in a 24 round target that does not grow its line."
+    },
+    "hover": {
+      "trigger": "Pointer over it.",
+      "behaviour": "icon-strong on a bg-muted disc; the tooltip opens after 400 ms (mode tooltip)."
+    },
+    "focus-visible": {
+      "trigger": "Keyboard focus.",
+      "behaviour": "The focus ring; the tooltip opens at once (mode tooltip)."
+    },
+    "open": {
+      "trigger": "Hover, focus or a tap (tooltip); a press, Enter or Space (popover).",
+      "behaviour": "The Tooltip or the Popover, with an arrow pointing at the mark. Escape closes; a tap or press elsewhere closes."
+    }
+  },
+  "slots": {},
+  "inheritedProps": {
+    "className": {
+      "description": "Layout only (margin). Never colour, height, padding or radius."
+    }
+  },
+  "accessibility": [
+    "An icon-only button named by label (\"About monthly contribution\"); the tooltip's words describe it (aria-describedby); the popover is a dialog named by its title.",
+    "Works by keyboard: focus opens the tooltip; Enter or Space opens the popover; Escape closes either and focus stays on (or returns to) the mark.",
+    "Works on touch: a tap opens it, a tap elsewhere closes it.",
+    "A 24 square target at least, pulled into the line so a 20 line does not grow.",
+    "Never the only place a required instruction lives: what a person needs in order to answer is the hint under the control."
+  ],
+  "related": [
+    "tooltip",
+    "popover",
+    "field",
+    "stat-card",
+    "description-list",
+    "table"
+  ],
+  "propAliases": {},
+  "valueAliases": {}
+}

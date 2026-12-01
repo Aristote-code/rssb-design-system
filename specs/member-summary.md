@@ -1,6 +1,6 @@
 # Member summary: rules for agents
 
-The top of a member's home, the page's one tinted hero: the person's avatar and name, their status in words with its dot, and up to four facts as label over value. Facts (props, values, tokens) are in [member-summary.spec.json](member-summary.spec.json), generated from the code; this file says how to choose. Copy `docs/registry/ui/member-summary.tsx` to `components/ui/member-summary.tsx` unchanged (it needs the Avatar, the Badge, the Button, the Icon files and `lib/cn.ts`), then:
+The top of a member's home, the page's one gradient surface: the person's avatar and name, their status in words with its dot, and up to four facts as label over value. Facts (props, values, tokens) are in [member-summary.spec.json](member-summary.spec.json), generated from the code; this file says how to choose. Copy `docs/registry/ui/member-summary.tsx` to `components/ui/member-summary.tsx` unchanged (it needs the Avatar, the Badge, the Button, the Icon files and `lib/cn.ts`), then:
 
 ```tsx
 import { MemberSummary } from "@/components/ui/member-summary";
@@ -24,7 +24,7 @@ export function HomeTop() {
 ## Rules
 
 1. **For a member's home, once, at the top.** It says who the system thinks the person is and whether they are covered: the first thing a member needs. Member products only. Staff looking at a member's record use the [PageHeader](page-header.md) record form; a staff work page's hero is the [StatCard](stat-card.md) banner.
-2. **It is the page's one tinted hero.** A `bg-primary-subtle` block with no edge and `radius-xl`; nothing else on the page is tinted (no second hero, no tinted card under it). Never a gradient and never white text on indigo.
+2. **It is the page's one gradient surface.** A `bg-gradient-brand` block (the brand gradient of the RSSB member portal) with no edge, `radius-xl` and the hard indigo underline the promo card has (`shadow-brand-underline`), every word on it `text-on-primary`; nothing else in the content panel carries a gradient (no hero banner, no promo banner beside it; the side menu's one promo card is the only other gradient on the screen: [Gradients](../docs/app/foundations/gradients/page.tsx), `global/two-gradients`). Its Show and Copy buttons are quiet `on-brand-ghost` Buttons (no fill at rest, a white label and icon, a white veil on hover and press, the white focus ring), 8 after the value at every width, each staying beside its value while there is room; the status is a solid Badge, which reads as a badge on indigo.
 3. **The status in words, with its dot.** `status` is `{ label, tone }`, the same as the [UserChip](user-chip.md)'s: `success` when covered or eligible, `warning` for something that ends or needs action soon, `neutral` for a plain fact ("Voluntary saver"). The words carry it; the dot backs them up. What to do about a warning goes in a card under the summary, not in it.
 4. **Up to four facts,** label over value, in the order people ask for them: RSSB number, national ID, phone, date of birth. Labels are the words of the matching form field. More than four are left out: put the rest on the profile page.
 5. **A fact's copyable on a number the person types somewhere else** (the RSSB number, the national ID, the phone); never on a date or a name. Give it a copyValue when the shown value has spaces the other system does not take.
@@ -131,9 +131,9 @@ export function HomeWithTask({ photo }: { photo: string }) {
 
 ## Bad examples, with the fix
 
-### A gradient banner with white text
+### A hand-built banner
 
-The linter cannot catch a hand-built banner; review does. A gradient and white text on indigo shout over the page, and the status is a white word with no dot.
+The linter cannot catch a banner built from a flat fill; review does. It drops the status's dot, shows the national ID unmasked and has no Copy.
 
 ```tsx bad
 export function MemberBanner() {
@@ -146,7 +146,7 @@ export function MemberBanner() {
 }
 ```
 
-Fix: the MemberSummary, the page's one quiet tinted hero, with the status in words and its dot and the national ID masked.
+Fix: the MemberSummary, the page's one gradient surface, with the status in words and its dot and the national ID masked.
 
 ```tsx
 import { MemberSummary } from "@/components/ui/member-summary";
@@ -175,7 +175,7 @@ export function HomeTop() {
 }
 ```
 
-Fix: one look; the tint is the system's hero fill.
+Fix: one look; the brand gradient is the component's own fill.
 
 ```tsx
 import { MemberSummary } from "@/components/ui/member-summary";

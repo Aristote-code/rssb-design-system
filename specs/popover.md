@@ -32,6 +32,268 @@ export function Example() {
 6. **Not a tooltip, not a menu.** A label on hover is a Tooltip; a list of actions is a Dropdown menu. No popover inside a popover.
 7. **Never restyle.** The panel has one look and a 320 width; `side` and `align` only set the position.
 8. **Translations.** Titles and text wrap; `closeLabel` translates the close button's name.
+9. **Point it at its trigger** with `arrow`: a small triangle in the panel's fill, edge and shadow that follows the side and the alignment and flips with the panel. Tooltip and HoverCard take the same `arrow`. A link inside is `text-link`, never a light grey.
+10. **The detail form** (`wash`, with `PopoverHeader`, `PopoverBody`, `PopoverFooter`): the detail of one month or one point (the contribution, the employer, the period, the status). The modal wash behind the header inside a 2 pixel rim (`border-rim`), the facts as `PopoverDetailRow` (a small bulk icon in a `bg-subtle` disc), the status as `PopoverStatusRow` with its Badge, and at most one full-width primary Button in the footer, which takes the glow (`shadow-action`). 400 wide at most. It opens from a MonthStatus month and a Chart's pinned point (their details prop); never as a form.
+11. **One job, one main action, one recipe.** A pop-over does one thing and holds at most one main action. Its layout is one of the [Recipes](#recipes) below, chosen, not invented; a layout that fits none of them is an `RSSB-GAP`.
+    Do: the "Short confirm" recipe for "Share 3 documents with your employer?". Don't: a pop-over with a filter, a summary and two main Buttons.
+12. **Anything a person can press lives in a Popover,** never in a Tooltip: a Popover opens on a press, moves focus in, and Escape returns it to the trigger.
+    Do: `<PopoverContent title="Payment reference">` with a copy control. Don't: a Tooltip whose text holds a link or a Button (see "A link inside a tooltip" in [tooltip.md](tooltip.md)).
+13. **The glide, for a row of like things only.** `PopoverGroup` gives a row of triggers (buttons with `data-popover-key`) one detail pop-over that glides to the next with the left and right arrow keys (`glideKey` on `PopoverContent`): MonthStatus uses it. Never for a pop-over that holds a form, a choice the person has changed, or things that are not alike.
+
+## Recipes
+
+Every pop-over is one of these seven layouts, built only from the parts that exist. Choose one; change only the content. A layout that fits none of them is an `RSSB-GAP` to report, not a new layout of your own.
+
+### 1. Label and value
+
+A few facts and a way on. A single value with nothing to press is a [Tooltip](tooltip.md), not a pop-over: a pop-over earns its place only when it holds more than a tooltip can (a second fact, a link, a control).
+
+```tsx
+import { Button } from "@/components/ui/button";
+import { DescriptionItem, DescriptionList } from "@/components/ui/description-list";
+import { Link } from "@/components/ui/link";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+
+export function NextPayment() {
+  return (
+    <Popover>
+      <PopoverTrigger>
+        <Button variant="outline" leadingIcon="calendar">
+          Next payment
+        </Button>
+      </PopoverTrigger>
+      <PopoverContent title="Next payment" align="start" arrow>
+        <div className="flex flex-col items-start gap-12">
+          <DescriptionList layout="horizontal">
+            <DescriptionItem label="Date" date="2026-12-05" />
+            <DescriptionItem label="Amount" amount={48000} />
+          </DescriptionList>
+          <Link href="#payment-schedule" size="sm">
+            See the payment schedule
+          </Link>
+        </div>
+      </PopoverContent>
+    </Popover>
+  );
+}
+```
+
+### 2. Text and copy
+
+Two lines that explain, then the one value with its copy control (`DescriptionItem copyable`).
+
+```tsx
+import { Button } from "@/components/ui/button";
+import { DescriptionItem, DescriptionList } from "@/components/ui/description-list";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+
+export function PaymentReference() {
+  return (
+    <Popover>
+      <PopoverTrigger>
+        <Button variant="outline" leadingIcon="receipt-text">
+          Pay by mobile money
+        </Button>
+      </PopoverTrigger>
+      <PopoverContent title="Payment reference" align="start">
+        <div className="flex flex-col gap-12">
+          <p className="m-0 text-secondary">Write this reference when you pay, so the payment reaches your account. It stays the same every month.</p>
+          <DescriptionList>
+            <DescriptionItem label="Reference" copyable>
+              PY2611B207
+            </DescriptionItem>
+          </DescriptionList>
+        </div>
+      </PopoverContent>
+    </Popover>
+  );
+}
+```
+
+### 3. Short confirm
+
+One question as the `title`, two Buttons on one line, the safe choice first as Modal orders them, no close button. A step that cannot be undone is a Modal.
+
+```tsx
+import { Button } from "@/components/ui/button";
+import { Popover, PopoverClose, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+
+export function ShareDocuments({ onShare }: { onShare?: () => void }) {
+  return (
+    <Popover>
+      <PopoverTrigger>
+        <Button variant="outline" leadingIcon="document">
+          Share with employer
+        </Button>
+      </PopoverTrigger>
+      <PopoverContent
+        title="Share 3 documents with your employer?"
+        showClose={false}
+        align="start"
+        footer={
+          <>
+            <PopoverClose>
+              <Button variant="outline" size="sm">
+                Not now
+              </Button>
+            </PopoverClose>
+            <PopoverClose>
+              <Button size="sm" onClick={onShare}>
+                Share
+              </Button>
+            </PopoverClose>
+          </>
+        }
+      />
+    </Popover>
+  );
+}
+```
+
+### 4. Checklist and actions
+
+A title, one line, three Checkbox rows at `sm`, two Buttons.
+
+```tsx
+import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Popover, PopoverClose, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+
+export function BeforeYouSend() {
+  return (
+    <Popover>
+      <PopoverTrigger>
+        <Button variant="outline" leadingIcon="task-square">
+          Check declaration
+        </Button>
+      </PopoverTrigger>
+      <PopoverContent
+        title="Before you send"
+        description="Tick each one you have checked."
+        align="start"
+        footer={
+          <>
+            <PopoverClose>
+              <Button variant="outline" size="sm">
+                Cancel
+              </Button>
+            </PopoverClose>
+            <Button size="sm">Send declaration</Button>
+          </>
+        }
+      >
+        <div className="flex flex-col gap-4">
+          <Checkbox size="sm" label="Every employee is listed" />
+          <Checkbox size="sm" label="Salaries are for November 2026" />
+          <Checkbox size="sm" label="Leavers have an end date" />
+        </div>
+      </PopoverContent>
+    </Popover>
+  );
+}
+```
+
+### 5. Settings
+
+A title and two or three Switch rows that apply at once (no footer), pointed at the control that opened it with `arrow`.
+
+```tsx
+import { Button } from "@/components/ui/button";
+import { Icon } from "@/components/ui/icon";
+import { Link } from "@/components/ui/link";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Switch } from "@/components/ui/switch";
+
+export function DeclarationReminders() {
+  return (
+    <Popover>
+      <PopoverTrigger>
+        <Button variant="ghost" iconOnly aria-label="Declaration reminders">
+          <Icon name="notification" />
+        </Button>
+      </PopoverTrigger>
+      <PopoverContent title="Declaration reminders" side="bottom" align="end" arrow>
+        <div className="flex flex-col items-start gap-8">
+          <Switch label="Remind me before the deadline" defaultChecked />
+          <Link href="#reminder-time" size="sm">
+            Change time
+          </Link>
+        </div>
+      </PopoverContent>
+    </Popover>
+  );
+}
+```
+
+### 6. Figure and action
+
+The detail form (`wash`): the facts, the status and one full-width main action. What MonthStatus and a Chart's pinned point open.
+
+```tsx
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Popover, PopoverBody, PopoverContent, PopoverDetailRow, PopoverFooter, PopoverHeader, PopoverStatusRow, PopoverTrigger } from "@/components/ui/popover";
+
+export function ContributionDetails() {
+  return (
+    <Popover>
+      <PopoverTrigger>
+        <Button variant="outline">November 2026</Button>
+      </PopoverTrigger>
+      <PopoverContent wash side="bottom" align="start">
+        <PopoverHeader title="Contribution details" description="November 2026, from your employer" />
+        <PopoverBody>
+          <PopoverDetailRow icon="buildings" strong>
+            Umucyo Builders Ltd
+          </PopoverDetailRow>
+          <PopoverDetailRow icon="calendar">Working period: 8 Aug 2020 to today</PopoverDetailRow>
+          <PopoverStatusRow label="Status">
+            <Badge variant="warning">No contribution paid</Badge>
+          </PopoverStatusRow>
+        </PopoverBody>
+        <PopoverFooter>
+          <Button leadingIcon="message-question">Report issue</Button>
+        </PopoverFooter>
+      </PopoverContent>
+    </Popover>
+  );
+}
+```
+
+### 7. Progress
+
+A ProgressBar with one line, and Cancel. When the count is unknown a Spinner with its label takes the bar's place.
+
+```tsx
+import { Button } from "@/components/ui/button";
+import { Popover, PopoverClose, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { ProgressBar } from "@/components/ui/progress-bar";
+
+export function SendingStatements() {
+  return (
+    <Popover>
+      <PopoverTrigger>
+        <Button variant="outline" leadingIcon="directbox-send">
+          Sending statements
+        </Button>
+      </PopoverTrigger>
+      <PopoverContent
+        title="Sending statements"
+        align="start"
+        footer={
+          <PopoverClose>
+            <Button variant="outline" size="sm">
+              Cancel
+            </Button>
+          </PopoverClose>
+        }
+      >
+        <ProgressBar label="Sending 64 statements" value={40} valueText="26 of 64" hint="About a minute left" />
+      </PopoverContent>
+    </Popover>
+  );
+}
+```
 
 ## Good examples
 
@@ -278,3 +540,7 @@ Fix: `side="bottom"`.
 ### A list of actions in a popover (review only)
 
 A popover holding "View", "Download" and "Delete" buttons. Fix: a Dropdown menu.
+
+### A layout of its own (review only)
+
+A pop-over with a filter, a summary of the results and two main Buttons ("Apply" and "Export"). Fix: one job per pop-over: the filter is the Filter example with one Apply; the export is a Button on the page. If no recipe fits, leave an `RSSB-GAP` marker and report it.

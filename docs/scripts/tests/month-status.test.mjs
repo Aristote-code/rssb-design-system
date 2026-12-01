@@ -184,6 +184,87 @@ section("KEY");
   await ctx.close();
 }
 
+section("A MONTH'S DETAIL");
+{
+  const { ctx, page } = await open(browser, "/screens/dashboard/member-phone", { width: 1440 });
+  const m = page.locator('[data-month="2026-11"] button');
+  await m.focus();
+  await page.keyboard.press("Enter");
+  await page.locator('[data-rssb="popover"]').waitFor({ timeout: 3000 });
+  const r = await page.evaluate(() => {
+    const p = document.querySelector('[data-rssb="popover"]');
+    return { title: document.getElementById(p.getAttribute("aria-labelledby"))?.textContent, badge: p.querySelector('[data-rssb="badge"]')?.textContent, haspopup: document.querySelector('[data-month="2026-11"] button').getAttribute("aria-haspopup") };
+  });
+  check(r.title === "Contribution details" && r.badge === "No contribution paid yet" && r.haspopup === "dialog", `a month with details is a button that opens its detail pop-over (${JSON.stringify(r)})`);
+  await page.keyboard.press("Escape");
+  await page.waitForTimeout(200);
+  const back = await page.evaluate(() => document.activeElement?.closest("[data-month]")?.getAttribute("data-month"));
+  check(back === "2026-11", `Escape closes it and focus returns to the month (${back})`);
+  await ctx.close();
+}
+
+section("THE DETAIL GLIDES ALONG THE MONTHS");
+{
+  const P = '[data-rssb="popover"]';
+  const { ctx, page } = await open(browser, FIX, { width: 1440 });
+  await page.locator('[data-case="details"] [data-month="2026-09"] button').click();
+  await page.locator(P).waitFor({ timeout: 3000 });
+  await page.waitForTimeout(300);
+  const opened = await page.evaluate((sel) => {
+    const p = document.querySelector(sel);
+    window.__panel = p;
+    window.__gone = false;
+    window.__samples = [];
+    new MutationObserver(() => {
+      if (!document.querySelector(sel)) window.__gone = true;
+    }).observe(document.body, { childList: true, subtree: true });
+    return { expanded: document.querySelector('[data-case="details"] [data-month="2026-09"] button').getAttribute("aria-expanded"), focusIn: p.contains(document.activeElement), left: p.getBoundingClientRect().left, desc: document.getElementById(p.getAttribute("aria-describedby"))?.textContent };
+  }, P);
+  check(opened.expanded === "true" && opened.focusIn && opened.desc?.startsWith("September"), `a month opens the strip's detail pop-over, focus inside (${JSON.stringify(opened)})`);
+  await page.evaluate((sel) => {
+    const t0 = performance.now();
+    const tick = () => {
+      const p = document.querySelector(sel);
+      if (p) window.__samples.push(p.getBoundingClientRect().left);
+      if (performance.now() - t0 < 700) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }, P);
+  await page.keyboard.press("ArrowRight");
+  await page.waitForTimeout(750);
+  const moved = await page.evaluate((sel) => {
+    const p = document.querySelector(sel);
+    return {
+      same: p === window.__panel,
+      gone: window.__gone,
+      left: p?.getBoundingClientRect().left,
+      desc: p && document.getElementById(p.getAttribute("aria-describedby"))?.textContent,
+      focusIn: Boolean(p?.contains(document.activeElement)),
+      expanded: [...document.querySelectorAll('[data-case="details"] [aria-expanded="true"]')].map((b) => b.closest("[data-month]").getAttribute("data-month")),
+      samples: window.__samples,
+      transition: p?.parentElement?.style.transition ?? "",
+    };
+  }, P);
+  const between = moved.samples.filter((x) => x > Math.min(opened.left, moved.left) + 0.5 && x < Math.max(opened.left, moved.left) - 0.5);
+  check(moved.same && !moved.gone && moved.desc?.startsWith("October") && moved.focusIn && moved.expanded.join() === "2026-10", `ArrowRight moves the same pop-over to October, focus kept inside (${JSON.stringify({ ...moved, samples: undefined })})`);
+  check(between.length >= 2 && moved.transition.includes("transform"), `it glides there: ${between.length} frames between ${Math.round(opened.left)} and ${Math.round(moved.left)} (${moved.transition})`);
+  await page.keyboard.press("Escape");
+  await page.waitForTimeout(200);
+  const back = await page.evaluate(() => document.activeElement?.closest("[data-month]")?.getAttribute("data-month"));
+  check(back === "2026-10" && (await page.locator(P).count()) === 0, `Escape closes it and focus returns to the month it showed (${back})`);
+  await ctx.close();
+
+  const rm = await open(browser, FIX, { width: 1440, reducedMotion: "reduce" });
+  await rm.page.locator('[data-case="details"] [data-month="2026-09"] button').click();
+  await rm.page.locator(P).waitFor({ timeout: 3000 });
+  await rm.page.waitForTimeout(300);
+  await rm.page.keyboard.press("ArrowRight");
+  await rm.page.waitForTimeout(60);
+  const r = await rm.page.evaluate((sel) => ({ transition: document.querySelector(sel)?.parentElement?.style.transition ?? "", desc: (() => { const p = document.querySelector(sel); return p && document.getElementById(p.getAttribute("aria-describedby"))?.textContent; })() }), P);
+  check(r.transition === "" && r.desc?.startsWith("October"), `reduced motion: no glide, it appears at the next month (${JSON.stringify(r)})`);
+  await rm.ctx.close();
+}
+
 section("CONSOLE");
 await noConsoleErrors(browser, PAGE);
 await noConsoleErrors(browser, FIX);

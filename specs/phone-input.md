@@ -1,6 +1,6 @@
 # Phone input: rules for agents
 
-A labelled phone number with its country code: the +250 button at the start of the box opens the list of countries, and the number is grouped as people type. The value is the whole number in international form ("+250788123456"). Facts (props, values, tokens) are in [phone-input.spec.json](phone-input.spec.json), generated from the code; this file says how to choose. Copy `docs/registry/ui/phone-input.tsx` to `components/ui/phone-input.tsx` unchanged (it needs `@radix-ui/react-select`, the RSSB Field, Select and Icon, `docs/lib/cn.ts`, `tokens.css` and the RSSB preset), then:
+A labelled phone number with its country code: the button at the start of the box (the country's flag, +250 and a chevron) opens the list of countries, and the number is grouped as people type. The value is the whole number in international form ("+250788123456"). Facts (props, values, tokens) are in [phone-input.spec.json](phone-input.spec.json), generated from the code; this file says how to choose. Copy `docs/registry/ui/phone-input.tsx` to `components/ui/phone-input.tsx` unchanged (it needs `@radix-ui/react-popover`, the RSSB Field, Select, Flag (`flag.tsx` and `flag-data.ts`) and Icon, `docs/lib/cn.ts`, `tokens.css` and the RSSB preset), then:
 
 ```tsx
 import { PhoneInput } from "@/components/ui/phone-input";

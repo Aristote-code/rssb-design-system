@@ -82,12 +82,12 @@ section("COUNTRY LIST");
   await page.keyboard.press("ArrowDown");
   await page.keyboard.press("ArrowDown");
   await page.waitForTimeout(80);
-  const hl = await page.evaluate(() => document.querySelector('[data-rssb="phone-input-countries"] [data-highlighted]')?.textContent);
+  const hl = await page.evaluate(() => document.querySelector('[data-rssb="phone-input-countries"] [data-highlighted]')?.dataset.code);
   await page.keyboard.press("Enter");
   await page.waitForTimeout(250);
   const after = await page.evaluate(() => ({ country: document.querySelector('[data-testid="country"]').textContent, focus: document.activeElement?.getAttribute("data-rssb"), code: document.querySelector('[data-case="main"] [data-part="country"]').textContent }));
-  const want = { "Burundi +257": ["BI", "+257"], "DR Congo +243": ["CD", "+243"] }[hl] ?? [];
-  check(hl !== "Rwanda +250" && after.country === want[0] && after.code === want[1] && after.focus === "phone-input", `arrows move off Rwanda, Enter chooses ${hl}, focus back on the number (${JSON.stringify(after)})`);
+  const want = { BI: ["BI", "+257"], CD: ["CD", "+243"] }[hl] ?? [];
+  check(hl !== "RW" && after.country === want[0] && after.code === want[1] && after.focus === "phone-input", `arrows move off Rwanda, Enter chooses ${hl}, focus back on the number (${JSON.stringify(after)})`);
   await btn.click();
   await page.locator(LIST).waitFor();
   const box = await page.evaluate(() => {
@@ -99,11 +99,133 @@ section("COUNTRY LIST");
   await page.locator(`${LIST} [role="option"]`, { hasText: "Uganda" }).click();
   await page.waitForTimeout(150);
   check((await page.getByTestId("country").textContent()) === "UG", "a click chooses a country");
+  // The list's rows and its search box (12 countries: more than 10).
+  await btn.click();
+  await page.locator(LIST).waitFor();
+  await page.waitForTimeout(150);
+  const rows = await page.evaluate(() => {
+    const l = document.querySelector('[data-rssb="phone-input-countries"]');
+    const row = l.querySelector('[role="option"][data-code="KE"]');
+    const parts = [...row.children].map((c) => c.dataset.rssb ?? c.dataset.part ?? c.textContent);
+    const dial = row.querySelector('[data-part="dial"]');
+    const probe = document.createElement("span");
+    probe.style.cssText = "transition:none;color:var(--rssb-text-muted)";
+    document.body.append(probe);
+    const muted = getComputedStyle(probe).color;
+    probe.remove();
+    const chosen = l.querySelector('[aria-selected="true"]');
+    return {
+      parts,
+      dialEnd: Math.round(row.getBoundingClientRect().right - dial.getBoundingClientRect().right),
+      dialMuted: getComputedStyle(dial).color === muted,
+      tnum: getComputedStyle(dial).fontVariantNumeric,
+      tick: chosen?.querySelector('[data-part="indicator"] svg') !== null && chosen?.dataset.code === "UG",
+      search: document.activeElement?.getAttribute("data-part"),
+      searchName: l.querySelector('[data-part="search-input"]')?.getAttribute("aria-label"),
+    };
+  });
+  check(JSON.stringify(rows.parts) === JSON.stringify(["flag", "Kenya", "dial", "indicator"]) && rows.dialMuted && rows.tnum.includes("tabular-nums"), `a row reads flag, country name, the code at the end in text-muted, tabular (${JSON.stringify(rows)})`);
+  check(rows.tick, "the chosen row keeps its tick");
+  check(rows.search === "search-input" && rows.searchName === "Search countries", `more than 10 countries: the list opens on a search box (${rows.search})`);
+  await page.keyboard.type("ken");
+  await page.waitForTimeout(120);
+  const filtered = await page.evaluate(() => [...document.querySelectorAll('[data-rssb="phone-input-countries"] [role="option"]')].map((o) => o.dataset.code));
+  check(filtered.join() === "KE", `typing "ken" leaves Kenya (${filtered.join()})`);
+  await page.keyboard.press("Enter");
+  await page.waitForTimeout(250);
+  check((await page.getByTestId("country").textContent()) === "KE", "Enter on the search box chooses the highlighted match");
+  await btn.click();
+  await page.locator(LIST).waitFor();
+  await page.keyboard.type("+256");
+  await page.waitForTimeout(120);
+  const byDial = await page.evaluate(() => [...document.querySelectorAll('[data-rssb="phone-input-countries"] [role="option"]')].map((o) => o.dataset.code));
+  check(byDial.join() === "UG", `a calling code finds its country (${byDial.join()})`);
+  await page.keyboard.type("9");
+  await page.waitForTimeout(120);
+  const none = await page.evaluate(() => document.querySelector('[data-rssb="phone-input-countries"] [data-part="empty"]')?.textContent);
+  check(/No country matches/.test(none ?? ""), `no match says so (${none})`);
+  await page.keyboard.press("Escape");
+  await page.waitForTimeout(150);
   await btn.click();
   await page.locator(LIST).waitFor();
   await page.keyboard.press("Escape");
   await page.waitForTimeout(150);
   check((await page.locator(LIST).count()) === 0 && (await page.evaluate(() => document.activeElement?.getAttribute("data-part"))) === "country", "Escape closes, focus back on the button");
+  await ctx.close();
+}
+
+section("SHORT LIST (10 OR FEWER: NO SEARCH, TYPING JUMPS)");
+{
+  const { ctx, page } = await open(browser, FIX);
+  const btn = page.locator('[data-case="short"] [data-part="country"]');
+  await btn.focus();
+  await page.keyboard.press("ArrowDown");
+  await page.locator(LIST).waitFor();
+  await page.waitForTimeout(150);
+  const r = await page.evaluate(() => ({ search: !!document.querySelector('[data-rssb="phone-input-countries"] [data-part="search-input"]'), focus: document.activeElement?.getAttribute("role"), count: document.querySelectorAll('[data-rssb="phone-input-countries"] [role="option"]').length }));
+  check(!r.search && r.focus === "listbox" && r.count === 6, `six countries: no search box, the list takes focus (${JSON.stringify(r)})`);
+  await page.keyboard.type("u");
+  await page.waitForTimeout(80);
+  const jumped = await page.evaluate(() => document.querySelector('[data-rssb="phone-input-countries"] [data-highlighted]')?.dataset.code);
+  await page.keyboard.press("End");
+  const end = await page.evaluate(() => document.querySelector('[data-rssb="phone-input-countries"] [data-highlighted]')?.dataset.code);
+  await page.keyboard.press("Home");
+  const home = await page.evaluate(() => document.querySelector('[data-rssb="phone-input-countries"] [data-highlighted]')?.dataset.code);
+  check(jumped === "UG" && end === "UG" && home === "RW", `typing jumps (u: ${jumped}), End (${end}) and Home (${home}) move`);
+  await page.keyboard.type("k");
+  await page.keyboard.press(" ");
+  await page.waitForTimeout(250);
+  const chosen = await page.evaluate(() => document.querySelector('[data-case="short"] [data-part="country"]').textContent);
+  check(chosen === "+254", `Space chooses the highlighted country (${chosen})`);
+  await ctx.close();
+}
+
+section("FLAG AND DIVIDER");
+for (const scheme of ["light", "dark"]) {
+  const { ctx, page } = await open(browser, FIX, { colorScheme: scheme });
+  const r = await page.evaluate(() => {
+    const probe = (t) => {
+      const s = document.createElement("span");
+      s.style.cssText = `transition:none;color:var(--rssb-${t})`;
+      document.body.append(s);
+      const v = getComputedStyle(s).color;
+      s.remove();
+      return v;
+    };
+    const soft = probe("border-soft");
+    const softDisabled = probe("border-soft-disabled");
+    const anatomy = (sel) => {
+      const b = document.querySelector(`${sel} [data-part="country"]`);
+      const flag = b.querySelector('[data-rssb="flag"]');
+      const spans = [...b.querySelectorAll(":scope > span[aria-hidden]")].filter((s) => !s.classList.contains("absolute"));
+      const code = spans.find((s) => s.textContent.startsWith("+"));
+      const chev = b.querySelector("svg[data-icon]")?.closest("span");
+      const f = flag.getBoundingClientRect(), c = code.getBoundingClientRect();
+      return { flag: Math.round(f.width), flagToCode: Math.round(c.left - f.right), codeToChev: chev ? Math.round(chev.getBoundingClientRect().left - c.right) : null, fallback: flag.hasAttribute("data-fallback") ? flag.textContent : null };
+    };
+    const divider = (sel) => {
+      const b = document.querySelector(`${sel} [data-part="country"]`);
+      const box = document.querySelector(`${sel} [data-rssb="field-box"]`);
+      const cs = getComputedStyle(b);
+      const bb = b.getBoundingClientRect(), xb = box.getBoundingClientRect();
+      const bw = parseFloat(getComputedStyle(box).borderTopWidth);
+      return { w: cs.borderRightWidth, colour: cs.borderRightColor, top: Math.round(bb.top - xb.top - bw), bottom: Math.round(xb.bottom - bw - bb.bottom) };
+    };
+    return {
+      soft, softDisabled,
+      main: anatomy('[data-case="main"]'),
+      noFlag: anatomy('[data-case="no-flag"]'),
+      sizes: ["sm", "md", "lg"].map((s) => divider(`[data-case="size-${s}"]`)),
+      disabled: divider('[data-case="disabled"]'),
+      readonly: divider('[data-case="readonly"]'),
+    };
+  });
+  check(r.main.flag === 20 && r.main.flagToCode === 8 && r.main.codeToChev === 4, `${scheme}: the button reads flag 20, 8, the code, 4, chevron (${JSON.stringify(r.main)})`);
+  check(r.noFlag.fallback === "GH" && r.noFlag.flag === 20, `${scheme}: a country with no drawing shows its two letters in the flag's space (${JSON.stringify(r.noFlag)})`);
+  const full = (d) => d.w === "1px" && d.top === 0 && d.bottom === 0;
+  check(r.sizes.every((d) => full(d) && d.colour === r.soft), `${scheme}: sm, md, lg: a 1 pixel border-soft divider spanning the box inside its border (${JSON.stringify(r.sizes)})`);
+  check(full(r.disabled) && r.disabled.colour === r.softDisabled, `${scheme}: disabled: the divider in border-soft-disabled, full height (${JSON.stringify(r.disabled)})`);
+  check(full(r.readonly) && r.readonly.colour === r.soft, `${scheme}: read-only: the divider in border-soft, full height (${JSON.stringify(r.readonly)})`);
   await ctx.close();
 }
 

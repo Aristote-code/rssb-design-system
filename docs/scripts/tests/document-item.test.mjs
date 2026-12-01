@@ -119,8 +119,21 @@ for (const colorScheme of ["light", "dark"]) {
     const input = row.querySelector('input[type="file"]');
     return { bg: cs.backgroundColor, border: cs.borderTopWidth, borderColour: cs.borderTopColor, pad: cs.paddingTop, icon: svg.dataset.icon, variant: svg.dataset.variant ?? "linear", w: svg.getBoundingClientRect().width, iconColour: getComputedStyle(icon).color, hidden: icon.getAttribute("aria-hidden"), name, h: btn.getBoundingClientRect().height, text: row.querySelector('[data-part="name"]').textContent, hint: row.querySelector('[data-part="hint"]').textContent, badge: row.querySelector('[data-part="status"]') !== null, accept: input.accept, inputTab: input.tabIndex };
   });
-  check(u.bg === subtle && (u.border === "0px" || u.borderColour === "rgba(0, 0, 0, 0)") && u.pad === "16px", `${colorScheme}: to-upload is a bg-subtle tile with no visible edge, padding 16 (${u.bg}, ${u.border} ${u.borderColour})`);
-  check(u.icon === "document-upload" && u.variant !== "bulk" && u.w === 20 && u.iconColour === iconDefault && u.hidden === "true", `${colorScheme}: a 20 outline document-upload icon in icon-default, hidden (${u.icon} ${u.variant} ${u.w})`);
+  if (colorScheme === "light") check(u.bg === subtle && (u.border === "0px" || u.borderColour === "rgba(0, 0, 0, 0)") && u.pad === "16px", `${colorScheme}: to-upload is a bg-subtle tile with no visible edge, padding 16 (${u.bg}, ${u.border} ${u.borderColour})`);
+  else {
+    // In dark bg-subtle equals bg-surface, so the row shows the border-default hairline instead.
+    const edge = await colour(page, "border-default", "color");
+    check(u.bg === subtle && u.border === "1px" && u.borderColour === edge && u.pad === "16px", `${colorScheme}: to-upload is a bg-subtle tile with the border-default hairline, padding 16 (${u.bg}, ${u.border} ${u.borderColour})`);
+  }
+  {
+    // Seen on each surface it sits on: its fill or its edge differs from the surface.
+    for (const surface of ["bg-page", "bg-surface"]) {
+      const s = await colour(page, surface, "backgroundColor");
+      const seen = u.bg !== s || (u.border !== "0px" && u.borderColour !== "rgba(0, 0, 0, 0)" && u.borderColour !== s);
+      check(seen, `${colorScheme}: the to-upload row stands apart from ${surface} (fill ${u.bg}, edge ${u.borderColour}, surface ${s})`);
+    }
+  }
+  check(u.icon === "document-upload" && u.variant === "bulk" && u.w === 20 && u.iconColour === iconDefault && u.hidden === "true", `${colorScheme}: a 20 bulk document-upload icon in icon-default, hidden (${u.icon} ${u.variant} ${u.w})`);
   check(u.text === "Work cease letter" && u.hint === "PDF or photo, up to 1 KB" && !u.badge, `${colorScheme}: the name (required: no mark), the accepted line, no Badge`);
   check(u.name === "Upload Work cease letter" && u.h === 36, `${colorScheme}: one Upload Button sm named "${u.name}"`);
   check(u.accept === ".pdf,image/*" && u.inputTab === -1, `${colorScheme}: the hidden file input takes accept and is out of the tab order`);

@@ -55,7 +55,7 @@ section("STRUCTURE AND FILL LOOK");
   check(s.gap === 4 && s.radius === "8px", "4 apart, radius-md", [s.gap, s.radius]);
   check(s.cur.bg === (await tokenColour(page, "bg-primary-subtle", "backgroundColor")) && s.cur.fg === (await tokenColour(page, "text-link")) && s.cur.w === "700", "current: bg-primary-subtle, text-link, caption-bold", [JSON.stringify(s.cur)]);
   check(s.rest.fg === (await tokenColour(page, "text-secondary")) && s.rest.w === "500" && s.rest.size === "14px" && s.rest.bg === "rgba(0, 0, 0, 0)", "rest: no fill, text-secondary caption-medium", [JSON.stringify(s.rest)]);
-  check(s.icon0 === "bold" && s.icon1 === "linear", "the current section's icon is bold, the others linear", [s.icon0, s.icon1]);
+  check(s.icon0 === "bold" && s.icon1 === "bulk", "the current section's icon is bold, the others bulk (they name a place, as the side menu)", [s.icon0, s.icon1]);
   check(s.badge === "2", "a count after the label", [s.badge]);
   const names = [await page.getByRole("link", { name: "Medical reports 2", exact: true }).count()];
   check(names[0] >= 1, 'the count is part of the link\'s name ("Medical reports 2")');

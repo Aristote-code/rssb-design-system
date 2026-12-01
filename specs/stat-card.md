@@ -22,6 +22,7 @@ export function ToReview() {
 8. **One action** at most, at the top end: a standalone sm Link ("View all"), or a ghost sm icon Button opening a Dropdown menu, named for the figure.
 9. **Tile** (`variant="tile"`) for a row of small counts or the parts of a figure inside a card; label and value only. **Never restyle:** `className` is for layout only.
 10. **Banner** (`variant="banner"`): the page's one hero block ("Cases waiting for you 14"), full width: a `bg-primary-subtle` fill, no edge, `radius-xl`, the figure in `heading-3` (40/48), an optional icon on the label line, a `description` line and the page's one filled Button at its end ("Open my queue"). One per page, or none; it has no change. The brand tint is for this block only, never for an ordinary card.
+11. **`info`** puts an [InfoTip](info-tip.md) after the label: how the figure is worked out. Never what the person must do.
 
 ## Good examples
 

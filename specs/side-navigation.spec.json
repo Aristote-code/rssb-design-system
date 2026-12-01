@@ -348,7 +348,7 @@
           "default": null,
           "required": false,
           "source": "own",
-          "description": "The item's 20 linear icon. Required at the top level; leave it out for a sub-page inside a SideNavigationGroup."
+          "description": "The item's 20 icon, drawn bulk. Required at the top level; leave it out for a sub-page inside a SideNavigationGroup."
         },
         {
           "name": "current",
@@ -434,7 +434,7 @@
           "default": null,
           "required": true,
           "source": "own",
-          "description": "The group's 20 linear icon."
+          "description": "The group's 20 icon, drawn bulk."
         },
         {
           "name": "children",
@@ -490,9 +490,17 @@
           "name": "children",
           "type": "ReactNode",
           "default": null,
-          "required": true,
+          "required": false,
           "source": "own",
           "description": "A SideNavigationSection with Settings and Support, then the UserChip (align=\"start\", className=\"w-full\")."
+        },
+        {
+          "name": "promo",
+          "type": "ReactNode",
+          "default": null,
+          "required": false,
+          "source": "own",
+          "description": "One PromoCard size=\"compact\", above the footer's links and the User chip. Member products only, never a staff menu. Not shown in the collapsed rail; in the drawer, at its foot; on a short window it gives way first, so the items keep three rows on screen."
         }
       ],
       "htmlAttributes": {
@@ -568,7 +576,7 @@
     "SideNavigation: wrap the app shell in <SideNavigationProvider> so the Menu button can open the drawer below 1024, or set mode=\"panel\".",
     "SideNavigationHeader: the app switcher needs two products or more.",
     "SideNavigationHeader: every side menu starts with the RSSB logo. Pass logo={<img src=\"/rssb-logo.svg\" alt=\"\" />}.",
-    "SideNavigationItem: give every top-level item an icon (a 20 linear Icon name)."
+    "SideNavigationItem: give every top-level item an icon (a 20 Icon name, drawn bulk)."
   ],
   "related": [
     {

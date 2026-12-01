@@ -252,7 +252,7 @@ export const TopBarSearchTrigger = React.forwardRef<HTMLButtonElement, TopBarSea
       )}
     >
       <span aria-hidden="true" className="flex shrink-0 text-icon-default">
-        <Icon name="search-normal" size={20} />
+        <Icon name="search-normal" size={20} variant="twotone" />
       </span>
       {/* The words show from breakpoint-sm, cut with an ellipsis when the bar is narrow; aria-label keeps them as the name at every width. */}
       <span data-part="placeholder" aria-hidden="true" className={cn("hidden min-w-0 flex-1 truncate text-caption-regular sm:block", s.fg)}>

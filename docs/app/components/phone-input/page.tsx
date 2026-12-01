@@ -7,6 +7,8 @@ import { ExampleWidth } from "@/components/docs/ExampleWidth";
 import { Code } from "@/components/docs/Typography";
 import { BasicPhone } from "./_examples/basic";
 import { EacPhone } from "./_examples/countries";
+import { AbroadPhone } from "./_examples/default-country";
+import { LongListPhone } from "./_examples/search";
 import { NextOfKinPhone } from "./_examples/country";
 import { DisabledPhone } from "./_examples/disabled";
 import { EmployerContact } from "./_examples/employer";
@@ -107,11 +109,33 @@ export default function PhoneInputPage() {
     {
       id: "country",
       title: "Another country",
-      notes: ["The country code button opens the RSSB Select list. A pasted international number (+254 712 345 678, or 00254...) picks its country too."],
+      notes: ["The country button shows the flag, the code and a chevron. A pasted international number (+254 712 345 678, or 00254...) picks its country too."],
       code: source("country"),
       render: (
         <ExampleWidth id="country" width="field">
           <NextOfKinPhone />
+        </ExampleWidth>
+      ),
+    },
+    {
+      id: "default-country",
+      title: "Another default country",
+      notes: [<>defaultCountry starts the box on another country: a form for members who live abroad.</>],
+      code: source("default-country"),
+      render: (
+        <ExampleWidth id="default-country" width="field">
+          <AbroadPhone />
+        </ExampleWidth>
+      ),
+    },
+    {
+      id: "search",
+      title: "A long list, with search",
+      notes: ["With more than 10 countries the list opens with a search box at its top: type a name, an ISO code or a calling code; the arrows move, Enter chooses. Each row reads flag, country name, then the code. With 10 or fewer, typed letters jump to a country instead."],
+      code: source("search"),
+      render: (
+        <ExampleWidth id="search" width="field">
+          <LongListPhone />
         </ExampleWidth>
       ),
     },
@@ -162,7 +186,7 @@ export default function PhoneInputPage() {
     {
       id: "countries",
       title: "Your own list of countries",
-      notes: ["countries replaces the list: here only the East African Community."],
+      notes: ["countries replaces the list: here Rwanda and five East African neighbours. With 10 or fewer there is no search box; typed letters jump to a country."],
       code: source("countries"),
       render: (
         <ExampleWidth id="countries" width="field">

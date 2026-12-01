@@ -485,6 +485,8 @@ export type FieldProps = Omit<React.HTMLAttributes<HTMLDivElement>, "children"> 
   controlId?: string;
   /** For RSSB controls: a part at the end of the line under the control, beside the hint or error (the Textarea count). */
   messageEnd?: React.ReactNode;
+  /** An InfoTip after the label, for a second, optional layer (how a figure is worked out, what a term means). The hint under the control stays the first choice for anything the person needs in order to answer; never put a required instruction only here. */
+  info?: React.ReactNode;
   /** The control, which reads its id and aria attributes with useFieldControl(). */
   children: React.ReactNode;
 };
@@ -495,7 +497,7 @@ export type FieldProps = Omit<React.HTMLAttributes<HTMLDivElement>, "children"> 
  * state. Layout only in className (margin, grid placement, width).
  */
 export const Field = React.forwardRef<HTMLDivElement, FieldProps>(function Field(
-  { label, hint, error, success, required = false, hideNecessity = false, hideLabel = false, invalid, disabled = false, readOnly = false, controlId, messageEnd, className, children, ...props },
+  { label, hint, error, success, required = false, hideNecessity = false, hideLabel = false, invalid, disabled = false, readOnly = false, controlId, messageEnd, info, className, children, ...props },
   ref,
 ) {
   const fieldset = useFieldset();
@@ -527,9 +529,19 @@ export const Field = React.forwardRef<HTMLDivElement, FieldProps>(function Field
   return (
     <FieldControlContext.Provider value={state}>
       <div ref={ref} {...props} data-rssb="field" className={cn("flex min-w-0 flex-col gap-4", className)}>
-        <FieldLabel id={labelId} htmlFor={id} required={required} hideNecessity={necessityHidden} visuallyHidden={hideLabel}>
-          {label}
-        </FieldLabel>
+        {info && !hideLabel ? (
+          /* The info mark sits after the label, outside the <label> (a button is never inside one). */
+          <div data-part="label-row" className="flex min-w-0 flex-wrap items-center gap-x-4">
+            <FieldLabel id={labelId} htmlFor={id} required={required} hideNecessity={necessityHidden}>
+              {label}
+            </FieldLabel>
+            {info}
+          </div>
+        ) : (
+          <FieldLabel id={labelId} htmlFor={id} required={required} hideNecessity={necessityHidden} visuallyHidden={hideLabel}>
+            {label}
+          </FieldLabel>
+        )}
         {children}
         <FieldMessage hint={hint} error={error} success={hasSuccess ? success : undefined} hintId={hintId} errorId={errorId} successId={successId} end={messageEnd} />
       </div>

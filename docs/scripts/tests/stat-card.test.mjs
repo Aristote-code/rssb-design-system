@@ -62,7 +62,7 @@ for (const scheme of ["light", "dark"]) {
     const ch = change.getBoundingClientRect();
     return { w: Math.round(svg.getBoundingClientRect().width), hidden: icon.getAttribute("aria-hidden"), inDt: dt.contains(icon), before: Math.round(text.left - i.right), sameLine: Math.abs((i.top + i.bottom) / 2 - (text.top + text.bottom) / 2) <= 1, colour: getComputedStyle(icon).color, bg: getComputedStyle(icon).backgroundColor, bulk: svg.querySelectorAll("[opacity]").length, actionEnd: Math.round(r.right - action.right), actionTop: Math.round(action.top - r.top), under: Math.round(ch.top - value.bottom), changeType: [getComputedStyle(change).fontSize, getComputedStyle(change).fontWeight] };
   });
-  check(full.w === 20 && full.hidden === "true" && full.inDt && full.bulk === 0, `icon: a 20 outline icon in the label, decorative (${full.w}, bulk parts ${full.bulk})`);
+  check(full.w === 20 && full.hidden === "true" && full.inDt && full.bulk > 0, `icon: a 20 bulk icon in the label (it names the subject), decorative (${full.w}, bulk parts ${full.bulk})`);
   check(full.before === 8 && full.sameLine, `icon sits 8 before the label, on its line (${full.before})`);
   check(full.colour === (await colourOf(page, "icon-default")) && full.bg === "rgba(0, 0, 0, 0)", "icon is icon-default, no disc behind it");
   check(full.actionEnd === 24 && full.actionTop === 24, `the action sits at the end of the label row, 24 in (${full.actionEnd}, ${full.actionTop})`);

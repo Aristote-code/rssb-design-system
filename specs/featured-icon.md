@@ -154,11 +154,11 @@ Fix: the icon's name goes in `icon`: `<FeaturedIcon icon="receipt-text" />`.
 import { FeaturedIcon } from "@/components/ui/featured-icon";
 
 export function Icon() {
-  return <FeaturedIcon icon="receipt-text" size="2xl" />;
+  return <FeaturedIcon icon="receipt-text" size="3xl" />;
 }
 ```
 
-Fix: `sm` 32, `md` 40, `lg` 48 or `xl` 64.
+Fix: `sm` 32, `md` 40, `lg` 48 or `xl` 64 (`2xl` 96 is the result Modal's mark only).
 
 ### The icon as the only sign of a status (review only)
 

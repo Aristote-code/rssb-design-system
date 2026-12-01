@@ -55,6 +55,14 @@
       "description": "One short sentence under the box: where the amount comes from or its limits (\"The gross salary on the payslip\"). The error takes its place while there is one."
     },
     {
+      "name": "info",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "An InfoTip after the label: a second, optional layer (how a figure is worked out). The hint stays the first choice."
+    },
+    {
       "name": "error",
       "type": "ReactNode",
       "default": null,

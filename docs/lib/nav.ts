@@ -6,7 +6,9 @@
  */
 export type IconName =
   | "intro"
+  | "install"
   | "colour"
+  | "gradients"
   | "typography"
   | "spacing"
   | "radius"
@@ -61,7 +63,10 @@ const FIXED: NavGroup[] = [
     id: "getting-started",
     title: "Getting started",
     style: "icon",
-    items: [{ title: "Introduction", href: "/introduction", icon: "intro", keywords: ["overview", "start"] }],
+    items: [
+      { title: "Introduction", href: "/introduction", icon: "intro", keywords: ["overview", "start"] },
+      { title: "Installation", href: "/installation", icon: "install", keywords: ["install", "setup", "set up", "npm", "cli", "rssb init", "rssb add", "mcp", "mcp server", "skill", "agents.md", "claude", "cursor", "vs code", "codex", "get started"] },
+    ],
   },
   {
     id: "foundations",
@@ -69,6 +74,7 @@ const FIXED: NavGroup[] = [
     style: "icon",
     items: [
       { title: "Colour", href: "/foundations/colour", icon: "colour", keywords: ["color", "palette", "swatch"] },
+      { title: "Gradients", href: "/foundations/gradients", icon: "gradients", keywords: ["gradient", "wash", "brand surface", "hero", "promo"] },
       { title: "Typography", href: "/foundations/typography", icon: "typography", keywords: ["type", "font", "text"] },
       { title: "Spacing", href: "/foundations/spacing", icon: "spacing", keywords: ["space", "gap", "padding"] },
       { title: "Radius", href: "/foundations/radius", icon: "radius", keywords: ["corner", "rounded"] },
@@ -110,6 +116,9 @@ const GUIDES: (NavItem & { group: string; order?: number })[] = [
   { title: "Single-task flow", href: "/components/single-task", group: "patterns", keywords: ["single task", "one task", "life certificate", "proof of life", "pensioner", "confirm", "one step", "L5"] },
   { title: "Support record", href: "/components/support-record", group: "patterns", keywords: ["support", "call centre", "call center", "customer service", "notes", "case notes", "find a member", "lookup", "L3"] },
   { title: "Task list hub", href: "/components/task-list-hub", group: "patterns", keywords: ["task list", "checklist", "registration hub", "onboarding", "any order", "application tasks", "check and send", "L5"] },
+  /* Messages, after Patterns: how RSSB writes and shows what it sends outside a screen. */
+  { title: "Email", href: "/components/email", group: "messages", order: 1, keywords: ["email", "e-mail", "mail", "email template", "transactional email", "notification email", "html email", "plain text", "outlook", "gmail", "messages"] },
+  { title: "Text message", href: "/components/text-message", group: "messages", order: 2, keywords: ["sms", "text message", "text", "message preview", "short code", "4044", "android", "ios", "imessage", "ussd", "messages", "character count"] },
 ];
 export const GUIDE_PAGES: ComponentEntry[] = GUIDES.map((g) => ({ id: g.href.split("/").pop() ?? g.href, name: g.title, group: g.group, page: g.href, status: "approved", keywords: g.keywords ?? [], ...(g.order ? { order: g.order } : {}) }));
 
@@ -119,7 +128,9 @@ export const GUIDE_PAGES: ComponentEntry[] = GUIDES.map((g) => ({ id: g.href.spl
  * exists (lib/nav-server.ts), so a planned component never shows.
  */
 export function buildNav(components: ComponentEntry[]): NavGroup[] {
-  const rank = (g: string) => (COMPONENT_GROUPS.includes(g) ? COMPONENT_GROUPS.indexOf(g) : COMPONENT_GROUPS.length);
+  // The component groups, then Patterns, then Messages; any other group after them.
+  const ORDER = [...COMPONENT_GROUPS, "patterns", "messages"];
+  const rank = (g: string) => (ORDER.includes(g) ? ORDER.indexOf(g) : ORDER.length);
   const sorted = [...components, ...GUIDE_PAGES]
     .filter((c) => c.page.startsWith("/components/"))
     .sort((a, b) => rank(a.group) - rank(b.group) || a.group.localeCompare(b.group) || (a.order ?? Infinity) - (b.order ?? Infinity) || a.name.localeCompare(b.name));

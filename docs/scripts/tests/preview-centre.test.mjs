@@ -1,6 +1,6 @@
 // Every example sits in the middle of its preview frame, as on AlignUI and Untitled
 // (docs/_review/t15/measurements.md). On every component and foundation page, at 1440 and 390, the
-// painted content of each Preview panel (text, controls, icons, anything with a fill, edge or
+// painted content of each Preview panel (text, controls, icons, anything with a fill (a gradient too), edge or
 // shadow) has the same room on its left and right, within 2px. A block meant to fill the frame (a
 // table, a toolbar) passes the same check because it spans the frame.
 //
@@ -123,6 +123,7 @@ function measure() {
         ["INPUT", "TEXTAREA", "SELECT", "IMG", "BUTTON"].includes(el.tagName) ||
         el instanceof SVGSVGElement ||
         (s.backgroundColor !== "rgba(0, 0, 0, 0)" && s.backgroundColor !== "transparent") ||
+        s.backgroundImage.includes("gradient") ||
         ["Top", "Right", "Bottom", "Left"].some((side) => parseFloat(s[`border${side}Width`]) > 0 && s[`border${side}Style`] !== "none" && s[`border${side}Color`] !== "rgba(0, 0, 0, 0)") ||
         s.boxShadow !== "none";
       if (paints) push(r, el);

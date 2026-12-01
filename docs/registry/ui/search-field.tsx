@@ -209,7 +209,7 @@ const SearchControl = React.forwardRef<HTMLInputElement, ControlProps>(function 
       className={submitLabel ? searchBox : undefined}
       start={
         <span aria-hidden="true" className={cn("inline-flex shrink-0", field.disabled ? "text-neutral-disabled" : "text-icon-default")}>
-          <Icon name="search-normal" size={iconSize[size]} />
+          <Icon name="search-normal" size={iconSize[size]} variant="twotone" />
         </span>
       }
     >

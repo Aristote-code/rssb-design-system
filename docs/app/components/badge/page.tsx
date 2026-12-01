@@ -274,7 +274,7 @@ export default function BadgePage() {
           <Code>appearance=&quot;solid&quot;</Code> is the tone&apos;s strong fill with white text, for the rare badge that must be seen first: a count that
           waits on the person, &quot;Overdue&quot; on a record header. The dot and the icon turn white with the word. The default stays the soft tint.
         </>,
-        "Primary and error only: the success and warning fills do not carry white text at 4.5:1, so a solid success, warning or neutral badge stays soft.",
+        "Every tone has a solid fill that carries white text at 4.5:1 in both themes: bg-primary, bg-error, and the badge fills bg-success-strong, bg-warning-strong and bg-neutral-strong.",
       ],
       a11y: "The word is still the status; the fill only makes it louder. A count keeps its noun for screen readers.",
       code: source("solid"),

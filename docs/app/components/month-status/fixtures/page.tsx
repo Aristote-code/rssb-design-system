@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { MonthStatus, type MonthState, type MonthStatusMonth } from "@/registry/ui/month-status";
+import { MonthDetails } from "../_examples/details";
 
 /** Test fixture (not in the nav, not indexed): every state, 6, 12 and 24 months, links and words, one per [data-case] cell. */
 export const metadata: Metadata = { title: "Month status fixtures", robots: { index: false } };
@@ -30,6 +31,9 @@ export default function MonthStatusFixtures() {
       </div>
       <div data-case="twenty-four">
         <MonthStatus months={[...year(2025, (m) => (m === 6 ? "missed" : "paid")), ...year(2026, (m) => (m === 12 ? "none" : "paid"))]} label="2025 and 2026" />
+      </div>
+      <div data-case="details">
+        <MonthDetails />
       </div>
       <div data-case="own-summary">
         <MonthStatus months={year(2026, () => "paid")} summary="Every month of 2026 is paid." label="2026" />

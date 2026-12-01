@@ -58,6 +58,7 @@ import PaymentConfirmation from "./_examples/payment-confirmation";
 import Primary from "./_examples/primary";
 import PrimaryDisabled from "./_examples/primary-disabled";
 import PrimaryIconOnly from "./_examples/primary-icon-only";
+import OnBrand from "./_examples/on-brand";
 import PrimaryLeadingIcon from "./_examples/primary-leading-icon";
 import PrimaryLoading from "./_examples/primary-loading";
 import PrimarySizes from "./_examples/primary-sizes";
@@ -118,8 +119,11 @@ const examples: ButtonExample[] = [
     id: "primary",
     title: "Primary",
     Component: Primary,
-    notes:
+    notes: [
       "For the one action that moves the person forward, such as Submit claim, Continue or Pay. Use one primary button per view: if two actions compete, make the less important one secondary or outline.",
+      "Its fill is the action gradient (gradient-action), eased so it has no visible end, over a solid fallback colour; hover lays a light veil over it, pressed a dark one, and disabled is flat.",
+      "Its own 1 pixel border in the gradient's deep end keeps its edge crisp on white and on grey; a 1 pixel lit edge runs just inside it along the top, every layer sharing one corner; pressed, the small drop goes.",
+    ],
   },
   {
     id: "primary-sizes",
@@ -395,6 +399,18 @@ const examples: ButtonExample[] = [
     notes: "The card's forward action is a link Button at sm: with no padding, its label starts at the content edge, in line with the eyebrow, title and text above it.",
   },
 
+  // On a gradient
+  {
+    id: "on-brand",
+    title: "On a brand gradient",
+    Component: OnBrand,
+    width: "full",
+    notes: [
+      "On a brand gradient surface (a promo card, the member summary, a sign-in page's brand panel), the one action is on-brand: the flat bright accent, because the primary's gradient would vanish on a gradient. A quiet control there (Show, Copy, Dismiss) is on-brand-ghost: no fill at rest, a white veil on hover and press.",
+      "Both take the white focus ring so it shows on the gradient, and both live only on a gradient: lint flags them anywhere else (on-brand-surface).",
+    ],
+  },
+
   // Links
   {
     id: "as-link",
@@ -540,6 +556,8 @@ function forcedColours(variant: ButtonVariant, state: StateId): React.CSSPropert
   if (state !== "hover" && state !== "pressed") return undefined;
   const c = buttonColours()[variant];
   const [bg, fg] = state === "hover" ? [c.bgHover, c.fgHover] : [c.bgPressed, c.fgPressed];
+  // The primary Button's hover and pressed are veils over its gradient: drawn as an inset layer.
+  if (bg && bg.startsWith("bg-action-")) return { boxShadow: `inset 0 0 0 100vmax var(--rssb-${bg})`, color: `var(--rssb-${fg})` };
   return { backgroundColor: bg ? `var(--rssb-${bg})` : "transparent", color: `var(--rssb-${fg})` };
 }
 
@@ -631,7 +649,7 @@ const props: PropRow[] = [
   },
   {
     prop: "variant",
-    type: ['"primary"', '"secondary"', '"tertiary"', '"outline"', '"ghost"', '"destructive"', '"destructive-confirm"', '"link"'],
+    type: ['"primary"', '"secondary"', '"tertiary"', '"outline"', '"ghost"', '"destructive"', '"destructive-confirm"', '"link"', '"on-brand"', '"on-brand-ghost"'],
     default: '"primary"',
     description: "How much the button stands out. See Examples.",
   },

@@ -28,6 +28,7 @@
   --rssb-primary-800: #1c1364;
   --rssb-primary-900: #110b3c;
   --rssb-neutral-50: #f9f9fb;
+  --rssb-neutral-75: #f4f5f8;
   --rssb-neutral-100: #f2f4f7;
   --rssb-neutral-200: #e4e7ec;
   --rssb-neutral-300: #ced2da;
@@ -71,6 +72,7 @@
   --rssb-success-900: #084326;
   --rssb-white: #ffffff;
   --rssb-brand-navy: #213672;
+  --rssb-brand-blue: #4933ff;
   --rssb-chart-amber: #bd7f00;
   --rssb-chart-magenta: #d64c88;
   --rssb-chart-green: #5f8a00;
@@ -90,6 +92,7 @@
   --rssb-text-disabled: var(--rssb-neutral-500);
   --rssb-text-on-primary: var(--rssb-white);
   --rssb-text-on-primary-disabled: var(--rssb-white);
+  --rssb-text-on-brand-disabled: #ffffff99;
   --rssb-text-on-error: var(--rssb-white);
   --rssb-text-on-error-disabled: var(--rssb-white);
   --rssb-text-on-secondary: var(--rssb-primary-600);
@@ -108,18 +111,23 @@
   --rssb-bg-surface: var(--rssb-white);
   --rssb-bg-raised: var(--rssb-white);
   --rssb-bg-subtle: var(--rssb-neutral-50);
-  --rssb-bg-canvas: var(--rssb-neutral-50);
+  --rssb-bg-canvas: var(--rssb-neutral-75);
   --rssb-bg-muted: var(--rssb-neutral-100);
   --rssb-bg-muted-hover: var(--rssb-neutral-200);
   --rssb-bg-secondary: var(--rssb-neutral-100);
   --rssb-bg-secondary-hover: var(--rssb-neutral-200);
   --rssb-bg-secondary-disabled: var(--rssb-neutral-50);
   --rssb-bg-primary: var(--rssb-primary-600);
+  --rssb-bg-action-hover: #ffffff1f;
+  --rssb-bg-action-pressed: #00000033;
   --rssb-bg-primary-hover: var(--rssb-primary-700);
   --rssb-bg-primary-pressed: var(--rssb-primary-700);
   --rssb-bg-primary-disabled: var(--rssb-primary-400);
   --rssb-bg-primary-subtle: var(--rssb-primary-50);
   --rssb-bg-primary-subtle-pressed: var(--rssb-primary-100);
+  --rssb-bg-brand-accent: var(--rssb-brand-blue);
+  --rssb-bg-on-brand-hover: #ffffff1f;
+  --rssb-bg-on-brand-pressed: #ffffff33;
   --rssb-bg-error: var(--rssb-error-700);
   --rssb-bg-error-hover: var(--rssb-error-750);
   --rssb-bg-error-pressed: var(--rssb-error-750);
@@ -131,9 +139,12 @@
   --rssb-text-on-warning: var(--rssb-white);
   --rssb-bg-success: var(--rssb-success-700);
   --rssb-text-on-success: var(--rssb-white);
+  --rssb-bg-success-strong: var(--rssb-success-800);
+  --rssb-bg-warning-strong: var(--rssb-warning-800);
+  --rssb-bg-neutral-strong: var(--rssb-neutral-700);
   --rssb-bg-success-subtle: var(--rssb-success-50);
   --rssb-bg-info-subtle: var(--rssb-primary-50);
-  --rssb-bg-scrim: #10161d80;
+  --rssb-bg-scrim: #101828b3;
   --rssb-bg-avatar: var(--rssb-primary-75);
   --rssb-text-avatar: var(--rssb-primary-600);
   --rssb-bg-qr: var(--rssb-white);
@@ -160,6 +171,25 @@
   --rssb-border-strong: var(--rssb-neutral-500);
   --rssb-border-focus: var(--rssb-primary-600);
   --rssb-border-focus-error: var(--rssb-error-700);
+  --rssb-border-focus-inverse: var(--rssb-white);
+  --rssb-border-rim: var(--rssb-white);
+  --rssb-border-action: #1c099a;
+  --rssb-border-action-edge: #ffffff29;
+  --rssb-border-on-brand-edge: #ffffff99;
+  --rssb-border-flag-ring: #1018281f;
+  --rssb-bg-sms-android-screen: #fef7ff;
+  --rssb-bg-sms-android-bubble: #ece6f0;
+  --rssb-text-sms-android-bubble: #1d1b20;
+  --rssb-text-sms-android-link: #6750a4;
+  --rssb-bg-sms-android-field: #e6e0e9;
+  --rssb-bg-sms-ios-screen: #ffffff;
+  --rssb-bg-sms-ios-bubble: #e5e5ea;
+  --rssb-text-sms-ios-bubble: #000000;
+  --rssb-text-sms-ios-link: #005ee1;
+  --rssb-border-sms-ios-field: #c6c6c8;
+  --rssb-text-sms-meta: #49454f;
+  --rssb-text-sms-ios-meta: #76767a;
+  --rssb-text-sms-name: #000000;
   --rssb-border-primary: var(--rssb-primary-600);
   --rssb-border-selected: var(--rssb-primary-600);
   --rssb-border-error: var(--rssb-error-600);
@@ -309,6 +339,10 @@
   --rssb-drawer-sm-width: 400px;
   --rssb-drawer-md-width: 480px;
   --rssb-drawer-lg-width: 560px;
+  --rssb-email-preview-phone-width: 360px;
+  --rssb-email-preview-desktop-width: 600px;
+  --rssb-sms-preview-phone-width: 288px;
+  --rssb-sms-preview-phone-min-height: 480px;
   --rssb-dialog-max-height: 640px;
   --rssb-table-row-comfortable-height: 56px;
   --rssb-table-row-compact-height: 44px;
@@ -331,12 +365,14 @@
   --rssb-radius-xl: 16px;
   --rssb-radius-full: 9999px;
   --rssb-button-radius: var(--rssb-radius-md);
+  --rssb-sms-preview-phone-radius: 40px;
 
   /* RSSB border widths, focus ring and selection mark */
   --rssb-border-width: 1px;
   --rssb-focus-ring-width: 2px;
   --rssb-focus-ring-offset: 2px;
   --rssb-selection-mark-width: 2px;
+  --rssb-rim-width: 2px;
 
   /* RSSB motion */
   --rssb-duration-fast: 150ms;
@@ -354,10 +390,26 @@
   --rssb-z-toast: 60;
 
   /* RSSB shadow (light) */
-  --rssb-shadow-control: 0px 1px 2px 0px #10161d0d;
-  --rssb-shadow-subtle: 4px 4px 30px -10px #10161d0d;
+  --rssb-shadow-control: 0px 1px 2px 0px #1018280d;
+  --rssb-shadow-subtle: 0px 4px 30px 0px #1519310d;
   --rssb-shadow-float: 4px 4px 26px 0px #3725c71a;
+  --rssb-shadow-brand-underline: 0px 4px 0px 0px #3219d5a6;
+  --rssb-shadow-action-rest: 0px 1px 2px 0px #1519313d;
+  --rssb-shadow-on-brand-rest: 0px 1px 2px 0px #0b073a66;
+  --rssb-shadow-action: 0px 4px 24px 0px #1519313d;
   --rssb-shadow-focus-ring: 0px 0px 0px 2px #ffffff, 0px 0px 0px 4px #3725c7;
+
+  /* RSSB gradients (light) */
+  --rssb-gradient-brand: linear-gradient(0deg, #4023ff 0%, #4023fe 7.69%, #3f23fa 15.38%, #3e23f4 23.08%, #3c23ec 30.77%, #3a22e2 38.46%, #3722d5 46.15%, #3421c7 53.85%, #3220bb 61.54%, #3020b1 69.23%, #2e1fa9 76.92%, #2d1ea3 84.62%, #2c1ea0 92.31%, #2c1e9f 100%);
+  --rssb-gradient-brand-deep: linear-gradient(180deg, #191970 0%, #191971 7.69%, #1a1972 15.38%, #1b1a75 23.08%, #1d1a79 30.77%, #1f1b7e 38.46%, #211b84 46.15%, #241c8b 53.85%, #261d91 61.54%, #281d96 69.23%, #2a1e9a 76.92%, #2b1e9d 84.62%, #2c1e9e 92.31%, #2c1e9f 100%);
+  --rssb-gradient-action: linear-gradient(0deg, #1c099a 0%, #1c099b 7.69%, #1e0a9f 15.38%, #200ca4 23.08%, #230eac 30.77%, #2611b7 38.46%, #2b14c4 46.15%, #3018d3 53.85%, #351be0 61.54%, #391eeb 69.23%, #3c20f4 76.92%, #3e22fa 84.62%, #4023fe 92.31%, #4023ff 100%);
+  --rssb-gradient-wash: linear-gradient(180deg, #afa8e9 0%, #bab5ed 3.15%, #c5c1f0 6.31%, #cfcbf3 9.46%, #d8d5f6 12.62%, #e0def8 15.77%, #e7e6fa 18.92%, #edecfb 22.08%, #f3f2fc 25.23%, #f7f7fd 28.38%, #fbfafe 31.54%, #fdfdff 34.69%, #fffeff 37.85%, #ffffff 41%);
+  --rssb-gradient-modal-wash: linear-gradient(180deg, #afa8e9 0%, #bab5ed 2.23%, #c5c1f0 4.46%, #cfcbf3 6.69%, #d8d5f6 8.92%, #e0def8 11.15%, #e7e6fa 13.38%, #edecfb 15.62%, #f3f2fc 17.85%, #f7f7fd 20.08%, #fbfafe 22.31%, #fdfdff 24.54%, #fffeff 26.77%, #ffffff 29%);
+  --rssb-gradient-modal-wash-error: linear-gradient(180deg, #ff8f8f 0%, #ffa09f 2.92%, #ffb0ae 5.85%, #ffbebc 8.77%, #ffcac8 11.69%, #ffd6d4 14.62%, #ffdfde 17.54%, #ffe8e7 20.46%, #ffefee 23.38%, #fff5f4 26.31%, #fff9f9 29.23%, #fffcfc 32.15%, #fffefe 35.08%, #ffffff 38%);
+  --rssb-gradient-modal-wash-warning: linear-gradient(180deg, #ffa204 0%, #ffb14e 2.92%, #ffbe70 5.85%, #ffca8b 8.77%, #ffd4a3 11.69%, #ffddb6 14.62%, #ffe5c8 17.54%, #ffecd7 20.46%, #fff2e3 23.38%, #fff7ed 26.31%, #fffaf5 29.23%, #fffdfb 32.15%, #fffefe 35.08%, #ffffff 38%);
+
+  /* RSSB blur (behind a scrim) */
+  --rssb-scrim-blur: 8px;
 
   /* DOCS CHROME (not RSSB tokens): Colours (aliases of RSSB semantic tokens; a few chrome-only roles alias primitives) */
   --color-bg: var(--rssb-bg-page);
@@ -580,6 +632,7 @@
   --rssb-bg-error-subtle: var(--rssb-error-900);
   --rssb-bg-error-subtle-pressed: var(--rssb-error-800);
   --rssb-bg-warning-subtle: var(--rssb-warning-900);
+  --rssb-bg-neutral-strong: var(--rssb-neutral-600);
   --rssb-bg-success-subtle: var(--rssb-success-900);
   --rssb-bg-info-subtle: var(--rssb-primary-900);
   --rssb-bg-scrim: #000000b3;
@@ -598,6 +651,22 @@
   --rssb-border-strong: var(--rssb-neutral-400);
   --rssb-border-focus: var(--rssb-primary-300);
   --rssb-border-focus-error: var(--rssb-error-300);
+  --rssb-border-rim: var(--rssb-neutral-600);
+  --rssb-border-action-edge: #ffffff1a;
+  --rssb-border-flag-ring: #ffffff29;
+  --rssb-bg-sms-android-screen: #141218;
+  --rssb-bg-sms-android-bubble: #2b2930;
+  --rssb-text-sms-android-bubble: #e6e0e9;
+  --rssb-text-sms-android-link: #d0bcff;
+  --rssb-bg-sms-android-field: #36343b;
+  --rssb-bg-sms-ios-screen: #000000;
+  --rssb-bg-sms-ios-bubble: #2c2c2e;
+  --rssb-text-sms-ios-bubble: #ffffff;
+  --rssb-text-sms-ios-link: #2895ff;
+  --rssb-border-sms-ios-field: #38383a;
+  --rssb-text-sms-meta: #cac4d0;
+  --rssb-text-sms-ios-meta: #8d8d93;
+  --rssb-text-sms-name: #ffffff;
   --rssb-border-primary: var(--rssb-primary-300);
   --rssb-border-selected: var(--rssb-primary-300);
   --rssb-border-error: var(--rssb-error-400);
@@ -617,9 +686,18 @@
 
   /* RSSB shadow (dark, proposed) */
   --rssb-shadow-control: 0px 1px 2px 0px #0000004d;
-  --rssb-shadow-subtle: 4px 4px 30px -10px #00000066;
+  --rssb-shadow-subtle: 0px 4px 30px 0px #00000066;
   --rssb-shadow-float: 4px 4px 26px 0px #00000080;
+  --rssb-shadow-action-rest: 0px 1px 2px 0px #0000003d;
+  --rssb-shadow-on-brand-rest: 0px 1px 2px 0px #00000066;
+  --rssb-shadow-action: 0px 4px 24px 0px #00000080;
   --rssb-shadow-focus-ring: 0px 0px 0px 2px #10161d, 0px 0px 0px 4px #afa8e9;
+
+  /* RSSB gradients (dark, proposed) */
+  --rssb-gradient-wash: linear-gradient(180deg, #1c1364 0%, #1b185c 3.15%, #1a1b54 6.31%, #191d4d 9.46%, #191f47 12.62%, #192041 15.77%, #19213c 18.92%, #192138 22.08%, #192134 25.23%, #1a2231 28.38%, #1a222f 31.54%, #1a222d 34.69%, #1a222c 37.85%, #1a222c 41%);
+  --rssb-gradient-modal-wash: linear-gradient(180deg, #1c1364 0%, #1d1b5f 2.23%, #1e205b 4.46%, #1f2557 6.69%, #212853 8.92%, #232b50 11.15%, #242d4d 13.38%, #262f4a 15.62%, #273148 17.85%, #283246 20.08%, #293344 22.31%, #293343 24.54%, #2a3442 26.77%, #2a3442 29%);
+  --rssb-gradient-modal-wash-error: linear-gradient(180deg, #490404 0%, #46110f 2.92%, #431918 5.85%, #401f20 8.77%, #3d2327 11.69%, #3a272c 14.62%, #372a32 17.54%, #342d36 20.46%, #312f3a 23.38%, #2f313d 26.31%, #2d323f 29.23%, #2b3341 32.15%, #2a3442 35.08%, #2a3442 38%);
+  --rssb-gradient-modal-wash-warning: linear-gradient(180deg, #4d3101 0%, #483212 2.92%, #44331d 5.85%, #403424 8.77%, #3c342b 11.69%, #383430 14.62%, #353434 17.54%, #323438 20.46%, #30343b 23.38%, #2e343e 26.31%, #2c3440 29.23%, #2b3441 32.15%, #2a3442 35.08%, #2a3442 38%);
 
   /* DOCS CHROME (not RSSB tokens): Colours (aliases of RSSB semantic tokens; a few chrome-only roles alias primitives) */
   --color-border-strong: var(--rssb-neutral-600);
@@ -683,6 +761,7 @@
     --rssb-bg-error-subtle: var(--rssb-error-900);
     --rssb-bg-error-subtle-pressed: var(--rssb-error-800);
     --rssb-bg-warning-subtle: var(--rssb-warning-900);
+    --rssb-bg-neutral-strong: var(--rssb-neutral-600);
     --rssb-bg-success-subtle: var(--rssb-success-900);
     --rssb-bg-info-subtle: var(--rssb-primary-900);
     --rssb-bg-scrim: #000000b3;
@@ -701,6 +780,22 @@
     --rssb-border-strong: var(--rssb-neutral-400);
     --rssb-border-focus: var(--rssb-primary-300);
     --rssb-border-focus-error: var(--rssb-error-300);
+    --rssb-border-rim: var(--rssb-neutral-600);
+    --rssb-border-action-edge: #ffffff1a;
+    --rssb-border-flag-ring: #ffffff29;
+    --rssb-bg-sms-android-screen: #141218;
+    --rssb-bg-sms-android-bubble: #2b2930;
+    --rssb-text-sms-android-bubble: #e6e0e9;
+    --rssb-text-sms-android-link: #d0bcff;
+    --rssb-bg-sms-android-field: #36343b;
+    --rssb-bg-sms-ios-screen: #000000;
+    --rssb-bg-sms-ios-bubble: #2c2c2e;
+    --rssb-text-sms-ios-bubble: #ffffff;
+    --rssb-text-sms-ios-link: #2895ff;
+    --rssb-border-sms-ios-field: #38383a;
+    --rssb-text-sms-meta: #cac4d0;
+    --rssb-text-sms-ios-meta: #8d8d93;
+    --rssb-text-sms-name: #ffffff;
     --rssb-border-primary: var(--rssb-primary-300);
     --rssb-border-selected: var(--rssb-primary-300);
     --rssb-border-error: var(--rssb-error-400);
@@ -720,9 +815,18 @@
 
     /* RSSB shadow (dark, proposed) */
     --rssb-shadow-control: 0px 1px 2px 0px #0000004d;
-    --rssb-shadow-subtle: 4px 4px 30px -10px #00000066;
+    --rssb-shadow-subtle: 0px 4px 30px 0px #00000066;
     --rssb-shadow-float: 4px 4px 26px 0px #00000080;
+    --rssb-shadow-action-rest: 0px 1px 2px 0px #0000003d;
+    --rssb-shadow-on-brand-rest: 0px 1px 2px 0px #00000066;
+    --rssb-shadow-action: 0px 4px 24px 0px #00000080;
     --rssb-shadow-focus-ring: 0px 0px 0px 2px #10161d, 0px 0px 0px 4px #afa8e9;
+
+    /* RSSB gradients (dark, proposed) */
+    --rssb-gradient-wash: linear-gradient(180deg, #1c1364 0%, #1b185c 3.15%, #1a1b54 6.31%, #191d4d 9.46%, #191f47 12.62%, #192041 15.77%, #19213c 18.92%, #192138 22.08%, #192134 25.23%, #1a2231 28.38%, #1a222f 31.54%, #1a222d 34.69%, #1a222c 37.85%, #1a222c 41%);
+    --rssb-gradient-modal-wash: linear-gradient(180deg, #1c1364 0%, #1d1b5f 2.23%, #1e205b 4.46%, #1f2557 6.69%, #212853 8.92%, #232b50 11.15%, #242d4d 13.38%, #262f4a 15.62%, #273148 17.85%, #283246 20.08%, #293344 22.31%, #293343 24.54%, #2a3442 26.77%, #2a3442 29%);
+    --rssb-gradient-modal-wash-error: linear-gradient(180deg, #490404 0%, #46110f 2.92%, #431918 5.85%, #401f20 8.77%, #3d2327 11.69%, #3a272c 14.62%, #372a32 17.54%, #342d36 20.46%, #312f3a 23.38%, #2f313d 26.31%, #2d323f 29.23%, #2b3341 32.15%, #2a3442 35.08%, #2a3442 38%);
+    --rssb-gradient-modal-wash-warning: linear-gradient(180deg, #4d3101 0%, #483212 2.92%, #44331d 5.85%, #403424 8.77%, #3c342b 11.69%, #383430 14.62%, #353434 17.54%, #323438 20.46%, #30343b 23.38%, #2e343e 26.31%, #2c3440 29.23%, #2b3441 32.15%, #2a3442 35.08%, #2a3442 38%);
 
     /* DOCS CHROME (not RSSB tokens): Colours (aliases of RSSB semantic tokens; a few chrome-only roles alias primitives) */
     --color-border-strong: var(--rssb-neutral-600);

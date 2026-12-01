@@ -4,7 +4,8 @@ import * as React from "react";
 import { Button } from "@/registry/ui/button";
 import { Icon } from "@/registry/ui/icon";
 import { Input } from "@/registry/ui/input";
-import { Popover, PopoverClose, PopoverContent, PopoverTrigger } from "@/registry/ui/popover";
+import { Badge } from "@/registry/ui/badge";
+import { Popover, PopoverBody, PopoverClose, PopoverContent, PopoverDetailRow, PopoverFooter, PopoverHeader, PopoverStatusRow, PopoverTrigger } from "@/registry/ui/popover";
 
 /**
  * Test fixture body for tests/popover.test.mjs: a popover with a field and footer, one with text
@@ -108,6 +109,46 @@ export function PopoverCases() {
           </PopoverTrigger>
           <PopoverContent title="Kept on screen" align="start">
             <p>It shifts to stay inside the viewport.</p>
+          </PopoverContent>
+        </Popover>
+      </div>
+      <div data-case="arrow" className="flex flex-wrap gap-16 pt-48">
+        {(["bottom", "top"] as const).map((side) => (
+          <Popover key={side}>
+            <PopoverTrigger>
+              <Button variant="outline" data-testid={`arrow-${side}`}>
+                {`Arrow ${side}`}
+              </Button>
+            </PopoverTrigger>
+            <PopoverContent title="Declaration reminders" side={side} arrow>
+              <p>We remind you three days before the deadline.</p>
+            </PopoverContent>
+          </Popover>
+        ))}
+      </div>
+      <div data-case="detail">
+        <Popover>
+          <PopoverTrigger>
+            <Button variant="outline" data-testid="detail">
+              November 2026
+            </Button>
+          </PopoverTrigger>
+          <PopoverContent wash side="bottom" align="start">
+            <PopoverHeader title="Contribution details" description="November 2026, from your employer" />
+            <PopoverBody>
+              <PopoverDetailRow icon="buildings" strong>
+                Umucyo Builders Ltd
+              </PopoverDetailRow>
+              <PopoverDetailRow icon="calendar">Working period: 8 Aug 2020 to today</PopoverDetailRow>
+              <PopoverStatusRow label="Status">
+                <Badge variant="warning">No contribution paid</Badge>
+              </PopoverStatusRow>
+            </PopoverBody>
+            <PopoverFooter>
+              <Button leadingIcon="message-question" data-testid="report">
+                Report issue
+              </Button>
+            </PopoverFooter>
           </PopoverContent>
         </Popover>
       </div>

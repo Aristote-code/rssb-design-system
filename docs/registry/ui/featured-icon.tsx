@@ -17,8 +17,9 @@
  *            Untitled UI's "modern" theme and the RSSB Card's icon shell
  *
  * Sizes (measured from Untitled UI's featured icons: 32, 40, 48, 56; RSSB rounds xl to the avatar-64
- * and empty-state-media token): sm 32, md 40, lg 48, xl 64. Icons 16 / 20 / 24 / 24 (ring: always
- * a bold 16 in a 24 solid circle, 32 at xl).
+ * and empty-state-media token): sm 32, md 40, lg 48, xl 64, and 2xl 96 (two space-48), the result
+ * mark of a result pop-up (the RSSB member portal's 93 tick). Icons 16 / 20 / 24 / 24 / 24 (ring:
+ * a bold 16 in a 24 solid circle, 32 at xl; a bold 24 in a 48 solid circle at 2xl).
  *
  * Needs: icon.tsx and icon-data.ts beside this file, the RSSB tokens (tokens.css) and Tailwind
  * preset (rssb-preset.cjs), Tailwind CSS 3.4+ and the cn helper. Every class is an RSSB preset class.
@@ -31,8 +32,8 @@ import { Icon, type IconName, type IconSize } from "./icon";
 export type FeaturedIconStyle = "light" | "ring" | "solid" | "outline";
 /** primary (default) for most things; success for done; warning for a caution the person can still act on; error for a failure or a destructive task; neutral for a record or a system event with no status. */
 export type FeaturedIconTone = "primary" | "success" | "warning" | "error" | "neutral";
-/** sm 32, md 40 (default), lg 48, xl 64. */
-export type FeaturedIconSize = "sm" | "md" | "lg" | "xl";
+/** sm 32, md 40 (default), lg 48, xl 64, 2xl 96 (the result mark of a result Modal only). */
+export type FeaturedIconSize = "sm" | "md" | "lg" | "xl" | "2xl";
 
 /**
  * Colour tokens per style and tone, read by npm run check:contrast: bg the holder's fill, fg the icon
@@ -141,6 +142,7 @@ const sizes: Record<FeaturedIconSize, string> = {
   md: "size-avatar-40",
   lg: "size-avatar-48",
   xl: "size-empty-state-media",
+  "2xl": "size-[calc(var(--rssb-space-48)*2)]",
 };
 /* Square corners per size (solid, outline): radius-md to md, then one step up per size. */
 const corner: Record<FeaturedIconSize, string> = {
@@ -148,14 +150,16 @@ const corner: Record<FeaturedIconSize, string> = {
   md: "rounded-md",
   lg: "rounded-lg",
   xl: "rounded-xl",
+  "2xl": "rounded-xl",
 };
-const iconSize: Record<FeaturedIconSize, IconSize> = { sm: 16, md: 20, lg: 24, xl: 24 };
-/* ring: the solid circle inside, 24 (32 at xl), always holding a bold 16 icon. */
+const iconSize: Record<FeaturedIconSize, IconSize> = { sm: 16, md: 20, lg: 24, xl: 24, "2xl": 24 };
+/* ring: the solid circle inside, 24 (32 at xl), holding a bold 16 icon; 48 with a bold 24 at 2xl. */
 const ringInner: Record<FeaturedIconSize, string> = {
   sm: "size-avatar-24",
   md: "size-avatar-24",
   lg: "size-avatar-24",
   xl: "size-avatar-32",
+  "2xl": "size-avatar-48",
 };
 
 export type FeaturedIconProps = Omit<React.HTMLAttributes<HTMLSpanElement>, "children"> & {
@@ -165,7 +169,7 @@ export type FeaturedIconProps = Omit<React.HTMLAttributes<HTMLSpanElement>, "chi
   variant?: FeaturedIconStyle;
   /** The colour, which matches the meaning of the surface and its main action: "primary" (default), "success", "warning", "error" or "neutral". */
   tone?: FeaturedIconTone;
-  /** sm 32, md 40 (default), lg 48, xl 64. Drawer header lg, Modal header xl, a card or list row md, a timeline event sm or md. */
+  /** sm 32, md 40 (default), lg 48, xl 64, 2xl 96. Drawer header lg, Modal header xl, a result Modal's mark 2xl, a card or list row md, a timeline event sm or md. */
   size?: FeaturedIconSize;
 };
 
@@ -181,7 +185,7 @@ export const FeaturedIcon = React.forwardRef<HTMLSpanElement, FeaturedIconProps>
     return (
       <span ref={ref} aria-hidden="true" {...props} data-rssb="featured-icon" data-variant="ring" data-tone={t} className={cn(holder, "rounded-full", sizes[s], ringOuter[t], className)}>
         <span data-part="icon-inner" className={cn("flex items-center justify-center rounded-full", ringInner[s], fill[t])}>
-          <Icon name={icon} size={16} variant="bold" />
+          <Icon name={icon} size={s === "2xl" ? 24 : 16} variant="bold" />
         </span>
       </span>
     );

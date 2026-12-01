@@ -1,9 +1,10 @@
 "use client";
 
 import { SlotPicker } from "@/registry/ui/slot-picker";
-import { sampleSlots, tomorrow, weekend } from "./slots";
+import { sampleSlots, useTomorrow, weekend } from "./slots";
 
 export function SlotPickerRw() {
+  const min = useTomorrow();
   return (
     <div lang="rw">
       <SlotPicker
@@ -11,7 +12,7 @@ export function SlotPickerRw() {
         hint="Isuzuma rimara iminota 30"
         required
         getSlots={sampleSlots}
-        min={tomorrow()}
+        min={min}
         isDateUnavailable={weekend}
         text={{ dateLabel: "Itariki y'isuzuma", timeLegend: (day) => `Isaha: ${day}`, free: (f, t) => `Amasaha ${f} kuri ${t} arahari`, chooseDate: "Banza uhitemo itariki urebe amasaha" }}
         calendarText={{

@@ -71,6 +71,12 @@ const glyphs: Partial<Record<NavIconKey, (p: P) => ReactElement>> = {
       <circle cx="13" cy="12.25" r="3.5" />
     </Svg>
   ),
+  gradients: (p) => (
+    <Svg {...p}>
+      <rect x="3.5" y="3.5" width="13" height="13" rx="2.5" />
+      <path d="M3.5 12.5 12.5 3.5M7.5 16.5l9-9" />
+    </Svg>
+  ),
   typography: (p) => (
     <Svg {...p}>
       <path d="M3.5 6V4.5h9V6M8 4.5v11M6 15.5h4M12.5 10.5V9.5h4v1M14.5 9.5v6M13.5 15.5h2" />
@@ -98,6 +104,7 @@ const glyphs: Partial<Record<NavIconKey, (p: P) => ReactElement>> = {
 /** Sidebar items whose mark IS in the RSSB set. */
 const rssb: Partial<Record<NavIconKey, IconName>> = {
   intro: "document-text",
+  install: "import",
   icons: "category",
   illustration: "gallery",
 };

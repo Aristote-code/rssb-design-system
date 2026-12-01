@@ -31,3 +31,13 @@
 .claim-menu {
   max-height: min(var(--rssb-menu-max-height), var(--radix-dropdown-menu-content-available-height));
 }
+
+/* A gradient token, and a fade mask (paints no colour). */
+.promo-band {
+  background-image: var(--rssb-gradient-brand);
+}
+/* The eased wash, from its token (npm run tokens writes the eased stops). */
+.wash-strip {
+  background-image: var(--rssb-gradient-wash);
+  mask-image: linear-gradient(to bottom, transparent, black);
+}

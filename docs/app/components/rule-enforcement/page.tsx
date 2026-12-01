@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Callout } from "@/components/docs/Callout";
 import { CodeBlock } from "@/components/docs/CodeBlock";
 import { DocTable } from "@/components/docs/DocTable";
@@ -14,18 +15,13 @@ const today = all.filter((r) => !r.rule.includes("/")).length;
 const byKind = (k: string) => all.filter((r) => r.check === k).length;
 
 // What the checker (checker/ in this repository) runs; checker/test/run.mjs keeps these numbers true.
-const STATIC_RULES = 67; // global/ and pattern/ rules read from the source, each with a failing and a passing case
+const STATIC_RULES = 69; // global/ and pattern/ rules read from the source, each with a failing and a passing case
 const PATTERN_LINT = { total: 64, automated: 47 };
 const PATTERN_RENDER = { total: 24, automated: 3 };
 const PATTERN_REVIEW = 94;
 
-const INSTALL = `# in the product, with the design-system repository beside it
-npm install --save-dev ../rb-design-system/checker
-npx rssb init          # tokens.css, the preset, cn and the AGENTS.md block
-npx rssb add button    # copy a component into components/ui, unchanged`;
-
 const CLI = `npx rssb layout "an admin page to manage claims"
-npx rssb check app components          # lint rules on the code
+npx rssb check app                     # lint rules on the code
 npx rssb check http://localhost:3000/claims --scope main
 npx rssb fix app                       # the safe mechanical fixes, in place
 npx rssb report app/claims/page.tsx --out rssb-report`;
@@ -45,13 +41,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm ci --prefix rb-design-system/docs
-      - run: node rb-design-system/checker/bin/rssb.mjs check app components`;
-
-const MCP = `{
-  "mcpServers": {
-    "rssb": { "command": "npx", "args": ["rssb", "mcp"] }
-  }
-}`;
+      - run: node rb-design-system/checker/bin/rssb.mjs check app`;
 
 const FINDING = `{
   "rule": "pattern/list-clickable-row",
@@ -121,7 +111,13 @@ export default function RuleEnforcementPage() {
         One engine, three ways in, in <Code>checker/</Code>. It checks code (React and Tailwind, or CSS) and running screens (a local server, a URL, or a .tsx screen it renders itself). It needs Node 22 and this repository; render checks need
         Playwright, and axe runs when <Code>AXE_PATH</Code> points at axe-core&apos;s <Code>axe.min.js</Code>.
       </P>
-      <div className="mt-16"><CodeBlock code={INSTALL} lang="bash" lineNumbers={false} label="Set up a product" /></div>
+      <P>
+        To install it in a product and connect it to your AI tools, see{" "}
+        <Link href="/installation" className="prose-a">
+          Installation
+        </Link>
+        .
+      </P>
 
       <H3 id="cli">CLI</H3>
       <DocTable
@@ -158,11 +154,21 @@ export default function RuleEnforcementPage() {
         ]}
       />
       <P>Its resources are DESIGN.md, AGENTS.md and every file in specs/.</P>
-      <div className="mt-16"><CodeBlock code={MCP} lang="bash" lineNumbers={false} label="MCP configuration (.mcp.json)" /></div>
+      <P>
+        The configuration for Claude Code, the Claude desktop app, Cursor, VS Code, Codex and any other MCP client is on{" "}
+        <Link href="/installation#mcp-server" className="prose-a">
+          Installation
+        </Link>
+        .
+      </P>
 
       <H3 id="skill">Skill</H3>
       <P>
-        The skill (<Code>checker/skill/SKILL.md</Code>, copied to <Code>~/.claude/skills/rssb/</Code>) tells an agent how to use the tools, in two modes.
+        The skill (<Code>checker/skill/SKILL.md</Code>; where to copy it:{" "}
+        <Link href="/installation#skill" className="prose-a">
+          Installation
+        </Link>
+        ) tells an agent how to use the tools, in two modes.
       </P>
       <ul className="prose-ul">
         <li>

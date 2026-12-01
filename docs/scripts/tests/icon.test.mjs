@@ -1,11 +1,12 @@
-// Icon checks: the source uses preset classes; the generated data holds three styles (linear with no
+// Icon checks: the source uses preset classes; the generated data holds four styles (twotone: the line drawing with a 0.4 part) (linear with no
 // faded part; bulk, filled in currentColor with its faded part at opacity 0.4 only; bold, every shape
 // filled in currentColor, one tone). On the fixture page each size draws
 // its box (16 / 20 / 24, the icon-* tokens) with the stroke scaled from 1.5 on the 24 grid; a named
 // icon is role="img" with its label, the rest are hidden. On the Icons page the three styles draw at 16,
 // 20 and 24 in currentColor, the bulk samples in icon-brand (light and dark), the bold samples solid,
 // the grid's style switch redraws every icon and its usage snippet, and the markdown twin lists names
-// and usage only. lint:usage flags a bulk icon (or an alias such as twotone) inside a control and passes
+// and usage only. lint:usage flags a bulk icon (or its alias duotone) inside a control, a two-tone one
+// other than the search glyph, and passes
 // a standalone one; it flags a bold icon (or solid, filled) as a control's resting look and passes bold
 // that follows a state. Then console and axe on the Icons page.
 import { readFileSync } from "node:fs";
@@ -60,8 +61,17 @@ section("FIXTURES");
   check(icons.every((i) => i.stroke === "1.5"), "every icon draws the 1.5 stroke on its 24 grid (scales with the box)");
   check(icons.slice(0, 3).every((i) => i.hidden === "true") && icons[3].role === "img" && icons[3].label === "Search", "decorative icons are aria-hidden; a labelled icon is role=img with its name");
   check(icons.every((i) => i.variant === null && i.faded === 0), "without variant an icon is linear: no data-variant, no faded part (controls unchanged)");
-  const buttonIcons = await page.$$eval("button svg[data-icon]", (els) => els.filter((s) => s.getAttribute("data-variant") || s.querySelector("[opacity]")).length);
-  check(buttonIcons === 0, `every icon inside a Button on the fixture page is linear (${buttonIcons} bulk)`);
+  // Inside a Button: the leading icon names the action (bulk; an arrow or chevron stays linear); the
+  // trailing icon and an iconOnly button's only icon are linear, clear at 16 and 20.
+  const inButtons = await page.$$eval('[data-rssb="button"]', (btns) =>
+    btns.flatMap((b) => {
+      const svgs = [...b.querySelectorAll("svg[data-icon]")];
+      const labelled = (b.textContent ?? "").trim().length > 0;
+      return svgs.map((s, i) => ({ name: s.dataset.icon, variant: s.getAttribute("data-variant"), lead: labelled && i === 0 && svgs.length && b.firstElementChild?.contains(s), labelled }));
+    }),
+  );
+  const wrong = inButtons.filter((i) => (i.lead && !/^(arrow|chevron)-/.test(i.name) ? i.variant !== "bulk" : i.variant !== null));
+  check(inButtons.length > 0 && wrong.length === 0, `Button icons: leading icons bulk (arrows linear), trailing and icon-only linear (${inButtons.length} icons; wrong: ${JSON.stringify(wrong.slice(0, 3))})`);
   await ctx.close();
 }
 
@@ -142,6 +152,10 @@ section("GRID STYLE SWITCH");
   const after = await grid();
   check((await bulkButton.getAttribute("aria-pressed")) === "true", "Bulk pressed after a click");
   check(after.bulk === after.count && after.labels.every((l) => l.includes('variant="bulk"')), `bulk: all ${after.bulk} cards redraw bulk and copy <Icon … variant="bulk" />`);
+  const twoButton = page.getByRole("button", { name: "Two-tone", exact: true });
+  await twoButton.click();
+  const two = await page.evaluate(() => [...document.querySelectorAll('section[aria-labelledby="all-icons"] li svg[data-icon]')].filter((s) => s.getAttribute("data-variant") === "twotone").length);
+  check((await twoButton.getAttribute("aria-pressed")) === "true" && two === after.count, `two-tone: all ${two} cards redraw two-tone`);
   const boldButton = page.getByRole("button", { name: "Bold", exact: true });
   await boldButton.click();
   const solid = await grid();
@@ -158,9 +172,9 @@ section("MARKDOWN TWIN");
   const md = await res.text();
   check(res.ok && md.startsWith("# Icons"), `/foundations/icons.md answers (${res.status})`);
   check(!/<svg|<path|\bd="M|viewBox/.test(md), "the markdown twin carries no SVG drawing (names and usage only)");
-  check(md.includes('variant="bulk"') && md.includes("text-icon-brand") && !/twotone/.test(md), "the markdown twin shows the bulk usage and its colour class, and no twotone");
+  check(md.includes('variant="bulk"') && md.includes("text-icon-brand"), "the markdown twin shows the bulk usage and its colour class");
   check(md.includes('variant="bold"'), "the markdown twin shows the bold usage");
-  check(/Linear, bulk and bold/.test(md) && /`empty-wallet`/.test(md), "the markdown twin has the styles section and the icon names");
+  check(/Linear, bulk, two-tone and bold/.test(md) && /`empty-wallet`/.test(md), "the markdown twin has the styles section and the icon names");
 }
 
 section("LINT");
@@ -171,12 +185,15 @@ section("LINT");
   check(rules('<Button iconOnly variant="ghost" aria-label="Edit claim"><Icon name="edit" variant="bulk" /></Button>').join() === "icon-bulk-in-control", "bulk Icon in an icon-only Button: icon-bulk-in-control");
   check(rules('<Button><Icon name="add" variant="bulk" /> Add dependant</Button>').join() === "icon-bulk-in-control", "bulk Icon in a labelled Button: icon-bulk-in-control");
   check(rules('<DropdownMenuItem><Icon name="eye" variant="bulk" /> View claim</DropdownMenuItem>').join() === "icon-bulk-in-control", "bulk Icon in a menu item: icon-bulk-in-control");
+  check(rules('<Button iconOnly variant="ghost" aria-label="Search"><Icon name="search-normal" variant="twotone" /></Button>').length === 0, "two-tone search glyph in a search trigger: no finding");
+  check(rules('<Button iconOnly variant="ghost" aria-label="Edit claim"><Icon name="edit" variant="twotone" /></Button>').join() === "icon-bulk-in-control", "two-tone Icon other than search in a control: icon-bulk-in-control");
   check(rules('<Icon name="empty-wallet" variant="bulk" size={24} className="text-icon-brand" />').length === 0, "standalone bulk Icon in icon-brand: no finding");
   check(rules('<Button iconOnly variant="ghost" aria-label="Edit claim"><Icon name="edit" /></Button>').length === 0, "linear Icon in an icon-only Button: no finding");
-  for (const alias of ["twotone", "two-tone", "duotone"]) {
+  for (const [alias, target] of [["two-tone", "twotone"], ["duotone", "bulk"]]) {
     const f = lintText(`${head}export function X() {\n  return <Icon name="empty-wallet" variant="${alias}" size={24} />;\n}\n`, "alias.tsx");
-    check(f.length === 1 && f[0].rule === "unknown-value" && f[0].hint.includes('variant="bulk"'), `variant="${alias}": unknown-value, hint names bulk`);
+    check(f.length === 1 && f[0].rule === "unknown-value" && f[0].hint.includes(`variant="${target}"`), `variant="${alias}": unknown-value, hint names ${target}`);
   }
+  check(rules('<Icon name="empty-wallet" variant="twotone" size={24} />').length === 0, 'variant="twotone" is a style of its own: no finding standalone');
   for (const alias of ["solid", "filled", "fill"]) {
     const f = lintText(`${head}export function X() {\n  return <Icon name="user" variant="${alias}" size={24} />;\n}\n`, "alias.tsx");
     check(f.length === 1 && f[0].rule === "unknown-value" && f[0].hint.includes('variant="bold"'), `variant="${alias}": unknown-value, hint names bold`);
@@ -187,7 +204,7 @@ section("LINT");
   check(rules('<Button iconOnly variant="ghost" aria-label="Save claim"><Icon name="save-2" variant={saved ? "bold" : "linear"} /></Button>').length === 0, "bold that follows a state (variant={saved ? ...}): no finding");
   check(rules('<Button iconOnly variant="ghost" aria-label="Favourite">{on ? <Icon name="star" variant="bold" /> : <Icon name="star" />}</Button>').length === 0, "bold Icon in a state branch: no finding");
   check(rules('<Icon name="user" variant="bold" size={24} />').length === 0, "standalone bold Icon (a solid mark): no finding");
-  check(rules('<Button><Icon name="add" variant="twotone" /> Add</Button>').sort().join() === "icon-bulk-in-control,unknown-value", 'variant="twotone" in a Button: the alias counts as bulk (icon-bulk-in-control)');
+  check(rules('<Button><Icon name="add" variant="duotone" /> Add</Button>').sort().join() === "icon-bulk-in-control,unknown-value", 'variant="duotone" in a Button: the alias counts as bulk (icon-bulk-in-control)');
 }
 
 section("CONSOLE");

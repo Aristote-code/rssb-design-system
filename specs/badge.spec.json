@@ -91,7 +91,7 @@
       "default": "soft",
       "required": false,
       "source": "own",
-      "description": "soft (default): the tinted pill, for every status in lists and tables. solid: the tone's strong fill with white text, for the rare badge that must be seen first (a count on a tab, \"Overdue\" on a record header); primary and error only (success, warning and neutral stay soft). The dot and the icon take the white too. Never down a table column."
+      "description": "soft (default): the tinted badge, for every status in lists and tables. solid: the tone's strong fill with white text, for the rare badge that must be seen first (a count on a tab, \"Overdue\" on a record header); every variant has one. The dot and the icon take the white too. Never down a table column."
     },
     {
       "name": "children",
@@ -155,6 +155,24 @@
             "var": "--rssb-text-primary",
             "light": "#10161d",
             "dark": "#f9f9fb"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          }
+        },
+        "solid": {
+          "background": {
+            "token": "bg-neutral-strong",
+            "var": "--rssb-bg-neutral-strong",
+            "light": "#2a3442",
+            "dark": "#414e62"
+          },
+          "label": {
+            "token": "text-on-primary",
+            "var": "--rssb-text-on-primary",
+            "light": "#ffffff",
+            "dark": "#ffffff"
           },
           "border": {
             "token": null,
@@ -281,6 +299,24 @@
             "value": "transparent"
           }
         },
+        "solid": {
+          "background": {
+            "token": "bg-success-strong",
+            "var": "--rssb-bg-success-strong",
+            "light": "#0d703f",
+            "dark": "#0d703f"
+          },
+          "label": {
+            "token": "text-on-success",
+            "var": "--rssb-text-on-success",
+            "light": "#ffffff",
+            "dark": "#ffffff"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          }
+        },
         "focus-visible": {
           "background": {
             "token": "bg-success-subtle",
@@ -326,6 +362,24 @@
             "var": "--rssb-text-warning",
             "light": "#805102",
             "dark": "#ffdd99"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          }
+        },
+        "solid": {
+          "background": {
+            "token": "bg-warning-strong",
+            "var": "--rssb-bg-warning-strong",
+            "light": "#805102",
+            "dark": "#805102"
+          },
+          "label": {
+            "token": "text-on-warning",
+            "var": "--rssb-text-on-warning",
+            "light": "#ffffff",
+            "dark": "#ffffff"
           },
           "border": {
             "token": null,
@@ -468,8 +522,8 @@
     },
     {
       "name": "solid",
-      "trigger": "appearance=\"solid\" on primary or error.",
-      "behaviour": "The tone's strong fill with white text: bg-primary with text-on-primary, bg-error with text-on-error; the dot and the icon take the white. success, warning and neutral stay soft (a development warning says so)."
+      "trigger": "appearance=\"solid\".",
+      "behaviour": "The tone's strong fill with white text: bg-primary with text-on-primary, bg-error with text-on-error, bg-success-strong with text-on-success, bg-warning-strong with text-on-warning, bg-neutral-strong with text-on-primary; the dot and the icon take the white."
     }
   ],
   "slots": [
@@ -493,9 +547,9 @@
       "value": "4px"
     },
     {
-      "token": "radius-full",
-      "var": "--rssb-radius-full",
-      "value": "9999px"
+      "token": "radius-sm",
+      "var": "--rssb-radius-sm",
+      "value": "4px"
     },
     {
       "token": "font-sans",
@@ -550,8 +604,8 @@
     "onClose": "nothing: a badge is not removable (a future Tag)",
     "onRemove": "nothing: a badge is not removable (a future Tag)",
     "dismissible": "nothing: a badge is not removable (a future Tag)",
-    "filled": "appearance=\"solid\" (primary and error only)",
-    "solid": "appearance=\"solid\" (primary and error only)",
+    "filled": "appearance=\"solid\"",
+    "solid": "appearance=\"solid\"",
     "asChild": "nothing: a badge is always a span"
   },
   "valueAliases": {

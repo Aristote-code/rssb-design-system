@@ -1,0 +1,5 @@
+{
+  "about": "The countries the RSSB Flag draws (npm run flags compiles only these into registry/ui/flag-data.ts). The 12 of defaultPhoneCountries (phone-input.tsx), then the rest of the East African Community. A country not listed has no drawing: the Flag shows its two letters in the same space.",
+  "source": "circle-flags",
+  "countries": ["RW", "BI", "CD", "KE", "TZ", "UG", "ZA", "BE", "FR", "DE", "GB", "US", "SS", "SO"]
+}

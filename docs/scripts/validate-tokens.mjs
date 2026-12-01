@@ -8,7 +8,9 @@
 // name the surfaces they are read on; component icon boxes equal an icon-* step; every primitive's
 // "Semantic:" list names exactly the semantic tokens that alias it, per theme. Then two audit checks: every light
 // primitive equals its Figma value or is listed in tokens/PROPOSALS.md, and
-// every token with a dark value of its own is listed there too.
+// every token with a dark value of its own is listed there too. Figma values live in
+// tokens/figma.json (the docs' "Same as Figma" tables read the same file): a row without a reason
+// must equal its token, a row with a reason must differ from it.
 import { readFileSync, existsSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -44,6 +46,8 @@ const families = {
   breakpoint: json.breakpoint?.tokens ?? [],
   layer: json.layer?.tokens ?? [],
   shadow: json.shadow.tokens,
+  gradient: json.gradient?.tokens ?? [],
+  blur: json.blur?.tokens ?? [],
 };
 const seen = new Map();
 for (const [fam, list] of Object.entries(families)) {
@@ -229,22 +233,60 @@ for (const t of json.shadow.tokens) {
   for (const val of vals) if (typeof val !== "string" || /var\(|color-mix/.test(val)) err(`shadow/${t.name}: bad value`);
 }
 
-// ---- Figma check: light primitives -----------------------------------------------------------
-// Exact Figma values (audit.md 2.1, recheck.md Part 1). Name -> Figma variable and value.
-const FIGMA = {
-  "primary-50": "#ebe9f9", "primary-100": "#d7d3f4", "primary-200": "#c3beee", "primary-300": "#afa8e9",
-  "primary-400": "#877cdd", "primary-500": "#4c3bcd", "primary-600": "#3725c7", "primary-700": "#2c1e9f",
-  "neutral-50": "#f9f9fb", "neutral-100": "#f2f4f7", "neutral-200": "#e4e7ec", "neutral-300": "#ced2da",
-  "neutral-400": "#97a1af", "neutral-500": "#637083", "neutral-700": "#10161d", "neutral-900": "#10161d",
-  "error-50": "#fcf1f1", "error-100": "#fccfcf", "error-200": "#fa9e9e", "error-300": "#f98686",
-  "error-400": "#f76e6e", "error-500": "#f64c4c", "error-600": "#f20d0d", "error-700": "#c20a0a",
-  "warning-50": "#fff6e6", "warning-100": "#ffeccd", "warning-200": "#ffe3b4", "warning-300": "#ffe3b4",
-  "warning-400": "#ffc768", "warning-500": "#ffb536", "warning-600": "#ffa204", "warning-700": "#cc8203",
-  "success-50": "#e8fcf2", "success-100": "#d1f9e5", "success-200": "#baf5d8", "success-300": "#a3f2cb",
-  "success-400": "#76ecb1", "success-500": "#48e597", "success-600": "#1adf7d", "success-700": "#15a65e",
-  white: "#ffffff", // Base/Base White
-  "brand-navy": "#213672", // hard-coded on the RSSB Logo (no variable)
+// ---- Gradients and blur -------------------------------------------------------------------------
+// A gradient is a whole linear-gradient() or radial-gradient() with hex stops only (no var(), no
+// rgb()): its exact Figma stops. Every text token its "text" list names must exist (check:contrast
+// reads them against every stop).
+for (const t of json.gradient?.tokens ?? []) {
+  if (!/^gradient-[a-z-]+$/.test(t.name)) err(`gradient/${t.name}: name must be gradient-<job>`);
+  for (const th of themes) {
+    const val = t.value?.[th];
+    if (typeof val !== "string" || !/^(linear|radial)-gradient\(.+\)$/.test(val)) err(`gradient/${t.name}.${th}: must be a linear-gradient() or radial-gradient() (${val})`);
+    else {
+      if (/var\(|rgb|hsl|color-mix/i.test(val)) err(`gradient/${t.name}.${th}: stops must be hex (${val})`);
+      if (![...val.matchAll(/#[0-9a-f]{3,8}\b/gi)].every((m) => HEX.test(m[0]))) err(`gradient/${t.name}.${th}: bad hex stop`);
+    }
+  }
+  if (!Array.isArray(t.text) || !t.text.length) err(`gradient/${t.name}: "text" must list the text tokens read on it`);
+  else for (const n of t.text) if (!colour.has(n) || !n.startsWith("text-")) err(`gradient/${t.name}: text token ${n} does not exist`);
+  for (const n of t.marks ?? []) if (!colour.has(n) || !/^(border|icon|text)-/.test(n)) err(`gradient/${t.name}: mark token ${n} is not a border, icon or text token (a text colour used for an icon)`);
+}
+for (const t of json.blur?.tokens ?? []) if (!PX.test(t.value)) err(`blur/${t.name}: value must be px (${t.value})`);
+
+// ---- Figma check: tokens/figma.json ---------------------------------------------------------------
+const figma = JSON.parse(readFileSync(path.join(dir, "figma.json"), "utf8"));
+const lightOf = (fam, name) => {
+  if (fam === "colour") return colour.has(name) ? resolve(name, "light")?.toLowerCase() : undefined;
+  const list = fam === "border" ? json.color.tokens : json[fam]?.tokens ?? [];
+  const t = list.find((x) => x.name === name);
+  if (!t) return undefined;
+  if (fam === "border") return resolve(name, "light")?.toLowerCase();
+  return (typeof t.value === "string" ? t.value : t.value.light).toLowerCase();
 };
+const FIGMA = {};
+for (const fam of ["colour", "shadow", "gradient", "radius", "blur", "border"]) {
+  for (const row of figma[fam] ?? []) {
+    // A Figma value the system does not adopt ("adopted": false): there is no token, by decision.
+    if (row.adopted === false) {
+      if (lightOf(fam, row.token) !== undefined) err(`figma.json ${fam}/${row.token}: marked not adopted, but the token exists`);
+      if (!row.reason) err(`figma.json ${fam}/${row.token}: a not-adopted row needs its reason`);
+      continue;
+    }
+    const ours = lightOf(fam, row.token);
+    if (ours === undefined) {
+      err(`figma.json ${fam}/${row.token}: no such token`);
+      continue;
+    }
+    if (!row.source || !(row.source in (figma.sources ?? {}))) err(`figma.json ${fam}/${row.token}: source must name one of figma.sources`);
+    const theirs = row.figma == null ? null : String(row.figma).toLowerCase();
+    if (row.reason) {
+      if (theirs === ours) err(`figma.json ${fam}/${row.token}: equals Figma (${ours}) but has a reason; drop the reason`);
+    } else if (theirs !== ours) err(`figma.json ${fam}/${row.token}: ours ${ours} is not Figma's ${theirs}; add a reason or fix the value`);
+    if (fam === "colour" && theirs) FIGMA[row.token] = theirs;
+  }
+}
+for (const t of json.gradient?.tokens ?? []) if (!(figma.gradient ?? []).some((r) => r.token === t.name)) err(`gradient/${t.name}: no row in tokens/figma.json`);
+for (const t of json.blur?.tokens ?? []) if (!(figma.blur ?? []).some((r) => r.token === t.name)) err(`blur/${t.name}: no row in tokens/figma.json`);
 const listed = (name) => new RegExp("`" + name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "`").test(proposals);
 let exact = 0;
 const notExact = [];
@@ -259,6 +301,7 @@ for (const t of json.color.tokens) {
 // Every token with its own dark value must be listed in PROPOSALS.md.
 for (const t of json.color.tokens) if (t.value.dark !== t.value.light && !listed(t.name)) err(`color/${t.name}: dark value not listed in PROPOSALS.md`);
 for (const t of json.shadow.tokens) if (typeof t.value === "object" && t.value.dark !== t.value.light && !listed(t.name)) err(`shadow/${t.name}: dark value not listed in PROPOSALS.md`);
+for (const t of json.gradient?.tokens ?? []) if (t.value.dark !== t.value.light && !listed(t.name)) err(`gradient/${t.name}: dark value not listed in PROPOSALS.md`);
 // Border widths, motion, breakpoints and layers have no Figma variable: each must be listed in PROPOSALS.md.
 for (const fam of ["border", "motion", "breakpoint", "layer"]) for (const t of json[fam]?.tokens ?? []) if (!listed(t.name)) err(`${fam}/${t.name}: not listed in PROPOSALS.md`);
 
@@ -276,6 +319,8 @@ console.log(
     `breakpoint ${json.breakpoint?.tokens.length ?? 0}`,
     `layer    ${json.layer?.tokens.length ?? 0}`,
     `shadow   ${json.shadow.tokens.length}`,
+    `gradient ${json.gradient?.tokens.length ?? 0}`,
+    `blur     ${json.blur?.tokens.length ?? 0}`,
     `figma    ${exact} light primitives equal Figma; not exact (listed in PROPOSALS.md): ${notExact.join(", ") || "none"}`,
   ].join("\n"),
 );

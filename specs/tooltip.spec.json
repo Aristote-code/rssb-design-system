@@ -110,6 +110,14 @@
       "required": false,
       "source": "own",
       "description": "Language of the label when it differs from the page."
+    },
+    {
+      "name": "arrow",
+      "type": "boolean",
+      "default": false,
+      "required": false,
+      "source": "own",
+      "description": "Points the tooltip at its trigger with a small arrow in its fill, edge and shadow (as Popover and HoverCard)."
     }
   ],
   "parts": [
@@ -126,6 +134,23 @@
           "required": true,
           "source": "own",
           "description": ""
+        }
+      ],
+      "htmlAttributes": null
+    },
+    {
+      "name": "TooltipGroup",
+      "description": "One shared tip for the Tooltips inside it (a toolbar): it glides from one control to the next. Use it only for a row of like controls; anything else keeps its own Tooltip.",
+      "propsType": "TooltipGroupProps",
+      "extends": [],
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "default": null,
+          "required": true,
+          "source": "own",
+          "description": "The controls, each in its own Tooltip: a toolbar of icon-only Buttons."
         }
       ],
       "htmlAttributes": null
@@ -196,7 +221,6 @@
     "position": "side",
     "delay": "nothing: 400 ms, shared by TooltipProvider",
     "delayDuration": "nothing: 400 ms, shared by TooltipProvider",
-    "arrow": "nothing: the tooltip has no arrow",
     "variant": "nothing: one look",
     "size": "nothing: one size"
   },

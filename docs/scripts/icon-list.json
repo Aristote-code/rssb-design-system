@@ -6,7 +6,8 @@
     "licence": "https://docs.iconsax.io/license-and-terms/usage-manifesto",
     "defaultDir": "~/Downloads/iconsax-free",
     "bulk": "bulk",
-    "bold": "bold"
+    "bold": "bold",
+    "twotone": "twotone"
   },
   "transforms": {
     "flip-x": "Mirrored left to right (the free set has no left stem arrow).",
@@ -52,6 +53,10 @@
         "source": "svg/rounded/essential/bold/add--75a817d0f21d.svg",
         "sha256": "06f2c9a5cdcc0b07"
       },
+      "twotone": {
+        "source": "svg/rounded/essential/twotone/add--2db1759316a0.svg",
+        "sha256": "a80015d97334615f"
+      },
       "category": "action",
       "keywords": [
         "plus",
@@ -70,6 +75,10 @@
       "bold": {
         "source": "svg/rounded/essential/bold/add-square--8da9a9c51bd1.svg",
         "sha256": "55159c3414355adb"
+      },
+      "twotone": {
+        "source": "svg/rounded/essential/twotone/add-square--65256c6a4f02.svg",
+        "sha256": "6d93a064fa7d7d80"
       },
       "category": "action",
       "figma": "Add",
@@ -90,6 +99,10 @@
         "source": "svg/rounded/essential/bold/add-circle--2450159fb2a5.svg",
         "sha256": "e20b2ac3b68ccaf7"
       },
+      "twotone": {
+        "source": "svg/rounded/essential/twotone/add-circle--884b0fb3e771.svg",
+        "sha256": "37b1e7f7b7368c8f"
+      },
       "category": "action",
       "keywords": [
         "plus",
@@ -107,6 +120,10 @@
       "bold": {
         "source": "svg/rounded/essential/bold/minus--d58422131205.svg",
         "sha256": "c1e18f9a0cc6ac51"
+      },
+      "twotone": {
+        "fallback": "linear",
+        "reason": "The free set's two-tone twin has no light part, so it would draw the linear icon."
       },
       "category": "action",
       "keywords": [
@@ -126,6 +143,10 @@
         "source": "svg/rounded/essential/bold/minus-square--8db3c2a7447f.svg",
         "sha256": "3bec23f91de291a2"
       },
+      "twotone": {
+        "source": "svg/rounded/essential/twotone/minus-square--57b687683774.svg",
+        "sha256": "a4b1f720e8930e42"
+      },
       "category": "action",
       "figma": "Minus",
       "keywords": [
@@ -144,6 +165,10 @@
         "source": "svg/rounded/essential/bold/minus-circle--384b3906e48e.svg",
         "sha256": "242568397314c8af"
       },
+      "twotone": {
+        "source": "svg/rounded/essential/twotone/minus-circle--9ab7a9d8603f.svg",
+        "sha256": "37e96ed46fcb809d"
+      },
       "category": "action",
       "keywords": [
         "remove"
@@ -160,6 +185,10 @@
       "bold": {
         "fallback": "linear",
         "reason": "close is the add icon turned 45 degrees; the bold add sits on a solid square plate, which would turn into a diamond."
+      },
+      "twotone": {
+        "source": "svg/rounded/essential/twotone/add--2db1759316a0.svg",
+        "sha256": "a80015d97334615f"
       },
       "category": "action",
       "transform": "rotate-45",
@@ -182,6 +211,10 @@
         "source": "svg/rounded/essential/bold/close-square--93f9fba63aae.svg",
         "sha256": "da4e134bfab28e26"
       },
+      "twotone": {
+        "source": "svg/rounded/essential/twotone/close-square--6e257f8ad71d.svg",
+        "sha256": "bee4b2c60ac85562"
+      },
       "category": "action",
       "figma": "Close",
       "keywords": [
@@ -201,6 +234,10 @@
         "source": "svg/rounded/essential/bold/close-circle--eac6fc8ac6fe.svg",
         "sha256": "1624e8b1f5a9ddf7"
       },
+      "twotone": {
+        "source": "svg/rounded/essential/twotone/close-circle--111189796480.svg",
+        "sha256": "c0f469afda9c594e"
+      },
       "category": "action",
       "keywords": [
         "x",
@@ -219,6 +256,10 @@
       "bold": {
         "source": "svg/rounded/content-edit/bold/edit-2--de0c11e1a66c.svg",
         "sha256": "7a74f6c1c44385dd"
+      },
+      "twotone": {
+        "source": "svg/rounded/content-edit/twotone/edit-2--3b41cb18a2c6.svg",
+        "sha256": "8278f54fea0458f7"
       },
       "category": "action",
       "figma": "Edit",
@@ -240,6 +281,10 @@
         "source": "svg/rounded/essential/bold/trash--3c56b3129c96.svg",
         "sha256": "730daeefbd55c0af"
       },
+      "twotone": {
+        "source": "svg/rounded/essential/twotone/trash--4726779b6ae6.svg",
+        "sha256": "d989aa4fab9d135d"
+      },
       "category": "action",
       "figma": "Delete",
       "keywords": [
@@ -259,6 +304,10 @@
       "bold": {
         "source": "svg/rounded/search/bold/search--a9f5a75a86ca.svg",
         "sha256": "9c11321f0b5e9419"
+      },
+      "twotone": {
+        "source": "svg/rounded/search/twotone/search--1c1a7b43022b.svg",
+        "sha256": "187302f26ca14593"
       },
       "category": "action",
       "figma": "search icon",
@@ -280,6 +329,10 @@
         "source": "svg/rounded/essential/bold/filter--fe0b34edb9e5.svg",
         "sha256": "e9bf5a3df35ff864"
       },
+      "twotone": {
+        "source": "svg/rounded/essential/twotone/filter--e6c601735fbc.svg",
+        "sha256": "df6d1756b155fa8f"
+      },
       "category": "action",
       "figma": "Search_Filter",
       "keywords": [
@@ -298,6 +351,10 @@
       "bold": {
         "source": "svg/rounded/essential/bold/filter-search--9df63c36a5c6.svg",
         "sha256": "3e120f6c443d7a1d"
+      },
+      "twotone": {
+        "source": "svg/rounded/essential/twotone/filter-search--9b8fa0f8b280.svg",
+        "sha256": "a9b329bda00b3bed"
       },
       "category": "action",
       "keywords": [
@@ -318,6 +375,10 @@
         "source": "svg/rounded/settings/bold/setting-4--0627505fde05.svg",
         "sha256": "4dc20658f689e855"
       },
+      "twotone": {
+        "source": "svg/rounded/settings/twotone/setting-4--89e5d741aa1f.svg",
+        "sha256": "81fc6620578a900e"
+      },
       "category": "action",
       "keywords": [
         "sliders",
@@ -337,6 +398,10 @@
         "source": "svg/rounded/essential/bold/sort--2aec2279e9bf.svg",
         "sha256": "4792a6d7a7b2013b"
       },
+      "twotone": {
+        "source": "svg/rounded/essential/twotone/sort--a0f33da06430.svg",
+        "sha256": "85773f08ccc6a2ce"
+      },
       "category": "action",
       "keywords": [
         "order",
@@ -355,6 +420,10 @@
         "source": "svg/rounded/design-tools/bold/copy--1e3983e776e5.svg",
         "sha256": "d9ec48fecec2c70b"
       },
+      "twotone": {
+        "source": "svg/rounded/design-tools/twotone/copy--27d522d0ddba.svg",
+        "sha256": "112b39fc9b96e898"
+      },
       "category": "action",
       "keywords": [
         "duplicate"
@@ -371,6 +440,10 @@
       "bold": {
         "source": "svg/rounded/content-edit/bold/document-copy--67cd1d5d9b39.svg",
         "sha256": "3881ed0c43740298"
+      },
+      "twotone": {
+        "fallback": "linear",
+        "reason": "The free set's two-tone twin is cropped (its viewBox is not 24 x 24)."
       },
       "category": "action",
       "figma": "Copy",
@@ -389,6 +462,10 @@
       "bold": {
         "source": "svg/rounded/content-edit/bold/document-normal--db0457780b93.svg",
         "sha256": "b839dd8392e2ad97"
+      },
+      "twotone": {
+        "source": "svg/rounded/content-edit/twotone/document-normal--0486cd976420.svg",
+        "sha256": "a2097241daf7f154"
       },
       "category": "action",
       "figma": "Paste",
@@ -409,6 +486,10 @@
         "source": "svg/rounded/archive/bold/save--3847a91aa8c2.svg",
         "sha256": "de0a4e7a2ecfcd5c"
       },
+      "twotone": {
+        "source": "svg/rounded/archive/twotone/save--0f2321a30dae.svg",
+        "sha256": "9656cce6324de5ed"
+      },
       "category": "action",
       "figma": "Save/Bookmark",
       "keywords": [
@@ -428,6 +509,10 @@
         "source": "svg/rounded/arrow/bold/import-arrow--f341601c51a3.svg",
         "sha256": "45748597a4f7ee1e"
       },
+      "twotone": {
+        "source": "svg/rounded/arrow/twotone/import-arrow--f84625864d2b.svg",
+        "sha256": "8d590ea8eb848da2"
+      },
       "category": "action",
       "keywords": [
         "download",
@@ -445,6 +530,10 @@
       "bold": {
         "source": "svg/rounded/arrow/bold/export-arrow--1bc21b7e3f73.svg",
         "sha256": "88fb2d9f6f6d44b2"
+      },
+      "twotone": {
+        "source": "svg/rounded/arrow/twotone/export-arrow--94a063f07b17.svg",
+        "sha256": "1a499a992399d4d6"
       },
       "category": "action",
       "keywords": [
@@ -464,6 +553,10 @@
         "source": "svg/rounded/computers-devices-electronics/bold/printer--1880e5092000.svg",
         "sha256": "92da36038d81a567"
       },
+      "twotone": {
+        "source": "svg/rounded/computers-devices-electronics/twotone/printer--4da34577afac.svg",
+        "sha256": "e376f75c6c26d20e"
+      },
       "category": "action",
       "keywords": [
         "print"
@@ -480,6 +573,10 @@
       "bold": {
         "source": "svg/rounded/type-paragraph-character/bold/link--f1f33eec98c0.svg",
         "sha256": "60d5c195ebf278c1"
+      },
+      "twotone": {
+        "source": "svg/rounded/type-paragraph-character/twotone/link--0ace6ac5a34c.svg",
+        "sha256": "64ea3f827e072bc1"
       },
       "category": "action",
       "keywords": [
@@ -498,6 +595,10 @@
       "bold": {
         "source": "svg/rounded/arrow/bold/refresh-arrow2--3e58ee779a2b.svg",
         "sha256": "1ac64b2eea56be55"
+      },
+      "twotone": {
+        "source": "svg/rounded/arrow/twotone/refresh-arrow2--5fa002a13c74.svg",
+        "sha256": "74793eec827e8475"
       },
       "category": "action",
       "keywords": [
@@ -518,6 +619,10 @@
         "source": "svg/rounded/arrow/bold/refresh-square--f49cf6f24a2c.svg",
         "sha256": "43b1d5cbe3fc8c96"
       },
+      "twotone": {
+        "source": "svg/rounded/arrow/twotone/refresh-square--fb0bb26839cd.svg",
+        "sha256": "b80d5855a7e617fe"
+      },
       "category": "action",
       "figma": "Reload",
       "keywords": [
@@ -535,6 +640,10 @@
       "bold": {
         "source": "svg/rounded/arrow/bold/refresh-right--f748d89a37aa.svg",
         "sha256": "59e5386b31a60b4d"
+      },
+      "twotone": {
+        "source": "svg/rounded/arrow/twotone/refresh-right--f33fad5aba20.svg",
+        "sha256": "8f805850e16b39d2"
       },
       "category": "action",
       "figma": "Refresh_Right",
@@ -555,6 +664,10 @@
         "source": "svg/rounded/arrow/bold/login--b2c55237500e.svg",
         "sha256": "6b727ea41273c1ef"
       },
+      "twotone": {
+        "source": "svg/rounded/arrow/twotone/login--e0b289b8e232.svg",
+        "sha256": "afed6568043e91ce"
+      },
       "category": "action",
       "keywords": [
         "sign in",
@@ -572,6 +685,10 @@
       "bold": {
         "source": "svg/rounded/arrow/bold/logout--71d24f3c2293.svg",
         "sha256": "bbb91f7b1d991106"
+      },
+      "twotone": {
+        "source": "svg/rounded/arrow/twotone/logout--0fcb9ef293cb.svg",
+        "sha256": "5b0b27f41f2dde30"
       },
       "category": "action",
       "keywords": [
@@ -591,6 +708,10 @@
       "bold": {
         "source": "svg/rounded/arrow/bold/arrow-right3--647f28e52057.svg",
         "sha256": "dc98a9eb1a86884d"
+      },
+      "twotone": {
+        "source": "svg/rounded/arrow/twotone/arrow-right3--93c7851ad5bf.svg",
+        "sha256": "0d118aa8d4e456dc"
       },
       "category": "arrow",
       "figma": "arrow_right",
@@ -612,6 +733,10 @@
         "source": "svg/rounded/arrow/bold/arrow-right3--647f28e52057.svg",
         "sha256": "dc98a9eb1a86884d"
       },
+      "twotone": {
+        "source": "svg/rounded/arrow/twotone/arrow-right3--93c7851ad5bf.svg",
+        "sha256": "0d118aa8d4e456dc"
+      },
       "category": "arrow",
       "figma": "arrow_Left",
       "transform": "flip-x",
@@ -632,6 +757,10 @@
         "source": "svg/rounded/arrow/bold/arrow-up2--ae0ae6da9b37.svg",
         "sha256": "b6eda436c6e4fc8e"
       },
+      "twotone": {
+        "source": "svg/rounded/arrow/twotone/arrow-up2--1b8175c0cdd5.svg",
+        "sha256": "f4c353e93497b8b4"
+      },
       "category": "arrow",
       "figma": "arrow_up",
       "keywords": [
@@ -650,6 +779,10 @@
         "fallback": "linear",
         "reason": "The free bold file with this name puts the arrow in a circle, while the other bold arrows sit in a rounded square."
       },
+      "twotone": {
+        "source": "svg/rounded/arrow/twotone/arrow-down--10d386748668.svg",
+        "sha256": "d4fb928f0ce0f614"
+      },
       "category": "arrow",
       "figma": "Arrow_Down",
       "keywords": [
@@ -667,6 +800,10 @@
       "bold": {
         "fallback": "linear",
         "reason": "The free bold file with this name is a different drawing (a filled tab shape, not a chevron)."
+      },
+      "twotone": {
+        "fallback": "linear",
+        "reason": "The free set's two-tone twin has no light part, so it would draw the linear icon."
       },
       "category": "arrow",
       "keywords": [
@@ -688,6 +825,10 @@
         "fallback": "linear",
         "reason": "The free bold file with this name is a different drawing (a filled tab shape, not a chevron)."
       },
+      "twotone": {
+        "source": "svg/rounded/arrow/twotone/arrow-left3--59c5f7b47d61.svg",
+        "sha256": "47582531421f075a"
+      },
       "category": "arrow",
       "keywords": [
         "caret",
@@ -706,6 +847,10 @@
       "bold": {
         "fallback": "linear",
         "reason": "The free bold file with this name is a different drawing (a filled wedge, not a chevron)."
+      },
+      "twotone": {
+        "fallback": "linear",
+        "reason": "The free set's two-tone twin has no light part, so it would draw the linear icon."
       },
       "category": "arrow",
       "keywords": [
@@ -726,6 +871,10 @@
         "fallback": "linear",
         "reason": "The free bold file with this name is a different drawing (a filled wedge, not a chevron)."
       },
+      "twotone": {
+        "fallback": "linear",
+        "reason": "The free set's two-tone twin has no light part, so it would draw the linear icon."
+      },
       "category": "arrow",
       "keywords": [
         "caret",
@@ -743,6 +892,10 @@
       "bold": {
         "source": "svg/rounded/arrow/bold/arrow-square-right--6f9a56fe4e4c.svg",
         "sha256": "d654de8c28e7389f"
+      },
+      "twotone": {
+        "source": "svg/rounded/arrow/twotone/arrow-square-right--2bce447f5749.svg",
+        "sha256": "007a29dacb45fc82"
       },
       "category": "arrow",
       "figma": "Arrow_Square_Right",
@@ -762,6 +915,10 @@
         "source": "svg/rounded/arrow/bold/arrow-square-left--7b8fa6583e8e.svg",
         "sha256": "283522127d5041c0"
       },
+      "twotone": {
+        "source": "svg/rounded/arrow/twotone/arrow-square-left--2055cecc671e.svg",
+        "sha256": "9b246f250ff2438b"
+      },
       "category": "arrow",
       "figma": "Arrow_Square_Left",
       "keywords": [
@@ -779,6 +936,10 @@
       "bold": {
         "source": "svg/rounded/arrow/bold/arrow-square-up--76d75587741b.svg",
         "sha256": "a5a8621f71857bbf"
+      },
+      "twotone": {
+        "source": "svg/rounded/arrow/twotone/arrow-square-up--06431f887cc6.svg",
+        "sha256": "7b0ac88b749e3176"
       },
       "category": "arrow",
       "figma": "Arrow_Square_Up",
@@ -799,6 +960,10 @@
         "source": "svg/rounded/arrow/bold/arrow-square-down--d537ba8be5cf.svg",
         "sha256": "3ca015a77819c1cc"
       },
+      "twotone": {
+        "source": "svg/rounded/arrow/twotone/arrow-square-down--f841085f3a89.svg",
+        "sha256": "6a2e3b86d2738ea3"
+      },
       "category": "arrow",
       "figma": "Arrow_Square_Down",
       "keywords": [
@@ -817,6 +982,10 @@
       "bold": {
         "source": "svg/rounded/arrow/bold/swap-horizontal2--556ec44ca1ba.svg",
         "sha256": "1abdb733ed36bfd8"
+      },
+      "twotone": {
+        "source": "svg/rounded/arrow/twotone/swap-horizontal2--b710aa521a65.svg",
+        "sha256": "b0e04dfaa9414b5b"
       },
       "category": "arrow",
       "figma": "Arrange02",
@@ -838,6 +1007,10 @@
         "source": "svg/rounded/arrow/bold/arrow-swap3--bd4d78597922.svg",
         "sha256": "c3b39bc9bcc03904"
       },
+      "twotone": {
+        "source": "svg/rounded/arrow/twotone/arrow-swap3--9b2ef8e94a0c.svg",
+        "sha256": "68e2b414f5ad4828"
+      },
       "category": "arrow",
       "figma": "Arrange",
       "keywords": [
@@ -858,6 +1031,10 @@
         "source": "svg/rounded/arrow/bold/receive-square2--3d4fa7acd118.svg",
         "sha256": "43fa1bb0fee4a547"
       },
+      "twotone": {
+        "source": "svg/rounded/arrow/twotone/receive-square2--8662cbda92a4.svg",
+        "sha256": "133c93564e484069"
+      },
       "category": "arrow",
       "figma": "Download",
       "keywords": [
@@ -876,6 +1053,10 @@
       "bold": {
         "source": "svg/rounded/essential/bold/tick-circle--205ded26f477.svg",
         "sha256": "1bdc94af25b58116"
+      },
+      "twotone": {
+        "source": "svg/rounded/essential/twotone/tick-circle--97232a2467fa.svg",
+        "sha256": "f3442552a89a104f"
       },
       "category": "status",
       "keywords": [
@@ -898,6 +1079,10 @@
         "source": "svg/rounded/essential/bold/tick-circle--205ded26f477.svg",
         "sha256": "1bdc94af25b58116"
       },
+      "twotone": {
+        "source": "svg/rounded/essential/twotone/tick-circle--97232a2467fa.svg",
+        "sha256": "f3442552a89a104f"
+      },
       "category": "status",
       "keywords": [
         "success",
@@ -919,6 +1104,10 @@
         "source": "svg/rounded/essential/bold/tick-square--0cbb8f78bbaf.svg",
         "sha256": "452147eaa0d5cc3d"
       },
+      "twotone": {
+        "source": "svg/rounded/essential/twotone/tick-square--702d1b574f4f.svg",
+        "sha256": "2017b944e10542c8"
+      },
       "category": "status",
       "figma": "Tick",
       "keywords": [
@@ -938,6 +1127,10 @@
       "bold": {
         "source": "svg/rounded/essential/bold/info-circle--40c2a8b50195.svg",
         "sha256": "ff98c7d8a2fe5b5a"
+      },
+      "twotone": {
+        "source": "svg/rounded/essential/twotone/info-circle--9e8559c5b290.svg",
+        "sha256": "55c5280cf4297d7b"
       },
       "category": "status",
       "figma": "Info_Circle",
@@ -960,6 +1153,10 @@
         "source": "svg/rounded/essential/bold/info-circle--40c2a8b50195.svg",
         "sha256": "ff98c7d8a2fe5b5a"
       },
+      "twotone": {
+        "source": "svg/rounded/essential/twotone/info-circle--9e8559c5b290.svg",
+        "sha256": "55c5280cf4297d7b"
+      },
       "category": "status",
       "keywords": [
         "information",
@@ -978,6 +1175,10 @@
       "bold": {
         "source": "svg/rounded/essential/bold/danger--9dadd4b39d90.svg",
         "sha256": "d9e2c61238551409"
+      },
+      "twotone": {
+        "source": "svg/rounded/essential/twotone/danger--3c3d3ad6adb7.svg",
+        "sha256": "b3dbcacfe470ee40"
       },
       "category": "status",
       "figma": "Danger",
@@ -1001,6 +1202,10 @@
         "source": "svg/rounded/essential/bold/warning--2914e57d69c2.svg",
         "sha256": "e8c63097f25c6197"
       },
+      "twotone": {
+        "source": "svg/rounded/essential/twotone/warning--c806f51669ed.svg",
+        "sha256": "f88b74fa9cc6276e"
+      },
       "category": "status",
       "keywords": [
         "error",
@@ -1022,6 +1227,10 @@
         "source": "svg/rounded/essential/bold/verify--34f6596c2f05.svg",
         "sha256": "c9b5ad7b0aed2599"
       },
+      "twotone": {
+        "source": "svg/rounded/essential/twotone/verify--aa1a4b8041f6.svg",
+        "sha256": "7b8fe3a59997b516"
+      },
       "category": "status",
       "keywords": [
         "verified",
@@ -1040,6 +1249,10 @@
       "bold": {
         "source": "svg/rounded/security/bold/shield-tick--fc00888c7df3.svg",
         "sha256": "2244923cda5cfb60"
+      },
+      "twotone": {
+        "source": "svg/rounded/security/twotone/shield-tick--1ab7497db3d9.svg",
+        "sha256": "29f47fbb83eec83d"
       },
       "category": "status",
       "keywords": [
@@ -1060,6 +1273,10 @@
         "source": "svg/rounded/essential/bold/home--8a7cfd10d025.svg",
         "sha256": "74751c33e4c802c0"
       },
+      "twotone": {
+        "source": "svg/rounded/essential/twotone/home--fbc4034b1c89.svg",
+        "sha256": "8a87768e9f69e2a1"
+      },
       "category": "interface",
       "figma": "Home",
       "keywords": [
@@ -1078,6 +1295,10 @@
       "bold": {
         "source": "svg/rounded/essential/bold/home-3--5d327124ff84.svg",
         "sha256": "2f2c6c160a35aff8"
+      },
+      "twotone": {
+        "source": "svg/rounded/essential/twotone/home-3--29eccfd6ede9.svg",
+        "sha256": "b9f3173e204690ba"
       },
       "category": "interface",
       "figma": "Home",
@@ -1098,6 +1319,10 @@
         "source": "svg/rounded/essential/bold/menu--61488719d124.svg",
         "sha256": "e0fb5851a9346db1"
       },
+      "twotone": {
+        "source": "svg/rounded/essential/twotone/menu--d8548c353e4a.svg",
+        "sha256": "b119205ede541f7b"
+      },
       "category": "interface",
       "figma": "Menu",
       "keywords": [
@@ -1116,6 +1341,10 @@
       "bold": {
         "source": "svg/rounded/settings/bold/3-dots-more--c4e9fb0b987d.svg",
         "sha256": "eba757e753d6dccf"
+      },
+      "twotone": {
+        "source": "svg/rounded/settings/twotone/3-dots-more--2c3601383485.svg",
+        "sha256": "086134df21036110"
       },
       "category": "interface",
       "keywords": [
@@ -1136,6 +1365,10 @@
         "source": "svg/rounded/essential/bold/more-circle--ff8d4cddebb3.svg",
         "sha256": "ac32555d465824e2"
       },
+      "twotone": {
+        "source": "svg/rounded/essential/twotone/more-circle--42bb1918d6fb.svg",
+        "sha256": "119f9765cf3213fe"
+      },
       "category": "interface",
       "keywords": [
         "options",
@@ -1154,6 +1387,10 @@
       "bold": {
         "source": "svg/rounded/essential/bold/more-square--79e32dd60ca5.svg",
         "sha256": "54223cb6e7c31245"
+      },
+      "twotone": {
+        "source": "svg/rounded/essential/twotone/more-square--c1838564d1c5.svg",
+        "sha256": "6e7aa1c8fd6678fb"
       },
       "category": "interface",
       "figma": "More",
@@ -1175,6 +1412,10 @@
         "source": "svg/rounded/settings/bold/category--3062144a521e.svg",
         "sha256": "dc7a79d126f9e6aa"
       },
+      "twotone": {
+        "source": "svg/rounded/settings/twotone/category--650ddeacc01a.svg",
+        "sha256": "d8a89baf850acae1"
+      },
       "category": "interface",
       "figma": "Category",
       "keywords": [
@@ -1194,6 +1435,10 @@
       "bold": {
         "source": "svg/rounded/settings/bold/setting--37b2d403c52e.svg",
         "sha256": "ac1c4e5627d09bf1"
+      },
+      "twotone": {
+        "source": "svg/rounded/settings/twotone/setting--f49b68444255.svg",
+        "sha256": "0da0f40124603eb6"
       },
       "category": "interface",
       "figma": "Settings",
@@ -1216,6 +1461,10 @@
         "source": "svg/rounded/notifications/bold/notification-2--cb95c3d315b4.svg",
         "sha256": "dcf45b8e7c6566e0"
       },
+      "twotone": {
+        "source": "svg/rounded/notifications/twotone/notification-2--775903da961a.svg",
+        "sha256": "44aee0b0ee16a280"
+      },
       "category": "interface",
       "figma": "Notification",
       "keywords": [
@@ -1234,6 +1483,10 @@
       "bold": {
         "source": "svg/rounded/essential/bold/flag--765e7531a8c1.svg",
         "sha256": "5266245c2e91b99b"
+      },
+      "twotone": {
+        "source": "svg/rounded/essential/twotone/flag--56349599fdb2.svg",
+        "sha256": "6f66a93a1b9ab7fb"
       },
       "category": "interface",
       "figma": "Flag",
@@ -1254,6 +1507,10 @@
         "source": "svg/rounded/support-like-question/bold/star--6bf9027839de.svg",
         "sha256": "0c98c5ea985d7e52"
       },
+      "twotone": {
+        "fallback": "linear",
+        "reason": "The free set's two-tone twin has no light part, so it would draw the linear icon."
+      },
       "category": "interface",
       "figma": "Star",
       "keywords": [
@@ -1272,6 +1529,10 @@
       "bold": {
         "source": "svg/rounded/support-like-question/bold/heart--f032c4ca1f61.svg",
         "sha256": "a4057b905f9cddce"
+      },
+      "twotone": {
+        "fallback": "linear",
+        "reason": "The free set's two-tone twin has no light part, so it would draw the linear icon."
       },
       "category": "interface",
       "figma": "Heart",
@@ -1292,6 +1553,10 @@
         "source": "svg/rounded/support-like-question/bold/like--8dbd73c71f03.svg",
         "sha256": "1f6e9cab7246d4fc"
       },
+      "twotone": {
+        "source": "svg/rounded/support-like-question/twotone/like--c9a25d0d3cf1.svg",
+        "sha256": "2e3c6ab7b5432a78"
+      },
       "category": "interface",
       "figma": "Like",
       "keywords": [
@@ -1310,6 +1575,10 @@
       "bold": {
         "source": "svg/rounded/support-like-question/bold/dislike--3fad11a0f085.svg",
         "sha256": "35e493b2799db838"
+      },
+      "twotone": {
+        "source": "svg/rounded/support-like-question/twotone/dislike--f37ac418dfa0.svg",
+        "sha256": "01b3d71721c20d45"
       },
       "category": "interface",
       "figma": "Dislike",
@@ -1330,6 +1599,10 @@
         "source": "svg/rounded/support-like-question/bold/medal--d0c1aa30ea50.svg",
         "sha256": "9109ec442bdb6566"
       },
+      "twotone": {
+        "source": "svg/rounded/support-like-question/twotone/medal--c700c7b5d7ae.svg",
+        "sha256": "277dd79066e86f60"
+      },
       "category": "interface",
       "figma": "Medal",
       "keywords": [
@@ -1347,6 +1620,10 @@
       "bold": {
         "source": "svg/rounded/support-like-question/bold/medal-star--a2c12ef9ed73.svg",
         "sha256": "0b8850ff45cfbefd"
+      },
+      "twotone": {
+        "source": "svg/rounded/support-like-question/twotone/medal-star--9f64b0440cf9.svg",
+        "sha256": "4af13f327a36c1e4"
       },
       "category": "interface",
       "figma": "Medal_Star",
@@ -1367,6 +1644,10 @@
         "source": "svg/rounded/essential/bold/cake--e34d8b3bb2b9.svg",
         "sha256": "189e8527c122b2e8"
       },
+      "twotone": {
+        "source": "svg/rounded/essential/twotone/cake--5798a6542c2e.svg",
+        "sha256": "4087c9617d2e51c9"
+      },
       "category": "interface",
       "figma": "Cake",
       "keywords": [
@@ -1385,6 +1666,10 @@
       "bold": {
         "source": "svg/rounded/security/bold/eye--ee79ce828450.svg",
         "sha256": "b46419e94adde912"
+      },
+      "twotone": {
+        "source": "svg/rounded/security/twotone/eye--6ab88c9dcfef.svg",
+        "sha256": "a66a882cf23c53ca"
       },
       "category": "security",
       "figma": "Eye",
@@ -1406,6 +1691,10 @@
         "source": "svg/rounded/security/bold/eye-slash--21c43d31ade1.svg",
         "sha256": "8c4842262c845944"
       },
+      "twotone": {
+        "source": "svg/rounded/security/twotone/eye-slash--f14b3ba01100.svg",
+        "sha256": "e1d9cfb766ff9c19"
+      },
       "category": "security",
       "figma": "Eye_Slash",
       "keywords": [
@@ -1424,6 +1713,10 @@
       "bold": {
         "source": "svg/rounded/security/bold/lock--5ad4eef23b15.svg",
         "sha256": "fe703d196d70cece"
+      },
+      "twotone": {
+        "source": "svg/rounded/security/twotone/lock--c37eef559242.svg",
+        "sha256": "2bfd6c0397f0e248"
       },
       "category": "security",
       "figma": "Lock",
@@ -1445,6 +1738,10 @@
         "source": "svg/rounded/security/bold/unlock--130daae311ad.svg",
         "sha256": "7310319c48f48d5c"
       },
+      "twotone": {
+        "source": "svg/rounded/security/twotone/unlock--c7a809682d84.svg",
+        "sha256": "df1e2809aa99c682"
+      },
       "category": "security",
       "keywords": [
         "unlocked",
@@ -1462,6 +1759,10 @@
       "bold": {
         "source": "svg/rounded/security/bold/key--acf4dcdf8483.svg",
         "sha256": "9942178e6ba8a13c"
+      },
+      "twotone": {
+        "source": "svg/rounded/security/twotone/key--46c46aada312.svg",
+        "sha256": "cdc60e823b648a85"
       },
       "category": "security",
       "figma": "Key",
@@ -1482,6 +1783,10 @@
         "source": "svg/rounded/security/bold/password-check--836dd09dfa3f.svg",
         "sha256": "f0c7e33d176c738b"
       },
+      "twotone": {
+        "source": "svg/rounded/security/twotone/password-check--1684af29795b.svg",
+        "sha256": "781fa28669bfbece"
+      },
       "category": "security",
       "figma": "Password",
       "keywords": [
@@ -1500,6 +1805,10 @@
       "bold": {
         "source": "svg/rounded/security/bold/security-safe--0ea2f5820930.svg",
         "sha256": "2581f85d6496e5e6"
+      },
+      "twotone": {
+        "source": "svg/rounded/security/twotone/security-safe--1b646344c5ec.svg",
+        "sha256": "4e69fb89b8c0996b"
       },
       "category": "security",
       "figma": "Security/Safe",
@@ -1520,6 +1829,10 @@
         "source": "svg/rounded/security/bold/finger-scan--0a24727a5e7d.svg",
         "sha256": "4d16561eaeb473b1"
       },
+      "twotone": {
+        "source": "svg/rounded/security/twotone/finger-scan--f7040cac520e.svg",
+        "sha256": "9d5da3a984a8c11d"
+      },
       "category": "security",
       "keywords": [
         "fingerprint",
@@ -1538,6 +1851,10 @@
         "source": "svg/rounded/security/bold/scan-barcode--a9a6dddf9656.svg",
         "sha256": "5239c264799cf168"
       },
+      "twotone": {
+        "source": "svg/rounded/security/twotone/scan-barcode--5a9d52c2cae4.svg",
+        "sha256": "d31d19c277358557"
+      },
       "category": "security",
       "keywords": [
         "scan",
@@ -1555,6 +1872,10 @@
       "bold": {
         "source": "svg/rounded/users/bold/profile--7378915daf72.svg",
         "sha256": "aceef09e29bbe96a"
+      },
+      "twotone": {
+        "source": "svg/rounded/users/twotone/profile--ad3b27154583.svg",
+        "sha256": "0802f47956dc0825"
       },
       "category": "people",
       "figma": "Profile",
@@ -1577,6 +1898,10 @@
         "source": "svg/rounded/users/bold/user--3cf892c194e4.svg",
         "sha256": "5e03a5840db4e8e6"
       },
+      "twotone": {
+        "source": "svg/rounded/users/twotone/user--76337f4626c7.svg",
+        "sha256": "f52c68580a901a10"
+      },
       "category": "people",
       "keywords": [
         "person",
@@ -1595,6 +1920,10 @@
       "bold": {
         "source": "svg/rounded/users/bold/user-square--73f46516929d.svg",
         "sha256": "46e2aa04df664377"
+      },
+      "twotone": {
+        "source": "svg/rounded/users/twotone/user-square--b40f110b6cd8.svg",
+        "sha256": "e4b520d4c774b806"
       },
       "category": "people",
       "figma": "User",
@@ -1616,6 +1945,10 @@
         "source": "svg/rounded/users/bold/profile-circle--f71550a60abe.svg",
         "sha256": "1887b63d61f7e149"
       },
+      "twotone": {
+        "source": "svg/rounded/users/twotone/profile-circle--1f931d15bfbb.svg",
+        "sha256": "cfae647d718fc313"
+      },
       "category": "people",
       "keywords": [
         "person",
@@ -1635,6 +1968,10 @@
         "source": "svg/rounded/users/bold/user-add--c9fa0d980f5f.svg",
         "sha256": "af3920ba5824d998"
       },
+      "twotone": {
+        "source": "svg/rounded/users/twotone/user-add--67b63f91c5e2.svg",
+        "sha256": "d28d749a81389423"
+      },
       "category": "people",
       "keywords": [
         "add member",
@@ -1652,6 +1989,10 @@
       "bold": {
         "source": "svg/rounded/users/bold/user-edit--ceffcf5fa897.svg",
         "sha256": "3cf3815e96d76e64"
+      },
+      "twotone": {
+        "source": "svg/rounded/users/twotone/user-edit--f3653b1b31da.svg",
+        "sha256": "d2b1b41bb88c0751"
       },
       "category": "people",
       "figma": "User_Edit",
@@ -1671,6 +2012,10 @@
         "source": "svg/rounded/users/bold/user-tick--e4eb893a32ee.svg",
         "sha256": "b393dd76c38cca85"
       },
+      "twotone": {
+        "source": "svg/rounded/users/twotone/user-tick--eed54fd9654e.svg",
+        "sha256": "6dd6650d271ef5d8"
+      },
       "category": "people",
       "keywords": [
         "verified member",
@@ -1689,6 +2034,10 @@
         "source": "svg/rounded/users/bold/user-remove--eeec7ee551a3.svg",
         "sha256": "ed4768543ba67a09"
       },
+      "twotone": {
+        "source": "svg/rounded/users/twotone/user-remove--cbbb35fb654b.svg",
+        "sha256": "0dae98d24956453b"
+      },
       "category": "people",
       "keywords": [
         "remove member",
@@ -1706,6 +2055,10 @@
       "bold": {
         "source": "svg/rounded/users/bold/profile-2user--bdeb1e163889.svg",
         "sha256": "a310c6cfa7b839a8"
+      },
+      "twotone": {
+        "source": "svg/rounded/users/twotone/profile-2user--89356b505ab1.svg",
+        "sha256": "50963a3d93cc96dc"
       },
       "category": "people",
       "figma": "2users",
@@ -1727,6 +2080,10 @@
         "source": "svg/rounded/users/bold/people--dba10585d903.svg",
         "sha256": "e4dc46b58c39328a"
       },
+      "twotone": {
+        "source": "svg/rounded/users/twotone/people--603dfef56046.svg",
+        "sha256": "cdbf4b6642a7945c"
+      },
       "category": "people",
       "figma": "People",
       "keywords": [
@@ -1747,6 +2104,10 @@
         "source": "svg/rounded/business/bold/personalcard--b6c14c2d4bfa.svg",
         "sha256": "da5be3d5153cdb83"
       },
+      "twotone": {
+        "source": "svg/rounded/business/twotone/personalcard--6db652758f44.svg",
+        "sha256": "889bdecf020dfa3f"
+      },
       "category": "people",
       "keywords": [
         "ID card",
@@ -1766,6 +2127,10 @@
         "source": "svg/rounded/money/bold/money--06a228417080.svg",
         "sha256": "3f18e12943ec5475"
       },
+      "twotone": {
+        "source": "svg/rounded/money/twotone/money--33bed2ddbc4c.svg",
+        "sha256": "4688d13116d78c7d"
+      },
       "category": "money",
       "keywords": [
         "cash",
@@ -1784,6 +2149,10 @@
       "bold": {
         "source": "svg/rounded/money/bold/card-send--f37f6cd3d7ff.svg",
         "sha256": "e1c1e78208be2d29"
+      },
+      "twotone": {
+        "source": "svg/rounded/money/twotone/card-send--6e86c8fdbdbb.svg",
+        "sha256": "6a7c15af4bb1c3e9"
       },
       "category": "money",
       "keywords": [
@@ -1806,6 +2175,10 @@
         "source": "svg/rounded/money/bold/card-receive--3359d46a7781.svg",
         "sha256": "c9fa4d64925be25b"
       },
+      "twotone": {
+        "source": "svg/rounded/money/twotone/card-receive--240513ed27af.svg",
+        "sha256": "6a15056e36472fde"
+      },
       "category": "money",
       "keywords": [
         "receive",
@@ -1827,6 +2200,10 @@
         "source": "svg/rounded/money/bold/money-tick--d79aee5a30b6.svg",
         "sha256": "17bde8066adb9460"
       },
+      "twotone": {
+        "source": "svg/rounded/money/twotone/money-tick--f79854546d62.svg",
+        "sha256": "0235702cd7af5c20"
+      },
       "category": "money",
       "keywords": [
         "paid",
@@ -1845,6 +2222,10 @@
         "fallback": "bulk",
         "reason": "The free bold file with this name is a different drawing (a money bag with a dollar sign, not the wallet), so the bold variant draws the bulk wallet."
       },
+      "twotone": {
+        "source": "svg/rounded/money/twotone/wallet--22e82048239e.svg",
+        "sha256": "56855596436b9bf8"
+      },
       "category": "money",
       "keywords": [
         "balance",
@@ -1862,6 +2243,10 @@
       "bold": {
         "source": "svg/rounded/money/bold/wallet-add--87f32fe644a7.svg",
         "sha256": "5ef004c4e1b84e5d"
+      },
+      "twotone": {
+        "source": "svg/rounded/money/twotone/wallet-add--3481e6bcbc3d.svg",
+        "sha256": "0ec3efaa9c540265"
       },
       "category": "money",
       "figma": "Wallet Add",
@@ -1882,6 +2267,10 @@
         "fallback": "linear",
         "reason": "The free bold file with this name drops the coins and draws a plain wallet, so it would lose the meaning."
       },
+      "twotone": {
+        "source": "svg/rounded/money/twotone/wallet-money--229ca5b81b5d.svg",
+        "sha256": "1d18d7336c1a3673"
+      },
       "category": "money",
       "keywords": [
         "balance",
@@ -1899,6 +2288,10 @@
       "bold": {
         "source": "svg/rounded/money/bold/empty-wallet--2a6eae4cf5cf.svg",
         "sha256": "82abf9e3f2e1d49a"
+      },
+      "twotone": {
+        "source": "svg/rounded/money/twotone/empty-wallet--5f3c6aba0a79.svg",
+        "sha256": "879836c4605c7e21"
       },
       "category": "money",
       "figma": "Wallet",
@@ -1919,6 +2312,10 @@
         "source": "svg/rounded/money/bold/card--6c0663261bf9.svg",
         "sha256": "62129dfa8ea7946a"
       },
+      "twotone": {
+        "source": "svg/rounded/money/twotone/card--b971f8ec05c4.svg",
+        "sha256": "6c782cff0fd9429e"
+      },
       "category": "money",
       "keywords": [
         "payment card",
@@ -1937,6 +2334,10 @@
         "source": "svg/rounded/money/bold/card-add--b0620f8ce1fe.svg",
         "sha256": "53c00434cb12b3c5"
       },
+      "twotone": {
+        "source": "svg/rounded/money/twotone/card-add--a2adea90ce95.svg",
+        "sha256": "7c370e7af7ecd2a6"
+      },
       "category": "money",
       "keywords": [
         "add card"
@@ -1953,6 +2354,10 @@
       "bold": {
         "source": "svg/rounded/money/bold/card-tick--48a471b92e72.svg",
         "sha256": "4052930a1d159470"
+      },
+      "twotone": {
+        "source": "svg/rounded/money/twotone/card-tick--ca10113833eb.svg",
+        "sha256": "b143e15e99ef797f"
       },
       "category": "money",
       "keywords": [
@@ -1972,6 +2377,10 @@
         "source": "svg/rounded/building/bold/bank--63a78934bffa.svg",
         "sha256": "d66effcd3cf546d1"
       },
+      "twotone": {
+        "source": "svg/rounded/building/twotone/bank--2e17aab70934.svg",
+        "sha256": "19be0353009d37e8"
+      },
       "category": "money",
       "keywords": [
         "bank",
@@ -1989,6 +2398,10 @@
       "bold": {
         "source": "svg/rounded/money/bold/percentage-square--0361d2bfec6a.svg",
         "sha256": "fa79f207d3ea53ae"
+      },
+      "twotone": {
+        "source": "svg/rounded/money/twotone/percentage-square--c9112e7804fd.svg",
+        "sha256": "a1c45c147f06f5a0"
       },
       "category": "money",
       "figma": "Percentage",
@@ -2010,6 +2423,10 @@
         "source": "svg/rounded/school-learning/bold/calculator--f410e1119bae.svg",
         "sha256": "75878dcb31751395"
       },
+      "twotone": {
+        "source": "svg/rounded/school-learning/twotone/calculator--e80e0689a588.svg",
+        "sha256": "821d5b0a914b1fe8"
+      },
       "category": "money",
       "keywords": [
         "calculate",
@@ -2027,6 +2444,10 @@
       "bold": {
         "source": "svg/rounded/money/bold/receipt--83666380c9f0.svg",
         "sha256": "dd56ee8dd50a6f9d"
+      },
+      "twotone": {
+        "source": "svg/rounded/money/twotone/receipt--679e67f5f310.svg",
+        "sha256": "1f1f37295a7ef4f1"
       },
       "category": "money",
       "keywords": [
@@ -2047,6 +2468,10 @@
         "source": "svg/rounded/money/bold/receipt-text--aa2d1fa2fed9.svg",
         "sha256": "5b558d3cce8e80f7"
       },
+      "twotone": {
+        "source": "svg/rounded/money/twotone/receipt-text--d9bc3960d693.svg",
+        "sha256": "c00292642237c06b"
+      },
       "category": "money",
       "keywords": [
         "statement",
@@ -2064,6 +2489,10 @@
       "bold": {
         "source": "svg/rounded/money/bold/receipt-add--ec89f8e70634.svg",
         "sha256": "82bf20f60de4ebe8"
+      },
+      "twotone": {
+        "source": "svg/rounded/money/twotone/receipt-add--24f45058aa81.svg",
+        "sha256": "4314be03f9dabc8d"
       },
       "category": "money",
       "keywords": [
@@ -2083,6 +2512,10 @@
         "source": "svg/rounded/money/bold/receipt-edit--12135c72d7f2.svg",
         "sha256": "d72c6a609f2eb169"
       },
+      "twotone": {
+        "source": "svg/rounded/money/twotone/receipt-edit--79d30088f9a2.svg",
+        "sha256": "4f338f0178da53b5"
+      },
       "category": "money",
       "figma": "Receipt",
       "keywords": [
@@ -2100,6 +2533,10 @@
       "bold": {
         "source": "svg/rounded/business/bold/chart--eb82bd5c56ba.svg",
         "sha256": "a479719afa517ea4"
+      },
+      "twotone": {
+        "source": "svg/rounded/business/twotone/chart--547337bba0a0.svg",
+        "sha256": "69f038fb844e01c9"
       },
       "category": "money",
       "keywords": [
@@ -2120,6 +2557,10 @@
         "source": "svg/rounded/business/bold/graph--fc2a70795e13.svg",
         "sha256": "ee914a4a61db3e9b"
       },
+      "twotone": {
+        "source": "svg/rounded/business/twotone/graph--c0a27745aef9.svg",
+        "sha256": "2dbf61a3db467ae2"
+      },
       "category": "money",
       "keywords": [
         "pie chart",
@@ -2138,6 +2579,10 @@
       "bold": {
         "source": "svg/rounded/business/bold/status-up--9fcf7e9e34b9.svg",
         "sha256": "63400967a20a954d"
+      },
+      "twotone": {
+        "source": "svg/rounded/business/twotone/status-up--f602add604bb.svg",
+        "sha256": "d129ecec210da44e"
       },
       "category": "money",
       "keywords": [
@@ -2160,6 +2605,10 @@
         "source": "svg/rounded/content-edit/bold/document--b79319409b06.svg",
         "sha256": "98ec85b1b2b5ac86"
       },
+      "twotone": {
+        "source": "svg/rounded/content-edit/twotone/document--0d6312650f38.svg",
+        "sha256": "ee2306d89f47b295"
+      },
       "category": "document",
       "figma": "Document",
       "keywords": [
@@ -2178,6 +2627,10 @@
       "bold": {
         "source": "svg/rounded/content-edit/bold/document-text--73560de018d9.svg",
         "sha256": "73f28f946ea07744"
+      },
+      "twotone": {
+        "source": "svg/rounded/content-edit/twotone/document-text--9620511381d3.svg",
+        "sha256": "0420e002691ff802"
       },
       "category": "document",
       "figma": "Document_Text",
@@ -2200,6 +2653,10 @@
         "source": "svg/rounded/content-edit/bold/document-download--60b135be505f.svg",
         "sha256": "e76553c9bb9c655f"
       },
+      "twotone": {
+        "source": "svg/rounded/content-edit/twotone/document-download--92954dec2454.svg",
+        "sha256": "4e68b00d43fb5676"
+      },
       "category": "document",
       "keywords": [
         "download file",
@@ -2218,6 +2675,10 @@
         "source": "svg/rounded/content-edit/bold/document-upload--7faea2f340a1.svg",
         "sha256": "bf36dc9f769da211"
       },
+      "twotone": {
+        "source": "svg/rounded/content-edit/twotone/document-upload--a1ac8ad20731.svg",
+        "sha256": "cfbe541df3f63071"
+      },
       "category": "document",
       "keywords": [
         "upload file",
@@ -2235,6 +2696,10 @@
       "bold": {
         "source": "svg/rounded/content-edit/bold/clipboard-text--1b6ad74fb4dc.svg",
         "sha256": "238efcd26fe82f39"
+      },
+      "twotone": {
+        "source": "svg/rounded/content-edit/twotone/clipboard-text--9b5a940c91b3.svg",
+        "sha256": "79ce8de1f5a218a2"
       },
       "category": "document",
       "keywords": [
@@ -2255,6 +2720,10 @@
         "source": "svg/rounded/content-edit/bold/clipboard-tick--573020b74f29.svg",
         "sha256": "bc229149a72fe4ae"
       },
+      "twotone": {
+        "source": "svg/rounded/content-edit/twotone/clipboard-tick--31667047425b.svg",
+        "sha256": "12eb481f0b2fce3e"
+      },
       "category": "document",
       "keywords": [
         "approved form",
@@ -2272,6 +2741,10 @@
       "bold": {
         "source": "svg/rounded/content-edit/bold/task-square--7ce9ce6e8e3f.svg",
         "sha256": "ce7c44b7909ad48b"
+      },
+      "twotone": {
+        "source": "svg/rounded/content-edit/twotone/task-square--cc83866b2b96.svg",
+        "sha256": "f04cf5c200ef35ee"
       },
       "category": "document",
       "keywords": [
@@ -2292,6 +2765,10 @@
         "source": "svg/rounded/files/bold/folder--0056ced93d0d.svg",
         "sha256": "83224dd21f5449bd"
       },
+      "twotone": {
+        "fallback": "linear",
+        "reason": "The free set's two-tone twin has no light part, so it would draw the linear icon."
+      },
       "category": "document",
       "figma": "Folder",
       "keywords": [
@@ -2311,6 +2788,10 @@
         "source": "svg/rounded/files/bold/folder-open--957efab1db10.svg",
         "sha256": "a25e9c53c6b834c0"
       },
+      "twotone": {
+        "source": "svg/rounded/files/twotone/folder-open--9f5bf94c91f0.svg",
+        "sha256": "641cac6b0957a891"
+      },
       "category": "document",
       "keywords": [
         "files",
@@ -2329,6 +2810,10 @@
         "source": "svg/rounded/files/bold/folder-add--0730bc504f4a.svg",
         "sha256": "8152c63c8d70e6de"
       },
+      "twotone": {
+        "source": "svg/rounded/files/twotone/folder-add--db5342642491.svg",
+        "sha256": "ca0a645e9a629664"
+      },
       "category": "document",
       "keywords": [
         "new folder"
@@ -2345,6 +2830,10 @@
       "bold": {
         "source": "svg/rounded/video-audio-image/bold/gallery--18e79cfa5fb4.svg",
         "sha256": "79ee3d72e4314ff7"
+      },
+      "twotone": {
+        "source": "svg/rounded/video-audio-image/twotone/gallery--b97df0c1dfe6.svg",
+        "sha256": "f093d6dc079cdb3d"
       },
       "category": "document",
       "keywords": [
@@ -2365,6 +2854,10 @@
         "source": "svg/rounded/video-audio-image/bold/camera--921d80035850.svg",
         "sha256": "41386207a6f5ee5e"
       },
+      "twotone": {
+        "source": "svg/rounded/video-audio-image/twotone/camera--ba6aa3b28dec.svg",
+        "sha256": "65279de081b1c9cb"
+      },
       "category": "document",
       "keywords": [
         "photo",
@@ -2382,6 +2875,10 @@
       "bold": {
         "source": "svg/rounded/video-audio-image/bold/play-circle--c312fd835d64.svg",
         "sha256": "c670e4209b698336"
+      },
+      "twotone": {
+        "source": "svg/rounded/video-audio-image/twotone/play-circle--2f4d789c4359.svg",
+        "sha256": "5731c48f6c01f375"
       },
       "category": "document",
       "figma": "Play circle",
@@ -2402,6 +2899,10 @@
       "bold": {
         "source": "svg/rounded/video-audio-image/bold/play--e19e5865c3a7.svg",
         "sha256": "76c0a284ba027cee"
+      },
+      "twotone": {
+        "fallback": "linear",
+        "reason": "The free set's two-tone twin has no light part, so it would draw the linear icon."
       },
       "category": "action",
       "figma": "Play",
@@ -2424,6 +2925,10 @@
         "source": "svg/rounded/video-audio-image/bold/pause--30073bc37d31.svg",
         "sha256": "37d0ea9ed8785497"
       },
+      "twotone": {
+        "source": "svg/rounded/video-audio-image/twotone/pause--53aee8f5a5e3.svg",
+        "sha256": "d17ef1150b8fb46b"
+      },
       "category": "action",
       "figma": "Pause",
       "keywords": [
@@ -2445,6 +2950,10 @@
         "source": "svg/rounded/time/bold/calendar-2--7491728cfbe7.svg",
         "sha256": "3a83f099e703d3b0"
       },
+      "twotone": {
+        "source": "svg/rounded/time/twotone/calendar-2--584ba18eca96.svg",
+        "sha256": "ee728deb57a05e6d"
+      },
       "category": "time",
       "figma": "Calendar",
       "keywords": [
@@ -2463,6 +2972,10 @@
       "bold": {
         "source": "svg/rounded/time/bold/calendar-tick--a30bf6ce25a9.svg",
         "sha256": "1acc171db184c945"
+      },
+      "twotone": {
+        "source": "svg/rounded/time/twotone/calendar-tick--e4d0a2ff5ceb.svg",
+        "sha256": "063bdcffebde767f"
       },
       "category": "time",
       "figma": "Calendar_Tick",
@@ -2483,6 +2996,10 @@
         "source": "svg/rounded/time/bold/calendar-add--3a3b25d8584c.svg",
         "sha256": "72c4a74fa1202f93"
       },
+      "twotone": {
+        "source": "svg/rounded/time/twotone/calendar-add--f4df84e4e30d.svg",
+        "sha256": "e9d02435fbe32467"
+      },
       "category": "time",
       "keywords": [
         "add date",
@@ -2500,6 +3017,10 @@
       "bold": {
         "source": "svg/rounded/time/bold/calendar-edit--4f6ab71e36d9.svg",
         "sha256": "a224a8076c498eb0"
+      },
+      "twotone": {
+        "source": "svg/rounded/time/twotone/calendar-edit--4642501ddd51.svg",
+        "sha256": "a5012620017448e1"
       },
       "category": "time",
       "keywords": [
@@ -2519,6 +3040,10 @@
         "source": "svg/rounded/time/bold/clock--b21de2d04cfb.svg",
         "sha256": "c3289b0a37494b6f"
       },
+      "twotone": {
+        "source": "svg/rounded/time/twotone/clock--700f0e525e57.svg",
+        "sha256": "8b1e7b03658ba83f"
+      },
       "category": "time",
       "keywords": [
         "time",
@@ -2536,6 +3061,10 @@
       "bold": {
         "source": "svg/rounded/time/bold/hourglass--1da97b6079ba.svg",
         "sha256": "f96b9b9a31202bd7"
+      },
+      "twotone": {
+        "fallback": "linear",
+        "reason": "The free set's two-tone twin has no light part, so it would draw the linear icon."
       },
       "category": "time",
       "figma": "Timer",
@@ -2556,6 +3085,10 @@
       "bold": {
         "source": "svg/rounded/emails-messages/bold/sms--966ee070f748.svg",
         "sha256": "660df5b7130adb91"
+      },
+      "twotone": {
+        "source": "svg/rounded/emails-messages/twotone/sms--dc8c11161d69.svg",
+        "sha256": "bc3afa43f24ee7cd"
       },
       "category": "communication",
       "figma": "Mail",
@@ -2578,6 +3111,10 @@
         "source": "svg/rounded/emails-messages/bold/sms-notification--70355761bf35.svg",
         "sha256": "5fbba3a80c2c435a"
       },
+      "twotone": {
+        "source": "svg/rounded/emails-messages/twotone/sms-notification--a14cdca324b7.svg",
+        "sha256": "21c84b640123bb05"
+      },
       "category": "communication",
       "figma": "Mail_Notification",
       "keywords": [
@@ -2596,6 +3133,10 @@
       "bold": {
         "source": "svg/rounded/emails-messages/bold/directbox-send--968ac644844b.svg",
         "sha256": "c23c01371ed5c027"
+      },
+      "twotone": {
+        "source": "svg/rounded/emails-messages/twotone/directbox-send--8a4393f744dd.svg",
+        "sha256": "70d3303dec0d14c5"
       },
       "category": "communication",
       "figma": "Send",
@@ -2616,6 +3157,10 @@
         "source": "svg/rounded/emails-messages/bold/messages-2--3c69e79202a3.svg",
         "sha256": "8b1f562c3b890d81"
       },
+      "twotone": {
+        "source": "svg/rounded/emails-messages/twotone/messages-2--e0965cbf914c.svg",
+        "sha256": "876475158da24634"
+      },
       "category": "communication",
       "figma": "Message",
       "keywords": [
@@ -2634,6 +3179,10 @@
       "bold": {
         "source": "svg/rounded/emails-messages/bold/message-text--c353718846e4.svg",
         "sha256": "f0c1a9aca1646524"
+      },
+      "twotone": {
+        "source": "svg/rounded/emails-messages/twotone/message-text--6401f478c824.svg",
+        "sha256": "21372b6f2f62989f"
       },
       "category": "communication",
       "keywords": [
@@ -2654,6 +3203,10 @@
         "source": "svg/rounded/support-like-question/bold/message-question--efe1e30aabc8.svg",
         "sha256": "d5b39dae82097f7d"
       },
+      "twotone": {
+        "source": "svg/rounded/support-like-question/twotone/message-question--cedc775288a8.svg",
+        "sha256": "36e7361a05f6fe44"
+      },
       "category": "communication",
       "keywords": [
         "help",
@@ -2672,6 +3225,10 @@
       "bold": {
         "source": "svg/rounded/call/bold/call--25407bdaf0c9.svg",
         "sha256": "ffd8b59bc4fc7475"
+      },
+      "twotone": {
+        "fallback": "linear",
+        "reason": "The free set's two-tone twin has no light part, so it would draw the linear icon."
       },
       "category": "communication",
       "keywords": [
@@ -2692,6 +3249,10 @@
         "source": "svg/rounded/type-paragraph-character/bold/translate--a7b226906e72.svg",
         "sha256": "6177a6c362668e3e"
       },
+      "twotone": {
+        "source": "svg/rounded/type-paragraph-character/twotone/translate--df1df761bb1d.svg",
+        "sha256": "cfc3b966e550c306"
+      },
       "category": "communication",
       "keywords": [
         "language",
@@ -2710,6 +3271,10 @@
         "source": "svg/rounded/type-paragraph-character/bold/language-square--366d37020243.svg",
         "sha256": "ea67ecbbb45af2bd"
       },
+      "twotone": {
+        "source": "svg/rounded/type-paragraph-character/twotone/language-square--9bcbc33ba9ca.svg",
+        "sha256": "f6c4e542545fa66b"
+      },
       "category": "communication",
       "keywords": [
         "language"
@@ -2726,6 +3291,10 @@
       "bold": {
         "source": "svg/rounded/location/bold/global--bd592dc4e14a.svg",
         "sha256": "f246ff5456d960d2"
+      },
+      "twotone": {
+        "source": "svg/rounded/location/twotone/global--51c7a2a08ff7.svg",
+        "sha256": "07bc574c1eb43513"
       },
       "category": "location",
       "figma": "Globe",
@@ -2747,6 +3316,10 @@
         "source": "svg/rounded/location/bold/location--3ee642fb2586.svg",
         "sha256": "5b8580427de04418"
       },
+      "twotone": {
+        "source": "svg/rounded/location/twotone/location--95374f6bce59.svg",
+        "sha256": "ef00a49b18408d1a"
+      },
       "category": "location",
       "figma": "Location",
       "keywords": [
@@ -2767,6 +3340,10 @@
         "source": "svg/rounded/location/bold/location-slash--c31f95c0f86b.svg",
         "sha256": "987f8b37025fa3f2"
       },
+      "twotone": {
+        "fallback": "linear",
+        "reason": "The free set's two-tone twin is cropped (its viewBox is not 24 x 24)."
+      },
       "category": "location",
       "figma": "Location_Slash",
       "keywords": [
@@ -2784,6 +3361,10 @@
       "bold": {
         "source": "svg/rounded/location/bold/map--dd3fe02c22e3.svg",
         "sha256": "53a107a85101006c"
+      },
+      "twotone": {
+        "source": "svg/rounded/location/twotone/map--ed747bcc934d.svg",
+        "sha256": "31cefbe617407d09"
       },
       "category": "location",
       "figma": "Map",
@@ -2804,6 +3385,10 @@
         "source": "svg/rounded/building/bold/building--339d7d9b62bf.svg",
         "sha256": "9fdbe5657b0c59ab"
       },
+      "twotone": {
+        "source": "svg/rounded/building/twotone/building--bcd05531d210.svg",
+        "sha256": "acaf4bdc30ef3a96"
+      },
       "category": "organisation",
       "keywords": [
         "employer",
@@ -2822,6 +3407,10 @@
       "bold": {
         "source": "svg/rounded/building/bold/buildings--049aae1d36da.svg",
         "sha256": "7cb7eb2574719305"
+      },
+      "twotone": {
+        "source": "svg/rounded/building/twotone/buildings--4e0d9900ceda.svg",
+        "sha256": "83f7bf2672a61dc1"
       },
       "category": "organisation",
       "keywords": [
@@ -2842,6 +3431,10 @@
         "source": "svg/rounded/building/bold/hospital--92380e3cdd17.svg",
         "sha256": "3ab2c4f406ba630d"
       },
+      "twotone": {
+        "source": "svg/rounded/building/twotone/hospital--6f7c7de46ad5.svg",
+        "sha256": "4678c74f6a02f826"
+      },
       "category": "organisation",
       "keywords": [
         "medical",
@@ -2861,6 +3454,10 @@
         "source": "svg/rounded/business/bold/health--8bbfc3746f6b.svg",
         "sha256": "02357bfd674ddea0"
       },
+      "twotone": {
+        "source": "svg/rounded/business/twotone/health--9b776f1ff243.svg",
+        "sha256": "d8096fead247588e"
+      },
       "category": "organisation",
       "keywords": [
         "medical",
@@ -2878,6 +3475,10 @@
       "bold": {
         "source": "svg/rounded/school-learning/bold/briefcase--adff974383da.svg",
         "sha256": "83d315bac4cf85be"
+      },
+      "twotone": {
+        "source": "svg/rounded/school-learning/twotone/briefcase--49da6b43c45e.svg",
+        "sha256": "0db52e9b0fb2fbe6"
       },
       "category": "organisation",
       "keywords": [
@@ -2899,6 +3500,10 @@
         "source": "svg/rounded/essential/bold/tag-cross--53dc97bc05a8.svg",
         "sha256": "46808a86b305536d"
       },
+      "twotone": {
+        "source": "svg/rounded/essential/twotone/tag-cross--5d63e4c92704.svg",
+        "sha256": "452cfe739590f881"
+      },
       "category": "interface",
       "figma": "Tag_Cross",
       "keywords": [
@@ -2917,6 +3522,10 @@
       "bold": {
         "source": "svg/rounded/type-paragraph-character/bold/text-bold--9c1583c61a1f.svg",
         "sha256": "8fbc7d9585ec480b"
+      },
+      "twotone": {
+        "source": "svg/rounded/type-paragraph-character/twotone/text-bold--63212c5423fd.svg",
+        "sha256": "b93fe76d1eccc6ee"
       },
       "category": "action",
       "keywords": [
@@ -2937,6 +3546,10 @@
         "source": "svg/rounded/type-paragraph-character/bold/text-italic--38490510a502.svg",
         "sha256": "ef5f5918d30eeb0a"
       },
+      "twotone": {
+        "source": "svg/rounded/type-paragraph-character/twotone/text-italic--1b9f9053e09d.svg",
+        "sha256": "dc02e2572afb5796"
+      },
       "category": "action",
       "keywords": [
         "italic",
@@ -2956,6 +3569,10 @@
         "source": "svg/rounded/arrow/bold/undo-arrow--e30893df9b89.svg",
         "sha256": "ae99538c28267b5b"
       },
+      "twotone": {
+        "source": "svg/rounded/arrow/twotone/undo-arrow--5a4068876c75.svg",
+        "sha256": "b27ac69fea0acd69"
+      },
       "category": "action",
       "keywords": [
         "undo",
@@ -2974,6 +3591,10 @@
       "bold": {
         "source": "svg/rounded/video-audio-image/bold/volume-high--d741227baba8.svg",
         "sha256": "aebb6503d114db33"
+      },
+      "twotone": {
+        "source": "svg/rounded/video-audio-image/twotone/volume-high--1cdd7dcbe4bc.svg",
+        "sha256": "7683eb14b8062037"
       },
       "category": "document",
       "keywords": [
@@ -2995,6 +3616,10 @@
         "source": "svg/rounded/video-audio-image/bold/volume-slash--1424051b9088.svg",
         "sha256": "bb8cc41155a86e5c"
       },
+      "twotone": {
+        "source": "svg/rounded/video-audio-image/twotone/volume-slash--4252b202a423.svg",
+        "sha256": "99786a676ac50a91"
+      },
       "category": "document",
       "keywords": [
         "mute",
@@ -3014,6 +3639,10 @@
         "source": "svg/rounded/video-audio-image/bold/subtitle--197edd2069b4.svg",
         "sha256": "467e05370020c469"
       },
+      "twotone": {
+        "source": "svg/rounded/video-audio-image/twotone/subtitle--076598110e15.svg",
+        "sha256": "9f1b2d3c5dbe6eff"
+      },
       "category": "document",
       "keywords": [
         "captions",
@@ -3032,6 +3661,10 @@
       "bold": {
         "source": "svg/rounded/grid/bold/maximize-4--6daf3a7c6b27.svg",
         "sha256": "039a7cbfd31d3ba3"
+      },
+      "twotone": {
+        "source": "svg/rounded/grid/twotone/maximize-4--4a0c929c2022.svg",
+        "sha256": "fe055ba0d5eed8d3"
       },
       "category": "interface",
       "keywords": [

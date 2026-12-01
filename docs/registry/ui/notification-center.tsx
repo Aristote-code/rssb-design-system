@@ -77,6 +77,11 @@ const colours = {
     bg: "bg-raised",
     fg: "text-muted",
   },
+  /* The message someone wrote, quoted under the notification: a bg-subtle box (no edge), its words in text-primary. */
+  quote: {
+    bg: "bg-subtle",
+    fg: "text-primary",
+  },
 };
 
 /* Radix writes these on the content while it is open; the size classes read them. Listed so
@@ -129,6 +134,10 @@ export type NotificationItem = {
   icon?: IconName;
   /** The FeaturedIcon's colour with icon: primary (default), success, warning, error or neutral. */
   tone?: FeaturedIconTone;
+  /** What a person wrote, quoted in a box under the line ("The birth certificate is not clear. Please send it again."): a reviewer's comment, a reply. */
+  quote?: React.ReactNode;
+  /** One next step of its own, a link under the quote ("View application"): a link in the link colour with an arrow, reachable by Tab on its own. */
+  action?: { label: string; href: string };
 };
 
 /** The words the notification center prints or reads out, for the translation files. */
@@ -508,6 +517,17 @@ function Row({ item, text, onSelect }: { item: NotificationItem; text: Notificat
           <p data-part="body" className={cn("m-0 text-caption-regular", colours.body.fg)}>
             {item.body}
           </p>
+        ) : null}
+        {item.quote ? (
+          <blockquote data-part="quote" className={cn("m-0 mt-4 rounded-md px-12 py-8 text-caption-regular", colours.quote.bg, colours.quote.fg)}>
+            {item.quote}
+          </blockquote>
+        ) : null}
+        {item.action ? (
+          /* Above the row's stretched link, so it is pressed on its own. */
+          <Link href={item.action.href} variant="standalone" size="sm" arrow="forward" data-part="action" className="relative mt-4 self-start" onClick={() => onSelect(item)}>
+            {item.action.label}
+          </Link>
         ) : null}
       </div>
       {/* The unread dot, 8 across, centred in a 20 box on the title's 20 line; a read row keeps the room so titles wrap alike. */}

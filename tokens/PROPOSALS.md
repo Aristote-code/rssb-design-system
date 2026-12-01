@@ -40,7 +40,7 @@ Figma has one mode only (recheck Part 4). Every dark value below is a proposal (
 | `border-error` | error-600 `#f20d0d` | error-400 `#f76e6e` |
 | `icon-default` | neutral-500 `#637083` | neutral-400 `#97a1af` |
 | `icon-strong` | neutral-700 `#2a3442` | neutral-200 `#e4e7ec` |
-| `shadow-subtle` | `4px 4px 30px -10px #10161d0d` | `4px 4px 30px -10px #00000066` (black 40%: a near-black shadow does not read on dark surfaces) |
+| `shadow-subtle` | `0px 4px 30px 0px #1519310d` (Figma "Drop Shadow", section 22) | `0px 4px 30px 0px #00000066` (black 40%: a near-black shadow does not read on dark surfaces) |
 | `shadow-float` | `4px 4px 26px 0px #3725c71a` | `4px 4px 26px 0px #00000080` (black 50%: an indigo tint does not read on dark surfaces) |
 | `shadow-focus-ring` | 2px `#ffffff` gap + 2px `#3725c7` ring | 2px `#10161d` gap + 2px `#afa8e9` ring (page colour + `border-focus`, dark) |
 
@@ -113,7 +113,7 @@ Renamed only (exact Figma values): `space-2` (Spacing/xxs), `space-4` (xs), `spa
 
 | Token | Value (light) | Figma | Reason | Audit row |
 |---|---|---|---|---|
-| `shadow-subtle` | `4px 4px 30px -10px #10161d0d` | Shadows/Shadow - Subtle: x **5** y **5**, blur 30, spread -10, `#10161D` 5% | Offsets snapped to the 4px grid; blur, spread and colour unchanged. | recheck F-S3; 8 #29 |
+| `shadow-subtle` | `0px 4px 30px 0px #1519310d` | Now the IMISANZU "Drop Shadow" exactly (section 22); was the library's Shadow - Subtle snapped to the grid | | G7 |
 | `shadow-float` | `4px 4px 26px 0px #3725c71a` | Shadows/Shadow - Float: x **2** y **2**, blur 26, `#3725C7` 10% | Offsets snapped to the 4px grid (2 rounds up to keep the diagonal light direction); blur and colour unchanged. | recheck F-S3; 8 #29 |
 | `shadow-focus-ring` | 2px `#ffffff` + 2px `#3725c7` | none (Selected rings are 3px `#D7D3F4`, `#EBEEF5`, `#FEE7E7`) | New focus-ring style, 2px ring in Primary with a 2px offset. | 8 #21, #29 |
 
@@ -231,7 +231,7 @@ New semantic tokens from existing primitives, so callouts, inputs and modals do 
 | `border-info` | primary-600 `#3725c7` | primary-300 `#afa8e9` | Edge of an info callout | 7.80:1 on primary-50; 5.75:1 on neutral-700 |
 | `border-warning` | warning-800 `#805102` | warning-400 `#ffc768` | Edge of a warning callout, warning input | 6.32:1 on warning-50; 7.76:1 on warning-900. warning-700 (2.90:1 on warning-50) is too light |
 | `border-success` | success-800 `#0d703f` | success-400 `#76ecb1` | Edge of a success callout, success input | 5.76:1 on success-50; 7.82:1 on success-900. success-700 (2.95:1 on success-50) is too light |
-| `bg-scrim` | `#10161d80` (neutral-900 at 50%) | `#000000b3` (black at 70%; was neutral-900 at 80%, changed in section 12) | The layer behind a modal or drawer | decorative; dark needs more opacity to read over a near-black page |
+| `bg-scrim` | `#101828b3` (the IMISANZU scrim exactly, section 22; was neutral-900 at 50%) | `#000000b3` (black at 70%; was neutral-900 at 80%, changed in section 12) | The layer behind a modal or drawer | decorative; dark needs more opacity to read over a near-black page |
 
 Info has no hue of its own in Figma (there is no blue scale); it uses the primary indigo, so an info callout reads as RSSB-branded guidance. `border-error` (existing) now also names `bg-error-subtle` for error callouts (3.92:1 light, 5.69:1 dark).
 
@@ -378,7 +378,7 @@ New semantic tokens:
 | `border-soft-disabled` | neutral-200 `#e4e7ec` | neutral-700 `#2a3442` | Disabled Outline edge, fainter than `border-soft` | decorative; light 1.24, dark 1.45 / 1.27 / 1.00 |
 | `border-error-soft` | error-200 `#fa9e9e` | error-700 `#c20a0a` | Destructive (outlined red) edge, Untitled's soft red stroke (AlignUI keeps a full red stroke; the user asked for less contrast) | light 2.01 on white; dark 2.89 / 2.55 / 2.00 |
 | `border-focus-error` | error-700 `#c20a0a` | error-300 `#f98686` | Focus ring of `destructive` and `destructive-confirm` (user request: a red action has a red ring, as in AlignUI). Same width and offset as `border-focus` | light 6.28 on white, 5.70 on `bg-muted`; dark 7.61 / 6.71 / 5.26; on the confirm fill: light 1.00 (the white 2px gap separates them, 6.28:1, as on Primary), dark 4.76 |
-| `shadow-control` | `0px 1px 2px 0px #10161d0d` | `0px 1px 2px 0px #0000004d` | The faint lift under the white Outline and Destructive buttons (AlignUI `0 1px 2px` at 3%, Untitled at 5%), none when disabled. Not `shadow-xs`: the docs chrome already owns that class | n/a |
+| `shadow-control` | `0px 1px 2px 0px #1018280d` (Figma "Shadow/xs" exactly since G7, section 22) | `0px 1px 2px 0px #0000004d` | The faint lift under the white Outline and Destructive buttons (AlignUI `0 1px 2px` at 3%, Untitled at 5%), none when disabled. Not `shadow-xs`: the docs chrome already owns that class | n/a |
 
 Changed values (light only unless stated; dark unchanged):
 
@@ -493,3 +493,140 @@ New primitive (same value in both themes; only the dark `bg-canvas` points at it
 | Token | Value | OKLCH (L / C / h) | Reason |
 |---|---|---|---|
 | `neutral-950` | `#0b1015` | about 0.16 / 0.013 / 250 | One step below the RSSB black (neutral-900 `#10161d`) on the same cool hue, so a neutral-900 page can sit on it as a panel. |
+
+## 21. Solid Badge fills (G6)
+
+The strong fills of a solid Badge (`appearance="solid"`, the rare badge that must be seen first) for the three tones whose existing solid fill cannot carry white text: `bg-success` and `bg-warning` give white about 3.1:1 (icons only), and there was no strong neutral fill. Decided by the design lead in the G5 review. None exists in Figma.
+
+| Token | Light | Dark (proposed) | Used for | Reason | Contrast (lowest) |
+|---|---|---|---|---|---|
+| `bg-success-strong` | success-800 `#0d703f` | success-800 | Fill of a solid success Badge, with `text-on-success` | The first green step that carries white text at 4.5:1; the same in dark, where it still stands apart from the surfaces (2.60:1 on neutral-800) | white 6.16:1 |
+| `bg-warning-strong` | warning-800 `#805102` | warning-800 | Fill of a solid warning Badge, with `text-on-warning` | The first amber step that carries white text at 4.5:1; the same in dark (2.36:1 on neutral-800) | white 6.78:1 |
+| `bg-neutral-strong` | neutral-700 `#2a3442` | neutral-600 `#414e62` | Fill of a solid neutral Badge, with `text-on-primary` | Light: the dark slate the brief names. Dark: neutral-700 is the soft neutral Badge fill (`bg-muted`) and `bg-raised` there (1.00:1), so the solid badge would look like the soft one; neutral-600 is one step lighter and still carries white | white 12.59:1 light, 8.43:1 dark |
+
+## 22. Foundations aligned with the IMISANZU FRONT OFFICE page (G7)
+
+Source: `audit/imisanzu-front-office-foundations.md` (109,845 nodes of the page read on 2026-12-01). The Figma values themselves are in `tokens/figma.json`, which `validate:tokens` and the docs' "Same as Figma" tables read. Listed here: what changed, and every value that is ours (all dark values).
+
+**Exact Figma values (light), now tokens**
+
+| Token | Old | New | Figma node |
+|---|---|---|---|
+| `neutral-75` (new primitive) | none | `#f4f5f8` | `5669:90277`, the page background of 431 of 678 screens |
+| `bg-canvas` (light) | neutral-50 `#f9f9fb` | neutral-75 `#f4f5f8` | as above. Dark unchanged (neutral-950). Every pair on it rechecked by `check:contrast` (lowest light: `text-muted` 4.61:1) |
+| `brand-blue` (new primitive) | none | `#4933ff` | `11417:180664`, 1,083 layers |
+| `bg-brand-accent` (new semantic) | none | brand-blue, both themes | the one action on a brand gradient. White on it 6.56:1 |
+| `border-focus-inverse` (new semantic, ours) | none | white, both themes | the focus ring of a control on a brand gradient, where the indigo ring would vanish (1.95:1 on `#4023ff`); white is 5.21:1 or more on every stop of the four brand gradients. Class `focus-ring-inverse` |
+| `shadow-control` (light) | `0px 1px 2px 0px #10161d0d` | `0px 1px 2px 0px #1018280d` | "Shadow/xs", 1,815 layers |
+| `shadow-subtle` (light) | `4px 4px 30px -10px #10161d0d` | `0px 4px 30px 0px #1519310d` | "Drop Shadow", 1,414 layers |
+| `bg-scrim` (light) | `#10161d80` | `#101828b3` | `3844:45861`, 96 of 102 overlays |
+| `scrim-blur` (new, family `blur`) | none | `8px` | "Background blur/md" on the same overlays. Preset class `backdrop-blur-scrim` |
+| `gradient-brand` | none | `linear-gradient(0deg, #4023ff 0%, #2c1e9f 100%)` | `11417:180658`, 880 layers |
+| `gradient-brand-deep` | none | `linear-gradient(180deg, #191970 0%, #2c1e9f 100%)` | `5669:90311`, 502 layers |
+| `gradient-hero` | none | `radial-gradient(circle at 50% 50%, #0073aa 0%, #056ca8 22%, #1259a1 53%, #273b96 90%, #2e3192 100%)` | `3751:76064`, 34 layers |
+| `gradient-promo` | none | `linear-gradient(90deg, #2c1e9f 0%, #b72c8f 100%)` | `3539:56028`, 29 layers |
+| `gradient-wash` | none | `linear-gradient(180deg, #afa8e9 0%, #ffffff 24%)` | `5669:90278`, 391 layers |
+| `gradient-modal-wash` | none | `linear-gradient(180deg, #afa8e9 0%, #ffffff 17%)` | `3859:88740`, 90 modal panels |
+| `gradient-modal-wash-error` | none | `linear-gradient(180deg, #ff8f8f 0%, #ffffff 22%)` | `11417:157399`, 4 panels |
+
+**Dark values (proposed; Figma has no dark mode)**
+
+| Token | Dark | Reason |
+|---|---|---|
+| `gradient-brand`, `gradient-brand-deep` | the light stops | brand surfaces under white text: they read on a dark page as they do on a light one (white on every stop: 5.21:1 or more) |
+| `gradient-wash` | `linear-gradient(180deg, #1c1364 0%, #1a222c 24%)` | primary-800 fading into the dark surface (neutral-800) |
+| `gradient-modal-wash` | `linear-gradient(180deg, #1c1364 0%, #2a3442 17%)` | primary-800 fading into the dark dialog (`bg-raised`, neutral-700) |
+| `gradient-modal-wash-error` | `linear-gradient(180deg, #490404 0%, #2a3442 22%)` | error-900 fading into the dark dialog |
+
+**Kept ours, with the reason** (also stated on the docs pages)
+
+| Item | Figma | Ours | Why |
+|---|---|---|---|
+| Field resting edge | `#E4E7EC` (1.24:1) | `border-soft` `#ced2da` | `#E4E7EC` is the card and divider edge; a control's edge is a step darker, the edge Figma gives checkboxes; hover and focus carry 3:1 |
+| `radius-lg` | 10 (cards, modals, menus) | 12 | 10 is off the 4px grid |
+| `shadow-float` | `0 0 26 0 rgba(0,0,0,0.11)` on modals | `4px 4px 26px 0px #3725c71a` | same blur; the RSSB indigo tint, shared by menus, popovers and modals |
+| Text greys `#838AA2`, `#707F8A`, `#97A1AF` | 3.43, 4.12, 2.61:1 on white | `text-secondary`, `text-muted` | fail 4.5:1 |
+| Status text `#15A65E`, `#CC8801`, `#F20D0D` | 3.16, 2.96, 4.34:1 | `text-success`, `text-warning`, `text-error` | fail 4.5:1 |
+| Body text at 8 and 10 px, fractional sizes (19.08, 22.5, 29.64) | 489 layers | the type ramp | too small to read; no in-between sizes |
+| Sofia Pro for the language selector's one word | 97 layers | DM Sans | one family |
+
+Component changes that use these tokens: Modal radius `radius-xl` 16 to `radius-lg` 12 (Figma's 10 on 93 panels, nearest token) with the wash and the blurred scrim; Badge radius `radius-full` to `radius-sm` 4 (Figma 4 on 845 of 879 badges); MemberSummary on `bg-gradient-brand` with `text-on-primary`.
+
+## 23. The promo card and controls on a brand gradient (G8)
+
+Source: `audit/imisanzu-front-office-foundations.md` sections 1.5 and 2.3 (the side menu's promo card, 426 layers). New tokens for the promo card and for the two Button variants made for a brand gradient (on-brand, the one action, and on-brand-ghost, the quiet controls). Figma has no dark mode: every dark value is the light one, since these sit on the brand gradients, which keep their light stops in dark.
+
+| Token | Light | Dark | Use | Why |
+|---|---|---|---|---|
+| `shadow-brand-underline` (new) | `0px 4px 0px 0px #3219d5a6` | the same | the promo card's hard indigo underline | Figma's `0px 4px 0px 0px rgba(50, 25, 213, 0.65)` exactly (474 layers: the promo card 425, the member summary 27, banners 22); only the promo card takes it here |
+| `bg-on-brand-hover` (new, ours) | `#ffffff1f` | the same | hover fill of a quiet control on a brand gradient | Figma draws no hover; white at 12% lets the gradient show through. White label on it, composited on every stop: 4.5:1 or more (check:contrast) |
+| `bg-on-brand-pressed` (new, ours) | `#ffffff33` | the same | pressed fill of the same | one step above hover |
+| `text-on-brand-disabled` (new, ours) | `#ffffff99` | the same | label of a disabled quiet control on a brand gradient | white at 60%: faded, still 3:1 on every stop |
+
+The on-brand Button's hover, pressed and disabled fills reuse `bg-primary-hover`, `bg-primary-pressed` and `bg-primary-disabled` (their usage notes now name it): no new fill.
+
+**Gradients eased, the action gradient and the rim (G8, owner's addendum 2)**
+
+Every gradient token keeps Figma's stops as its source value; `npm run tokens` writes it eased (`ease` in tokens.json; `docs/scripts/lib/ease-gradient.mjs`): 14 stops along an ease curve, mixed in OKLab, so the fade has no visible end. Ramps (brand, brand-deep, promo, action, and the hero between its five anchors) ease in and out over the same extent as Figma. Washes ease out, end in the surface token of the theme, and run longer so the tint is half gone where Figma's is:
+
+| Token | Figma | Ours | Half gone at |
+|---|---|---|---|
+| `gradient-wash` | lavender to white by 24% | eased out to 41%, ending in `bg-surface` | 12% (both) |
+| `gradient-modal-wash` | lavender to white by 17% | eased out to 29%, ending in `bg-raised` | 8.5% (both) |
+| `gradient-modal-wash-error` | red to white by 22% | eased out to 38%, ending in `bg-raised` | 11% (both) |
+
+| Token | Light | Dark | Use | Why |
+|---|---|---|---|---|
+| `gradient-action` (new) | `linear-gradient(0deg, #1c099a 0%, #4023ff 100%)`, eased | the same (proposed: the hue holds on a dark page and white keeps 7.24:1 or more on both ends) | the fill of every primary Button, over `bg-primary` | Figma's "Report issue" button on `1669:20996`; owner, 2026-12-01: "every main button" |
+| `bg-action-hover` (new, ours) | `#ffffff1f` | the same | the light veil over the primary Button's gradient on hover | Figma draws no hover; white at 12% |
+| `bg-action-pressed` (new, ours) | `#00000033` | the same | the dark veil when pressed | black at 20% |
+| `shadow-action` (new) | `0px 4px 24px 0px #1519313d` | `0px 4px 24px 0px #00000080` | the glow under the one full-width main action in a washed panel's footer | Figma `0 4 39 0 rgba(21,25,49,0.36)`, softened: blur 39 to 24, alpha 36% to 24% (at 40 to 48 high the full glow spread wider than the button and read as a smudge) |
+| `rim-width` (new, border) | `2px` | the same | the width of that rim | Figma's 2px stroke |
+| `border-rim` (new) | white | neutral-600 `#414e62` | the 2 pixel rim round a washed panel (Modal, detail Popover), the wash clipped inside it | Figma draws a 2px white stroke over the wash (`1669:20996`, `11417:157399`). In dark, white would glare; neutral-600 is visible on the dark dialog (`bg-raised`, neutral-700) and on the wash's indigo top, and stays quiet |
+
+**Removed (owner, 2026-12-01):** `gradient-promo` (indigo to magenta) and `gradient-hero` (the radial blue) are no longer tokens; `tokens/figma.json` keeps them as "not adopted" rows. No replacement. The rows for them above are history.
+
+**The primary Button's finish (owner, 2026-12-01, after AlignUI's fancy button; ours)**
+
+| Token | Light | Dark | Use | Why |
+|---|---|---|---|---|
+| `border-action-edge` (new) | `#ffffff29` | `#ffffff1a` | the 1 pixel lit inner edge of the primary Button, faded top to bottom by a mask | AlignUI's fancy button: a top-lit 1px ring (white 12%, ours 16%); a little weaker in dark |
+| `shadow-action-rest` (new) | `0px 1px 2px 0px #1519313d, inset 0px 0px 0px 1px #1c099a` | `0px 1px 2px 0px #0000003d, inset 0px 0px 0px 1px #1c099a` | the primary Button at rest and on hover | AlignUI `0 1px 2px rgba(14,18,27,0.24), 0 0 0 1px <base>`; our shadow colour and the gradient's deep end (`#1c099a`); the ring drawn inside the edge, so the focus ring's 2 pixel gap stays clear |
+| `border-action` (new) | `#1c099a` | `#1c099a` | the primary Button's own 1 pixel border, the gradient's deep end | replaces the inset ring of `shadow-action-rest`: drawn at the outer edge with the Button's radius, so the edge and every layer inside it share one corner (owner, 2026-12-01: "still there are issues with the corner radiuses") |
+
+| `border-on-brand-edge` (new) | `#ffffff99` | `#ffffff99` | the lit 1 pixel edge all round the on-brand Button, the button's own border | the on-brand fill (`#4933ff`) is 1.10:1 against the brand gradient's bright end, so the button vanished; white at 60% over the fill measures 3.14:1 or more against every stop at rest, hover and pressed |
+| `shadow-on-brand-rest` (new) | `0px 1px 2px 0px #0b073a66` | `0px 1px 2px 0px #00000066` | the small drop under the on-brand Button at rest and on hover | the primary's 24% drop does not read on indigo; 40%, deep indigo (black in dark) |
+
+`shadow-action-pressed` was removed (2026-12-01): with the ring now the border, pressed has no shadow at all. `shadow-action-rest` is now the drop only: `0px 1px 2px 0px #1519313d` (light), `0px 1px 2px 0px #0000003d` (dark).
+
+**Country flags (run 2, 2026-12-01)**
+
+| Token | Light | Dark | Use | Why |
+|---|---|---|---|---|
+| `border-flag-ring` (new) | `#1018281f` | `#ffffff29` | the hairline ring inside a Flag's edge | pale flags (white bands) vanish on white without it; AlignUI's round flags carry the same faint ring |
+
+**Text message preview (run 2, 2026-12-01; sources set in run 3): the two platforms' own colours, component tokens of SmsPreview only**
+
+These are not RSSB colours: they draw the stock messages apps of Android and iOS so a writer sees the message as a member will. iOS from Apple's published system colours; Android from Material 3's published baseline colour roles. A published value is kept as it is unless it fails 4.5:1 on its bubble or screen; then it is moved in OKLab lightness only as far as 4.5:1 needs, hue kept.
+
+| Token | Light | Dark | Use | Source |
+|---|---|---|---|---|
+| `bg-sms-android-screen` (new) | `#fef7ff` | `#141218` | The screen of the Android drawing | M3 surface, as published |
+| `bg-sms-android-bubble` (new) | `#ece6f0` | `#2b2930` | A received bubble in the Android drawing | M3 surface container high, as published |
+| `text-sms-android-bubble` (new) | `#1d1b20` | `#e6e0e9` | The text in the Android bubble; the name and back arrow at its top | M3 on-surface, as published |
+| `text-sms-android-link` (new) | `#6750a4` | `#d0bcff` | A short code or the official address in the Android bubble (underlined; never tappable) | M3 primary, as published (5.3:1, 8.4:1) |
+| `bg-sms-android-field` (new) | `#e6e0e9` | `#36343b` | The inert "Text message" field of the Android drawing | M3 surface container highest, as published |
+| `text-sms-meta` (new) | `#49454f` | `#cac4d0` | The quiet words of the Android drawing (time, status line, placeholder) | M3 on-surface variant, as published |
+| `bg-sms-ios-screen` (new) | `#ffffff` | `#000000` | The screen of the iOS drawing | systemBackground, as published |
+| `bg-sms-ios-bubble` (new) | `#e5e5ea` | `#2c2c2e` | A received bubble (with its tail) in the iOS drawing | systemGray5, as published |
+| `text-sms-ios-bubble` (new) | `#000000` | `#ffffff` | The text in the iOS bubble | label, as published |
+| `text-sms-ios-link` (new) | `#005ee1` | `#2895ff` | A short code or the official address in the iOS bubble (underlined; never tappable) | systemBlue `#007aff` / `#0a84ff` measures 3.2:1 / 3.8:1 on the bubble: moved to 4.5:1 |
+| `border-sms-ios-field` (new) | `#c6c6c8` | `#38383a` | The inert field's outline and the line under the iOS header | opaqueSeparator, as published |
+| `text-sms-name` (new) | `#000000` | `#ffffff` | The sender's name at the top of the iOS drawing | label, as published |
+| `text-sms-ios-meta` (new) | `#76767a` | `#8d8d93` | The quiet words of the iOS drawing (kind and time, status line, placeholder) | secondaryLabel on the screen: `#8a8a8e` (3.4:1) moved to 4.5:1 in light; dark as published |
+
+**The warning wash (owner, 2026-12-01, Addendum 7)**
+
+| Token | Light | Dark | Use | Why |
+|---|---|---|---|---|
+| `gradient-modal-wash-warning` (new) | `linear-gradient(180deg, #ffa204 0%, #ffffff 22%)`, eased to 38% | `linear-gradient(180deg, #4d3101 0%, #2a3442 22%)`, eased to 38% | the wash of a warning result pop-up | warning-600 is the warning step nearest the error wash's start in OKLab (L 0.79 / C 0.17 against 0.77 / 0.14); dark warning-900 as the error wash's dark start is error-900; same length as the error wash. Success keeps the brand wash |

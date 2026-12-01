@@ -279,7 +279,23 @@
           "default": null,
           "required": false,
           "source": "own",
-          "description": "A result the person must acknowledge before going on: the FeaturedIcon of the result's status icon in its tone (success, warning, error) above the title, in place of icon and iconTone. The title says in words what happened (\"Payment received\", \"Payment failed\"), the description what happens next; the main Button stays primary for every result. No confetti, no coloured strip."
+          "description": "A result the person must acknowledge before going on: the large result mark (FeaturedIcon ring, 2xl: 96) of the result's status icon in its tone (success, warning, error) above the title, in place of icon and iconTone. The title says in words what happened (\"Payment received\", \"Payment failed\"), the description what happens next; the main Button stays primary for every result."
+        },
+        {
+          "name": "celebrate",
+          "type": "boolean",
+          "default": false,
+          "required": false,
+          "source": "own",
+          "description": "With result=\"success\" on a milestone the person worked for (an application sent, a registration finished): one still spray of confetti, wider than the panel and rising above it over the scrim, behind everything in the panel, as the RSSB member portal's \"Congratulations\" pop-ups. Decorative and still. Never on routine success (a file downloaded, details saved or updated), a warning or an error (rssb check warns: global/routine-celebrate)."
+        },
+        {
+          "name": "reference",
+          "type": "ModalReference",
+          "default": null,
+          "required": false,
+          "source": "own",
+          "description": "The reference the result gave (an application or payment number): its own box under the description, on bg-subtle, radius-sm, the label over the value in text-primary bold, selectable, with a Copy button, because people read it out on the phone or type it elsewhere. The description stays a sentence."
         },
         {
           "name": "children",
@@ -412,7 +428,7 @@
     {
       "name": "default",
       "trigger": "Open.",
-      "behaviour": "bg-raised panel with shadow-float and radius-xl on the bg-scrim layer (z-overlay), centred from breakpoint-sm, docked to the bottom below it. Opening fades in over duration-fast (and slides up space-16 on phones); under reduced motion it only fades. Focus moves inside, the page behind is inert and does not scroll."
+      "behaviour": "bg-raised panel with shadow-float, radius-lg, padding space-24 and the modal wash (bg-gradient-modal-wash; the red wash on an error tone) on the bg-scrim layer with the page blurred by scrim-blur (z-overlay), centred from breakpoint-sm, docked to the bottom below it. Opening fades in over duration-fast (and slides up space-16 on phones); under reduced motion it only fades. Focus moves inside, the page behind is inert and does not scroll."
     },
     {
       "name": "scrolling",
@@ -453,6 +469,7 @@
     "Below breakpoint-sm (640) the modal docks to the bottom, full width minus space-16 a side, and its footer buttons stack full width (a centred modal: the safe one on top, the main action last). Every word comes from the translation files and wraps."
   ],
   "devWarnings": [
+    "ModalHeader: celebrate is for result=\"success\" only.",
     "ModalHeader: result draws its own status icon; leave out icon, iconTone and media."
   ],
   "related": [

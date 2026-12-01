@@ -90,8 +90,8 @@ const sizes: Record<DrawerSize, string> = {
    start (the navigation): flush with the start edge, space-40 of the page in view at the end
    (space-24 below breakpoint-sm). */
 const overlays: Record<DrawerSide, string> = {
-  end: "fixed inset-0 z-overlay flex items-end justify-center bg-scrim pt-64 sm:items-stretch sm:justify-end sm:p-12",
-  start: "fixed inset-0 z-overlay flex justify-start bg-scrim pe-24 sm:pe-40",
+  end: "fixed inset-0 z-overlay flex items-end justify-center bg-scrim backdrop-blur-scrim pt-64 sm:items-stretch sm:justify-end sm:p-12",
+  start: "fixed inset-0 z-overlay flex justify-start bg-scrim backdrop-blur-scrim pe-24 sm:pe-40",
 };
 
 /* Panel: bg-raised + shadow-float (DESIGN.md elevation), the parts pad themselves.

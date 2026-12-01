@@ -10,11 +10,13 @@
 //                                  or a recorded fallback to linear when the free set has no usable
 //                                  twin (missing, cropped, another drawing); and its "bold" twin (the
 //                                  same drawing solid, every shape filled in one tone: { source, sha256 }),
-//                                  or a recorded fallback to the bulk or the linear icon
+//                                  or a recorded fallback to the bulk or the linear icon; and its
+//                                  "twotone" twin (the line drawing with its back part at 0.4:
+//                                  { source, sha256 }), or a recorded fallback to the linear icon
 // Output: registry/ui/icon-data.ts the icon names (a typed union), the aliases (old names that draw
 //                                  their target; lint:usage flags them) and each icon's shapes as
-//                                  data in three styles (ICON_NODES linear, ICON_NODES_BULK,
-//                                  ICON_NODES_BOLD), read by registry/ui/icon.tsx. Deterministic: names sorted, no dates, so
+//                                  data in four styles (ICON_NODES linear, ICON_NODES_BULK,
+//                                  ICON_NODES_BOLD, ICON_NODES_TWOTONE), read by registry/ui/icon.tsx. Deterministic: names sorted, no dates, so
 //                                  --check is a plain text compare.
 //
 // Cleaning: drops the clip-path group, <defs> and ids, width and height; keeps viewBox 0 0 24 24;
@@ -93,7 +95,18 @@ const isPackFade = (v) => /^0?\.\d+$/.test(v) && Number(v) >= 0.3 && Number(v) <
       if (!/^svg\/rounded\/[\w-]+\/bold\/[\w-]+--[0-9a-f]{12}\.svg$/.test(b.source ?? "") || !b.source.startsWith(twin)) fail(`icon-list.json: ${i.name}: bold.source must be the bold twin of ${i.source} (${twin}<id>.svg)`);
       if (!/^[0-9a-f]{16}$/.test(b.sha256 ?? "")) fail(`icon-list.json: ${i.name}: bold.sha256 must be the first 16 hex characters of the file's hash`);
     }
+    // The two-tone twin: the same category and name in the pack's twotone folder, or a fallback to linear.
+    const w = i.twotone;
+    if (!w || typeof w !== "object") fail(`icon-list.json: ${i.name}: twotone must be { source, sha256 } or { fallback: "linear", reason }`);
+    if ("fallback" in w) {
+      if (w.fallback !== "linear" || typeof w.reason !== "string" || !w.reason.trim() || w.source) fail(`icon-list.json: ${i.name}: a twotone fallback is { fallback: "linear", reason: "<why the free set has no usable twin>" }`);
+    } else {
+      const twin = i.source.replace("/linear/", "/twotone/").replace(/--[0-9a-f]{12}\.svg$/, "--");
+      if (!/^svg\/rounded\/[\w-]+\/twotone\/[\w-]+--[0-9a-f]{12}\.svg$/.test(w.source ?? "") || !w.source.startsWith(twin)) fail(`icon-list.json: ${i.name}: twotone.source must be the twotone twin of ${i.source} (${twin}<id>.svg)`);
+      if (!/^[0-9a-f]{16}$/.test(w.sha256 ?? "")) fail(`icon-list.json: ${i.name}: twotone.sha256 must be the first 16 hex characters of the file's hash`);
+    }
   }
+  if (list.pack?.twotone !== "twotone") fail("icon-list.json: pack.twotone must be twotone (the line drawing with a light part)");
   if (list.pack?.style !== "linear") fail("icon-list.json: pack.style must be linear (the 1.5px stroke style)");
   if (list.pack?.bulk !== "bulk") fail("icon-list.json: pack.bulk must be bulk (the filled two-tone twin of the linear style)");
   if (list.pack?.bold !== "bold") fail("icon-list.json: pack.bold must be bold (the solid one-tone twin of the linear style)");
@@ -115,6 +128,7 @@ const fallbacks = list.icons.filter((i) => i.bulk.fallback).map((i) => i.name).s
 /** Bold fallbacks: name -> "bulk" | "linear", sorted by name. */
 const boldFallbacks = list.icons.filter((i) => i.bold.fallback).map((i) => [i.name, i.bold.fallback]).sort(([a], [b]) => a.localeCompare(b));
 const boldFallbackOf = new Map(boldFallbacks);
+const twotoneFallbacks = list.icons.filter((i) => i.twotone.fallback).map((i) => i.name).sort();
 const aliases = Object.entries(list.aliases ?? {}).filter(([k]) => !k.startsWith("$")).sort(([a], [b]) => a.localeCompare(b));
 
 // ---- SVG cleaning ------------------------------------------------------------------------
@@ -201,7 +215,7 @@ const shapeLines = (nodes) =>
     const attrs = Object.keys(a).sort().map((k) => `${/^[a-zA-Z]+$/.test(k) ? k : q(k)}: ${q(a[k])}`).join(", ");
     return `    [${q(tag)}, { ${attrs} }],`;
   });
-function render(byName, bulkByName, boldByName) {
+function render(byName, bulkByName, boldByName, twotoneByName) {
   const lines = [
     "/* =============================================================================",
     "   RSSB icon data. GENERATED FILE, DO NOT EDIT BY HAND.",
@@ -209,7 +223,7 @@ function render(byName, bulkByName, boldByName) {
     "   (npm run icons). Drawn by registry/ui/icon.tsx: copy both files together.",
     `   List hash: ${listHash}`,
     "",
-    "   Geometry: Iconsax free icons, linear, bulk and bold styles (https://iconsax.io),",
+    "   Geometry: Iconsax free icons, linear, bulk, bold and twotone styles (https://iconsax.io),",
     "   integrated into this component under the Iconsax licence. Part of the RSSB",
     "   product UI; not an icon pack. Do not extract, publish or redistribute these",
     "   icons as files or as a set. See ICONS-LICENSE.md at the project root.",
@@ -288,12 +302,32 @@ function render(byName, bulkByName, boldByName) {
   for (const [n] of boldFallbacks) lines.push(`  ${q(n)}: ${boldRef(n)},`);
   for (const [a, t] of aliases) lines.push(`  ${q(a)}: ${boldRef(t)},`);
   lines.push("};", "");
+  lines.push(
+    "/**",
+    " * Names whose twotone variant draws the linear icon: the free set has no usable two-tone twin.",
+    " * Reasons are in icon-list.json.",
+    " */",
+    "export const ICON_TWOTONE_FALLBACKS = [",
+    ...twotoneFallbacks.map((n) => `  ${q(n)},`),
+    "] as const;",
+    "",
+    "/** Two-tone shapes: the line drawing, its back part at opacity 0.4 of currentColor. */",
+    "const TWOTONE: Record<Exclude<(typeof ICON_NAMES)[number], (typeof ICON_TWOTONE_FALLBACKS)[number]>, readonly IconNode[]> = {",
+  );
+  for (const n of names) if (twotoneByName.has(n)) lines.push(`  ${q(n)}: [`, ...shapeLines(twotoneByName.get(n)), "  ],");
+  lines.push("};", "");
+  lines.push("/** Two-tone shapes per name, aliases included; a fallback name draws its linear shapes. */");
+  lines.push("export const ICON_NODES_TWOTONE: Record<IconName, readonly IconNode[]> = {");
+  lines.push("  ...TWOTONE,");
+  for (const n of twotoneFallbacks) lines.push(`  ${q(n)}: NODES[${q(n)}],`);
+  for (const [a, t] of aliases) lines.push(`  ${q(a)}: ${twotoneFallbacks.includes(t) ? `NODES[${q(t)}]` : `TWOTONE[${q(t)}]`},`);
+  lines.push("};", "");
   return lines.join("\n");
 }
 
 /** Licence guard: no pack file may sit in a folder the site serves. */
 function guardServed() {
-  const hashes = new Set(list.icons.flatMap((i) => [i.sha256, i.bulk.sha256, i.bold.sha256].filter(Boolean)));
+  const hashes = new Set(list.icons.flatMap((i) => [i.sha256, i.bulk.sha256, i.bold.sha256, i.twotone.sha256].filter(Boolean)));
   const bad = [];
   const walk = (dir) => {
     if (!existsSync(dir)) return;
@@ -332,8 +366,14 @@ function read(name, source, hash, transform) {
 const byName = new Map();
 const bulkByName = new Map();
 const boldByName = new Map();
+const twotoneByName = new Map();
 for (const i of list.icons) {
   byName.set(i.name, read(i.name, i.source, i.sha256, i.transform));
+  if (!i.twotone.fallback) {
+    const nodes = read(i.name, i.twotone.source, i.twotone.sha256, i.transform);
+    if (!nodes.some(([, a]) => a.opacity === FADE)) fail(`${i.name}: ${i.twotone.source} has no light part; record a fallback to linear in icon-list.json`);
+    twotoneByName.set(i.name, nodes);
+  }
   if (!i.bold.fallback) {
     const nodes = read(i.name, i.bold.source, i.bold.sha256, i.transform);
     for (const [tag, a] of nodes) {
@@ -348,7 +388,7 @@ for (const i of list.icons) {
   if (byName.get(i.name).some(([, a]) => a.opacity)) fail(`${i.name}: ${i.source} is a linear icon with a faded part`);
   bulkByName.set(i.name, nodes);
 }
-const ts = render(byName, bulkByName, boldByName);
+const ts = render(byName, bulkByName, boldByName, twotoneByName);
 
 if (CHECK) {
   const current = existsSync(OUT) ? readFileSync(OUT, "utf8") : "";
@@ -362,9 +402,9 @@ if (CHECK) {
     console.error("\nRun: npm run icons (from docs/).");
     process.exit(1);
   }
-  console.log(`ok     ${rel(OUT)} is up to date (${names.length} icons, ${bulkByName.size} with a bulk twin, ${fallbacks.length} draw linear in bulk; ${boldByName.size} with a bold twin, ${boldFallbacks.length} draw bulk or linear in bold)`);
+  console.log(`ok     ${rel(OUT)} is up to date (${names.length} icons, ${bulkByName.size} with a bulk twin, ${fallbacks.length} draw linear in bulk; ${boldByName.size} with a bold twin, ${boldFallbacks.length} draw bulk or linear in bold; ${twotoneByName.size} with a two-tone twin)`);
 } else {
   writeFileSync(OUT, ts);
   const shapes = (m) => [...m.values()].reduce((n, s) => n + s.length, 0);
-  console.log(`Wrote ${rel(OUT)}: ${names.length} icons, ${shapes(byName)} linear shapes; ${bulkByName.size} bulk twins, ${shapes(bulkByName)} shapes; bulk falls back to linear for ${fallbacks.join(", ")}; ${boldByName.size} bold twins, ${shapes(boldByName)} shapes; bold falls back for ${boldFallbacks.map(([n, f]) => `${n} (${f})`).join(", ")}`);
+  console.log(`Wrote ${rel(OUT)}: ${names.length} icons, ${shapes(byName)} linear shapes; ${bulkByName.size} bulk twins, ${shapes(bulkByName)} shapes; bulk falls back to linear for ${fallbacks.join(", ")}; ${boldByName.size} bold twins, ${shapes(boldByName)} shapes; bold falls back for ${boldFallbacks.map(([n, f]) => `${n} (${f})`).join(", ")}; ${twotoneByName.size} two-tone twins, two-tone falls back to linear for ${twotoneFallbacks.length}`);
 }

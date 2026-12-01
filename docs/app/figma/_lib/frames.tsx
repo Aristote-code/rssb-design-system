@@ -436,6 +436,7 @@ export function StateMatrix({
   rowsTitle = "State",
   fill = false,
   cellClassFor,
+  ground = "subtle",
 }: {
   section: MatrixSection;
   rows: MatrixRow[];
@@ -447,8 +448,14 @@ export function StateMatrix({
   fill?: boolean;
   /** A row's own cell height, when rows hold content of very different heights. */
   cellClassFor?: (row: string) => string;
+  /** The stage the cells sit on: bg-subtle, or the brand gradient for a part made only for it (the on-brand Buttons). */
+  ground?: "subtle" | "brand";
 }) {
   const cls = (row: string) => cellClassFor?.(row) ?? cellClass;
+  const onBrand = ground === "brand";
+  // On the brand gradient every word of the stage is white (text-on-primary), as on the surfaces it stands for.
+  const head = onBrand ? MATRIX_HEAD.replace("text-primary", "text-on-primary") : MATRIX_HEAD;
+  const subHead = onBrand ? MATRIX_SUB.replace("text-muted", "text-on-primary") : MATRIX_SUB;
   const sub = groups.some((g) => g.columns.some((c) => c.title));
   const grow = fill ? "min-w-0 flex-1" : "";
   return (
@@ -461,26 +468,26 @@ export function StateMatrix({
           {section.intent ? <p className={`m-0 ${LEAD} text-content-regular text-secondary`}>{section.intent}</p> : null}
         </div>
       ) : null}
-      <div className="flex items-start justify-between gap-48 rounded-xl bg-subtle px-48 py-40">
+      <div className={`flex items-start justify-between gap-48 rounded-xl px-48 py-40 ${onBrand ? "bg-gradient-brand" : "bg-subtle"}`}>
         <div className="flex flex-col gap-16">
-          <span className={MATRIX_HEAD}>{rowsTitle}</span>
-          {sub ? <span aria-hidden="true" className={MATRIX_SUB} /> : null}
+          <span className={head}>{rowsTitle}</span>
+          {sub ? <span aria-hidden="true" className={subHead} /> : null}
           {states.map((st) => (
-            <span key={st.key} className={`${cls(st.key)} whitespace-nowrap text-caption-regular text-secondary`}>
+            <span key={st.key} className={`${cls(st.key)} whitespace-nowrap text-caption-regular ${onBrand ? "text-on-primary" : "text-secondary"}`}>
               {st.title}
             </span>
           ))}
         </div>
         {groups.map((g) => (
           <div key={g.key} className={`flex flex-col gap-16 ${grow}`}>
-            <span className={`${MATRIX_HEAD} flex items-baseline gap-8`}>
+            <span className={`${head} flex items-baseline gap-8`}>
               {g.title}
-              {g.meta !== undefined ? <span className="text-caption-regular text-muted">{g.meta}</span> : null}
+              {g.meta !== undefined ? <span className={`text-caption-regular ${onBrand ? "text-on-primary" : "text-muted"}`}>{g.meta}</span> : null}
             </span>
             <div className="flex gap-24">
               {g.columns.map((c) => (
                 <div key={c.key} className={`flex flex-col gap-16 ${grow}`}>
-                  {sub ? <span className={MATRIX_SUB}>{c.title}</span> : null}
+                  {sub ? <span className={subHead}>{c.title}</span> : null}
                   {states.map((st) => (
                     <span key={st.key} className={cls(st.key)}>
                       {cell({ section: section.key, row: st.key, group: g.key, column: c.key })}

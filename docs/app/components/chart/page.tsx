@@ -5,6 +5,7 @@ import { ComponentDocPage, type ComponentExample } from "@/components/docs/Compo
 import { ExampleWidth } from "@/components/docs/ExampleWidth";
 import { Code } from "@/components/docs/Typography";
 import { ClaimsByStatus } from "./_examples/claims-by-status";
+import { PinnedMonth } from "./_examples/pinned";
 import { ContributionsByQuarter } from "./_examples/contributions-by-quarter";
 import { NoContributionsYet } from "./_examples/empty";
 import { ContributionsDashboardCard } from "./_examples/hero";
@@ -53,6 +54,23 @@ export function ContributionsCard({ months }: { months: { label: string; amount:
 
 export default function ChartPage() {
   const examples: ComponentExample[] = [
+    {
+      id: "pinned",
+      title: "A change in the tooltip, and a pinned point",
+      notes: [
+        <>
+          A point can carry <Code>change</Code> (words and a tone): the tooltip shows it as a Badge beside the month, and the point&apos;s name reads it. A tooltip cannot hold a button, so{" "}
+          <Code>details</Code> lets a person pin a point: a click, or Enter on the focused point, opens the detail pop-over on it with the same figures and one action.
+        </>,
+      ],
+      a11y: "Enter or Space on a focused point opens its detail; Escape or a press outside closes it and focus returns to the point. View as table stays the full keyboard route.",
+      code: source("pinned"),
+      render: (
+        <ExampleWidth id="pinned" width="wide">
+          <PinnedMonth />
+        </ExampleWidth>
+      ),
+    },
     /* ---- Bar ---- */
     {
       id: "bar",

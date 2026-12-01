@@ -1,8 +1,8 @@
 "use client";
 
 import { Button } from "@/registry/ui/button";
-import { Icon } from "@/registry/ui/icon";
-import { Tooltip, TooltipProvider } from "@/registry/ui/tooltip";
+import { Icon, type IconName } from "@/registry/ui/icon";
+import { Tooltip, TooltipGroup, TooltipProvider } from "@/registry/ui/tooltip";
 
 /**
  * Test fixture body for tests/tooltip.test.mjs: an icon-only trigger (tooltip = its name), a
@@ -69,6 +69,26 @@ export function TooltipCases() {
               <Icon name="printer" />
             </Button>
           </Tooltip>
+        </div>
+        <div data-case="group" className="flex flex-wrap items-center gap-16">
+          <TooltipGroup>
+            <div role="toolbar" aria-label="Claim CLM-2026-0142" className="flex gap-4">
+              {[
+                ["eye", "View claim"],
+                ["document-download", "Download claim CLM-2026-0142 as a PDF"],
+                ["printer", "Print claim"],
+              ].map(([icon, label]) => (
+                <Tooltip key={label} content={label} side="bottom" arrow>
+                  <Button variant="ghost" iconOnly aria-label={label} data-testid={`group-${icon}`}>
+                    <Icon name={icon as IconName} />
+                  </Button>
+                </Tooltip>
+              ))}
+            </div>
+          </TooltipGroup>
+          <Button variant="outline" data-testid="after-group">
+            After the toolbar
+          </Button>
         </div>
         <div data-case="open" className="pb-64">
           <Tooltip content="Look sample">

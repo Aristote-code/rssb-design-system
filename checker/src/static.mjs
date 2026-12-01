@@ -25,6 +25,7 @@ export const AUTOMATED = {
     "global/two-primaries", "global/disabled-submit", "global/new-layout", "global/second-navigation", "global/bottom-nav-items",
     "global/title-case", "global/required-asterisk", "global/missing-lang", "global/truncated-label", "global/status-colour-only",
     "global/no-focus-ring", "global/stacked-overlays", "global/box-in-box", "pattern/review-stacked-overlays", "global/red-for-emphasis",
+    "global/routine-celebrate", "global/two-gradients",
     "pattern/list-clickable-row", "pattern/list-raw-table", "pattern/list-one-primary", "pattern/list-toolbar-size", "pattern/list-no-caption", "pattern/list-icon-row-actions", "pattern/list-grid-cols",
     "pattern/dashboard-too-many-figures", "pattern/dashboard-two-primaries", "pattern/dashboard-grid-cols", "pattern/dashboard-chart-unnamed", "pattern/dashboard-alert-stack", "pattern/dashboard-trend-colour-only",
     "pattern/empty-no-illustration", "pattern/empty-two-primaries", "pattern/empty-hand-built",
@@ -322,6 +323,13 @@ export async function checkText(text, file, options = {}) {
       if (inner) add("global/box-in-box", at(inner), `a ${tagName(inner, sf)} with an edge inside an outline Card`, 'fill tiles inside a card (<Card variant="subtle">) or plain rows divided by hairlines', 'make the inner items <Card variant="subtle" padding="md">, or rows with hairlines');
     }
 
+    // A celebration for routine success: confetti belongs to a milestone the person worked for.
+    if (tag === "ModalHeader" && a.has("celebrate") && a.get("celebrate").value !== false) {
+      const title = elements(el).slice(1).find((x) => tagName(x, sf) === "ModalTitle");
+      const words = title ? textOf(title, sf) : "";
+      if (/\b(downloaded|saved|updated)\b/i.test(words)) add("global/routine-celebrate", i0, `celebrate on "${words}"`, "confetti only for a milestone the person worked for (an application sent, a registration finished)", "remove celebrate: routine success gets the tick alone", { severity: "warning" });
+    }
+
     // Tables
     if (tag === "Table" && isRssb("Table") && (LISTY.has(pid) || screen) && !elements(el).some((x) => tagName(x, sf) === "TableCaption")) add("pattern/list-no-caption", i0, "a Table without a TableCaption", "<TableCaption visuallyHidden>…</TableCaption>", "add a TableCaption naming the list");
     if (ROW.has(tag) && (tag === "TableRow" || tag === "tr")) {
@@ -382,6 +390,22 @@ export async function checkText(text, file, options = {}) {
       const s = a.get("start")?.expr;
       if (s && /\d+\s+of\s+\d+/.test(s.getText(sf)) && !/role=["{]?["']?status/.test(s.getText(sf))) add("pattern/review-count-not-live", at(s), "the reviewed count without role=\"status\"", 'role="status" on the count', 'add role="status"');
     }
+  }
+
+  // Gradient surfaces: one in the content panel, plus at most one promo card in the side menu.
+  if (screen) {
+    const GRADIENT = /(?:^|\s|:)bg-gradient-(brand|brand-deep|hero|promo|wash)(?=\s|$)/;
+    const content = [];
+    const menuPromos = [];
+    for (const el of all) {
+      const tag = tagName(el, sf);
+      const a = attrs(el, sf);
+      if (tag === "PromoCard") (a.get("size")?.value === "compact" ? menuPromos : content).push(el);
+      else if (tag === "MemberSummary") content.push(el);
+      else if (isIntrinsic(tag) && GRADIENT.test(String(a.get("className")?.value ?? ""))) content.push(el);
+    }
+    if (content.length > 1) add("global/two-gradients", at(content[1]), `${content.length} gradient surfaces in the content`, "one gradient surface in the content panel (and the side menu's promo card beside it)", "keep one; the others plain surfaces");
+    if (menuPromos.length > 1) add("global/two-gradients", at(menuPromos[1]), `${menuPromos.length} promo cards in the side menu`, "one promo card in a menu", "keep the one that matters now");
   }
 
   // Tabs and SectionNav on one record

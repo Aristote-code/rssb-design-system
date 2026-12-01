@@ -2,7 +2,7 @@
 
 /**
  * RSSB Member summary: the block at the top of a member's home that says who the system thinks the
- * person is and whether they are covered. The page's one tinted hero: the person's avatar and name,
+ * person is and whether they are covered. The page's one gradient surface: the person's avatar and name,
  * their status in words with its dot, and up to four facts as label over value (RSSB number,
  * national ID, phone, date of birth).
  *
@@ -17,14 +17,19 @@
  *     ]}
  *   />
  *
- * Anatomy: a bg-primary-subtle block, no edge, radius-xl, padding 24 (16 below 640) (the hero block of DESIGN.md,
- * as the StatCard banner). Head: an xl (64) Avatar in a space-2 bg-surface ring (its bg-avatar fill
- * is close to the tint), 16 to the name (feature-bold text-primary, an
+ * Anatomy: a bg-gradient-brand block (the brand gradient of the RSSB member portal), no edge, radius-xl,
+ * the hard indigo underline (shadow-brand-underline) the team draws under it and under the promo card,
+ * so the two gradient surfaces are one family; padding 24 (16 below 640). Every word on it is text-on-primary (white: 7.24:1 or more on every stop).
+ * Head: an xl (64) Avatar in a space-2 bg-surface ring, 16 to the name (feature-bold, an
  * h2 by default) with the status under it, 8 below: a Badge sm with its dot, in the tone's variant
  * (success, warning, neutral), so the word carries it and the colour backs it up. Facts 24 under the
  * head: a <dl>, two columns (so on a phone they stack two by two), four in one row from lg; label
- * caption-medium text-secondary over value content-bold text-primary with tabular figures, 4 apart;
- * columns 24 apart (16 below 640), rows 16; Show and Copy 4 after the value.
+ * caption-medium over value content-bold, both text-on-primary, with tabular figures, 4 apart;
+ * columns 24 apart (16 below 640), rows 16; Show and Copy 8 after the value at every width (the word or
+ * the icon, not the button's box), as
+ * on-brand-ghost sm Buttons: quiet on the gradient (no fill at rest, a white label and icon, white at
+ * 12% on hover and 20% when pressed, the white focus ring). Each stays beside its value while there
+ * is room and only then goes under it. The status Badge is solid, so it reads as a badge on indigo.
  *
  * A fact can be copyable (a ghost sm icon Button after the value, "Copy National ID", a tick and
  * "National ID copied" for 2 seconds) and sensitive (masked as "•••• 0022" until the person presses
@@ -90,8 +95,8 @@ export const defaultMemberSummaryText: MemberSummaryText = {
 };
 
 /**
- * Colour tokens per part, read by npm run check:contrast and npm run specs. Every word sits on the
- * hero tint, bg-primary-subtle.
+ * Colour tokens per part, read by npm run check:contrast (against every stop of the gradient) and
+ * npm run specs. Every word sits on the brand gradient, bg-gradient-brand.
  *   block  the fill (no edge) and the name
  *   label  a fact's label
  *   value  a fact's value
@@ -99,16 +104,16 @@ export const defaultMemberSummaryText: MemberSummaryText = {
  */
 const colours: Record<"block" | "label" | "value", { bg: string; fg: string }> = {
   block: {
-    bg: "bg-primary-subtle",
-    fg: "text-primary",
+    bg: "bg-gradient-brand",
+    fg: "text-on-primary",
   },
   label: {
-    bg: "bg-primary-subtle",
-    fg: "text-secondary",
+    bg: "bg-gradient-brand",
+    fg: "text-on-primary",
   },
   value: {
-    bg: "bg-primary-subtle",
-    fg: "text-primary",
+    bg: "bg-gradient-brand",
+    fg: "text-on-primary",
   },
 };
 
@@ -121,7 +126,7 @@ const statusBadge: Record<MemberSummaryStatusTone, BadgeVariant> = {
 
 /* The hero block: a fill with no edge, radius-xl, padding 24 (16 below breakpoint-sm, so two facts
    with their actions fit side by side on a phone), head over facts 24 apart. */
-const base = "flex min-w-0 flex-col gap-24 rounded-xl p-16 font-sans sm:p-24";
+const base = "flex min-w-0 flex-col gap-24 rounded-xl p-16 font-sans shadow-brand-underline sm:p-24";
 
 /** How many facts the summary shows: four at most. */
 const MAX_FACTS = 4;
@@ -171,7 +176,7 @@ function Fact({ fact, text }: { fact: MemberSummaryFact; text: MemberSummaryText
       <dt data-part="label" className={cn("m-0 min-w-0 break-words text-caption-medium", colours.label.fg)}>
         {fact.label}
       </dt>
-      <dd data-part="value" className={cn("m-0 flex min-w-0 flex-wrap items-center gap-x-4 gap-y-4 text-content-bold", colours.value.fg)}>
+      <dd data-part="value" className={cn("m-0 flex min-w-0 flex-wrap items-center gap-x-8 gap-y-4 text-content-bold", colours.value.fg)}>
         {masked ? (
           <span data-part="text" className="min-w-0 break-words tabular-nums">
             <span aria-hidden="true">{`•••• ${end}`}</span>
@@ -182,31 +187,32 @@ function Fact({ fact, text }: { fact: MemberSummaryFact; text: MemberSummaryText
             {fact.value}
           </span>
         )}
-        {fact.sensitive || fact.copyable ? (
-          <span data-part="actions" className="inline-flex shrink-0 items-center gap-4">
-            {fact.sensitive ? (
-              <Button type="button" variant="link" size="sm" data-part="reveal" aria-label={`${shown ? text.hide : text.show} ${fact.label}`} onClick={() => setShown((s) => !s)}>
-                {shown ? text.hide : text.show}
-              </Button>
-            ) : null}
-            {fact.copyable ? (
-              <>
-                <Button type="button" variant="ghost" size="sm" iconOnly data-part="copy" aria-label={copied ? text.copied(fact.label) : text.copy(fact.label)} onClick={copy} className="-my-8">
-                  <Icon name={copied ? "tick-circle" : "copy"} />
-                </Button>
-                <span role="status" className="sr-only">
-                  {copied ? text.copied(fact.label) : ""}
-                </span>
-              </>
-            ) : null}
-          </span>
+        {/* Each control is its own flex item: it stays beside the value while there is room and only
+            then goes under it. Quiet on the gradient: no fill at rest, white label and icon. Each is
+            pulled back by its own inner space (Show: its side padding; Copy: the room round its 16 icon),
+            so the visible gap from the value to the word or the icon is the 8 of the row; the target
+            stays the whole button (36 high). */}
+        {fact.sensitive ? (
+          <Button type="button" variant="on-brand-ghost" size="sm" data-part="reveal" className="-my-8 -ms-[var(--rssb-button-sm-padding-x)]" aria-label={`${shown ? text.hide : text.show} ${fact.label}`} onClick={() => setShown((s) => !s)}>
+            {shown ? text.hide : text.show}
+          </Button>
+        ) : null}
+        {fact.copyable ? (
+          <>
+            <Button type="button" variant="on-brand-ghost" size="sm" iconOnly data-part="copy" aria-label={copied ? text.copied(fact.label) : text.copy(fact.label)} onClick={copy} className="-my-8 -ms-[calc((var(--rssb-button-sm-height)_-_var(--rssb-icon-16))/2)]">
+              <Icon name={copied ? "tick-circle" : "copy"} />
+            </Button>
+            <span role="status" className="sr-only">
+              {copied ? text.copied(fact.label) : ""}
+            </span>
+          </>
         ) : null}
       </dd>
     </div>
   );
 }
 
-/** The top of a member's home: who the system thinks they are, their status, and up to four facts. The page's one tinted hero. */
+/** The top of a member's home: who the system thinks they are, their status, and up to four facts. The page's one gradient surface. */
 export const MemberSummary = React.forwardRef<HTMLElement, MemberSummaryProps>(function MemberSummary(
   { name, src, status, facts, nameAs = "h2", text: textProp, id, className, ...props },
   ref,
@@ -223,7 +229,7 @@ export const MemberSummary = React.forwardRef<HTMLElement, MemberSummaryProps>(f
   return (
     <section ref={ref} id={id} aria-labelledby={nameId} data-rssb="member-summary" className={cn(base, colours.block.bg, colours.block.fg, className)} {...props}>
       <div data-part="head" className="flex min-w-0 items-center gap-16">
-        {/* A space-2 ring in bg-surface round the avatar, so its bg-avatar fill stands off the tint. */}
+        {/* A space-2 ring in bg-surface round the avatar, so it stands off the gradient. */}
         <span data-part="avatar" className="flex shrink-0 rounded-full bg-surface p-2">
           <Avatar size="xl" name={name} src={src} decorative />
         </span>
@@ -232,7 +238,7 @@ export const MemberSummary = React.forwardRef<HTMLElement, MemberSummaryProps>(f
             {name}
           </Heading>
           {status ? (
-            <Badge data-part="status" data-tone={status.tone} variant={statusBadge[status.tone]} showDot>
+            <Badge data-part="status" data-tone={status.tone} variant={statusBadge[status.tone]} appearance="solid" showDot>
               {status.label}
             </Badge>
           ) : null}

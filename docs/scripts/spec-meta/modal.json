@@ -53,7 +53,7 @@
   "states": {
     "default": {
       "trigger": "Open.",
-      "behaviour": "bg-raised panel with shadow-float and radius-xl on the bg-scrim layer (z-overlay), centred from breakpoint-sm, docked to the bottom below it. Opening fades in over duration-fast (and slides up space-16 on phones); under reduced motion it only fades. Focus moves inside, the page behind is inert and does not scroll."
+      "behaviour": "bg-raised panel with shadow-float, radius-lg, padding space-24 and the modal wash (bg-gradient-modal-wash; the red wash on an error tone) on the bg-scrim layer with the page blurred by scrim-blur (z-overlay), centred from breakpoint-sm, docked to the bottom below it. Opening fades in over duration-fast (and slides up space-16 on phones); under reduced motion it only fades. Focus moves inside, the page behind is inert and does not scroll."
     },
     "scrolling": {
       "trigger": "The body is taller than the room left (max height: the viewport minus space-32 above and below; space-16 on phones).",

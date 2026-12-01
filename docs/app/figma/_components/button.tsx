@@ -77,10 +77,13 @@ function forced(spec: Spec, variant: ButtonVariant, state: State): React.CSSProp
    as far away as the Button's own outline. A CSS outline is dropped when Figma turns the frame into
    layers; a border is kept. The ring's colour is the variant's focus token in the spec: red where it
    is border-focus-error. */
-const redRing = (spec: Spec, variant: string) => spec.variants.find((v) => v.name === variant)?.tokens["focus-visible"]?.outline?.token === "border-focus-error";
+const ringToken = (spec: Spec, variant: string) => spec.variants.find((v) => v.name === variant)?.tokens["focus-visible"]?.outline?.token;
 
-function Ring({ red, children }: { red: boolean; children: React.ReactNode }) {
-  return <span className={red ? "figma-ring figma-ring-error" : "figma-ring"}>{children}</span>;
+/* The ring in the variant's own colour: border-focus, red on the destructive variants, white on the
+   variants made for a brand gradient (where the indigo ring would vanish). */
+function Ring({ token, children }: { token?: string | null; children: React.ReactNode }) {
+  const extra = token === "border-focus-error" ? " figma-ring-error" : token === "border-focus-inverse" ? " figma-ring-inverse" : "";
+  return <span className={`figma-ring${extra}`}>{children}</span>;
 }
 
 function StateButton({ spec, variant, size, state, icon }: { spec: Spec; variant: ButtonVariant; size: ButtonSize; state: State; icon: IconOption }) {
@@ -103,7 +106,7 @@ function StateButton({ spec, variant, size, state, icon }: { spec: Spec; variant
         Save
       </Button>
     );
-  return state === "focus-visible" ? <Ring red={redRing(spec, variant)}>{button}</Ring> : button;
+  return state === "focus-visible" ? <Ring token={ringToken(spec, variant)}>{button}</Ring> : button;
 }
 
 /* ---------- 01 overview: the hero ---------- */
@@ -139,7 +142,7 @@ export function OverviewStage() {
           </span>
           <span className="w-16" />
         </div>
-        <Ring red={false}>
+        <Ring>
           <Button size="lg" leadingIcon="add" trailingIcon="arrow-right" tabIndex={-1}>
             Add dependant
           </Button>
@@ -213,6 +216,8 @@ const VARIANT_NOTES: Record<ButtonVariant, string> = {
   destructive: "Outlined red: starts a delete or an action that cannot be undone, and opens a confirmation.",
   "destructive-confirm": "Solid red: only the last step of that confirmation, inside the dialog.",
   link: "An action that lines up with text, such as the forward action in a card footer. It has no icon-only form.",
+  "on-brand": "The one action on a brand gradient surface, such as the promo card's Start contributing. Never on white.",
+  "on-brand-ghost": "A quiet control on a brand gradient, such as Show, Copy or Dismiss on the member summary. Never on white.",
 };
 
 /* Every row is as tall as the largest button, so the three size groups share their row lines. */
@@ -243,6 +248,7 @@ export function MatrixFrame({ spec, theme }: { spec: DocSpec; theme?: "dark" }) 
           }))}
           cell={cell}
           cellClass={CELL}
+          ground={/^on-brand/.test(v) ? "brand" : "subtle"}
         />
       ))}
     </MatrixFrameShell>
@@ -292,9 +298,16 @@ function SubmitValue() {
 
 export function propertyExamples(spec: Spec): Record<string, PropExample[]> {
   return {
+    // The on-brand variants are drawn on the brand gradient they are made for, never on white.
     variant: variantsOf(spec).map((v) => ({
       caption: v,
-      node: (
+      node: /^on-brand/.test(v) ? (
+        <span className="inline-flex rounded-md bg-gradient-brand p-12">
+          <Button variant={v} tabIndex={-1}>
+            Save
+          </Button>
+        </span>
+      ) : (
         <Button variant={v} tabIndex={-1}>
           Save
         </Button>

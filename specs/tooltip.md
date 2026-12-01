@@ -25,9 +25,10 @@ export function Example() {
 3. **Never interactive.** No link, button or field inside; content to press or read at length is a Popover.
 4. **Never essential.** Touch screens do not show tooltips. Required information goes on the page; form help is the field's hint.
 5. **Only on focusable triggers:** a Button or a link. Never on plain text, a disabled Button or a Badge.
-6. **Groups share a provider.** Wrap a toolbar or a navigation in `TooltipProvider`, so after the first tooltip the next opens at once.
-7. **One look, one size.** No variant, size, arrow or colour props; `side` and `align` only set the position.
+6. **Groups share a provider; a toolbar shares one tip.** Wrap a navigation in `TooltipProvider`, so after the first tooltip the next opens at once. Wrap a row of like controls (a toolbar of icon-only Buttons) in `TooltipGroup`: one tip glides from one control to the next (place and size ease over `duration-fast`, the arrow slides, the words fade in; nothing moves under reduced motion). Only a toolbar, a Chart's marks and a MonthStatus's months glide: never a tip that jumps across the page.
+7. **One look, one size.** No variant, size or colour props; `side` and `align` only set the position.
 8. **Translations.** The words come from the translation files; set `lang` when they differ from the page.
+9. **`arrow`** points the tooltip at its trigger, as Popover and HoverCard do. The info mark after a label is an [InfoTip](info-tip.md), not a Tooltip you wire yourself.
 
 ## Good examples
 
@@ -49,29 +50,29 @@ export function DownloadReceipt({ id }: { id: string }) {
 }
 ```
 
-### Toolbar with a shared provider
+### Toolbar with one shared tip
 
 ```tsx
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
-import { Tooltip, TooltipProvider } from "@/components/ui/tooltip";
+import { Tooltip, TooltipGroup } from "@/components/ui/tooltip";
 
 export function ClaimToolbar() {
   return (
-    <TooltipProvider>
+    <TooltipGroup>
       <div role="toolbar" aria-label="Claim CLM-2026-0142" className="flex gap-4">
-        <Tooltip content="View claim" side="bottom">
+        <Tooltip content="View claim" side="bottom" arrow>
           <Button variant="ghost" iconOnly aria-label="View claim">
             <Icon name="eye" />
           </Button>
         </Tooltip>
-        <Tooltip content="Print claim" side="bottom">
+        <Tooltip content="Print claim" side="bottom" arrow>
           <Button variant="ghost" iconOnly aria-label="Print claim">
             <Icon name="printer" />
           </Button>
         </Tooltip>
       </div>
-    </TooltipProvider>
+    </TooltipGroup>
   );
 }
 ```

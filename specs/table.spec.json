@@ -257,6 +257,14 @@
           "required": false,
           "source": "own",
           "description": "In a stacked table (below 768), leave this column out of the cards."
+        },
+        {
+          "name": "info",
+          "type": "ReactNode",
+          "default": null,
+          "required": false,
+          "source": "own",
+          "description": "An InfoTip after the heading (what the column's figure means), outside the sort button."
         }
       ],
       "htmlAttributes": {

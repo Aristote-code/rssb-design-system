@@ -16,7 +16,8 @@
 //    lg line up at the end; a long body scrolls inside the viewport minus 32 a side as a focusable
 //    region; long French text never overflows at 390.
 // 6. Colours (light and dark): panel bg-raised, title text-primary, description text-secondary,
-//    radius-xl, z-overlay; reduced motion keeps the fade only.
+//    radius-lg, z-overlay, the scrim blurred (scrim-blur), the modal wash (red on an error tone);
+//    reduced motion keeps the fade only. A celebrating success draws still confetti.
 // 7. No console errors on the page and fixtures; axe on the page and on open modals (AXE_PATH).
 // 8. Patterns on the page: upload progress, size error and Try again; the session countdown is a
 //    title clock with a polite status only at whole minutes; reject needs a reason (ErrorSummary,
@@ -195,9 +196,9 @@ const tokenColour = (page, token, prop = "color") =>
       return { w: b.width, cx: b.left + b.width / 2, cy: b.top + b.height / 2, radius: getComputedStyle(d).borderTopLeftRadius, safeW: s.width, confirmW: c.width, sameRow: s.top === c.top, confirmRight: d.getBoundingClientRect().right - c.right, z: getComputedStyle(d.parentElement).zIndex };
     });
     check(r.w === w && Math.abs(r.cx - 720) < 1 && Math.abs(r.cy - 450) < 1, `${size}: ${w} wide, centred (${r.w}, ${r.cx}, ${r.cy})`);
-    check(r.radius === "16px" && r.z === "40", `${size}: radius-xl (${r.radius}), scrim at z-overlay (${r.z})`);
+    check(r.radius === "12px" && r.z === "40", `${size}: radius-lg (${r.radius}), scrim at z-overlay (${r.z})`);
     if (size === "sm") check(r.sameRow && Math.abs(r.safeW - r.confirmW) < 1, `sm footer: the buttons share the width (${r.safeW}, ${r.confirmW})`);
-    else check(r.sameRow && r.safeW < r.confirmW + 80 && r.confirmRight === 32, `${size} footer: buttons at the end, 32 from the edge (${r.confirmRight})`);
+    else check(r.sameRow && r.safeW < r.confirmW + 80 && r.confirmRight === 24, `${size} footer: buttons at the end, 24 from the edge (${r.confirmRight})`);
   }
   await openCase(page, "size-md-center");
   const center = await page.locator(PANEL).evaluate((d) => ({ align: getComputedStyle(d.querySelector('[data-part="header"]')).textAlign, s: d.querySelector('[data-testid="safe"]').getBoundingClientRect().width, c: d.querySelector('[data-testid="confirm"]').getBoundingClientRect().width }));
@@ -239,10 +240,32 @@ for (const colorScheme of ["light", "dark"]) {
     title: getComputedStyle(d.querySelector("h2")).color,
     desc: getComputedStyle(d.querySelector("p")).color,
     scrim: getComputedStyle(d.parentElement).backgroundColor,
+    blur: getComputedStyle(d.parentElement).backdropFilter,
+    wash: getComputedStyle(d).backgroundImage,
+    // 24 from the rim's outer edge: the 2px rim plus 22 of padding inside it.
+    pad: `${parseFloat(getComputedStyle(d.querySelector('[data-part="header"]')).paddingLeft) + parseFloat(getComputedStyle(d).borderLeftWidth)}px`,
   }));
   check(c.bg === (await tokenColour(page, "bg-raised", "backgroundColor")), `${colorScheme}: panel bg-raised (${c.bg})`);
   check(c.title === (await tokenColour(page, "text-primary")) && c.desc === (await tokenColour(page, "text-secondary")), `${colorScheme}: title text-primary, description text-secondary`);
   check(c.scrim === (await tokenColour(page, "bg-scrim", "backgroundColor")), `${colorScheme}: scrim bg-scrim (${c.scrim})`);
+  check(c.blur === "blur(8px)", `${colorScheme}: the page behind is blurred by scrim-blur (${c.blur})`);
+  check(c.wash === (await tokenColour(page, "gradient-modal-wash", "backgroundImage")) && c.wash.startsWith("linear-gradient"), `${colorScheme}: the modal wash behind the header (${c.wash.slice(0, 48)})`);
+  check(c.pad === "24px", `${colorScheme}: 24 across from the outer edge, rim included (${c.pad})`);
+  await page.keyboard.press("Escape");
+  await page.waitForTimeout(150);
+  await openCase(page, "result-error");
+  const ew = await page.locator(PANEL).evaluate((d) => getComputedStyle(d).backgroundImage);
+  check(ew === (await tokenColour(page, "gradient-modal-wash-error", "backgroundImage")), `${colorScheme}: an error result turns the wash red (${ew.slice(0, 48)})`);
+  await page.keyboard.press("Escape");
+  await page.waitForTimeout(150);
+  await openCase(page, "result-warning");
+  const ww = await page.locator(PANEL).evaluate((d) => getComputedStyle(d).backgroundImage);
+  check(ww === (await tokenColour(page, "gradient-modal-wash-warning", "backgroundImage")), `${colorScheme}: a warning result turns the wash amber (${ww.slice(0, 48)})`);
+  await page.keyboard.press("Escape");
+  await page.waitForTimeout(150);
+  await openCase(page, "result-success");
+  const sw = await page.locator(PANEL).evaluate((d) => getComputedStyle(d).backgroundImage);
+  check(sw === (await tokenColour(page, "gradient-modal-wash", "backgroundImage")), `${colorScheme}: a success result keeps the brand wash, the green is in the mark (${sw.slice(0, 48)})`);
   await ctx.close();
 }
 {
@@ -391,6 +414,12 @@ for (const colorScheme of ["light", "dark"]) {
         title: title.textContent,
         named: document.getElementById(panel.getAttribute("aria-labelledby"))?.textContent,
         mainBg: main ? getComputedStyle(main).backgroundColor : null,
+        glow: main ? getComputedStyle(main).boxShadow : "",
+        fullWidth: main ? (() => {
+          const foot = main.closest('[data-part="footer"]');
+          const cs = getComputedStyle(foot);
+          return main.getBoundingClientRect().width >= foot.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 2;
+        })() : false,
         primaryBg: (() => {
           const probe = document.createElement("span");
           probe.style.backgroundColor = "var(--rssb-bg-primary)";
@@ -403,12 +432,64 @@ for (const colorScheme of ["light", "dark"]) {
       };
     }, PANEL);
     const icons = { success: "status-success", warning: "status-warning", error: "status-error" };
-    check(r.result === result && r.tone === result && r.variant === "ring" && r.icon === icons[result] && r.hidden === "true" && r.size === 64, `${colorScheme} ${result}: the ${icons[result]} FeaturedIcon (ring, 64) in the ${result} tone, decorative (${JSON.stringify(r)})`);
+    check(r.result === result && r.tone === result && r.variant === "ring" && r.icon === icons[result] && r.hidden === "true" && r.size === 96, `${colorScheme} ${result}: the ${icons[result]} FeaturedIcon (ring, 96: the large result mark) in the ${result} tone, decorative (${JSON.stringify(r)})`);
     check(r.above && r.named === r.title && r.title.length > 0, `${colorScheme} ${result}: above the title, which says the result in words and names the modal ("${r.title}")`);
     check(r.mainBg === r.primaryBg && r.strip === 0, `${colorScheme} ${result}: the main button stays primary; no coloured strip`);
+    // The one full-width main action of a result pop-up takes the deep glow (shadow-action: 0 4 24).
+    check(r.fullWidth && /0px 4px 24px/.test(r.glow), `${colorScheme} ${result}: the full-width main action carries the deep glow, shadow-action (${r.glow})`);
     await page.keyboard.press("Escape");
     await page.waitForTimeout(150);
   }
+  await ctx.close();
+}
+for (const reducedMotion of ["no-preference", "reduce"]) {
+  const { ctx, page } = await open(browser, FIX, { reducedMotion });
+  await openCase(page, "result-celebrate");
+  const r = await page.evaluate((sel) => {
+    const panel = document.querySelector(sel);
+    const c = panel.querySelector('[data-part="confetti"]');
+    const flecks = c ? [...c.children] : [];
+    const p = panel.getBoundingClientRect();
+    const cb = c?.getBoundingClientRect();
+    const box = (sel) => panel.querySelector(sel)?.getBoundingClientRect();
+    const hit = (a, b) => a && b && a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+    // no fleck on the title, the description, the button or the close button
+    const guarded = ["h2", "p", "[data-part='footer'] button", "[data-part='close']", "[data-part='reference']"].map(box);
+    const onContent = flecks.filter((f) => guarded.some((g) => hit(f.getBoundingClientRect(), g))).length;
+    const mark = panel.querySelector('[data-rssb="featured-icon"]');
+    // Flecks that run down beside the panel's upper sides: outside its width, below its top edge.
+    const beside = flecks.filter((f) => {
+      const b = f.getBoundingClientRect();
+      return (b.right <= p.left || b.left >= p.right) && b.top > p.top;
+    }).length;
+    return {
+      beside,
+      has: !!c, hidden: c?.getAttribute("aria-hidden"), flecks: flecks.length, moving: flecks.some((f) => getComputedStyle(f).animationName !== "none"),
+      tone: mark?.dataset.tone, mark: Math.round(mark?.getBoundingClientRect().width ?? 0),
+      wider: cb ? Math.round(cb.width - p.width) : 0, above: cb ? Math.round(p.top - cb.top) : 0, behind: c ? getComputedStyle(c).zIndex : "", onContent,
+      ref: panel.querySelector("[data-part='reference-value']")?.textContent, copy: panel.querySelector("[data-part='reference-copy']")?.getAttribute("aria-label"),
+      sideways: document.documentElement.scrollWidth > window.innerWidth,
+    };
+  }, PANEL);
+  check(r.has && r.hidden === "true" && r.flecks >= 30 && !r.moving && r.tone === "success", `${reducedMotion}: a celebrating success draws one still, decorative, dense spray of confetti (${JSON.stringify(r)})`);
+  check(r.wider > 0 && r.above >= 48 && Number(r.behind) < 0 && r.onContent === 0, `${reducedMotion}: the confetti is wider than the panel, rises above it, sits behind its content and never on the title, text, button or close (wider ${r.wider}, above ${r.above}, z ${r.behind}, on content ${r.onContent})`);
+  check(r.mark === 96, `${reducedMotion}: a result gets the large result mark, 96 (${r.mark})`);
+  check(r.beside >= 6, `${reducedMotion}: a few flecks run down beside the panel's upper sides, as the Figma spray (${r.beside})`);
+  check(r.ref === "PA2502A014" && r.copy === "Copy application number", `${reducedMotion}: the reference has its own box with a Copy button (${r.ref}, ${r.copy})`);
+  check(!r.sideways, `${reducedMotion}: the confetti never makes the page scroll sideways`);
+  await ctx.close();
+}
+for (const colorScheme of ["light", "dark"]) {
+  const { ctx, page } = await open(browser, FIX, { colorScheme, width: 390, height: 800 });
+  await openCase(page, "result-celebrate");
+  const r = await page.evaluate((sel) => {
+    const panel = document.querySelector(sel);
+    const cs = getComputedStyle(panel);
+    return { w: cs.borderTopWidth, colour: cs.borderTopColor, clip: cs.backgroundClip, sideways: document.documentElement.scrollWidth > window.innerWidth };
+  }, PANEL);
+  const rim = await tokenColour(page, "border-rim");
+  check(r.w === "2px" && r.colour === rim && r.clip === "padding-box", `${colorScheme}: a 2 pixel rim in border-rim, the wash clipped inside it (${JSON.stringify(r)}; rim ${rim})`);
+  check(!r.sideways, `${colorScheme} at 390: no sideways scroll with the confetti`);
   await ctx.close();
 }
 {

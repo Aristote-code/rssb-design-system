@@ -287,7 +287,7 @@
     {
       "name": "to-upload",
       "trigger": "status \"to-upload\", with onUpload.",
-      "behaviour": "A bg-subtle tile with no edge, radius-lg, padding 16: a 20 outline document-upload icon in icon-default, the document's name in caption-medium text-primary (\"(Optional)\" after it in text-secondary unless required), the accepted types and size in caption-regular text-secondary, and an Upload Button outline sm. A refused file shows FileUpload's message under the name with the status-error icon. No Badge."
+      "behaviour": "A bg-subtle tile with no edge in light (in dark the border-default hairline, as bg-subtle is bg-surface there), radius-lg, padding 16: a 20 outline document-upload icon in icon-default, the document's name in caption-medium text-primary (\"(Optional)\" after it in text-secondary unless required), the accepted types and size in caption-regular text-secondary, and an Upload Button outline sm. A refused file shows FileUpload's message under the name with the status-error icon. No Badge."
     },
     {
       "name": "uploading",

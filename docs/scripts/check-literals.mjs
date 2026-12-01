@@ -1,5 +1,11 @@
 // Fails if any hex or rgb()/rgba()/hsl() colour literal appears outside app/tokens.css.
 // Usage: node scripts/check-literals.mjs
+//
+// Two generated files hold literals on purpose, and only they: registry/email/email-tokens.ts (the
+// tokens resolved to literals by npm run tokens, because mail clients have no CSS variables) and
+// registry/ui/flag-data.ts (the flags' own artwork colours, compiled by npm run flags). Each must
+// carry its "GENERATED FILE" header; a literal written by hand anywhere else, an email included,
+// is still an error.
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -10,6 +16,7 @@ const EXT = new Set([".ts", ".tsx", ".css", ".mjs", ".js"]);
 const HEX = /#[0-9a-fA-F]{3,8}\b/g;
 const FN = new RegExp("\\b(" + ["rg" + "ba?", "hs" + "la?"].join("|") + ")\\s*\\(", "g");
 
+const GENERATED = new Set([path.join("registry", "email", "email-tokens.ts"), path.join("registry", "ui", "flag-data.ts")]);
 const hits = [];
 function walk(dir) {
   for (const name of readdirSync(dir)) {
@@ -19,6 +26,10 @@ function walk(dir) {
       continue;
     }
     if (!EXT.has(path.extname(name)) || p.endsWith(path.join("app", "tokens.css"))) continue;
+    if (GENERATED.has(path.relative(root, p))) {
+      if (!readFileSync(p, "utf8").slice(0, 400).includes("GENERATED FILE")) hits.push(`${path.relative(root, p)}: lost its GENERATED FILE header (regenerate it; never edit it by hand)`);
+      continue;
+    }
     readFileSync(p, "utf8")
       .split("\n")
       .forEach((line, i) => {

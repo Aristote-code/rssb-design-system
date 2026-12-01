@@ -13,7 +13,7 @@ import { Slot, Slottable } from "@radix-ui/react-slot";
 import { cn } from "@/lib/cn";
 import { Icon, type IconName, type IconSize } from "./icon";
 
-export type ButtonVariant = "primary" | "secondary" | "tertiary" | "outline" | "ghost" | "destructive" | "destructive-confirm" | "link";
+export type ButtonVariant = "primary" | "secondary" | "tertiary" | "outline" | "ghost" | "destructive" | "destructive-confirm" | "link" | "on-brand" | "on-brand-ghost";
 export type ButtonSize = "sm" | "md" | "lg";
 
 /**
@@ -22,7 +22,12 @@ export type ButtonSize = "sm" | "md" | "lg";
  * pressed are CSS :hover and :active; disabled is [data-disabled], set on a disabled button and on
  * a disabled asChild link alike. Optional: shadow and shadowDisabled (a shadow token; none when
  * left out), and ring, the focus ring colour when it is not border-focus (focus-ring-error reads
- * border-focus-error). npm run check:contrast and npm run specs read this table.
+ * border-focus-error). A gradient fill (bg: bg-gradient-action) names its solid fallback in bgBase and
+ * drops its image when disabled (bgImageDisabled); its hover and pressed are veils (an ::after layer,
+ * hover:after:bg-*) over every stop of the gradient. on: the gradient surfaces a variant is made for (on-brand, on-brand-ghost): its
+ * label and focus ring are checked against every stop of each, never against bg-page. onIcon (optional):
+ * gradients where the variant only ever holds an icon (3:1, graphics).
+ * npm run check:contrast and npm run specs read this table.
  */
 type VariantColours = {
   bg: string;
@@ -38,19 +43,38 @@ type VariantColours = {
   shadow?: string;
   shadowDisabled?: string;
   ring?: string;
+  bgBase?: string;
+  bgImageDisabled?: string;
+  shadowPressed?: string;
+  on?: string;
+  onIcon?: string;
 };
 
 const colours: Record<ButtonVariant, VariantColours> = {
+  /* The main action: the action gradient (gradient-action, eased: Figma's bright indigo over the deep one)
+     over a solid bg-primary fallback (forced colours, print), inside the Button's own 1px border in the
+     gradient's deep end (border-action). One concentric stack, outermost first: the border (the
+     Button's radius), then, just inside it at the inner radius (button-radius minus border-width), the
+     gradient (clipped to the padding box, so no bright pixel lies outside the border), a 1px lit edge
+     (::before, faded from the top to clear by the middle) and the hover and pressed veils (::after, a
+     light and a dark one under the label), after AlignUI's fancy button. A small drop at rest
+     (shadow-action-rest) goes when pressed and on keyboard focus, so the focus ring's 2 pixel gap shows
+     only the page; disabled drops the gradient, the border, the edge and the shadow. */
   primary: {
-    bg: "bg-primary",
-    bgHover: "hover:bg-primary-hover",
-    bgPressed: "active:bg-primary-pressed",
+    bg: "bg-gradient-action",
+    bgBase: "bg-primary",
+    bgHover: "hover:after:bg-action-hover",
+    bgPressed: "active:after:bg-action-pressed",
     bgDisabled: "data-[disabled]:bg-primary-disabled",
+    bgImageDisabled: "data-[disabled]:bg-none",
+    shadow: "shadow-action-rest",
+    shadowPressed: "active:shadow-none focus-visible:shadow-none data-[force-state=focus]:shadow-none",
+    shadowDisabled: "data-[disabled]:shadow-none",
     fg: "text-on-primary",
     fgHover: "hover:text-on-primary",
     fgPressed: "active:text-on-primary",
     fgDisabled: "data-[disabled]:text-on-primary-disabled",
-    border: "border-transparent",
+    border: "border-action",
     borderDisabled: "data-[disabled]:border-transparent",
   },
   secondary: {
@@ -152,14 +176,74 @@ const colours: Record<ButtonVariant, VariantColours> = {
     border: "border-transparent",
     borderDisabled: "data-[disabled]:border-transparent",
   },
+  /* The one action on a brand gradient surface (the promo card, the member summary, the brand panel
+     of a sign-in page): the bright accent fill (bg-brand-accent) with a white label, a white focus
+     ring (border-focus-inverse) so the ring shows on the gradient. The fill is close to the gradient's
+     bright end, so the button gets the primary Button's family of finish, stronger: a lit 1px edge all
+     round (border-on-brand-edge, white at 60% over the fill: 3:1 or more against every stop, checked)
+     and a small drop (shadow-on-brand-rest), which goes when pressed. Disabled: neither. Never off a
+     gradient (lint on-brand-surface). */
+  "on-brand": {
+    bg: "bg-brand-accent",
+    bgHover: "hover:bg-primary-hover",
+    bgPressed: "active:bg-primary-pressed",
+    bgDisabled: "data-[disabled]:bg-primary-disabled",
+    fg: "text-on-primary",
+    fgHover: "hover:text-on-primary",
+    fgPressed: "active:text-on-primary",
+    fgDisabled: "data-[disabled]:text-on-primary-disabled",
+    border: "border-on-brand-edge",
+    borderDisabled: "data-[disabled]:border-transparent",
+    shadow: "shadow-on-brand-rest",
+    shadowPressed: "active:shadow-none",
+    shadowDisabled: "data-[disabled]:shadow-none",
+    ring: "focus-visible:focus-ring-inverse",
+    on: "bg-gradient-brand bg-gradient-brand-deep",
+  },
+  /* A quiet control on a brand gradient (Show, Copy, Dismiss): no fill at rest, a white label and
+     icon, white at 12% on hover and 20% when pressed, the white focus ring. */
+  "on-brand-ghost": {
+    bg: "bg-transparent",
+    bgHover: "hover:bg-on-brand-hover",
+    bgPressed: "active:bg-on-brand-pressed",
+    bgDisabled: "data-[disabled]:bg-transparent",
+    fg: "text-on-primary",
+    fgHover: "hover:text-on-primary",
+    fgPressed: "active:text-on-primary",
+    fgDisabled: "data-[disabled]:text-on-brand-disabled",
+    border: "border-transparent",
+    borderDisabled: "data-[disabled]:border-transparent",
+    ring: "focus-visible:focus-ring-inverse",
+    on: "bg-gradient-brand bg-gradient-brand-deep",
+  },
 };
 
 /* While loading, hover and pressed keep the default colours: the button ignores presses. */
 function colourClasses(variant: ButtonVariant, loading: boolean) {
   const c = colours[variant];
-  const interactive = loading ? [] : [c.bgHover, c.fgHover, c.bgPressed, c.fgPressed];
-  const extra = [c.shadow, c.shadowDisabled, c.ring].filter(Boolean);
-  return [c.bg, c.fg, c.border, ...interactive, c.bgDisabled, c.fgDisabled, c.borderDisabled, ...extra].join(" ");
+  const interactive = loading ? [] : [c.bgHover, c.fgHover, c.bgPressed, c.fgPressed, c.shadowPressed].filter(Boolean);
+  // "on" names the surfaces a variant is made for; it is not a class.
+  const extra = [c.shadow, c.shadowDisabled, c.ring, c.bgBase, c.bgImageDisabled].filter(Boolean);
+  // A veil (hover:after:...) needs its layer: under the label, over the fill, with the button's corners.
+  /* A gradient fill is sized to the border box and drawn once: under the 1px transparent border the
+     default (padding-box origin, repeating) shows the far end of the gradient as a line on each edge. */
+  /* A layer just inside the border (inset-0 is the padding edge) takes the inner radius, the
+     Button's radius minus the border, with the same corner smoothing as rounded-button-radius: never
+     rounded-[inherit] (the outer radius), whose corners would not run parallel to the border's. */
+  /* Written out in full (Tailwind reads class names from the source, never built ones). */
+  const innerAfter = "after:rounded-[calc(var(--rssb-button-radius)_-_var(--rssb-border-width))] supports-[corner-shape:superellipse(1.5)]:after:[corner-shape:superellipse(1.5)]";
+  const innerBefore = "before:rounded-[calc(var(--rssb-button-radius)_-_var(--rssb-border-width))] supports-[corner-shape:superellipse(1.5)]:before:[corner-shape:superellipse(1.5)]";
+  /* A gradient fill is drawn once inside the border (padding box, no repeat): the border is the
+     outermost pixel, so no bright sliver of the gradient shows outside it at a corner. The veil
+     (hover:after:...) is a layer under the label, over the fill, at the inner radius. */
+  const veil = c.bgHover.includes(":after:") ? `bg-origin-padding bg-clip-padding data-[disabled]:bg-clip-border bg-no-repeat isolate after:pointer-events-none after:absolute after:inset-0 after:[z-index:-1] ${innerAfter} after:content-[''] after:transition-[background-color] after:duration-fast after:ease-standard motion-reduce:after:transition-none` : "";
+  /* The lit edge (after AlignUI's fancy button): a 1px ring just inside the border in
+     border-action-edge, at the inner radius, faded from the top to clear by the middle by a mask, over
+     the fill and under the label; hidden when disabled and in forced colours. */
+  const litEdge = veil
+    ? `before:pointer-events-none before:absolute before:inset-0 before:[z-index:-1] ${innerBefore} before:border before:border-solid before:border-action-edge before:content-[''] before:[mask-image:linear-gradient(to_bottom,black,transparent_50%)] data-[disabled]:before:hidden forced-colors:before:hidden`
+    : "";
+  return [c.bg, c.fg, c.border, ...interactive, c.bgDisabled, c.fgDisabled, c.borderDisabled, ...extra, veil, litEdge].join(" ");
 }
 
 const base = [
@@ -225,11 +309,11 @@ function Spinner() {
 }
 
 export type ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
-  /** Visual emphasis. Default "primary". "destructive-confirm" (solid red) only confirms a destructive action, as the last step of a confirmation; "destructive" (outlined red) everywhere else. "link": an underlined label in the link colour with no padding, for an action that must line up with text (a card footer); navigation uses asChild with an <a>. */
+  /** Visual emphasis. Default "primary". "destructive-confirm" (solid red) only confirms a destructive action, as the last step of a confirmation; "destructive" (outlined red) everywhere else. "link": an underlined label in the link colour with no padding, for an action that must line up with text (a card footer); navigation uses asChild with an <a>. "on-brand": the one action on a brand gradient surface (promo card, member summary, a sign-in page's brand panel), bright accent fill; "on-brand-ghost": a quiet control there (Show, Copy, Dismiss). Both only on a gradient. */
   variant?: ButtonVariant;
   /** sm 36, md 40 (default), lg 48. With variant="link" only the label and icon: sm caption-bold and 16 icons, md and lg content-bold and 20 icons. */
   size?: ButtonSize;
-  /** RSSB icon name drawn before the label, sized by the button. Decorative: hidden from screen readers. */
+  /** RSSB icon name drawn before the label, sized by the button, in the bulk style (an arrow or chevron stays linear). Decorative: hidden from screen readers. */
   leadingIcon?: IconName;
   /** RSSB icon name drawn after the label, sized by the button. Decorative: hidden from screen readers. */
   trailingIcon?: IconName;
@@ -240,6 +324,11 @@ export type ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
   /** Renders the single child (for example a link) with the button's styles. No loading state. With disabled, the link is inert: aria-disabled, out of the tab order, clicks do nothing. */
   asChild?: boolean;
 };
+
+/* The leading icon names the action, so it is bulk, as the RSSB member portal draws its button icons;
+   a direction (an arrow or chevron) stays linear, like the trailing icon and an iconOnly button's
+   icon, which must stay clear at 16 and 20. */
+const leadingVariant = (name: IconName) => (/^(arrow|chevron)-/.test(name) ? "linear" : "bulk");
 
 export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function Button(
   {
@@ -273,7 +362,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function 
   const classes = cn(base, colourClasses(variant, loading && !asChild), box, className);
   const lead = leadingIcon ? (
     <span aria-hidden="true" className="inline-flex">
-      <Icon name={leadingIcon} size={iconSize[size]} />
+      <Icon name={leadingIcon} size={iconSize[size]} variant={leadingVariant(leadingIcon)} />
     </span>
   ) : null;
   const trail = trailingIcon ? (
@@ -296,7 +385,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function 
     };
     const inert = disabled ? { "aria-disabled": true, "data-disabled": "", tabIndex: -1, onClick: block, onAuxClick: block } : { onClick };
     return (
-      <Slot ref={ref} {...linkProps} className={classes} style={style} data-rssb="button" {...inert}>
+      <Slot ref={ref} {...linkProps} className={classes} style={style} data-rssb="button" data-variant={variant} {...inert}>
         {lead}
         <Slottable>{children}</Slottable>
         {trail}
@@ -312,6 +401,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function 
       className={classes}
       style={style}
       data-rssb="button"
+      data-variant={variant}
       data-disabled={disabled ? "" : undefined}
       aria-busy={loading || undefined}
       aria-disabled={loading || props["aria-disabled"]}

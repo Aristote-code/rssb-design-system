@@ -226,6 +226,22 @@ section("390: BOTTOM SHEET");
   await p2.ctx.close();
 }
 
+section("QUOTE AND ACTION");
+{
+  const { ctx, page } = await open(browser, "/components/notification-center");
+  const ex = page.locator('[data-example="mentions"]');
+  await ex.scrollIntoViewIfNeeded();
+  await ex.locator("button[aria-haspopup='dialog']").first().click();
+  await page.waitForTimeout(400);
+  const r = await page.evaluate(() => {
+    const q = document.querySelector('[data-part="quote"]');
+    const a = document.querySelector('[data-part="action"]');
+    return { quote: q?.tagName, quoteText: q?.textContent, action: a?.textContent, href: a?.getAttribute("href"), above: a ? getComputedStyle(a).position : null };
+  });
+  check(r.quote === "BLOCKQUOTE" && /invoice total/.test(r.quoteText ?? "") && /View claim/.test(r.action ?? "") && r.above === "relative", `a quoted message in its box, and one action link of its own (${JSON.stringify(r)})`);
+  await ctx.close();
+}
+
 section("CONSOLE");
 await noConsoleErrors(browser, "/components/notification-center");
 await noConsoleErrors(browser, FIX);
