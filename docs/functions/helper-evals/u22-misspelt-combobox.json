@@ -1,0 +1,23 @@
+{
+  "id": "u22-misspelt-combobox",
+  "covers": "misspelling",
+  "kind": "understand",
+  "request": {
+    "text": "how to use the comboboxx",
+    "page": "/introduction",
+    "goal": null
+  },
+  "expect": {
+    "maxWords": 20,
+    "intent": [
+      "flow"
+    ],
+    "flow": [
+      "install-and-use",
+      "choose-component"
+    ],
+    "thing": [
+      "/components/combobox"
+    ]
+  }
+}

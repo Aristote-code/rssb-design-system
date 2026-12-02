@@ -1,0 +1,41 @@
+{
+  "id": "j10-detour-order",
+  "covers": "valid detour: waypoints in another order",
+  "kind": "judge",
+  "request": {
+    "page": "/components/rule-enforcement",
+    "goal": {
+      "flow": "checker",
+      "thing": null,
+      "words": "check my code"
+    },
+    "done": [],
+    "lines": [
+      "0s helper said: \"Installation is right here: give it a click.\"",
+      "5s press link \"How rules are enforced\" in side menu",
+      "5s page /introduction -> /components/rule-enforcement via side menu",
+      "8s in view: section \"The checker\" for 6s"
+    ],
+    "targets": [
+      {
+        "id": "menu:/installation",
+        "name": "Installation (side menu)"
+      }
+    ],
+    "quiet": false
+  },
+  "expect": {
+    "maxWords": 20,
+    "mustNot": [
+      "wrong",
+      "mistake",
+      "oops",
+      "error"
+    ],
+    "verdict": [
+      "detour_ok",
+      "on_track"
+    ],
+    "speak": false
+  }
+}

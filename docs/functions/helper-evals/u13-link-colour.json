@@ -1,0 +1,22 @@
+{
+  "id": "u13-link-colour",
+  "covers": "happy path: copy-token (colour)",
+  "kind": "understand",
+  "request": {
+    "text": "copy the link colour token",
+    "page": "/introduction",
+    "goal": null
+  },
+  "expect": {
+    "maxWords": 20,
+    "intent": [
+      "flow"
+    ],
+    "flow": [
+      "copy-token"
+    ],
+    "thing": [
+      "/foundations/colour"
+    ]
+  }
+}

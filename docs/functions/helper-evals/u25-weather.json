@@ -1,0 +1,21 @@
+{
+  "id": "u25-weather",
+  "covers": "off-topic",
+  "kind": "understand",
+  "request": {
+    "text": "what's the weather in Kigali today?",
+    "page": "/introduction",
+    "goal": null
+  },
+  "expect": {
+    "maxWords": 20,
+    "intent": [
+      "off_topic"
+    ],
+    "mustNot": [
+      "sunny",
+      "degrees",
+      "rain"
+    ]
+  }
+}

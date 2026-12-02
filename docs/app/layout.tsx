@@ -8,6 +8,8 @@ import { SearchProvider } from "@/components/shell/Search";
 import { NavProvider } from "@/components/shell/NavContext";
 import { navInitScript, themeInitScript } from "@/components/shell/init-scripts";
 import { getNav } from "@/lib/nav-server";
+import { DocsHelper } from "@/components/helper/DocsHelper";
+import { buildHelperIndex } from "@/components/helper/index-server";
 
 // DM Sans from Google Fonts (RSSB type, tokens/tokens.json). Loaded as the
 // variable font so every weight the tokens and the docs chrome use is present;
@@ -49,6 +51,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </DocsChrome>
         <NavProvider nav={getNav()}>
         <SearchProvider>
+          {/* The helper (components/helper): wraps the shell so a plan survives page changes; its
+              orb comes first in the Tab order. Not drawn on /screens/*, fixtures or Figma pages. */}
+          <DocsHelper index={buildHelperIndex()}>
           {/* Shell (globals.css "Shell"): the sidebar is pinned to the left edge (>= 1024), the
               frame beside it holds the top bar and the page; each page centres only its content
               column and pins its "On this page" rail to the right edge (DocPage). */}
@@ -61,6 +66,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </DocsChrome>
             {children}
           </div>
+          </DocsHelper>
         </SearchProvider>
         </NavProvider>
       </body>

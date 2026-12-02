@@ -482,6 +482,18 @@
       "source": "IMISANZU, FRONT OFFICE page",
       "node": "1669:20996",
       "note": "the Report issue button of the Contribution details pop-over"
+    },
+    {
+      "token": "gradient-guide",
+      "figma": null,
+      "source": "IMISANZU, FRONT OFFICE page",
+      "reason": "Ours (G11, owner 2026-12-02): the Guide panel has no Figma frame; the indigo family behind the orb, from primary-800 into bg-guide."
+    },
+    {
+      "token": "gradient-guide-raised",
+      "figma": null,
+      "source": "IMISANZU, FRONT OFFICE page",
+      "reason": "Ours (G11, owner 2026-12-02): the Guide panel on its light surface; primary-50 into bg-raised, as the modal wash but quieter."
     }
   ],
   "radius": [

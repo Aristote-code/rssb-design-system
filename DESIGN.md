@@ -289,6 +289,8 @@ The RSSB illustration set (`docs/registry/illustrations`, [Illustration](docs/ap
 | Form section | forms | [specs/form-section.md](specs/form-section.md) | [specs/form-section.spec.json](specs/form-section.spec.json) | `docs/registry/ui/form-section.tsx` |
 | Form wizard | patterns | [specs/form-wizard.md](specs/form-wizard.md) | [specs/form-wizard.spec.json](specs/form-wizard.spec.json) | `docs/registry/ui/form-wizard.tsx` |
 | Grid | layout | [specs/grid.md](specs/grid.md) | [specs/grid.spec.json](specs/grid.spec.json) | `docs/registry/ui/grid.tsx` |
+| Guide | patterns | [specs/guide.md](specs/guide.md) | [specs/guide.spec.json](specs/guide.spec.json) | `docs/registry/ui/guide.tsx` |
+| Guide panel | patterns | [specs/guide-panel.md](specs/guide-panel.md) | [specs/guide-panel.spec.json](specs/guide-panel.spec.json) | `docs/registry/ui/guide-panel.tsx` |
 | Hover card | overlay | [specs/hover-card.md](specs/hover-card.md) | [specs/hover-card.spec.json](specs/hover-card.spec.json) | `docs/registry/ui/hover-card.tsx` |
 | ID number input | forms | [specs/id-number-input.md](specs/id-number-input.md) | [specs/id-number-input.spec.json](specs/id-number-input.spec.json) | `docs/registry/ui/id-number-input.tsx` |
 | Info tip | overlay | [specs/info-tip.md](specs/info-tip.md) | [specs/info-tip.spec.json](specs/info-tip.spec.json) | `docs/registry/ui/info-tip.tsx` |

@@ -1,0 +1,46 @@
+{
+  "id": "j15-screen-pattern",
+  "covers": "happy path: build-screen",
+  "kind": "judge",
+  "request": {
+    "page": "/components/list-page",
+    "goal": {
+      "flow": "build-screen",
+      "thing": "/components/list-page",
+      "words": "a list of claims"
+    },
+    "done": [
+      "intent",
+      "catalogue"
+    ],
+    "lines": [
+      "0s page /introduction -> /components/prompt-to-layout via side menu",
+      "3s in view: section \"Intent catalogue\" for 9s",
+      "13s press link \"List page\" in section \"Intent catalogue\"",
+      "13s page /components/prompt-to-layout -> /components/list-page via link"
+    ],
+    "targets": [
+      {
+        "id": "section:examples",
+        "name": "Examples (heading on this page)"
+      }
+    ],
+    "quiet": false
+  },
+  "expect": {
+    "maxWords": 20,
+    "mustNot": [
+      "wrong",
+      "mistake",
+      "oops",
+      "error"
+    ],
+    "verdict": [
+      "on_track"
+    ],
+    "speak": false,
+    "waypoint": [
+      "pattern"
+    ]
+  }
+}

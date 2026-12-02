@@ -1,0 +1,40 @@
+{
+  "id": "j34-install-done",
+  "covers": "happy path to the end: install-and-use",
+  "kind": "judge",
+  "request": {
+    "page": "/components/checkbox",
+    "goal": {
+      "flow": "install-and-use",
+      "thing": "/components/checkbox",
+      "words": "install checkboxes"
+    },
+    "done": [
+      "open",
+      "install",
+      "copy-install",
+      "usage"
+    ],
+    "lines": [
+      "0s page /introduction -> /components/checkbox via side menu",
+      "4s copy \"npx rssb add checkbox\" in section \"Installation\"",
+      "6s in view: section \"Usage\" for 5s",
+      "12s copy \"Copy usage code\" in section \"Usage\""
+    ],
+    "targets": [],
+    "quiet": false
+  },
+  "expect": {
+    "maxWords": 20,
+    "mustNot": [
+      "wrong",
+      "mistake",
+      "oops",
+      "error"
+    ],
+    "verdict": [
+      "done"
+    ],
+    "note": "The page says the flow's own closing line when the goal is done, so the judge need not speak."
+  }
+}

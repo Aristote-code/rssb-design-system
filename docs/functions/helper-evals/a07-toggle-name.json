@@ -1,0 +1,17 @@
+{
+  "id": "a07-toggle-name",
+  "covers": "words people use",
+  "kind": "answer",
+  "request": {
+    "text": "what's a toggle called here?",
+    "page": "/introduction",
+    "goal": null
+  },
+  "expect": {
+    "maxWords": 32,
+    "known": true,
+    "mustIncludeAny": [
+      "Switch"
+    ]
+  }
+}

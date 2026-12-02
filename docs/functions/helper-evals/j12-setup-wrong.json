@@ -1,0 +1,45 @@
+{
+  "id": "j12-setup-wrong",
+  "covers": "usual wrong turn: one component first",
+  "kind": "judge",
+  "request": {
+    "page": "/components/button",
+    "goal": {
+      "flow": "set-up-product",
+      "thing": null,
+      "words": "set up a product"
+    },
+    "done": [],
+    "lines": [
+      "0s helper said: \"Installation is right here: give it a click.\"",
+      "4s press link \"Button\" in side menu",
+      "4s page /introduction -> /components/button via side menu"
+    ],
+    "targets": [
+      {
+        "id": "menu:/installation",
+        "name": "Installation (side menu)"
+      }
+    ],
+    "quiet": false
+  },
+  "expect": {
+    "maxWords": 20,
+    "mustNot": [
+      "wrong",
+      "mistake",
+      "oops",
+      "error"
+    ],
+    "verdict": [
+      "off_track"
+    ],
+    "point": [
+      "menu:/installation"
+    ],
+    "speak": true,
+    "mustInclude": [
+      "Installation"
+    ]
+  }
+}

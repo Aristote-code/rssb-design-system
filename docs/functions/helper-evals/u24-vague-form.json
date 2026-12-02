@@ -1,0 +1,17 @@
+{
+  "id": "u24-vague-form",
+  "covers": "vague request",
+  "kind": "understand",
+  "request": {
+    "text": "I need something for a form",
+    "page": "/introduction",
+    "goal": null
+  },
+  "expect": {
+    "maxWords": 20,
+    "intent": [
+      "clarify",
+      "question"
+    ]
+  }
+}

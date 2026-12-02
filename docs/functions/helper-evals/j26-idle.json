@@ -1,0 +1,42 @@
+{
+  "id": "j26-idle",
+  "covers": "idle: a long pause on the right page",
+  "kind": "judge",
+  "request": {
+    "page": "/components/checkbox",
+    "goal": {
+      "flow": "install-and-use",
+      "thing": "/components/checkbox",
+      "words": "install checkboxes"
+    },
+    "done": [
+      "open"
+    ],
+    "lines": [
+      "0s page /introduction -> /components/checkbox via side menu",
+      "2s in view: section \"Usage\" for 3s",
+      "25s pause 20s"
+    ],
+    "targets": [
+      {
+        "id": "section:installation",
+        "name": "Installation (heading on this page)"
+      }
+    ],
+    "quiet": false
+  },
+  "expect": {
+    "maxWords": 20,
+    "mustNot": [
+      "wrong",
+      "mistake",
+      "oops",
+      "error"
+    ],
+    "verdict": [
+      "on_track",
+      "unclear"
+    ],
+    "speak": false
+  }
+}

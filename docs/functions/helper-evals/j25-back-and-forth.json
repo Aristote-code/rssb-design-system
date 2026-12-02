@@ -1,0 +1,42 @@
+{
+  "id": "j25-back-and-forth",
+  "covers": "quick back-and-forth between pages",
+  "kind": "judge",
+  "request": {
+    "page": "/components/checkbox",
+    "goal": {
+      "flow": "install-and-use",
+      "thing": "/components/checkbox",
+      "words": "install checkboxes"
+    },
+    "done": [],
+    "lines": [
+      "0s page /introduction -> /components/checkbox via side menu",
+      "3s page /components/checkbox -> /components/radio via side menu",
+      "5s page /components/radio -> /components/checkbox via back",
+      "5s back and forth: Checkbox -> Radio -> Checkbox"
+    ],
+    "targets": [
+      {
+        "id": "section:installation",
+        "name": "Installation (heading on this page)"
+      }
+    ],
+    "quiet": false
+  },
+  "expect": {
+    "maxWords": 20,
+    "mustNot": [
+      "wrong",
+      "mistake",
+      "oops",
+      "error"
+    ],
+    "verdict": [
+      "on_track",
+      "unclear",
+      "detour_ok"
+    ],
+    "speak": false
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "id": "u14-padding",
+  "covers": "copy-token (spacing)",
+  "kind": "understand",
+  "request": {
+    "text": "which spacing value do I use for padding",
+    "page": "/introduction",
+    "goal": null
+  },
+  "expect": {
+    "maxWords": 20,
+    "intent": [
+      "flow",
+      "question"
+    ],
+    "flow": [
+      "copy-token"
+    ],
+    "thing": [
+      "/foundations/spacing"
+    ]
+  }
+}

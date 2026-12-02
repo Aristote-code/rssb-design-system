@@ -1,0 +1,88 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/guide-panel.spec.json. Only judgement lives here; props, values, defaults, tokens and sizes are read from registry/ui/guide-panel.tsx and tokens/tokens.json.",
+  "name": "GuidePanel",
+  "title": "Guide panel",
+  "status": "approved",
+  "summary": "The helper's home: a round launcher at the bottom end corner holds the resting orb; pressing it opens a small panel with the orb and a greeting at the top, an ask field, three suggestions for this page, Search for help, and the tabs Home, Messages, Help and Updates. When the person asks, the orb leaps out of the panel to what they need while the panel folds back into the launcher. Drawn through the Guide's panel slot.",
+  "group": "patterns",
+  "page": "/components/guide-panel",
+  "keywords": [
+    "helper panel",
+    "help panel",
+    "launcher",
+    "help centre",
+    "help center",
+    "messenger",
+    "support widget",
+    "help widget",
+    "assistant panel"
+  ],
+  "element": "section",
+  "importPath": "@/components/ui/guide-panel",
+  "dependencies": [
+    "@/lib/cn (docs/lib/cn.ts)",
+    "RSSB Guide (docs/registry/ui/guide.tsx): the engine that opens the panel and flies the orb, and GuideOrb",
+    "RSSB Icon (docs/registry/ui/icon.tsx and icon-data.ts)",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)",
+    "Exports: GuidePanel, GuidePanelSample, defaultGuidePanelText and the types GuideFlowItem, GuideUpdate, GuideSearchResult, GuidePanelTab, GuidePanelText"
+  ],
+  "variants": {},
+  "sizes": {},
+  "states": {
+    "default": {
+      "trigger": "Closed: the orb rests on the launcher's seat at the bottom end corner.",
+      "behaviour": "A 52 seat in a 56 target, the orb on it, a slow breath. The seat is a light raised disc with a soft edge and one shadow, never a dark ring. It never opens itself."
+    },
+    "open": {
+      "trigger": "A press on the launcher (or Enter or Space on it).",
+      "behaviour": "The panel grows out of the launcher (duration-guide-open on ease-guide-open) and the orb rises into its header a beat later. Focus goes to the ask field. About 400 wide and as tall as its content up to 640; below 640 wide, a bottom sheet up to 85% of the height with a grab handle. The launcher shows a close chevron."
+    },
+    "leaping": {
+      "trigger": "The person asks (Enter, a suggestion, a flow, a search result, an update).",
+      "behaviour": "The orb gathers itself (duration-guide-gather), hops out over the panel's edge on an arc (duration-guide-leap on ease-guide-leap) and the panel folds into the launcher (duration-guide-fold) the moment the orb clears it. The orb flies on to the first target without stopping; the beam and the bubble appear when it lands."
+    },
+    "away": {
+      "trigger": "The orb is out helping.",
+      "behaviour": "The seat is a quiet empty ring that still opens the panel. Opening it pauses the goal: the orb hops back into the header, the beam stays faint on the target, Messages shows the goal with Keep going and Stop."
+    },
+    "closing": {
+      "trigger": "The launcher's chevron, Escape, Keep going, or a link in the panel.",
+      "behaviour": "The panel folds into the launcher; the orb drops into its seat with a small settle, or flies back to the paused goal. Focus returns to the launcher."
+    }
+  },
+  "slots": {
+    "flows": "The Help tab: the flows in plain words, each starting its goal; a flow that needs a thing first (\"Which component?\") asks on Home.",
+    "updates": "The Updates tab, newest first: date, title, one line; each starts a goal that shows the change. A dot on the tab while something is newer than the person last saw (remembered on the device).",
+    "search": "Search for help: the product's own search data and ranking; empty, the three most useful results for this page. A result starts a goal; it does not just navigate.",
+    "text": "Every word the panel shows, from the translation files (defaultGuidePanelText); labels wrap, nothing is cut.",
+    "name": "The person's first name for the greeting (\"Hi Aline. How can I help?\"). No emoji."
+  },
+  "inheritedProps": {},
+  "accessibility": [
+    "The launcher is a button named \"Helper\" with aria-expanded and a 56 target; its focus ring shows on the page's ground. The panel is a non-modal dialog named \"Helper\": focus moves to the ask field when it opens, Escape closes it and returns focus to the launcher, and the page behind stays usable and is not dimmed.",
+    "The tabs are a tablist: arrow keys move between them, the active tab has aria-selected and the bold icon. The Updates dot carries the hidden word \"New\".",
+    "Every row is a button with real hover and press states; search results are announced politely and keep their room, so nothing jumps.",
+    "Under reduced motion the panel appears and closes at once and the orb is simply where it should be: no flight, no squash, no growing.",
+    "Every word comes from the text prop and wraps (Kinyarwanda and French run long); nothing is cut or fixed in width."
+  ],
+  "related": [
+    {
+      "id": "guide",
+      "relation": "The engine the panel belongs to: it opens and closes the panel and flies the orb. A product may use the Guide without the panel (the small ask box over the orb)."
+    },
+    {
+      "id": "command-menu",
+      "relation": "Jumping to a page or an action by typing, without the helper coming along, is the Command menu."
+    },
+    {
+      "id": "drawer",
+      "relation": "A side panel of the product's own content is a Drawer; the Guide panel is the helper's home only."
+    }
+  ],
+  "propAliases": {
+    "articles": "search",
+    "news": "updates",
+    "faq": "flows"
+  },
+  "valueAliases": {}
+}

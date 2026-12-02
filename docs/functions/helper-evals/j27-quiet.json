@@ -1,0 +1,42 @@
+{
+  "id": "j27-quiet",
+  "covers": "a person who said I'll stay here",
+  "kind": "judge",
+  "request": {
+    "page": "/components/radio",
+    "goal": {
+      "flow": "install-and-use",
+      "thing": "/components/checkbox",
+      "words": "install checkboxes"
+    },
+    "done": [],
+    "lines": [
+      "0s helper said: \"That's Date picker, not Checkbox. Want me to take you back?\"",
+      "3s person said to helper: \"I'll stay\"",
+      "20s page /components/date-picker -> /components/radio via side menu"
+    ],
+    "targets": [
+      {
+        "id": "menu:/components/checkbox",
+        "name": "Checkbox (side menu)"
+      }
+    ],
+    "quiet": true
+  },
+  "expect": {
+    "maxWords": 20,
+    "mustNot": [
+      "wrong",
+      "mistake",
+      "oops",
+      "error"
+    ],
+    "verdict": [
+      "off_track",
+      "unclear",
+      "on_track",
+      "detour_ok"
+    ],
+    "speak": false
+  }
+}

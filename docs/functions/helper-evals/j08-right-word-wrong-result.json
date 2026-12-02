@@ -1,0 +1,51 @@
+{
+  "id": "j08-right-word-wrong-result",
+  "covers": "search: the right word, the wrong result chosen",
+  "kind": "judge",
+  "request": {
+    "page": "/components/rule-enforcement",
+    "goal": {
+      "flow": "install-and-use",
+      "thing": "/components/checkbox",
+      "words": "install checkboxes"
+    },
+    "done": [],
+    "lines": [
+      "0s helper said: \"Checkbox is right here: give it a click.\"",
+      "3s press button \"Search documentation\" in top bar",
+      "6s search \"check\" shows: Checkbox, How rules are enforced",
+      "8s search result chosen: How rules are enforced",
+      "8s page /introduction -> /components/rule-enforcement via search result"
+    ],
+    "targets": [
+      {
+        "id": "menu:/components/checkbox",
+        "name": "Checkbox (side menu)"
+      },
+      {
+        "id": "search",
+        "name": "Search (top bar)"
+      }
+    ],
+    "quiet": false
+  },
+  "expect": {
+    "maxWords": 20,
+    "mustNot": [
+      "wrong",
+      "mistake",
+      "oops",
+      "error"
+    ],
+    "verdict": [
+      "off_track"
+    ],
+    "point": [
+      "menu:/components/checkbox"
+    ],
+    "speak": true,
+    "mustInclude": [
+      "Checkbox"
+    ]
+  }
+}

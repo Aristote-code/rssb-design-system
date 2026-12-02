@@ -196,14 +196,51 @@
       width: var(--size-rail);
       border-left: var(--border-width) solid var(--color-border);
     }
+    /* Sticky at the top, never taller than the window below where the rail starts (--rail-top is
+       measured by the Rail: the top bar's height at the top of the page, 0 once it has scrolled
+       away), so the last row always reaches the window's foot. The label stays; the list scrolls. */
     .docs-rail-inner {
       position: sticky;
       top: 0;
-      max-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      max-height: calc(100vh - var(--rail-top, 0px));
+      padding-top: var(--space-40);
+    }
+    .docs-rail-scroll {
+      flex: 1 1 auto;
+      min-height: 0;
       overflow-y: auto;
       overscroll-behavior: contain;
-      padding: var(--space-40) var(--space-24);
+      padding: var(--space-16) var(--space-24) var(--space-40);
     }
+  }
+
+  /* A scrolling list under a fixed heading (the side menu under the logo, the rail under its
+     label): rows come in and go out through a short fade and a soft blur at the top and the foot,
+     so the heading reads as fixed and nothing is cut by a hard edge. The veils never take a press. */
+  .docs-scroll-edges::before,
+  .docs-scroll-edges::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    z-index: 1;
+    height: var(--space-32);
+    pointer-events: none;
+    -webkit-backdrop-filter: blur(var(--space-4));
+    backdrop-filter: blur(var(--space-4));
+  }
+  .docs-scroll-edges::before {
+    top: 0;
+    background: linear-gradient(to bottom, var(--color-bg), transparent);
+    -webkit-mask-image: linear-gradient(to bottom, var(--color-bg) 25%, transparent);
+    mask-image: linear-gradient(to bottom, var(--color-bg) 25%, transparent);
+  }
+  .docs-scroll-edges::after {
+    bottom: 0;
+    background: linear-gradient(to top, var(--color-bg), transparent);
+    -webkit-mask-image: linear-gradient(to top, var(--color-bg) 25%, transparent);
+    mask-image: linear-gradient(to top, var(--color-bg) 25%, transparent);
   }
 
   /* Scroll box holding focusable controls: room for the whole focus ring (width + offset) on

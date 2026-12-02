@@ -1,0 +1,19 @@
+{
+  "id": "u32-owner-mcp",
+  "covers": "the owner's way of speaking",
+  "kind": "understand",
+  "request": {
+    "text": "I want it to, like, show me how to set up the MCP thing for my editor, the AI tools, you know",
+    "page": "/introduction",
+    "goal": null
+  },
+  "expect": {
+    "maxWords": 20,
+    "intent": [
+      "flow"
+    ],
+    "flow": [
+      "ai-tools"
+    ]
+  }
+}

@@ -110,6 +110,32 @@
       ]
     },
     {
+      "name": "microphone",
+      "source": "svg/rounded/video-audio-image/linear/microphone-2--7097d3687bbe.svg",
+      "sha256": "f50980a121e554d7",
+      "bulk": {
+        "source": "svg/rounded/video-audio-image/bulk/microphone-2--3d37d633f9fe.svg",
+        "sha256": "d46a302971feb764"
+      },
+      "bold": {
+        "source": "svg/rounded/video-audio-image/bold/microphone-2--8bf79cd4ba5a.svg",
+        "sha256": "fec49e5236e1c639"
+      },
+      "twotone": {
+        "source": "svg/rounded/video-audio-image/twotone/microphone-2--f187f1844c6a.svg",
+        "sha256": "029797e437a7e851"
+      },
+      "category": "document",
+      "keywords": [
+        "mic",
+        "talk",
+        "speak",
+        "voice",
+        "listen",
+        "record"
+      ]
+    },
+    {
       "name": "minus",
       "source": "svg/rounded/essential/linear/minus--f8f89a213666.svg",
       "sha256": "b855ed6cd1abff64",

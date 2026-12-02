@@ -1,0 +1,22 @@
+{
+  "id": "u33-owner-screen",
+  "covers": "the owner's way of speaking",
+  "kind": "understand",
+  "request": {
+    "text": "so mainly I need to build a screen, like a list of claims for the officers, where do I start",
+    "page": "/introduction",
+    "goal": null
+  },
+  "expect": {
+    "maxWords": 20,
+    "intent": [
+      "flow"
+    ],
+    "flow": [
+      "build-screen"
+    ],
+    "thing": [
+      "/components/list-page"
+    ]
+  }
+}

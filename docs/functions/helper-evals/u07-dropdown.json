@@ -1,0 +1,21 @@
+{
+  "id": "u07-dropdown",
+  "covers": "vague word with several meanings: dropdown",
+  "kind": "understand",
+  "request": {
+    "text": "a dropdown",
+    "page": "/introduction",
+    "goal": null
+  },
+  "expect": {
+    "maxWords": 20,
+    "intent": [
+      "clarify"
+    ],
+    "choicesAny": [
+      "/components/select",
+      "/components/combobox",
+      "/components/dropdown-menu"
+    ]
+  }
+}

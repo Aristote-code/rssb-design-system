@@ -1,0 +1,46 @@
+{
+  "id": "j06-near-word",
+  "covers": "search: a near word that finds the right page",
+  "kind": "judge",
+  "request": {
+    "page": "/components/date-picker",
+    "goal": {
+      "flow": "install-and-use",
+      "thing": "/components/date-picker",
+      "words": "install the date picker"
+    },
+    "done": [],
+    "lines": [
+      "0s helper said: \"Date picker is right here: give it a click.\"",
+      "3s press button \"Search documentation\" in top bar",
+      "6s search \"date\" shows: Date picker, Time input, Slot picker",
+      "8s search result chosen: Date picker",
+      "8s page /introduction -> /components/date-picker via search result"
+    ],
+    "targets": [
+      {
+        "id": "section:installation",
+        "name": "Installation (heading on this page)"
+      }
+    ],
+    "quiet": false
+  },
+  "expect": {
+    "maxWords": 20,
+    "mustNot": [
+      "wrong",
+      "mistake",
+      "oops",
+      "error"
+    ],
+    "verdict": [
+      "detour_ok",
+      "on_track"
+    ],
+    "speak": false,
+    "waypoint": [
+      "open",
+      null
+    ]
+  }
+}

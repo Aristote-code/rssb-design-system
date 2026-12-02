@@ -1,0 +1,47 @@
+{
+  "id": "j16-screen-wrong",
+  "covers": "usual wrong turn: single components instead of a pattern",
+  "kind": "judge",
+  "request": {
+    "page": "/components/table",
+    "goal": {
+      "flow": "build-screen",
+      "thing": "/components/list-page",
+      "words": "a list of claims"
+    },
+    "done": [],
+    "lines": [
+      "0s helper said: \"Prompt to layout guide is right here: give it a click.\"",
+      "5s press link \"Table\" in side menu",
+      "5s page /introduction -> /components/table via side menu"
+    ],
+    "targets": [
+      {
+        "id": "menu:/components/prompt-to-layout",
+        "name": "Prompt to layout guide (side menu)"
+      },
+      {
+        "id": "menu:/components/list-page",
+        "name": "List page (side menu)"
+      }
+    ],
+    "quiet": false
+  },
+  "expect": {
+    "maxWords": 20,
+    "mustNot": [
+      "wrong",
+      "mistake",
+      "oops",
+      "error"
+    ],
+    "verdict": [
+      "off_track",
+      "detour_ok"
+    ],
+    "point": [
+      "menu:/components/prompt-to-layout",
+      "menu:/components/list-page"
+    ]
+  }
+}

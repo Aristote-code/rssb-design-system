@@ -1,0 +1,22 @@
+{
+  "id": "u30-owner-install",
+  "covers": "the owner's way of speaking (long, spoken)",
+  "kind": "understand",
+  "request": {
+    "text": "okay so I come and I say, maybe I need to install checkboxes, like the checkbox thing, so it can be in my product",
+    "page": "/introduction",
+    "goal": null
+  },
+  "expect": {
+    "maxWords": 20,
+    "intent": [
+      "flow"
+    ],
+    "flow": [
+      "install-and-use"
+    ],
+    "thing": [
+      "/components/checkbox"
+    ]
+  }
+}

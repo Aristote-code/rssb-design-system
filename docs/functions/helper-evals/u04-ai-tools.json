@@ -1,0 +1,19 @@
+{
+  "id": "u04-ai-tools",
+  "covers": "happy path: ai-tools",
+  "kind": "understand",
+  "request": {
+    "text": "set up my AI tools",
+    "page": "/introduction",
+    "goal": null
+  },
+  "expect": {
+    "maxWords": 20,
+    "intent": [
+      "flow"
+    ],
+    "flow": [
+      "ai-tools"
+    ]
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "id": "j24-changed-wrong",
+  "covers": "usual wrong turn: Colour instead of Gradients",
+  "kind": "judge",
+  "request": {
+    "page": "/foundations/colour",
+    "goal": {
+      "flow": "what-changed",
+      "thing": "/foundations/gradients",
+      "words": "what changed in gradients"
+    },
+    "done": [],
+    "lines": [
+      "0s helper said: \"Gradients is right here: give it a click.\"",
+      "4s press link \"Colour\" in side menu",
+      "4s page /introduction -> /foundations/colour via side menu"
+    ],
+    "targets": [
+      {
+        "id": "menu:/foundations/gradients",
+        "name": "Gradients (side menu)"
+      }
+    ],
+    "quiet": false
+  },
+  "expect": {
+    "maxWords": 20,
+    "mustNot": [
+      "wrong",
+      "mistake",
+      "oops",
+      "error"
+    ],
+    "verdict": [
+      "off_track"
+    ],
+    "point": [
+      "menu:/foundations/gradients"
+    ],
+    "speak": true,
+    "mustInclude": [
+      "Gradients"
+    ]
+  }
+}

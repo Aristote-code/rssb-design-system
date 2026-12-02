@@ -1,0 +1,22 @@
+{
+  "id": "u34-owner-colour",
+  "covers": "the owner's way of speaking",
+  "kind": "understand",
+  "request": {
+    "text": "can you show me where the colours are, the indigo one, because I need to copy it",
+    "page": "/introduction",
+    "goal": null
+  },
+  "expect": {
+    "maxWords": 20,
+    "intent": [
+      "flow"
+    ],
+    "flow": [
+      "copy-token"
+    ],
+    "thing": [
+      "/foundations/colour"
+    ]
+  }
+}

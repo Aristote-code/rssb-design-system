@@ -1,0 +1,19 @@
+{
+  "id": "u05-mcp-cursor",
+  "covers": "ai-tools in other words",
+  "kind": "understand",
+  "request": {
+    "text": "connect the MCP server to Cursor",
+    "page": "/introduction",
+    "goal": null
+  },
+  "expect": {
+    "maxWords": 20,
+    "intent": [
+      "flow"
+    ],
+    "flow": [
+      "ai-tools"
+    ]
+  }
+}

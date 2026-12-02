@@ -1,0 +1,23 @@
+{
+  "id": "u31-owner-repair",
+  "covers": "the owner's way of speaking, with a repair",
+  "kind": "understand",
+  "request": {
+    "text": "let's say I'm doing a form and I need, um, the people to pick more than one, no wait, just one option from a few",
+    "page": "/introduction",
+    "goal": null
+  },
+  "expect": {
+    "maxWords": 20,
+    "intent": [
+      "flow"
+    ],
+    "flow": [
+      "choose-component",
+      "install-and-use"
+    ],
+    "thing": [
+      "/components/radio"
+    ]
+  }
+}

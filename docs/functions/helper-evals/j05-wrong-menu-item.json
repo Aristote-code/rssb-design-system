@@ -1,0 +1,49 @@
+{
+  "id": "j05-wrong-menu-item",
+  "covers": "usual wrong turn: the wrong menu item",
+  "kind": "judge",
+  "request": {
+    "page": "/components/radio",
+    "goal": {
+      "flow": "install-and-use",
+      "thing": "/components/checkbox",
+      "words": "install checkboxes"
+    },
+    "done": [],
+    "lines": [
+      "0s helper said: \"Checkbox is right here: give it a click.\"",
+      "5s press link \"Radio\" in side menu",
+      "5s page /introduction -> /components/radio via side menu"
+    ],
+    "targets": [
+      {
+        "id": "menu:/components/checkbox",
+        "name": "Checkbox (side menu)"
+      },
+      {
+        "id": "menu:/components/radio",
+        "name": "Radio (side menu)"
+      }
+    ],
+    "quiet": false
+  },
+  "expect": {
+    "maxWords": 20,
+    "mustNot": [
+      "wrong",
+      "mistake",
+      "oops",
+      "error"
+    ],
+    "verdict": [
+      "off_track"
+    ],
+    "point": [
+      "menu:/components/checkbox"
+    ],
+    "speak": true,
+    "mustInclude": [
+      "Checkbox"
+    ]
+  }
+}

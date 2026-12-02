@@ -1,0 +1,19 @@
+{
+  "id": "u28-stop",
+  "covers": "stop",
+  "kind": "understand",
+  "request": {
+    "text": "no thanks, I'm done",
+    "page": "/introduction",
+    "goal": {
+      "flow": "install-and-use",
+      "thing": "/components/checkbox"
+    }
+  },
+  "expect": {
+    "maxWords": 20,
+    "intent": [
+      "stop"
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "u19-gradients-changed",
+  "covers": "happy path: what-changed (gradients)",
+  "kind": "understand",
+  "request": {
+    "text": "what changed in the gradients",
+    "page": "/introduction",
+    "goal": null
+  },
+  "expect": {
+    "maxWords": 20,
+    "intent": [
+      "flow"
+    ],
+    "flow": [
+      "what-changed"
+    ],
+    "thing": [
+      "/foundations/gradients"
+    ]
+  }
+}

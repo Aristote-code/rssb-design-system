@@ -1,0 +1,42 @@
+{
+  "id": "j22-sms-wrong",
+  "covers": "usual wrong turn: the preview component",
+  "kind": "judge",
+  "request": {
+    "page": "/components/sms-preview",
+    "goal": {
+      "flow": "write-message",
+      "thing": "/components/text-message",
+      "words": "write an SMS"
+    },
+    "done": [],
+    "lines": [
+      "0s helper said: \"Text message is right here: give it a click.\"",
+      "5s press link \"Text message preview\" in side menu",
+      "5s page /introduction -> /components/sms-preview via side menu"
+    ],
+    "targets": [
+      {
+        "id": "menu:/components/text-message",
+        "name": "Text message (side menu)"
+      }
+    ],
+    "quiet": false
+  },
+  "expect": {
+    "maxWords": 20,
+    "mustNot": [
+      "wrong",
+      "mistake",
+      "oops",
+      "error"
+    ],
+    "verdict": [
+      "off_track",
+      "detour_ok"
+    ],
+    "point": [
+      "menu:/components/text-message"
+    ]
+  }
+}

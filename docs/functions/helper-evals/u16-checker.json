@@ -1,0 +1,19 @@
+{
+  "id": "u16-checker",
+  "covers": "happy path: checker",
+  "kind": "understand",
+  "request": {
+    "text": "how do I check my code against the rules",
+    "page": "/introduction",
+    "goal": null
+  },
+  "expect": {
+    "maxWords": 20,
+    "intent": [
+      "flow"
+    ],
+    "flow": [
+      "checker"
+    ]
+  }
+}

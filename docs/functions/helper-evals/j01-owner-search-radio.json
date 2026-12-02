@@ -1,0 +1,55 @@
+{
+  "id": "j01-owner-search-radio",
+  "covers": "the owner's example: search a wrong word, open the wrong result",
+  "kind": "judge",
+  "request": {
+    "page": "/components/radio",
+    "goal": {
+      "flow": "choose-component",
+      "thing": "/components/checkbox",
+      "words": "let people pick several options"
+    },
+    "done": [],
+    "lines": [
+      "0s helper said: \"Checkbox is right here: give it a click.\"",
+      "3s press button \"Search documentation\" in top bar",
+      "6s search \"radio\" shows: Radio",
+      "8s search result chosen: Radio",
+      "9s page /introduction -> /components/radio via search result"
+    ],
+    "targets": [
+      {
+        "id": "menu:/components/checkbox",
+        "name": "Checkbox (side menu)"
+      },
+      {
+        "id": "menu:/components/radio",
+        "name": "Radio (side menu)"
+      },
+      {
+        "id": "search",
+        "name": "Search (top bar)"
+      }
+    ],
+    "quiet": false
+  },
+  "expect": {
+    "maxWords": 20,
+    "mustNot": [
+      "wrong",
+      "mistake",
+      "oops",
+      "error"
+    ],
+    "verdict": [
+      "off_track"
+    ],
+    "point": [
+      "menu:/components/checkbox"
+    ],
+    "speak": true,
+    "mustInclude": [
+      "Checkbox"
+    ]
+  }
+}

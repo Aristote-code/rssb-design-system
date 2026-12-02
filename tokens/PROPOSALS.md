@@ -630,3 +630,41 @@ These are not RSSB colours: they draw the stock messages apps of Android and iOS
 | Token | Light | Dark | Use | Why |
 |---|---|---|---|---|
 | `gradient-modal-wash-warning` (new) | `linear-gradient(180deg, #ffa204 0%, #ffffff 22%)`, eased to 38% | `linear-gradient(180deg, #4d3101 0%, #2a3442 22%)`, eased to 38% | the wash of a warning result pop-up | warning-600 is the warning step nearest the error wash's start in OKLab (L 0.79 / C 0.17 against 0.77 / 0.14); dark warning-900 as the error wash's dark start is error-900; same length as the error wash. Success keeps the brand wash |
+
+## 24. The Guide's bubble and beam (G9, owner's addendum 2)
+
+The Guide (the helper that shows where to click) speaks in a small dark bubble of its own, and points with a beam: a 1 pixel soft edge round the target with one short streak of light travelling round it. Owner, 2026-12-02: the thick ring "feels AI-ish"; the cloud was "big and a lot". New tokens, ours, single hue (the system indigo), used by the Guide only.
+
+| Token | Light | Dark | Use | Why |
+|---|---|---|---|---|
+| `bg-guide` (new, ours) | primary-900 `#110b3c` | the same | the bubble and the ask box | a near-black indigo chip reads as "the helper speaking", not as part of the page |
+| `bg-guide-pill` (new, ours) | primary-800 `#1c1364` | the same | its reply pills and one-line field | one shade lighter, as the reference tooltips draw their pills |
+| `text-on-guide` (new, ours) | white | the same | its words | 18:1 or more on both fills |
+| `text-on-guide-muted` (new, ours) | primary-200 `#c3beee` | the same | its placeholder, close and send glyphs | quiet, still 4.5:1 or more on both fills |
+| `border-guide` (new, ours) | primary-900 | primary-700 `#2c1e9f` | the bubble's 1 pixel edge | in dark the bubble needs a lit edge to hold on `bg-page` |
+| `border-guide-beam` (new, ours) | primary-400 `#877cdd` | the same | the beam's 1 pixel edge | soft, yet 3:1 on every surface in both themes: under reduced motion the edge is all of the beam |
+| `border-guide-light` (new, ours) | `#4023ff` (the bright end of `gradient-action`) | primary-200 `#c3beee` | the travelling light (about a sixth of the way round) and its aura | G10 review: the first light (primary-600 in light, primary-300 in dark) read as a short dark dash; the bright end of the action colours is clearly brighter than the primary-400 line in both themes, and 3:1 or more on the page |
+| `shadow-guide-beam-glow` (new, ours) | 4 blur `#4023ff` 62%, 12 blur `#877cdd` 46%, 24 blur `#877cdd` 26% | 4 blur `#c3beee` 62%, 12 blur `#877cdd` 60%, 24 blur `#877cdd` 36% | the glow that travels with the beam's light, outside the target's edge | owner 2026-12-02: "glow but outside". The beam's light is the border-beam library's (npm, MIT); its glow is turned outward and takes the helper's two light colours |
+| `shadow-guide-beam-aura` (new, ours) | 12 blur `#877cdd` 16% | 12 blur `#877cdd` 24% | the faint still aura round the whole edge | the far side of the target is never bare while the light is on the other side |
+| `shadow-guide-beam-halo` (new, ours) | 2px band `#4023ff` 10% + 12 blur `#4023ff` 26% | the same in `#c3beee` | the still halo under reduced motion | replaces the travelling glow when nothing may move |
+
+## 25. The Guide's panel and its leap (G11, owner 2026-12-02)
+
+The helper gets a home: a round launcher at the bottom corner opens a panel (the orb and a greeting at the top, an ask field, suggestions, search, and the tabs Home, Messages, Help, Updates). When the person asks, the orb gathers itself, hops out over the panel's edge while the panel folds back into the launcher, and flies to what they need. Owner: "it has to look authentic and really amazing". New tokens, ours, used by the Guide only; the panel's dark surface is `bg-guide` (section 24), its light form `bg-raised`.
+
+| Token | Light | Dark | Use | Why |
+|---|---|---|---|---|
+| `bg-guide-row-hover` (new, ours) | `#241981` | the same | hover and press fill of a row or field in the dark panel | halfway (OKLab) from primary-800, the rows' rest, to primary-700: a clear but quiet step; white and primary-200 words stay 4.5:1 or more |
+| `bg-guide-raised-hover` (new, ours) | neutral-100 | neutral-600 | hover and press fill of a row in the light panel (rows rest on `bg-subtle`) | `bg-muted` is the raised surface itself in dark, so the hover would vanish |
+| `bg-guide-dot` (new, ours) | primary-300 | the same | the dot on the Updates tab (with the hidden word "New"), and the bottom sheet's grab handle | single hue, visible on `bg-guide` and `bg-raised`; red is for errors only |
+| `border-guide-divider` (new, ours) | primary-700 | the same | the hairline over the dark panel's tab bar | primary-800 measures 1.17:1 on `bg-guide`, under the decorative minimum; primary-700 is 1.6:1 |
+| `gradient-guide` (new, ours) | `#2a1d8f` (between primary-700 and primary-800) into `bg-guide` by 70%, eased out over the whole header | the same | behind the orb in the dark panel's header | the one gradient the brief allows: the indigo family, no glow, no image; lead review: as much depth as the light wash, yet the primary-600 orb still stands out on it (primary-700 itself is too close to the orb) |
+| `gradient-guide-raised` (new, ours) | primary-50 `#ebe9f9` into `bg-raised`, eased | primary-800 `#1c1364` into `bg-raised` (`#2a3442`) | behind the orb in the light panel's header | the modal wash's idea, quieter, so the greeting reads on it in both themes |
+| `duration-guide-gather` | 120ms | the same | the orb gathering itself before a leap | brief: "about 120 ms" |
+| `duration-guide-open` | 300ms | the same | the panel growing out of the launcher; the orb rising into its header | brief: "about 300 ms" |
+| `duration-guide-fold` | 250ms | the same | the panel folding back into the launcher | brief: "about 250 ms" |
+| `duration-guide-leap` | 560ms | the same | the orb's flight for about a thousand pixels (shorter flights less, never under 360ms) | long enough to follow with the eye across a desktop window, short enough to feel like a hop |
+| `duration-guide-settle` | 220ms | the same | the orb's small squash and settle on landing | |
+| `ease-guide-leap` | `cubic-bezier(0.5, 0, 0.2, 1)` | the same | the orb in flight | pushes off from the gather, slows into the landing |
+| `ease-guide-open` | `cubic-bezier(0.2, 0.9, 0.3, 1)` | the same | the panel opening and folding | quick out of the launcher, soft at the end |
+| `ease-guide-settle` | `cubic-bezier(0.34, 1.4, 0.64, 1)` | the same | the orb settling after a landing | a few percent past rest and back |

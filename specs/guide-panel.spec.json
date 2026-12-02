@@ -1,0 +1,744 @@
+{
+  "name": "GuidePanel",
+  "title": "Guide panel",
+  "id": "guide-panel",
+  "status": "approved",
+  "summary": "The helper's home: a round launcher at the bottom end corner holds the resting orb; pressing it opens a small panel with the orb and a greeting at the top, an ask field, three suggestions for this page, Search for help, and the tabs Home, Messages, Help and Updates. When the person asks, the orb leaps out of the panel to what they need while the panel folds back into the launcher. Drawn through the Guide's panel slot.",
+  "group": "patterns",
+  "page": "/components/guide-panel",
+  "generated": {
+    "by": "docs/scripts/build-specs.mjs",
+    "from": [
+      "docs/registry/ui/guide-panel.tsx",
+      "tokens/tokens.json",
+      "docs/scripts/spec-meta/guide-panel.json",
+      "docs/node_modules/@types/react/index.d.ts"
+    ],
+    "regenerate": "cd docs && npm run specs",
+    "note": "Generated file. Do not edit by hand; change the sources and regenerate."
+  },
+  "themes": {
+    "light": "Values from the RSSB Figma file (exceptions in tokens/PROPOSALS.md).",
+    "dark": "PROPOSAL, not yet in Figma (tokens/PROPOSALS.md section 1). Use the semantic tokens; never hard-code a dark value."
+  },
+  "import": {
+    "statement": "import { GuidePanel } from \"@/components/ui/guide-panel\";",
+    "path": "@/components/ui/guide-panel",
+    "registry": "docs/registry/ui/guide-panel.tsx",
+    "howToInstall": "Copy docs/registry/ui/guide-panel.tsx to components/ui/guide-panel.tsx unchanged.",
+    "dependencies": [
+      "@/lib/cn (docs/lib/cn.ts)",
+      "RSSB Guide (docs/registry/ui/guide.tsx): the engine that opens the panel and flies the orb, and GuideOrb",
+      "RSSB Icon (docs/registry/ui/icon.tsx and icon-data.ts)",
+      "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)",
+      "Exports: GuidePanel, GuidePanelSample, defaultGuidePanelText and the types GuideFlowItem, GuideUpdate, GuideSearchResult, GuidePanelTab, GuidePanelText"
+    ]
+  },
+  "element": "section",
+  "replacesElements": [],
+  "extends": [
+    "GuidePanelSlotProps"
+  ],
+  "props": [
+    {
+      "name": "flows",
+      "type": "GuideFlowItem[]",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "The Help tab: the flows, each starting its goal."
+    },
+    {
+      "name": "updates",
+      "type": "GuideUpdate[]",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "The Updates tab, newest first."
+    },
+    {
+      "name": "search",
+      "type": "(query: string) => GuideSearchResult[]",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "Search for help: the site's results for a query (\"\" gives the three most useful for this page)."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "The person's first name, for the greeting (\"Hi Aline. How can I help?\")."
+    },
+    {
+      "name": "noticesHref",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "Where \"What the helper notices\" links to."
+    },
+    {
+      "name": "text",
+      "type": "Partial<GuidePanelText>",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "Every word, from the translation files."
+    },
+    {
+      "name": "seenKey",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "localStorage key of the newest update the person has seen."
+    }
+  ],
+  "parts": [
+    {
+      "name": "GuidePanelSample",
+      "description": "The panel drawn in place, standing still, with its orb in the header: for the docs and design review. Its rows do nothing.",
+      "propsType": "GuidePanelSampleProps",
+      "extends": [
+        "Omit<GuidePanelProps, keyof GuidePanelSlotProps>"
+      ],
+      "props": [
+        {
+          "name": "flows",
+          "type": "GuideFlowItem[]",
+          "default": null,
+          "required": false,
+          "source": "own",
+          "description": "The Help tab: the flows, each starting its goal."
+        },
+        {
+          "name": "updates",
+          "type": "GuideUpdate[]",
+          "default": null,
+          "required": false,
+          "source": "own",
+          "description": "The Updates tab, newest first."
+        },
+        {
+          "name": "search",
+          "type": "(query: string) => GuideSearchResult[]",
+          "default": null,
+          "required": false,
+          "source": "own",
+          "description": "Search for help: the site's results for a query (\"\" gives the three most useful for this page)."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "default": null,
+          "required": false,
+          "source": "own",
+          "description": "The person's first name, for the greeting (\"Hi Aline. How can I help?\")."
+        },
+        {
+          "name": "noticesHref",
+          "type": "string",
+          "default": null,
+          "required": false,
+          "source": "own",
+          "description": "Where \"What the helper notices\" links to."
+        },
+        {
+          "name": "text",
+          "type": "Partial<GuidePanelText>",
+          "default": null,
+          "required": false,
+          "source": "own",
+          "description": "Every word, from the translation files."
+        },
+        {
+          "name": "seenKey",
+          "type": "string",
+          "default": null,
+          "required": false,
+          "source": "own",
+          "description": "localStorage key of the newest update the person has seen."
+        },
+        {
+          "name": "surface",
+          "type": "GuideSurface",
+          "default": "inverse",
+          "required": false,
+          "source": "own",
+          "description": ""
+        },
+        {
+          "name": "suggestions",
+          "type": "GuidePanelSlotProps[\"suggestions\"]",
+          "default": "[]",
+          "required": false,
+          "source": "own",
+          "description": ""
+        },
+        {
+          "name": "messages",
+          "type": "GuidePanelSlotProps[\"messages\"]",
+          "default": "[]",
+          "required": false,
+          "source": "own",
+          "description": ""
+        },
+        {
+          "name": "goal",
+          "type": "GuidePanelSlotProps[\"goal\"]",
+          "default": null,
+          "required": false,
+          "source": "own",
+          "description": ""
+        },
+        {
+          "name": "tab",
+          "type": "\"home\" | \"messages\" | \"help\" | \"updates\"",
+          "values": [
+            "home",
+            "messages",
+            "help",
+            "updates"
+          ],
+          "default": "home",
+          "required": false,
+          "source": "own",
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "default": null,
+          "required": false,
+          "source": "own",
+          "description": ""
+        }
+      ],
+      "htmlAttributes": null
+    }
+  ],
+  "words": {
+    "type": "GuidePanelText",
+    "defaults": "defaultGuidePanelText",
+    "provider": "GuidePanelTextProvider",
+    "items": [
+      {
+        "name": "greeting",
+        "type": "string",
+        "description": "",
+        "default": "How can I help?"
+      },
+      {
+        "name": "greetingNamed",
+        "type": "string",
+        "description": "",
+        "default": "Hi {name}. How can I help?"
+      },
+      {
+        "name": "askPlaceholder",
+        "type": "string",
+        "description": "",
+        "default": "Ask or search"
+      },
+      {
+        "name": "suggestionsTitle",
+        "type": "string",
+        "description": "",
+        "default": "For this page"
+      },
+      {
+        "name": "searchTitle",
+        "type": "string",
+        "description": "",
+        "default": "Search for help"
+      },
+      {
+        "name": "searchPlaceholder",
+        "type": "string",
+        "description": "",
+        "default": "Search pages"
+      },
+      {
+        "name": "noResults",
+        "type": "string",
+        "description": "",
+        "default": "Nothing found. Try another word."
+      },
+      {
+        "name": "home",
+        "type": "string",
+        "description": "",
+        "default": "Home"
+      },
+      {
+        "name": "messages",
+        "type": "string",
+        "description": "",
+        "default": "Messages"
+      },
+      {
+        "name": "help",
+        "type": "string",
+        "description": "",
+        "default": "Help"
+      },
+      {
+        "name": "updates",
+        "type": "string",
+        "description": "",
+        "default": "Updates"
+      },
+      {
+        "name": "newUpdate",
+        "type": "string",
+        "description": "",
+        "default": "New"
+      },
+      {
+        "name": "messagesEmpty",
+        "type": "string",
+        "description": "",
+        "default": "Nothing yet. Ask me anything and our exchange shows here."
+      },
+      {
+        "name": "you",
+        "type": "string",
+        "description": "",
+        "default": "You"
+      },
+      {
+        "name": "helper",
+        "type": "string",
+        "description": "",
+        "default": "Helper"
+      },
+      {
+        "name": "goalTitle",
+        "type": "string",
+        "description": "",
+        "default": "Helping you with"
+      },
+      {
+        "name": "keepGoing",
+        "type": "string",
+        "description": "",
+        "default": "Keep going"
+      },
+      {
+        "name": "stop",
+        "type": "string",
+        "description": "",
+        "default": "Stop"
+      },
+      {
+        "name": "replyPlaceholder",
+        "type": "string",
+        "description": "",
+        "default": "Reply to the helper"
+      },
+      {
+        "name": "helpTitle",
+        "type": "string",
+        "description": "",
+        "default": "Things I can walk you through"
+      },
+      {
+        "name": "notices",
+        "type": "string",
+        "description": "",
+        "default": "What the helper notices"
+      },
+      {
+        "name": "updatesTitle",
+        "type": "string",
+        "description": "",
+        "default": "What changed"
+      },
+      {
+        "name": "close",
+        "type": "string",
+        "description": "",
+        "default": "Close the helper"
+      },
+      {
+        "name": "send",
+        "type": "string",
+        "description": "",
+        "default": "Send"
+      },
+      {
+        "name": "hide",
+        "type": "string",
+        "description": "",
+        "default": "Hide the helper"
+      }
+    ]
+  },
+  "variants": [],
+  "sizes": [],
+  "states": [
+    {
+      "name": "default",
+      "trigger": "Closed: the orb rests on the launcher's seat at the bottom end corner.",
+      "behaviour": "A 52 seat in a 56 target, the orb on it, a slow breath. The seat is a light raised disc with a soft edge and one shadow, never a dark ring. It never opens itself."
+    },
+    {
+      "name": "open",
+      "trigger": "A press on the launcher (or Enter or Space on it).",
+      "behaviour": "The panel grows out of the launcher (duration-guide-open on ease-guide-open) and the orb rises into its header a beat later. Focus goes to the ask field. About 400 wide and as tall as its content up to 640; below 640 wide, a bottom sheet up to 85% of the height with a grab handle. The launcher shows a close chevron."
+    },
+    {
+      "name": "leaping",
+      "trigger": "The person asks (Enter, a suggestion, a flow, a search result, an update).",
+      "behaviour": "The orb gathers itself (duration-guide-gather), hops out over the panel's edge on an arc (duration-guide-leap on ease-guide-leap) and the panel folds into the launcher (duration-guide-fold) the moment the orb clears it. The orb flies on to the first target without stopping; the beam and the bubble appear when it lands."
+    },
+    {
+      "name": "away",
+      "trigger": "The orb is out helping.",
+      "behaviour": "The seat is a quiet empty ring that still opens the panel. Opening it pauses the goal: the orb hops back into the header, the beam stays faint on the target, Messages shows the goal with Keep going and Stop."
+    },
+    {
+      "name": "closing",
+      "trigger": "The launcher's chevron, Escape, Keep going, or a link in the panel.",
+      "behaviour": "The panel folds into the launcher; the orb drops into its seat with a small settle, or flies back to the paused goal. Focus returns to the launcher."
+    }
+  ],
+  "slots": [
+    {
+      "name": "flows",
+      "description": "The Help tab: the flows in plain words, each starting its goal; a flow that needs a thing first (\"Which component?\") asks on Home."
+    },
+    {
+      "name": "updates",
+      "description": "The Updates tab, newest first: date, title, one line; each starts a goal that shows the change. A dot on the tab while something is newer than the person last saw (remembered on the device)."
+    },
+    {
+      "name": "search",
+      "description": "Search for help: the product's own search data and ranking; empty, the three most useful results for this page. A result starts a goal; it does not just navigate."
+    },
+    {
+      "name": "text",
+      "description": "Every word the panel shows, from the translation files (defaultGuidePanelText); labels wrap, nothing is cut."
+    },
+    {
+      "name": "name",
+      "description": "The person's first name for the greeting (\"Hi Aline. How can I help?\"). No emoji."
+    }
+  ],
+  "sharedTokens": [],
+  "accessibility": [
+    "The launcher is a button named \"Helper\" with aria-expanded and a 56 target; its focus ring shows on the page's ground. The panel is a non-modal dialog named \"Helper\": focus moves to the ask field when it opens, Escape closes it and returns focus to the launcher, and the page behind stays usable and is not dimmed.",
+    "The tabs are a tablist: arrow keys move between them, the active tab has aria-selected and the bold icon. The Updates dot carries the hidden word \"New\".",
+    "Every row is a button with real hover and press states; search results are announced politely and keep their room, so nothing jumps.",
+    "Under reduced motion the panel appears and closes at once and the orb is simply where it should be: no flight, no squash, no growing.",
+    "Every word comes from the text prop and wraps (Kinyarwanda and French run long); nothing is cut or fixed in width."
+  ],
+  "devWarnings": [],
+  "related": [
+    {
+      "id": "guide",
+      "relation": "The engine the panel belongs to: it opens and closes the panel and flies the orb. A product may use the Guide without the panel (the small ask box over the orb).",
+      "available": true
+    },
+    {
+      "id": "command-menu",
+      "relation": "Jumping to a page or an action by typing, without the helper coming along, is the Command menu.",
+      "available": true
+    },
+    {
+      "id": "drawer",
+      "relation": "A side panel of the product's own content is a Drawer; the Guide panel is the helper's home only.",
+      "available": true
+    }
+  ],
+  "propAliases": {
+    "articles": "search",
+    "news": "updates",
+    "faq": "flows"
+  },
+  "valueAliases": {},
+  "htmlAttributes": [
+    "about",
+    "accessKey",
+    "aria-activedescendant",
+    "aria-atomic",
+    "aria-autocomplete",
+    "aria-braillelabel",
+    "aria-brailleroledescription",
+    "aria-busy",
+    "aria-checked",
+    "aria-colcount",
+    "aria-colindex",
+    "aria-colindextext",
+    "aria-colspan",
+    "aria-controls",
+    "aria-current",
+    "aria-describedby",
+    "aria-description",
+    "aria-details",
+    "aria-disabled",
+    "aria-dropeffect",
+    "aria-errormessage",
+    "aria-expanded",
+    "aria-flowto",
+    "aria-grabbed",
+    "aria-haspopup",
+    "aria-hidden",
+    "aria-invalid",
+    "aria-keyshortcuts",
+    "aria-label",
+    "aria-labelledby",
+    "aria-level",
+    "aria-live",
+    "aria-modal",
+    "aria-multiline",
+    "aria-multiselectable",
+    "aria-orientation",
+    "aria-owns",
+    "aria-placeholder",
+    "aria-posinset",
+    "aria-pressed",
+    "aria-readonly",
+    "aria-relevant",
+    "aria-required",
+    "aria-roledescription",
+    "aria-rowcount",
+    "aria-rowindex",
+    "aria-rowindextext",
+    "aria-rowspan",
+    "aria-selected",
+    "aria-setsize",
+    "aria-sort",
+    "aria-valuemax",
+    "aria-valuemin",
+    "aria-valuenow",
+    "aria-valuetext",
+    "autoCapitalize",
+    "autoCorrect",
+    "autoFocus",
+    "autoSave",
+    "children",
+    "className",
+    "color",
+    "content",
+    "contentEditable",
+    "contextMenu",
+    "dangerouslySetInnerHTML",
+    "datatype",
+    "defaultChecked",
+    "defaultValue",
+    "dir",
+    "draggable",
+    "enterKeyHint",
+    "exportparts",
+    "hidden",
+    "id",
+    "inert",
+    "inlist",
+    "inputMode",
+    "is",
+    "itemID",
+    "itemProp",
+    "itemRef",
+    "itemScope",
+    "itemType",
+    "lang",
+    "nonce",
+    "onAbort",
+    "onAbortCapture",
+    "onAnimationEnd",
+    "onAnimationEndCapture",
+    "onAnimationIteration",
+    "onAnimationIterationCapture",
+    "onAnimationStart",
+    "onAnimationStartCapture",
+    "onAuxClick",
+    "onAuxClickCapture",
+    "onBeforeInput",
+    "onBeforeInputCapture",
+    "onBeforeToggle",
+    "onBlur",
+    "onBlurCapture",
+    "onCanPlay",
+    "onCanPlayCapture",
+    "onCanPlayThrough",
+    "onCanPlayThroughCapture",
+    "onChange",
+    "onChangeCapture",
+    "onClick",
+    "onClickCapture",
+    "onCompositionEnd",
+    "onCompositionEndCapture",
+    "onCompositionStart",
+    "onCompositionStartCapture",
+    "onCompositionUpdate",
+    "onCompositionUpdateCapture",
+    "onContextMenu",
+    "onContextMenuCapture",
+    "onCopy",
+    "onCopyCapture",
+    "onCut",
+    "onCutCapture",
+    "onDoubleClick",
+    "onDoubleClickCapture",
+    "onDrag",
+    "onDragCapture",
+    "onDragEnd",
+    "onDragEndCapture",
+    "onDragEnter",
+    "onDragEnterCapture",
+    "onDragExit",
+    "onDragExitCapture",
+    "onDragLeave",
+    "onDragLeaveCapture",
+    "onDragOver",
+    "onDragOverCapture",
+    "onDragStart",
+    "onDragStartCapture",
+    "onDrop",
+    "onDropCapture",
+    "onDurationChange",
+    "onDurationChangeCapture",
+    "onEmptied",
+    "onEmptiedCapture",
+    "onEncrypted",
+    "onEncryptedCapture",
+    "onEnded",
+    "onEndedCapture",
+    "onError",
+    "onErrorCapture",
+    "onFocus",
+    "onFocusCapture",
+    "onGotPointerCapture",
+    "onGotPointerCaptureCapture",
+    "onInput",
+    "onInputCapture",
+    "onInvalid",
+    "onInvalidCapture",
+    "onKeyDown",
+    "onKeyDownCapture",
+    "onKeyPress",
+    "onKeyPressCapture",
+    "onKeyUp",
+    "onKeyUpCapture",
+    "onLoad",
+    "onLoadCapture",
+    "onLoadStart",
+    "onLoadStartCapture",
+    "onLoadedData",
+    "onLoadedDataCapture",
+    "onLoadedMetadata",
+    "onLoadedMetadataCapture",
+    "onLostPointerCapture",
+    "onLostPointerCaptureCapture",
+    "onMouseDown",
+    "onMouseDownCapture",
+    "onMouseEnter",
+    "onMouseLeave",
+    "onMouseMove",
+    "onMouseMoveCapture",
+    "onMouseOut",
+    "onMouseOutCapture",
+    "onMouseOver",
+    "onMouseOverCapture",
+    "onMouseUp",
+    "onMouseUpCapture",
+    "onPaste",
+    "onPasteCapture",
+    "onPause",
+    "onPauseCapture",
+    "onPlay",
+    "onPlayCapture",
+    "onPlaying",
+    "onPlayingCapture",
+    "onPointerCancel",
+    "onPointerCancelCapture",
+    "onPointerDown",
+    "onPointerDownCapture",
+    "onPointerEnter",
+    "onPointerLeave",
+    "onPointerMove",
+    "onPointerMoveCapture",
+    "onPointerOut",
+    "onPointerOutCapture",
+    "onPointerOver",
+    "onPointerOverCapture",
+    "onPointerUp",
+    "onPointerUpCapture",
+    "onProgress",
+    "onProgressCapture",
+    "onRateChange",
+    "onRateChangeCapture",
+    "onReset",
+    "onResetCapture",
+    "onScroll",
+    "onScrollCapture",
+    "onScrollEnd",
+    "onScrollEndCapture",
+    "onSeeked",
+    "onSeekedCapture",
+    "onSeeking",
+    "onSeekingCapture",
+    "onSelect",
+    "onSelectCapture",
+    "onStalled",
+    "onStalledCapture",
+    "onSubmit",
+    "onSubmitCapture",
+    "onSuspend",
+    "onSuspendCapture",
+    "onTimeUpdate",
+    "onTimeUpdateCapture",
+    "onToggle",
+    "onTouchCancel",
+    "onTouchCancelCapture",
+    "onTouchEnd",
+    "onTouchEndCapture",
+    "onTouchMove",
+    "onTouchMoveCapture",
+    "onTouchStart",
+    "onTouchStartCapture",
+    "onTransitionCancel",
+    "onTransitionCancelCapture",
+    "onTransitionEnd",
+    "onTransitionEndCapture",
+    "onTransitionRun",
+    "onTransitionRunCapture",
+    "onTransitionStart",
+    "onTransitionStartCapture",
+    "onVolumeChange",
+    "onVolumeChangeCapture",
+    "onWaiting",
+    "onWaitingCapture",
+    "onWheel",
+    "onWheelCapture",
+    "part",
+    "popover",
+    "popoverTarget",
+    "popoverTargetAction",
+    "prefix",
+    "property",
+    "radioGroup",
+    "rel",
+    "resource",
+    "results",
+    "rev",
+    "role",
+    "security",
+    "slot",
+    "spellCheck",
+    "style",
+    "suppressContentEditableWarning",
+    "suppressHydrationWarning",
+    "tabIndex",
+    "title",
+    "translate",
+    "typeof",
+    "unselectable",
+    "vocab"
+  ],
+  "htmlAttributeSets": {}
+}

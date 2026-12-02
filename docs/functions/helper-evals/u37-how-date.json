@@ -1,0 +1,23 @@
+{
+  "id": "u37-how-date",
+  "covers": "a how-do-I with a need in plain words (a date) is a flow to the component",
+  "kind": "understand",
+  "request": {
+    "text": "how do I ask someone for their date of birth?",
+    "page": "/components/button",
+    "goal": null
+  },
+  "expect": {
+    "maxWords": 20,
+    "intent": [
+      "flow"
+    ],
+    "flow": [
+      "choose-component",
+      "install-and-use"
+    ],
+    "thing": [
+      "/components/date-picker"
+    ]
+  }
+}

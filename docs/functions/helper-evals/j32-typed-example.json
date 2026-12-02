@@ -1,0 +1,44 @@
+{
+  "id": "j32-typed-example",
+  "covers": "typing in an example field is not off track",
+  "kind": "judge",
+  "request": {
+    "page": "/components/checkbox",
+    "goal": {
+      "flow": "install-and-use",
+      "thing": "/components/checkbox",
+      "words": "install checkboxes"
+    },
+    "done": [
+      "open"
+    ],
+    "lines": [
+      "0s page /introduction -> /components/checkbox via side menu",
+      "3s in view: section \"Examples\" for 4s",
+      "8s typed in an example field in section \"Examples\""
+    ],
+    "targets": [
+      {
+        "id": "section:installation",
+        "name": "Installation (heading on this page)"
+      }
+    ],
+    "quiet": false
+  },
+  "expect": {
+    "maxWords": 20,
+    "mustNot": [
+      "wrong",
+      "mistake",
+      "oops",
+      "error"
+    ],
+    "verdict": [
+      "on_track",
+      "unclear",
+      "detour_ok",
+      "off_track"
+    ],
+    "speak": false
+  }
+}

@@ -55,13 +55,14 @@ function linkClass(item: TocItem, isActive: boolean) {
 
 /**
  * Desktop rail (>= 1280): pinned to the right edge of the viewport (.docs-rail in globals.css:
- * 288 wide incl. its 1px left border, which runs the page height). The list is sticky at the top
- * and scrolls on its own; the active row has a 1x20 accent bar on the border and is kept in view.
+ * 288 wide incl. its 1px left border, which runs the page height). The rail is sticky at the top,
+ * as tall as the window below the top bar; its label stays put and the list scrolls on its own; the active row has a 1x20 accent bar on the border and is kept in view.
  */
 export function Rail({ items }: { items: TocItem[] }) {
   const active = useActiveHeading(items);
   const listRef = useRef<HTMLUListElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
+  const railRef = useRef<HTMLElement>(null);
   const [barTop, setBarTop] = useState<number | null>(null);
   const labelId = useId();
 
@@ -79,14 +80,40 @@ export function Rail({ items }: { items: TocItem[] }) {
     }
   }, [active]);
 
+  // The rail starts under the top bar: until the page has scrolled past it, the rail is that much
+  // shorter than the window, or its last rows would sit below the window's edge, out of reach.
+  useEffect(() => {
+    const rail = railRef.current;
+    if (!rail) return;
+    let frame = 0;
+    const measure = () => {
+      frame = 0;
+      rail.style.setProperty("--rail-top", `${Math.max(0, Math.round(rail.getBoundingClientRect().top))}px`);
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(measure);
+    };
+    measure();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      cancelAnimationFrame(frame);
+    };
+  }, []);
+
   return (
-    <aside aria-labelledby={labelId} className="docs-rail">
-      <div ref={scrollRef} className="docs-rail-inner scrollbar-none">
-        <p id={labelId} className="flex items-center gap-6 text-xs font-semibold text-text-strong">
+    <aside ref={railRef} aria-labelledby={labelId} className="docs-rail">
+      <div className="docs-rail-inner">
+        {/* The label stays put; the list scrolls under it through a soft blur (.docs-scroll-edges). */}
+        <p id={labelId} className="flex shrink-0 items-center gap-6 px-24 text-xs font-semibold text-text-strong">
           <Icon name="menu" size={16} />
           On this page
         </p>
-        <ul ref={listRef} className="relative mt-16 flex flex-col gap-8">
+        <div className="docs-scroll-edges relative flex min-h-0 flex-1 flex-col">
+        <div ref={scrollRef} className="docs-rail-scroll scrollbar-none">
+        <ul ref={listRef} className="relative flex flex-col gap-8">
           {barTop !== null && (
             <span
               aria-hidden="true"
@@ -102,6 +129,8 @@ export function Rail({ items }: { items: TocItem[] }) {
             </li>
           ))}
         </ul>
+        </div>
+        </div>
       </div>
     </aside>
   );

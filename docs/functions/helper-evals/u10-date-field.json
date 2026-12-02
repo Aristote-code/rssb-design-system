@@ -1,0 +1,23 @@
+{
+  "id": "u10-date-field",
+  "covers": "words people use: date field",
+  "kind": "understand",
+  "request": {
+    "text": "a date field for the date of birth",
+    "page": "/introduction",
+    "goal": null
+  },
+  "expect": {
+    "maxWords": 20,
+    "intent": [
+      "flow"
+    ],
+    "flow": [
+      "choose-component",
+      "install-and-use"
+    ],
+    "thing": [
+      "/components/date-picker"
+    ]
+  }
+}

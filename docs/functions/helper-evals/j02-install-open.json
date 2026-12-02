@@ -1,0 +1,46 @@
+{
+  "id": "j02-install-open",
+  "covers": "happy path: install-and-use, page opened from the side menu",
+  "kind": "judge",
+  "request": {
+    "page": "/components/checkbox",
+    "goal": {
+      "flow": "install-and-use",
+      "thing": "/components/checkbox",
+      "words": "install checkboxes"
+    },
+    "done": [],
+    "lines": [
+      "0s helper said: \"Checkbox is right here: give it a click.\"",
+      "4s press link \"Checkbox\" in side menu",
+      "4s page /introduction -> /components/checkbox via side menu"
+    ],
+    "targets": [
+      {
+        "id": "section:installation",
+        "name": "Installation (heading on this page)"
+      },
+      {
+        "id": "copy:installation",
+        "name": "Copy under Installation"
+      }
+    ],
+    "quiet": false
+  },
+  "expect": {
+    "maxWords": 20,
+    "mustNot": [
+      "wrong",
+      "mistake",
+      "oops",
+      "error"
+    ],
+    "verdict": [
+      "on_track"
+    ],
+    "speak": false,
+    "waypoint": [
+      "open"
+    ]
+  }
+}

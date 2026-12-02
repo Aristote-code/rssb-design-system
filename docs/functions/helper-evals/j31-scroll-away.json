@@ -1,0 +1,46 @@
+{
+  "id": "j31-scroll-away",
+  "covers": "scrolling away from the waypoint",
+  "kind": "judge",
+  "request": {
+    "page": "/components/checkbox",
+    "goal": {
+      "flow": "install-and-use",
+      "thing": "/components/checkbox",
+      "words": "install checkboxes"
+    },
+    "done": [
+      "open"
+    ],
+    "lines": [
+      "0s page /introduction -> /components/checkbox via side menu",
+      "2s helper said: \"Here's how to install it.\"",
+      "4s scroll away from the waypoint (Installation), toward \"API reference\"",
+      "12s in view: section \"API reference\" for 8s"
+    ],
+    "targets": [
+      {
+        "id": "section:installation",
+        "name": "Installation (heading on this page)"
+      }
+    ],
+    "quiet": false
+  },
+  "expect": {
+    "maxWords": 20,
+    "mustNot": [
+      "wrong",
+      "mistake",
+      "oops",
+      "error"
+    ],
+    "verdict": [
+      "off_track",
+      "unclear",
+      "on_track"
+    ],
+    "point": [
+      "section:installation"
+    ]
+  }
+}

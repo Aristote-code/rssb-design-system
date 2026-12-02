@@ -1,0 +1,35 @@
+{
+  "id": "j19-a11y-done",
+  "covers": "happy path to the end: check-a11y",
+  "kind": "judge",
+  "request": {
+    "page": "/components/tabs",
+    "goal": {
+      "flow": "check-a11y",
+      "thing": "/components/tabs",
+      "words": "accessibility of tabs"
+    },
+    "done": [
+      "open"
+    ],
+    "lines": [
+      "0s page /introduction -> /components/tabs via side menu",
+      "4s in view: section \"Accessibility\" for 7s"
+    ],
+    "targets": [],
+    "quiet": false
+  },
+  "expect": {
+    "maxWords": 20,
+    "mustNot": [
+      "wrong",
+      "mistake",
+      "oops",
+      "error"
+    ],
+    "verdict": [
+      "done"
+    ],
+    "note": "The page says the flow's own closing line when the goal is done, so the judge need not speak."
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "id": "j03-install-copy",
+  "covers": "happy path: the install command copied",
+  "kind": "judge",
+  "request": {
+    "page": "/components/checkbox",
+    "goal": {
+      "flow": "install-and-use",
+      "thing": "/components/checkbox",
+      "words": "install checkboxes"
+    },
+    "done": [
+      "open",
+      "install"
+    ],
+    "lines": [
+      "0s page /introduction -> /components/checkbox via side menu",
+      "3s in view: section \"Installation\" for 4s",
+      "8s copy \"npx rssb add checkbox\" in section \"Installation\""
+    ],
+    "targets": [
+      {
+        "id": "section:usage",
+        "name": "Usage (heading on this page)"
+      },
+      {
+        "id": "copy:usage",
+        "name": "Copy under Usage"
+      }
+    ],
+    "quiet": false
+  },
+  "expect": {
+    "maxWords": 20,
+    "mustNot": [
+      "wrong",
+      "mistake",
+      "oops",
+      "error"
+    ],
+    "verdict": [
+      "on_track"
+    ],
+    "speak": false,
+    "waypoint": [
+      "copy-install"
+    ]
+  }
+}

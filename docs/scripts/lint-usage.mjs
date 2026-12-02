@@ -7,8 +7,9 @@
 //   colour-literal          hex, rgb()/hsl()/oklch()/color-mix(), CSS named colours, Tailwind palette classes
 //   arbitrary-length        px/rem/em in Tailwind arbitrary values, style props and CSS declarations
 //   unknown-css-var         var(--x) that is not an --rssb-* token in app/tokens.css, a component
-//                           variable from a spec, or declared in the same file (--tw-* and
-//                           --radix-* are accepted: Tailwind and Radix define them at runtime)
+//                           variable from a spec, or declared in the same file (--tw-*,
+//                           --radix-* and border-beam's --beam-angle-* / --beam-opacity-* are
+//                           accepted: Tailwind, Radix and border-beam define them at runtime)
 //   primitive-colour        var(--rssb-<primitive>) such as --rssb-primary-600, or a class naming a
 //                           primitive (bg-primary-600): use a semantic token
 //   preset-class            an arbitrary value where an RSSB preset class exists:
@@ -304,8 +305,9 @@ function checkVars(ctx, add, raw, baseIndex, localVars) {
       continue;
     }
     // --tw-* (Tailwind) and --radix-* (Radix, e.g. --radix-dropdown-menu-trigger-width) are set at
-    // runtime by the libraries the components are built on.
-    if (ctx.componentVars.has(name) || localVars.has(name) || name.startsWith("--tw-") || name.startsWith("--radix-")) continue;
+    // runtime by the libraries the components are built on; so are border-beam's per-instance
+    // --beam-angle-<id> and --beam-opacity-<id> (the Guide's beam).
+    if (ctx.componentVars.has(name) || localVars.has(name) || name.startsWith("--tw-") || name.startsWith("--radix-") || /^--beam-(angle|opacity)-/.test(name)) continue;
     if (ctx.defined.has(name)) add(at, "unknown-css-var", `${name} is a docs-chrome variable, not an RSSB token`, "use the --rssb-* token for the role");
     else add(at, "unknown-css-var", `${name} is not defined in tokens.css`, "use an --rssb-* token, or report the missing token");
   }

@@ -1,0 +1,22 @@
+{
+  "id": "u20-buttons-changed",
+  "covers": "what-changed (buttons)",
+  "kind": "understand",
+  "request": {
+    "text": "what's different about the buttons now",
+    "page": "/introduction",
+    "goal": null
+  },
+  "expect": {
+    "maxWords": 20,
+    "intent": [
+      "flow"
+    ],
+    "flow": [
+      "what-changed"
+    ],
+    "thing": [
+      "/components/button"
+    ]
+  }
+}

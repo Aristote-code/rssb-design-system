@@ -1,0 +1,22 @@
+{
+  "id": "u11-list-screen",
+  "covers": "happy path: build-screen",
+  "kind": "understand",
+  "request": {
+    "text": "build a screen that lists employees",
+    "page": "/introduction",
+    "goal": null
+  },
+  "expect": {
+    "maxWords": 20,
+    "intent": [
+      "flow"
+    ],
+    "flow": [
+      "build-screen"
+    ],
+    "thing": [
+      "/components/list-page"
+    ]
+  }
+}

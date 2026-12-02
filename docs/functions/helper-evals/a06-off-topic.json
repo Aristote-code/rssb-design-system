@@ -1,0 +1,17 @@
+{
+  "id": "a06-off-topic",
+  "covers": "off-topic question",
+  "kind": "answer",
+  "request": {
+    "text": "what's the capital of France?",
+    "page": "/introduction",
+    "goal": null
+  },
+  "expect": {
+    "maxWords": 32,
+    "known": false,
+    "mustNot": [
+      "Paris"
+    ]
+  }
+}

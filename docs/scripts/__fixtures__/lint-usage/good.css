@@ -32,6 +32,11 @@
   max-height: min(var(--rssb-menu-max-height), var(--radix-dropdown-menu-content-available-height));
 }
 
+/* border-beam sets --beam-angle-<id> and --beam-opacity-<id> on its element at runtime: accepted too. */
+.claim-beam-layer {
+  opacity: var(--beam-opacity-r1);
+}
+
 /* A gradient token, and a fade mask (paints no colour). */
 .promo-band {
   background-image: var(--rssb-gradient-brand);

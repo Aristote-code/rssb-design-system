@@ -1,0 +1,496 @@
+{
+  "$comment": "Words people use for things on the docs site, and the distinctions that confuse them. Hand-written; npm run helper:knowledge adds the spec-meta keywords and checks that every page named here exists (scripts/tests/helper-brain.test.mjs too). Read by the helper's function (functions/helper-brain.mjs) through functions/helper-knowledge.json.",
+  "words": [
+    {
+      "say": [
+        "toggle",
+        "on off",
+        "on/off switch",
+        "flip switch"
+      ],
+      "to": [
+        "/components/switch"
+      ],
+      "tell": "A toggle is the Switch: a setting that applies at once. Ticking something sent with a form is a Checkbox."
+    },
+    {
+      "say": [
+        "dropdown",
+        "drop down",
+        "drop-down",
+        "pull down",
+        "picklist"
+      ],
+      "to": [
+        "/components/select",
+        "/components/combobox",
+        "/components/dropdown-menu"
+      ],
+      "tell": "Select: pick one answer from a list in a form. Combobox: the same, typed to filter a long list. Dropdown menu: a list of actions behind a button."
+    },
+    {
+      "say": [
+        "popup",
+        "pop up",
+        "pop-up",
+        "dialog",
+        "dialogue",
+        "lightbox",
+        "overlay window",
+        "are you sure"
+      ],
+      "to": [
+        "/components/modal"
+      ],
+      "tell": "A popup is the Modal: it stops the page until the person answers."
+    },
+    {
+      "say": [
+        "side panel",
+        "slide over",
+        "slide-over",
+        "sheet",
+        "flyout",
+        "off canvas"
+      ],
+      "to": [
+        "/components/drawer"
+      ],
+      "tell": "A side panel is the Drawer: it slides in from the edge and keeps the page beside it."
+    },
+    {
+      "say": [
+        "notification",
+        "snackbar",
+        "flash message",
+        "saved message",
+        "message that goes away"
+      ],
+      "to": [
+        "/components/toast",
+        "/components/notification-center"
+      ],
+      "tell": "A short message that goes away by itself is a Toast. The list of messages behind a bell is the Notification center."
+    },
+    {
+      "say": [
+        "bell",
+        "inbox",
+        "notifications list"
+      ],
+      "to": [
+        "/components/notification-center"
+      ],
+      "tell": "The bell and its list of messages is the Notification center."
+    },
+    {
+      "say": [
+        "tick box",
+        "tickbox",
+        "check box",
+        "multi select",
+        "multi-select",
+        "pick several",
+        "choose many",
+        "select all",
+        "several options",
+        "many options"
+      ],
+      "to": [
+        "/components/checkbox"
+      ],
+      "tell": "To pick several, it's Checkbox. To pick one, it's Radio."
+    },
+    {
+      "say": [
+        "radio button",
+        "option button",
+        "pick one",
+        "choose one",
+        "only one",
+        "single choice",
+        "one of a few"
+      ],
+      "to": [
+        "/components/radio"
+      ],
+      "tell": "Radio lets people pick one answer from two to seven. For several, it's Checkbox."
+    },
+    {
+      "say": [
+        "date field",
+        "date input",
+        "calendar",
+        "date of birth",
+        "dob",
+        "datepicker"
+      ],
+      "to": [
+        "/components/date-picker"
+      ],
+      "tell": "A date field is the Date picker."
+    },
+    {
+      "say": [
+        "upload",
+        "file input",
+        "attach",
+        "attachment",
+        "drop zone",
+        "dropzone",
+        "upload documents"
+      ],
+      "to": [
+        "/components/file-upload"
+      ],
+      "tell": "Uploading files is File upload."
+    },
+    {
+      "say": [
+        "stepper",
+        "steps",
+        "progress steps",
+        "wizard steps",
+        "step indicator"
+      ],
+      "to": [
+        "/components/stepper",
+        "/components/form-wizard"
+      ],
+      "tell": "The row of numbered steps is the Stepper. A form split into steps with Back and Continue is the Form wizard."
+    },
+    {
+      "say": [
+        "tabs",
+        "tab bar",
+        "segmented control",
+        "segmented",
+        "toggle buttons",
+        "pill switcher"
+      ],
+      "to": [
+        "/components/tabs",
+        "/components/segmented-control"
+      ],
+      "tell": "Tabs switch between views of the page. A segmented control switches one setting between two to five values."
+    },
+    {
+      "say": [
+        "text field",
+        "textbox",
+        "text box",
+        "input box",
+        "form field"
+      ],
+      "to": [
+        "/components/input",
+        "/components/field"
+      ],
+      "tell": "One line of text is the Input; its label, hint and error come from the Field."
+    },
+    {
+      "say": [
+        "multi line",
+        "multiline",
+        "comment box",
+        "text area"
+      ],
+      "to": [
+        "/components/textarea"
+      ],
+      "tell": "Several lines of text is the Textarea."
+    },
+    {
+      "say": [
+        "mobile number",
+        "phone number",
+        "telephone",
+        "msisdn"
+      ],
+      "to": [
+        "/components/phone-input"
+      ],
+      "tell": "A phone number is the Phone input."
+    },
+    {
+      "say": [
+        "money",
+        "amount",
+        "rwf",
+        "francs",
+        "currency"
+      ],
+      "to": [
+        "/components/amount-input"
+      ],
+      "tell": "An amount of money is the Amount input."
+    },
+    {
+      "say": [
+        "national id",
+        "id number",
+        "nid",
+        "identity number"
+      ],
+      "to": [
+        "/components/id-number-input"
+      ],
+      "tell": "A Rwandan ID number is the ID number input."
+    },
+    {
+      "say": [
+        "code from sms",
+        "one time code",
+        "one-time code",
+        "otp",
+        "pin code",
+        "verification code"
+      ],
+      "to": [
+        "/components/otp-input"
+      ],
+      "tell": "A one-time code is the OTP input."
+    },
+    {
+      "say": [
+        "error list",
+        "errors at the top",
+        "form errors",
+        "validation summary"
+      ],
+      "to": [
+        "/components/error-summary",
+        "/components/field"
+      ],
+      "tell": "A list of a form's errors at the top is the Error summary; one field's error sits under it, from the Field."
+    },
+    {
+      "say": [
+        "banner",
+        "callout",
+        "warning message",
+        "info box",
+        "notice"
+      ],
+      "to": [
+        "/components/alert"
+      ],
+      "tell": "A message about the page or the whole service is the Alert."
+    },
+    {
+      "say": [
+        "chip",
+        "label",
+        "pill",
+        "status label",
+        "status"
+      ],
+      "to": [
+        "/components/badge",
+        "/components/tag"
+      ],
+      "tell": "A status word is the Badge. A removable chip is the Tag."
+    },
+    {
+      "say": [
+        "loader",
+        "loading",
+        "spinner"
+      ],
+      "to": [
+        "/components/spinner",
+        "/components/skeleton"
+      ],
+      "tell": "A short wait is the Spinner; a page loading its shape is the Skeleton."
+    },
+    {
+      "say": [
+        "grid of data",
+        "data table",
+        "datagrid",
+        "rows and columns"
+      ],
+      "to": [
+        "/components/table"
+      ],
+      "tell": "Rows and columns is the Table."
+    },
+    {
+      "say": [
+        "sidebar",
+        "side menu",
+        "left menu",
+        "nav menu"
+      ],
+      "to": [
+        "/components/side-navigation",
+        "/components/app-shell"
+      ],
+      "tell": "The menu down the side is the Side navigation, inside the App shell."
+    },
+    {
+      "say": [
+        "header",
+        "top bar",
+        "navbar",
+        "app bar"
+      ],
+      "to": [
+        "/components/top-bar"
+      ],
+      "tell": "The bar across the top is the Top bar."
+    },
+    {
+      "say": [
+        "hint icon",
+        "question mark icon",
+        "help icon",
+        "little i"
+      ],
+      "to": [
+        "/components/info-tip",
+        "/components/tooltip"
+      ],
+      "tell": "A small i that explains a word is the Info tip; a label for an icon button is the Tooltip."
+    },
+    {
+      "say": [
+        "colour",
+        "color",
+        "colours",
+        "colors",
+        "palette",
+        "hex"
+      ],
+      "to": [
+        "/foundations/colour"
+      ],
+      "tell": "Every colour and its token is on the Colour page."
+    },
+    {
+      "say": [
+        "gradient",
+        "gradients",
+        "wash",
+        "brand surface"
+      ],
+      "to": [
+        "/foundations/gradients"
+      ],
+      "tell": "The gradients are on the Gradients page."
+    },
+    {
+      "say": [
+        "spacing",
+        "space",
+        "padding",
+        "margin",
+        "gap"
+      ],
+      "to": [
+        "/foundations/spacing"
+      ],
+      "tell": "Spacing values are on the Spacing page."
+    },
+    {
+      "say": [
+        "mcp",
+        "mcp server",
+        "ai tools",
+        "claude",
+        "cursor",
+        "copilot",
+        "codex",
+        "agents.md",
+        "editor setup"
+      ],
+      "to": [
+        "/installation"
+      ],
+      "tell": "Setting up an AI tool is on Installation, under Set up your AI tools."
+    },
+    {
+      "say": [
+        "checker",
+        "lint",
+        "linter",
+        "rssb check",
+        "check my code",
+        "validate my code"
+      ],
+      "to": [
+        "/components/rule-enforcement",
+        "/installation"
+      ],
+      "tell": "The checker is on How rules are enforced; its command is also under Check your work on Installation."
+    },
+    {
+      "say": [
+        "layout",
+        "which layout",
+        "which pattern",
+        "screen",
+        "page template",
+        "template"
+      ],
+      "to": [
+        "/components/prompt-to-layout",
+        "/components/patterns-overview"
+      ],
+      "tell": "To turn a request into a screen, start at the Prompt to layout guide."
+    },
+    {
+      "say": [
+        "email",
+        "e-mail",
+        "mail",
+        "email template"
+      ],
+      "to": [
+        "/components/email"
+      ],
+      "tell": "The RSSB email is on the Email page."
+    },
+    {
+      "say": [
+        "sms",
+        "text message",
+        "texts"
+      ],
+      "to": [
+        "/components/text-message"
+      ],
+      "tell": "Text messages are on the Text message page."
+    },
+    {
+      "say": [
+        "what changed",
+        "what has changed",
+        "whats changed",
+        "what is different",
+        "whats different",
+        "what is new",
+        "whats new",
+        "differs from figma",
+        "different from figma"
+      ],
+      "to": [
+        "/foundations/gradients",
+        "/components/button"
+      ],
+      "tell": "What changed (where ours differs from Figma, and why) is the what-changed flow, on Gradients (Same as Figma) or Button."
+    }
+  ],
+  "pages": {
+    "/introduction": "What the RSSB design system is, who it is for and how its parts fit together.",
+    "/installation": "Every command: set up a product, add a component, icons, set up your AI tools (the MCP server and the skill), check your work, keep up to date.",
+    "/foundations/colour": "Every colour token by role (semantic tokens to use, primitives they point at), with contrast and the Figma comparison.",
+    "/foundations/gradients": "The brand and action gradients, where a gradient may go, the don'ts, and where ours differs from Figma.",
+    "/foundations/typography": "The type styles: one class sets size, line height and weight.",
+    "/foundations/spacing": "The spacing scale in pixels, control heights, component sizes, breakpoints and stacking order.",
+    "/foundations/radius": "The corner radius tokens.",
+    "/foundations/shadow": "The shadow tokens for raised surfaces.",
+    "/foundations/icons": "The icon set, its names and sizes, and the Icon component.",
+    "/foundations/illustration": "The illustrations and where they go."
+  }
+}

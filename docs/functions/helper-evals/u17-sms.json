@@ -1,0 +1,22 @@
+{
+  "id": "u17-sms",
+  "covers": "happy path: write-message (text)",
+  "kind": "understand",
+  "request": {
+    "text": "write an SMS to members",
+    "page": "/introduction",
+    "goal": null
+  },
+  "expect": {
+    "maxWords": 20,
+    "intent": [
+      "flow"
+    ],
+    "flow": [
+      "write-message"
+    ],
+    "thing": [
+      "/components/text-message"
+    ]
+  }
+}

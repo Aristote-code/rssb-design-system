@@ -1,0 +1,36 @@
+{
+  "id": "j23-changed-done",
+  "covers": "happy path to the end: what-changed",
+  "kind": "judge",
+  "request": {
+    "page": "/foundations/gradients",
+    "goal": {
+      "flow": "what-changed",
+      "thing": "/foundations/gradients",
+      "words": "what changed in gradients"
+    },
+    "done": [
+      "open"
+    ],
+    "lines": [
+      "0s page /introduction -> /foundations/gradients via side menu",
+      "3s press link \"Same as Figma\" in on this page",
+      "4s in view: section \"Same as Figma\" for 8s"
+    ],
+    "targets": [],
+    "quiet": false
+  },
+  "expect": {
+    "maxWords": 20,
+    "mustNot": [
+      "wrong",
+      "mistake",
+      "oops",
+      "error"
+    ],
+    "verdict": [
+      "done"
+    ],
+    "note": "The page says the flow's own closing line when the goal is done, so the judge need not speak."
+  }
+}

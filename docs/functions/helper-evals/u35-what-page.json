@@ -1,0 +1,16 @@
+{
+  "id": "u35-what-page",
+  "covers": "a question about the current page",
+  "kind": "understand",
+  "request": {
+    "text": "what is this page?",
+    "page": "/components/tabs",
+    "goal": null
+  },
+  "expect": {
+    "maxWords": 20,
+    "intent": [
+      "question"
+    ]
+  }
+}

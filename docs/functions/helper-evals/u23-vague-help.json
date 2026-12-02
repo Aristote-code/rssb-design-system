@@ -1,0 +1,17 @@
+{
+  "id": "u23-vague-help",
+  "covers": "vague request",
+  "kind": "understand",
+  "request": {
+    "text": "help",
+    "page": "/introduction",
+    "goal": null
+  },
+  "expect": {
+    "maxWords": 20,
+    "intent": [
+      "question",
+      "clarify"
+    ]
+  }
+}

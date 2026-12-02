@@ -1,0 +1,42 @@
+{
+  "id": "j35-choose-happy",
+  "covers": "happy path: choose-component",
+  "kind": "judge",
+  "request": {
+    "page": "/components/checkbox",
+    "goal": {
+      "flow": "choose-component",
+      "thing": "/components/checkbox",
+      "words": "let people pick several options"
+    },
+    "done": [],
+    "lines": [
+      "0s helper said: \"Checkbox is right here: give it a click.\"",
+      "3s press link \"Checkbox\" in side menu",
+      "3s page /introduction -> /components/checkbox via side menu"
+    ],
+    "targets": [
+      {
+        "id": "section:usage",
+        "name": "Usage (heading on this page)"
+      }
+    ],
+    "quiet": false
+  },
+  "expect": {
+    "maxWords": 20,
+    "mustNot": [
+      "wrong",
+      "mistake",
+      "oops",
+      "error"
+    ],
+    "verdict": [
+      "on_track"
+    ],
+    "speak": false,
+    "waypoint": [
+      "open"
+    ]
+  }
+}

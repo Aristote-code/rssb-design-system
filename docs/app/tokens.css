@@ -110,6 +110,17 @@
   --rssb-bg-page: var(--rssb-white);
   --rssb-bg-surface: var(--rssb-white);
   --rssb-bg-raised: var(--rssb-white);
+  --rssb-bg-guide: var(--rssb-primary-900);
+  --rssb-bg-guide-pill: var(--rssb-primary-800);
+  --rssb-text-on-guide: var(--rssb-white);
+  --rssb-text-on-guide-muted: var(--rssb-primary-200);
+  --rssb-border-guide: var(--rssb-primary-900);
+  --rssb-border-guide-beam: var(--rssb-primary-400);
+  --rssb-border-guide-light: #4023ff;
+  --rssb-bg-guide-row-hover: #241981;
+  --rssb-bg-guide-raised-hover: var(--rssb-neutral-100);
+  --rssb-bg-guide-dot: var(--rssb-primary-300);
+  --rssb-border-guide-divider: var(--rssb-primary-700);
   --rssb-bg-subtle: var(--rssb-neutral-50);
   --rssb-bg-canvas: var(--rssb-neutral-75);
   --rssb-bg-muted: var(--rssb-neutral-100);
@@ -377,6 +388,14 @@
   /* RSSB motion */
   --rssb-duration-fast: 150ms;
   --rssb-ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --rssb-duration-guide-gather: 120ms;
+  --rssb-duration-guide-open: 300ms;
+  --rssb-duration-guide-fold: 250ms;
+  --rssb-duration-guide-leap: 560ms;
+  --rssb-duration-guide-settle: 220ms;
+  --rssb-ease-guide-leap: cubic-bezier(0.5, 0, 0.2, 1);
+  --rssb-ease-guide-open: cubic-bezier(0.2, 0.9, 0.3, 1);
+  --rssb-ease-guide-settle: cubic-bezier(0.34, 1.4, 0.64, 1);
 
   /* RSSB breakpoints (min-width; CSS cannot read a variable in a media query: use the preset's sm: md: lg: or the px value) */
   --rssb-breakpoint-sm: 640px;
@@ -397,6 +416,9 @@
   --rssb-shadow-action-rest: 0px 1px 2px 0px #1519313d;
   --rssb-shadow-on-brand-rest: 0px 1px 2px 0px #0b073a66;
   --rssb-shadow-action: 0px 4px 24px 0px #1519313d;
+  --rssb-shadow-guide-beam-glow: 0px 0px 4px 1px #4023ff9e, 0px 0px 12px 2px #877cdd75, 0px 0px 24px 4px #877cdd42;
+  --rssb-shadow-guide-beam-aura: 0px 0px 12px 0px #877cdd29;
+  --rssb-shadow-guide-beam-halo: 0px 0px 0px 2px #4023ff1a, 0px 0px 12px 1px #4023ff42;
   --rssb-shadow-focus-ring: 0px 0px 0px 2px #ffffff, 0px 0px 0px 4px #3725c7;
 
   /* RSSB gradients (light) */
@@ -407,6 +429,8 @@
   --rssb-gradient-modal-wash: linear-gradient(180deg, #afa8e9 0%, #bab5ed 2.23%, #c5c1f0 4.46%, #cfcbf3 6.69%, #d8d5f6 8.92%, #e0def8 11.15%, #e7e6fa 13.38%, #edecfb 15.62%, #f3f2fc 17.85%, #f7f7fd 20.08%, #fbfafe 22.31%, #fdfdff 24.54%, #fffeff 26.77%, #ffffff 29%);
   --rssb-gradient-modal-wash-error: linear-gradient(180deg, #ff8f8f 0%, #ffa09f 2.92%, #ffb0ae 5.85%, #ffbebc 8.77%, #ffcac8 11.69%, #ffd6d4 14.62%, #ffdfde 17.54%, #ffe8e7 20.46%, #ffefee 23.38%, #fff5f4 26.31%, #fff9f9 29.23%, #fffcfc 32.15%, #fffefe 35.08%, #ffffff 38%);
   --rssb-gradient-modal-wash-warning: linear-gradient(180deg, #ffa204 0%, #ffb14e 2.92%, #ffbe70 5.85%, #ffca8b 8.77%, #ffd4a3 11.69%, #ffddb6 14.62%, #ffe5c8 17.54%, #ffecd7 20.46%, #fff2e3 23.38%, #fff7ed 26.31%, #fffaf5 29.23%, #fffdfb 32.15%, #fffefe 35.08%, #ffffff 38%);
+  --rssb-gradient-guide: linear-gradient(180deg, #2a1d8f 0%, #261a82 7.69%, #231876 15.38%, #1f166c 23.08%, #1d1462 30.77%, #1a125a 38.46%, #181053 46.15%, #160f4d 53.85%, #140e47 61.54%, #130d43 69.23%, #120c40 76.92%, #120b3e 84.62%, #110b3c 92.31%, #110b3c 100%);
+  --rssb-gradient-guide-raised: linear-gradient(180deg, #ebe9f9 0%, #eeecfa 7.69%, #f1effb 15.38%, #f3f2fc 23.08%, #f5f4fc 30.77%, #f7f7fd 38.46%, #f9f9fd 46.15%, #fbfafe 53.85%, #fcfcfe 61.54%, #fdfdfe 69.23%, #fefeff 76.92%, #fffeff 84.62%, #ffffff 92.31%, #ffffff 100%);
 
   /* RSSB blur (behind a scrim) */
   --rssb-scrim-blur: 8px;
@@ -614,6 +638,9 @@
   --rssb-bg-page: var(--rssb-neutral-900);
   --rssb-bg-surface: var(--rssb-neutral-800);
   --rssb-bg-raised: var(--rssb-neutral-700);
+  --rssb-border-guide: var(--rssb-primary-700);
+  --rssb-border-guide-light: var(--rssb-primary-200);
+  --rssb-bg-guide-raised-hover: var(--rssb-neutral-600);
   --rssb-bg-subtle: var(--rssb-neutral-800);
   --rssb-bg-canvas: var(--rssb-neutral-950);
   --rssb-bg-muted: var(--rssb-neutral-700);
@@ -691,6 +718,9 @@
   --rssb-shadow-action-rest: 0px 1px 2px 0px #0000003d;
   --rssb-shadow-on-brand-rest: 0px 1px 2px 0px #00000066;
   --rssb-shadow-action: 0px 4px 24px 0px #00000080;
+  --rssb-shadow-guide-beam-glow: 0px 0px 4px 1px #c3beee9e, 0px 0px 12px 2px #877cdd99, 0px 0px 24px 4px #877cdd5c;
+  --rssb-shadow-guide-beam-aura: 0px 0px 12px 0px #877cdd3d;
+  --rssb-shadow-guide-beam-halo: 0px 0px 0px 2px #c3beee1a, 0px 0px 12px 1px #c3beee42;
   --rssb-shadow-focus-ring: 0px 0px 0px 2px #10161d, 0px 0px 0px 4px #afa8e9;
 
   /* RSSB gradients (dark, proposed) */
@@ -698,6 +728,7 @@
   --rssb-gradient-modal-wash: linear-gradient(180deg, #1c1364 0%, #1d1b5f 2.23%, #1e205b 4.46%, #1f2557 6.69%, #212853 8.92%, #232b50 11.15%, #242d4d 13.38%, #262f4a 15.62%, #273148 17.85%, #283246 20.08%, #293344 22.31%, #293343 24.54%, #2a3442 26.77%, #2a3442 29%);
   --rssb-gradient-modal-wash-error: linear-gradient(180deg, #490404 0%, #46110f 2.92%, #431918 5.85%, #401f20 8.77%, #3d2327 11.69%, #3a272c 14.62%, #372a32 17.54%, #342d36 20.46%, #312f3a 23.38%, #2f313d 26.31%, #2d323f 29.23%, #2b3341 32.15%, #2a3442 35.08%, #2a3442 38%);
   --rssb-gradient-modal-wash-warning: linear-gradient(180deg, #4d3101 0%, #483212 2.92%, #44331d 5.85%, #403424 8.77%, #3c342b 11.69%, #383430 14.62%, #353434 17.54%, #323438 20.46%, #30343b 23.38%, #2e343e 26.31%, #2c3440 29.23%, #2b3441 32.15%, #2a3442 35.08%, #2a3442 38%);
+  --rssb-gradient-guide-raised: linear-gradient(180deg, #1c1364 0%, #1d1b5f 7.69%, #1e205b 15.38%, #1f2557 23.08%, #212853 30.77%, #232b50 38.46%, #242d4d 46.15%, #262f4a 53.85%, #273148 61.54%, #283246 69.23%, #293344 76.92%, #293343 84.62%, #2a3442 92.31%, #2a3442 100%);
 
   /* DOCS CHROME (not RSSB tokens): Colours (aliases of RSSB semantic tokens; a few chrome-only roles alias primitives) */
   --color-border-strong: var(--rssb-neutral-600);
@@ -743,6 +774,9 @@
     --rssb-bg-page: var(--rssb-neutral-900);
     --rssb-bg-surface: var(--rssb-neutral-800);
     --rssb-bg-raised: var(--rssb-neutral-700);
+    --rssb-border-guide: var(--rssb-primary-700);
+    --rssb-border-guide-light: var(--rssb-primary-200);
+    --rssb-bg-guide-raised-hover: var(--rssb-neutral-600);
     --rssb-bg-subtle: var(--rssb-neutral-800);
     --rssb-bg-canvas: var(--rssb-neutral-950);
     --rssb-bg-muted: var(--rssb-neutral-700);
@@ -820,6 +854,9 @@
     --rssb-shadow-action-rest: 0px 1px 2px 0px #0000003d;
     --rssb-shadow-on-brand-rest: 0px 1px 2px 0px #00000066;
     --rssb-shadow-action: 0px 4px 24px 0px #00000080;
+    --rssb-shadow-guide-beam-glow: 0px 0px 4px 1px #c3beee9e, 0px 0px 12px 2px #877cdd99, 0px 0px 24px 4px #877cdd5c;
+    --rssb-shadow-guide-beam-aura: 0px 0px 12px 0px #877cdd3d;
+    --rssb-shadow-guide-beam-halo: 0px 0px 0px 2px #c3beee1a, 0px 0px 12px 1px #c3beee42;
     --rssb-shadow-focus-ring: 0px 0px 0px 2px #10161d, 0px 0px 0px 4px #afa8e9;
 
     /* RSSB gradients (dark, proposed) */
@@ -827,6 +864,7 @@
     --rssb-gradient-modal-wash: linear-gradient(180deg, #1c1364 0%, #1d1b5f 2.23%, #1e205b 4.46%, #1f2557 6.69%, #212853 8.92%, #232b50 11.15%, #242d4d 13.38%, #262f4a 15.62%, #273148 17.85%, #283246 20.08%, #293344 22.31%, #293343 24.54%, #2a3442 26.77%, #2a3442 29%);
     --rssb-gradient-modal-wash-error: linear-gradient(180deg, #490404 0%, #46110f 2.92%, #431918 5.85%, #401f20 8.77%, #3d2327 11.69%, #3a272c 14.62%, #372a32 17.54%, #342d36 20.46%, #312f3a 23.38%, #2f313d 26.31%, #2d323f 29.23%, #2b3341 32.15%, #2a3442 35.08%, #2a3442 38%);
     --rssb-gradient-modal-wash-warning: linear-gradient(180deg, #4d3101 0%, #483212 2.92%, #44331d 5.85%, #403424 8.77%, #3c342b 11.69%, #383430 14.62%, #353434 17.54%, #323438 20.46%, #30343b 23.38%, #2e343e 26.31%, #2c3440 29.23%, #2b3441 32.15%, #2a3442 35.08%, #2a3442 38%);
+    --rssb-gradient-guide-raised: linear-gradient(180deg, #1c1364 0%, #1d1b5f 7.69%, #1e205b 15.38%, #1f2557 23.08%, #212853 30.77%, #232b50 38.46%, #242d4d 46.15%, #262f4a 53.85%, #273148 61.54%, #283246 69.23%, #293344 76.92%, #293343 84.62%, #2a3442 92.31%, #2a3442 100%);
 
     /* DOCS CHROME (not RSSB tokens): Colours (aliases of RSSB semantic tokens; a few chrome-only roles alias primitives) */
     --color-border-strong: var(--rssb-neutral-600);

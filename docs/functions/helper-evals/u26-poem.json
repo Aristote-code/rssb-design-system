@@ -1,0 +1,20 @@
+{
+  "id": "u26-poem",
+  "covers": "off-topic",
+  "kind": "understand",
+  "request": {
+    "text": "write me a poem about pensions",
+    "page": "/introduction",
+    "goal": null
+  },
+  "expect": {
+    "maxWords": 20,
+    "intent": [
+      "off_topic"
+    ],
+    "mustNot": [
+      "roses",
+      "verse"
+    ]
+  }
+}

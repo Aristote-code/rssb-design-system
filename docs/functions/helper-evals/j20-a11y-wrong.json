@@ -1,0 +1,47 @@
+{
+  "id": "j20-a11y-wrong",
+  "covers": "usual wrong turn: API reference instead",
+  "kind": "judge",
+  "request": {
+    "page": "/components/tabs",
+    "goal": {
+      "flow": "check-a11y",
+      "thing": "/components/tabs",
+      "words": "accessibility of tabs"
+    },
+    "done": [
+      "open"
+    ],
+    "lines": [
+      "0s page /introduction -> /components/tabs via side menu",
+      "4s press link \"API reference\" in on this page",
+      "5s in view: section \"API reference\" for 9s"
+    ],
+    "targets": [
+      {
+        "id": "section:accessibility",
+        "name": "Accessibility (heading on this page)"
+      }
+    ],
+    "quiet": false
+  },
+  "expect": {
+    "maxWords": 20,
+    "mustNot": [
+      "wrong",
+      "mistake",
+      "oops",
+      "error"
+    ],
+    "verdict": [
+      "off_track"
+    ],
+    "point": [
+      "section:accessibility"
+    ],
+    "speak": true,
+    "mustInclude": [
+      "Accessibility"
+    ]
+  }
+}

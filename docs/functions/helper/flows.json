@@ -1,0 +1,351 @@
+{
+  "$comment": "The helper's flows: goals with a real end, made of waypoints. Hand-written; npm run helper:knowledge checks every page and section against the site's index and copies them into functions/helper-knowledge.json for the function; the docs build their plans from this file (components/helper/plans.ts). A waypoint: page (open the page: from the side menu, the search or a link), section (the section's heading in view), copy (press a Copy control after the section), code (open the Code tab of the first example after the section). {thing} is the flow's parameter (a page path); {section} its section from sections. optional: skipped when that page has no such control.",
+  "flows": [
+    {
+      "id": "install-and-use",
+      "name": "Install a component and use it",
+      "goal": "The component's files are copied into my product and I know how to use it.",
+      "thing": "component",
+      "waypoints": [
+        {
+          "id": "open",
+          "kind": "page",
+          "page": "{thing}"
+        },
+        {
+          "id": "install",
+          "kind": "section",
+          "page": "{thing}",
+          "section": "installation"
+        },
+        {
+          "id": "copy-install",
+          "kind": "copy",
+          "page": "{thing}",
+          "section": "installation"
+        },
+        {
+          "id": "usage",
+          "kind": "section",
+          "page": "{thing}",
+          "section": "usage"
+        },
+        {
+          "id": "copy-usage",
+          "kind": "copy",
+          "page": "{thing}",
+          "section": "usage"
+        }
+      ],
+      "done": "Installed, and you've got the code to start.",
+      "wrong": [
+        "opens a different component with a similar name",
+        "copies a code example before installing",
+        "goes to the Installation page instead of the component's own Installation section (a valid detour only for setting up the whole system)"
+      ]
+    },
+    {
+      "id": "set-up-product",
+      "name": "Set up a product from nothing",
+      "goal": "My product has the tokens, the preset and the helpers, and I can add components.",
+      "waypoints": [
+        {
+          "id": "open",
+          "kind": "page",
+          "page": "/installation"
+        },
+        {
+          "id": "setup",
+          "kind": "section",
+          "page": "/installation",
+          "section": "set-up-a-product"
+        },
+        {
+          "id": "copy-setup",
+          "kind": "copy",
+          "page": "/installation",
+          "section": "set-up-a-product",
+          "optional": true
+        },
+        {
+          "id": "add",
+          "kind": "section",
+          "page": "/installation",
+          "section": "add-a-component"
+        }
+      ],
+      "done": "Your product is set up. Add components next.",
+      "wrong": [
+        "opens one component's page first",
+        "opens Introduction and reads instead of installing",
+        "skips to Set up your AI tools"
+      ]
+    },
+    {
+      "id": "ai-tools",
+      "name": "Set up my AI tools",
+      "goal": "My editor's AI tool knows the RSSB rules through the MCP server and the skill.",
+      "waypoints": [
+        {
+          "id": "open",
+          "kind": "page",
+          "page": "/installation"
+        },
+        {
+          "id": "ai",
+          "kind": "section",
+          "page": "/installation",
+          "section": "ai-tools"
+        },
+        {
+          "id": "copy-ai",
+          "kind": "copy",
+          "page": "/installation",
+          "section": "ai-tools",
+          "optional": true
+        }
+      ],
+      "done": "Your AI tool is set up.",
+      "wrong": [
+        "opens How rules are enforced (it explains the checker but the set-up commands are on Installation)",
+        "opens the Guide page",
+        "searches for a tool's name"
+      ]
+    },
+    {
+      "id": "choose-component",
+      "name": "Choose the right component for a need",
+      "goal": "I know which component does what I need and I'm on its page.",
+      "thing": "component",
+      "waypoints": [
+        {
+          "id": "open",
+          "kind": "page",
+          "page": "{thing}"
+        },
+        {
+          "id": "usage",
+          "kind": "section",
+          "page": "{thing}",
+          "section": "usage"
+        }
+      ],
+      "done": "That's the one for you.",
+      "wrong": [
+        "opens a component that does something close but different (Radio for several options, Select for actions, Toast for a message that must stay)",
+        "searches a word that finds the wrong component"
+      ]
+    },
+    {
+      "id": "build-screen",
+      "name": "Build a screen from a pattern",
+      "goal": "I know the layout and the pattern for my screen and I've seen a real page built from it.",
+      "thing": "pattern",
+      "waypoints": [
+        {
+          "id": "intent",
+          "kind": "page",
+          "page": "/components/prompt-to-layout"
+        },
+        {
+          "id": "catalogue",
+          "kind": "section",
+          "page": "/components/prompt-to-layout",
+          "section": "catalogue"
+        },
+        {
+          "id": "pattern",
+          "kind": "page",
+          "page": "{thing}"
+        },
+        {
+          "id": "examples",
+          "kind": "section",
+          "page": "{thing}",
+          "section": "examples"
+        }
+      ],
+      "done": "That's your layout and pattern.",
+      "wrong": [
+        "starts from single components instead of a pattern",
+        "opens Page layouts and stops there",
+        "opens a pattern that does not match the request"
+      ]
+    },
+    {
+      "id": "copy-token",
+      "name": "Find and copy a token",
+      "goal": "I copied the token I need (a colour, a gradient or a spacing value).",
+      "thing": "foundation",
+      "sections": {
+        "/foundations/colour": "semantic",
+        "/foundations/gradients": "gradients",
+        "/foundations/spacing": "scale"
+      },
+      "waypoints": [
+        {
+          "id": "open",
+          "kind": "page",
+          "page": "{thing}"
+        },
+        {
+          "id": "tokens",
+          "kind": "section",
+          "page": "{thing}",
+          "section": "{section}"
+        },
+        {
+          "id": "copy-token",
+          "kind": "copy",
+          "page": "{thing}",
+          "section": "{section}",
+          "optional": true
+        }
+      ],
+      "done": "Copied. Use the token's name, never its value.",
+      "wrong": [
+        "copies a primitive colour (primary-600) instead of a semantic token (text-link)",
+        "opens a component page to find a colour",
+        "opens Figma comparison tables (Same as Figma) instead of the tokens"
+      ]
+    },
+    {
+      "id": "check-a11y",
+      "name": "Check a component's accessibility rules",
+      "goal": "I've read what keeps this component accessible.",
+      "thing": "component",
+      "waypoints": [
+        {
+          "id": "open",
+          "kind": "page",
+          "page": "{thing}"
+        },
+        {
+          "id": "a11y",
+          "kind": "section",
+          "page": "{thing}",
+          "section": "accessibility"
+        }
+      ],
+      "done": "Those are its accessibility rules.",
+      "wrong": [
+        "opens the API reference instead",
+        "opens another component's page"
+      ]
+    },
+    {
+      "id": "checker",
+      "name": "Check my code with the checker",
+      "goal": "I know the command that checks my code against the RSSB rules and what its findings mean.",
+      "waypoints": [
+        {
+          "id": "open",
+          "kind": "page",
+          "page": "/installation"
+        },
+        {
+          "id": "check",
+          "kind": "section",
+          "page": "/installation",
+          "section": "check-your-work"
+        },
+        {
+          "id": "rules",
+          "kind": "page",
+          "page": "/components/rule-enforcement"
+        },
+        {
+          "id": "checker",
+          "kind": "section",
+          "page": "/components/rule-enforcement",
+          "section": "checker"
+        }
+      ],
+      "done": "That's how to check your code.",
+      "wrong": [
+        "opens a component's API reference",
+        "opens the Patterns overview and rules instead"
+      ]
+    },
+    {
+      "id": "write-message",
+      "name": "Write and preview an email or a text message",
+      "goal": "I've written or previewed an RSSB email or text message.",
+      "thing": "message",
+      "sections": {
+        "/components/email": "examples",
+        "/components/text-message": "write"
+      },
+      "waypoints": [
+        {
+          "id": "open",
+          "kind": "page",
+          "page": "{thing}"
+        },
+        {
+          "id": "write",
+          "kind": "section",
+          "page": "{thing}",
+          "section": "{section}"
+        },
+        {
+          "id": "code",
+          "kind": "code",
+          "page": "{thing}",
+          "section": "{section}",
+          "optional": true
+        }
+      ],
+      "done": "That's how it's written.",
+      "wrong": [
+        "opens Email preview or Text message preview (the components that show a message, not the guide to writing one)",
+        "opens Notification center"
+      ]
+    },
+    {
+      "id": "what-changed",
+      "name": "See what changed in gradients or buttons",
+      "goal": "I've seen where ours differs from Figma and why.",
+      "thing": "changed",
+      "sections": {
+        "/foundations/gradients": "same-as-figma",
+        "/components/button": "examples"
+      },
+      "waypoints": [
+        {
+          "id": "open",
+          "kind": "page",
+          "page": "{thing}"
+        },
+        {
+          "id": "changes",
+          "kind": "section",
+          "page": "{thing}",
+          "section": "{section}"
+        }
+      ],
+      "done": "Those are the changes.",
+      "wrong": [
+        "opens Colour instead of Gradients",
+        "opens Button group instead of Button"
+      ]
+    }
+  ],
+  "things": {
+    "component": "any component page",
+    "pattern": "any pattern page (group patterns, not the overview, the prompt guide or the rules)",
+    "foundation": [
+      "/foundations/colour",
+      "/foundations/gradients",
+      "/foundations/spacing"
+    ],
+    "message": [
+      "/components/email",
+      "/components/text-message"
+    ],
+    "changed": [
+      "/foundations/gradients",
+      "/components/button"
+    ]
+  }
+}

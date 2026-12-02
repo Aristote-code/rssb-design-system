@@ -1,0 +1,22 @@
+{
+  "id": "u15-tabs-a11y",
+  "covers": "happy path: check-a11y",
+  "kind": "understand",
+  "request": {
+    "text": "check the accessibility of tabs",
+    "page": "/introduction",
+    "goal": null
+  },
+  "expect": {
+    "maxWords": 20,
+    "intent": [
+      "flow"
+    ],
+    "flow": [
+      "check-a11y"
+    ],
+    "thing": [
+      "/components/tabs"
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "u29-change-mind",
+  "covers": "changing one's mind mid-flow",
+  "kind": "understand",
+  "request": {
+    "text": "actually no, show me radio instead",
+    "page": "/components/checkbox",
+    "goal": {
+      "flow": "install-and-use",
+      "thing": "/components/checkbox"
+    }
+  },
+  "expect": {
+    "maxWords": 20,
+    "intent": [
+      "flow"
+    ],
+    "flow": [
+      "install-and-use",
+      "choose-component"
+    ],
+    "thing": [
+      "/components/radio"
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "id": "a02-radio-vs-checkbox",
+  "covers": "a distinction that confuses people",
+  "kind": "answer",
+  "request": {
+    "text": "what's the difference between radio and checkbox?",
+    "page": "/components/radio",
+    "goal": null
+  },
+  "expect": {
+    "maxWords": 32,
+    "known": true,
+    "mustIncludeAny": [
+      "one",
+      "several",
+      "any number"
+    ]
+  }
+}

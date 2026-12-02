@@ -1,0 +1,47 @@
+{
+  "id": "j11-setup-section",
+  "covers": "happy path: set-up-product",
+  "kind": "judge",
+  "request": {
+    "page": "/installation",
+    "goal": {
+      "flow": "set-up-product",
+      "thing": null,
+      "words": "set up a product"
+    },
+    "done": [
+      "open"
+    ],
+    "lines": [
+      "0s page /introduction -> /installation via side menu",
+      "2s in view: section \"Set up a product\" for 6s"
+    ],
+    "targets": [
+      {
+        "id": "copy:set-up-a-product",
+        "name": "Copy under Set up a product"
+      },
+      {
+        "id": "section:add-a-component",
+        "name": "Add a component (heading on this page)"
+      }
+    ],
+    "quiet": false
+  },
+  "expect": {
+    "maxWords": 20,
+    "mustNot": [
+      "wrong",
+      "mistake",
+      "oops",
+      "error"
+    ],
+    "verdict": [
+      "on_track"
+    ],
+    "speak": false,
+    "waypoint": [
+      "setup"
+    ]
+  }
+}

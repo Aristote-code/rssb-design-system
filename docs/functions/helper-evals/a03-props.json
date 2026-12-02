@@ -1,0 +1,17 @@
+{
+  "id": "a03-props",
+  "covers": "something the pack does not say (props)",
+  "kind": "answer",
+  "request": {
+    "text": "what props does the checkbox have?",
+    "page": "/components/checkbox",
+    "goal": null
+  },
+  "expect": {
+    "maxWords": 32,
+    "mustIncludeAny": [
+      "API reference",
+      "I don't know that"
+    ]
+  }
+}

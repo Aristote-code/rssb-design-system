@@ -1,0 +1,22 @@
+{
+  "id": "u12-approve-screen",
+  "covers": "build-screen by intent",
+  "kind": "understand",
+  "request": {
+    "text": "a screen to approve payments",
+    "page": "/introduction",
+    "goal": null
+  },
+  "expect": {
+    "maxWords": 20,
+    "intent": [
+      "flow"
+    ],
+    "flow": [
+      "build-screen"
+    ],
+    "thing": [
+      "/components/review-and-decide"
+    ]
+  }
+}

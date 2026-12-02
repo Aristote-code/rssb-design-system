@@ -1,0 +1,17 @@
+{
+  "id": "a05-where",
+  "covers": "where am I",
+  "kind": "answer",
+  "request": {
+    "text": "where am I?",
+    "page": "/installation",
+    "goal": null
+  },
+  "expect": {
+    "maxWords": 32,
+    "known": true,
+    "mustIncludeAny": [
+      "Installation"
+    ]
+  }
+}

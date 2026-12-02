@@ -1,0 +1,23 @@
+{
+  "id": "u02-pick-several",
+  "covers": "choose a component by need (the owner's example goal)",
+  "kind": "understand",
+  "request": {
+    "text": "how do I let people pick several options?",
+    "page": "/introduction",
+    "goal": null
+  },
+  "expect": {
+    "maxWords": 20,
+    "intent": [
+      "flow"
+    ],
+    "flow": [
+      "choose-component",
+      "install-and-use"
+    ],
+    "thing": [
+      "/components/checkbox"
+    ]
+  }
+}

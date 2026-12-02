@@ -1,0 +1,37 @@
+{
+  "id": "j13-ai-done",
+  "covers": "happy path to the end: ai-tools",
+  "kind": "judge",
+  "request": {
+    "page": "/installation",
+    "goal": {
+      "flow": "ai-tools",
+      "thing": null,
+      "words": "set up my AI tools"
+    },
+    "done": [
+      "open",
+      "ai"
+    ],
+    "lines": [
+      "0s page /introduction -> /installation via side menu",
+      "3s in view: section \"Set up your AI tools\" for 5s",
+      "9s copy \"claude mcp add rssb -- npx rssb mcp\" in section \"Set up your AI tools\""
+    ],
+    "targets": [],
+    "quiet": false
+  },
+  "expect": {
+    "maxWords": 20,
+    "mustNot": [
+      "wrong",
+      "mistake",
+      "oops",
+      "error"
+    ],
+    "verdict": [
+      "done"
+    ],
+    "note": "The page says the flow's own closing line when the goal is done, so the judge need not speak."
+  }
+}

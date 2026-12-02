@@ -1,0 +1,23 @@
+{
+  "id": "u09-side-panel",
+  "covers": "words people use: side panel is Drawer",
+  "kind": "understand",
+  "request": {
+    "text": "a side panel that shows a claim's details",
+    "page": "/introduction",
+    "goal": null
+  },
+  "expect": {
+    "maxWords": 20,
+    "intent": [
+      "flow"
+    ],
+    "flow": [
+      "choose-component",
+      "install-and-use"
+    ],
+    "thing": [
+      "/components/drawer"
+    ]
+  }
+}

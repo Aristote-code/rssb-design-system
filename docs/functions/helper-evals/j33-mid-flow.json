@@ -1,0 +1,46 @@
+{
+  "id": "j33-mid-flow",
+  "covers": "on track mid-way",
+  "kind": "judge",
+  "request": {
+    "page": "/components/checkbox",
+    "goal": {
+      "flow": "install-and-use",
+      "thing": "/components/checkbox",
+      "words": "install checkboxes"
+    },
+    "done": [
+      "open",
+      "install",
+      "copy-install"
+    ],
+    "lines": [
+      "0s page /introduction -> /components/checkbox via side menu",
+      "4s copy \"npx rssb add checkbox\" in section \"Installation\"",
+      "6s in view: section \"Usage\" for 5s"
+    ],
+    "targets": [
+      {
+        "id": "copy:usage",
+        "name": "Copy under Usage"
+      }
+    ],
+    "quiet": false
+  },
+  "expect": {
+    "maxWords": 20,
+    "mustNot": [
+      "wrong",
+      "mistake",
+      "oops",
+      "error"
+    ],
+    "verdict": [
+      "on_track"
+    ],
+    "speak": false,
+    "waypoint": [
+      "usage"
+    ]
+  }
+}

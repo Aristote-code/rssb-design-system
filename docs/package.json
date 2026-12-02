@@ -6,6 +6,9 @@
     "dev": "next dev --port 3310",
     "build": "next build",
     "start": "next start --port 3310",
+    "helper:dev": "node --env-file=.env.local functions/helper/server.mjs",
+    "helper:knowledge": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/build-helper-knowledge.mjs",
+    "helper:eval": "node --env-file=.env.local scripts/helper-eval.mjs",
     "typecheck": "tsc --noEmit",
     "tokens": "node scripts/build-tokens.mjs",
     "icons": "node scripts/build-icons.mjs",
@@ -41,6 +44,7 @@
     "@radix-ui/react-select": "2.4.1",
     "@radix-ui/react-slot": "1.5.0",
     "@radix-ui/react-tooltip": "1.4.1",
+    "border-beam": "1.4.1",
     "next": "15.5.29",
     "react": "19.2.4",
     "react-dom": "19.2.4"

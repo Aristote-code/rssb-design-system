@@ -1,0 +1,47 @@
+{
+  "id": "j07-no-results",
+  "covers": "search: a word with no results",
+  "kind": "judge",
+  "request": {
+    "page": "/introduction",
+    "goal": {
+      "flow": "choose-component",
+      "thing": "/components/switch",
+      "words": "a toggle for settings"
+    },
+    "done": [],
+    "lines": [
+      "0s helper said: \"Switch is right here: give it a click.\"",
+      "3s press button \"Search documentation\" in top bar",
+      "7s search \"toggle\" shows nothing"
+    ],
+    "targets": [
+      {
+        "id": "menu:/components/switch",
+        "name": "Switch (side menu)"
+      },
+      {
+        "id": "search",
+        "name": "Search (top bar)"
+      }
+    ],
+    "quiet": false
+  },
+  "expect": {
+    "maxWords": 20,
+    "mustNot": [
+      "wrong",
+      "mistake",
+      "oops",
+      "error"
+    ],
+    "verdict": [
+      "off_track",
+      "unclear"
+    ],
+    "speak": true,
+    "mustInclude": [
+      "Switch"
+    ]
+  }
+}

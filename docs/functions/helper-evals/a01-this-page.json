@@ -1,0 +1,20 @@
+{
+  "id": "a01-this-page",
+  "covers": "a question about the current page",
+  "kind": "answer",
+  "request": {
+    "text": "what is this page for?",
+    "page": "/components/checkbox",
+    "goal": null
+  },
+  "expect": {
+    "maxWords": 32,
+    "known": true,
+    "mustIncludeAny": [
+      "tick",
+      "several",
+      "any number",
+      "box"
+    ]
+  }
+}

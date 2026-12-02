@@ -31,6 +31,31 @@
       "utility": "background-color"
     },
     {
+      "class": "bg-guide",
+      "token": "bg-guide",
+      "utility": "background-color"
+    },
+    {
+      "class": "bg-guide-pill",
+      "token": "bg-guide-pill",
+      "utility": "background-color"
+    },
+    {
+      "class": "bg-guide-row-hover",
+      "token": "bg-guide-row-hover",
+      "utility": "background-color"
+    },
+    {
+      "class": "bg-guide-raised-hover",
+      "token": "bg-guide-raised-hover",
+      "utility": "background-color"
+    },
+    {
+      "class": "bg-guide-dot",
+      "token": "bg-guide-dot",
+      "utility": "background-color"
+    },
+    {
       "class": "bg-subtle",
       "token": "bg-subtle",
       "utility": "background-color"
@@ -426,6 +451,16 @@
       "utility": "color"
     },
     {
+      "class": "text-on-guide",
+      "token": "text-on-guide",
+      "utility": "color"
+    },
+    {
+      "class": "text-on-guide-muted",
+      "token": "text-on-guide-muted",
+      "utility": "color"
+    },
+    {
       "class": "text-on-warning",
       "token": "text-on-warning",
       "utility": "color"
@@ -499,6 +534,26 @@
       "class": "text-icon-disabled",
       "token": "icon-disabled",
       "utility": "color"
+    },
+    {
+      "class": "border-guide",
+      "token": "border-guide",
+      "utility": "border-color"
+    },
+    {
+      "class": "border-guide-beam",
+      "token": "border-guide-beam",
+      "utility": "border-color"
+    },
+    {
+      "class": "border-guide-light",
+      "token": "border-guide-light",
+      "utility": "border-color"
+    },
+    {
+      "class": "border-guide-divider",
+      "token": "border-guide-divider",
+      "utility": "border-color"
     },
     {
       "class": "border-default",
@@ -1081,6 +1136,21 @@
       "utility": "box-shadow"
     },
     {
+      "class": "shadow-guide-beam-glow",
+      "token": "shadow-guide-beam-glow",
+      "utility": "box-shadow"
+    },
+    {
+      "class": "shadow-guide-beam-aura",
+      "token": "shadow-guide-beam-aura",
+      "utility": "box-shadow"
+    },
+    {
+      "class": "shadow-guide-beam-halo",
+      "token": "shadow-guide-beam-halo",
+      "utility": "box-shadow"
+    },
+    {
       "class": "shadow-focus-ring",
       "token": "shadow-focus-ring",
       "utility": "box-shadow"
@@ -1118,6 +1188,16 @@
     {
       "class": "bg-gradient-modal-wash-warning",
       "token": "gradient-modal-wash-warning",
+      "utility": "background-image"
+    },
+    {
+      "class": "bg-gradient-guide",
+      "token": "gradient-guide",
+      "utility": "background-image"
+    },
+    {
+      "class": "bg-gradient-guide-raised",
+      "token": "gradient-guide-raised",
       "utility": "background-image"
     },
     {
@@ -1258,6 +1338,46 @@
     {
       "class": "ease-standard",
       "token": "ease-standard",
+      "utility": "transition-timing-function"
+    },
+    {
+      "class": "duration-guide-gather",
+      "token": "duration-guide-gather",
+      "utility": "transition-duration"
+    },
+    {
+      "class": "duration-guide-open",
+      "token": "duration-guide-open",
+      "utility": "transition-duration"
+    },
+    {
+      "class": "duration-guide-fold",
+      "token": "duration-guide-fold",
+      "utility": "transition-duration"
+    },
+    {
+      "class": "duration-guide-leap",
+      "token": "duration-guide-leap",
+      "utility": "transition-duration"
+    },
+    {
+      "class": "duration-guide-settle",
+      "token": "duration-guide-settle",
+      "utility": "transition-duration"
+    },
+    {
+      "class": "ease-guide-leap",
+      "token": "ease-guide-leap",
+      "utility": "transition-timing-function"
+    },
+    {
+      "class": "ease-guide-open",
+      "token": "ease-guide-open",
+      "utility": "transition-timing-function"
+    },
+    {
+      "class": "ease-guide-settle",
+      "token": "ease-guide-settle",
       "utility": "transition-timing-function"
     },
     {

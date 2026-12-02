@@ -1,0 +1,37 @@
+{
+  "id": "j21-sms-done",
+  "covers": "happy path to the end: write-message",
+  "kind": "judge",
+  "request": {
+    "page": "/components/text-message",
+    "goal": {
+      "flow": "write-message",
+      "thing": "/components/text-message",
+      "words": "write an SMS"
+    },
+    "done": [
+      "open",
+      "write"
+    ],
+    "lines": [
+      "0s page /introduction -> /components/text-message via side menu",
+      "3s in view: section \"Write one\" for 6s",
+      "10s press tab \"Code\" in example \"Write a text message\""
+    ],
+    "targets": [],
+    "quiet": false
+  },
+  "expect": {
+    "maxWords": 20,
+    "mustNot": [
+      "wrong",
+      "mistake",
+      "oops",
+      "error"
+    ],
+    "verdict": [
+      "done"
+    ],
+    "note": "The page says the flow's own closing line when the goal is done, so the judge need not speak."
+  }
+}

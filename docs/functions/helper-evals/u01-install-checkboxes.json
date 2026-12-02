@@ -1,0 +1,22 @@
+{
+  "id": "u01-install-checkboxes",
+  "covers": "happy path: install-and-use",
+  "kind": "understand",
+  "request": {
+    "text": "I need to install checkboxes",
+    "page": "/introduction",
+    "goal": null
+  },
+  "expect": {
+    "maxWords": 20,
+    "intent": [
+      "flow"
+    ],
+    "flow": [
+      "install-and-use"
+    ],
+    "thing": [
+      "/components/checkbox"
+    ]
+  }
+}

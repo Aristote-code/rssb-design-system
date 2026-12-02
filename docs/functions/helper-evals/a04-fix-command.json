@@ -1,0 +1,18 @@
+{
+  "id": "a04-fix-command",
+  "covers": "something the pack does not say (a command)",
+  "kind": "answer",
+  "request": {
+    "text": "what exactly does rssb fix change in my files?",
+    "page": "/components/rule-enforcement",
+    "goal": null
+  },
+  "expect": {
+    "maxWords": 32,
+    "mustIncludeAny": [
+      "I don't know that",
+      "How rules are enforced",
+      "checker"
+    ]
+  }
+}

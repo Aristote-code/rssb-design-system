@@ -1,0 +1,22 @@
+{
+  "id": "u18-email",
+  "covers": "write-message (email)",
+  "kind": "understand",
+  "request": {
+    "text": "preview an email",
+    "page": "/introduction",
+    "goal": null
+  },
+  "expect": {
+    "maxWords": 20,
+    "intent": [
+      "flow"
+    ],
+    "flow": [
+      "write-message"
+    ],
+    "thing": [
+      "/components/email"
+    ]
+  }
+}

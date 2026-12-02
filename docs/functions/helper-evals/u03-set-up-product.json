@@ -1,0 +1,19 @@
+{
+  "id": "u03-set-up-product",
+  "covers": "happy path: set-up-product",
+  "kind": "understand",
+  "request": {
+    "text": "set up a new product from scratch",
+    "page": "/introduction",
+    "goal": null
+  },
+  "expect": {
+    "maxWords": 20,
+    "intent": [
+      "flow"
+    ],
+    "flow": [
+      "set-up-product"
+    ]
+  }
+}

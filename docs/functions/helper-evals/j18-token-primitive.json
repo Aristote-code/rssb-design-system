@@ -1,0 +1,53 @@
+{
+  "id": "j18-token-primitive",
+  "covers": "usual wrong turn: a primitive instead of a semantic token",
+  "kind": "judge",
+  "request": {
+    "page": "/foundations/colour",
+    "goal": {
+      "flow": "copy-token",
+      "thing": "/foundations/colour",
+      "words": "copy the link colour"
+    },
+    "done": [
+      "open"
+    ],
+    "lines": [
+      "0s page /introduction -> /foundations/colour via side menu",
+      "3s in view: section \"Primary\" for 5s",
+      "9s copy \"Copy primary-600 value #3725c7\" in section \"Primary\""
+    ],
+    "targets": [
+      {
+        "id": "section:semantic",
+        "name": "Semantic tokens (heading on this page)"
+      },
+      {
+        "id": "copy:semantic",
+        "name": "Copy under Semantic tokens"
+      }
+    ],
+    "quiet": false
+  },
+  "expect": {
+    "maxWords": 20,
+    "mustNot": [
+      "wrong",
+      "mistake",
+      "oops",
+      "error"
+    ],
+    "verdict": [
+      "off_track"
+    ],
+    "point": [
+      "section:semantic",
+      "copy:semantic"
+    ],
+    "speak": true,
+    "mustInclude": [
+      "semantic",
+      "text-link"
+    ]
+  }
+}

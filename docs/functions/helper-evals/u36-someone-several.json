@@ -1,0 +1,23 @@
+{
+  "id": "u36-someone-several",
+  "covers": "the owner's live sentence (G10 review): a how-do-I that names a need starts choose-component, not an answer",
+  "kind": "understand",
+  "request": {
+    "text": "how do I let someone pick several options?",
+    "page": "/introduction",
+    "goal": null
+  },
+  "expect": {
+    "maxWords": 20,
+    "intent": [
+      "flow"
+    ],
+    "flow": [
+      "choose-component",
+      "install-and-use"
+    ],
+    "thing": [
+      "/components/checkbox"
+    ]
+  }
+}

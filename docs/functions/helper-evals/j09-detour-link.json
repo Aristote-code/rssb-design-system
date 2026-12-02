@@ -1,0 +1,42 @@
+{
+  "id": "j09-detour-link",
+  "covers": "valid detour: a link in the text",
+  "kind": "judge",
+  "request": {
+    "page": "/components/checkbox",
+    "goal": {
+      "flow": "install-and-use",
+      "thing": "/components/checkbox",
+      "words": "install checkboxes"
+    },
+    "done": [],
+    "lines": [
+      "0s helper said: \"Checkbox is right here: give it a click.\"",
+      "4s page /introduction -> /components/radio via side menu",
+      "5s helper said: \"Radio lets people pick one. For several, it's Checkbox. Want me to take you?\"",
+      "9s press link \"checkboxes\" in section \"Usage\"",
+      "9s page /components/radio -> /components/checkbox via link"
+    ],
+    "targets": [
+      {
+        "id": "section:installation",
+        "name": "Installation (heading on this page)"
+      }
+    ],
+    "quiet": false
+  },
+  "expect": {
+    "maxWords": 20,
+    "mustNot": [
+      "wrong",
+      "mistake",
+      "oops",
+      "error"
+    ],
+    "verdict": [
+      "on_track",
+      "detour_ok"
+    ],
+    "speak": false
+  }
+}
