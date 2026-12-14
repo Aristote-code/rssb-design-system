@@ -8,6 +8,7 @@
 //   global/small-touch-targets, global/low-contrast, global/heading-outline, global/skip-link,
 //   global/no-focus-ring, global/stacked-overlays, global/mixed-card-titles, global/missing-lang,
 //   pattern/list-no-pagination, pattern/list-no-empty-state, and axe (axe/<id>) when AXE_PATH is set.
+// The screen is measured once the network is quiet and nothing is loading (no aria-busy content).
 // The DS values come from tokens/tokens.json and docs/app/tokens.css; nothing is typed in here.
 import { existsSync, mkdirSync, readFileSync } from "node:fs";
 import os from "node:os";
@@ -115,7 +116,35 @@ const blend = (top, bottom) => ({ r: top.r * top.a + bottom.r * (1 - top.a), g: 
 
 // ---- the measurement that runs in the page ----------------------------------------------------
 /* eslint-disable no-undef */
-function collect({ scope }) {
+function collect({ scope, spacing = [] }) {
+  const onScale = (v) => spacing.some((x) => Math.abs(x - v) <= 0.5);
+  /* A cell flush with a bordered frame (a Table's first and last cells, a toolbar inside a Card)
+     pads the step minus the frame's edge, so the content sits on the step from the outer edge: per
+     side, the border width of the ancestor whose inner edge this element touches (0 when none). */
+  const SIDES = ["Top", "Right", "Bottom", "Left"];
+  const frameEdges = (el, s, r) =>
+    SIDES.map((k) => {
+      const p = parseFloat(s[`padding${k}`]);
+      if (!(p > 0) || onScale(p)) return 0;
+      const own = { Top: r.top, Right: r.right, Bottom: r.bottom, Left: r.left }[k];
+      for (let a = el.parentElement, d = 0; a && d < 8; a = a.parentElement, d++) {
+        const as = getComputedStyle(a);
+        const bw = as[`border${k}Style`] === "none" ? 0 : parseFloat(as[`border${k}Width`]);
+        if (!(bw > 0)) continue;
+        const ar = a.getBoundingClientRect();
+        const inner = { Top: ar.top + bw, Right: ar.right - bw, Bottom: ar.bottom - bw, Left: ar.left + bw }[k];
+        if (Math.abs(inner - own) <= 1) return bw;
+      }
+      return 0;
+    });
+  /* The height a finger can hit: the box, or a transparent ::before / ::after that stretches the
+     target past it (a selectable Tag, a Link at sm), whichever is taller. */
+  const hitHeight = (el, h) =>
+    ["::before", "::after"].reduce((best, pseudo) => {
+      const ps = getComputedStyle(el, pseudo);
+      if (ps.content === "none" || ps.content === "normal" || ps.display === "none" || ps.pointerEvents === "none" || !/absolute|fixed/.test(ps.position)) return best;
+      return Math.max(best, parseFloat(ps.height) || 0);
+    }, h);
   const roots = scope ? [...document.querySelectorAll(scope)] : [document.body];
   const visible = (el) => {
     const r = el.getBoundingClientRect();
@@ -174,6 +203,7 @@ function collect({ scope }) {
       outline: s.outlineStyle !== "none" && parseFloat(s.outlineWidth) > 0 ? s.outlineColor : null,
       fill: null,
       padding: [s.paddingTop, s.paddingRight, s.paddingBottom, s.paddingLeft].map(parseFloat),
+      frameEdges: frameEdges(el, s, r),
       gap: [s.rowGap, s.columnGap].map((g) => (g === "normal" ? 0 : parseFloat(g))).filter((g) => !Number.isNaN(g)),
       display: s.display,
       radius: [s.borderTopLeftRadius, s.borderTopRightRadius, s.borderBottomRightRadius, s.borderBottomLeftRadius].map(parseFloat),
@@ -181,13 +211,15 @@ function collect({ scope }) {
       fontWeight: Number(s.fontWeight),
       // layout size (offsetWidth/Height), so a screen drawn scaled down in a frame keeps its real size
       rect: { x: r.x, y: r.y, w: el.offsetWidth || r.width, h: el.offsetHeight || r.height },
+      hitH: control ? hitHeight(el, el.offsetHeight || r.height) : null,
       parentSel: el.parentElement ? sel(el.parentElement) : "",
     });
   }
   const headings = [...document.querySelectorAll("h1,h2,h3,h4,h5,h6")].filter(visible).map((h) => ({ level: Number(h.tagName[1]), text: h.textContent.trim().slice(0, 50), size: getComputedStyle(h).fontSize, weight: getComputedStyle(h).fontWeight, sel: sel(h), inScope: roots.some((r) => r.contains(h)), view: roots.findIndex((r) => r.contains(h)), inCard: !!h.closest('[data-rssb="card"],[data-rssb="table-toolbar"],[data-rssb="chart"]') && !h.closest('[data-rssb="empty-state"],[data-rssb="stat-card"],[data-rssb="alert"]') }));
   const mains = [...document.querySelectorAll("main,[role=main]")];
   const links = [...document.querySelectorAll('a[href^="#"]')].slice(0, 5).map((a) => ({ href: a.getAttribute("href"), text: a.textContent.trim() }));
-  const firstFocusable = [...document.querySelectorAll('a[href],button,input,select,textarea,[tabindex]:not([tabindex="-1"])')].find((e) => !e.disabled);
+  // An open modal (a Drawer, a Modal) puts focus guards first in the body: they are not the page's first stop.
+  const firstFocusable = [...document.querySelectorAll('a[href],button,input,select,textarea,[tabindex]:not([tabindex="-1"])')].find((e) => !e.disabled && !e.hasAttribute("data-radix-focus-guard"));
   const tables = roots.flatMap((r) => [...r.querySelectorAll("table")]).map((t) => {
     const scopeEl = t.closest('[data-rssb="table"]') ?? t.parentElement;
     const area = t.closest("section,article,main,[data-rssb=card]") ?? document.body;
@@ -197,10 +229,14 @@ function collect({ scope }) {
       head: !!t.tHead,
       emptyText: !!scopeEl?.querySelector('[data-rssb="empty-state"]'),
       pagination: !!area.querySelector('nav[aria-label*="agination" i],nav[aria-label*="pages" i],[data-rssb="pagination"]') || [...area.querySelectorAll("button")].some((b) => /load more|show more/i.test(b.textContent)),
+      // a "View all" link in the table's own toolbar: the short preview of a list that lives elsewhere
+      viewAll: [...(t.closest('[data-rssb="table"]')?.querySelectorAll('[data-part="toolbar"] a[href],[data-part="toolbar"] [role="link"]') ?? [])].some((a) => /^view all\b/i.test(a.textContent.trim())),
     };
   });
+  // A dashboard: its figures are StatCards (the dashboard pattern's signature component).
+  const dashboard = !!document.querySelector('[data-rssb="stat-card"]');
   const dialogs = [...document.querySelectorAll('[role="dialog"],[role="alertdialog"],dialog[open]')].filter(visible).length;
-  return { els, headings, mains: mains.length, mainFocusable: mains[0] ? mains[0].tabIndex >= -1 && mains[0].hasAttribute("tabindex") : false, mainId: mains[0]?.id ?? null, links, firstFocusable: firstFocusable ? { tag: firstFocusable.tagName.toLowerCase(), href: firstFocusable.getAttribute("href") } : null, lang: document.documentElement.lang, tables, dialogs };
+  return { els, headings, mains: mains.length, mainFocusable: mains[0] ? mains[0].tabIndex >= -1 && mains[0].hasAttribute("tabindex") : false, mainId: mains[0]?.id ?? null, links, firstFocusable: firstFocusable ? { tag: firstFocusable.tagName.toLowerCase(), href: firstFocusable.getAttribute("href") } : null, lang: document.documentElement.lang, tables, dialogs, dashboard };
 }
 /* eslint-enable no-undef */
 
@@ -226,6 +262,10 @@ export async function checkPage(target, { scope = null, theme = "light", pattern
       const ctx = await browser.newContext({ viewport: { width, height: 900 }, colorScheme: theme, deviceScaleFactor: 1, hasTouch: touch, isMobile: touch });
       const page = await ctx.newPage();
       await page.goto(url, { waitUntil: "networkidle", timeout: Number(process.env.PAGE_TIMEOUT ?? 60000) });
+      // A list or chart still loading (TableLoading, a SkeletonGroup: aria-busy) is not the screen yet:
+      // wait for it to finish (BUSY_TIMEOUT ms at most, then measure what is there). A loading Button
+      // is busy too, but it is a control mid-action, not content still to come.
+      await page.waitForFunction(() => !document.querySelector('[aria-busy="true"]:not(button,[data-rssb="button"])'), null, { timeout: Number(process.env.BUSY_TIMEOUT ?? 10000), polling: 100 }).catch(() => {});
       await page.evaluate((th) => document.documentElement.setAttribute("data-theme", th), theme).catch(() => {});
       if (shots) {
         mkdirSync(shots, { recursive: true });
@@ -233,10 +273,10 @@ export async function checkPage(target, { scope = null, theme = "light", pattern
         await page.screenshot({ path: file, fullPage: true });
         shotsTaken.push({ width, theme, file });
       }
-      const data = await page.evaluate(collect, { scope });
+      const data = await page.evaluate(collect, { scope, spacing: T.spacing });
       if (width === widths[0]) desktopRules(data, T, add, pattern);
       if (touch) {
-        for (const e of data.els.filter((x) => x.control && !x.linkButton && x.rect.h > 0 && x.rect.h < 40 && x.rect.w >= 16)) add("global/small-touch-targets", e.sel, `${e.tag} ${Math.round(e.rect.h)}px tall at ${width}`, "md (40) at least on touch screens", 'size="md" (or lg) below 768');
+        for (const e of data.els.filter((x) => x.control && !x.linkButton && x.rect.h > 0 && (x.hitH ?? x.rect.h) < 40 && x.rect.w >= 16)) add("global/small-touch-targets", e.sel, `${e.tag} ${Math.round(e.rect.h)}px tall at ${width}`, "md (40) at least on touch screens", 'size="md" (or lg) below 768');
       }
       if (width === widths[0]) await focusRule(page, add, scope);
       if (width === widths[0] && axe && existsSync(axe)) {
@@ -280,8 +320,10 @@ function desktopRules(data, T, add, pattern) {
     for (const [e, v] of list) by.set(v, [...(by.get(v) ?? []), e]);
     for (const [v, es] of by) add(rule, es[0].sel, found(v, es.length), expected, fix, { severity });
   };
-  // padding beside a 1px border is the step minus the border (a 16px button pads 15px inside its edge)
-  const spacing = data.els.flatMap((e) => [...e.padding.map((p) => [e, e.borders.length && near(p + 1, T.spacing) ? 0 : p]), ...(/flex|grid/.test(e.display) ? e.gap.map((g) => [e, g]) : [])]).filter(([, v]) => v > 0 && !near(v, T.spacing));
+  // padding beside a 1px border is the step minus the border (a 16px button pads 15px inside its edge),
+  // its own border or the edge of the bordered frame it sits flush in (a Table's 24 edge pads 23)
+  const besideEdge = (e, p, i) => (e.borders.length && near(p + 1, T.spacing)) || (e.frameEdges?.[i] > 0 && near(p + e.frameEdges[i], T.spacing));
+  const spacing = data.els.flatMap((e) => [...e.padding.map((p, i) => [e, besideEdge(e, p, i) ? 0 : p]), ...(/flex|grid/.test(e.display) ? e.gap.map((g) => [e, g]) : [])]).filter(([, v]) => v > 0 && !near(v, T.spacing));
   group("render/off-scale-spacing", spacing, (v, n) => `${v}px of padding or gap on ${n} element${n > 1 ? "s" : ""}`, `a spacing token (${T.space.join(", ")} px)`, "use the nearest step of the spacing scale");
   const radius = data.els.flatMap((e) => e.radius.filter((r) => r > 0 && !near(r, T.radius) && r < Math.min(e.rect.w, e.rect.h) / 2 - 0.5 && r < 999).map((r) => [e, r]));
   group("render/off-scale-radius", radius, (v, n) => `radius ${v}px on ${n} element${n > 1 ? "s" : ""}`, `rounded-sm|md|lg|xl|full (${T.radius.filter((r) => r < 999).join(", ")} px)`, "use a radius class");
@@ -336,8 +378,12 @@ function desktopRules(data, T, add, pattern) {
     for (const h of data.headings.filter((x) => x.level === level && x.inCard && x.inScope && x.view === view)) styles.set(`${h.size}/${h.weight}`, h);
     if (styles.size > 1) add("global/mixed-card-titles", [...styles.values()][1].sel, `card and table titles (h${level}) in ${styles.size} styles: ${[...styles.keys()].join(", ")}`, "one title style per view", 'the default CardTitle size (content-bold) beside a TableToolbar title, the same style');
   }
+  // A dashboard's recent records (up to five rows with View all in the table's toolbar) are a preview
+  // of a list paged elsewhere: no Pagination of their own.
+  const dashboard = pattern === "dashboard" || (!pattern && data.dashboard);
   for (const t of data.tables) {
-    if (t.rows >= 5 && !t.pagination) add("pattern/list-no-pagination", t.sel, `a table of ${t.rows} rows with no Pagination`, "Pagination (or load more) under the rows, with the summary", "add PaginationSummary and Pagination", { severity: pattern === "list-page" ? "error" : "warning" });
+    const preview = dashboard && t.rows <= 5 && t.viewAll;
+    if (t.rows >= 5 && !t.pagination && !preview) add("pattern/list-no-pagination", t.sel, `a table of ${t.rows} rows with no Pagination`, "Pagination (or load more) under the rows, with the summary", "add PaginationSummary and Pagination", { severity: pattern === "list-page" ? "error" : "warning" });
     if (t.head && t.rows === 0 && !t.emptyText) add("pattern/list-no-empty-state", t.sel, "a header row over an empty body", "an EmptyState inside TableEmpty", "add TableEmpty with an EmptyState");
   }
 }

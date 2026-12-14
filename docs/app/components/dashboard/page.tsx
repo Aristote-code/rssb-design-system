@@ -84,7 +84,7 @@ const pattern: Pattern = {
     { part: "The thing to do now", what: "One Alert (employer), task Card (member) or StatCard banner (staff). Leave it out when there is nothing to do." },
     { part: "Grid of StatCards", what: "At most four figures for members and employers, at most six for staff, each with its icon, label with unit, value and action or context." },
     { part: "Grid of Cards", what: "A Chart with title and summary, or ListRowCards of shortcuts." },
-    { part: "Recent records", what: "A short Table or ListRowCards (three to five rows) with View all." },
+    { part: "Recent records", what: "A short Table or ListRowCards (three to five rows) with View all; a Table's View all goes in its TableToolbar, and it needs no Pagination." },
   ],
   states: [
     { state: "Loading", what: "Each card shows its own Skeleton in its own shape; what has loaded shows at once.", example: { id: "state-loading", title: "Loading", code: src("states", "DashboardLoading"), render: <ExampleWidth id="state-loading" width="wide"><DashboardLoading /></ExampleWidth> } },

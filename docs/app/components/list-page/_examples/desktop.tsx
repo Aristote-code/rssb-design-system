@@ -57,6 +57,7 @@ export function PensionApplications() {
         <li className="grid"><StatCard icon="clock" label="Due this week" value="12" /></li>
       </Grid>
       <Table
+        density="compact"
         toolbar={
           <TableToolbar label="Pension applications" title="Applications" count="128 applications">
             <SearchField size="sm" landmark={false} label="Search applications" placeholder="Application, name or RSSB number" />

@@ -90,7 +90,7 @@ export default function TablePage() {
       id: "compact",
       title: "Compact density",
       notes: [
-        'density="compact": rows at least 44 with 12 / 4 cell padding, for dense officer queues used with a pointer. Controls in the cells are sm (36). The default, comfortable, has rows at least 56 with 16 / 8 padding.',
+        'density="compact": rows at least 44 with 12 / 4 cell padding, for staff queues and logs read with a pointer. Controls in the cells are sm (36). The default, comfortable, has rows at least 56 with 16 / 8 padding, for member and employer lists.',
       ],
       code: source("density-compact"),
       render: (
@@ -397,7 +397,7 @@ export default function TablePage() {
           "The record's reference or name is a link in the primary cell; rows are never clickable as a whole.",
           "At most one visible row action (ghost Button sm) plus the more menu. Delete lives in the menu and confirms. contextMenu repeats that menu on a right-click of the row.",
           "Sorting with useTableSort, selection with useTableSelection, TableSelectAll and TableSelectRow; the selection's count and clear go into TableToolbar.",
-          "comfortable (56) for member screens; compact (44) for dense officer tables with sm controls.",
+          "comfortable (56) for member and employer lists; compact (44) for staff queues and logs, with sm controls.",
           "Loading: TableLoading. Nothing yet, no results or an error: TableEmpty with an EmptyState at size sm. Keep the header and the toolbar.",
           "The toolbar (title, search, filters, actions) and the footer (summary, rows per page, Pagination) go in the toolbar and footer props.",
           "className is layout only (margin, width) on Table; never colour, padding or type.",

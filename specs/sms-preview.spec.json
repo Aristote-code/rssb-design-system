@@ -108,6 +108,26 @@
       "description": "The words, from the translation files; English by default."
     },
     {
+      "name": "frame",
+      "type": "\"phone\" | \"none\"",
+      "values": [
+        "phone",
+        "none"
+      ],
+      "default": "phone",
+      "required": false,
+      "source": "own",
+      "description": "\"phone\" (default): drawn in the phone, with its status line, contact and composer, for writing and checking a message. \"none\": the bubbles alone on the platform's screen colour, compact, for a drawer, a side panel or a list of messages."
+    },
+    {
+      "name": "countAs",
+      "type": "string[]",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "The message as the network counts it, one string per bubble, when the bubbles show it masked: staff see a sign-in code as \"••••••\", but the count must be the code's. Defaults to messages."
+    },
+    {
       "name": "className",
       "type": "string",
       "default": null,
@@ -208,6 +228,11 @@
       "name": "over",
       "trigger": "More parts than maxParts.",
       "behaviour": "The warning line in text-warning with the status-warning icon: shorten it."
+    },
+    {
+      "name": "compact",
+      "trigger": "frame=\"none\", in a drawer, a side panel or a list.",
+      "behaviour": "The bubbles alone on the platform's screen colour (radius-xl strip, space-12 inside), then the count; no phone, status line, contact row or composer; the platform's name only when both looks show."
     }
   ],
   "slots": [],
@@ -237,13 +262,21 @@
     "text": "messages",
     "os": "platform",
     "limit": "maxParts",
-    "from": "sender"
+    "from": "sender",
+    "variant": "frame",
+    "chrome": "frame"
   },
   "valueAliases": {
     "platform": {
       "iphone": "ios",
       "apple": "ios",
       "google": "android"
+    },
+    "frame": {
+      "bubble": "none",
+      "compact": "none",
+      "bare": "none",
+      "device": "phone"
     }
   },
   "htmlAttributes": [

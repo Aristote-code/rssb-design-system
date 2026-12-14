@@ -155,6 +155,23 @@ for (const scheme of ["light", "dark"]) {
   const multi = await page.locator(at("line-multi")).evaluate((root) => ({ ends: [...root.querySelectorAll('[data-part="end-label"]')].map((e) => e.textContent), marks: root.querySelectorAll('[data-part="mark"]').length }));
   check(multi.ends.length === 3, `three lines are named at their ends (${multi.ends})`);
   check(multi.marks === 17, `a null value has no mark (${multi.marks} of 18)`);
+  // yMin: the value axis starts at the given floor (80%), the ticks recomputed from there; the lowest
+  // point sits above the baseline. A value below yMin pulls the axis down to it, so no mark is cut.
+  const axisOf = (k) =>
+    page.locator(at(k)).evaluate((root) => {
+      const svg = root.querySelector('[data-part="plot-svg"]');
+      const ticks = [...svg.querySelectorAll("g[aria-hidden] > g > text")].map((t) => t.textContent);
+      const base = [...svg.querySelectorAll("g[aria-hidden] > g > line")].map((l) => Number(l.getAttribute("y1")));
+      const dots = [...root.querySelectorAll('[data-part="mark"]')].map((m) => Number(m.getAttribute("cy")));
+      return { ticks, bottom: Math.max(...base), top: Math.min(...base), lowest: Math.max(...dots), highest: Math.min(...dots) };
+    });
+  const ymin = await axisOf("line-ymin");
+  check(ymin.ticks.join(" ") === "80% 85% 90% 95% 100%", `yMin 80: the axis reads 80 to 100% (${ymin.ticks.join(" ")})`);
+  check(ymin.lowest < ymin.bottom - 20 && ymin.highest >= ymin.top, `yMin 80: 89% sits well above the baseline, 97% under the top (${ymin.lowest} / ${ymin.bottom})`);
+  const below = await axisOf("line-ymin-below");
+  check(below.ticks[0] !== "90%" && parseFloat(below.ticks[0]) <= 72 && below.lowest <= below.bottom, `a value under yMin extends the axis down to it (${below.ticks.join(" ")})`);
+  const zero = await axisOf("line");
+  check(zero.ticks[0] === "0", `without yMin the axis starts at 0 (${zero.ticks[0]})`);
   const donut = await page.locator(at("donut")).evaluate((root) => ({
     centre: root.querySelector('[data-part="centre"]').textContent,
     legend: [...root.querySelectorAll('[data-part="legend-item"]')].map((l) => l.textContent),

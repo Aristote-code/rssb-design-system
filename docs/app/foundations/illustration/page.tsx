@@ -30,6 +30,8 @@ const SET: { id: IllustrationId; name: string; title: string; use: string }[] = 
   { id: "awaiting-review", name: "AwaitingReviewIllustration", title: "Awaiting review", use: "An application RSSB is still reviewing." },
   { id: "no-bank-account", name: "NoBankAccountIllustration", title: "No bank account", use: "No account yet for pension or benefit payments." },
   { id: "no-messages", name: "NoMessagesIllustration", title: "No messages", use: "No messages or notes in a case or conversation." },
+  { id: "no-failed-messages", name: "NoFailedMessagesIllustration", title: "No failed messages", use: "Every text message was delivered: a success state." },
+  { id: "message-not-found", name: "MessageNotFoundIllustration", title: "Message not found", use: "No text message has the reference asked for." },
   { id: "no-vouchers", name: "NoVouchersIllustration", title: "No vouchers", use: "No medical vouchers issued to the member." },
   { id: "offline", name: "OfflineIllustration", title: "Offline", use: "The connection is lost; the page cannot refresh." },
   { id: "no-access", name: "NoAccessIllustration", title: "No access", use: "The account may not open this page: a 403 error page." },

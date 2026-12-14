@@ -51,7 +51,7 @@ const pattern: Pattern = {
     "Name the page by the records, plural (\"Pension applications\"), the same words as the navigation item.",
     "Show figures only when they lead to a filtered list people act on; three at most, as StatCard tiles.",
     "Sort newest or most urgent first, and say so in the TableCaption.",
-    "Use compact density for officer queues and comfortable for member and employer lists.",
+    "Use compact density for staff queues and logs, and comfortable (the default) for member and employer lists.",
     "Keep the search, filters and header on screen in every state.",
   ],
   anatomy: [

@@ -34,7 +34,7 @@
  * last cells of a row sit space-24 from the frame's outer edge (the edge included, as a Card); the
  * toolbar has space-24 all round and the footer space-24 across and space-16 down, so the toolbar's
  * title, the first column and the footer's count share one start line, and a table card beside a
- * Card lines up with it. Officer queues use the default comfortable density.
+ * Card lines up with it. Staff queues and logs use compact density; member and employer lists the default, comfortable.
  *
  * Needs: button.tsx, checkbox.tsx, dropdown-menu.tsx,
  * icon.tsx, icon-data.ts, skeleton.tsx and spinner.tsx beside this file, the RSSB tokens
@@ -174,7 +174,7 @@ function useTable(part: string): TableContextValue {
 /* ---- Table ------------------------------------------------------------------------------------- */
 
 export type TableProps = Omit<React.TableHTMLAttributes<HTMLTableElement>, "summary"> & {
-  /** comfortable (rows 56) or compact (rows 44). */
+  /** comfortable (rows 56, the default: member and employer lists) or compact (rows 44: staff queues and logs). */
   density?: TableDensity;
   /** Below 768: scroll keeps the columns and scrolls sideways; stack turns each row into a card. */
   responsive?: TableResponsive;

@@ -13,6 +13,7 @@ import { MonthlyContributionsKinyarwanda } from "./_examples/kinyarwanda";
 import { ChartLoading } from "./_examples/loading";
 import { MembersByProvince } from "./_examples/members-by-province";
 import { MonthlyContributions } from "./_examples/monthly-contributions";
+import { OnTimeDeclarations } from "./_examples/on-time-declarations";
 import { PaymentsByDaysLate } from "./_examples/payments-by-days-late";
 import { PayoutsByBenefit } from "./_examples/payouts-by-benefit";
 import { PensionPayouts } from "./_examples/pension-payouts";
@@ -161,6 +162,22 @@ export default function ChartPage() {
       render: (
         <ExampleWidth id="line-multi" width="wide">
           <PayoutsByBenefit />
+        </ExampleWidth>
+      ),
+    },
+    {
+      id: "line-ymin",
+      title: "A rate in a narrow band: declarations on time",
+      notes: [
+        <>
+          A rate that only moves between 90 and 97% draws a flat line on an axis from 0. <Code>yMin</Code> starts the axis at 80% so the change shows; the ticks are
+          recomputed from there and the bottom tick names the floor. Counts and amounts keep the axis at 0, and so do bars: their length is the value.
+        </>,
+      ],
+      code: source("on-time-declarations"),
+      render: (
+        <ExampleWidth id="line-ymin" width="wide">
+          <OnTimeDeclarations />
         </ExampleWidth>
       ),
     },
@@ -316,6 +333,7 @@ export default function ChartPage() {
           "Give every series a name and keep its colour: series take bg-chart-1 to bg-chart-8 in order. Up to eight; fold the rest into Other (colour neutral).",
           "Use status colours only for status (paid, in review, rejected), always with the name and a status icon. Use palette=\"sequential\" for ordered groups.",
           "One unit per chart, one value axis. Two measures of different size are two charts.",
+          "Start the value axis at 0 for counts, amounts and every bar chart. A line of a rate that only moves within a few points (89 to 97% delivered) takes yMin (80) so the change shows.",
           "Put a dashboard chart in a Card (padding md), or under a StatCard figure with the chart slot and hideTitle.",
           "Never colour text with a series colour, and never hide the View as table toggle: it is how many people read the numbers.",
           "Copy chart.tsx beside button.tsx, icon.tsx, skeleton.tsx, empty-state.tsx and table.tsx.",

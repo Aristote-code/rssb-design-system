@@ -188,7 +188,7 @@
     {
       "name": "sm",
       "default": false,
-      "use": "28 tall: caption-medium label (14/20), space-4 above and below, space-8 at the sides, icons 16, × button 20 (target 28). Dense lists, table toolbars, values inside a field.",
+      "use": "28 tall: caption-medium label (14/20), space-4 above and below, space-8 at the sides, icons 16, × button 20 (target 28); a selectable sm Tag is a 40 target under 640. Dense lists, table toolbars, values inside a field.",
       "tokens": [
         "border-width",
         "space-4",
@@ -199,10 +199,14 @@
       "name": "md",
       "default": true,
       "use": "36 tall (the control-sm height): caption-medium label, space-8 / space-12, icons 16, × button 24 (target 40). The default: filter bars beside sm Buttons and Selects; selectable chips reach 40 on touch.",
+      "height": {
+        "token": "control-md-height",
+        "var": "--rssb-control-md-height",
+        "value": "40px",
+        "scaleStep": "space-40"
+      },
       "tokens": [
-        "border-width",
-        "space-12",
-        "space-8"
+        "control-md-height"
       ]
     }
   ],
@@ -276,7 +280,7 @@
     "Selectable: the tag is a toggle <button> with aria-pressed; the tick and the tinted fill both show the on state, so it is never colour alone.",
     "Put tags in a TagGroup: role=\"group\" with an aria-label (\"Active filters\") names the set, and a list says how many there are.",
     "When a tag is removed, focus moves to the × button of the tag that took its place, else the one before it, else the group itself (which announces its name), so keyboard users never lose their place.",
-    "Targets: md tags and their × buttons reach 40 tall on touch (transparent areas around them); sm × buttons reach 28. Use md where people tap.",
+    "Targets: selectable md tags and md × buttons reach 40 (transparent areas around them); selectable sm tags reach 40 under 640; sm × buttons reach 28. Use md where people tap.",
     "Labels and the × name come from the translation files; French and Kinyarwanda labels can be twice as long: the tag wraps its label in a narrow column."
   ],
   "devWarnings": [

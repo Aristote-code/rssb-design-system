@@ -25,7 +25,7 @@ export function CopyMemberNumber() {
 3. **Words.** `title`: a few words in the past tense, sentence case, no full stop ("Statement downloaded"). `description`: one optional sentence. Plain text: it is what is announced.
 4. **At most one action**, a short verb ("Undo", "Try again", "View claim"), and the same action must exist elsewhere on the page.
 5. **Timing is the provider's:** 6 seconds for info and success, 10 for a warning or a toast with an action, errors until dismissed. Timers pause on hover, focus and a hidden tab. Do not shorten them.
-6. **Placement is the provider's:** bottom right, 400 wide, newest last, three at most; full width at the bottom on phones. Never position toasts yourself.
+6. **Placement is the provider's:** bottom right, 400 wide, newest last, three at most; full width at the bottom on phones. While a Drawer is open at the end edge, the toasts move to the bottom left so they never cover the drawer's content or its footer. Never position toasts yourself.
 7. **The end of a long task** (a submitted claim, a payment) gets a confirmation page or a success Alert, not a toast.
 8. **Replace, don't pile up.** Pass the same `id` when a toast is about the same thing (a retry turns the error into a success).
 9. **Translations.** Translate the hidden status words, the close label and the region name with `text` on `ToastProvider`.

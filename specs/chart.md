@@ -30,12 +30,13 @@ export function MonthlyContributions() {
 3. **Colour follows the series, in order.** Series take `bg-chart-1` to `bg-chart-8` in the order given and keep them when a filter hides others. A ninth series folds into "Other" with `colour: "neutral"`. Never pick colours for looks.
 4. **Status colours only for status**: `colour: "success" | "warning" | "error" | "neutral"` on paid, in review, rejected, not assessed, always with a status `icon`. Ordered groups (days late, age bands) take `palette="sequential"`, up to five.
 5. **One unit and one value axis per chart.** Two measures of different size are two charts. `unit="RWF"` and `valueFormat="compact"` write "RWF 31.4B"; the table view keeps the full amount.
-6. **Let it adapt.** Keep `orientation="auto"`: long category names become horizontal bars on a phone. Use `orientation="horizontal"` yourself for names longer than a word (provinces, facility types).
-7. **In a card.** A dashboard chart goes in a Card (`padding="md"`), or in a StatCard's `chart` slot with `size="sm"` and `hideTitle`. Never draw a second title above it.
-8. **Never restyle.** `className` is layout only. Never colour text with a series colour, never hide the View as table toggle, and never draw a chart by hand with a raw `<svg>`.
-9. **States.** `state="loading"` while the numbers load (after a second); `state="empty"` (or no data) with an `empty` EmptyState size sm and an RSSB illustration.
-10. **A change and a pinned point.** A datum's `change` (words and a tone) shows as a Badge beside the category in the tooltip and is read in the point's name. A tooltip cannot hold a button: `details` lets a person pin a point (a click, or Enter or Space on it) to open the detail pop-over (the Popover detail form) with the same figures and one action; Escape or a press outside closes it and focus returns to the point. View as table stays the full keyboard route.
-11. **The tooltip glides.** Moving to the next mark, by pointer or by the arrow keys, keeps the one tooltip and moves and resizes it there (`duration-fast`, the new figures fade in); it closes a moment after the pointer leaves and at once when focus leaves the plot. Under reduced motion it appears at the new place. Nothing to set: never draw your own tooltip to get it.
+6. **The value axis starts at 0, except for a rate in a narrow band.** Counts and amounts start at 0, and so do bars: a bar's length is its value. A line of a rate that only moves within a few points (a delivery rate of 89 to 97%) takes `yMin` in the chart's units (`yMin={80}` with `valueFormat="percent"`), or the change reads as a flat line. `yMax` raises the top (`yMax={100}`). The axis still reaches every value, the ticks are recomputed from the floor and the bottom tick names it; the table view is unchanged.
+7. **Let it adapt.** Keep `orientation="auto"`: long category names become horizontal bars on a phone. Use `orientation="horizontal"` yourself for names longer than a word (provinces, facility types).
+8. **In a card.** A dashboard chart goes in a Card (`padding="md"`), or in a StatCard's `chart` slot with `size="sm"` and `hideTitle`. Never draw a second title above it.
+9. **Never restyle.** `className` is layout only. Never colour text with a series colour, never hide the View as table toggle, and never draw a chart by hand with a raw `<svg>`.
+10. **States.** `state="loading"` while the numbers load (after a second); `state="empty"` (or no data) with an `empty` EmptyState size sm and an RSSB illustration.
+11. **A change and a pinned point.** A datum's `change` (words and a tone) shows as a Badge beside the category in the tooltip and is read in the point's name. A tooltip cannot hold a button: `details` lets a person pin a point (a click, or Enter or Space on it) to open the detail pop-over (the Popover detail form) with the same figures and one action; Escape or a press outside closes it and focus returns to the point. View as table stays the full keyboard route.
+12. **The tooltip glides.** Moving to the next mark, by pointer or by the arrow keys, keeps the one tooltip and moves and resizes it there (`duration-fast`, the new figures fade in); it closes a moment after the pointer leaves and at once when focus leaves the plot. Under reduced motion it appears at the new place. Nothing to set: never draw your own tooltip to get it.
 
 ## Good examples
 
@@ -144,6 +145,30 @@ export function ClaimsReceived() {
           ]}
         />
       }
+    />
+  );
+}
+```
+
+### A rate in a narrow band
+
+```tsx
+import { Chart } from "@/components/ui/chart";
+
+export function OnTimeDeclarations() {
+  return (
+    <Chart
+      variant="line"
+      yMin={80}
+      title="Declarations filed on time, 2026"
+      summary="The share of employers declaring on time rose from 91% in January to 96% in December."
+      categoryLabel="Month"
+      valueFormat="percent"
+      series={[{ key: "rate", label: "On time" }]}
+      data={[
+        { label: "Jan", values: { rate: 91.4 } },
+        { label: "Feb", values: { rate: 92.8 } },
+      ]}
     />
   );
 }

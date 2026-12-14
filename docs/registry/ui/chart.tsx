@@ -240,6 +240,10 @@ export type ChartProps = Omit<React.HTMLAttributes<HTMLElement>, "title" | "chil
   valueFormat?: ChartValueFormat;
   /** Written before every value: "RWF" gives "RWF 412,300". */
   unit?: string;
+  /** line and vertical bars: where the value axis starts, in the chart's units (95 for 95%). Default 0. Only for a rate that lives in a narrow band (a delivery rate of 89 to 97%); counts and amounts start at 0. The axis still reaches the lowest value, and the ticks are recomputed from here. */
+  yMin?: number;
+  /** line and vertical bars: the least the value axis reaches, in the chart's units (100 for 100%). Default: the highest value, rounded up to a tick. The axis still reaches the highest value. */
+  yMax?: number;
   /** Locale for numbers. Default en-US. */
   locale?: string;
   /** donut only: the centre figure. Default: the sum of the parts, formatted. */
@@ -268,15 +272,17 @@ const BAR_MAX = 24;
 const RADIUS = 4;
 const GAP = 2;
 
-function niceTicks(max: number, count: number) {
-  if (!(max > 0)) return [0, 1];
-  const raw = max / count;
+/** Round ticks from min (0 unless yMin moves it) to at least max: the first tick is at or below min, the last at or above max. */
+function niceTicks(max: number, count: number, min = 0) {
+  if (!(max > min)) return min === 0 ? [0, 1] : [min, min + 1];
+  const raw = (max - min) / count;
   const p = 10 ** Math.floor(Math.log10(raw));
   const f = raw / p;
   const step = (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * p;
+  const bottom = Math.floor(min / step + 1e-9) * step;
   const top = Math.ceil(max / step - 1e-9) * step;
   const out: number[] = [];
-  for (let v = 0; v <= top + step / 2; v += step) out.push(Number(v.toPrecision(12)));
+  for (let i = 0; bottom + i * step <= top + step / 2; i++) out.push(Number((bottom + i * step).toPrecision(12)));
   return out;
 }
 
@@ -479,6 +485,8 @@ export const Chart = React.forwardRef<HTMLElement, ChartProps>(function Chart(
     legend: legendProp,
     valueFormat = "number",
     unit,
+    yMin,
+    yMax,
     locale = "en-US",
     total,
     totalLabel,
@@ -584,7 +592,7 @@ export const Chart = React.forwardRef<HTMLElement, ChartProps>(function Chart(
       <>
         {showLegend && !donut ? <ChartLegend items={legendItems} line={variant === "line"} /> : null}
         <Plot
-          {...{ variant, size, data, series, orientation, stacked, area, fmt, words, titleId, summaryId, keysId, uid, seriesColours, partColours, patternId, dashAt, donutTotal, legendItems, showLegend, total, totalLabel, details }}
+          {...{ variant, size, data, series, orientation, stacked, area, fmt, words, titleId, summaryId, keysId, uid, seriesColours, partColours, patternId, dashAt, donutTotal, legendItems, showLegend, total, totalLabel, details, yMin, yMax }}
         />
       </>
     );
@@ -727,6 +735,8 @@ type PlotProps = {
   total?: React.ReactNode;
   totalLabel?: React.ReactNode;
   details?: (datum: ChartDatum, index: number) => React.ReactNode;
+  yMin?: number;
+  yMax?: number;
 };
 
 function Plot(p: PlotProps) {
@@ -864,8 +874,13 @@ function Plot(p: PlotProps) {
     /* -------- vertical bars and lines -------- */
     height = box.height;
     const values = data.flatMap((d) => (stacked ? [series.reduce((a, s) => a + (valueOf(d, s) ?? 0), 0)] : series.map((s) => valueOf(d, s) ?? 0)));
-    const max = Math.max(0, ...values);
-    const ticks = niceTicks(max, size === "sm" ? 2 : size === "md" ? 4 : 5);
+    /* The value axis runs from 0, or from yMin (never above the lowest value), to the highest value or
+       yMax. Stacked bars always start at 0: their segments add up from the baseline. */
+    const given = data.flatMap((d) => series.map((s) => valueOf(d, s)).filter((v): v is number => v != null));
+    const floor = p.yMin != null && !stacked ? Math.min(p.yMin, ...given) : 0;
+    const max = Math.max(floor, p.yMax ?? 0, ...values);
+    const ticks = niceTicks(max, size === "sm" ? 2 : size === "md" ? 4 : 5, floor);
+    const bottom = ticks[0];
     const top = ticks[ticks.length - 1];
     const tickW = Math.ceil(Math.max(...ticks.map((t) => textWidth(fmt.tick(t, top)))) * 1.15) + 12;
     const endLabels = variant === "line" && series.length > 1 && series.length <= 4 && W >= 480;
@@ -873,7 +888,7 @@ function Plot(p: PlotProps) {
     const m = { top: 8, right: endW + (variant === "line" ? 8 : 0), bottom: 28, left: tickW };
     const iw = Math.max(1, W - m.left - m.right);
     const ih = Math.max(1, height - m.top - m.bottom);
-    const y = (v: number) => m.top + ih - (v / top) * ih;
+    const y = (v: number) => m.top + ih - ((Math.max(bottom, v) - bottom) / (top - bottom)) * ih;
     const n = data.length;
     const bandW = iw / n;
     const cx = (i: number) => (variant === "line" ? m.left + (n === 1 ? iw / 2 : (i * iw) / (n - 1)) : m.left + bandW * (i + 0.5));
@@ -883,7 +898,7 @@ function Plot(p: PlotProps) {
       <g aria-hidden="true">
         {ticks.map((t) => (
           <g key={t}>
-            <line x1={m.left} x2={W - m.right + (variant === "line" ? 0 : 0)} y1={y(t)} y2={y(t)} strokeWidth={1} className={t === 0 ? parts.baseline : parts.grid} shapeRendering="crispEdges" />
+            <line x1={m.left} x2={W - m.right + (variant === "line" ? 0 : 0)} y1={y(t)} y2={y(t)} strokeWidth={1} className={t === bottom ? parts.baseline : parts.grid} shapeRendering="crispEdges" />
             <text x={m.left - 8} y={y(t)} dy="0.32em" textAnchor="end" className={cn("fill-current text-label-sm", parts.tick)}>
               {fmt.tick(t, top)}
             </text>
@@ -913,7 +928,7 @@ function Plot(p: PlotProps) {
               const v = valueOf(d, s) ?? 0;
               const isTop = stacked ? series.slice(si + 1).every((t) => !(valueOf(d, t) ?? 0)) : true;
               const yTop = stacked ? y(acc + v) : y(v);
-              const yBase = stacked ? y(acc) : y(0);
+              const yBase = stacked ? y(acc) : y(bottom);
               acc += v;
               const x = stacked ? x0 : x0 + si * (thick + GAP);
               const h = Math.max(0, yBase - yTop - (stacked && si > 0 ? GAP : 0));
@@ -968,7 +983,7 @@ function Plot(p: PlotProps) {
             data.forEach((row, i) => {
               const v = valueOf(row, s);
               if (v == null) {
-                if (open && p.area) a += `L${cx(i - 1)},${y(0)}L${startX},${y(0)}Z`;
+                if (open && p.area) a += `L${cx(i - 1)},${y(bottom)}L${startX},${y(bottom)}Z`;
                 open = false;
                 return;
               }
@@ -977,7 +992,7 @@ function Plot(p: PlotProps) {
               if (!open) startX = cx(i);
               open = true;
             });
-            if (open && p.area) a += `L${cx(n - 1)},${y(0)}L${startX},${y(0)}Z`;
+            if (open && p.area) a += `L${cx(n - 1)},${y(bottom)}L${startX},${y(bottom)}Z`;
             const colour = p.seriesColours[si];
             const end = ends[si];
             return (

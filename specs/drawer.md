@@ -81,7 +81,7 @@ Sizes, from 640 wide: `sm` 400 (notifications, settings, a one-column form), `md
 5. **Footer.** Reading order: the safe action first, the primary last at the end edge. One primary action. `layout="end"` (default) for detail and form drawers, `layout="fill"` for two equal actions such as Clear all and Apply. On a phone the buttons share the width. Leave the footer out when there is nothing to do.
 6. **Forms.** Wrap header, body and footer in a `<form className="contents">` so Enter submits. A drawer with fields ignores scrim clicks; errors go under their fields; it closes once the record is saved. With changes, check every way of closing in `onOpenChange` (Escape, the close button, dragging the sheet) and ask "Discard your changes?" in place of the form.
 7. **Busy.** While saving: the submit Button `loading`, Cancel `disabled`, `dismissible={false}` (Escape, scrim, dragging and Close all stop).
-8. **Never stack.** No modal and no second drawer on top of a drawer: a confirmation replaces the drawer's content.
+8. **Stack one confirmation at most.** Confirming the drawer's own action (resend a message, approve one document's correction) is a small centred Modal with `role="alertdialog"` over the drawer, which stays in view behind the scrim; render the Modal beside the Drawer, not inside DrawerContent, and focus returns to the drawer's button when it closes. Nothing else stacks: no second drawer, no modal over that modal, and "Discard your changes?" replaces the form inside the drawer (rule 6). A case's final decision is still a Modal opened from the page (rule 10).
 9. **One drawer for a table.** Control it with `open` and `onOpenChange` and fill it with the chosen row; each row's button is named for its row ("View Habimana Jean"). Focus goes back to that button on close.
 10. **Review surfaces.** Each document of a case is reviewed in a Drawer, so the case stays in view; the final Approve, Reject or Request changes decision is a Modal opened from the page, never from the drawer (rule 8).
 11. **Never restyle or reposition.** `className` is for layout only; width comes from `size`, and side, colours, padding, radius and the bottom sheet come from the component. Translate the close button's name with `closeLabel`.
@@ -438,7 +438,7 @@ export function EditAddress() {
 }
 ```
 
-Fix (review only: no rule can catch it): one overlay at a time. Show "Discard your changes?" in place of the form inside the same drawer, from `onOpenChange` of a controlled drawer.
+Fix (`global/stacked-overlays` catches a Modal written inside DrawerContent): "Discard your changes?" is part of the drawer's own form, so it replaces the form inside the same drawer, from `onOpenChange` of a controlled drawer. Only a confirmation of the drawer's action opens as an alertdialog Modal, rendered beside the Drawer (rule 8).
 
 ### Details built by hand, with no icon or description in the header
 

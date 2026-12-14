@@ -25,7 +25,7 @@ export function ActiveFilters({ filters, remove }: { filters: string[]; remove: 
 1. **Tag or Badge.** A Tag is acted on: removed (`onRemove`) or turned on and off (`selected`, `onSelectedChange`). A read-only status or category is a `Badge`.
 2. **One kind per tag.** Removable or selectable, never both, never neither.
 3. **Always in a TagGroup** with a `label` that names the set ("Active filters"); it lays tags out with gap 8 and keeps focus in place when one is removed.
-4. **Size.** `md` (36, default) in filter bars beside sm Buttons and Selects and wherever people tap; `sm` (28) only in dense desktop toolbars.
+4. **Size.** `md` (36, default) in filter bars beside sm Buttons and Selects and wherever people tap; `sm` (28) only in dense desktop toolbars. A selectable Tag keeps its look but is a 40 target where it is tapped (the touch rule): md at every width, sm under 640, through a transparent area above and below; never pad or resize a Tag to get there.
 5. **Labels.** One to four words, sentence case, from the translation files. Name the filter with its value when the value alone is unclear ("Status: Overdue"). Translate `removeLabel` with the label when it is not plain text.
 6. **How many.** Chips for a handful of options seen at a glance; more than about eight is a Checkbox group or a Select. Offer "Clear all" as a ghost or link Button after two or more removable filters.
 7. **Never restyle.** No width, colour, height or truncation in `className`: the tag hugs its label and the group wraps.

@@ -49,7 +49,7 @@
       "default": "comfortable",
       "required": false,
       "source": "own",
-      "description": "comfortable (rows 56) or compact (rows 44)."
+      "description": "comfortable (rows 56, the default: member and employer lists) or compact (rows 44: staff queues and logs)."
     },
     {
       "name": "responsive",

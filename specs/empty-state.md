@@ -37,14 +37,30 @@ Spacing: icon to text 16, title to description 8 (`md`) or 4 (`sm`), text to act
 3. **Description: why, and what happens next,** in one or two sentences. For `no-results`, name the search or filters and how to widen them. For `error`, what to do, and that the data is safe when it is.
 4. **Actions: at most one primary and one secondary Button,** the secondary first in the DOM. No action when the person cannot change anything. A help route is a link, `<Button asChild variant="tertiary"><a href=…>`, never a second main button. `error`: Try again (primary, `loading` while it retries) and Contact RSSB support (link). `no-results`: Clear search or Clear filters (secondary); with two or three filters on, one `outline` "Remove …" Button per filter instead.
 5. **One primary Button per view.** An empty state inside a card next to other cards takes a secondary Button.
-6. **Always centred; size by place.** `md` (default) on a page. `sm` in a table body (in one row whose cell spans every column, header kept, no card or extra border around it) and inside a Card, side panel or menu. There is no start alignment.
+6. **Always centred; size by place.** `md` (default) on a page, where it fills the rest of the page and sits in its middle, top to bottom as well as side to side (it grows in the AppShell main region; never pad it down by hand). `sm` in a table body (in one row whose cell spans every column, header kept, no card or extra border around it) and inside a Card, side panel or menu. As the only content of a Drawer body or side panel, `sm` fills it and sits in its middle, as `md` does on a page (in a table cell the same classes change nothing). There is no start alignment.
 7. **Action size follows the controls around it:** Button `md` on pages and member screens; `sm` only in a dense desktop table or panel used with a pointer.
 8. **Icon names the content:** `receipt-text` for claims, `people` for employees, `document-text` for statements. Only RSSB icons; never an emoji or a stock picture. The defaults (`folder-open`, `search-normal`, `status-error`) are for when nothing fits better. The icon shows only when no illustration fits.
-9. **Use an illustration from the RSSB illustration set as media whenever one fits.** Every empty state, at `md` or `sm`, on a page, in a card or in a table body, takes the drawing for its scenario: nothing yet, no results, an error, a wait or a success. Never a drawing made for one screen. When the set has no drawing for the scenario, keep the icon and leave a gap marker (`RSSB-GAP: illustration`) in a comment.
+9. **Each empty state is made for its scenario: never one empty state reused for everything.** The title, the description, the action and the drawing all say what is missing *here* and what to do about it (no failed messages, no audit entries yet, no members match "Uwase"), never a generic "Nothing here" or "Coming next" with a borrowed drawing. Take the drawing for the scenario from the RSSB illustration set (`components/illustrations`). When the set has none that shows this scenario, draw one following the recipe in `docs/registry/illustrations/README.md` (a miniature of the screen, grey with one accent, from `parts.tsx`), add it to the set and its gallery (Foundations → Illustration) so the next product can use it, and check it beside the rest of the set in light and dark before using it. Never a drawing that only fits one product's words: draw the scenario, not the screen's copy.
 10. **Keep the context.** The search field with its query, the filters, the tabs, the toolbar and the section heading stay on screen above the empty state.
 11. **Announce, never move focus.** After a search or filter, a polite `role="status"` region says the count or the title. When Try again succeeds and the empty state goes, move focus to the region's heading.
 12. **Words come from the translation files.** The component has no words of its own; set `lang` on a passage in another language. Never fix the width of text or truncate a label.
 13. **Never restyle.** `className` is for layout only (margin, width, grid placement); colours, padding, gap and type come from the component.
+
+## When not to use an empty state
+
+An empty state is for a region that can rightly be empty and where the person needs a next step. Most places that have nothing to show need less, or nothing.
+
+| Situation | Use instead |
+|---|---|
+| A page or feature that is not built | Leave it out of the navigation; never a "Coming soon" page. |
+| A figure that is zero | The figure itself ("0", with its change), in its StatCard. |
+| A chart with no data for the period | The Chart's own empty state (`state="empty"`). |
+| A detail that is not known (no failure reason, no second phone) | Leave the row out of the DescriptionList, or one line of text ("No reason given by the operator"). |
+| A short section inside a page or drawer with nothing in it (no attempts yet, no notes) | One line of `text-secondary` text under the section title; no drawing, no action. |
+| Loading | Skeleton (or TableLoading); never an empty state that flashes before the data. |
+| A form field with no value yet | Its placeholder or hint; never an empty state. |
+
+So in a product an empty state appears in a few places only: a list or table that has no records yet, a search or filter with no results, a region that could not load, and a whole page whose only content is empty (a new product with no data).
 
 ## Good examples
 

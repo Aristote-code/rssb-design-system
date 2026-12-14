@@ -7,6 +7,8 @@ export const CASES = [
   { rule: "global/xl-breakpoint", bad: `<div className="xl:gap-16" />`, good: `<div className="lg:gap-16" />` },
   { rule: "global/clickable-div", bad: `<div onClick={() => {}}>Open</div>`, good: `<Button onClick={() => {}}>Open claim</Button>` },
   { rule: "global/two-primaries", bad: `<><Button>Save claim</Button><Button>Send claim</Button></>`, good: `<><Button variant="outline">Save draft</Button><Button>Send claim</Button></>` },
+  // Views built in if / else statements are exclusive: one primary each.
+  { rule: "global/two-primaries", bad: `<><Button>Save claim</Button><Button>Send claim</Button></>`, good: `<>{(() => { let view; if (editing) view = <Button>Review and send</Button>; else view = <Button>Send claim</Button>; return view; })()}</>` },
   { rule: "global/disabled-submit", bad: `<Button type="submit" disabled>Send claim</Button>`, good: `<Button type="submit">Send claim</Button>` },
   { rule: "global/new-layout", bad: `<div className="grid grid-cols-[240px_1fr_320px]" />`, good: `<div className="grid grid-cols-[auto_1fr]" />` },
   { rule: "global/second-navigation", bad: `<aside><a href="/a">Home</a><a href="/b">Claims</a><a href="/c">Help</a></aside>`, good: `<nav aria-label="Back"><a href="/claims">Claims</a></nav>` },

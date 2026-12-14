@@ -120,7 +120,7 @@ export function inMapCallback(node, stopAt) {
   return false;
 }
 
-/** The branch path of a node: [[conditionalNode, "t" | "f"], ...], to tell exclusive branches apart. */
+/** The branch path of a node: [[conditionalNode or ifStatement, "t" | "f"], ...], to tell exclusive branches apart. */
 export function branches(node, stopAt) {
   const T = ts();
   const out = [];
@@ -130,6 +130,11 @@ export function branches(node, stopAt) {
     if (T.isConditionalExpression(p)) {
       if (p.whenTrue === child) out.push([p, "t"]);
       else if (p.whenFalse === child) out.push([p, "f"]);
+    }
+    // if / else if / else: the views a component builds in statements are exclusive too.
+    if (T.isIfStatement(p)) {
+      if (p.thenStatement === child) out.push([p, "t"]);
+      else if (p.elseStatement === child) out.push([p, "f"]);
     }
     child = p;
     p = p.parent;

@@ -14,7 +14,9 @@
 //   CLI       exit codes 0 / 1 / 2, --fail-on, GitHub annotations, layout --json
 //   MCP       stdio handshake, tools/list, one tool call, resources
 //   LAYOUT    10 sample prompts resolve to the right intent; a prompt that fits nothing says RSSB-GAP
-//   RENDER    (Playwright) the reference screen renders clean; the faulty one shows the render rules
+//   RENDER    (Playwright) the reference screen renders clean; the faulty one shows the render rules;
+//             padding flush with a frame's edge, a list measured after it loads, a dashboard preview,
+//             a modal's focus guard ahead of the skip link, a touch target widened by a ::before
 //   DOCS      the docs examples and pages have no finding (test/docs-baseline.json is empty and stays so)
 //   PAGE      the rule-enforcement page names every command and tool, and the numbers it states
 import { spawn, spawnSync } from "node:child_process";
@@ -338,6 +340,46 @@ if (run("RENDER")) {
     const pg = new Set(pr.findings.map((f) => f.rule));
     const wantP = ["global/low-contrast", "global/heading-outline", "global/missing-lang", "render/off-scale-spacing", "render/control-height", "render/off-token-colour", "global/skip-link"];
     check(wantP.every((w) => pg.has(w)), `an HTML page with grey text, two h1s, a skipped level, no lang, 13px padding and a 31px button: ${wantP.filter((w) => pg.has(w)).join(", ")}`, wantP.filter((w) => !pg.has(w)).map((w) => `missing ${w}`));
+    // Padding flush with a bordered frame is the step minus the edge (a Table's first and last cells
+    // pad 23 inside its 1px frame): not off the scale. The same 23 away from any edge still is.
+    // A list still loading (aria-busy) is measured once it has loaded, not while it shows its
+    // skeleton rows. A table of five rows with View all in its toolbar on a page that is not a
+    // dashboard still needs Pagination.
+    const rows = (n) => Array.from({ length: n }, (_, i) => `<tr><td>Row ${i + 1}</td></tr>`).join("");
+    const listPage = path.join(tmp, "list.html");
+    writeFileSync(
+      listPage,
+      `<!doctype html><html lang="en"><head><style>body{margin:0;font:16px/24px sans-serif}table{border-collapse:collapse;width:100%}button{height:36px;border:1px solid #d9d9d9;background:#fff;font:14px/20px sans-serif}#chip{position:relative}#chip::before{content:"";position:absolute;left:0;right:0;top:-3px;bottom:-3px}</style></head><body><main>` +
+        `<button id="chip">Overdue</button> <button id="plain">Overdue</button>` +
+        `<div style="border:1px solid #d9d9d9"><table id="edge"><tbody><tr><td style="padding:0 23px">Flush cell</td></tr></tbody></table></div>` +
+        `<div style="border:1px solid #d9d9d9;padding:16px"><p id="loose" style="margin:0;padding-left:23px">Loose text</p></div>` +
+        `<div id="list" aria-busy="true"><table id="busy"><tbody>${rows(8)}</tbody></table></div>` +
+        `<div data-rssb="table"><div data-part="toolbar"><a href="#all">View all</a></div><table id="notdash"><tbody>${rows(5)}</tbody></table></div>` +
+        `<script>setTimeout(()=>{const l=document.getElementById("list");l.innerHTML='<table id="busy"><tbody>${rows(3)}</tbody></table>';l.removeAttribute("aria-busy")},1500)</script>` +
+        `</main></body></html>`,
+    );
+    const lr = (await runCheck([listPage], {})).findings;
+    const spacing23 = lr.filter((f) => f.rule === "render/off-scale-spacing" && f.found.startsWith("23px"));
+    check(spacing23.length === 1 && spacing23[0].found.includes("on 1 element") && spacing23[0].selector.includes("loose"), `23px flush with a 1px frame passes; 23px away from the edge is flagged (${spacing23.map((f) => `${f.selector}: ${f.found}`).join("; ") || "none"})`);
+    const small = lr.filter((f) => f.rule === "global/small-touch-targets").map((f) => f.selector);
+    check(small.some((s) => s.includes("plain")) && !small.some((s) => s.includes("chip")), `a 36 control is a small target on a phone unless a transparent ::before makes it 40 (${small.join(", ") || "none"})`);
+    const pag = (fs) => fs.filter((f) => f.rule === "pattern/list-no-pagination").map((f) => f.selector);
+    check(!pag(lr).some((s) => s.includes("busy")), `a list is measured after it loads (aria-busy gone), not on its 8 skeleton rows (${pag(lr).join(", ") || "none"})`);
+    check(pag(lr).some((s) => s.includes("notdash")), "five rows with View all on a page that is not a dashboard still need Pagination");
+    const dashPage = path.join(tmp, "dashboard.html");
+    writeFileSync(
+      dashPage,
+      `<!doctype html><html lang="en"><head><style>body{margin:0;font:16px/24px sans-serif}</style></head><body><span data-radix-focus-guard tabindex="0" style="position:fixed;outline:none"></span><a href="#main">Skip to content</a><main id="main" tabindex="-1"><div data-rssb="stat-card">Sent 182,400</div>` +
+        `<div data-rssb="table"><div data-part="toolbar"><h2>Recent failed</h2><a href="#all">View all failed messages</a></div><table id="preview"><tbody>${rows(5)}</tbody></table></div>` +
+        `<div data-rssb="table"><div data-part="toolbar"><h2>Recent sent</h2></div><table id="noviewall"><tbody>${rows(5)}</tbody></table></div>` +
+        `<div data-rssb="table"><div data-part="toolbar"><h2>Recent batches</h2><a href="#all">View all</a></div><table id="long"><tbody>${rows(6)}</tbody></table></div>` +
+        `</main></body></html>`,
+    );
+    const dr = (await runCheck([dashPage], {})).findings;
+    const dp = pag(dr);
+    check(!dr.some((f) => f.rule === "global/skip-link"), `an open Drawer's Radix focus guard before the skip link is not the page's first stop (${dr.filter((f) => f.rule === "global/skip-link").map((f) => f.found).join("; ") || "no skip-link finding"})`);
+    check(!dp.some((s) => s.includes("preview")), `a dashboard's five recent rows with View all in the toolbar need no Pagination (${dp.join(", ")})`);
+    check(dp.some((s) => s.includes("noviewall")) && dp.some((s) => s.includes("long")), "on a dashboard, five rows without View all, or six rows with it, still need Pagination");
     rmSync(tmp, { recursive: true, force: true });
     void refRender;
   }

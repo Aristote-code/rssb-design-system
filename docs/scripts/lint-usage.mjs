@@ -74,6 +74,8 @@
 // implement the system: raw <button>, calc() on tokens; tests/<id>.test.mjs checks their classes),
 // the generated app/tokens.css, and the docs-site chrome (components/docs, components/shell,
 // app/globals.css), which is not RSSB product UI and runs on its own measured chrome variables.
+// A product's copy of a component (components/ui/<file>) is skipped like registry/ only while it is
+// byte-identical to registry/ui/<file>: an edited copy is linted like any product file.
 import { existsSync, globSync, readFileSync, statSync } from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
@@ -809,7 +811,22 @@ export function lintText(text, file) {
   return findings.sort((a, b) => a.line - b.line || a.rule.localeCompare(b.rule));
 }
 
-export const excludedReason = (file) => EXCLUDED.find(([re]) => re.test(file.split(path.sep).join("/")))?.[1] ?? null;
+/** A product's components/ui/<file> that is byte-identical to registry/ui/<file>: an unchanged copy of the system. */
+const UI_COPY = /(?:^|\/)components\/ui\/([\w.-]+\.(?:tsx|ts))$/;
+export function unchangedCopyOf(file) {
+  const m = UI_COPY.exec(file.split(path.sep).join("/"));
+  if (!m) return null;
+  const source = path.join(DOCS, "registry", "ui", m[1]);
+  const copy = path.resolve(file);
+  if (!existsSync(source) || !existsSync(copy) || copy === source) return null;
+  return readFileSync(copy).equals(readFileSync(source)) ? `registry/ui/${m[1]}` : null;
+}
+
+export const excludedReason = (file) => {
+  const listed = EXCLUDED.find(([re]) => re.test(file.split(path.sep).join("/")))?.[1];
+  if (listed) return listed;
+  return unchangedCopyOf(file) ? "unchanged copy of the component source in registry/ui (an edited copy is linted)" : null;
+};
 export const format = (f) => `${f.file}:${f.line} ${f.rule} ${f.message} (${f.hint})`;
 
 // ---- CLI ----------------------------------------------------------------------------------------------

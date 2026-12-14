@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { SmsPreview } from "@/registry/ui/sms-preview";
 import { SMS } from "../_examples/messages";
 
-/** Test fixture (not in the nav, not indexed): both looks, each look alone, a curly quote, too long, a split GSM message. */
+/** Test fixture (not in the nav, not indexed): both looks, each look alone, a curly quote, too long, a split GSM message, a masked code counted as sent, the compact look (frame none). */
 export const metadata: Metadata = { title: "Text message preview fixtures", robots: { index: false } };
 
 export default function SmsPreviewFixtures() {
@@ -26,6 +26,15 @@ export default function SmsPreviewFixtures() {
       </div>
       <div data-case="extended">
         <SmsPreview platform="android" messages={["RSSB: [ref] ~ 5 €"]} />
+      </div>
+      <div data-case="compact">
+        <SmsPreview platform="android" frame="none" messages={[SMS.paymentSent]} />
+      </div>
+      <div data-case="compact-ios">
+        <SmsPreview platform="ios" frame="none" messages={[SMS.paymentSent]} />
+      </div>
+      <div data-case="masked">
+        <SmsPreview platform="android" messages={["RSSB: •••••• is your sign-in code."]} countAs={["RSSB: 482193 is your sign-in code."]} />
       </div>
       <div data-case="over">
         <SmsPreview platform="android" maxParts={1} messages={["RSSB: " + "b".repeat(200)]} />

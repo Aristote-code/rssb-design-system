@@ -71,18 +71,20 @@ const defaultIcon: Record<EmptyStateVariant, IconName> = {
 const linearOnly: ReadonlySet<IconName> = new Set<IconName>(["search-normal"]);
 
 /* Spacing, holder and type per size. md: padding 64 (32 below the sm breakpoint), 64 holder,
-   feature-bold title over content-regular. sm: 32 above and below and none at the sides; 48 holder,
-   content-bold over caption-regular. Every size is centred. */
+   feature-bold title over content-regular; it grows to fill the rest of a flex column (the AppShell
+   main region), so on a page it sits in the middle both ways. sm: 32 above and below and none at the
+   sides; 48 holder, content-bold over caption-regular; it too grows in a flex column (a Drawer body), so
+   alone in a panel it sits in the middle. Every size is centred. */
 const sizes: Record<EmptyStateSize, { root: string; media: string; text: string; title: string; description: string }> = {
   sm: {
-    root: "gap-24 py-32",
+    root: "flex-1 justify-center gap-24 py-32",
     media: "size-empty-state-media-sm",
     text: "gap-4",
     title: "text-content-bold",
     description: "text-caption-regular",
   },
   md: {
-    root: "gap-32 p-32 sm:p-64",
+    root: "flex-1 justify-center gap-32 p-32 sm:p-64",
     media: "size-empty-state-media",
     text: "gap-8",
     title: "text-feature-bold",

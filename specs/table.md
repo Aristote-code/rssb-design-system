@@ -57,13 +57,14 @@ export function ClaimsTable() {
 7. **Row actions:** `TableRowActions` with at most one visible labelled ghost Button and the rest in its menu. No eye / pencil / trash icon rows, no red icons in rows; delete is the last menu item and confirms in an alertdialog. `contextMenu` opens the same menu on a right-click of the row, for officer tables people work through all day; the more Button always stays (touch, keyboards).
 8. **Selection:** useTableSelection(keys) with `TableSelectAll` in the first header and `TableSelectRow` in each first cell (named for the row); TableRow selected={selection.isSelected(key)}. The header Checkbox selects the rows shown and shows the mixed state; Shift-click ticks a range. Put selection.count and selection.clear in `TableToolbar` (`selectedCount`, `onClearSelection`): it becomes the bulk bar and announces the count. Turn row actions off while rows are selected.
 9. **Sorting:** useTableSort(rows, { columns }) and {...sortProps("amount")} on sortable columns only. Dates and amounts start descending (firstDirection). The table announces "Sorted by Amount (RWF), descending" itself; a server-sorted table passes `sort` and `onSortChange` from its query.
-10. **Density:** `comfortable` (rows 56, the default) on every list, officer queues included; `compact` (rows 44) only for a dense comparison where many rows must be read side by side (reconciliation), with `sm` controls in the cells. The first and last cells keep 24 to the frame's edge, the toolbar 24 all round, so the toolbar's title, the first column and the footer's count share one start line.
+10. **Density by who reads the list:** `compact` (rows 44, `sm` controls in the cells) for staff queues and logs (an officer's queue, an audit log, a reconciliation), read with a pointer many rows at a time; `comfortable` (rows 56, the default) for member and employer lists, on touch screens too. The first and last cells keep 24 to the frame's outer edge (23 of padding inside the 1px edge), the toolbar 24 all round, so the toolbar's title, the first column and the footer's count share one start line.
 11. **Phones:** `responsive="scroll"` (default) keeps the columns and scrolls sideways inside the region. `responsive="stack"` turns rows into cards; use it for member-facing lists with few columns, and `hideInStack` for columns that do not matter on a phone.
 12. **States:** loading is `TableLoading`, shown after the Skeleton loading delay; nothing yet, no results and errors are `TableEmpty` with `EmptyState size="sm"`. The header, the search with its query and the filters stay.
 13. **Toolbar search** is a `SearchField size="sm"` with `landmark={false}` and no width class: the TableToolbar sets its width (320 on the title's row, the full width when the tools wrap under the title), the same on every table.
 14. **Never restyle.** `className` on `Table` is layout only (margin, width); colours, padding and type come from the component.
 15. **Expandable rows** for a few details people check without leaving the list (a beneficiary's documents, a claim's lines): `TableExpandButton` in the first cell (the chevron at the start, under a header cell named "Details" for screen readers) with `expanded` and `controls`, and the `TableExpandedRow` with that id right after its row. Enter or Space on the chevron opens and closes it; several rows may be open. More than a few facts, or anything to act on, belongs on the record's page or in a Drawer.
 16. **`info`** on a TableHead puts an [InfoTip](info-tip.md) after the heading, outside the sort button: what the column's figure means.
+17. **Column widths come from the content.** Cells do not wrap, so every column is as wide as its longest value. A column whose text must wrap (a failure reason under its status, a note) wraps inside a `whitespace-normal` element in its cells, and its TableHead takes a share of the table, `className="w-1/4"` (or `w-1/3`), so the text breaks at a readable width and never one word to a line. Never borrow another component's width token for a column (`min-w-menu-min-width` is the DropdownMenu's).
 
 ## Good examples
 
@@ -407,6 +408,42 @@ export function NoMatchingCases({ query, onClear }: { query: string; onClear: ()
 }
 ```
 
+### A column that wraps
+
+```tsx
+import { Badge } from "@/components/ui/badge";
+import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+
+export function FailedMessages() {
+  return (
+    <Table density="compact">
+      <TableCaption visuallyHidden>Failed messages</TableCaption>
+      <TableHeader>
+        <TableRow>
+          <TableHead>Reference</TableHead>
+          <TableHead className="w-1/4">Status</TableHead>
+          <TableHead>Sent</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        <TableRow>
+          <TableCell primary>SMS-2026-118204</TableCell>
+          <TableCell>
+            <span className="grid justify-items-start gap-4 whitespace-normal">
+              <Badge variant="error" showDot>
+                Failed
+              </Badge>
+              <span className="text-caption-regular text-secondary">Phone switched off or out of reach (expired after 48 h)</span>
+            </span>
+          </TableCell>
+          <TableCell>14 Dec 2026, 21:40</TableCell>
+        </TableRow>
+      </TableBody>
+    </Table>
+  );
+}
+```
+
 ### Totals row
 
 ```tsx
@@ -602,6 +639,22 @@ export function ClaimRow({ onMenu }: { onMenu: (x: number, y: number) => void })
 ```
 
 Fix: `<TableRowActions label="claim CLM-2026-0142" contextMenu>` with the items: the more Button stays and the right-click opens the same menu.
+
+### A column width borrowed from a menu (review only)
+
+```tsx bad
+import { TableCell } from "@/components/ui/table";
+
+export function Wrong() {
+  return (
+    <TableCell>
+      <span className="grid min-w-menu-min-width whitespace-normal">Phone switched off or out of reach</span>
+    </TableCell>
+  );
+}
+```
+
+Fix: `menu-min-width` is the DropdownMenu's minimum; give the column a share of the table on its TableHead (`className="w-1/4"`) and keep `whitespace-normal` on the wrapping text.
 
 ### An icon trio in every row
 

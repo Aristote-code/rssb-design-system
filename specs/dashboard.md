@@ -45,7 +45,7 @@ Each is checkable. `lint` is caught in the source, `render` in a browser, `revie
 2. **The thing to do now**: one Alert, task Card or StatCard banner. Left out when there is nothing to do.
 3. **Grid of StatCards**: at most four figures for members and employers, at most six for staff, each with its icon, label with unit, value and action or context.
 4. **Grid of Cards**: a Chart with title and summary, or ListRowCards of shortcuts.
-5. **Recent records**: a short Table or ListRowCards (three to five rows) with View all.
+5. **Recent records**: a short Table or ListRowCards (three to five rows) with View all. A Table's View all goes in its TableToolbar; it needs no Pagination (`pattern/list-no-pagination` passes a dashboard table of up to five rows with View all in its toolbar).
 
 ## States
 

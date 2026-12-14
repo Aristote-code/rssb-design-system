@@ -6,13 +6,15 @@
 //    and bad.tsx alone triggers every rule.
 // 2. No false positives on real usage: every component docs page and fixtures page
 //    (app/components/**/page.tsx) and the Icons page lint clean; the registry source is skipped
-//    with a stated reason (tests/<id>.test.mjs checks its classes).
+//    with a stated reason (tests/<id>.test.mjs checks its classes), and so is a product's
+//    components/ui copy while it is byte-identical to the registry source (an edited copy is linted).
 // 3. CLI: exit codes and the `file:line rule message (fix hint)` output format.
 // 4. Docs examples: every ```tsx / ```css block in specs/*.md and DESIGN.md lints clean,
 //    except blocks tagged `bad`, which must trigger the rules listed after `bad`
 //    (```tsx bad raw-button colour-literal). DESIGN.md "Do:" snippets lint clean.
 import { spawnSync } from "node:child_process";
-import { globSync, readFileSync } from "node:fs";
+import { globSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { RULES, excludedReason, format, lintText } from "./lint-usage.mjs";
@@ -72,6 +74,27 @@ console.log("\nREAL USAGE");
   }
   const reason = excludedReason("registry/ui/button.tsx");
   check(Boolean(reason), `registry/ui/button.tsx is skipped: ${reason}`);
+
+  // A product's components/ui copy: skipped while byte-identical to the registry source, linted
+  // once edited (compared against the registry, not trusted by its folder name).
+  const product = mkdtempSync(path.join(os.tmpdir(), "rssb-lint-copy-"));
+  try {
+    mkdirSync(path.join(product, "components", "ui"), { recursive: true });
+    const source = readFileSync(path.join(DOCS, "registry", "ui", "button.tsx"));
+    const same = path.join(product, "components", "ui", "button.tsx");
+    writeFileSync(same, source);
+    const edited = path.join(product, "components", "ui", "top-bar.tsx");
+    writeFileSync(edited, `${readFileSync(path.join(DOCS, "registry", "ui", "top-bar.tsx"), "utf8")}\n// edited\n`);
+    const own = path.join(product, "components", "ui", "my-widget.tsx");
+    writeFileSync(own, "export const W = () => <button className=\"p-16\">Go</button>;\n");
+    check(Boolean(excludedReason(same)), `an unchanged components/ui copy is skipped: ${excludedReason(same)}`);
+    check(excludedReason(edited) === null, "an edited components/ui copy is linted");
+    check(excludedReason(own) === null && lintText(readFileSync(own, "utf8"), own).some((f) => f.rule === "raw-element"), "a components/ui file with no registry source is linted");
+    const cli = spawnSync(process.execPath, [path.join(here, "lint-usage.mjs"), same, edited], { cwd: DOCS, encoding: "utf8" });
+    check(/skipped 1 file\(s\): unchanged copy/.test(cli.stdout) && /in 1 file\(s\)/.test(cli.stdout), "the CLI skips the unchanged copy with its reason and lints the edited one", [cli.stdout.trim().split("\n").slice(-2).join(" / ")]);
+  } finally {
+    rmSync(product, { recursive: true, force: true });
+  }
 }
 
 // ---- 3. CLI ------------------------------------------------------------------------------------------

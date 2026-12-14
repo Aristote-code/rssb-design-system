@@ -5,6 +5,9 @@
  * people have (Android and iOS), with the facts a writer needs under the phones: characters used,
  * how many message parts that is, and which character, if any, makes it cost more.
  *
+ * Compact (frame="none"): the thread alone, the bubbles on the platform's screen colour in a radius-xl
+ * strip, then the facts at the start edge: for a drawer, a side panel or a list, where a whole phone would push the rest
+ * below the fold.
  * Anatomy: one or two phones side by side (stacked below breakpoint-sm), each a plain outline (a
  * rounded rectangle in border-strong, sms-preview-phone-radius, sms-preview-phone-width wide) with a
  * status line (the time, signal bars and a battery as simple shapes): no maker's logo, no notch, the
@@ -54,6 +57,9 @@ const colours = {
 };
 
 export type SmsPlatform = "android" | "ios" | "both";
+
+/** "phone" (default): the whole phone screen. "none": the message thread alone, for a side panel, a drawer or a list. */
+export type SmsFrame = "phone" | "none";
 
 /* ---- Counting ------------------------------------------------------------------------------------- */
 
@@ -193,7 +199,46 @@ function Phone({ children, screen, label }: { children: React.ReactNode; screen:
   );
 }
 
-function Android({ sender, time, clock, messages, codes, t }: { sender: string; time: string; clock: string; messages: string[]; codes: string[]; t: SmsPreviewText }) {
+/* frame="none": the thread alone, the bubbles on the platform's screen colour in a radius-xl strip
+   (so the iOS tail still meets its screen), with no phone, status line, contact row or composer. The
+   platform's name shows under it only when both looks are side by side. */
+function Bare({ children, screen, label, showLabel }: { children: React.ReactNode; screen: string; label: string; showLabel: boolean }) {
+  return (
+    <div className="flex w-full min-w-0 flex-col items-center gap-8">
+      <div data-part="thread" className={cn("flex w-full flex-col gap-8 rounded-xl p-12", screen)}>
+        {children}
+      </div>
+      {showLabel ? (
+        <span data-part="platform" className={cn("text-caption-medium", colours.facts.fg)}>
+          {label}
+        </span>
+      ) : null}
+    </div>
+  );
+}
+
+type DrawingProps = { sender: string; time: string; clock: string; messages: string[]; codes: string[]; t: SmsPreviewText; frame: SmsFrame; showLabel: boolean };
+
+function Android({ sender, time, clock, messages, codes, t, frame, showLabel }: DrawingProps) {
+  const bubbles = messages.map((m, i) => (
+    <p
+      key={i}
+      data-part="bubble"
+      className={cn(
+        "m-0 max-w-[85%] self-start whitespace-pre-wrap break-words rounded-xl px-16 py-12 text-caption-regular [border-end-start-radius:var(--rssb-radius-sm)]",
+        colours.androidBubble.bg,
+        colours.androidBubble.fg,
+      )}
+    >
+      <Linked text={m} codes={codes} linkClass={colours.androidLink.fg} />
+    </p>
+  ));
+  if (frame === "none")
+    return (
+      <Bare screen={colours.androidScreen.bg} label={t.android} showLabel={showLabel}>
+        {bubbles}
+      </Bare>
+    );
   return (
     <Phone screen={colours.androidScreen.bg} label={t.android}>
       <StatusLine clock={clock} tone={colours.meta.fg} />
@@ -206,19 +251,7 @@ function Android({ sender, time, clock, messages, codes, t }: { sender: string; 
       </div>
       <div data-part="thread" className="flex flex-1 flex-col justify-end gap-8 px-12 pb-12">
         <p className={cn("m-0 self-center text-caption-regular", colours.meta.fg)}>{time}</p>
-        {messages.map((m, i) => (
-          <p
-            key={i}
-            data-part="bubble"
-            className={cn(
-              "m-0 max-w-[85%] self-start whitespace-pre-wrap break-words rounded-xl px-16 py-12 text-caption-regular [border-end-start-radius:var(--rssb-radius-sm)]",
-              colours.androidBubble.bg,
-              colours.androidBubble.fg,
-            )}
-          >
-            <Linked text={m} codes={codes} linkClass={colours.androidLink.fg} />
-          </p>
-        ))}
+        {bubbles}
       </div>
       <div data-part="field" className="px-12 pb-16">
         <div className={cn("flex min-h-control-md-height items-center rounded-full px-16 text-caption-regular", colours.androidField.bg, colours.androidField.fg)}>{t.androidField}</div>
@@ -227,7 +260,33 @@ function Android({ sender, time, clock, messages, codes, t }: { sender: string; 
   );
 }
 
-function Ios({ sender, time, clock, messages, codes, t }: { sender: string; time: string; clock: string; messages: string[]; codes: string[]; t: SmsPreviewText }) {
+function Ios({ sender, time, clock, messages, codes, t, frame, showLabel }: DrawingProps) {
+  const bubbles = messages.map((m, i) => (
+    <p
+      key={i}
+      data-part="bubble"
+      className={cn(
+        // The tail, one curve: a square of bubble colour fills the bubble's lower start corner and runs
+        // 8 past its edge; a screen-coloured block beside it, rounded 16 at its lower end corner, cuts the
+        // tail's outer edge. The cut meets the bubble's straight edge at a tangent, so there is no notch.
+        "relative m-0 max-w-[85%] self-start whitespace-pre-wrap break-words rounded-xl px-12 py-8 text-caption-regular",
+        "before:absolute before:bottom-0 before:-start-8 before:h-16 before:w-24 before:rounded-es-sm before:bg-sms-ios-bubble before:content-['']",
+        "after:absolute after:bottom-0 after:-start-24 after:h-16 after:w-24 after:bg-sms-ios-screen after:content-[''] after:[border-end-end-radius:var(--rssb-space-16)]",
+        colours.iosBubble.bg,
+        colours.iosBubble.fg,
+      )}
+    >
+      <span className="relative">
+        <Linked text={m} codes={codes} linkClass={colours.iosLink.fg} />
+      </span>
+    </p>
+  ));
+  if (frame === "none")
+    return (
+      <Bare screen={colours.iosScreen.bg} label={t.ios} showLabel={showLabel}>
+        {bubbles}
+      </Bare>
+    );
   return (
     <Phone screen={colours.iosScreen.bg} label={t.ios}>
       <StatusLine clock={clock} tone={colours.iosMeta.fg} />
@@ -241,26 +300,7 @@ function Ios({ sender, time, clock, messages, codes, t }: { sender: string; time
           <br />
           {time}
         </p>
-        {messages.map((m, i) => (
-          <p
-            key={i}
-            data-part="bubble"
-            className={cn(
-              // The tail, one curve: a square of bubble colour fills the bubble's lower start corner and runs
-              // 8 past its edge; a screen-coloured block beside it, rounded 16 at its lower end corner, cuts the
-              // tail's outer edge. The cut meets the bubble's straight edge at a tangent, so there is no notch.
-              "relative m-0 max-w-[85%] self-start whitespace-pre-wrap break-words rounded-xl px-12 py-8 text-caption-regular",
-              "before:absolute before:bottom-0 before:-start-8 before:h-16 before:w-24 before:rounded-es-sm before:bg-sms-ios-bubble before:content-['']",
-              "after:absolute after:bottom-0 after:-start-24 after:h-16 after:w-24 after:bg-sms-ios-screen after:content-[''] after:[border-end-end-radius:var(--rssb-space-16)]",
-              colours.iosBubble.bg,
-              colours.iosBubble.fg,
-            )}
-          >
-            <span className="relative">
-              <Linked text={m} codes={codes} linkClass={colours.iosLink.fg} />
-            </span>
-          </p>
-        ))}
+        {bubbles}
       </div>
       <div data-part="field" className="px-12 pb-16">
         <div className={cn("flex min-h-control-sm-height items-center rounded-full border border-solid border-sms-ios-field px-16 text-caption-regular", colours.iosMeta.fg)}>{t.iosField}</div>
@@ -288,27 +328,32 @@ export type SmsPreviewProps = Omit<React.HTMLAttributes<HTMLElement>, "children"
   shortCodes?: string[];
   /** The words, from the translation files; English by default. */
   text?: Partial<SmsPreviewText>;
+  /** "phone" (default): drawn in the phone, with its status line, contact and composer, for writing and checking a message. "none": the bubbles alone on the platform's screen colour, compact, for a drawer, a side panel or a list of messages. */
+  frame?: SmsFrame;
+  /** The message as the network counts it, one string per bubble, when the bubbles show it masked: staff see a sign-in code as "••••••", but the count must be the code's. Defaults to messages. */
+  countAs?: string[];
 };
 
 /** A text message drawn as Android and iOS show it, with its character and message-part count. */
 export const SmsPreview = React.forwardRef<HTMLElement, SmsPreviewProps>(function SmsPreview(
-  { messages, sender = "RSSB", time = "Today 14:02", clock = "14:02", platform = "both", maxParts = 2, shortCodes = ["4044"], text, className, ...props },
+  { messages, sender = "RSSB", time = "Today 14:02", clock = "14:02", platform = "both", frame = "phone", maxParts = 2, shortCodes = ["4044"], text, countAs, className, ...props },
   ref,
 ) {
   const t = { ...defaultSmsPreviewText, ...text };
-  const counts = messages.map(countSms);
+  const counts = messages.map((m, i) => countSms(countAs?.[i] ?? m));
   const over = counts.some((c) => c.parts > maxParts);
   const outside = [...new Set(counts.flatMap((c) => c.outside))];
-  const drawing = { sender, time, clock, messages, codes: shortCodes, t };
+  const drawing = { sender, time, clock, messages, codes: shortCodes, t, frame, showLabel: frame === "phone" || platform === "both" };
   return (
-    <figure ref={ref} {...props} data-rssb="sms-preview" data-platform={platform} data-over={over ? "" : undefined} className={cn("m-0 flex min-w-0 flex-col gap-16 font-sans", className)}>
-      <div aria-hidden="true" data-part="phones" className={cn("grid justify-items-center gap-24", platform === "both" && "sm:grid-cols-2")}>
+    <figure ref={ref} {...props} data-rssb="sms-preview" data-platform={platform} data-frame={frame} data-over={over ? "" : undefined} className={cn("m-0 flex min-w-0 flex-col gap-16 font-sans", className)}>
+      <div aria-hidden="true" data-part="phones" className={cn("grid justify-items-center", frame === "none" ? "gap-16" : "gap-24", platform === "both" && "sm:grid-cols-2")}>
         {platform !== "ios" ? <Android {...drawing} /> : null}
         {platform !== "android" ? <Ios {...drawing} /> : null}
       </div>
       <p className="sr-only">{messages.map((m) => t.read(sender, m)).join(" ")}</p>
-      <figcaption data-part="facts" className={cn("text-center text-caption-regular", colours.facts.fg)}>
-        <div role="status" className="flex flex-col items-center gap-4">
+      <figcaption data-part="facts" className={cn("text-caption-regular", frame === "none" && platform !== "both" ? "text-start" : "text-center", colours.facts.fg)}>
+        {/* Centred under the phones; in the compact look of one platform, at the start, under the bubble's edge. */}
+        <div role="status" className={cn("flex flex-col gap-4", frame === "none" && platform !== "both" ? "items-start" : "items-center")}>
         {counts.map((c, i) => (
           <span key={i} data-part="count" className="tabular-nums">
             {t.count(c)}

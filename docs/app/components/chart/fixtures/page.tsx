@@ -55,6 +55,22 @@ export default function ChartFixtures() {
           data={["Jul", "Aug", "Sep", "Oct", "Nov", "Dec"].map((label, i) => ({ label, values: { a: 70 + i, b: 22 + 2 * i, c: i === 2 ? null : 10 + i } }))}
         />
       </div>
+      <div data-case="line-ymin">
+        <Chart
+          variant="line"
+          area
+          yMin={80}
+          title="Delivery rate"
+          summary="Between 89 and 97% of messages were delivered each day."
+          categoryLabel="Day"
+          valueFormat="percent"
+          series={[{ key: "rate", label: "Delivered" }]}
+          data={[95.1, 96.4, 89.2, 94.8, 97, 93.5, 96.2].map((rate, i) => ({ label: `${i + 8} Dec`, values: { rate } }))}
+        />
+      </div>
+      <div data-case="line-ymin-below">
+        <Chart variant="line" yMin={90} title="Delivery rate" summary="One day fell to 72%." categoryLabel="Day" valueFormat="percent" series={[{ key: "rate", label: "Delivered" }]} data={[95, 72, 96].map((rate, i) => ({ label: `${i + 8} Dec`, values: { rate } }))} />
+      </div>
       <div data-case="donut">
         <Chart
           variant="donut"

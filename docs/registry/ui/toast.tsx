@@ -16,7 +16,7 @@
  * stops a task is also shown where it happened (an Alert, a field error, the Error summary): the
  * toast only points at it.
  *
- * Behaviour: toasts stack in a "Notifications" region at the bottom right (bottom, full width,
+ * Behaviour: toasts stack in a "Notifications" region at the bottom right (bottom left while a Drawer is open at the end edge; bottom, full width,
  * below breakpoint-sm), newest last, at most `max` (3) at once. Each is announced once through a
  * live region that is always in the page: role="status" (polite) for info, success and warning,
  * role="alert" (assertive) for error. Info and success close after `duration` (6 s); a warning or a
@@ -320,7 +320,11 @@ export function ToastProvider(props: ToastProviderProps) {
           aria-label={words.region}
           data-rssb="toast-region"
           data-paused={paused ? "" : undefined}
-          className="pointer-events-none fixed inset-x-16 bottom-16 z-toast sm:bottom-24 sm:left-auto sm:right-24 sm:w-full sm:max-w-measure-narrow"
+          className={cn(
+            "pointer-events-none fixed inset-x-16 bottom-16 z-toast sm:bottom-24 sm:left-auto sm:right-24 sm:w-full sm:max-w-measure-narrow",
+            // A drawer open at the end edge: the toasts go to the bottom left, clear of its content and footer.
+            "sm:[body:has([data-rssb=drawer][data-side=end])_&]:left-24 sm:[body:has([data-rssb=drawer][data-side=end])_&]:right-auto",
+          )}
           onPointerEnter={() => {
             hovered.current = true;
             syncPause();

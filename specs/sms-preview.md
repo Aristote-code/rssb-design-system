@@ -12,11 +12,13 @@ export function PaymentMessage() {
 
 ## Rules
 
-1. **Both looks, side by side** (`platform="both"`, the default): members have both. One look (`"android"` or `"ios"`) only where a page lists many messages.
-2. **The message is written to the rules**: "RSSB:" first, one job, the reference, 4044 as the only number, no link but www.rssb.rw written in full, never a request for a PIN, a password or a code, the first name only.
-3. **Keep to the basic set**: a curly quote, a long dash, a thin space or an accented letter the set lacks halves what a message holds; the count names it. Amounts as RWF 694,842, with a plain space (DESIGN.md, Writing).
-4. **maxParts** is the product's limit (2 by default); past it the count warns. Shorten the message; never raise the limit to fit one.
-5. **Never restyle.** The platforms' colours are the component's tokens; `className` is for layout only.
+1. **Both looks, side by side** (`platform="both"`, the default): members have both. One look (`"android"` or `"ios"`) only where a page lists many messages or the preview sits in a panel.
+2. **The phone where people write; the bubble where they read.** `frame="phone"` (default) draws the whole phone, for writing and checking a message (the Text message page, a send flow). In a Drawer, a side panel or a list of messages, use `frame="none"` with one `platform`: the bubbles alone on the platform's screen colour and the count, so the details beside it stay in view.
+3. **The message is written to the rules**: "RSSB:" first, one job, the reference, 4044 as the only number, no link but www.rssb.rw written in full, never a request for a PIN, a password or a code, the first name only.
+4. **Keep to the basic set**: a curly quote, a long dash, a thin space or an accented letter the set lacks halves what a message holds; the count names it. Amounts as RWF 694,842, with a plain space (DESIGN.md, Writing).
+5. **maxParts** is the product's limit (2 by default); past it the count warns. Shorten the message; never raise the limit to fit one.
+6. **A masked message is counted as sent.** Where staff see a message with a secret hidden (a sign-in code drawn as "••••••"), pass the masked text in `messages` and the text as sent, or one of the same length and character set, in `countAs`: the bullet is outside the basic set, so counting the masked text would halve what the message holds. Say near the preview why it is hidden.
+7. **Never restyle.** The platforms' colours are the component's tokens; `className` is for layout only.
 
 ## Good examples
 
@@ -60,7 +62,45 @@ export function OnePartOnly() {
 }
 ```
 
+### Compact, in a drawer
+
+```tsx
+import { SmsPreview } from "@/components/ui/sms-preview";
+
+export function MessageInDrawer() {
+  return <SmsPreview platform="android" frame="none" messages={["RSSB: Aline, we sent your pension of RWF 694,842 to your Bank of Kigali account on 28 Nov. Ref PY2611B207. Questions? Call 4044 free."]} />;
+}
+```
+
+### A sign-in code hidden from staff
+
+```tsx
+import { SmsPreview } from "@/components/ui/sms-preview";
+
+export function StaffCodeMessage() {
+  return (
+    <SmsPreview
+      platform="android"
+      messages={["RSSB: •••••• is your sign-in code. It works for 10 minutes. Never share it: RSSB will never ask for it."]}
+      countAs={["RSSB: 000000 is your sign-in code. It works for 10 minutes. Never share it: RSSB will never ask for it."]}
+    />
+  );
+}
+```
+
 ## Bad examples, with the fix
+
+### A frame that does not exist
+
+```tsx bad unknown-value
+import { SmsPreview } from "@/components/ui/sms-preview";
+
+export function Message() {
+  return <SmsPreview frame="bubble" messages={["RSSB: Your payment is on its way. Call 4044."]} />;
+}
+```
+
+Fix: `frame="none"` for the compact look, or leave it out for the phone.
 
 ### A platform that does not exist
 

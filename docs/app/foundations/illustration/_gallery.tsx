@@ -19,6 +19,8 @@ const SET = {
   "awaiting-review": Set.AwaitingReviewIllustration,
   "no-bank-account": Set.NoBankAccountIllustration,
   "no-messages": Set.NoMessagesIllustration,
+  "no-failed-messages": Set.NoFailedMessagesIllustration,
+  "message-not-found": Set.MessageNotFoundIllustration,
   "no-vouchers": Set.NoVouchersIllustration,
   offline: Set.OfflineIllustration,
   "no-access": Set.NoAccessIllustration,

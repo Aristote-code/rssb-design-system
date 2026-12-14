@@ -88,12 +88,14 @@ const removableEnd: Record<TagSize, string> = {
   sm: "pe-[calc(var(--rssb-space-4)_-_var(--rssb-border-width))]",
   md: "pe-[calc(var(--rssb-space-8)_-_var(--rssb-border-width))]",
 };
-/* Selectable tags are buttons: focus ring on the tag; at md a transparent ::before reaches 2 above
-   and below so the target is 40 tall on touch. */
+/* Selectable tags are buttons: focus ring on the tag; a transparent ::before makes the target 40
+   tall (control-md-height), the look unchanged. It is sized from the tag's padding box (100%, inside
+   the 1px edge), so it is 40 whatever the tag's height. md (36) has it at every width; sm (28) under
+   640 only, so a dense sm list used with a pointer keeps its targets apart. */
 const pressable = "cursor-pointer select-none text-left focus-visible:focus-ring";
 const touch: Record<TagSize, string> = {
-  sm: "",
-  md: "before:absolute before:inset-x-0 before:-inset-y-2 before:content-['']",
+  sm: "max-sm:before:absolute max-sm:before:inset-x-0 max-sm:before:-inset-y-[calc((var(--rssb-control-md-height)_-_100%)/2)] max-sm:before:content-['']",
+  md: "before:absolute before:inset-x-0 before:-inset-y-[calc((var(--rssb-control-md-height)_-_100%)/2)] before:content-['']",
 };
 /* The × button: 20 (sm) or 24 (md, -2 above and below so the tag stays 36) square, radius-sm, the close icon at 16, its own focus ring.
    A transparent ::before stretches its target to 28 (sm) or 40 (md) square. */

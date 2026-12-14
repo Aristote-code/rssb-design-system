@@ -14,6 +14,8 @@ export { CouldNotLoadIllustration } from "./could-not-load";
 export { AwaitingReviewIllustration } from "./awaiting-review";
 export { NoBankAccountIllustration } from "./no-bank-account";
 export { NoMessagesIllustration } from "./no-messages";
+export { NoFailedMessagesIllustration } from "./no-failed-messages";
+export { MessageNotFoundIllustration } from "./message-not-found";
 export { NoVouchersIllustration } from "./no-vouchers";
 export { OfflineIllustration } from "./offline";
 export { NoAccessIllustration } from "./no-access";

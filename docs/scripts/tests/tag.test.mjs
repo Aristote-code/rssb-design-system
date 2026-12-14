@@ -44,7 +44,20 @@ section("SIZES (sm 28, md 36; caption-medium; radius-md; 1px edge)");
     check(r.x?.w === xw && r.x?.h === xw && r.x.target === target, `${size}: × button ${xw} square, target ${xw - 2 * parseInt(target)}`, [JSON.stringify(r.x)]);
     const o = await box(tag(page, `off-${size}`));
     check(o.h === h && o.tag === "BUTTON", `selectable ${size}: a ${h} tall button`, [JSON.stringify(o)]);
-    if (size === "md") check(o.touch === "-2px", "md selectable: target reaches 40 (::before 2 above and below)", [o.touch]);
+    if (size === "md") check(o.touch === "-3px", "md selectable: target reaches 40 (::before 3 beyond the 34 padding box, so 2 beyond the edge)", [o.touch]);
+    if (size === "sm") check(o.touch === "auto" || o.touch === "", "sm selectable at 1440: no wider target (dense lists keep their targets apart)", [o.touch]);
+  }
+  await ctx.close();
+}
+{
+  // Under 640 every selectable Tag is a 40 target (the touch rule), the look unchanged.
+  const { ctx, page } = await open(browser, FIX, { width: 390 });
+  for (const size of ["sm", "md"]) {
+    const t = await tag(page, `off-${size}`).evaluate((el) => {
+      const b = getComputedStyle(el, "::before");
+      return { h: el.getBoundingClientRect().height, hit: parseFloat(b.height), top: b.top, position: b.position };
+    });
+    check(t.position === "absolute" && Math.round(t.hit) === 40 && t.h === (size === "sm" ? 28 : 36), `${size} selectable at 390: ${t.h} tall, its target 40 (::before ${t.top})`, [JSON.stringify(t)]);
   }
   await ctx.close();
 }

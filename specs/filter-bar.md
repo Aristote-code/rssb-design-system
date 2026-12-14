@@ -30,7 +30,7 @@ export function ClaimFilters() {
 1. **The product filters.** FilterBar holds no rows: it shows the filters and the values on, and the product filters its list and says how many rows match.
 2. **2 to 4 filters in the row** as FilterMenus, the ones people use most; the rest in `FilterBarMore`, which takes fields of its own (a Combobox for a long list, a date range).
 3. **A filter is a noun** ("Status", "Benefit", "District"); its values in the order people expect. `selection="single"` for one value (a period); the default allows several.
-4. **Active filters say the filter and the value** ("Status: Paid") as removable Tags, with Clear all (`onClearAll`). Without Tags (selectable Tags in the row), pass `activeCount`.
+4. **Active filters say the filter and the value** ("Status: Paid") as removable Tags, with Clear all (`onClearAll`). Without Tags (selectable Tags in the row), pass `activeCount`. Quick filters as selectable Tags are md: 36 like the sm controls beside them, and a 40 target on a phone.
 5. **In a table,** the filters go in the TableToolbar beside the search; every control there is sm.
 6. **When nothing matches,** show an EmptyState that offers to clear the filters.
 7. **Never restyle.** The Buttons, menus and Tags are the components' own.

@@ -242,7 +242,8 @@ export type ModalContentProps = Omit<React.HTMLAttributes<HTMLDivElement>, "role
 /**
  * The modal itself, in a portal above the page on the bg-scrim layer (z-overlay): role="dialog" (or
  * "alertdialog"), aria-modal, named by ModalTitle and described by ModalDescription. Focus is trapped
- * inside, the page behind is inert and does not scroll, and focus returns to the trigger on close.
+ * inside, the page behind is inert and does not scroll, and focus returns to the trigger on close
+ * (or, when the action removed the trigger, to the Drawer it sat in).
  * A scrim click closes a dialog that holds no form field; a dialog with fields, an alertdialog and a
  * modal that is not dismissible ignore it.
  */
@@ -259,6 +260,8 @@ export const ModalContent = React.forwardRef<HTMLDivElement, ModalContentProps>(
   // The element that had focus when the modal opened: the trigger, or the button that opened a
   // controlled modal (Radix only returns focus to a Dialog trigger).
   const returnTo = React.useRef<HTMLElement | null>(null);
+  /** The dialog (a Drawer) the trigger sat in: focus goes back to it when the trigger is gone on close. */
+  const returnWithin = React.useRef<HTMLElement | null>(null);
   const setRef = React.useCallback(
     (node: HTMLDivElement | null) => {
       panel.current = node;
@@ -296,6 +299,7 @@ export const ModalContent = React.forwardRef<HTMLDivElement, ModalContentProps>(
               const menu = el instanceof HTMLElement ? el.closest<HTMLElement>('[role="menu"]') : null;
               const menuButton = menu?.id ? document.querySelector<HTMLElement>(`[aria-controls="${menu.id}"]`) : null;
               returnTo.current = menuButton ?? (el instanceof HTMLElement && el !== document.body ? el : null);
+              returnWithin.current = returnTo.current?.closest<HTMLElement>('[role="dialog"]') ?? null;
               onOpenAutoFocus?.(event);
               // A dialog with fields opens on its first field, even when a scrolling body (a focusable
               // region) comes before it in the tab order.
@@ -307,9 +311,11 @@ export const ModalContent = React.forwardRef<HTMLDivElement, ModalContentProps>(
             }}
             onCloseAutoFocus={(event) => {
               const el = returnTo.current;
-              if (el && el.isConnected) {
+              // The trigger may be gone (a confirmed action removed its button): then the Drawer it sat in.
+              const back = el && el.isConnected ? el : returnWithin.current?.isConnected ? returnWithin.current : null;
+              if (back) {
                 event.preventDefault();
-                el.focus();
+                back.focus();
               }
             }}
             onEscapeKeyDown={(event) => {

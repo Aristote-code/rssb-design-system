@@ -449,7 +449,8 @@ export const DrawerBody = React.forwardRef<HTMLDivElement, DrawerBodyProps>(func
       data-scrollable={scrollable ? "" : undefined}
       tabIndex={scrollable ? 0 : undefined}
       className={cn(
-        "min-h-0 flex-1 overflow-y-auto overscroll-contain break-words py-24 text-content-regular text-secondary",
+        // A flex column, so content that fills the body (an EmptyState, alone) can sit in its middle.
+        "flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain break-words py-24 text-content-regular text-secondary",
         "[scrollbar-color:var(--rssb-border-strong)_transparent]",
         "focus-visible:focus-ring focus-visible:[outline-offset:calc(var(--rssb-focus-ring-width)*-1)]",
         inset,

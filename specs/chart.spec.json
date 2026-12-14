@@ -216,6 +216,22 @@
       "description": "Written before every value: \"RWF\" gives \"RWF 412,300\"."
     },
     {
+      "name": "yMin",
+      "type": "number",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "line and vertical bars: where the value axis starts, in the chart's units (95 for 95%). Default 0. Only for a rate that lives in a narrow band (a delivery rate of 89 to 97%); counts and amounts start at 0. The axis still reaches the lowest value, and the ticks are recomputed from here."
+    },
+    {
+      "name": "yMax",
+      "type": "number",
+      "default": null,
+      "required": false,
+      "source": "own",
+      "description": "line and vertical bars: the least the value axis reaches, in the chart's units (100 for 100%). Default: the highest value, rounded up to a tick. The axis still reaches the highest value."
+    },
+    {
       "name": "locale",
       "type": "string",
       "default": "en-US",
@@ -846,6 +862,12 @@
     "showLegend": "legend",
     "format": "valueFormat",
     "currency": "unit",
+    "min": "yMin",
+    "yAxisMin": "yMin",
+    "minValue": "yMin",
+    "max": "yMax",
+    "yAxisMax": "yMax",
+    "maxValue": "yMax",
     "centerLabel": "totalLabel",
     "centreLabel": "totalLabel",
     "loading": "state=\"loading\"",

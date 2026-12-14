@@ -1,7 +1,7 @@
 // SmsPreview checks in a real browser (npm run test:components, or node scripts/tests/sms-preview.test.mjs [baseUrl]).
 // Both looks side by side from 640 and stacked below; each look alone; the drawings aria-hidden and the
 // message read as text; the count line a status: 160 / 153 for the basic set, 70 / 67 with a character
-// outside it (named), extension characters counting twice, the warning past maxParts; the short code
+// outside it (named), extension characters counting twice, a masked message counted as sent (countAs), the compact look without the phone (frame none), the warning past maxParts; the short code
 // drawn in the platform's link colour; the platform tokens light and dark; no sideways scroll at 390;
 // the Text message page: five messages, Kinyarwanda and French, the editable count; axe.
 import { axe, check, done, loadPlaywright, noConsoleErrors, open, registryUsesPreset, section } from "./_lib.mjs";
@@ -50,7 +50,23 @@ for (const colorScheme of ["light", "dark"]) {
         return { radius: parseFloat(bs.borderEndStartRadius), beforeW: parseFloat(before.width), beforeStart: parseFloat(before.insetInlineStart), beforeBg: before.backgroundColor, afterRadius: after.borderEndEndRadius, afterBg: after.backgroundColor, screen: getComputedStyle(b.closest('[data-part="phone"]')).backgroundColor };
       })(),
       link: link ? { text: link.textContent, colour: getComputedStyle(link).color, underline: getComputedStyle(link).textDecorationLine } : null,
-      counts: Object.fromEntries(["both", "ucs2", "split", "extended", "over"].map((c) => [c, q(c).querySelector('[data-part="count"]')?.textContent])),
+      counts: Object.fromEntries(["both", "ucs2", "split", "extended", "over", "masked"].map((c) => [c, q(c).querySelector('[data-part="count"]')?.textContent])),
+      compact: (() => {
+        const c = q("compact"), ci = q("compact-ios");
+        const thread = c.querySelector('[data-part="thread"]');
+        return {
+          frame: c.getAttribute("data-frame"),
+          phones: c.querySelectorAll('[data-part="phone"], [data-part="status-line"], [data-part="header"], [data-part="field"]').length,
+          labels: c.querySelectorAll('[data-part="platform"]').length,
+          bubbles: c.querySelectorAll('[data-part="bubble"]').length + ci.querySelectorAll('[data-part="bubble"]').length,
+          height: c.getBoundingClientRect().height,
+          threadBg: thread ? getComputedStyle(thread).backgroundColor : null,
+          count: c.querySelector('[data-part="count"]')?.textContent,
+          countAtStart: Math.abs(c.querySelector('[data-part="count"]').getBoundingClientRect().left - thread.getBoundingClientRect().left) < 2,
+        };
+      })(),
+      maskedOutside: q("masked").querySelector('[data-part="outside"]')?.textContent ?? null,
+      maskedBubble: q("masked").querySelector('[data-part="bubble"]')?.textContent,
       outside: q("ucs2").querySelector('[data-part="outside"]')?.textContent,
       over: q("over").querySelector('[data-part="over"]')?.textContent,
       overColour: q("over").querySelector('[data-part="over"]') ? getComputedStyle(q("over").querySelector('[data-part="over"]')).color : null,
@@ -73,6 +89,9 @@ for (const colorScheme of ["light", "dark"]) {
   check(r.link?.text === "4044" && r.link.colour === tokens.androidLink && r.link.underline === "underline", `${colorScheme}: the short code is drawn as the platform draws a tappable number (${JSON.stringify(r.link)})`);
   check(/^\d+ characters · 1 message \(160 per message\)$/.test(r.counts.both ?? ""), `${colorScheme}: the basic set: 160 per message (${r.counts.both})`);
   check(r.counts.split === "166 characters · 2 messages (153 each when split)", `${colorScheme}: split into 153 each (${r.counts.split})`);
+  check(r.compact.frame === "none" && r.compact.phones === 0 && r.compact.labels === 0 && r.compact.bubbles === 2, `${colorScheme}: frame="none" draws the bubbles alone, no phone parts, no platform label (${JSON.stringify(r.compact)})`);
+  check(r.compact.height < 260 && r.compact.countAtStart && /1 message/.test(r.compact.count ?? ""), `${colorScheme}: the compact look is short and keeps the count at the start edge (${Math.round(r.compact.height)} px; ${r.compact.count})`);
+  check(r.counts.masked === "34 characters · 1 message (160 per message)" && r.maskedOutside === null && /••••••/.test(r.maskedBubble ?? ""), `${colorScheme}: a masked code is drawn masked and counted as sent (${r.counts.masked}; ${r.maskedOutside})`);
   check(r.counts.extended === "21 characters · 1 message (160 per message)", `${colorScheme}: [ ] ~ € count twice (${r.counts.extended})`);
   check(/1 message \(70 per message\)/.test(r.counts.ucs2 ?? "") && /curly quote/.test(r.outside ?? ""), `${colorScheme}: a curly quote makes it 70 per message and is named (${r.counts.ucs2}; ${r.outside})`);
   check(/more than the 1/.test(r.over ?? "") && r.overColour === tokens.warning, `${colorScheme}: past maxParts the line warns in text-warning (${r.over})`);

@@ -135,7 +135,7 @@ export const ErrorPage = React.forwardRef<HTMLDivElement, ErrorPageProps>(functi
       data-rssb="error-page"
       data-kind={kind}
       data-in-shell={inShell ? "" : undefined}
-      className={cn("flex flex-col items-center px-16 py-48 text-center font-sans sm:px-24 sm:py-64", colours.page.bg, colours.page.fg, className)}
+      className={cn("flex flex-1 flex-col items-center justify-center px-16 py-48 text-center font-sans sm:px-24 sm:py-64", colours.page.bg, colours.page.fg, className)}
     >
       <div data-part="media" className="flex items-center justify-center sm:my-32 sm:scale-150">
         <Illustration active={active} />
