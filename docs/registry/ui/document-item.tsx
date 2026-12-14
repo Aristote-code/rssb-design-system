@@ -136,7 +136,7 @@ export const documentStatusBadge: Record<Exclude<DocumentStatus, "to-upload">, B
 const fileIcons: Record<DocumentFileType, IconName> = {
   document: "document-text",
   image: "gallery",
-  spreadsheet: "chart",
+  spreadsheet: "document",
 };
 
 function fileTypeOf(name: string): DocumentFileType {

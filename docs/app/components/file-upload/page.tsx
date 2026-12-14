@@ -285,6 +285,7 @@ export default function FileUploadPage() {
           "Set accept and maxSize to the same rules the server applies, so a refused file is caught before it is sent.",
           "Start the upload as soon as a file is added, and show its progress in its row. Never hold files until the form is sent.",
           "Let people cancel an upload in progress and remove a file until the form is sent.",
+          "For one file (no multiple), the zone goes once its row is in; Remove brings it back to choose another.",
           "Once the form is sent, show the files as a list of DocumentItems.",
           "An error says which file and how to fix it, never \"Upload failed\".",
         ],

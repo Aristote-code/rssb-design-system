@@ -240,9 +240,9 @@ export type ChartProps = Omit<React.HTMLAttributes<HTMLElement>, "title" | "chil
   valueFormat?: ChartValueFormat;
   /** Written before every value: "RWF" gives "RWF 412,300". */
   unit?: string;
-  /** line and vertical bars: where the value axis starts, in the chart's units (95 for 95%). Default 0. Only for a rate that lives in a narrow band (a delivery rate of 89 to 97%); counts and amounts start at 0. The axis still reaches the lowest value, and the ticks are recomputed from here. */
+  /** line only: where the value axis starts, in the chart's units (80 for 80%). Default 0. Only for a rate that lives in a narrow band (a delivery rate of 89 to 97%); counts and amounts start at 0. The axis still reaches the lowest value, and the ticks are recomputed from here. A bar's length is its value, so bars always start at 0: on a bar or donut chart this is a type error. */
   yMin?: number;
-  /** line and vertical bars: the least the value axis reaches, in the chart's units (100 for 100%). Default: the highest value, rounded up to a tick. The axis still reaches the highest value. */
+  /** line only: the least the value axis reaches, in the chart's units (100 for 100%). Default: the highest value, rounded up to a tick. The axis still reaches the highest value. A type error on a bar or donut chart. */
   yMax?: number;
   /** Locale for numbers. Default en-US. */
   locale?: string;
@@ -464,6 +464,14 @@ export const ChartTooltip = React.forwardRef<HTMLDivElement, ChartTooltipProps &
 /* ---------------------------------------------------------------------------------------------- */
 /* Chart                                                                                           */
 
+/**
+ * The props a Chart is called with: ChartProps, with yMin and yMax allowed on a line chart only. On a
+ * bar (or donut) chart they are a type error: a bar's length is its value, so its axis starts at 0.
+ */
+export type ChartCallProps = Omit<ChartProps, "variant" | "yMin" | "yMax"> &
+  ({ variant: "line"; yMin?: number; yMax?: number } | { variant?: "bar" | "donut"; yMin?: never; yMax?: never }) &
+  React.RefAttributes<HTMLElement>;
+
 /** A bar, line or donut chart with a title, summary, legend, tooltip and a table view. */
 export const Chart = React.forwardRef<HTMLElement, ChartProps>(function Chart(
   {
@@ -635,7 +643,7 @@ export const Chart = React.forwardRef<HTMLElement, ChartProps>(function Chart(
       </div>
     </figure>
   );
-});
+}) as React.ForwardRefExoticComponent<ChartCallProps>;
 
 /* ---------------------------------------------------------------------------------------------- */
 /* Table view                                                                                      */
@@ -874,11 +882,13 @@ function Plot(p: PlotProps) {
     /* -------- vertical bars and lines -------- */
     height = box.height;
     const values = data.flatMap((d) => (stacked ? [series.reduce((a, s) => a + (valueOf(d, s) ?? 0), 0)] : series.map((s) => valueOf(d, s) ?? 0)));
-    /* The value axis runs from 0, or from yMin (never above the lowest value), to the highest value or
-       yMax. Stacked bars always start at 0: their segments add up from the baseline. */
+    /* The value axis runs from 0 to the highest value. A line may start it at yMin (never above the
+       lowest value) and raise its top to yMax. Bars always start at 0: a bar's length is its value
+       (yMin and yMax are a type error on them, and ignored if they come through anyway). */
+    const lineAxis = variant === "line";
     const given = data.flatMap((d) => series.map((s) => valueOf(d, s)).filter((v): v is number => v != null));
-    const floor = p.yMin != null && !stacked ? Math.min(p.yMin, ...given) : 0;
-    const max = Math.max(floor, p.yMax ?? 0, ...values);
+    const floor = lineAxis && p.yMin != null ? Math.min(p.yMin, ...given) : 0;
+    const max = Math.max(floor, (lineAxis && p.yMax) || 0, ...values);
     const ticks = niceTicks(max, size === "sm" ? 2 : size === "md" ? 4 : 5, floor);
     const bottom = ticks[0];
     const top = ticks[ticks.length - 1];

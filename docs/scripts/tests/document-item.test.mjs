@@ -76,7 +76,7 @@ section("FILE TYPES");
 {
   const { ctx, page } = await open(browser, FIX);
   check((await read(page, "reviewed")).tileIcon === "gallery", ".jpg draws gallery");
-  check((await read(page, "spreadsheet")).tileIcon === "chart", ".xlsx draws chart");
+  check((await read(page, "spreadsheet")).tileIcon === "document", ".xlsx draws the plain file icon");
   check((await read(page, "override-type")).tileIcon === "gallery", "fileType overrides a name without an extension");
   await ctx.close();
 }

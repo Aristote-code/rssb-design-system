@@ -195,7 +195,7 @@ const tile = "inline-flex size-avatar-40 shrink-0 items-center justify-center ro
 const fileIcons: Record<DocumentFileType, IconName> = {
   document: "document-text",
   image: "gallery",
-  spreadsheet: "chart",
+  spreadsheet: "document",
 };
 
 function fileTypeOf(name: string): DocumentFileType {
@@ -235,7 +235,7 @@ export type FileUploadProps = Omit<React.HTMLAttributes<HTMLDivElement>, "onChan
   hideNecessity?: boolean;
   /** Unavailable: faded zone, the Button disabled, drops ignored. Say why nearby. */
   disabled?: boolean;
-  /** The files added, one FileUploadItem each, listed under the zone. */
+  /** The files added, one FileUploadItem each, listed under the zone. Without multiple, the zone goes once a row is in: the row's Remove brings it back. */
   children?: React.ReactNode;
   /** More ways to add a file, beside the Choose Button in the zone: outline sm Buttons ("Take photo", which PhotoCapture puts here). */
   actions?: React.ReactNode;
@@ -266,6 +266,8 @@ export const FileUpload = React.forwardRef<HTMLDivElement, FileUploadProps>(func
   const message = error ?? own;
   const hasError = message !== undefined && message !== null && message !== false && message !== "";
   const hasChildren = React.Children.toArray(children).length > 0;
+  // One file only: once it is in, its row stands in for the zone (Remove brings the zone back).
+  const zoneShown = multiple || !hasChildren;
 
   React.useEffect(() => {
     if (process.env.NODE_ENV === "production") return;
@@ -297,91 +299,93 @@ export const FileUpload = React.forwardRef<HTMLDivElement, FileUploadProps>(func
 
   return (
     <div ref={ref} {...props} data-rssb="file-upload" className={cn("flex min-w-0 flex-col gap-4 font-sans", className)}>
-      <FieldLabel id={ids.label} htmlFor={ids.choose} required={required} hideNecessity={hideNecessity}>
+      <FieldLabel id={ids.label} htmlFor={zoneShown ? ids.choose : undefined} required={required} hideNecessity={hideNecessity}>
         {label}
       </FieldLabel>
-      <div
-        data-part="zone"
-        data-dragging={dragging ? "" : undefined}
-        data-invalid={hasError ? "" : undefined}
-        data-disabled={disabled ? "" : undefined}
-        className={cn(zoneBase, zone)}
-        onClick={(event) => {
-          // A press on the zone opens the chooser; the Button opens it itself.
-          if ((event.target as HTMLElement).closest("button, a, input")) return;
-          open();
-        }}
-        onDragEnter={(event) => {
-          if (disabled) return;
-          event.preventDefault();
-          depth.current += 1;
-          setDragging(true);
-        }}
-        onDragOver={(event) => {
-          if (disabled) return;
-          event.preventDefault();
-          event.dataTransfer.dropEffect = "copy";
-        }}
-        onDragLeave={() => {
-          depth.current = Math.max(0, depth.current - 1);
-          if (depth.current === 0) setDragging(false);
-        }}
-        onDrop={(event) => {
-          event.preventDefault();
-          depth.current = 0;
-          setDragging(false);
-          if (!disabled) take(event.dataTransfer.files);
-        }}
-      >
-        <span aria-hidden="true" data-part="tile" className={cn(tile, disabled && "bg-subtle text-icon-disabled")}>
-          <Icon name={icon} variant="bulk" size={24} />
-        </span>
-        <div className="flex flex-col gap-4">
-          <p data-part="title" className={cn("m-0 text-caption-medium", disabled ? "text-secondary" : colours.zone.fg)}>
-            {dragging ? t.drop : t.title(multiple)}
-          </p>
-          {hint ? (
-            <p id={ids.hint} data-part="hint" className={cn("m-0 text-caption-regular", disabled ? "text-secondary" : colours.hint.fg)}>
-              {hint}
-            </p>
-          ) : null}
-        </div>
-        <div data-part="actions" className="flex flex-wrap items-center justify-center gap-8">
-          <Button
-            id={ids.choose}
-            type="button"
-            variant="outline"
-            size="sm"
-            disabled={disabled}
-            aria-labelledby={`${ids.choose} ${ids.label}`}
-            aria-describedby={[hint ? ids.hint : null, hasError ? ids.error : null].filter(Boolean).join(" ") || undefined}
-            aria-invalid={hasError || undefined}
-            onClick={open}
-          >
-            {t.choose(multiple)}
-          </Button>
-          {actions}
-        </div>
-        <input
-          ref={inputRef}
-          id={ids.input}
-          type="file"
-          accept={accept}
-          multiple={multiple}
-          disabled={disabled}
-          tabIndex={-1}
-          aria-hidden="true"
-          className="sr-only"
-          onChange={(event) => {
-            take(event.target.files);
-            // Lets the same file be chosen again after it was removed.
-            event.target.value = "";
+      {zoneShown ? (
+        <div
+          data-part="zone"
+          data-dragging={dragging ? "" : undefined}
+          data-invalid={hasError ? "" : undefined}
+          data-disabled={disabled ? "" : undefined}
+          className={cn(zoneBase, zone)}
+          onClick={(event) => {
+            // A press on the zone opens the chooser; the Button opens it itself.
+            if ((event.target as HTMLElement).closest("button, a, input")) return;
+            open();
           }}
-        />
-      </div>
+          onDragEnter={(event) => {
+            if (disabled) return;
+            event.preventDefault();
+            depth.current += 1;
+            setDragging(true);
+          }}
+          onDragOver={(event) => {
+            if (disabled) return;
+            event.preventDefault();
+            event.dataTransfer.dropEffect = "copy";
+          }}
+          onDragLeave={() => {
+            depth.current = Math.max(0, depth.current - 1);
+            if (depth.current === 0) setDragging(false);
+          }}
+          onDrop={(event) => {
+            event.preventDefault();
+            depth.current = 0;
+            setDragging(false);
+            if (!disabled) take(event.dataTransfer.files);
+          }}
+        >
+          <span aria-hidden="true" data-part="tile" className={cn(tile, disabled && "bg-subtle text-icon-disabled")}>
+            <Icon name={icon} variant="bulk" size={24} />
+          </span>
+          <div className="flex flex-col gap-4">
+            <p data-part="title" className={cn("m-0 text-caption-medium", disabled ? "text-secondary" : colours.zone.fg)}>
+              {dragging ? t.drop : t.title(multiple)}
+            </p>
+            {hint ? (
+              <p id={ids.hint} data-part="hint" className={cn("m-0 text-caption-regular", disabled ? "text-secondary" : colours.hint.fg)}>
+                {hint}
+              </p>
+            ) : null}
+          </div>
+          <div data-part="actions" className="flex flex-wrap items-center justify-center gap-8">
+            <Button
+              id={ids.choose}
+              type="button"
+              variant="outline"
+              size="sm"
+              disabled={disabled}
+              aria-labelledby={`${ids.choose} ${ids.label}`}
+              aria-describedby={[hint ? ids.hint : null, hasError ? ids.error : null].filter(Boolean).join(" ") || undefined}
+              aria-invalid={hasError || undefined}
+              onClick={open}
+            >
+              {t.choose(multiple)}
+            </Button>
+            {actions}
+          </div>
+        </div>
+      ) : null}
+      <input
+        ref={inputRef}
+        id={ids.input}
+        type="file"
+        accept={accept}
+        multiple={multiple}
+        disabled={disabled}
+        tabIndex={-1}
+        aria-hidden="true"
+        className="sr-only"
+        onChange={(event) => {
+          take(event.target.files);
+          // Lets the same file be chosen again after it was removed.
+          event.target.value = "";
+        }}
+      />
       {hasError ? <FieldError id={ids.error}>{message}</FieldError> : null}
       {hasChildren ? (
-        <ul data-part="files" className="m-0 mt-12 flex list-none flex-col gap-12 p-0">
+        <ul data-part="files" aria-labelledby={zoneShown ? undefined : ids.label} className={cn("m-0 flex list-none flex-col gap-12 p-0", zoneShown && "mt-12")}>
           {children}
         </ul>
       ) : null}

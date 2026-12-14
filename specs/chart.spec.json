@@ -221,7 +221,7 @@
       "default": null,
       "required": false,
       "source": "own",
-      "description": "line and vertical bars: where the value axis starts, in the chart's units (95 for 95%). Default 0. Only for a rate that lives in a narrow band (a delivery rate of 89 to 97%); counts and amounts start at 0. The axis still reaches the lowest value, and the ticks are recomputed from here."
+      "description": "line only: where the value axis starts, in the chart's units (80 for 80%). Default 0. Only for a rate that lives in a narrow band (a delivery rate of 89 to 97%); counts and amounts start at 0. The axis still reaches the lowest value, and the ticks are recomputed from here. A bar's length is its value, so bars always start at 0: on a bar or donut chart this is a type error."
     },
     {
       "name": "yMax",
@@ -229,7 +229,7 @@
       "default": null,
       "required": false,
       "source": "own",
-      "description": "line and vertical bars: the least the value axis reaches, in the chart's units (100 for 100%). Default: the highest value, rounded up to a tick. The axis still reaches the highest value."
+      "description": "line only: the least the value axis reaches, in the chart's units (100 for 100%). Default: the highest value, rounded up to a tick. The axis still reaches the highest value. A type error on a bar or donut chart."
     },
     {
       "name": "locale",

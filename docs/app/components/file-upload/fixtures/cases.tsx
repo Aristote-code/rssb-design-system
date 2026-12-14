@@ -3,11 +3,12 @@
 import * as React from "react";
 import { FileUpload, FileUploadItem, type FileRejection } from "@/registry/ui/file-upload";
 
-/** Test fixture body for tests/file-upload.test.mjs: the zone at rest, with files, refused, disabled, the three row states and a French one. */
+/** Test fixture body for tests/file-upload.test.mjs: the zone at rest, with files, one file in place of the zone, refused, disabled, the three row states and a French one. */
 export function FileUploadCases() {
   const [added, setAdded] = React.useState<File[]>([]);
   const [rejected, setRejected] = React.useState<FileRejection[]>([]);
   const [removed, setRemoved] = React.useState(0);
+  const [single, setSingle] = React.useState<File | null>(null);
   return (
     <main id="main" className="flex flex-col gap-24 bg-page px-16 py-24 pb-64 text-primary">
       <h1 className="text-heading-4">File upload fixtures</h1>
@@ -21,6 +22,11 @@ export function FileUploadCases() {
           <p data-testid="result" className="m-0 text-caption-regular">
             {added.map((f) => f.name).join(",")}|{rejected.map((r) => `${r.file.name}:${r.reason}`).join(",")}|{removed}
           </p>
+        </div>
+        <div data-case="single">
+          <FileUpload label="Payroll file" hint="CSV, up to 1 KB" required accept=".csv" maxSize={1024} onFilesChange={([f]) => setSingle(f ?? null)}>
+            {single ? <FileUploadItem name={single.name} size={single.size} status="complete" onRemove={() => setSingle(null)} /> : null}
+          </FileUpload>
         </div>
         <div data-case="error">
           <FileUpload label="Birth certificate" hint="PDF, up to 5 MB" error="Add the birth certificate" />

@@ -172,6 +172,9 @@ for (const scheme of ["light", "dark"]) {
   check(below.ticks[0] !== "90%" && parseFloat(below.ticks[0]) <= 72 && below.lowest <= below.bottom, `a value under yMin extends the axis down to it (${below.ticks.join(" ")})`);
   const zero = await axisOf("line");
   check(zero.ticks[0] === "0", `without yMin the axis starts at 0 (${zero.ticks[0]})`);
+  // Bars always start at 0: yMin and yMax are line only (a type error on bars, ignored if they get through).
+  const bars = await page.locator(at("bar-ymin")).evaluate((root) => [...root.querySelectorAll('[data-part="plot-svg"] g[aria-hidden] > g > text')].map((t) => t.textContent));
+  check(bars[0] === "0%" && bars[bars.length - 1] === "100%", `bars ignore yMin and yMax: the axis reads 0 to 100% (${bars.join(" ")})`);
   const donut = await page.locator(at("donut")).evaluate((root) => ({
     centre: root.querySelector('[data-part="centre"]').textContent,
     legend: [...root.querySelectorAll('[data-part="legend-item"]')].map((l) => l.textContent),

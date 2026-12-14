@@ -71,6 +71,11 @@ export default function ChartFixtures() {
       <div data-case="line-ymin-below">
         <Chart variant="line" yMin={90} title="Delivery rate" summary="One day fell to 72%." categoryLabel="Day" valueFormat="percent" series={[{ key: "rate", label: "Delivered" }]} data={[95, 72, 96].map((rate, i) => ({ label: `${i + 8} Dec`, values: { rate } }))} />
       </div>
+      <div data-case="bar-ymin">
+        {/* yMin and yMax are for lines: on bars they are a type error, and ignored if they get through. */}
+        {/* @ts-expect-error bars always start at 0 */}
+        <Chart orientation="vertical" yMin={80} yMax={120} title="Delivery rate by scheme" summary="Every scheme delivered over 90%." categoryLabel="Scheme" valueFormat="percent" series={[{ key: "rate", label: "Delivered" }]} data={[96, 93, 91].map((rate, i) => ({ label: ["CBHI", "Pension", "EjoHeza"][i], values: { rate } }))} />
+      </div>
       <div data-case="donut">
         <Chart
           variant="donut"

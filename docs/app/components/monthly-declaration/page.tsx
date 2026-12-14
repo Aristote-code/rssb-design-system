@@ -35,7 +35,7 @@ const pattern: Pattern = {
     { rule: "pattern/declaration-in-modal", check: "review", text: <>Don&apos;t run the whole declaration in a Modal: it is a page with a FormWizard; the Modal upload is only for adding a few employees from a list.</> },
     { rule: "pattern/declaration-reject-whole-file", check: "review", text: <>Don&apos;t reject the whole file for a few bad rows: list the rows that failed and let the employer fix them or declare the correct rows now.</> },
     { rule: "pattern/declaration-error-without-row", check: "review", text: <>Don&apos;t report an error without its row number, the employee and what to fix (&quot;Row 7, Mukeshimana Aline: the National ID has 15 digits&quot;).</> },
-    { rule: "pattern/declaration-errors-toast", check: "review", text: <>Don&apos;t show file errors in a Toast: they go in the ErrorSummary at the top of the step and in the Table of rows.</> },
+    { rule: "pattern/declaration-errors-toast", check: "review", text: <>Don&apos;t show file errors in a Toast, or list each row twice: the ErrorSummary at the top of the step counts the rows and links to the Table, which lists each row and what to fix.</> },
     { rule: "pattern/declaration-spinner-check", check: "lint", text: <>Don&apos;t check a payroll file behind a Spinner: a ProgressBar with the rows checked (&quot;15 of 24 rows checked&quot;).</> },
     { rule: "pattern/declaration-no-template", check: "review", text: <>Don&apos;t accept any spreadsheet: the hint names the RSSB template, the types and the size, and a wrong file says which columns are missing.</> },
     { rule: "pattern/declaration-no-totals", check: "review", text: <>Don&apos;t submit without the totals: the review step shows the employees, the gross salaries and each scheme in a SummaryTotal.</> },
@@ -56,8 +56,8 @@ const pattern: Pattern = {
     { part: "FormWizard", what: "The title with the month, the due date, the Stepper (Upload payroll, Fix errors, Review and submit), Save and exit." },
     { part: "FileUpload (step 1)", what: "The payroll file: the template, types and size in the hint; the uploaded file as a FileUploadItem." },
     { part: "ProgressBar", what: "While the file is checked: the rows checked, measured." },
-    { part: "ErrorSummary (step 2)", what: "How many rows need fixing and what the employer can do; each row as a line without a link." },
-    { part: "Table (step 2)", what: "Row, employee, what to fix, and a Badge Error with its icon." },
+    { part: "ErrorSummary (step 2)", what: "How many rows need fixing, what the employer can do, and one link to the Table. The rows are listed only in the Table." },
+    { part: "Table (step 2)", what: "Row, employee and what to fix; every row in it is an error, so no Status column." },
     { part: "Buttons (step 2)", what: "Upload corrected file (secondary) and Download rows with errors (outline)." },
     { part: "SummaryTotal (step 3)", what: "Employees, gross salaries, each scheme and the contributions to pay." },
     { part: "ActionFooter (sticky)", what: "Back (outline) and Continue, or Submit declaration on the last step." },
@@ -74,7 +74,7 @@ const pattern: Pattern = {
   breakpoints: [
     { width: "From 1024", what: "The Stepper beside or above the step as FormWizard draws it; the rows Table at full width." },
     { width: "640 to 1023", what: "The Stepper above the step; the Table scrolls sideways if the reasons are long." },
-    { width: "Below 640", what: "The Stepper shows the step count; the ErrorSummary carries the rows; Back and Continue stay in the sticky footer." },
+    { width: "Below 640", what: "The Stepper shows the step count; the Table keeps its three columns and scrolls sideways if it must; Back and Continue stay in the sticky footer." },
   ],
   writing: [
     "The title names the month: \"November 2026 declaration\".",
@@ -87,7 +87,7 @@ const pattern: Pattern = {
     "The ErrorSummary takes focus when the Fix errors step opens, so its count is read first.",
     "The ProgressBar is measured and says the rows checked in words.",
     "Each FormWizard step title takes focus on Continue and Back.",
-    "Error is a word in the Badge, with its icon, never colour alone.",
+    "The ErrorSummary's one link moves focus to the Table, whose caption names it: \"Rows with errors\".",
   ],
   prompts: [
     { prompt: "employer monthly declaration form", build: "Monthly declaration: FormWizard with Upload payroll, Fix errors, Review and submit, then the Confirmation with Pay contributions." },

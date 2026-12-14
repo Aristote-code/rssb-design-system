@@ -13,7 +13,7 @@ Each is checkable. `lint` is caught in the source, `render` in a browser, `revie
 | Don't run the whole declaration in a Modal: it is a page with a FormWizard; the Modal upload is only for adding a few employees from a list. | review | `pattern/declaration-in-modal` |
 | Don't reject the whole file for a few bad rows: list the rows that failed and let the employer fix them or declare the correct rows now. | review | `pattern/declaration-reject-whole-file` |
 | Don't report an error without its row number, the employee and what to fix ("Row 7, Mukeshimana Aline: the National ID has 15 digits"). | review | `pattern/declaration-error-without-row` |
-| Don't show file errors in a Toast: they go in the ErrorSummary at the top of the step and in the Table of rows. | review | `pattern/declaration-errors-toast` |
+| Don't show file errors in a Toast, or list each row twice: the ErrorSummary at the top of the step counts the rows and links to the Table, which lists each row and what to fix. | review | `pattern/declaration-errors-toast` |
 | Don't check a payroll file behind a Spinner: a ProgressBar with the rows checked ("15 of 24 rows checked"). | lint | `pattern/declaration-spinner-check` |
 | Don't accept any spreadsheet: the hint names the RSSB template, the types and the size, and a wrong file says which columns are missing. | review | `pattern/declaration-no-template` |
 | Don't submit without the totals: the review step shows the employees, the gross salaries and each scheme in a SummaryTotal. | review | `pattern/declaration-no-totals` |
@@ -36,8 +36,8 @@ Each is checkable. `lint` is caught in the source, `render` in a browser, `revie
 1. **FormWizard**: The title with the month, the due date, the Stepper (Upload payroll, Fix errors, Review and submit), Save and exit.
 2. **FileUpload (step 1)**: The payroll file: the template, types and size in the hint; the uploaded file as a FileUploadItem.
 3. **ProgressBar**: While the file is checked: the rows checked, measured.
-4. **ErrorSummary (step 2)**: How many rows need fixing and what the employer can do; each row as a line without a link.
-5. **Table (step 2)**: Row, employee, what to fix, and a Badge Error with its icon.
+4. **ErrorSummary (step 2)**: How many rows need fixing, what the employer can do, and one link to the Table. The rows are listed only in the Table.
+5. **Table (step 2)**: Row, employee and what to fix; every row in it is an error, so no Status column.
 6. **Buttons (step 2)**: Upload corrected file (secondary) and Download rows with errors (outline).
 7. **SummaryTotal (step 3)**: Employees, gross salaries, each scheme and the contributions to pay.
 8. **ActionFooter (sticky)**: Back (outline) and Continue, or Submit declaration on the last step.
@@ -60,7 +60,7 @@ Each is checkable. `lint` is caught in the source, `render` in a browser, `revie
 |---|---|
 | From 1024 | The Stepper beside or above the step as FormWizard draws it; the rows Table at full width. |
 | 640 to 1023 | The Stepper above the step; the Table scrolls sideways if the reasons are long. |
-| Below 640 | The Stepper shows the step count; the ErrorSummary carries the rows; Back and Continue stay in the sticky footer. |
+| Below 640 | The Stepper shows the step count; the Table keeps its three columns and scrolls sideways if it must; Back and Continue stay in the sticky footer. |
 
 ## Writing
 
@@ -75,7 +75,7 @@ Each is checkable. `lint` is caught in the source, `render` in a browser, `revie
 - The ErrorSummary takes focus when the Fix errors step opens, so its count is read first.
 - The ProgressBar is measured and says the rows checked in words.
 - Each FormWizard step title takes focus on Continue and Back.
-- Error is a word in the Badge, with its icon, never colour alone.
+- The ErrorSummary's one link moves focus to the Table, whose caption names it: "Rows with errors".
 
 ## Prompts this pattern answers
 
@@ -113,7 +113,7 @@ export function RowErrors() {
     <ErrorSummary
       title="2 rows need fixing"
       description="Fix them in your file and upload it again, or declare the 22 correct rows now."
-      errors={[{ message: "Row 7, Mukeshimana Aline: the National ID has 15 digits; it needs 16" }, { message: "Row 19, Habimana Eric: the salary is empty" }]}
+      errors={[{ message: "See the 2 rows and what to fix in each", target: "rows-with-errors" }]}
     />
   );
 }
@@ -166,7 +166,7 @@ export function Wrong() {
 }
 ```
 
-Fix: a ProgressBar with the rows checked, then the rows that failed in the ErrorSummary and the Table; the correct rows can still be declared (`pattern/declaration-spinner-check`, `pattern/declaration-reject-whole-file`, `pattern/declaration-errors-toast`).
+Fix: a ProgressBar with the rows checked, then the count in the ErrorSummary and each row that failed in the Table; the correct rows can still be declared (`pattern/declaration-spinner-check`, `pattern/declaration-reject-whole-file`, `pattern/declaration-errors-toast`).
 
 ### A red Submit (review only)
 

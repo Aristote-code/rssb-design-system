@@ -132,7 +132,7 @@
       "default": null,
       "required": false,
       "source": "own",
-      "description": "The files added, one FileUploadItem each, listed under the zone."
+      "description": "The files added, one FileUploadItem each, listed under the zone. Without multiple, the zone goes once a row is in: the row's Remove brings it back."
     },
     {
       "name": "actions",
@@ -396,6 +396,11 @@
       "name": "disabled",
       "trigger": "disabled.",
       "behaviour": "bg-subtle zone, border-soft-disabled edge, faded words, the Button disabled; drops ignored."
+    },
+    {
+      "name": "one-file",
+      "trigger": "Without multiple, a FileUploadItem is in.",
+      "behaviour": "The zone goes; the row stands in for it, its list named by the label. The row's Remove brings the zone back."
     },
     {
       "name": "uploading",

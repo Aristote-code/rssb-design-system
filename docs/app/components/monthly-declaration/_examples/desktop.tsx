@@ -2,7 +2,6 @@
 
 import * as React from "react";
 import { ActionFooter } from "@/registry/ui/action-footer";
-import { Badge } from "@/registry/ui/badge";
 import { Button } from "@/registry/ui/button";
 import { Confirmation } from "@/registry/ui/confirmation";
 import { ErrorSummary } from "@/registry/ui/error-summary";
@@ -19,7 +18,7 @@ const ROW_ERRORS = [
 ];
 
 /* L5 wizard, page-level declaration: upload the payroll file, see every row that failed with its
-   row number and the reason, fix it by uploading a corrected file (or declare without those rows),
+   row number and the reason (the ErrorSummary only counts them and links to the Table), fix it by uploading a corrected file (or declare without those rows),
    review the totals, submit in a Modal, then the Confirmation with the amount to pay. */
 export function NovemberDeclaration() {
   const [step, setStep] = React.useState(1);
@@ -75,16 +74,16 @@ export function NovemberDeclaration() {
               <ErrorSummary
                 title="2 rows need fixing"
                 description="Fix them in your file and upload it again, or declare the 22 correct rows now and the other 2 later."
-                errors={ROW_ERRORS.map((e) => ({ message: `Row ${e.row}, ${e.name}: ${e.problem}` }))}
+                errors={[{ message: `See the ${ROW_ERRORS.length} rows and what to fix in each`, target: "rows-with-errors" }]}
               />
-              <Table>
+              {/* The rows are listed here only; the ErrorSummary counts them and links here. */}
+              <Table id="rows-with-errors" tabIndex={-1}>
                 <TableCaption visuallyHidden>Rows with errors</TableCaption>
                 <TableHeader>
                   <TableRow>
                     <TableHead>Row</TableHead>
                     <TableHead>Employee</TableHead>
                     <TableHead>What to fix</TableHead>
-                    <TableHead>Status</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -93,9 +92,6 @@ export function NovemberDeclaration() {
                       <TableCell>{e.row}</TableCell>
                       <TableCell primary>{e.name}</TableCell>
                       <TableCell>{e.problem}</TableCell>
-                      <TableCell>
-                        <Badge variant="error" showIcon>Error</Badge>
-                      </TableCell>
                     </TableRow>
                   ))}
                 </TableBody>

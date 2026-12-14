@@ -5,8 +5,9 @@
 //    (and the error); the native input is hidden and out of the tab order.
 // 2. Files: chosen and dropped files are checked against accept and maxSize; good ones reach
 //    onFilesChange and are announced; refused ones show which file and why.
-// 3. Rows: uploading / complete / error with ProgressBar, Cancel / Remove / Try again names.
-// 4. Look: dashed edge, radius-lg, padding 32; dragging and error edges; 390 wrap; console; axe.
+// 3. One file: without multiple the row stands in for the zone; Remove brings it back.
+// 4. Rows: uploading / complete / error with ProgressBar, Cancel / Remove / Try again names.
+// 5. Look: dashed edge, radius-lg, padding 32; dragging and error edges; 390 wrap; console; axe.
 import { axe, check, done, loadPlaywright, noConsoleErrors, open, registryUsesPreset, section } from "./_lib.mjs";
 
 const FIX = "/components/file-upload/fixtures";
@@ -86,6 +87,23 @@ section("FILES");
   check(await chooser, "Enter on Choose file opens the file chooser");
   await page.locator('[data-case="main"] [aria-label="Remove report.pdf"]').click();
   check((await page.getByTestId("result").textContent()).endsWith("|1"), "Remove is named with the file and calls onRemove");
+  await ctx.close();
+}
+
+section("ONE FILE");
+{
+  const { ctx, page } = await open(browser, FIX);
+  const c = page.locator('[data-case="single"]');
+  await c.locator('input[type="file"]').setInputFiles({ name: "payroll.csv", mimeType: "text/csv", buffer: Buffer.from("a,b\n1,2\n") });
+  await c.locator('[aria-label="Remove payroll.csv"]').waitFor();
+  const inPlace = await c.evaluate((el) => ({
+    zone: el.querySelector('[data-part="zone"]') === null,
+    list: document.getElementById(el.querySelector('[data-part="files"]')?.getAttribute("aria-labelledby") ?? "")?.textContent?.startsWith("Payroll file") ?? false,
+    icon: el.querySelector('[data-rssb="file-upload-item"] [data-part="tile"] svg') !== null,
+  }));
+  check(inPlace.zone && inPlace.list && inPlace.icon, `without multiple the row replaces the zone and the list is named by the label (${JSON.stringify(inPlace)})`);
+  await c.locator('[aria-label="Remove payroll.csv"]').click();
+  check((await c.locator('[data-part="zone"] button').count()) === 1, "Remove brings the zone back");
   await ctx.close();
 }
 

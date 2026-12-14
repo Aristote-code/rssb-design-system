@@ -17,7 +17,7 @@ export function Example() {
 3. **People stay in control.** `onCancel` while uploading, `onRemove` until the form is sent, `onRetry` after a failure.
 4. **Errors name the file and the fix:** "payslip.xlsx is larger than 10 MB. Choose a smaller file". The zone writes these for refused files; pass `error` for what only the product knows ("Add the medical report" on submit). Never "Upload failed".
 5. **After sending**, files are records: list them as DocumentItems, not FileUploadItems.
-6. **Several files:** `multiple`; each file gets its own row.
+6. **Several files:** `multiple`; each file gets its own row. **One file** (no `multiple`): once its row is in, the zone goes; the row's Remove brings it back to choose another.
 7. **Never restyle.** `className` is for layout only.
 8. **Translations.** `text` translates every word of the zone and the rows.
 9. **A photo taken with the camera** (an ID card, a document, a face) is `PhotoCapture`, which builds on this zone. `actions` adds more outline sm Buttons beside Choose; `icon` changes the tile's bulk icon to what is added.

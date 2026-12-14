@@ -48,6 +48,10 @@
       "trigger": "disabled.",
       "behaviour": "bg-subtle zone, border-soft-disabled edge, faded words, the Button disabled; drops ignored."
     },
+    "one-file": {
+      "trigger": "Without multiple, a FileUploadItem is in.",
+      "behaviour": "The zone goes; the row stands in for it, its list named by the label. The row's Remove brings the zone back."
+    },
     "uploading": {
       "trigger": "A FileUploadItem with status \"uploading\".",
       "behaviour": "The row's ProgressBar sm moves; \"1.2 MB of 2.4 MB\" and the time left under it; Cancel (close icon) at the end."

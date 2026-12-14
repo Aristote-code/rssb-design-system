@@ -75,7 +75,7 @@ export default function DocumentItemPage() {
     {
       id: "file-types",
       title: "File types",
-      notes: ["The tile's icon follows the extension: document-text for PDF and Word, gallery for photos and scans, chart for spreadsheets. Pass fileType when the name has no extension."],
+      notes: ["The tile's icon follows the extension: document-text for PDF and Word, gallery for photos and scans, document (a plain file) for spreadsheets and CSV. Pass fileType when the name has no extension."],
       code: source("file-types"),
       render: (
         <ExampleWidth id="file-types" width="form">
