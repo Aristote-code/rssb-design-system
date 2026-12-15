@@ -18,7 +18,8 @@
 // 7. States: loading (aria-busy, aria-hidden Skeleton rows, status text), empty and error rows span every column.
 // 7b. Stack from 768 (1440): a stacked table is an ordinary table: header row, cells, heights and
 //     padding as the scroll table's (the card rules apply below 768 only).
-// 8. Phones (390): scroll keeps the page from scrolling sideways; stack turns rows into cards with labels.
+// 8. Phones (390): scroll keeps the page from scrolling sideways; stack turns rows into cards with labels;
+//    the row actions take the card's last line, from its start, as full touch targets (48 on touch).
 // 9. Page: no-results Clear search refocuses the field; Try again loads rows; no console errors; axe.
 import { axe, base, check, done, loadPlaywright, noConsoleErrors, open, registryUsesPreset, section } from "./_lib.mjs";
 
@@ -327,6 +328,84 @@ section("PHONES (390)"); // stack-empty-cell: an empty cell prints no label line
     return rows.map((tr) => getComputedStyle(tr.cells[2]).display);
   });
   check(empty[0] !== "none" && empty[1] === "none", `stack: an empty cell has no label line, a filled one keeps it (${empty.join(", ")})`);
+  // Row actions in a card: their own line at the end, over nothing else; the first labelled Button
+  // pulled back by its own inline padding (button-sm-padding-x) so its label starts where the values'
+  // labels start; the same gap above it as between the label lines; every Button a full touch
+  // target (40 square with a fine pointer).
+  const acts = await page.evaluate(() => {
+    const rows = [...document.querySelectorAll('[data-case="stack-row-actions"] tbody tr')];
+    const tr = rows[0];
+    const box = (el) => el.getBoundingClientRect();
+    const cell = tr.querySelector('[data-rssb="table-row-actions"]').closest("td");
+    const actions = cell.querySelector('[data-rssb="table-row-actions"]');
+    const others = [...tr.cells].filter((c) => c !== cell && getComputedStyle(c).display !== "none");
+    const card = box(tr);
+    const pad = parseFloat(getComputedStyle(tr).paddingLeft) + parseFloat(getComputedStyle(tr).borderLeftWidth);
+    const a = box(cell);
+    const overlaps = others.filter((c) => {
+      const b = box(c);
+      return a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+    });
+    const buttons = [...actions.querySelectorAll('[data-rssb="button"]')].map((b) => ({ w: Math.round(box(b).width), h: Math.round(box(b).height), text: b.textContent.trim() || b.getAttribute("aria-label") }));
+    return {
+      position: getComputedStyle(cell).position,
+      below: others.every((c) => box(c).bottom <= a.top + 0.5),
+      last: Math.round(card.bottom - a.bottom - pad),
+      start: (() => {
+        const first = actions.firstElementChild;
+        const range = document.createRange();
+        range.selectNodeContents(first);
+        const text = [...range.getClientRects()].filter((r) => r.width > 0).reduce((m, r) => Math.min(m, r.left), Infinity);
+        const probe = document.createElement("span");
+        probe.style.width = "var(--rssb-button-sm-padding-x)";
+        probe.style.position = "absolute";
+        document.body.append(probe);
+        const padX = probe.getBoundingClientRect().width;
+        probe.remove();
+        const content = card.left + pad;
+        // the label lines' text starts where their ::before label starts: the card's content start
+        return { label: Math.round(text - content), box: Math.round(box(first).left - (content - padX)), padX };
+      })(),
+      gap: (() => {
+        // the gap between two label lines' content boxes, and between the last one and the actions
+        const inner = (c) => { const b = box(c), st = getComputedStyle(c); return { top: b.top + parseFloat(st.paddingTop), bottom: b.bottom - parseFloat(st.paddingBottom) }; };
+        const lines = others;
+        const between = inner(lines[1]).top - inner(lines[0]).bottom;
+        const above = box(actions).top - inner(lines[lines.length - 1]).bottom;
+        return { between: Math.round(between), above: Math.round(above) };
+      })(),
+      full: Math.round(a.width) === Math.round(card.width - 2 * pad),
+      overlaps: overlaps.length,
+      label: getComputedStyle(cell, "::before").content,
+      buttons,
+      emptyRow: getComputedStyle(rows[1].cells[3]).display,
+    };
+  });
+  check(acts.position !== "absolute", `stack: the row actions are not pinned over the card (${acts.position})`);
+  check(acts.below && acts.overlaps === 0, `stack: the row actions sit on their own line under every other line, over nothing (${acts.overlaps} overlaps)`);
+  check(acts.full && Math.abs(acts.last) <= 1, `stack: the actions line is the card's last line, full width (bottom gap ${acts.last})`);
+  check(Math.abs(acts.start.label) <= 1, `stack: the first action's label starts where the values' labels start (${acts.start.label})`);
+  check(Math.abs(acts.start.box) <= 1, `stack: its box is pulled back by its own inline padding, button-sm-padding-x ${acts.start.padX} (${acts.start.box})`);
+  check(acts.gap.above === acts.gap.between, `stack: the gap above the actions line is the gap between the label lines (${acts.gap.above} vs ${acts.gap.between})`);
+  check(acts.label === "none" || acts.label === "normal", `stack: the actions line has no column label (${acts.label})`);
+  check(acts.buttons.length === 2 && acts.buttons.every((b) => b.h >= 40 && b.w >= 40), `stack: every row action is a full touch target, 40 or more (${acts.buttons.map((b) => `${b.text} ${b.w}x${b.h}`).join(", ")})`);
+  check(acts.emptyRow === "none", `stack: a row without actions prints no actions line (${acts.emptyRow})`);
+  await ctx.close();
+}
+{
+  // Under a coarse pointer (a phone) the row actions grow to 48.
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 900 }, deviceScaleFactor: 1, hasTouch: true, isMobile: true });
+  const page = await ctx.newPage();
+  await page.goto(base + FIXTURES, { waitUntil: "networkidle", timeout: Number(process.env.PAGE_TIMEOUT ?? 120000) });
+  const sizes = await page.evaluate(() =>
+    [...document.querySelectorAll('[data-case="stack-row-actions"] [data-rssb="table-row-actions"] [data-rssb="button"]')].map((b) => {
+      const r = b.getBoundingClientRect();
+      return [Math.round(r.width), Math.round(r.height)];
+    }),
+  );
+  const coarse = await page.evaluate(() => matchMedia("(pointer: coarse)").matches);
+  if (coarse) check(sizes.length === 2 && sizes.every(([w, h]) => w >= 48 && h >= 48), `stack, touch: row actions are 48 or more (${sizes.map((s) => s.join("x")).join(", ")})`);
+  else console.log("skip  stack, touch: this browser does not report a coarse pointer");
   await ctx.close();
 }
 {

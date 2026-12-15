@@ -40,7 +40,7 @@ export function ClaimsTable() {
 | TableCaption | Names the table and its scrolling region. `visuallyHidden` when a heading or the toolbar already names it. |
 | TableHead | `caption-medium` `text-secondary`, no fill band, a `border-default` hairline under the header row, 48 tall (44 in compact). `align="end"` on a numeric column, as its cells. With `sort`, a button with the sort icon. |
 | TableCell | `caption-regular` `text-primary`; `align="end"` right-aligns with tabular figures. Rows are divided by `border-default`. |
-| TableRowActions | At most one visible ghost Button `sm`, then a ghost more Button opening a Dropdown menu; with `contextMenu`, the same menu on a right-click of the row. |
+| TableRowActions | At most one visible ghost Button `sm`, then a ghost more Button opening a Dropdown menu; with `contextMenu`, the same menu on a right-click of the row. In a stacked card, its own last line from the start, the Buttons at full touch size. |
 | TableSelectAll / TableSelectRow | The header and row Checkboxes (`sm`) of a selectable table, driven by useTableSelection. |
 | TableExpandButton / TableExpandedRow | A chevron Button in the first cell and the detail row it opens (`bg-subtle`, spanning every column). |
 | TableLoading / TableEmpty | Skeleton rows; one row spanning every column for an EmptyState at size `sm`. |
@@ -54,11 +54,11 @@ export function ClaimsTable() {
 4. **One fact per cell.** Amounts and counts `align="end"`. Dates in the product's format ("12 Nov 2026"). An empty cell is `<TableNoValue />`, never blank.
 5. **Status is a Badge word** (`Badge` `sm`): "Paid", "Overdue". Never colour alone; money direction by sign ("+", "−").
 6. **The record link is the main action.** Put the reference or name as a link in the `primary` cell. Rows are never clickable as a whole.
-7. **Row actions:** `TableRowActions` with at most one visible labelled ghost Button and the rest in its menu. No eye / pencil / trash icon rows, no red icons in rows; delete is the last menu item and confirms in an alertdialog. `contextMenu` opens the same menu on a right-click of the row, for officer tables people work through all day; the more Button always stays (touch, keyboards).
+7. **Row actions:** `TableRowActions` with at most one visible labelled ghost Button and the rest in its menu. No eye / pencil / trash icon rows, no red icons in rows; delete is the last menu item and confirms in an alertdialog. `contextMenu` opens the same menu on a right-click of the row, for officer tables people work through all day; the more Button always stays (touch, keyboards). A row with one labelled action and no menu still puts it in `TableRowActions` (`primaryAction`, no children), never a bare Button in the cell: in a stacked table the actions take their own line at the end of the card, from its start (a labelled first Button pulled back by its own padding, so its label lines up with the text above), and their Buttons grow to full touch targets (at least 40 square, 48 under a coarse pointer), so a wide label ("View changes", "Resend") never runs over the card's title or values.
 8. **Selection:** useTableSelection(keys) with `TableSelectAll` in the first header and `TableSelectRow` in each first cell (named for the row); TableRow selected={selection.isSelected(key)}. The header Checkbox selects the rows shown and shows the mixed state; Shift-click ticks a range. Put selection.count and selection.clear in `TableToolbar` (`selectedCount`, `onClearSelection`): it becomes the bulk bar and announces the count. Turn row actions off while rows are selected.
 9. **Sorting:** useTableSort(rows, { columns }) and {...sortProps("amount")} on sortable columns only. Dates and amounts start descending (firstDirection). The table announces "Sorted by Amount (RWF), descending" itself; a server-sorted table passes `sort` and `onSortChange` from its query.
 10. **Density by who reads the list:** `compact` (rows 44, `sm` controls in the cells) for staff queues and logs (an officer's queue, an audit log, a reconciliation), read with a pointer many rows at a time; `comfortable` (rows 56, the default) for member and employer lists, on touch screens too. The first and last cells keep 24 to the frame's outer edge (23 of padding inside the 1px edge), the toolbar 24 all round, so the toolbar's title, the first column and the footer's count share one start line.
-11. **Phones:** `responsive="scroll"` (default) keeps the columns and scrolls sideways inside the region. `responsive="stack"` turns rows into cards; use it for member-facing lists with few columns, and `hideInStack` for columns that do not matter on a phone. In a card every column is a label / value line under the primary cell; an empty cell (an action only some rows have) prints no line.
+11. **Phones:** a list whose columns do not fit a phone stacks: `responsive="stack"` turns each row into a card below 768, for member lists and for staff queues and logs alike, because scrolling sideways hides the columns people came for (an audit log's What and Details are off screen at 390). In a card every column is a label / value line under the primary cell; an empty cell (an action only some rows have) prints no line; the row actions take the card's last line (rule 7); `hideInStack` leaves out a column that does not matter on a phone. Keep `responsive="scroll"` (the default) only for a wide data grid people compare across columns, such as a reconciliation or figures month by month: it keeps the columns and scrolls sideways inside the region.
 12. **States:** loading is `TableLoading`, shown after the Skeleton loading delay; nothing yet, no results and errors are `TableEmpty` with `EmptyState size="sm"`. The header, the search with its query and the filters stay.
 13. **Toolbar search** is a `SearchField size="sm"` with `landmark={false}` and no width class: the TableToolbar sets its width (320 on the title's row, the full width when the tools wrap under the title), the same on every table.
 14. **Never restyle.** `className` on `Table` is layout only (margin, width); colours, padding and type come from the component.
@@ -513,6 +513,55 @@ export function MemberClaims() {
 }
 ```
 
+### A staff log that stacks on a phone, its action on the card's last line
+
+```tsx
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow, TableRowActions } from "@/components/ui/table";
+
+export function AuditLog({ onViewChanges }: { onViewChanges: () => void }) {
+  return (
+    <Table density="compact" responsive="stack">
+      <TableCaption visuallyHidden>Audit log, newest first</TableCaption>
+      <TableHeader>
+        <TableRow>
+          <TableHead>When</TableHead>
+          <TableHead>Person</TableHead>
+          <TableHead>Action</TableHead>
+          <TableHead>What</TableHead>
+          <TableHead>Details</TableHead>
+          <TableHead>
+            <span className="sr-only">Actions</span>
+          </TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        <TableRow>
+          <TableCell>14 Dec 2026, 09:12</TableCell>
+          <TableCell>Mukamana Grace</TableCell>
+          <TableCell>
+            <Badge variant="neutral">Edited and resent</Badge>
+          </TableCell>
+          <TableCell primary>MSG-2026-18204</TableCell>
+          <TableCell>Wording changed</TableCell>
+          <TableCell>
+            <TableRowActions
+              label="entry MSG-2026-18204"
+              primaryAction={
+                <Button variant="ghost" size="sm" onClick={onViewChanges}>
+                  View changes
+                </Button>
+              }
+            />
+          </TableCell>
+        </TableRow>
+      </TableBody>
+    </Table>
+  );
+}
+```
+
 ## Bad examples, with the fix
 
 ### A size the table does not have
@@ -655,6 +704,34 @@ export function Wrong() {
 ```
 
 Fix: `menu-min-width` is the DropdownMenu's minimum; give the column a share of the table on its TableHead (`className="w-1/4"`) and keep `whitespace-normal` on the wrapping text.
+
+### A staff log that scrolls sideways on a phone (review only)
+
+The linter cannot tell whether the columns fit; review does. At 390 an audit log in `scroll` shows When and Person, and What and Details, the columns people opened it for, sit off screen.
+
+```tsx bad
+import { Table, TableBody, TableCaption, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+
+export function AuditLog() {
+  return (
+    <Table density="compact" responsive="scroll">
+      <TableCaption visuallyHidden>Audit log, newest first</TableCaption>
+      <TableHeader>
+        <TableRow>
+          <TableHead>When</TableHead>
+          <TableHead>Person</TableHead>
+          <TableHead>Action</TableHead>
+          <TableHead>What</TableHead>
+          <TableHead>Details</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody />
+    </Table>
+  );
+}
+```
+
+Fix: `responsive="stack"`, so each entry is a card with every column on its own line (rule 11). Sideways scroll is for a wide data grid people compare across columns.
 
 ### An icon trio in every row
 

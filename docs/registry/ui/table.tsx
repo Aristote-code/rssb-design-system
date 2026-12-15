@@ -11,7 +11,8 @@
  * rows and a footer under them (the summary, rows per page and Pagination). The rows scroll
  * sideways inside a focusable region named by the caption, so a wide table never widens the page.
  * responsive="stack" turns each row into a card of label / value pairs below the md breakpoint
- * (768) instead.
+ * (768) instead, with the row actions on the card's last line: for any list whose columns do not fit
+ * a phone. Sideways scroll is for a wide data grid people compare across columns.
  *
  * Parts: TableCaption, TableHeader, TableBody, TableFooter (totals), TableRow, TableHead (sortable
  * with sort and onSortChange), TableCell, TableRowActions (the more menu of a row, and the same menu
@@ -50,7 +51,7 @@ import { Skeleton } from "./skeleton";
 
 /** comfortable (default): rows at least 56, for member screens and most lists. compact: rows at least 44, for dense officer back-office tables with sm controls. */
 export type TableDensity = "comfortable" | "compact";
-/** scroll (default): below the md breakpoint the table keeps its columns and scrolls sideways inside its region. stack: below md each row becomes a card of label / value pairs. */
+/** scroll (default): below the md breakpoint the table keeps its columns and scrolls sideways inside its region; only for a wide data grid people compare across columns. stack: below md each row becomes a card of label / value pairs, the row actions on its last line; for any list whose columns do not fit a phone, staff queues and logs included. */
 export type TableResponsive = "scroll" | "stack";
 /** start (default) for words; end for amounts, counts and dates compared down a column (tabular figures). */
 export type TableAlign = "start" | "end";
@@ -176,7 +177,7 @@ function useTable(part: string): TableContextValue {
 export type TableProps = Omit<React.TableHTMLAttributes<HTMLTableElement>, "summary"> & {
   /** comfortable (rows 56, the default: member and employer lists) or compact (rows 44: staff queues and logs). */
   density?: TableDensity;
-  /** Below 768: scroll keeps the columns and scrolls sideways; stack turns each row into a card. */
+  /** Below 768: stack turns each row into a card (any list whose columns do not fit a phone); scroll keeps the columns and scrolls sideways (a wide data grid compared across columns). */
   responsive?: TableResponsive;
   /** The header row stays in view while the rows scroll; the rows area is capped at about eight rows tall, then scrolls inside the frame. */
   stickyHeader?: boolean;
@@ -528,11 +529,14 @@ export const TableCell = React.forwardRef<HTMLTableCellElement, TableCellProps>(
         "before:shrink-0 before:text-start before:text-caption-medium before:text-secondary before:content-[attr(data-label)]",
         // (has- and [&…] variants out-rank md:, so they take max-md: and stop at 768.)
         "max-md:has-[[data-rssb=checkbox]]:basis-auto max-md:has-[[data-rssb=checkbox]]:py-0 max-md:has-[[data-rssb=checkbox]]:before:content-none max-md:has-[[data-part=expand]]:basis-auto max-md:has-[[data-part=expand]]:py-0 max-md:has-[[data-part=expand]]:before:content-none",
-        "max-md:has-[[data-rssb=table-row-actions]]:absolute max-md:has-[[data-rssb=table-row-actions]]:end-8 max-md:has-[[data-rssb=table-row-actions]]:top-8 max-md:has-[[data-rssb=table-row-actions]]:py-0 max-md:has-[[data-rssb=table-row-actions]]:before:content-none",
+        // The row actions take their own line at the end of the card, from its start, so a wide
+        // labelled Button ("View changes", "Resend") never runs over the title or the values. The
+        // line keeps the label lines' py-4 above it (the same gap as between them), none below.
+        "max-md:has-[[data-rssb=table-row-actions]]:order-last max-md:has-[[data-rssb=table-row-actions]]:justify-start max-md:has-[[data-rssb=table-row-actions]]:pb-0 max-md:has-[[data-rssb=table-row-actions]]:before:content-none",
         "max-md:[&[colspan]]:basis-full max-md:[&[colspan]]:justify-center max-md:[&[colspan]]:before:content-none",
         // An empty cell (an action only some rows have) prints no label line in the card.
         "max-md:empty:hidden",
-        primary && "min-w-0 flex-1 basis-0 justify-start pe-48 text-start text-content-bold before:content-none md:text-caption-regular",
+        primary && "min-w-0 flex-1 basis-0 justify-start text-start text-content-bold before:content-none md:text-caption-regular",
         // From 768: a table cell.
         "md:table-cell md:basis-auto md:before:content-none",
         "md:whitespace-nowrap md:border-b md:align-middle md:has-[[data-rssb=checkbox]]:w-0 md:has-[[data-rssb=table-row-actions]]:w-0 md:has-[[data-part=expand]]:w-0 md:[tbody>tr:last-child>&]:border-b-0",
@@ -595,7 +599,23 @@ export const TableRowActions = React.forwardRef<HTMLDivElement, TableRowActionsP
     [ref],
   );
   return (
-    <div ref={setRefs} data-rssb="table-row-actions" data-context-menu={contextMenu ? "" : undefined} {...props} className={cn("flex items-center justify-end gap-4", className)}>
+    <div
+      ref={setRefs}
+      data-rssb="table-row-actions"
+      data-context-menu={contextMenu ? "" : undefined}
+      {...props}
+      className={cn(
+        "flex items-center justify-end gap-4",
+        // In a stacked card (below 768) the actions start the card's last line, and their Buttons are
+        // full touch targets: at least control-md-height (40) square, control-lg-height (48) under a
+        // coarse pointer, as a DropdownMenu item. A labelled first Button is pulled back by its own
+        // inline padding (button-sm-padding-x), so its label lines up with the values above; its
+        // hit area stays whole. The more Button (the menu trigger) is not pulled back.
+        ctx.stack &&
+          "max-md:flex-wrap max-md:justify-start max-md:gap-8 max-md:[&>[data-rssb=button]:first-child:not([aria-haspopup])]:-ms-[var(--rssb-button-sm-padding-x)] max-md:[&_[data-rssb=button]]:min-h-control-md-height max-md:[&_[data-rssb=button]]:min-w-control-md-height max-md:[@media(pointer:coarse)]:[&_[data-rssb=button]]:min-h-control-lg-height max-md:[@media(pointer:coarse)]:[&_[data-rssb=button]]:min-w-control-lg-height",
+        className,
+      )}
+    >
       {primaryAction}
       {children ? (
         <DropdownMenu>

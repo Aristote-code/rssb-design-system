@@ -290,7 +290,7 @@ export default function TablePage() {
       id: "scroll",
       title: "Scrolling sideways on phones",
       notes: [
-        'responsive="scroll" (the default): when the columns do not fit, the rows scroll sideways inside their region and the page itself never scrolls sideways. Cells do not wrap. Narrow the window to see it.',
+        'responsive="scroll" (the default): when the columns do not fit, the rows scroll sideways inside their region and the page itself never scrolls sideways. Cells do not wrap. Keep it only for a wide data grid people compare across columns, such as these payments (due beside paid); any other list stacks. Narrow the window to see it.',
       ],
       a11y: "The scrolling region is focusable and named by the caption, so keyboard users can scroll it with the arrow keys.",
       code: source("scroll"),
@@ -304,7 +304,7 @@ export default function TablePage() {
       id: "stack",
       title: "Cards on phones",
       notes: [
-        'responsive="stack": below 768 each row becomes a card. The primary cell is the title, the other columns are label / value lines with the header as the label, and the row actions sit at the top end. hideInStack leaves a column out of the cards. Use it for member-facing lists with few columns.',
+        'responsive="stack": below 768 each row becomes a card. The primary cell is the title, the other columns are label / value lines with the header as the label, and the row actions take the last line, the first label lined up with the text above, with Buttons at full touch size (40, 48 on a touch screen). hideInStack leaves a column out of the cards. Use it for any list whose columns do not fit a phone: member lists, and staff queues and logs too, where scrolling sideways would hide the columns people came for.',
       ],
       a11y: "The header row stays for screen readers, and every value is read after its column's name.",
       code: source("stack"),
@@ -395,7 +395,8 @@ export default function TablePage() {
           "One fact per cell. Amounts and counts align=\"end\". Empty cells show TableNoValue.",
           "Status is a Badge sm with a word. Never colour alone.",
           "The record's reference or name is a link in the primary cell; rows are never clickable as a whole.",
-          "At most one visible row action (ghost Button sm) plus the more menu. Delete lives in the menu and confirms. contextMenu repeats that menu on a right-click of the row.",
+          "At most one visible row action (ghost Button sm) plus the more menu, always inside TableRowActions, also when there is no menu. Delete lives in the menu and confirms. contextMenu repeats that menu on a right-click of the row.",
+          'Phones: responsive="stack" for any list whose columns do not fit, staff logs and queues included; the row actions take the card\'s last line. responsive="scroll" only for a wide data grid people compare across columns.',
           "Sorting with useTableSort, selection with useTableSelection, TableSelectAll and TableSelectRow; the selection's count and clear go into TableToolbar.",
           "comfortable (56) for member and employer lists; compact (44) for staff queues and logs, with sm controls.",
           "Loading: TableLoading. Nothing yet, no results or an error: TableEmpty with an EmptyState at size sm. Keep the header and the toolbar.",

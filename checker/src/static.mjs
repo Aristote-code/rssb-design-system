@@ -161,6 +161,11 @@ export async function checkText(text, file, options = {}) {
   // A whole screen (it has a page title), not a snippet of one component: list rules apply to it.
   const screen = used.has("PageHeader") || all.some((e) => tagName(e, sf) === "h1");
   const at = (n) => n.getStart(sf);
+  // An illustration source: a file in an illustrations folder (docs/registry/illustrations, the
+  // product's components/illustrations) or one drawn on the illustrations' parts (their aria-hidden
+  // Canvas). Everything in it is decoration.
+  const illustration =
+    /(^|[\\/])illustrations[\\/][^\\/]+$/.test(file) || /data-rssb="illustration"/.test(text) || /import\s*\{[^}]*\bCanvas\b[^}]*\}\s*from\s*["'][^"']*\/parts["']/.test(text);
 
   // 2. Class lists
   for (const cs of classStrings(sf)) {
@@ -280,8 +285,13 @@ export async function checkText(text, file, options = {}) {
       const cls = a.get("className")?.value;
       if (typeof cls === "string" && /\brounded-full\b/.test(cls) && /\bbg-/.test(cls) && /\b(h|size|w)-(\d|\[)/.test(cls)) {
         const parentText = el.parent && el.parent.kind && ancestors(el, sf)[0] ? textOf(ancestors(el, sf)[0].node, sf) : "";
-        // a dot inside an aria-hidden element is decoration (a pointer, a picture), not a status
-        const hidden = [el, ...ancestors(el, sf).map((x) => x.node)].some((n) => { const v = attrs(n, sf).get("aria-hidden")?.value; return v === true || v === "true"; });
+        // a dot inside an aria-hidden element is decoration (a pointer, a picture), not a status; so is
+        // every dot of an illustration, whose aria-hidden Canvas is often in another component or file
+        const hidden = illustration || [el, ...ancestors(el, sf).map((x) => x.node)].some((n) => {
+          const na = attrs(n, sf);
+          const v = na.get("aria-hidden")?.value;
+          return v === true || v === "true" || na.get("data-rssb")?.value === "illustration" || tagName(n, sf) === "Canvas";
+        });
         if (!parentText && !hidden) add(pick({ "list-page": "pattern/list-status-colour-only", reconciliation: "pattern/reconcile-colour-only" }, "global/status-colour-only"), i0, "a coloured dot with no word", "a Badge with its word (showDot in lists)", "use <Badge showDot>Status</Badge>");
       }
     }

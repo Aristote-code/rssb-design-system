@@ -109,7 +109,7 @@
     "TableExpandButton has aria-expanded and aria-controls naming its TableExpandedRow; Enter or Space toggles it.",
     "While loading, the body is aria-busy, the Skeleton rows are aria-hidden and the label is read once from the table's status region.",
     "Status is a Badge word; empty cells read \"None\" (TableNoValue); amounts are right-aligned with the unit in the header.",
-    "In responsive=\"stack\" the header row stays for screen readers and each value is read after its column's name."
+    "In responsive=\"stack\" the header row stays for screen readers and each value is read after its column's name. TableRowActions take the card's last line, after the values, and their Buttons are full touch targets: at least control-md-height (40) square, control-lg-height (48) under a coarse pointer."
   ],
   "related": [
     {

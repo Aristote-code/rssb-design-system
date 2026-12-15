@@ -73,7 +73,7 @@ const pattern: Pattern = {
   breakpoints: [
     { width: "From 1024", what: "Side navigation beside the page; figures three across; the Table shows every column." },
     { width: "640 to 1023", what: "Side navigation in the drawer (staff, employer) or Bottom navigation (member); the toolbar wraps its filters under the search." },
-    { width: "Below 640", what: "Figures in one column; the Table scrolls sideways inside its region (responsive scroll), or stacks rows as cards for member lists with few columns (responsive stack, hideInStack for the rest); the PageHeader action wraps under the title." },
+    { width: "Below 640", what: "Figures in one column; the PageHeader action wraps under the title. The Table stacks its rows as cards below 768 (responsive stack, hideInStack for what does not matter on a phone) whenever its columns do not fit, staff queues and logs as well as member lists: scrolling sideways hides the columns people came for. Each card's row actions sit on its last line. Only a wide data grid people compare across columns keeps them and scrolls sideways (responsive scroll)." },
   ],
   writing: [
     "Title: the records, plural, sentence case: \"Pension applications\", not \"Applications Management\".",

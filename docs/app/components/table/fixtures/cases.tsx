@@ -235,6 +235,51 @@ export function TableCases() {
           </TableBody>
         </Table>
       </div>
+      {/* A staff log stacked on a phone: wide labelled actions ("View changes") and a menu, on some rows only. */}
+      <div data-case="stack-row-actions" className="min-w-0">
+        <Table density="compact" responsive="stack">
+          <TableCaption visuallyHidden>Audit log with row actions</TableCaption>
+          <TableHeader>
+            <TableRow>
+              <TableHead>When</TableHead>
+              <TableHead>What</TableHead>
+              <TableHead>Details</TableHead>
+              <TableHead>
+                <span className="sr-only">Actions</span>
+              </TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            <TableRow>
+              <TableCell>14 Dec 2026, 09:12</TableCell>
+              <TableCell primary>
+                <a href="#MSG-2026-18204" className="text-link underline">
+                  MSG-2026-18204, edited and resent to Mukamana Grace
+                </a>
+              </TableCell>
+              <TableCell>Wording changed</TableCell>
+              <TableCell>
+                <TableRowActions
+                  label="entry MSG-2026-18204"
+                  primaryAction={
+                    <Button variant="ghost" size="sm">
+                      View changes
+                    </Button>
+                  }
+                >
+                  <DropdownMenuItem>Open the message</DropdownMenuItem>
+                </TableRowActions>
+              </TableCell>
+            </TableRow>
+            <TableRow>
+              <TableCell>14 Dec 2026, 08:40</TableCell>
+              <TableCell primary>MSG-2026-18190</TableCell>
+              <TableCell>Resent</TableCell>
+              <TableCell />
+            </TableRow>
+          </TableBody>
+        </Table>
+      </div>
       <div data-case="sortable" className="min-w-0">
         <Table>
           <TableCaption visuallyHidden>Sortable claims</TableCaption>

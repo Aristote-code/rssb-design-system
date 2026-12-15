@@ -100,7 +100,20 @@ if (run("CASES")) {
   }
   const early = `import { Button } from "@/components/ui/button";\nexport function Steps({ done }: { done: boolean }) {\n  if (done) {\n    return <Button>Save password</Button>;\n  }\n  return <Button>Continue</Button>;\n}\n`;
   if ((await checkText(early, "case.tsx")).some((f) => f.rule === "global/two-primaries")) wrong.push("global/two-primaries: an early return is another screen");
-  check(!wrong.length, `${REFINED.length + 1} refined cases: specimens, translations, state cells, decoration, names and reading are not flagged; the real faults are`, wrong);
+  // Illustrations are aria-hidden decoration even where the Canvas that hides them is in another
+  // component or file (a part like the Pointer, a helper row of a drawing): their dots are not a status.
+  const dotPart = `export function Marker() {\n  return (\n    <span className="flex">\n      <span className="block size-4 rounded-full bg-primary" />\n    </span>\n  );\n}\n`;
+  const statusDot = (file, code = dotPart) => checkText(code, file).then((fs) => fs.some((f) => f.rule === "global/status-colour-only"));
+  const ILLUSTRATION = [
+    ["docs/registry/illustrations/parts.tsx", false, "a part in the illustrations registry"],
+    ["components/illustrations/no-activity.tsx", false, "an illustration copied into a product"],
+    ["components/sms/marker.tsx", true, "the same bare dot on a screen is still colour alone"],
+  ];
+  for (const [file, fires, why] of ILLUSTRATION) if ((await statusDot(file)) !== fires) wrong.push(`global/status-colour-only: ${why} (${file}): expected ${fires ? "a finding" : "none"}`);
+  const drawn = `import { Canvas } from "./parts";\nfunction Entry() {\n  return <span className="block size-8 rounded-full bg-surface" />;\n}\nexport function Drawing() {\n  return <Canvas name="x"><Entry /></Canvas>;\n}\n`;
+  if (await statusDot("app/drawing.tsx", drawn)) wrong.push("global/status-colour-only: a file drawn on the illustrations' Canvas is decoration");
+  if (await statusDot("case.tsx", wrap(`<Canvas name="x"><span className="block size-8 rounded-full bg-primary" /></Canvas>`))) wrong.push("global/status-colour-only: a dot inside a Canvas is decoration");
+  check(!wrong.length, `${REFINED.length + ILLUSTRATION.length + 4} refined cases: specimens, translations, state cells, decoration (aria-hidden, illustrations), names and reading are not flagged; the real faults are`, wrong);
 }
 
 // ---- SPECS ------------------------------------------------------------------------------------

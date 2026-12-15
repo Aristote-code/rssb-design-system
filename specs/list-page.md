@@ -35,7 +35,7 @@ Each is checkable. `lint` is caught in the source, `render` in a browser, `revie
 
 1. **PageHeader**: the records' name as the `h1`, for screen readers only (`<PageHeader title="Claims" hideTitle />`): the menu already says where the person is, so the page starts with its figures or its table. No sentence; the page's actions go at the end of the Table's toolbar row, one primary.
 2. **Grid of StatCard tiles** (optional): up to three counts that matter to this list. Not on member lists.
-3. **Table with TableToolbar**: the title and count at the start of one row, a SearchField `sm` and two to four FilterMenus at its end; the bulk bar while rows are ticked. `density="compact"` on a staff queue or log, the default comfortable on a member or employer list. The reference in the first column is a cell Link (the Link's `cell` variant). **Row actions show where the work is:** a row that needs the officer's action (Pending, Changes requested) has an `outline` `sm` Button "Review"; every other row has a `ghost` `sm` Button "View", in the same place, end-aligned.
+3. **Table with TableToolbar**: the title and count at the start of one row, a SearchField `sm` and two to four FilterMenus at its end; the bulk bar while rows are ticked. `density="compact"` on a staff queue or log, the default comfortable on a member or employer list. The reference in the first column is a cell Link (the Link's `cell` variant). **Row actions show where the work is:** a row that needs the officer's action (Pending, Changes requested) has an `outline` `sm` Button "Review"; every other row has a `ghost` `sm` Button "View", in the same place, end-aligned, each as the primary action of a TableRowActions (in a stacked card they move to its last line).
 4. **TableCaption and TableHeader**: a caption naming the list; headers of one or two words with the unit.
 5. **Rows**: the reference link in the primary cell, one fact per cell, the status Badge with its dot, TableRowActions at the end.
 6. **Footer**: PaginationSummary and Pagination (load more only on member phones).
@@ -57,7 +57,7 @@ Each is checkable. `lint` is caught in the source, `render` in a browser, `revie
 |---|---|
 | From 1024 | Side navigation beside the page; figures three across; every column shows. |
 | 640 to 1023 | Side navigation in the drawer (staff, employer) or Bottom navigation (member); the toolbar wraps its filters under the search. |
-| Below 640 | Figures in one column; the Table scrolls sideways inside its region, or stacks rows as cards for member lists with few columns; the toolbar's tools and its action wrap under the table's title. |
+| Below 640 | Figures in one column; the toolbar's tools and its action wrap under the table's title. The Table stacks its rows as cards below 768 (`responsive="stack"`) whenever its columns do not fit, staff queues and logs as well as member lists: scrolling sideways hides the columns people came for (an audit log's What and Details at 390). Each card's row actions sit on its last line, from the start. Only a wide data grid people compare across columns (a reconciliation) keeps the columns and scrolls sideways inside its region. |
 
 ## Writing
 
@@ -98,7 +98,7 @@ import { Link } from "@/components/ui/link";
 import { PageHeader } from "@/components/ui/page-header";
 import { Pagination } from "@/components/ui/pagination";
 import { SearchField } from "@/components/ui/search-field";
-import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow, TableRowActions } from "@/components/ui/table";
 import { TableToolbar, TableToolbarActions } from "@/components/ui/table-toolbar";
 
 export function PensionApplications() {
@@ -106,6 +106,8 @@ export function PensionApplications() {
     <div className="flex flex-col gap-24">
       <PageHeader title="Pension applications" hideTitle />
       <Table
+        density="compact"
+        responsive="stack"
         toolbar={
           <TableToolbar label="Pension applications" title="Applications" count="128 applications">
             <SearchField size="sm" landmark={false} label="Search applications" placeholder="Application number or name" />
@@ -138,10 +140,15 @@ export function PensionApplications() {
             <TableCell>
               <Badge variant="neutral" showDot>Pending</Badge>
             </TableCell>
-            <TableCell align="end">
-              <Button asChild variant="outline" size="sm">
-                <a href="/applications/PA-2026-1042" aria-label="Review PA-2026-1042">Review</a>
-              </Button>
+            <TableCell>
+              <TableRowActions
+                label="application PA-2026-1042"
+                primaryAction={
+                  <Button asChild variant="outline" size="sm">
+                    <a href="/applications/PA-2026-1042" aria-label="Review PA-2026-1042">Review</a>
+                  </Button>
+                }
+              />
             </TableCell>
           </TableRow>
           <TableRow>
@@ -153,10 +160,15 @@ export function PensionApplications() {
             <TableCell>
               <Badge variant="primary" showDot>In review</Badge>
             </TableCell>
-            <TableCell align="end">
-              <Button asChild variant="ghost" size="sm">
-                <a href="/applications/PA-2026-1039" aria-label="View PA-2026-1039">View</a>
-              </Button>
+            <TableCell>
+              <TableRowActions
+                label="application PA-2026-1039"
+                primaryAction={
+                  <Button asChild variant="ghost" size="sm">
+                    <a href="/applications/PA-2026-1039" aria-label="View PA-2026-1039">View</a>
+                  </Button>
+                }
+              />
             </TableCell>
           </TableRow>
         </TableBody>
