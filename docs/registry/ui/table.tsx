@@ -394,8 +394,10 @@ export const TableRow = React.forwardRef<HTMLTableRowElement, TableRowProps>(fun
       className={cn(
         "transition-colors duration-fast ease-standard motion-reduce:transition-none",
         selected ? colours.selected.bg : "[tbody>&]:hover:bg-subtle [tbody>&]:data-[context-menu-open]:bg-subtle",
+        // The card look applies below 768 only. Variants that out-rank md: (an arbitrary selector, has-)
+        // take max-md:, or they would carry on above 768 and squeeze the header into a block.
         ctx.stack &&
-          "[thead>&]:block [thead>&]:border-0 [thead>&]:p-0 relative flex flex-wrap items-center gap-x-12 rounded-md border border-default p-12 [&>[data-hide-in-stack]]:hidden md:table-row md:rounded-none md:border-0 md:p-0 md:[&>[data-hide-in-stack]]:table-cell",
+          "max-md:[thead>&]:block max-md:[thead>&]:border-0 max-md:[thead>&]:p-0 relative flex flex-wrap items-center gap-x-12 rounded-md border border-default p-12 max-md:[&>[data-hide-in-stack]]:hidden md:table-row md:rounded-none md:border-0 md:p-0",
         ctx.stack && !selected && "bg-surface",
         className,
       )}
@@ -462,7 +464,7 @@ export const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps>(
         align === "end" ? "text-end" : "text-start",
         ctx.stickyHeader && "sticky top-0 z-sticky",
         // Stacked below 768: the header row is read by screen readers only, except a select-all Checkbox, which stays visible and focusable.
-        ctx.stack && "sr-only bg-transparent has-[[data-rssb=checkbox]]:not-sr-only has-[[data-rssb=checkbox]]:block has-[[data-rssb=checkbox]]:px-12 has-[[data-rssb=checkbox]]:pt-12 md:not-sr-only md:table-cell md:bg-surface",
+        ctx.stack && "sr-only bg-transparent max-md:has-[[data-rssb=checkbox]]:not-sr-only max-md:has-[[data-rssb=checkbox]]:block max-md:has-[[data-rssb=checkbox]]:px-12 max-md:has-[[data-rssb=checkbox]]:pt-12 md:not-sr-only md:table-cell md:bg-surface",
         className,
       )}
     >
@@ -524,9 +526,12 @@ export const TableCell = React.forwardRef<HTMLTableCellElement, TableCellProps>(
         // Below 768: a label / value line of the card; the label is the column's header (data-label).
         "flex basis-full items-start justify-between gap-16 py-4 text-end",
         "before:shrink-0 before:text-start before:text-caption-medium before:text-secondary before:content-[attr(data-label)]",
-        "has-[[data-rssb=checkbox]]:basis-auto has-[[data-rssb=checkbox]]:py-0 has-[[data-rssb=checkbox]]:before:content-none has-[[data-part=expand]]:basis-auto has-[[data-part=expand]]:py-0 has-[[data-part=expand]]:before:content-none",
-        "has-[[data-rssb=table-row-actions]]:absolute has-[[data-rssb=table-row-actions]]:end-8 has-[[data-rssb=table-row-actions]]:top-8 has-[[data-rssb=table-row-actions]]:py-0 has-[[data-rssb=table-row-actions]]:before:content-none",
-        "[&[colspan]]:basis-full [&[colspan]]:justify-center [&[colspan]]:before:content-none",
+        // (has- and [&…] variants out-rank md:, so they take max-md: and stop at 768.)
+        "max-md:has-[[data-rssb=checkbox]]:basis-auto max-md:has-[[data-rssb=checkbox]]:py-0 max-md:has-[[data-rssb=checkbox]]:before:content-none max-md:has-[[data-part=expand]]:basis-auto max-md:has-[[data-part=expand]]:py-0 max-md:has-[[data-part=expand]]:before:content-none",
+        "max-md:has-[[data-rssb=table-row-actions]]:absolute max-md:has-[[data-rssb=table-row-actions]]:end-8 max-md:has-[[data-rssb=table-row-actions]]:top-8 max-md:has-[[data-rssb=table-row-actions]]:py-0 max-md:has-[[data-rssb=table-row-actions]]:before:content-none",
+        "max-md:[&[colspan]]:basis-full max-md:[&[colspan]]:justify-center max-md:[&[colspan]]:before:content-none",
+        // An empty cell (an action only some rows have) prints no label line in the card.
+        "max-md:empty:hidden",
         primary && "min-w-0 flex-1 basis-0 justify-start pe-48 text-start text-content-bold before:content-none md:text-caption-regular",
         // From 768: a table cell.
         "md:table-cell md:basis-auto md:before:content-none",
@@ -536,7 +541,7 @@ export const TableCell = React.forwardRef<HTMLTableCellElement, TableCellProps>(
         d.cell,
         d.check,
         align === "end" ? "md:text-end" : "md:text-start",
-        "md:has-[[data-rssb=table-row-actions]]:static md:has-[[data-rssb=checkbox]]:pe-0",
+        "md:has-[[data-part=expand]]:pe-0",
         className,
       )}
     />

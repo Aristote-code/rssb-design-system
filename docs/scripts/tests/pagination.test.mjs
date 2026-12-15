@@ -7,7 +7,8 @@
 // 4. Colours: current page bg-primary-subtle / text-link.
 // 5. Bounds: Previous disabled on the first page, Next on the last; neither is a link there.
 // 6. Buttons: onPageChange pages are buttons; a click moves the page.
-// 7. Compact: "Page 3 of 10" between Previous and Next; auto switches below 640; long words fit at 390.
+// 7. Compact: "Page 3 of 10" between Previous and Next; auto switches below 640; long words fit at 390;
+//    Previous, the position and Next stay on one line at 390, in a card footer 312 wide too.
 // 8. Summary and page size: "11–20 of 248"; the menu changes the rows per page.
 // 9. No console errors; axe.
 import { axe, check, done, loadPlaywright, noConsoleErrors, open, registryUsesPreset, section } from "./_lib.mjs";
@@ -114,6 +115,16 @@ section("PHONES (390)");
     }),
   );
   for (const [c, ok] of fits) check(ok, `${c}: fits at 390 (long Kinyarwanda words included)`);
+  // Previous, the position and Next share one line at 390, in a card's footer too (312 wide).
+  for (const c of ["auto", "md-compact", "sm-compact", "in-card"]) {
+    const row = await page.evaluate((c) => {
+      const items = [...document.querySelectorAll(`[data-case="${c}"] [data-layout="compact"] > li`)].map((li) => li.getBoundingClientRect());
+      const position = document.querySelector(`[data-case="${c}"] [data-part="position"]`);
+      const lines = Math.round(position.getBoundingClientRect().height / parseFloat(getComputedStyle(position).lineHeight));
+      return { tops: items.map((r) => Math.round(r.top + r.height / 2)), lines };
+    }, c);
+    check(new Set(row.tops).size === 1 && row.lines === 1, `${c}: Previous, "Page … of …" and Next on one line at 390 (centres ${row.tops.join(", ")}; position ${row.lines} line)`);
+  }
   await ctx.close();
 }
 {

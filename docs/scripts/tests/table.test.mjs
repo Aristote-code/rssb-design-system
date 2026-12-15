@@ -16,6 +16,8 @@
 //     menu; disabled rows open nothing; Escape closes; Shift+F10 opens on the first item.
 // 6e. Sticky header: the header stays at the top of the scrolled region with its bottom edge.
 // 7. States: loading (aria-busy, aria-hidden Skeleton rows, status text), empty and error rows span every column.
+// 7b. Stack from 768 (1440): a stacked table is an ordinary table: header row, cells, heights and
+//     padding as the scroll table's (the card rules apply below 768 only).
 // 8. Phones (390): scroll keeps the page from scrolling sideways; stack turns rows into cards with labels.
 // 9. Page: no-results Clear search refocuses the field; Try again loads rows; no console errors; axe.
 import { axe, base, check, done, loadPlaywright, noConsoleErrors, open, registryUsesPreset, section } from "./_lib.mjs";
@@ -260,7 +262,41 @@ section("STRUCTURE AND DENSITY");
   await ctx.close();
 }
 
-section("PHONES (390)");
+section("STACK FROM 768 (1440)");
+{
+  // From 768 a stacked table is an ordinary table: the header row is a table row of header cells
+  // (the select-all cell too), as tall as the scroll table's, its columns over the body's columns,
+  // and the cells padded as the scroll table's (the below-768 card rules must not leak upwards).
+  const { ctx, page } = await open(browser, FIXTURES);
+  for (const d of ["comfortable", "compact"]) {
+    const r = await page.evaluate((d) => {
+      const read = (cse) => {
+        const root = document.querySelector(`[data-case="${d}-${cse}"]`);
+        const head = root.querySelector("thead tr");
+        const th = [...head.cells];
+        const td = [...root.querySelector("tbody tr").cells];
+        return {
+          headRow: getComputedStyle(head).display,
+          th: th.map((c) => getComputedStyle(c).display),
+          headH: Math.round(head.getBoundingClientRect().height),
+          rowH: Math.round(root.querySelector("tbody tr").getBoundingClientRect().height),
+          lefts: th.map((c, i) => Math.round(c.getBoundingClientRect().left) - Math.round(td[i].getBoundingClientRect().left)),
+          pad: [...th, ...td].map((c) => getComputedStyle(c).padding),
+        };
+      };
+      return { scroll: read("scroll"), stack: read("stack") };
+    }, d);
+    check(r.stack.headRow === "table-row", `${d} stack at 1440: the header row is a table row (${r.stack.headRow})`);
+    check(r.stack.th.every((x) => x === "table-cell"), `${d} stack at 1440: every header cell is a table cell (${r.stack.th.join(", ")})`);
+    check(r.stack.headH === r.scroll.headH, `${d} stack at 1440: the header row is as tall as the scroll table's (${r.stack.headH} vs ${r.scroll.headH})`);
+    check(r.stack.rowH === r.scroll.rowH, `${d} stack at 1440: a body row is as tall as the scroll table's (${r.stack.rowH} vs ${r.scroll.rowH})`);
+    check(r.stack.lefts.every((x) => x === 0), `${d} stack at 1440: each header cell starts over its column (${r.stack.lefts.join(", ")})`);
+    check(r.stack.pad.join("|") === r.scroll.pad.join("|"), `${d} stack at 1440: the cells are padded as the scroll table's`);
+  }
+  await ctx.close();
+}
+
+section("PHONES (390)"); // stack-empty-cell: an empty cell prints no label line
 {
   const { ctx, page } = await open(browser, FIXTURES, { width: 390 });
   const scroll = await page.evaluate(() => {
@@ -285,6 +321,18 @@ section("PHONES (390)");
   check(stack.label.includes("Amount (RWF)"), `stack: values carry their column label (${stack.label})`);
   check(stack.hidden === "none", "stack: hideInStack leaves the Patient column out");
   check(stack.fits, "stack: the cards fit at 390");
+  // A cell with nothing in it prints no label line in the card (an action only some rows have).
+  const empty = await page.evaluate(() => {
+    const rows = [...document.querySelectorAll('[data-case="stack-empty-cell"] tbody tr')];
+    return rows.map((tr) => getComputedStyle(tr.cells[2]).display);
+  });
+  check(empty[0] !== "none" && empty[1] === "none", `stack: an empty cell has no label line, a filled one keeps it (${empty.join(", ")})`);
+  await ctx.close();
+}
+{
+  const { ctx, page } = await open(browser, FIXTURES, { width: 1440 });
+  const empty = await page.evaluate(() => [...document.querySelectorAll('[data-case="stack-empty-cell"] tbody tr')].map((tr) => getComputedStyle(tr.cells[2]).display));
+  check(empty.every((d) => d === "table-cell"), `stack from 768: an empty cell stays a table cell, so the columns line up (${empty.join(", ")})`);
   await ctx.close();
 }
 

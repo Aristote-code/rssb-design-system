@@ -258,9 +258,12 @@ export const Pagination = React.forwardRef<HTMLElement, PaginationProps>(functio
   );
 
   const compact = (
-    <ul data-layout="compact" className={cn("min-w-0 flex-1 flex-wrap items-center justify-between gap-x-16 gap-y-8", layout === "auto" ? "flex sm:hidden" : layout === "compact" ? "flex" : "hidden")}>
+    // One line on a phone: the position's basis is 0, so Previous and Next decide when the row wraps and
+    // the position takes the space between them (its words wrap there first). Only buttons whose words
+    // are too long for the row together go to two lines.
+    <ul data-layout="compact" className={cn("min-w-0 flex-1 flex-wrap items-center justify-between gap-x-8 gap-y-8", layout === "auto" ? "flex sm:hidden" : layout === "compact" ? "flex" : "hidden")}>
       <li>{step("previous")}</li>
-      <li data-part="position" className={cn("text-center text-caption-medium tabular-nums", colours.text.fg)}>
+      <li data-part="position" className={cn("min-w-0 flex-1 basis-0 text-center text-caption-medium tabular-nums", colours.text.fg)}>
         {text.pageOf(page, pageCount)}
       </li>
       <li>{step("next")}</li>

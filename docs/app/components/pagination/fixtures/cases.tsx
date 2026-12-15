@@ -40,6 +40,9 @@ export function PaginationCases() {
         <Pagination layout="full" page={clicked} pageCount={12} onPageChange={setClicked} label="Fixture buttons" />
         <p data-part="clicked">{clicked}</p>
       </div>
+      <div data-case="in-card" className="min-w-0 max-w-[calc(var(--rssb-space-64)*5_-_var(--rssb-space-8))]">
+        <Pagination page={1} pageCount={5} getHref={href} label="Fixture in card" />
+      </div>
       <div data-case="long-words" className="min-w-0" lang="rw">
         <Pagination
           layout="compact"

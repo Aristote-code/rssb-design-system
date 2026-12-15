@@ -356,7 +356,7 @@ The RSSB illustration set (`docs/registry/illustrations`, [Illustration](docs/ap
 | Video player | display | [specs/video-player.md](specs/video-player.md) | [specs/video-player.spec.json](specs/video-player.spec.json) | `docs/registry/ui/video-player.tsx` |
 | Icon | foundations | [specs/icon.md](specs/icon.md) | [specs/icon.spec.json](specs/icon.spec.json) | `docs/registry/ui/icon.tsx` + `docs/registry/ui/icon-data.ts` |
 
-In progress (draft, do not use yet): Announcement.
+In progress (draft, do not use yet): Announcement, Text change.
 
 Not in the system yet: none. Report the need; do not build them.
 <!-- components:end -->

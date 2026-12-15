@@ -211,6 +211,30 @@ export function TableCases() {
           </div>
         )),
       )}
+      <div data-case="stack-empty-cell" className="min-w-0">
+        <Table density="compact" responsive="stack">
+          <TableCaption visuallyHidden>Claims with an optional note</TableCaption>
+          <TableHeader>
+            <TableRow>
+              <TableHead>Claim</TableHead>
+              <TableHead>Status</TableHead>
+              <TableHead>Note</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            <TableRow>
+              <TableCell primary>CLM-0142</TableCell>
+              <TableCell>In review</TableCell>
+              <TableCell>Receipt asked for</TableCell>
+            </TableRow>
+            <TableRow>
+              <TableCell primary>CLM-0141</TableCell>
+              <TableCell>Paid</TableCell>
+              <TableCell />
+            </TableRow>
+          </TableBody>
+        </Table>
+      </div>
       <div data-case="sortable" className="min-w-0">
         <Table>
           <TableCaption visuallyHidden>Sortable claims</TableCaption>

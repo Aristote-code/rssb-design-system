@@ -1,0 +1,73 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/text-change.spec.json (scaffolded by npm run new:component). Only judgement lives here; props, values, defaults, tokens and sizes are read from registry/ui/text-change.tsx and tokens/tokens.json. Set status to \"approved\" when the component is reviewed.",
+  "name": "TextChange",
+  "title": "Text change",
+  "status": "draft",
+  "summary": "A text before and after an edit with only the changed words marked (removed words struck through on a red tint, added words on a green tint), so a reviewer sees what someone changed: an edited text message, a corrected address, a reworded note.",
+  "group": "display",
+  "page": "/components/text-change",
+  "keywords": [
+    "text change",
+    "diff",
+    "difference",
+    "compare",
+    "changes",
+    "before and after",
+    "edited",
+    "edit history",
+    "view changes",
+    "tracked changes",
+    "redline",
+    "audit"
+  ],
+  "element": "div",
+  "importPath": "@/components/ui/text-change",
+  "dependencies": [
+    "@/lib/cn (docs/lib/cn.ts)",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)"
+  ],
+  "variants": {},
+  "sizes": {},
+  "states": {
+    "default": {
+      "trigger": "Always.",
+      "behaviour": "Read-only. The whole text in caption-regular text-primary; removed words in a <del>, text-error struck through on bg-error-subtle; added words in an <ins>, text-success on bg-success-subtle with no underline; radius-sm, 4 across, 2 down."
+    }
+  },
+  "slots": {
+    "before": "The text as it was. Plain text: the component compares words, not markup.",
+    "after": "The text as it is now.",
+    "show": "\"both\" (default): the text before, then the text after, 16 apart, each under its label. \"before\" or \"after\": one text only, for a layout that labels it itself (two DrawerDetail block rows, a DescriptionList).",
+    "text": "The component's words from the translation files: the labels (\"Before\", \"After\") and what screen readers hear before a change (\"removed:\", \"added:\")."
+  },
+  "inheritedProps": {
+    "className": {
+      "description": "Layout only (margin, width, grid placement). Never colour, padding, radius or font."
+    },
+    "ref": {
+      "type": "Ref<HTMLDivElement>",
+      "description": "Forwarded to the outer <div>."
+    }
+  },
+  "accessibility": [
+    "Removed words are a <del> and added words an <ins>, each starting with visually hidden words (\"removed:\", \"added:\"), because most screen readers do not announce del and ins.",
+    "Colour is never the only sign: removed words are struck through on their fill, each text sits under its label, and added words are never underlined (an underline reads as a link).",
+    "text-error on bg-error-subtle and text-success on bg-success-subtle pass 4.5:1 in both themes.",
+    "Read-only and never focusable. Nothing moves."
+  ],
+  "related": [
+    "drawer",
+    "description-list",
+    "sms-preview",
+    "timeline"
+  ],
+  "propAliases": {
+    "old": "before",
+    "new": "after",
+    "from": "before",
+    "to": "after",
+    "original": "before",
+    "edited": "after"
+  },
+  "valueAliases": {}
+}
