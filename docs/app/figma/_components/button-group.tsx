@@ -614,7 +614,7 @@ export function screens(): Screen[] {
                       {member.amount}
                     </TableCell>
                     <TableCell>
-                      <Badge variant="success" showDot>
+                      <Badge variant="success">
                         {member.status}
                       </Badge>
                     </TableCell>

@@ -1,6 +1,6 @@
 /**
  * Badge's own parts of its Figma documentation page: the anatomy stage, the matrix (every variant
- * at both sizes, alone, with its icon and with its dot, then the six case statuses), a live
+ * at both sizes, alone and with its icon, then the six case statuses), a live
  * example per property value, the redlines, the live Don't / Do examples (keyed by the titles in
  * specs/badge.md) and the RSSB screens. Everything is the real registry Badge. A badge is
  * read-only, so it has no hover, pressed, focus or disabled state to draw.
@@ -48,9 +48,9 @@ import { liveDonts } from "./badge-donts";
 /* Variants and sizes come from the spec, in its order. */
 const variantsOf = (spec: Spec) => spec.variants.map((v) => v.name as BadgeVariant);
 const sizesOf = (spec: Spec) => spec.sizes.map((s) => s.name as BadgeSize);
-const OPTIONS = ["label", "icon", "dot"] as const;
+const OPTIONS = ["label", "icon"] as const;
 type Option = (typeof OPTIONS)[number];
-const OPTION_TITLES: Record<Option, string> = { label: "Label only", icon: "With icon", dot: "With dot" };
+const OPTION_TITLES: Record<Option, string> = { label: "Label only", icon: "With icon" };
 /* A word each variant says in RSSB screens. */
 const WORDS: Record<BadgeVariant, string> = { neutral: "Dependant", primary: "In review", success: "Paid", warning: "Due soon", error: "Overdue" };
 const STATUSES: { status: BadgeStatus; label: string }[] = [
@@ -66,7 +66,7 @@ const STATUSES: { status: BadgeStatus; label: string }[] = [
 
 export const DESCRIPTION = [
   "States the status or category of one thing, such as a claim, a contribution or a member: Paid, In review, Overdue, Dependant. It is read-only, never a button or a link.",
-  "Five variants carry one meaning each, the same on every screen. Two sizes: small in tables and lists, medium beside a record's title. A dot marks a status in a list, the variant's icon marks it on a record page (neutral has none), and the word always says it.",
+  "Five variants carry one meaning each, the same on every screen. Two sizes: small in tables and lists, medium beside a record's title. In a list the tinted word alone says the status; on a record page the variant's icon repeats it (neutral has none).",
 ];
 
 export const HERO_ALT = "Abstract status badges in a list";
@@ -108,21 +108,10 @@ export function OverviewStage() {
             </span>
           </div>
         </div>
-        {/* sm with its dot: padding 8, dot box 8, gap 4, label, padding 8. */}
-        <div className="flex flex-col gap-8">
-          <div className="flex items-end">
-            <span className="w-8" />
-            <span className="flex w-8 justify-center">
-              <Callout n={4} side="top" />
-            </span>
-            <span className="flex-1" />
-          </div>
-          <span className="flex">
-            <Badge variant="success" showDot>
-              Paid
-            </Badge>
-          </span>
-        </div>
+        {/* sm, the word alone: padding 8, label, padding 8. */}
+        <span className="flex">
+          <Badge variant="success">Paid</Badge>
+        </span>
       </div>
       {/* The same two in place: a record's title and a row of a list. */}
       <div className="flex w-[calc(var(--rssb-space-64)_*_8)] flex-col gap-16 rounded-lg border border-solid border-default bg-surface p-24">
@@ -134,9 +123,7 @@ export function OverviewStage() {
         </div>
         <div className="flex items-center justify-between gap-16 border-t border-solid border-default pt-16">
           <span className="text-caption-regular text-primary">November 2026 contribution</span>
-          <Badge variant="success" showDot>
-            Paid
-          </Badge>
+          <Badge variant="success">Paid</Badge>
         </div>
       </div>
     </div>
@@ -148,7 +135,6 @@ export function overviewParts(): Part[] {
     { name: "Container", description: "The variant's light tint, 4px corners, no edge: 24px tall at small, 28px at medium. It hugs its word on one line." },
     { name: "Icon", description: "Optional: the variant's own 16px icon in its status colour, 4px before the label, on a record page and its header. Neutral has none." },
     { name: "Label", description: "The status in one to three words, sentence case, no full stop: 14px medium text in the variant's status colour." },
-    { name: "Dot", description: "Optional: a 6px dot in an 8px box, in the status colour (muted grey for neutral), in lists and tables. Never with the icon." },
   ];
 }
 
@@ -157,8 +143,8 @@ export const RULES: Rule[] = [
   { title: "The word is the status", text: "One to three words in sentence case: an adjective or a state. Never an action, never a date, never colour alone." },
   { title: "Size by place", text: "Small in table cells, list rows, counts and after a name; medium beside a record's title and in card headers. Never bigger to stand out: use the icon." },
   { title: "Where badges go", text: "In a Status column every row has a badge. Inline after a name or an amount, badge only the states that need attention, or the one Overdue is lost. A record's page has one medium badge beside its title; a status history is a timeline, not more badges." },
-  { title: "The variant's own icon", text: "The icon comes with the variant and repeats the word; neutral has none. Use it on a record page and its header, where a table or a list takes the dot instead. Leave it off for New and for counts. There is no free choice of icon." },
-  { title: "Dot in lists, icon on records", text: "The six case statuses always use the same variant. In a table, queue or list a badge has a dot; on a record page and its header it has the icon. Never both." },
+  { title: "The variant's own icon", text: "The icon comes with the variant and repeats the word; neutral has none. Use it on a record page and its header; a table or a list shows the word alone. Leave it off for New and for counts. There is no free choice of icon." },
+  { title: "No dot; the icon on records", text: "The six case statuses always use the same variant. In a table, queue or list the tinted word is the status, with no dot; on a record page and its header it has the icon." },
   { title: "Counts with their noun", text: "A count of new or pending items is primary and small; error only for failed or overdue items, with its noun, such as 2 overdue." },
   { title: "Read-only", text: "A badge is never a link, a button or a target, and never removable. An action is a button." },
   { title: "A space before it", text: "Put a space between the name and the badge so screen readers do not run the words together, as in Mugisha Eric Suspended." },
@@ -171,7 +157,6 @@ export const PROPERTY_NOTES: Record<string, string> = {
   variant: "The meaning: neutral for a category, primary for in progress or new, success for done, warning for soon, error for failed or overdue.",
   size: "Small (24px, the default) in tables and lists; medium (28px) beside a record's title. Both have a 14px label.",
   showIcon: "Adds the variant's own 16px icon before the label, on a record page. Neutral has none.",
-  showDot: "Adds a 6px dot before the label, in the status colour (muted grey for neutral), for lists and tables. Never with the icon.",
   className: "Layout only, such as margin or alignment. Never colour, height, padding, corners or font.",
   id: "A name for the badge, so other text on the page can point to the status.",
   lang: "The language of the label, when it differs from the page.",
@@ -193,7 +178,7 @@ const CELL = "flex h-40 items-center";
 function OptionBadge({ variant, size, option }: { variant: BadgeVariant; size: BadgeSize; option: Option }) {
   if (option === "icon" && variant === "neutral") return <span className="text-caption-regular text-muted">No icon</span>;
   return (
-    <Badge variant={variant} size={size} showIcon={option === "icon"} showDot={option === "dot"}>
+    <Badge variant={variant} size={size} showIcon={option === "icon"}>
       {WORDS[variant]}
     </Badge>
   );
@@ -206,9 +191,7 @@ export function MatrixFrame({ spec, theme }: { spec: DocSpec; theme?: "dark" }) 
     const variant = badgeStatusVariants[s.status];
     if (group === "variant") return <span className="text-caption-regular text-secondary">{titleOf(variant)}</span>;
     return group === "list" ? (
-      <Badge variant={variant} showDot>
-        {s.label}
-      </Badge>
+      <Badge variant={variant}>{s.label}</Badge>
     ) : (
       <Badge size="md" variant={variant} showIcon>
         {s.label}
@@ -219,7 +202,7 @@ export function MatrixFrame({ spec, theme }: { spec: DocSpec; theme?: "dark" }) 
     <MatrixFrameShell
       spec={spec}
       theme={theme}
-      lead="Every variant at both sizes, with the label alone, with its icon and with its dot. A badge is read-only: it has no hover, focus, pressed or disabled state."
+      lead="Every variant at both sizes, with the label alone and with its icon. A badge is read-only: it has no hover, focus, pressed or disabled state."
     >
       <StateMatrix
         section={{ key: "variants", title: "Variants", intent: "One meaning per variant: neutral for a category, primary for in progress, success for done, warning for soon, error for failed or overdue." }}
@@ -231,12 +214,12 @@ export function MatrixFrame({ spec, theme }: { spec: DocSpec; theme?: "dark" }) 
         fill
       />
       <StateMatrix
-        section={{ key: "statuses", title: "Case statuses", intent: `Applications, claims and benefit payments share ${STATUSES.length} statuses, each always shown with the same variant. A dot in lists and tables, the icon on a record page.` }}
+        section={{ key: "statuses", title: "Case statuses", intent: `Applications, claims and benefit payments share ${STATUSES.length} statuses, each always shown with the same variant. The word alone in lists and tables, the icon on a record page.` }}
         rowsTitle="Status"
         rows={STATUSES.map((s) => ({ key: s.status, title: s.label }))}
         groups={[
           { key: "variant", title: "Variant", columns: [{ key: "v" }] },
-          { key: "list", title: "In a list", meta: "small, with dot", columns: [{ key: "l" }] },
+          { key: "list", title: "In a list", meta: "small, the word alone", columns: [{ key: "l" }] },
           { key: "record", title: "On a record", meta: "medium, with icon (neutral has none)", columns: [{ key: "r" }] },
         ]}
         cell={statusCell}
@@ -249,7 +232,7 @@ export function MatrixFrame({ spec, theme }: { spec: DocSpec; theme?: "dark" }) 
 
 /* ---------- 05 properties ---------- */
 
-export const PROPERTY_ORDER = ["variant", "size", "showIcon", "showDot", "children"];
+export const PROPERTY_ORDER = ["variant", "size", "showIcon", "children"];
 
 export function propertyExamples(spec: Spec): Record<string, PropExample[]> {
   return {
@@ -269,17 +252,6 @@ export function propertyExamples(spec: Spec): Record<string, PropExample[]> {
         node: (
           <Badge variant="warning" showIcon>
             Suspended
-          </Badge>
-        ),
-      },
-    ],
-    showDot: [
-      { caption: "false", node: <Badge variant="primary">Submitted</Badge> },
-      {
-        caption: "true",
-        node: (
-          <Badge variant="primary" showDot>
-            Submitted
           </Badge>
         ),
       },
@@ -339,9 +311,9 @@ function BadgeRedline({ size }: { size: BadgeSize }) {
           </Badge>
         </span>
       </Redline>
-      <Redline segments={[{ label: `${x}px`, className: W[x] }, { label: "8px", className: "w-8" }, { label: "4px", className: "w-4" }, { label: "14px/20px", className: "flex-1" }, { label: `${x}px`, className: W[x] }]}>
+      <Redline segments={[{ label: `${x}px`, className: W[x] }, { label: "14px/20px", className: "flex-1" }, { label: `${x}px`, className: W[x] }]}>
         <span className="flex">
-          <Badge size={size} variant="warning" showDot>
+          <Badge size={size} variant="warning">
             Due soon
           </Badge>
         </span>
@@ -359,23 +331,21 @@ function sizeRows(z: SizeLike): [string, string, string][] {
       ["Padding x", tokenValue(PAD[s].x) ?? "", PAD[s].x],
       ...sizeTokenRows(z),
       ["Icon", "16px", "icon-16"],
-      ["Icon or dot box to label", tokenValue("space-4") ?? "", "space-4"],
-      ["Dot", `${parseInt(tokenValue("space-12") ?? "0", 10) / 2}px`, "space-12 ÷ 2"],
-      ["Dot box", tokenValue("space-8") ?? "", "space-8"],
+      ["Icon to label", tokenValue("space-4") ?? "", "space-4"],
       ["Radius", tokenValue("radius-sm") ?? "", "radius-sm"],
     ];
 }
 
-/** Every token the size cards show (the dot is half of space-12). */
+/** Every token the size cards show. */
 export function spacingTokens(spec: Spec): string[] {
-  return [...spec.sizes.flatMap((z) => sizeRows(z as unknown as SizeLike).map((row) => row[2])), "space-12"];
+  return spec.sizes.flatMap((z) => sizeRows(z as unknown as SizeLike).map((row) => row[2]));
 }
 
-/* The dot's colour, which the spec's table leaves out: the status colour, muted grey on neutral. */
+/* The icon's colour, which the spec's table leaves out: the status colour (neutral has no icon). */
 export function tokenExtra(variant: string) {
+  if (variant === "neutral") return [];
   const label = SPEC.variants.find((v) => v.name === variant)?.tokens.default?.label?.token ?? "text-primary";
-  const dot = variant === "neutral" ? "text-muted" : label;
-  return [{ part: variant === "neutral" ? "dot" : "icon and dot", token: { token: dot, var: `--rssb-${dot}` } }];
+  return [{ part: "icon", token: { token: label, var: `--rssb-${label}` } }];
 }
 export const TOKEN_PART_TITLES = { label: "status colour" };
 
@@ -385,10 +355,10 @@ export function SpacingFrame({ spec, tokenTable, sharedTokens }: { spec: DocSpec
       spec={spec}
       lead="The measurements of each size and the token behind every part. Change a token, never a single badge."
       tokenTable={tokenTable}
-      tokensLead="Fill and status colour of each variant. Primary uses the info tint. No edge: the tint marks the badge. The icon and the dot take the status colour, except the neutral dot, which is muted grey."
+      tokensLead="Fill and status colour of each variant. Primary uses the info tint. No edge: the tint marks the badge. The icon takes the status colour."
       sharedTokens={sharedTokens}
     >
-      <Block title="Sizes" lead="Height, padding, icon, dot and label per size. Both sizes have a 14px label and a 16px icon: a badge never grows to stand out.">
+      <Block title="Sizes" lead="Height, padding, icon and label per size. Both sizes have a 14px label and a 16px icon: a badge never grows to stand out.">
         <SizeCards sizes={spec.sizes} stage={(z) => <BadgeRedline size={z.name as BadgeSize} />} rows={sizeRows} use={(z) => SIZE_USE[z.name as BadgeSize]} />
       </Block>
     </SpacingFrameShell>
@@ -431,7 +401,7 @@ function MonthlyContributions() {
               {m.amount}
             </TableCell>
             <TableCell>
-              <Badge variant={m.variant} showDot>
+              <Badge variant={m.variant}>
                 {m.status}
               </Badge>
             </TableCell>
@@ -477,12 +447,10 @@ function ClaimStatusFr() {
   );
 }
 
-function FixDotAndIcon() {
+function FixDot() {
   return (
     <div className="flex flex-wrap items-center gap-24">
-      <Badge variant="success" showDot>
-        Approved
-      </Badge>
+      <Badge variant="success">Approved</Badge>
       <Badge size="md" variant="success" showIcon>
         Approved
       </Badge>
@@ -501,13 +469,13 @@ function FixDate() {
 
 /* The fix text, in designer words (the md's is code for developers). */
 const TEXT: Record<string, string> = {
-  "Case statuses in a claims queue": "Each status always has the same variant; the dot helps the eye run down the column, the word says the status.",
+  "Case statuses in a claims queue": "Each status always has the same variant; the tint helps the eye run down the column, the word says the status.",
 };
 const FIX_TEXT: Record<string, string> = {
   "Restyled with a literal colour": "Use the success variant. The variant sets the fill and the label colour in both themes.",
   "A colour name instead of a meaning": "Use the error variant. Variants are named by meaning: neutral, primary, success, warning and error.",
   "A free icon": "Turn on the variant's own icon. Each variant has one icon, so the same status never gets two.",
-  "A dot and an icon together (review only)": "One or the other: the dot in a list or a table, the icon on the record's page. With both, the dot is left out.",
+  "A dot before the status": "No dot: the tinted word alone in a list or a table, the icon on the record's page.",
   "A badge used as a button (review only)": "An action is a button, such as Pay contribution. A badge states a status; it cannot be focused or pressed with a keyboard.",
   "A date in a badge (review only)": "The state in the badge, the date as text beside it: Due 15 December 2026, then Due soon.",
 };
@@ -525,7 +493,7 @@ export function liveExamples(): LiveExamples {
           Verified
         </Badge>
       ),
-      "A dot and an icon together (review only)": <FixDotAndIcon />,
+      "A dot before the status": <FixDot />,
       "A badge used as a button (review only)": <Button tabIndex={-1}>Pay contribution</Button>,
       "A date in a badge (review only)": <FixDate />,
     },
@@ -567,7 +535,7 @@ export function screens(): Screen[] {
     },
     {
       title: "Employer: occupational hazard claims",
-      note: "Every row of the Status column has a badge with its dot; each case status always has the same variant.",
+      note: "Every row of the Status column has a badge; each case status always has the same variant.",
       node: (
         <EmployerShell id="figma-badge-queue" current="employees">
           <Card>

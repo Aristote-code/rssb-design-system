@@ -8,7 +8,7 @@ export function WithBadge() {
       title="I&M Bank Rwanda"
       description="Account ending 7710 · Uwase Mutoni"
       badge={
-        <Badge variant="warning" showDot>
+        <Badge variant="warning">
           Pending verification
         </Badge>
       }

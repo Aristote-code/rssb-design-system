@@ -29,7 +29,7 @@ export function Dependants() {
             description={d.facts}
             badge={
               d.status ? (
-                <Badge variant="warning" showDot>
+                <Badge variant="warning">
                   {d.status}
                 </Badge>
               ) : undefined

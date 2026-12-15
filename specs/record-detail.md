@@ -10,7 +10,7 @@ Each is checkable. `lint` is caught in the source, `render` in a browser, `revie
 |---|---|---|
 | Don't put more than one status Badge in the header: the record has one status now; its history is a Timeline. | lint | `pattern/record-one-status` |
 | Don't hand-build label and value pairs (a raw dl or a div grid of text): use DescriptionList, with dates and amounts through its `date` and `amount` props. | lint | `pattern/record-hand-built-pairs` |
-| Don't use the dot on the record's Badge: record pages show the icon (`<Badge showIcon>`), lists show the dot. | lint | `pattern/record-badge-icon` |
+| Don't put a dot on the record's Badge: record pages show the icon (`<Badge showIcon>`); no Badge has a dot. | lint | `pattern/record-badge-icon` |
 | Don't combine Tabs and a SectionNav on one record, or put Tabs inside Tabs: pick one way through the record. | lint | `pattern/record-tabs-and-sections` |
 | Don't write dates and amounts as text ("14/03/58", "394654"): the DescriptionList formats them for the language. | review | `pattern/record-raw-values` |
 | Don't draw a second side navigation inside the page for the record's views: Tabs or a SectionNav. | review | `pattern/record-second-navigation` |

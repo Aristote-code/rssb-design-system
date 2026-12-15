@@ -79,8 +79,8 @@ export function MemberHome() {
         </CardFooter>
       </Card>
       <ListRowCardGroup aria-label="Recent claims">
-        <ListRowCard href="#claim-0142" icon="receipt-text" title="Maternity leave" description="CLM-2026-0142 · Sent 12 Nov 2026" badge={<Badge variant={badgeStatusVariants["changes-requested"]} showDot>Changes requested</Badge>} />
-        <ListRowCard href="#claim-0117" icon="receipt-text" title="Medical refund" description="CLM-2026-0117 · Sent 3 Oct 2026" badge={<Badge variant={badgeStatusVariants.paid} showDot>Paid</Badge>} />
+        <ListRowCard href="#claim-0142" icon="receipt-text" title="Maternity leave" description="CLM-2026-0142 · Sent 12 Nov 2026" badge={<Badge variant={badgeStatusVariants["changes-requested"]}>Changes requested</Badge>} />
+        <ListRowCard href="#claim-0117" icon="receipt-text" title="Medical refund" description="CLM-2026-0117 · Sent 3 Oct 2026" badge={<Badge variant={badgeStatusVariants.paid}>Paid</Badge>} />
       </ListRowCardGroup>
     </>
   );

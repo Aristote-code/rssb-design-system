@@ -41,7 +41,7 @@ const pattern: Pattern = {
   donts: [
     { rule: "pattern/record-one-status", check: "lint", text: <>Don&apos;t put more than one status Badge in the header: the record has one status now; its history is a Timeline.</> },
     { rule: "pattern/record-hand-built-pairs", check: "lint", text: <>Don&apos;t hand-build label and value pairs (a <Code>{"<dl>"}</Code> or a div grid of text): use DescriptionList, with dates and amounts through its <Code>date</Code> and <Code>amount</Code> props.</> },
-    { rule: "pattern/record-badge-icon", check: "lint", text: <>Don&apos;t use the dot on the record&apos;s Badge: record pages show the icon (<Code>showIcon</Code>), lists show the dot.</> },
+    { rule: "pattern/record-badge-icon", check: "lint", text: <>Don&apos;t use the dot on the record&apos;s Badge: record pages show the icon (<Code>showIcon</Code>); no Badge has a dot.</> },
     { rule: "pattern/record-tabs-and-sections", check: "lint", text: <>Don&apos;t combine Tabs and a SectionNav on one record, or put Tabs inside Tabs: pick one way through the record.</> },
     { rule: "pattern/record-raw-values", check: "review", text: <>Don&apos;t write dates and amounts as text (&quot;14/03/58&quot;, &quot;394654&quot;): the DescriptionList formats them for the language.</> },
     { rule: "pattern/record-second-navigation", check: "review", text: <>Don&apos;t draw a second side navigation inside the page for the record&apos;s views: Tabs or a SectionNav.</> },

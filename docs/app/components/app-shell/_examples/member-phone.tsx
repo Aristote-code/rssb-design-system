@@ -66,21 +66,21 @@ export function MemberClaimsPhone() {
             icon="receipt-text"
             title="Maternity leave"
             description="CLM-2026-0142 · Sent 12 Nov 2026"
-            badge={<Badge variant="warning" showDot>Changes requested</Badge>}
+            badge={<Badge variant="warning">Changes requested</Badge>}
           />
           <ListRowCard
             href="#claim-0117"
             icon="receipt-text"
             title="Medical refund"
             description="CLM-2026-0117 · Sent 3 Oct 2026"
-            badge={<Badge variant="success" showDot>Paid</Badge>}
+            badge={<Badge variant="success">Paid</Badge>}
           />
           <ListRowCard
             href="#claim-0098"
             icon="receipt-text"
             title="Medical refund"
             description="CLM-2026-0098 · Sent 21 Aug 2026"
-            badge={<Badge variant="success" showDot>Paid</Badge>}
+            badge={<Badge variant="success">Paid</Badge>}
           />
         </ListRowCardGroup>
       </AppShell>

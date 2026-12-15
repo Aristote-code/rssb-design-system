@@ -72,7 +72,7 @@ for (const colorScheme of ["light", "dark"]) {
   check(r.tag === "SECTION" && r.labelledBy === "Julie Ineza", `${colorScheme}: a region named by the person's name (${r.labelledBy})`);
   check(r.bg === gradient && r.bg.startsWith("linear-gradient") && r.border === "0px" && r.radius === "16px" && r.pad === "24px" && r.shadow.endsWith(underline), `${colorScheme}: bg-gradient-brand, no edge, radius-xl, padding 24, the hard indigo underline (shadow-brand-underline) as the promo card has (${r.bg.slice(0, 40)} ${r.border} ${r.radius} ${r.pad} ${r.shadow})`);
   check(r.avatar === 64 && r.nameTag === "H2" && r.nameSize === "24px" && r.nameWeight === "700", `${colorScheme}: xl avatar, the name an h2 in feature-bold (${r.avatar} ${r.nameTag} ${r.nameSize} ${r.nameWeight})`);
-  check(r.status === "Medical cover active" && r.statusVariant === "success" && r.statusDot, `${colorScheme}: the status in words, a success Badge with its dot`);
+  check(r.status === "Medical cover active" && r.statusVariant === "success" && !r.statusDot, `${colorScheme}: the status in words, a success Badge, no dot`);
   check(r.dl === "DL" && r.dt === "DT", `${colorScheme}: the facts are a <dl> of <dt> and <dd>`);
   check(r.dtColour === onBrand && r.dtSize === "14px" && r.dtWeight === "500", `${colorScheme}: label caption-medium text-on-primary (${r.dtColour})`);
   check(r.ddColour === onBrand && r.ddSize === "16px" && r.ddWeight === "700" && r.tnum.includes("tabular-nums"), `${colorScheme}: value content-bold text-on-primary, tabular figures (${r.ddWeight} ${r.tnum})`);

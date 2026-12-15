@@ -14,7 +14,7 @@
  *                    the summary line (caption-medium, text-secondary) counted from its items
  *   TaskListItem     one task (<li>): the name (content-accent, an underlined text-link) with its
  *                    hint under it (caption-regular, text-secondary), and the status at the end:
- *                    a Badge sm with its dot (not started: primary, in progress: warning,
+ *                    a Badge sm (not started: primary, in progress: warning,
  *                    completed: success) or, for "cannot start yet", the words in text-muted
  *   TaskListSummary  the summary line on its own, for tasks split over several TaskLists under
  *                    their own headings (GOV.UK's grouped task list)
@@ -251,7 +251,7 @@ export const TaskListItem = React.forwardRef<HTMLLIElement, TaskListItemProps>(f
         {waiting ? (
           <span className={cn("text-caption-medium", colours.waiting.fg)}>{text.status[status]}</span>
         ) : (
-          <Badge variant={statusBadge[status]} showDot>
+          <Badge variant={statusBadge[status]}>
             {text.status[status]}
           </Badge>
         )}

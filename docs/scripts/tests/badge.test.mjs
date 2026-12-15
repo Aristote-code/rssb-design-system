@@ -128,24 +128,13 @@ section("ICON (showIcon: the variant's own icon, aria-hidden, 16 at both sizes, 
   await ctx.close();
 }
 
-section("DOT (showDot: a 6 dot in an 8 box, label colour, text-muted for neutral, aria-hidden; the case statuses)");
+section("NO DOT (the tinted word is the status: no badge draws a dot; the case statuses)");
 {
   const { ctx, page } = await open(browser, FIX);
-  const muted = await page.evaluate(() => { const e = document.createElement("span"); e.style.color = "var(--rssb-text-muted)"; document.body.append(e); const c = getComputedStyle(e).color; e.remove(); return c; });
-  for (const size of Object.keys(SIZES))
-    for (const v of VARIANTS) {
-      const d = await badge(page, `${v}-${size}-dot`).evaluate((el) => {
-        const box = el.querySelector('[data-part="dot"]');
-        const dot = box?.firstElementChild;
-        const b = box?.getBoundingClientRect();
-        const r = dot?.getBoundingClientRect();
-        return box ? { first: el.firstElementChild === box, hidden: box.getAttribute("aria-hidden"), box: Math.round(b.width), dot: [Math.round(r.width), Math.round(r.height)], round: getComputedStyle(dot).borderTopLeftRadius, colour: getComputedStyle(dot).backgroundColor, fg: getComputedStyle(el).color, h: Math.round(el.getBoundingClientRect().height), icon: el.querySelector("svg") !== null } : null;
-      });
-      const want = v === "neutral" ? muted : d?.fg;
-      check(d && d.first && d.hidden === "true" && d.box === 8 && d.dot.join() === "6,6" && d.colour === want && d.h === SIZES[size].h && !d.icon, `${v} ${size}: a 6 dot in an 8 box, first, aria-hidden, ${v === "neutral" ? "text-muted" : "label colour"}, height kept`, [JSON.stringify(d)]);
-    }
-  const statuses = await page.evaluate(() => Object.fromEntries([...document.querySelectorAll('[data-case^="status-"] [data-rssb="badge"]')].map((b) => [b.textContent, b.getAttribute("data-variant") + (b.querySelector('[data-part="dot"]') ? "+dot" : "")])));
-  const want = { pending: "neutral+dot", "in-review": "primary+dot", "changes-requested": "warning+dot", approved: "success+dot", rejected: "error+dot", paid: "success+dot" };
+  const dots = await page.evaluate(() => document.querySelectorAll('[data-rssb="badge"] [data-part="dot"], [data-rssb="badge"][data-dot]').length);
+  check(dots === 0, `no badge on the fixtures draws a dot (${dots})`);
+  const statuses = await page.evaluate(() => Object.fromEntries([...document.querySelectorAll('[data-case^="status-"] [data-rssb="badge"]')].map((b) => [b.textContent, b.getAttribute("data-variant")])));
+  const want = { pending: "neutral", "in-review": "primary", "changes-requested": "warning", approved: "success", rejected: "error", paid: "success" };
   check(JSON.stringify(statuses) === JSON.stringify(want), `case statuses take their variant from badgeStatusVariants (${JSON.stringify(statuses)})`);
   await ctx.close();
 }
@@ -196,19 +185,15 @@ for (const colorScheme of ["light", "dark"]) {
   }
   const marks = await page.evaluate(() => {
     const icon = document.querySelector('[data-case="solid-error-icon"] [data-rssb="badge"]');
-    const dot = document.querySelector('[data-case="solid-primary-dot"] [data-rssb="badge"]');
     return {
       icon: icon.querySelector("svg")?.dataset.icon,
       iconColour: getComputedStyle(icon.querySelector("svg")).color,
       label: getComputedStyle(icon).color,
       h: Math.round(icon.getBoundingClientRect().height),
-      dot: getComputedStyle(dot.querySelector('[data-part="dot"]')).color,
-      dotLabel: getComputedStyle(dot).color,
       radius: getComputedStyle(icon).borderTopLeftRadius,
     };
   });
   check(marks.icon === "status-error" && marks.iconColour === marks.label && marks.h === 28, `${colorScheme}: the icon still works and takes the white (${marks.icon}, md ${marks.h})`);
-  check(marks.dot === marks.dotLabel, `${colorScheme}: the dot still works and takes the white`);
   check(marks.radius === "4px", `${colorScheme}: the same 4 corner (${marks.radius})`);
   await ctx.close();
 }

@@ -430,7 +430,7 @@ export function FailedMessages() {
           <TableCell primary>SMS-2026-118204</TableCell>
           <TableCell>
             <span className="grid justify-items-start gap-4 whitespace-normal">
-              <Badge variant="error" showDot>
+              <Badge variant="error">
                 Failed
               </Badge>
               <span className="text-caption-regular text-secondary">Phone switched off or out of reach (expired after 48 h)</span>

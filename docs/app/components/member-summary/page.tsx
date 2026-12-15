@@ -56,7 +56,7 @@ export default function MemberSummaryPage() {
     {
       id: "cover-ending",
       title: "A status that needs attention",
-      notes: ['warning for something the person must deal with soon ("Cover ends 30 Dec 2026"). The words say it; the dot backs them up. What to do about it goes in a card under the summary, not in the summary.'],
+      notes: ['warning for something the person must deal with soon ("Cover ends 30 Dec 2026"). The words and the tone say it. What to do about it goes in a card under the summary, not in the summary.'],
       code: source("cover-ending"),
       render: (
         <ExampleWidth id="cover-ending" width="full">

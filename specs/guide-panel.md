@@ -35,7 +35,7 @@ export function AppGuide({ children }: { children: React.ReactNode }) {
 ## Rules
 
 1. **Every row starts a goal.** A suggestion, a flow, a search result and an update each name a plan key; the orb goes with the person. A row that only opens a link is a link, not a helper row.
-2. **Small while it helps.** The panel folds the moment the orb leaps out; while it is helping, the orb, its bubble and the beam are all there is. Opening the panel mid-goal pauses the goal; Keep going or closing sends the orb back.
+2. **Small while it helps.** The panel folds the moment the orb leaps out; while it is helping, the orb, its bubble and the beam are all there is. The launcher hides while the orb is away (an empty ring in the corner covers the page's own controls) and comes back when the goal ends: Stop, Escape, saying stop, or the plan's end.
 3. **Only what works.** Search, flows, updates and the rule-based understanding work without a server; with the Guide's `understand` the ask field uses it.
 4. **Its own look.** The dark helper surface by default (`surface="inverse"`), the light one (`"raised"`) when the product prefers; one token gradient behind the orb (`bg-gradient-guide`); never an image, noise, a glow, gradient text or an emoji.
 5. **A plain greeting.** "How can I help?", or with a first name from the product (`name`): "Hi Aline. How can I help?".

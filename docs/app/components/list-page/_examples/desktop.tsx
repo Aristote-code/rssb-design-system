@@ -104,7 +104,7 @@ export function PensionApplications() {
               <TableCell>{a.benefit}</TableCell>
               <TableCell align="end">{a.received}</TableCell>
               <TableCell>
-                <Badge variant={badgeStatusVariants[a.status]} showDot>
+                <Badge variant={badgeStatusVariants[a.status]}>
                   {a.label}
                 </Badge>
               </TableCell>

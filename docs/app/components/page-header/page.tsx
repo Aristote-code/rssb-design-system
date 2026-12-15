@@ -291,7 +291,7 @@ export default function PageHeaderPage() {
       id: "record-member-profile",
       title: "Record header: member profile",
       notes: [
-        "The top of a member's profile: the back link to the list, the Avatar, the name, the status as a dot Badge, the member's IDs (RSSB number, national ID) in the meta line, and the profile's actions, the main one last.",
+        "The top of a member's profile: the back link to the list, the Avatar, the name, the status as a Badge, the member's IDs (RSSB number, national ID) in the meta line, and the profile's actions, the main one last.",
       ],
       code: source("record-member-profile"),
       render: (

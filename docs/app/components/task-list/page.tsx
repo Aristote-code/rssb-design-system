@@ -41,7 +41,7 @@ export default function TaskListPage() {
       id: "statuses",
       title: "Statuses",
       notes: [
-        <><Code>status</Code>: not started (primary Badge), in progress (warning), completed (success), each with its dot; cannot start yet is the words in text-muted and the name is not a link.</>,
+        <><Code>status</Code>: not started (primary Badge), in progress (warning), completed (success); cannot start yet is the words in text-muted and the name is not a link.</>,
       ],
       a11y: "Each link is described by its hint and its status, so a screen reader reads \"Bank account, Completed\".",
       code: source("statuses"),

@@ -20,7 +20,7 @@ const pattern: Pattern = {
       title: "Staff: pension applications",
       notes: [
         "Imisanzu's pension applications. The page starts with its figures: the menu already says where the person is, so the PageHeader's title is for screen readers only. The Table's title, search, two filters and the one filled button share one row.",
-        "Each row opens by its reference link in the first cell and has one Review action at its end; the status is a Badge word with its dot; the pages are under the rows.",
+        "Each row opens by its reference link in the first cell and has one Review action at its end; the status is a Badge word; the pages are under the rows.",
       ],
       code: src("desktop"),
     },
@@ -59,7 +59,7 @@ const pattern: Pattern = {
     { part: "Grid of StatCard tiles (optional)", what: "Up to three counts that matter to this list (to review, due this week). Not on member lists." },
     { part: "Table with TableToolbar", what: "The toolbar's title and count, a SearchField sm, two to four FilterMenus, the columns menu and the bulk bar (selectedCount, bulkActions)." },
     { part: "TableCaption, TableHeader", what: "A caption naming the list; headers of one or two words with the unit." },
-    { part: "Rows", what: "The reference link in the primary cell, one fact per cell, the status Badge with showDot, TableRowActions at the end." },
+    { part: "Rows", what: "The reference link in the primary cell, one fact per cell, the status Badge, TableRowActions at the end." },
     { part: "Footer: PaginationSummary and Pagination", what: "How many there are and the pages. Load more (PaginationLoadMore) only on member phones." },
     { part: "TableLoading, TableEmpty with EmptyState", what: "The states, inside the Table so the frame stays." },
   ],

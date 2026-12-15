@@ -1,7 +1,7 @@
 // Task list checks, run by npm run test:components (or: npm run test:components -- --only task-list).
 // Fixtures: /components/task-list/fixtures. Covers: a <ul> named by its h2 title (no landmark);
-// the summary counted from the items and describing the list; each status (Badge variant with its
-// dot, or the muted words for cannot-start, which is not a link); the link described by its hint
+// the summary counted from the items and describing the list; each status (Badge variant,
+// or the muted words for cannot-start, which is not a link); the link described by its hint
 // and status; rows 16 above and below with border-default lines; the whole row follows the link
 // (pointer) and Tab reaches only the links (keyboard); hover bg-subtle; light and dark; 390 with
 // Kinyarwanda (status under the name); console errors and axe.
@@ -67,7 +67,7 @@ for (const scheme of ["light", "dark"]) {
   check(list.summary === "1 of 4 tasks completed" && list.describes === list.summary, `the summary is counted from the items and describes the list (${list.summary})`);
   check(list.titleStyle === `18px ${await colourOf(page, "text-primary")}`, `title highlight-medium text-primary (${list.titleStyle})`);
   const r = await rows(page, "statuses");
-  check(r.map((x) => x.badge ?? "words").join() === "success+dot,warning+dot,primary+dot,words", `Badge per status with its dot; cannot-start in words (${r.map((x) => x.badge ?? "words")})`);
+  check(r.map((x) => x.badge ?? "words").join() === "success,warning,primary,words", `Badge per status, no dot; cannot-start in words (${r.map((x) => x.badge ?? "words")})`);
   check(r.map((x) => x.statusText).join() === "Completed,In progress,Not started,Cannot start yet", `status words (${r.map((x) => x.statusText)})`);
   check(r.slice(0, 3).every((x) => x.link) && !r[3].link, "the first three are links; cannot-start is not");
   check(r[1].describedBy === "12 of 40 employees added | In progress" && r[0].describedBy === "Completed", `each link is described by its hint and status (${r[1].describedBy})`);

@@ -73,7 +73,7 @@ const LAYOUTS: Layout[] = [
       "Don't mark status by colour alone: a Badge with its word and dot in the Status column.",
       "Don't use cards for records people compare by column: that is a Table. A short list a person manages (up to about ten) is ListRowCards.",
     ],
-    parts: ["PageHeader", "Grid of StatCards (tile, optional)", "TableToolbar", "FilterBar", "Table", "Badge (showDot)", "Pagination", "EmptyState"],
+    parts: ["PageHeader", "Grid of StatCards (tile, optional)", "TableToolbar", "FilterBar", "Table", "Badge", "Pagination", "EmptyState"],
     breakpoints: "Figures go from three across to one column below 640; the Table scrolls sideways or stacks its rows (responsive); the toolbar wraps.",
   },
   {
@@ -87,7 +87,7 @@ const LAYOUTS: Layout[] = [
     donts: [
       "Don't show more than one status badge in the header: the history of the status is a Timeline.",
       "Don't hand-build label and value pairs: use DescriptionList (dates and amounts through its props).",
-      "Don't use the dot on the record's badge: the icon (showIcon) on record pages, the dot in lists.",
+      "Don't put a dot on a badge: the word alone in lists, the icon (showIcon) on record pages.",
       "Don't put a second side navigation in the page: views of the record are Tabs, long sections a SectionNav.",
     ],
     parts: ["PageHeader (back link, avatar or icon, badge, meta)", "Tabs or SectionNav", "Card", "DescriptionList", "Timeline", "DocumentItem"],

@@ -15,7 +15,7 @@ export function CaseStatuses() {
     <ul aria-label="Case statuses" className="m-0 flex list-none flex-wrap items-center gap-8 p-0">
       {statuses.map(({ status, label }) => (
         <li key={status} className="flex">
-          <Badge variant={badgeStatusVariants[status]} showDot>
+          <Badge variant={badgeStatusVariants[status]}>
             {label}
           </Badge>
         </li>

@@ -10,7 +10,7 @@ Each is checkable. `lint` is caught in the source, `render` in a browser, `revie
 |---|---|---|
 | Don't end a list that can pass one page without Pagination (or load more) under the rows, with the summary of how many there are. A dashboard's recent records (up to five rows with View all in the table's toolbar) are a preview of the list, not the list: no Pagination. | render | `pattern/list-no-pagination` |
 | Don't leave a header row over an empty body: nothing yet, no results and errors each show an EmptyState inside TableEmpty. | render | `pattern/list-no-empty-state` |
-| Don't mark status with colour alone (red text, a bare dot, a tinted row): the Status column is a Badge with its word and dot. | lint | `pattern/list-status-colour-only` |
+| Don't mark status with colour alone (red text, a bare dot, a tinted row): the Status column is a Badge with its word. | lint | `pattern/list-status-colour-only` |
 | Don't make the whole row clickable (`onClick` on a TableRow or a cell): the record's reference or name in the first cell is the link. | lint | `pattern/list-clickable-row` |
 | Don't put a second primary Button on the page: the one at the end of the Table's toolbar row is the one; other toolbar and row actions are outline, ghost or in a menu. | lint | `pattern/list-one-primary` |
 | Don't draw records people compare by column as cards: that is a Table. ListRowCards are for a short list (up to about ten) a person manages. | review | `pattern/list-cards-for-columns` |
@@ -37,7 +37,7 @@ Each is checkable. `lint` is caught in the source, `render` in a browser, `revie
 2. **Grid of StatCard tiles** (optional): up to three counts that matter to this list. Not on member lists.
 3. **Table with TableToolbar**: the title and count at the start of one row, a SearchField `sm` and two to four FilterMenus at its end; the bulk bar while rows are ticked. `density="compact"` on a staff queue or log, the default comfortable on a member or employer list. The reference in the first column is a cell Link (the Link's `cell` variant). **Row actions show where the work is:** a row that needs the officer's action (Pending, Changes requested) has an `outline` `sm` Button "Review"; every other row has a `ghost` `sm` Button "View", in the same place, end-aligned, each as the primary action of a TableRowActions (in a stacked card they move to its last line).
 4. **TableCaption and TableHeader**: a caption naming the list; headers of one or two words with the unit.
-5. **Rows**: the reference link in the primary cell, one fact per cell, the status Badge with its dot, TableRowActions at the end.
+5. **Rows**: the reference link in the primary cell, one fact per cell, the status Badge, TableRowActions at the end.
 6. **Footer**: PaginationSummary and Pagination (load more only on member phones).
 7. **States**: TableLoading, and TableEmpty with an EmptyState, inside the Table so the frame stays.
 
@@ -138,7 +138,7 @@ export function PensionApplications() {
             <TableCell>Uwase Aline</TableCell>
             <TableCell align="end">26 Nov 2026</TableCell>
             <TableCell>
-              <Badge variant="neutral" showDot>Pending</Badge>
+              <Badge variant="neutral">Pending</Badge>
             </TableCell>
             <TableCell>
               <TableRowActions
@@ -158,7 +158,7 @@ export function PensionApplications() {
             <TableCell>Niyonzima Jean</TableCell>
             <TableCell align="end">24 Nov 2026</TableCell>
             <TableCell>
-              <Badge variant="primary" showDot>In review</Badge>
+              <Badge variant="primary">In review</Badge>
             </TableCell>
             <TableCell>
               <TableRowActions
@@ -190,7 +190,7 @@ export function MyClaims() {
     <div className="flex flex-col gap-24">
       <PageHeader title="Claims" hideTitle />
       <ListRowCardGroup aria-label="Your claims">
-        <ListRowCard href="/claims/CLM-2026-0142" icon="receipt-text" title="Maternity leave" description="CLM-2026-0142 · Sent 12 Nov 2026" badge={<Badge variant="warning" showDot>Changes requested</Badge>} />
+        <ListRowCard href="/claims/CLM-2026-0142" icon="receipt-text" title="Maternity leave" description="CLM-2026-0142 · Sent 12 Nov 2026" badge={<Badge variant="warning">Changes requested</Badge>} />
       </ListRowCardGroup>
     </div>
   );
@@ -253,7 +253,7 @@ export function Claims() {
 }
 ```
 
-Fix: a SearchField in the TableToolbar, a Table with a TableCaption, the reference as the link in the primary cell, the status as `<Badge variant="error" showDot>Rejected</Badge>` (`pattern/list-raw-table`, `pattern/list-clickable-row`, `pattern/list-status-colour-only`).
+Fix: a SearchField in the TableToolbar, a Table with a TableCaption, the reference as the link in the primary cell, the status as `<Badge variant="error">Rejected</Badge>` (`pattern/list-raw-table`, `pattern/list-clickable-row`, `pattern/list-status-colour-only`).
 
 ### The same loud button on every row (review only)
 

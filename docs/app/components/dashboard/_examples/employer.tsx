@@ -66,17 +66,17 @@ export function EmployerDashboard() {
             <TableRow>
               <TableCell primary>Oct 2026</TableCell>
               <TableCell align="end">2,096,500</TableCell>
-              <TableCell><Badge variant="success" showDot>Paid</Badge></TableCell>
+              <TableCell><Badge variant="success">Paid</Badge></TableCell>
             </TableRow>
             <TableRow>
               <TableCell primary>Sep 2026</TableCell>
               <TableCell align="end">2,012,500</TableCell>
-              <TableCell><Badge variant="success" showDot>Paid</Badge></TableCell>
+              <TableCell><Badge variant="success">Paid</Badge></TableCell>
             </TableRow>
             <TableRow>
               <TableCell primary>Aug 2026</TableCell>
               <TableCell align="end">1,988,000</TableCell>
-              <TableCell><Badge variant="success" showDot>Paid</Badge></TableCell>
+              <TableCell><Badge variant="success">Paid</Badge></TableCell>
             </TableRow>
           </TableBody>
         </Table>

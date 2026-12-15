@@ -453,7 +453,7 @@ export function GuidePanel(props: GuidePanelProps) {
         </section>
       ) : null}
 
-      {/* The launcher: the orb's seat. At rest the orb sits on it; with the panel open it shows a close chevron; while the orb is away helping it is a quiet empty ring that still opens the panel. */}
+      {/* The launcher: the orb's seat. At rest the orb sits on it; with the panel open it shows a close chevron; while the orb is away helping it is hidden (an empty ring in the corner covered the page's own controls), still laid out so the orb flies back to it. */}
       {inline ? null : (
         <button
           ref={refs.launcher}
@@ -471,6 +471,7 @@ export function GuidePanel(props: GuidePanelProps) {
             "fixed bottom-16 end-16 z-toast cursor-pointer items-center justify-center rounded-full border-0 bg-transparent p-0 font-sans focus-visible:focus-ring sm:bottom-24 sm:end-24",
             // On a phone the open sheet covers the corner and has its own close: the launcher steps aside.
             open ? "hidden sm:inline-flex" : "inline-flex",
+            orbAway && !open ? "invisible" : null,
             SIZE_56,
           )}
         >

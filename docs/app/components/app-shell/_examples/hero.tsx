@@ -123,7 +123,7 @@ export function ClaimsOfficerQueue() {
                 <TableCell>{c.benefit}</TableCell>
                 <TableCell>{c.received}</TableCell>
                 <TableCell>
-                  <Badge variant={badgeStatusVariants[c.status]} showDot>
+                  <Badge variant={badgeStatusVariants[c.status]}>
                     {c.label}
                   </Badge>
                 </TableCell>

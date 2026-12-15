@@ -38,15 +38,15 @@
     },
     "not-started": {
       "trigger": "status=\"not-started\".",
-      "behaviour": "The name is a link; a primary Badge sm with its dot reads \"Not started\"."
+      "behaviour": "The name is a link; a primary Badge sm reads \"Not started\"."
     },
     "in-progress": {
       "trigger": "status=\"in-progress\".",
-      "behaviour": "The name is a link; a warning Badge sm with its dot reads \"In progress\"."
+      "behaviour": "The name is a link; a warning Badge sm reads \"In progress\"."
     },
     "completed": {
       "trigger": "status=\"completed\".",
-      "behaviour": "The name is still a link (to check or change the answers); a success Badge sm with its dot reads \"Completed\"."
+      "behaviour": "The name is still a link (to check or change the answers); a success Badge sm reads \"Completed\"."
     },
     "cannot-start": {
       "trigger": "status=\"cannot-start\".",
@@ -96,7 +96,7 @@
     },
     {
       "id": "badge",
-      "relation": "Draws each status with its dot."
+      "relation": "Draws each status as a Badge."
     },
     {
       "id": "list-row-card",

@@ -47,7 +47,7 @@ export function ListLayout() {
               <TableCell>{name}</TableCell>
               <TableCell>{benefit}</TableCell>
               <TableCell>
-                <Badge variant={badgeStatusVariants[status]} showDot>
+                <Badge variant={badgeStatusVariants[status]}>
                   {label}
                 </Badge>
               </TableCell>

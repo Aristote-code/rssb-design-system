@@ -43,7 +43,7 @@
     },
     "away": {
       "trigger": "The orb is out helping.",
-      "behaviour": "The seat is a quiet empty ring that still opens the panel. Opening it pauses the goal: the orb hops back into the header, the beam stays faint on the target, Messages shows the goal with Keep going and Stop."
+      "behaviour": "The launcher is hidden while the orb is away, so no empty ring covers the page; it is still laid out, so the orb flies back to it. Stop in the cloud, Escape or saying stop ends the goal and brings the launcher back."
     },
     "closing": {
       "trigger": "The launcher's chevron, Escape, Keep going, or a link in the panel.",

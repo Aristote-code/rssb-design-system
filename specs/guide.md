@@ -47,7 +47,7 @@ export function AppGuide({ children }: { children: React.ReactNode }) {
 6. **Never press anything for the person.** It goes somewhere for them only when they say "take me there". Never on a payment, a deletion or a submission: point at Pay, Delete or Send and stop there.
 7. **Always a way to stop**: Stop in the cloud, Escape, saying stop, a new request, or I'll stay.
 8. **Works by press, keyboard and touch**: the panel opens from its launcher on press, Enter or Space (without a panel, the ask box opens on press and keyboard focus), never on hover alone.
-14. **A home, when the product wants one.** Pass `panel` a [Guide panel](guide-panel.md): a launcher that opens a panel the orb leaps out of when the person asks; the panel folds away while the orb helps, and opening it mid-goal pauses the goal.
+14. **A home, when the product wants one.** Pass `panel` a [Guide panel](guide-panel.md): a launcher that opens a panel the orb leaps out of when the person asks; the panel folds away and the launcher hides while the orb helps, so no empty ring covers the page; it comes back when the goal ends.
 9. **Say so when it does not know**: `understand` returns `{ none: true }` or three choices, never a guess.
 10. **Never restyle.** The orb, the bubble and the beam come from the component; `renderOrb` replaces only the orb's drawing.
 11. **Words** come from the translation files through `words`; sentence case, no full stop on buttons.

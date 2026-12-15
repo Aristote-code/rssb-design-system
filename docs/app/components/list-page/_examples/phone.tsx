@@ -6,7 +6,7 @@ import { ListRowCard, ListRowCardGroup } from "@/registry/ui/list-row-card";
 import { PageHeader } from "@/registry/ui/page-header";
 
 /* L2 for a member on a phone: a short list a person manages is ListRowCards (a link each, the
-   status as a Badge with its dot), not a Table. Up to about ten rows, so no pages. */
+   status as a Badge), not a Table. Up to about ten rows, so no pages. */
 export function MyClaims() {
   return (
     <>
@@ -17,10 +17,10 @@ export function MyClaims() {
           icon="receipt-text"
           title="Maternity leave"
           description="CLM-2026-0142 · Sent 12 Nov 2026"
-          badge={<Badge variant={badgeStatusVariants["changes-requested"]} showDot>Changes requested</Badge>}
+          badge={<Badge variant={badgeStatusVariants["changes-requested"]}>Changes requested</Badge>}
         />
-        <ListRowCard href="#claim-0131" icon="receipt-text" title="Medical refund" description="CLM-2026-0131 · Sent 2 Nov 2026" badge={<Badge variant={badgeStatusVariants["in-review"]} showDot>In review</Badge>} />
-        <ListRowCard href="#claim-0117" icon="receipt-text" title="Medical refund" description="CLM-2026-0117 · Sent 3 Oct 2026" badge={<Badge variant={badgeStatusVariants.paid} showDot>Paid</Badge>} />
+        <ListRowCard href="#claim-0131" icon="receipt-text" title="Medical refund" description="CLM-2026-0131 · Sent 2 Nov 2026" badge={<Badge variant={badgeStatusVariants["in-review"]}>In review</Badge>} />
+        <ListRowCard href="#claim-0117" icon="receipt-text" title="Medical refund" description="CLM-2026-0117 · Sent 3 Oct 2026" badge={<Badge variant={badgeStatusVariants.paid}>Paid</Badge>} />
       </ListRowCardGroup>
     </>
   );

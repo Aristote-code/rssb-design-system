@@ -631,7 +631,7 @@ export function screens(): Screen[] {
                         {p.amount}
                       </TableCell>
                       <TableCell>
-                        <Badge variant={p.status === "Paid" ? "success" : "error"} showDot>
+                        <Badge variant={p.status === "Paid" ? "success" : "error"}>
                           {p.status}
                         </Badge>
                       </TableCell>

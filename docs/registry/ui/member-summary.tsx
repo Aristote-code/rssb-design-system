@@ -3,7 +3,7 @@
 /**
  * RSSB Member summary: the block at the top of a member's home that says who the system thinks the
  * person is and whether they are covered. The page's one gradient surface: the person's avatar and name,
- * their status in words with its dot, and up to four facts as label over value (RSSB number,
+ * their status in words, and up to four facts as label over value (RSSB number,
  * national ID, phone, date of birth).
  *
  *   <MemberSummary
@@ -21,7 +21,7 @@
  * the hard indigo underline (shadow-brand-underline) the team draws under it and under the promo card,
  * so the two gradient surfaces are one family; padding 24 (16 below 640). Every word on it is text-on-primary (white: 7.24:1 or more on every stop).
  * Head: an xl (64) Avatar in a space-2 bg-surface ring, 16 to the name (feature-bold, an
- * h2 by default) with the status under it, 8 below: a Badge sm with its dot, in the tone's variant
+ * h2 by default) with the status under it, 8 below: a Badge sm, in the tone's variant
  * (success, warning, neutral), so the word carries it and the colour backs it up. Facts 24 under the
  * head: a <dl>, two columns (so on a phone they stack two by two), four in one row from lg; label
  * caption-medium over value content-bold, both text-on-primary, with tabular figures, 4 apart;
@@ -54,7 +54,7 @@ import { Icon } from "./icon";
 /** The tone of the status: success (covered, eligible), warning (cover ending, action needed soon), neutral (a plain fact). The same tones as the UserChip's status. */
 export type MemberSummaryStatusTone = "success" | "warning" | "neutral";
 
-/** The status under the name: the words, and the tone of its dot. */
+/** The status under the name: the words, and their tone. */
 export type MemberSummaryStatus = { label: string; tone: MemberSummaryStatusTone };
 
 /** One fact: a label over its value. */
@@ -117,7 +117,7 @@ const colours: Record<"block" | "label" | "value", { bg: string; fg: string }> =
   },
 };
 
-/* The status Badge per tone: the word carries the status, the dot backs it up. */
+/* The status Badge per tone: the word carries the status, the tint backs it up. */
 const statusBadge: Record<MemberSummaryStatusTone, BadgeVariant> = {
   success: "success",
   warning: "warning",
@@ -141,7 +141,7 @@ export type MemberSummaryProps = Omit<React.HTMLAttributes<HTMLElement>, "childr
   name: string;
   /** Photo URL, passed to the Avatar. Without it (or until it loads) the avatar shows the initials. */
   src?: string;
-  /** The status under the name, in words with its dot: { label: "Medical cover active", tone: "success" }. The words carry it; the colour backs them up. */
+  /** The status under the name, in words: { label: "Medical cover active", tone: "success" }. The words carry it; the colour backs them up. */
   status?: MemberSummaryStatus;
   /** Up to four facts, label over value, in reading order: RSSB number, national ID, phone, date of birth. More than four are left out. */
   facts: MemberSummaryFact[];
@@ -238,7 +238,7 @@ export const MemberSummary = React.forwardRef<HTMLElement, MemberSummaryProps>(f
             {name}
           </Heading>
           {status ? (
-            <Badge data-part="status" data-tone={status.tone} variant={statusBadge[status.tone]} appearance="solid" showDot>
+            <Badge data-part="status" data-tone={status.tone} variant={statusBadge[status.tone]} appearance="solid">
               {status.label}
             </Badge>
           ) : null}

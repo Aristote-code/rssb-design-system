@@ -268,29 +268,18 @@ section("SEARCH STARTS A GOAL, AND THE LEAP");
   await ctx.close();
 }
 
-section("MESSAGES; OPENING THE PANEL MID-GOAL");
+section("THE LAUNCHER HIDES WHILE THE ORB HELPS");
 {
   const { ctx, page } = await fresh("/introduction");
   await askInPanel(page, "install checkboxes");
   await say(page, POINT("Checkbox"));
   await settled(page);
-  await openPanel(page);
-  check((await page.getAttribute('[role="tab"][aria-selected="true"]', "data-tab")) === "messages", "opening the panel mid-goal shows Messages");
-  check((await centredOn(page, '[data-part="panel-orb"]')) < 2, "the orb hopped back into the header");
-  const goal = await page.textContent('[data-part="goal"]');
-  check(/Checkbox/.test(goal) && /Keep going/.test(goal) && /Stop/.test(goal), "the goal at the top, with Keep going and Stop");
-  const msgs = await page.$$eval('[data-part="messages"] li', (l) => l.map((x) => `${x.dataset.from}:${x.textContent.trim()}`));
-  check(msgs[0]?.startsWith("person:") && msgs[0].includes("install checkboxes") && msgs.some((m) => m.includes(POINT("Checkbox"))), `the exchange, newest at the foot (${msgs.length} lines)`);
-  const ring = await page.evaluate(() => getComputedStyle(document.querySelector('[data-part="spotlight"]')).opacity);
-  check(Number(ring) < 0.5, `the beam stays on the target, faint (${ring})`);
-  check(Boolean(await page.evaluate(() => sessionStorage.getItem("rssb-guide"))), "the goal is paused, not dropped");
-  await page.click('[data-part="keep-going"]');
-  await panelGone(page);
+  const away = await page.evaluate(() => { const b = document.querySelector('[data-part="launcher"]'); return { orb: b.dataset.orb, visibility: getComputedStyle(b).visibility }; });
+  check(away.orb === "away" && away.visibility === "hidden", `mid-goal the launcher is hidden: no empty ring over the page (${JSON.stringify(away)})`);
+  await page.keyboard.press("Escape");
   await settled(page);
-  const orb = await rect(page, ORB);
-  const link = await rect(page, '.docs-sidebar nav a[href="/components/checkbox"]');
-  check(Math.abs(orb.top + orb.height / 2 - (link.top + link.height / 2)) < 30 && !hit(orb, link), "Keep going: the orb flies back beside the target");
-  await say(page, POINT("Checkbox"), 3000).then(() => check(true, "and the bubble is back"), () => check(false, "and the bubble is back"));
+  const home = await page.evaluate(() => { const b = document.querySelector('[data-part="launcher"]'); return { orb: b.dataset.orb, visibility: getComputedStyle(b).visibility }; });
+  check(home.orb === "home" && home.visibility === "visible", `Escape ends the goal and the launcher is back (${JSON.stringify(home)})`);
   await ctx.close();
 }
 

@@ -30,7 +30,7 @@ export function BankAccounts() {
 2. **Always in a ListRowCardGroup,** named by its section heading (`aria-labelledby`) or `aria-label`. The group is a `<ul>` with one `<li>` per row, 12 apart.
 3. **Title and facts.** The title is the thing's name as stored ("Bank of Kigali", "Ishimwe Kevin"); the description its key facts on one line, joined by a middle dot ("Son · Born 12 March 2015"). Never truncate either.
 4. **Leading:** `icon` (an RSSB icon for the kind of thing, drawn bulk) on every row or none; `avatar` (an Avatar md, decorative) for people and organisations. Not both.
-5. **One badge** after the title for a state of the row ("Default", "Pending verification"); a case status takes its variant from the Badge's badgeStatusVariants map, with the dot (showDot on the Badge): the dot in lists and tables, the icon (showIcon) only on the record's own page.
+5. **One badge** after the title for a state of the row ("Default", "Pending verification"); a case status takes its variant from the Badge's badgeStatusVariants map, the word alone in lists and tables (no dot), the icon (showIcon) only on the record's own page.
 6. **One action** at the end: a tertiary sm Button ("Edit", "Change") or a ghost sm icon Button with `more` that opens a Dropdown menu. Name it with the row: `aria-label="Edit Bank of Kigali"`.
 7. **A link row** (`href`) is one link named by its title, covering the row. Never put a second link in it; an action Button is fine and stays its own tab stop.
 8. **Selected** is the one current row (the account payments go to, the case open beside the list), shown by the tint, the edge and a tick, never by colour alone. To let people choose an option in a form, use CardSelectable with a Radio.
@@ -130,8 +130,8 @@ import { ListRowCard, ListRowCardGroup } from "@/components/ui/list-row-card";
 export function Cases() {
   return (
     <ListRowCardGroup aria-label="Cases assigned to you">
-      <ListRowCard href="/cases/OH260600011" selected icon="document-text" title="Niyonzima Jean Bosco" description="OH260600011 · Occupational hazard" badge={<Badge variant="primary" showDot>In review</Badge>} />
-      <ListRowCard href="/cases/OH260600009" icon="document-text" title="Uwimana Aline" description="OH260600009 · Occupational hazard" badge={<Badge variant="warning" showDot>Changes requested</Badge>} />
+      <ListRowCard href="/cases/OH260600011" selected icon="document-text" title="Niyonzima Jean Bosco" description="OH260600011 · Occupational hazard" badge={<Badge variant="primary">In review</Badge>} />
+      <ListRowCard href="/cases/OH260600009" icon="document-text" title="Uwimana Aline" description="OH260600009 · Occupational hazard" badge={<Badge variant="warning">Changes requested</Badge>} />
     </ListRowCardGroup>
   );
 }

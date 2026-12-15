@@ -118,7 +118,7 @@ section("STRUCTURE AND TYPE (1440)");
   check(ri.size.join() === "64,64" && ri.svg === 24 && ri.hidden === "true", `record icon: a 64 holder with a 24 icon, decorative (${ri.size}, ${ri.svg})`);
   check(ri.bg === primarySubtle && ri.radius !== "0px", "record icon holder: round, bg-primary-subtle");
   check(ri.gap === 16 && ri.record, `record icon sits 16 before the text and marks a record header (${ri.gap})`);
-  check(ri.icon && !ri.dot, "the status badge on a record header carries its icon, not the dot (dot in lists, icon on record pages)");
+  check(ri.icon && !ri.dot, "the status badge on a record header carries its icon, not a dot");
   await ctx.close();
 }
 

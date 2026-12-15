@@ -304,7 +304,7 @@ export function HeroFrame({ spec, groupTitle, description, art, glance }: { spec
           </div>
           <div className="flex w-full flex-1 items-center">{art}</div>
           <div className="flex flex-col items-center gap-12">
-            <Badge variant={spec.status === "approved" ? "success" : "neutral"} showDot>
+            <Badge variant={spec.status === "approved" ? "success" : "neutral"}>
               {spec.status.charAt(0).toUpperCase() + spec.status.slice(1)}
             </Badge>
           </div>

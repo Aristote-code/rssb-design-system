@@ -3,7 +3,7 @@
   "name": "MemberSummary",
   "title": "Member summary",
   "status": "approved",
-  "summary": "The top of a member's home, the page's one gradient surface: the person's avatar and name, their status in words with its dot, and up to four facts as label over value, copyable and maskable where it helps.",
+  "summary": "The top of a member's home, the page's one gradient surface: the person's avatar and name, their status in words, and up to four facts as label over value, copyable and maskable where it helps.",
   "group": "display",
   "page": "/components/member-summary",
   "keywords": [
@@ -50,7 +50,7 @@
   },
   "slots": {
     "name": "The person's full name: the block's heading (h2, or h3 with nameAs) and the avatar's initials.",
-    "status": "One status in words with its dot, a Badge sm in the tone's variant (success, warning, neutral).",
+    "status": "One status in words, a Badge sm in the tone's variant (success, warning, neutral).",
     "facts": "Up to four facts, label (caption-medium) over value (content-bold, tabular figures), both text-on-primary, with Show and Copy after the value when asked for."
   },
   "inheritedProps": {

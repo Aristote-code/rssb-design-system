@@ -24,7 +24,6 @@ import { Paid } from "./_examples/variant-success";
 import { StatusesInThreeLanguages } from "./_examples/translated";
 import { DueSoon } from "./_examples/variant-warning";
 import { BadgesWithIcons } from "./_examples/with-icon";
-import { BadgesWithDots } from "./_examples/with-dot";
 import { CaseStatuses } from "./_examples/case-statuses";
 import { ClaimsQueue } from "./_examples/claims-queue";
 import { SolidBadges } from "./_examples/solid";
@@ -220,21 +219,6 @@ export default function BadgePage() {
       ),
     },
     {
-      id: "with-dot",
-      title: "With dot",
-      notes: [
-        "showDot draws a 6 dot before the label, in the label colour (text-muted for neutral), as the status badge of a list, a table or a record header. The word still says the status: the dot only helps the eye run down a column.",
-        "A badge has a dot or an icon, never both.",
-      ],
-      a11y: "The dot is decorative (aria-hidden): the word is what is read.",
-      code: source("with-dot"),
-      render: (
-        <ExampleWidth id="with-dot">
-          <BadgesWithDots />
-        </ExampleWidth>
-      ),
-    },
-    {
       id: "case-statuses",
       title: "Case statuses",
       notes: [
@@ -272,7 +256,7 @@ export default function BadgePage() {
       notes: [
         <>
           <Code>appearance=&quot;solid&quot;</Code> is the tone&apos;s strong fill with white text, for the rare badge that must be seen first: a count that
-          waits on the person, &quot;Overdue&quot; on a record header. The dot and the icon turn white with the word. The default stays the soft tint.
+          waits on the person, &quot;Overdue&quot; on a record header. The icon turns white with the word. The default stays the soft tint.
         </>,
         "Every tone has a solid fill that carries white text at 4.5:1 in both themes: bg-primary, bg-error, and the badge fills bg-success-strong, bg-warning-strong and bg-neutral-strong.",
       ],
@@ -327,7 +311,7 @@ export default function BadgePage() {
     {
       id: "claims-queue",
       title: "Claims officer: claims queue",
-      notes: ["The Status column of a claims queue: every row has a dot badge, the variant from badgeStatusVariants."],
+      notes: ["The Status column of a claims queue: every row has its status badge, the variant from badgeStatusVariants."],
       code: source("claims-queue"),
       render: (
         <ExampleWidth id="claims-queue" width="full">

@@ -292,7 +292,7 @@ export async function checkText(text, file, options = {}) {
           const v = na.get("aria-hidden")?.value;
           return v === true || v === "true" || na.get("data-rssb")?.value === "illustration" || tagName(n, sf) === "Canvas";
         });
-        if (!parentText && !hidden) add(pick({ "list-page": "pattern/list-status-colour-only", reconciliation: "pattern/reconcile-colour-only" }, "global/status-colour-only"), i0, "a coloured dot with no word", "a Badge with its word (showDot in lists)", "use <Badge showDot>Status</Badge>");
+        if (!parentText && !hidden) add(pick({ "list-page": "pattern/list-status-colour-only", reconciliation: "pattern/reconcile-colour-only" }, "global/status-colour-only"), i0, "a coloured dot with no word", "a Badge with its word", "use <Badge>Status</Badge>");
       }
     }
 

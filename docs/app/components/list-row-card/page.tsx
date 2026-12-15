@@ -195,7 +195,7 @@ export default function ListRowCardPage() {
     {
       id: "case-list",
       title: "Claims officer: cases beside the open one",
-      notes: ["The list beside an open case: every row is a link, the open case is the selected row, and its status is a dot badge."],
+      notes: ["The list beside an open case: every row is a link, the open case is the selected row, and its status is a Badge."],
       code: source("case-list"),
       render: (
         <ExampleWidth id="case-list" width="form">

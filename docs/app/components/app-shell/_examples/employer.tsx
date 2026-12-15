@@ -79,7 +79,7 @@ export function EmployerPortal() {
             icon="document-text"
             title="November 2026"
             description="48 employees · RWF 3,412,000 due by 15 December"
-            badge={<Badge variant="warning" showDot>Due soon</Badge>}
+            badge={<Badge variant="warning">Due soon</Badge>}
             action={
               <Button variant="tertiary" size="sm" aria-label="Continue November 2026">
                 Continue
@@ -90,13 +90,13 @@ export function EmployerPortal() {
             icon="document-text"
             title="October 2026"
             description="47 employees · RWF 3,356,500 paid on 12 November"
-            badge={<Badge variant="success" showDot>Paid</Badge>}
+            badge={<Badge variant="success">Paid</Badge>}
           />
           <ListRowCard
             icon="document-text"
             title="September 2026"
             description="47 employees · RWF 3,356,500 paid on 14 October"
-            badge={<Badge variant="success" showDot>Paid</Badge>}
+            badge={<Badge variant="success">Paid</Badge>}
           />
         </ListRowCardGroup>
       </AppShell>

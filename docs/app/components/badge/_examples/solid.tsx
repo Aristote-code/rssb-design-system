@@ -19,7 +19,7 @@ export function SolidBadges() {
       <Badge variant="success" appearance="solid" showIcon>
         Paid
       </Badge>
-      <Badge variant="neutral" appearance="solid" showDot>
+      <Badge variant="neutral" appearance="solid">
         Closed
       </Badge>
     </div>

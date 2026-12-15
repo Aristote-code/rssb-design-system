@@ -31,7 +31,7 @@ export function ClaimsQueue() {
               {c.amount}
             </TableCell>
             <TableCell>
-              <Badge variant={badgeStatusVariants[c.status]} showDot>
+              <Badge variant={badgeStatusVariants[c.status]}>
                 {c.label}
               </Badge>
             </TableCell>

@@ -3,7 +3,7 @@
   "title": "Member summary",
   "id": "member-summary",
   "status": "approved",
-  "summary": "The top of a member's home, the page's one gradient surface: the person's avatar and name, their status in words with its dot, and up to four facts as label over value, copyable and maskable where it helps.",
+  "summary": "The top of a member's home, the page's one gradient surface: the person's avatar and name, their status in words, and up to four facts as label over value, copyable and maskable where it helps.",
   "group": "display",
   "page": "/components/member-summary",
   "generated": {
@@ -63,7 +63,7 @@
       "default": null,
       "required": false,
       "source": "own",
-      "description": "The status under the name, in words with its dot: { label: \"Medical cover active\", tone: \"success\" }. The words carry it; the colour backs them up."
+      "description": "The status under the name, in words: { label: \"Medical cover active\", tone: \"success\" }. The words carry it; the colour backs them up."
     },
     {
       "name": "facts",
@@ -171,7 +171,7 @@
     },
     {
       "name": "status",
-      "description": "One status in words with its dot, a Badge sm in the tone's variant (success, warning, neutral)."
+      "description": "One status in words, a Badge sm in the tone's variant (success, warning, neutral)."
     },
     {
       "name": "facts",

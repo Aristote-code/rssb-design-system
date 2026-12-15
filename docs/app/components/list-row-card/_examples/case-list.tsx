@@ -19,7 +19,7 @@ export function CaseList() {
           title={c.member}
           description={`${c.id} · ${c.type}`}
           badge={
-            <Badge variant={badgeStatusVariants[c.status]} showDot>
+            <Badge variant={badgeStatusVariants[c.status]}>
               {c.label}
             </Badge>
           }
