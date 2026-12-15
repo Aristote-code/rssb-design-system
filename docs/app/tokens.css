@@ -158,6 +158,7 @@
   --rssb-bg-scrim: #101828b3;
   --rssb-bg-avatar: var(--rssb-primary-75);
   --rssb-text-avatar: var(--rssb-primary-600);
+  --rssb-text-on-avatar: var(--rssb-white);
   --rssb-bg-qr: var(--rssb-white);
   --rssb-text-qr: var(--rssb-neutral-900);
   --rssb-bg-progress: var(--rssb-primary-600);
@@ -431,6 +432,14 @@
   --rssb-gradient-modal-wash-warning: linear-gradient(180deg, #ffa204 0%, #ffb14e 2.92%, #ffbe70 5.85%, #ffca8b 8.77%, #ffd4a3 11.69%, #ffddb6 14.62%, #ffe5c8 17.54%, #ffecd7 20.46%, #fff2e3 23.38%, #fff7ed 26.31%, #fffaf5 29.23%, #fffdfb 32.15%, #fffefe 35.08%, #ffffff 38%);
   --rssb-gradient-guide: linear-gradient(180deg, #2a1d8f 0%, #261a82 7.69%, #231876 15.38%, #1f166c 23.08%, #1d1462 30.77%, #1a125a 38.46%, #181053 46.15%, #160f4d 53.85%, #140e47 61.54%, #130d43 69.23%, #120c40 76.92%, #120b3e 84.62%, #110b3c 92.31%, #110b3c 100%);
   --rssb-gradient-guide-raised: linear-gradient(180deg, #ebe9f9 0%, #eeecfa 7.69%, #f1effb 15.38%, #f3f2fc 23.08%, #f5f4fc 30.77%, #f7f7fd 38.46%, #f9f9fd 46.15%, #fbfafe 53.85%, #fcfcfe 61.54%, #fdfdfe 69.23%, #fefeff 76.92%, #fffeff 84.62%, #ffffff 92.31%, #ffffff 100%);
+  --rssb-gradient-avatar-blue: linear-gradient(135deg, #39b4dd 0%, #39b4dd 7.69%, #39b2dc 15.38%, #38b0dc 23.08%, #38adda 30.77%, #37a8d9 38.46%, #37a3d7 46.15%, #369ed5 53.85%, #3599d3 61.54%, #3594d2 69.23%, #3491d1 76.92%, #348fd0 84.62%, #348dcf 92.31%, #348dcf 100%);
+  --rssb-gradient-avatar-coral: linear-gradient(135deg, #f08d6a 0%, #f08c6a 7.69%, #ef8b69 15.38%, #ee8869 23.08%, #ed8567 30.77%, #ec8066 38.46%, #e97b64 46.15%, #e77462 53.85%, #e56e60 61.54%, #e36a5f 69.23%, #e2665d 76.92%, #e1635d 84.62%, #e0625c 92.31%, #e0615c 100%);
+  --rssb-gradient-avatar-pink: linear-gradient(135deg, #da76bb 0%, #da76bb 7.69%, #d974ba 15.38%, #d872b8 23.08%, #d770b5 30.77%, #d56cb2 38.46%, #d368ae 46.15%, #d163aa 53.85%, #cf5ea6 61.54%, #cd5ba3 69.23%, #cc58a0 76.92%, #cb569e 84.62%, #ca549d 92.31%, #ca549d 100%);
+  --rssb-gradient-avatar-teal: linear-gradient(135deg, #2fbda7 0%, #2fbda7 7.69%, #2ebba5 15.38%, #2db9a3 23.08%, #2cb6a0 30.77%, #2ab39c 38.46%, #28ae97 46.15%, #26a992 53.85%, #24a58d 61.54%, #22a189 69.23%, #219f86 76.92%, #209d84 84.62%, #1f9b82 92.31%, #1f9b82 100%);
+  --rssb-gradient-avatar-violet: linear-gradient(135deg, #7679de 0%, #7679de 7.69%, #7677dd 15.38%, #7775dc 23.08%, #7872db 30.77%, #796ed9 38.46%, #796ad7 46.15%, #7a64d4 53.85%, #7b5fd2 61.54%, #7b5bd0 69.23%, #7c58cf 76.92%, #7c56ce 84.62%, #7c54cd 92.31%, #7c54cd 100%);
+  --rssb-gradient-avatar-amber: linear-gradient(135deg, #eca851 0%, #eca851 7.69%, #eca650 15.38%, #eba44e 23.08%, #eba14c 30.77%, #ea9d48 38.46%, #e99845 46.15%, #e89240 53.85%, #e78d3c 61.54%, #e68939 69.23%, #e58636 76.92%, #e48435 84.62%, #e48233 92.31%, #e48233 100%);
+  --rssb-gradient-avatar-rose: linear-gradient(135deg, #e57693 0%, #e57693 7.69%, #e47492 15.38%, #e37291 23.08%, #e26f90 30.77%, #e06b8e 38.46%, #dd678c 46.15%, #db6189 53.85%, #d85c87 61.54%, #d65885 69.23%, #d55584 76.92%, #d45383 84.62%, #d35182 92.31%, #d35182 100%);
+  --rssb-gradient-avatar-green: linear-gradient(135deg, #5bbd74 0%, #5bbd74 7.69%, #5abb73 15.38%, #58b971 23.08%, #56b76f 30.77%, #54b36c 38.46%, #50af69 46.15%, #4daa65 53.85%, #49a662 61.54%, #47a25f 69.23%, #459f5d 76.92%, #439e5b 84.62%, #429c5a 92.31%, #429c5a 100%);
 
   /* RSSB blur (behind a scrim) */
   --rssb-scrim-blur: 8px;

@@ -11,19 +11,22 @@
  * rows and a footer under them (the summary, rows per page and Pagination). The rows scroll
  * sideways inside a focusable region named by the caption, so a wide table never widens the page.
  * responsive="stack" turns each row into a card of label / value pairs below the md breakpoint
- * (768) instead, with the row actions on the card's last line: for any list whose columns do not fit
- * a phone. Sideways scroll is for a wide data grid people compare across columns.
+ * (768) instead: for any list whose columns do not fit a phone. Sideways scroll is for a wide data
+ * grid people compare across columns.
+ *
+ * Rows have no actions column: a row opens its record by the link in its primary cell (a Drawer or
+ * a page), and the record holds that row's actions. Ticked rows act through the SelectionBar
+ * (selection-bar.tsx), which floats at the bottom of the window while rows are ticked.
  *
  * Parts: TableCaption, TableHeader, TableBody, TableFooter (totals), TableRow, TableHead (sortable
- * with sort and onSortChange), TableCell, TableRowActions (the more menu of a row, and the same menu
- * on a right-click of the row with contextMenu), TableSelectAll and TableSelectRow (the selection
+ * with sort and onSortChange), TableCell, TableSelectAll and TableSelectRow (the selection
  * Checkboxes), TableExpandButton and TableExpandedRow (a detail panel under a row), TableNoValue
  * ("—"), TableLoading (Skeleton rows) and TableEmpty (one row spanning every column, for an
  * EmptyState).
  *
  * State helpers: useTableSort (sorted rows and the sort props of each sortable TableHead) and
  * useTableSelection (the selected keys, select-all, Shift-click ranges; its count and clear go
- * straight into TableToolbar's selectedCount and onClearSelection). A sorted column is announced
+ * straight into the SelectionBar's count and onClear). A sorted column is announced
  * from the table's own status region ("Sorted by Amount (RWF), descending").
  *
  * Anatomy (Untitled UI's table and AlignUI's data table, measured; RSSB densities): crisp and dense.
@@ -37,7 +40,7 @@
  * title, the first column and the footer's count share one start line, and a table card beside a
  * Card lines up with it. Staff queues and logs use compact density; member and employer lists the default, comfortable.
  *
- * Needs: button.tsx, checkbox.tsx, dropdown-menu.tsx,
+ * Needs: button.tsx, checkbox.tsx,
  * icon.tsx, icon-data.ts, skeleton.tsx and spinner.tsx beside this file, the RSSB tokens
  * (tokens.css) and Tailwind preset (rssb-preset.cjs), Tailwind CSS 3.4+ and the cn helper.
  */
@@ -45,13 +48,12 @@ import * as React from "react";
 import { cn } from "@/lib/cn";
 import { Button } from "./button";
 import { Checkbox } from "./checkbox";
-import { DropdownMenu, DropdownMenuContent, DropdownMenuContextTrigger, DropdownMenuTrigger } from "./dropdown-menu";
 import { Icon } from "./icon";
 import { Skeleton } from "./skeleton";
 
 /** comfortable (default): rows at least 56, for member screens and most lists. compact: rows at least 44, for dense officer back-office tables with sm controls. */
 export type TableDensity = "comfortable" | "compact";
-/** scroll (default): below the md breakpoint the table keeps its columns and scrolls sideways inside its region; only for a wide data grid people compare across columns. stack: below md each row becomes a card of label / value pairs, the row actions on its last line; for any list whose columns do not fit a phone, staff queues and logs included. */
+/** scroll (default): below the md breakpoint the table keeps its columns and scrolls sideways inside its region; only for a wide data grid people compare across columns. stack: below md each row becomes a card of label / value pairs; for any list whose columns do not fit a phone, staff queues and logs included. */
 export type TableResponsive = "scroll" | "stack";
 /** start (default) for words; end for amounts, counts and dates compared down a column (tabular figures). */
 export type TableAlign = "start" | "end";
@@ -60,8 +62,6 @@ export type TableSort = "ascending" | "descending" | "none";
 
 /** The words the Table parts print, from the product's translation files. */
 export type TableText = {
-  /** The accessible name of a row's more Button: "More actions for claim CLM-0142". */
-  moreActions: (row: string) => string;
   /** The accessible name of a row's expand Button: "Show details of claim CLM-0142". */
   showDetails: (row: string) => string;
   /** What a screen reader hears for an empty cell: "None". */
@@ -76,7 +76,6 @@ export type TableText = {
 
 /** The English words. Pass a Partial<TableText> in text to translate. */
 export const defaultTableText: TableText = {
-  moreActions: (row) => `More actions for ${row}`,
   showDetails: (row) => `Show details of ${row}`,
   none: "None",
   selectRow: (row) => `Select ${row}`,
@@ -504,12 +503,12 @@ export type TableCellProps = Omit<React.TdHTMLAttributes<HTMLTableCellElement>, 
   primary?: boolean;
 };
 
-/** A body cell (<td>): caption-regular text-primary, one fact per cell. Cells with a Checkbox or TableRowActions shrink to their content. */
+/** A body cell (<td>): caption-regular text-primary, one fact per cell. Cells with a Checkbox or an expand Button shrink to their content. */
 export const TableCell = React.forwardRef<HTMLTableCellElement, TableCellProps>(function TableCell({ align = "start", primary = false, className, ...props }, ref) {
   const ctx = useTable("TableCell");
   const d = ctx.stack ? densityMd[ctx.density] : density[ctx.density];
   const table = cn(
-    "whitespace-nowrap border-b align-middle has-[[data-rssb=checkbox]]:w-0 has-[[data-rssb=table-row-actions]]:w-0 has-[[data-part=expand]]:w-0 has-[[data-part=expand]]:pe-0",
+    "whitespace-nowrap border-b align-middle has-[[data-rssb=checkbox]]:w-0 has-[[data-part=expand]]:w-0 has-[[data-part=expand]]:pe-0",
     "[tbody>tr:last-child>&]:border-b-0",
     colours.frame.border,
     align === "end" && "tabular-nums",
@@ -529,17 +528,13 @@ export const TableCell = React.forwardRef<HTMLTableCellElement, TableCellProps>(
         "before:shrink-0 before:text-start before:text-caption-medium before:text-secondary before:content-[attr(data-label)]",
         // (has- and [&…] variants out-rank md:, so they take max-md: and stop at 768.)
         "max-md:has-[[data-rssb=checkbox]]:basis-auto max-md:has-[[data-rssb=checkbox]]:py-0 max-md:has-[[data-rssb=checkbox]]:before:content-none max-md:has-[[data-part=expand]]:basis-auto max-md:has-[[data-part=expand]]:py-0 max-md:has-[[data-part=expand]]:before:content-none",
-        // The row actions take their own line at the end of the card, from its start, so a wide
-        // labelled Button ("View changes", "Resend") never runs over the title or the values. The
-        // line keeps the label lines' py-4 above it (the same gap as between them), none below.
-        "max-md:has-[[data-rssb=table-row-actions]]:order-last max-md:has-[[data-rssb=table-row-actions]]:justify-start max-md:has-[[data-rssb=table-row-actions]]:pb-0 max-md:has-[[data-rssb=table-row-actions]]:before:content-none",
         "max-md:[&[colspan]]:basis-full max-md:[&[colspan]]:justify-center max-md:[&[colspan]]:before:content-none",
-        // An empty cell (an action only some rows have) prints no label line in the card.
+        // An empty cell (a value only some rows have) prints no label line in the card.
         "max-md:empty:hidden",
         primary && "min-w-0 flex-1 basis-0 justify-start text-start text-content-bold before:content-none md:text-caption-regular",
         // From 768: a table cell.
         "md:table-cell md:basis-auto md:before:content-none",
-        "md:whitespace-nowrap md:border-b md:align-middle md:has-[[data-rssb=checkbox]]:w-0 md:has-[[data-rssb=table-row-actions]]:w-0 md:has-[[data-part=expand]]:w-0 md:[tbody>tr:last-child>&]:border-b-0",
+        "md:whitespace-nowrap md:border-b md:align-middle md:has-[[data-rssb=checkbox]]:w-0 md:has-[[data-part=expand]]:w-0 md:[tbody>tr:last-child>&]:border-b-0",
         colours.frame.border,
         align === "end" && "tabular-nums",
         d.cell,
@@ -567,78 +562,13 @@ export const TableNoValue = React.forwardRef<HTMLSpanElement, TableNoValueProps>
   );
 });
 
-/* ---- Row actions ------------------------------------------------------------------------------- */
-
-export type TableRowActionsProps = Omit<React.HTMLAttributes<HTMLDivElement>, "children" | "contextMenu"> & {
-  /** The row's name, put in the more Button's name: "claim CLM-0142" → "More actions for claim CLM-0142". */
-  label: string;
-  /** At most one visible labelled Button (ghost, sm), before the more Button: "View", "Pay". */
-  primaryAction?: React.ReactNode;
-  /** DropdownMenuItem elements for the menu; a delete item goes last, after a separator, and opens a confirmation. Leave out for a row with only primaryAction. */
-  children?: React.ReactNode;
-  /** Turns the more Button off, for example while rows are selected and the bulk actions apply. The right-click menu turns off with it. */
-  disabled?: boolean;
-  /** A right-click anywhere on the row (or Shift+F10 / the menu key inside it) opens the same menu at the pointer. For officer tables people work through all day; the more Button stays, as the way on touch and keyboard. A right-click on a link or selected text keeps the browser's menu. */
-  contextMenu?: boolean;
-};
-
-/** The actions at the end of a row: an optional labelled ghost Button, then a ghost more Button opening a Dropdown menu of the rest; with contextMenu, the same menu on a right-click of the row. */
-export const TableRowActions = React.forwardRef<HTMLDivElement, TableRowActionsProps>(function TableRowActions(
-  { label, primaryAction, children, disabled = false, contextMenu = false, className, ...props },
-  ref,
-) {
-  const ctx = useTable("TableRowActions");
-  // The row the right-click listens on: the <tr> around these actions, found as they mount.
-  const row = React.useRef<HTMLElement | null>(null);
-  const setRefs = React.useCallback(
-    (node: HTMLDivElement | null) => {
-      row.current = node?.closest("tr") ?? null;
-      if (typeof ref === "function") ref(node);
-      else if (ref) ref.current = node;
-    },
-    [ref],
-  );
-  return (
-    <div
-      ref={setRefs}
-      data-rssb="table-row-actions"
-      data-context-menu={contextMenu ? "" : undefined}
-      {...props}
-      className={cn(
-        "flex items-center justify-end gap-4",
-        // In a stacked card (below 768) the actions start the card's last line, and their Buttons are
-        // full touch targets: at least control-md-height (40) square, control-lg-height (48) under a
-        // coarse pointer, as a DropdownMenu item. A labelled first Button is pulled back by its own
-        // inline padding (button-sm-padding-x), so its label lines up with the values above; its
-        // hit area stays whole. The more Button (the menu trigger) is not pulled back.
-        ctx.stack &&
-          "max-md:flex-wrap max-md:justify-start max-md:gap-8 max-md:[&>[data-rssb=button]:first-child:not([aria-haspopup])]:-ms-[var(--rssb-button-sm-padding-x)] max-md:[&_[data-rssb=button]]:min-h-control-md-height max-md:[&_[data-rssb=button]]:min-w-control-md-height max-md:[@media(pointer:coarse)]:[&_[data-rssb=button]]:min-h-control-lg-height max-md:[@media(pointer:coarse)]:[&_[data-rssb=button]]:min-w-control-lg-height",
-        className,
-      )}
-    >
-      {primaryAction}
-      {children ? (
-        <DropdownMenu>
-          <DropdownMenuTrigger>
-            <Button variant="ghost" size="sm" iconOnly aria-label={ctx.text.moreActions(label)} disabled={disabled}>
-              <Icon name="more" />
-            </Button>
-          </DropdownMenuTrigger>
-          {contextMenu ? <DropdownMenuContextTrigger targetRef={row} label={ctx.text.moreActions(label)} disabled={disabled} /> : null}
-          <DropdownMenuContent align="end">{children}</DropdownMenuContent>
-        </DropdownMenu>
-      ) : null}
-    </div>
-  );
-});
-
 /* ---- Selection --------------------------------------------------------------------------------- */
 
 /** The selection of a table: which row keys are ticked, and the actions on them. From useTableSelection. */
 export type TableSelection = {
   /** The selected keys, in the order they were ticked. Rows on other pages stay selected. */
   selected: string[];
-  /** How many are selected: TableToolbar's selectedCount. */
+  /** How many are selected: the SelectionBar's count. */
   count: number;
   /** The header Checkbox's state over the rows shown now: true, false or "indeterminate". */
   allState: boolean | "indeterminate";
@@ -647,7 +577,7 @@ export type TableSelection = {
   toggle: (key: string, options?: { range?: boolean }) => void;
   /** Ticks every row shown now, or clears them when they are all ticked. */
   toggleAll: () => void;
-  /** Clears the selection: TableToolbar's onClearSelection. */
+  /** Clears the selection: the SelectionBar's onClear. */
   clear: () => void;
   /** Replaces the selection. */
   setSelected: (keys: string[]) => void;
@@ -662,7 +592,7 @@ export type UseTableSelectionOptions = {
   onSelectedChange?: (keys: string[]) => void;
 };
 
-/** Selection state for TableSelectAll, TableSelectRow, TableRow selected and TableToolbar. keys: the keys of the rows shown now, in their order (for select-all and Shift-click ranges). */
+/** Selection state for TableSelectAll, TableSelectRow, TableRow selected and the SelectionBar. keys: the keys of the rows shown now, in their order (for select-all and Shift-click ranges). */
 export function useTableSelection(keys: string[], options: UseTableSelectionOptions = {}): TableSelection {
   const { selected: selectedProp, defaultSelected = [], onSelectedChange } = options;
   const [own, setOwn] = React.useState<string[]>(defaultSelected);

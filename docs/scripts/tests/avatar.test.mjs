@@ -1,6 +1,9 @@
 // Avatar checks, run by npm run test:components (scaffolded by npm run new:component).
 // Sizes, shapes, initials, icons, colours and accessible names on the fixtures page; console and axe on
 // the docs page. DECISIONS-display D-AV1 (six sizes), D-AV2 (kind), D-AV3 (fallback), D-AV4 (no dot).
+// The letter: white (text-on-avatar) on its person's gradient (one of eight gradient-avatar-*, the same
+// for the same name), drawn in the monogram face actually loaded (UnifrakturMaguntia, or Cloister Black
+// where installed); the icon on the lavender fill (bg-avatar, text-avatar).
 import { axe, check, done, loadPlaywright, noConsoleErrors, open, registryUsesPreset, section } from "./_lib.mjs";
 
 section("SOURCE");
@@ -29,6 +32,17 @@ const tokenBg = (page, token) =>
     return c;
   }, token);
 
+const tokenImage = (page, token) =>
+  page.evaluate((t) => {
+    const probe = document.createElement("span");
+    probe.style.backgroundImage = `var(--rssb-${t})`;
+    document.body.append(probe);
+    const c = getComputedStyle(probe).backgroundImage;
+    probe.remove();
+    return c;
+  }, token);
+const TINTS = ["blue", "coral", "pink", "teal", "violet", "amber", "rose", "green"];
+
 const SIZES = { "2xs": 16, xs: 24, sm: 32, md: 40, lg: 48, xl: 64 };
 const LETTERS = { "2xs": 0, xs: 1, sm: 1, md: 1, lg: 1, xl: 1 };
 // One letter, half the box, in the monogram family (Cloister Black, else UnifrakturMaguntia), weight 400.
@@ -54,6 +68,8 @@ for (const scheme of ["light", "dark"]) {
         h: r.height,
         radius: parseFloat(s.borderTopLeftRadius),
         bg: s.backgroundColor,
+        image: s.backgroundImage,
+        tint: a.dataset.tint ?? null,
         color: s.color,
         text: ini?.textContent ?? "",
         style: is ? [parseFloat(is.fontSize), is.fontWeight] : null,
@@ -87,8 +103,36 @@ for (const scheme of ["light", "dark"]) {
     );
     check(icons.every((c) => c.icon.variant === "bold" && c.icon.faded === 0), `${size}: the fallback icon is bold (solid, one tone, no faded part) (${icons.map((c) => `${c.icon.variant}/${c.icon.faded}`).join(", ")})`);
   }
-  check(cells.every((c) => c.bg === fill && c.color === fg), `one lavender fill: bg-avatar ${fill}, letter and filled icon text-avatar ${fg}`);
+  const iconCells = cells.filter((c) => c.icon);
+  const letterCells = cells.filter((c) => c.text);
+  check(iconCells.every((c) => c.bg === fill && c.image === "none" && c.color === fg && c.tint === null), `the icon on the lavender fill: bg-avatar ${fill}, the filled icon text-avatar ${fg}, no gradient`);
+  const white = await tokenColour(page, "text-on-avatar");
+  const images = Object.fromEntries(await Promise.all(TINTS.map(async (t) => [t, await tokenImage(page, `gradient-avatar-${t}`)])));
+  check(
+    letterCells.length > 0 && letterCells.every((c) => TINTS.includes(c.tint) && c.image === images[c.tint] && c.color === white),
+    `a letter in white (text-on-avatar ${white}) on its person's gradient, gradient-avatar-<tint> (${[...new Set(letterCells.map((c) => c.tint))].join(", ")})`,
+  );
+  check(new Set(letterCells.filter((c) => c.id.startsWith("person")).map((c) => c.tint)).size === 1, "the same name, the same colour at every size");
   check(cells.every((c) => c.parts === "initials" || c.parts === "icon"), `no status dot or badge inside any avatar: one part, the initials or the icon (${[...new Set(cells.map((c) => c.parts))].join(" | ")})`);
+
+  section(`COLOUR PER PERSON (${scheme})`);
+  const tints = await page.evaluate(() => Object.fromEntries([...document.querySelectorAll('[data-case^="tint-"] [data-rssb="avatar"]')].map((a) => [a.parentElement.dataset.case, [a.dataset.tint, getComputedStyle(a).backgroundImage]])));
+  check(TINTS.every((t, i) => tints[`tint-${i}`]?.[0] === t && tints[`tint-${i}`]?.[1] === images[t]), `eight names, eight colours, each drawn with its token (${TINTS.map((_, i) => tints[`tint-${i}`]?.[0]).join(", ")})`);
+  check(tints["tint-again"]?.[0] === tints["tint-2"]?.[0], `the same name, spaced and cased differently, keeps its colour (${tints["tint-again"]?.[0]} = ${tints["tint-2"]?.[0]})`);
+
+  section(`MONOGRAM FACE (${scheme})`);
+  {
+    await page.evaluate(() => document.fonts.ready);
+    const cdp = await page.context().newCDPSession(page);
+    await cdp.send("DOM.enable");
+    await cdp.send("CSS.enable");
+    const { root } = await cdp.send("DOM.getDocument", { depth: -1 });
+    const { nodeId } = await cdp.send("DOM.querySelector", { nodeId: root.nodeId, selector: '[data-case="person-initials-md"] [data-part="initials"]' });
+    const { fonts } = await cdp.send("CSS.getPlatformFontsForNode", { nodeId });
+    const used = fonts.map((f) => f.familyName).join(", ");
+    check(fonts.length > 0 && fonts.every((f) => /UnifrakturMaguntia|Cloister Black/i.test(f.familyName)), `the letter is drawn in the blackletter face, not a serif fallback (${used})`);
+    await cdp.detach();
+  }
 
   if (scheme === "light") {
     section("INITIALS RULE");

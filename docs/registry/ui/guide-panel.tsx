@@ -20,6 +20,7 @@
  * A non-modal dialog named "Helper": focus goes to the ask field when it opens, Escape closes it and
  * returns focus to the launcher, the page behind stays usable and is not dimmed. Below 640 it is a
  * bottom sheet, full width, up to 85% of the height, with a grab handle (drag it down to close).
+ * While a Selection bar floats on a phone, the launcher (and the orb on it) sits space-8 above it.
  *
  * Needs: React 19, the RSSB Guide (guide.tsx: GuideOrb and the types), Icon (icon.tsx, icon-data.ts),
  * the RSSB tokens and Tailwind preset, and the cn helper.
@@ -235,6 +236,27 @@ const SIZE_52 = "size-[calc(var(--rssb-space-48)+var(--rssb-space-4))]";
 /* ---- The panel ------------------------------------------------------------------------------------- */
 
 /**
+ * How far a floating Selection bar's top edge is from the bottom of the window (null without one):
+ * the bar writes it to --selection-bar-offset on the page root while it shows.
+ */
+function useSelectionBarOffset(active: boolean) {
+  const [offset, setOffset] = React.useState<number | null>(null);
+  React.useEffect(() => {
+    if (!active) return;
+    const root = document.documentElement;
+    const read = () => {
+      const value = parseFloat(root.style.getPropertyValue("--selection-bar-offset"));
+      setOffset(Number.isFinite(value) ? value : null);
+    };
+    read();
+    const observer = new MutationObserver(read);
+    observer.observe(root, { attributes: true, attributeFilter: ["style"] });
+    return () => observer.disconnect();
+  }, [active]);
+  return offset;
+}
+
+/**
  * The helper's home: the launcher and the panel. Draw it through the Guide's panel slot; the engine
  * opens and closes it, flies the orb between the launcher, the header and the page, and folds the
  * panel when the orb leaps out.
@@ -247,6 +269,7 @@ export function GuidePanel(props: GuidePanelProps) {
   const askRef = React.useRef<HTMLInputElement | null>(null);
   const titleId = React.useId();
   const tabsId = React.useId();
+  const barOffset = useSelectionBarOffset(!inline);
 
   // The engine asks for a tab (Messages when the panel opens mid-goal).
   React.useEffect(() => {
@@ -463,12 +486,17 @@ export function GuidePanel(props: GuidePanelProps) {
           aria-label={props.words.helper}
           aria-expanded={open}
           aria-haspopup="dialog"
+          style={barOffset !== null ? ({ "--guide-launcher-lift": `${barOffset}px` } as React.CSSProperties) : undefined}
           onClick={() => {
             props.onPress?.();
             onToggle();
           }}
           className={cn(
-            "fixed bottom-16 end-16 z-toast cursor-pointer items-center justify-center rounded-full border-0 bg-transparent p-0 font-sans focus-visible:focus-ring sm:bottom-24 sm:end-24",
+            // On a phone it sits space-8 above a floating Selection bar (lift: the bar's top edge from
+            // the bottom of the window), else space-16 from the bottom; it moves with the bar, no
+            // movement under reduced motion. From 640 the bar floats in the middle and the corner stays.
+            "fixed bottom-[calc(var(--guide-launcher-lift,var(--rssb-space-8))_+_var(--rssb-space-8))] end-16 z-toast cursor-pointer items-center justify-center rounded-full border-0 bg-transparent p-0 font-sans focus-visible:focus-ring sm:bottom-24 sm:end-24",
+            "transition-[bottom] duration-fast ease-standard motion-reduce:transition-none",
             // On a phone the open sheet covers the corner and has its own close: the launcher steps aside.
             open ? "hidden sm:inline-flex" : "inline-flex",
             orbAway && !open ? "invisible" : null,

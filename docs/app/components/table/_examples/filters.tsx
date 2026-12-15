@@ -67,9 +67,6 @@ export function ApplicationsWithFilters() {
             <TableHead>Benefit</TableHead>
             <TableHead>Submitted on</TableHead>
             <TableHead>Status</TableHead>
-            <TableHead>
-              <span className="sr-only">Actions</span>
-            </TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -101,11 +98,6 @@ export function ApplicationsWithFilters() {
                 <TableCell>{a.submitted}</TableCell>
                 <TableCell>
                   <Badge variant={TONE[a.status]}>{a.status}</Badge>
-                </TableCell>
-                <TableCell>
-                  <Button variant="outline" size="sm">
-                    Review
-                  </Button>
                 </TableCell>
               </TableRow>
             ))

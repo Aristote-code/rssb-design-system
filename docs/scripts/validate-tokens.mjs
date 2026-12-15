@@ -235,8 +235,8 @@ for (const t of json.shadow.tokens) {
 
 // ---- Gradients and blur -------------------------------------------------------------------------
 // A gradient is a whole linear-gradient() or radial-gradient() with hex stops only (no var(), no
-// rgb()): its exact Figma stops. Every text token its "text" list names must exist (check:contrast
-// reads them against every stop).
+// rgb()): its exact Figma stops. Every text token its "text" (and "decorative") list names must exist
+// (check:contrast reads them against every stop).
 for (const t of json.gradient?.tokens ?? []) {
   if (!/^gradient-[a-z-]+$/.test(t.name)) err(`gradient/${t.name}: name must be gradient-<job>`);
   for (const th of themes) {
@@ -247,8 +247,14 @@ for (const t of json.gradient?.tokens ?? []) {
       if (![...val.matchAll(/#[0-9a-f]{3,8}\b/gi)].every((m) => HEX.test(m[0]))) err(`gradient/${t.name}.${th}: bad hex stop`);
     }
   }
-  if (!Array.isArray(t.text) || !t.text.length) err(`gradient/${t.name}: "text" must list the text tokens read on it`);
-  else for (const n of t.text) if (!colour.has(n) || !n.startsWith("text-")) err(`gradient/${t.name}: text token ${n} does not exist`);
+  // "decorative": text drawn on it only as decoration (the Avatar's letter, aria-hidden beside the
+  // printed name); check:contrast holds it to a visibility floor instead of 4.5:1. A gradient lists
+  // the text read on it, or its decorative text, or both.
+  const read = t.text ?? [];
+  const deco = t.decorative ?? [];
+  if (!Array.isArray(read) || !Array.isArray(deco) || !(read.length + deco.length)) err(`gradient/${t.name}: "text" must list the text tokens read on it ("decorative" the ones drawn on it only as decoration)`);
+  else for (const n of [...read, ...deco]) if (!colour.has(n) || !n.startsWith("text-")) err(`gradient/${t.name}: text token ${n} does not exist`);
+  for (const n of deco) if (!/Exempt/.test(colour.get(n)?.usage ?? "")) err(`gradient/${t.name}: decorative text ${n} must say in its usage note that it is exempt from the minimum, and why`);
   for (const n of t.marks ?? []) if (!colour.has(n) || !/^(border|icon|text)-/.test(n)) err(`gradient/${t.name}: mark token ${n} is not a border, icon or text token (a text colour used for an icon)`);
 }
 for (const t of json.blur?.tokens ?? []) if (!PX.test(t.value)) err(`blur/${t.name}: value must be px (${t.value})`);

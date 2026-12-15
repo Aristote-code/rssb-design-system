@@ -77,7 +77,7 @@
     },
     {
       "id": "combobox",
-      "relation": "A filter with a long list (district, employer) goes in FilterBarMore as a Combobox."
+      "relation": "A list of hundreds (employer, sector) goes in FilterBarMore as a Combobox; a FilterMenu of more than 7 values has the Dropdown menu's search field."
     }
   ],
   "propAliases": {

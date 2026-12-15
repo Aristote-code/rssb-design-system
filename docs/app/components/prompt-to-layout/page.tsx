@@ -90,7 +90,7 @@ const PRODUCTS: { id: string; title: string; intents: Intent[] }[] = [
       { prompt: "check a patient's CBHI cover", layout: "L1", pattern: "lookup", parts: "Lookup, LookupResult, DescriptionList, Button Confirm visit" },
       { prompt: "submit a health facility claim", layout: "L5", pattern: "form-wizard", parts: "FormWizard, Table of lines, AmountInput, SummaryTotal" },
       { prompt: "health facility claims list", layout: "L2", pattern: "list-page", parts: "TableToolbar, SearchField, FilterMenu, Table, Badge, Pagination, EmptyState" },
-      { prompt: "returned claims to fix", layout: "L2", pattern: "list-page", parts: "Table filtered to Returned, Badge, row action Fix, Record detail per claim" },
+      { prompt: "returned claims to fix", layout: "L2", pattern: "list-page", parts: "Table filtered to Returned, Badge, the claim link opening its Record detail with Fix" },
       { prompt: "medical claims paid report", layout: "L2", pattern: "statements", parts: "SegmentedControl period, Card with Chart, Table with TableToolbar, Export, Print" },
     ],
   },
@@ -151,7 +151,7 @@ const PRODUCTS: { id: string; title: string; intents: Intent[] }[] = [
       { prompt: "staff dashboard / work overview", layout: "L6", pattern: "dashboard", parts: "StatCard banner, up to six StatCards with trend, ListRowCard shortcuts, one Chart" },
       { prompt: "maker-checker review", layout: "L4", pattern: "review-and-decide", parts: "What changed Table, DescriptionList, Timeline decision log, work-gated Approve" },
       { prompt: "review each uploaded document", layout: "L4", pattern: "review-and-decide", parts: "DocumentItem, Drawer with DocumentViewer and RadioGroup, reviewed count" },
-      { prompt: "assign cases to officers", layout: "L2", pattern: "list-page", parts: "Table with row selection, TableToolbar bulk Assign, Modal with SearchField and CardSelectable" },
+      { prompt: "assign cases to officers", layout: "L2", pattern: "list-page", parts: "Table with row selection, Assign in the Selection bar, Modal with SearchField and CardSelectable" },
       { prompt: "resolve duplicate members", layout: "L4", pattern: "reconciliation", parts: "Comparison Table, Badge Same or Differs, CardSelectable, Modal" },
       { prompt: "unassigned and overdue cases", layout: "L2", pattern: "list-page", parts: "StatCard tiles, FilterMenu, Table, Badge, Pagination" },
     ],
@@ -205,7 +205,7 @@ const REWRITES: { asked: string; layout: string; build: React.ReactNode }[] = [
     layout: "L2 List or queue, staff",
     build: (
       <>
-        List page pattern: PageHeader with the count; StatCard tiles for what is waiting; the Table with its TableToolbar (title, SearchField sm, two to four FilterMenus, bulk Assign); Badge
+        List page pattern: PageHeader with the count; StatCard tiles for what is waiting; the Table with its TableToolbar (title, SearchField sm, two to four FilterMenus); a Selection bar with Assign for ticked rows; Badge
         status with its icon; Pagination; EmptyState and no-results states. A claim opens its Record detail; deciding is Review and decide.
       </>
     ),

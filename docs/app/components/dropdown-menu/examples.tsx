@@ -710,12 +710,65 @@ export function LongMenuExample() {
             Download a statement
           </Button>
         </DropdownMenuTrigger>
-        <DropdownMenuContent>
+        <DropdownMenuContent text={{ search: "Search months" }}>
           {MONTHS.map((m) => (
             <DropdownMenuItem key={m} trailingText="2026" onSelect={choose(`${m} 2026 statement`)}>
               {m}
             </DropdownMenuItem>
           ))}
+        </DropdownMenuContent>
+      </DropdownMenu>
+      {status}
+    </Demo>
+  );
+}
+
+const PEOPLE = [
+  { id: "alice", name: "Mukamana Alice", role: "Senior claims officer" },
+  { id: "patrick", name: "Habineza Patrick", role: "Claims officer" },
+  { id: "claudine", name: "Uwera Claudine", role: "Claims officer" },
+  { id: "eric", name: "Habimana Eric", role: "Medical adviser" },
+  { id: "solange", name: "Kayitesi Solange", role: "Pension officer" },
+  { id: "jean", name: "Niyonzima Jean", role: "Pension officer" },
+  { id: "grace", name: "Ingabire Grace", role: "Claims officer" },
+  { id: "olivier", name: "Mugisha Olivier", role: "Compliance officer" },
+  { id: "diane", name: "Uwimana Diane", role: "Operations supervisor" },
+  { id: "emmanuel", name: "Nshimiyimana Emmanuel", role: "Claims officer" },
+];
+const TEAMS = [
+  { id: "claims", name: "Claims review", members: "6 officers" },
+  { id: "pensions", name: "Pension payments", members: "4 officers" },
+  { id: "medical", name: "Medical board", members: "5 members" },
+];
+
+export function SearchPeopleExample() {
+  const { choose, status } = useChoice();
+  return (
+    <Demo>
+      <DropdownMenu>
+        <DropdownMenuTrigger>
+          <Button variant="outline" leadingIcon="user-add">
+            Assign case
+          </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent text={{ search: "Search people and teams" }}>
+          <DropdownMenuGroup>
+            <DropdownMenuLabel>People</DropdownMenuLabel>
+            {PEOPLE.map((p) => (
+              <DropdownMenuItem key={p.id} avatar={{ name: p.name }} description={p.role} onSelect={choose(`Assigned to ${p.name}`)}>
+                {p.name}
+              </DropdownMenuItem>
+            ))}
+          </DropdownMenuGroup>
+          <DropdownMenuSeparator />
+          <DropdownMenuGroup>
+            <DropdownMenuLabel>Teams</DropdownMenuLabel>
+            {TEAMS.map((t) => (
+              <DropdownMenuItem key={t.id} avatar={{ name: t.name }} description={t.members} onSelect={choose(`Assigned to ${t.name}`)}>
+                {t.name}
+              </DropdownMenuItem>
+            ))}
+          </DropdownMenuGroup>
         </DropdownMenuContent>
       </DropdownMenu>
       {status}
@@ -764,64 +817,38 @@ const CLAIMS = [
   { id: "CLM-0157", type: "Medical", status: "In review", amount: "RWF 38,500" },
 ];
 
-export function RowActionsExample() {
+/* The more menu of one claim, at the end of its record's header (a Table row has none: its link opens this record). */
+export function ClaimActionsExample() {
   const { choose, status } = useChoice();
+  const c = CLAIMS[0];
   return (
     <Demo align="stretch">
-      {/* Scrolls sideways when the screen is narrower than the table. */}
-      <div className="overflow-x-auto">
-        <table className="w-full border-collapse text-left">
-          <caption className="pb-8 text-left text-caption-bold text-secondary">Your claims</caption>
-          <thead>
-            <tr className="border-b border-default bg-subtle">
-              <th scope="col" className="px-16 py-8 text-caption-bold text-secondary">
-                Claim
-              </th>
-              <th scope="col" className="px-16 py-8 text-caption-bold text-secondary">
-                Status
-              </th>
-              <th scope="col" className="px-16 py-8 text-right text-caption-bold text-secondary">
-                Amount
-              </th>
-              <th scope="col" className="px-16 py-8 text-right text-caption-bold text-secondary">
-                <span className="sr-only">Actions</span>
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {CLAIMS.map((c) => (
-              <tr key={c.id} className="border-b border-default">
-                <td className="px-16 py-8 text-caption-regular text-primary">
-                  {c.id}
-                  <span className="block text-caption-regular text-muted">{c.type}</span>
-                </td>
-                <td className="px-16 py-8 text-caption-regular text-primary">{c.status}</td>
-                <td className="px-16 py-8 text-right text-caption-regular text-primary">{c.amount}</td>
-                <td className="px-16 py-8 text-right">
-                  <DropdownMenu>
-                    <DropdownMenuTrigger>
-                      <Button variant="ghost" size="sm" iconOnly aria-label={`More actions for claim ${c.id}`}>
-                        <Icon name="more" />
-                      </Button>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end">
-                      <DropdownMenuItem leadingIcon="eye" asChild>
-                        <a href={`#claim-${c.id.toLowerCase()}`}>View claim</a>
-                      </DropdownMenuItem>
-                      <DropdownMenuItem leadingIcon="document-download" trailingText="PDF" onSelect={choose(`Download receipt for ${c.id}`)}>
-                        Download receipt
-                      </DropdownMenuItem>
-                      <DropdownMenuSeparator />
-                      <DropdownMenuItem variant="destructive" leadingIcon="trash" onSelect={choose(`Delete claim ${c.id} (opens the Delete claim? confirmation)`)}>
-                        Delete claim
-                      </DropdownMenuItem>
-                    </DropdownMenuContent>
-                  </DropdownMenu>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+      <div className="flex items-start justify-between gap-16">
+        <div className="grid gap-4">
+          <h3 className="m-0 text-highlight-medium text-primary">Claim {c.id}</h3>
+          <p className="m-0 text-caption-regular text-secondary">
+            {c.type} · {c.status} · {c.amount}
+          </p>
+        </div>
+        <DropdownMenu>
+          <DropdownMenuTrigger>
+            <Button variant="outline" iconOnly aria-label={`More actions for claim ${c.id}`}>
+              <Icon name="more" />
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end">
+            <DropdownMenuItem leadingIcon="document-download" trailingText="PDF" onSelect={choose(`Download receipt for ${c.id}`)}>
+              Download receipt
+            </DropdownMenuItem>
+            <DropdownMenuItem leadingIcon="copy" onSelect={choose(`Copy the reference ${c.id}`)}>
+              Copy reference
+            </DropdownMenuItem>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem variant="destructive" leadingIcon="trash" onSelect={choose(`Delete claim ${c.id} (opens the Delete claim? confirmation)`)}>
+              Delete claim
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
       </div>
       {status}
     </Demo>
@@ -876,72 +903,48 @@ const EMPLOYEES = [
   { id: "EMP-2063", name: "Eric Nshimiyimana", role: "Cashier", status: "Suspended" },
 ];
 
-export function EmployerRosterExample() {
+/* Each employee's record offers only the action that fits its state: Suspend or Resume, never both. */
+export function EmployeeActionsExample() {
   const { choose, status } = useChoice();
   return (
     <Demo align="stretch">
-      {/* Scrolls sideways when the screen is narrower than the table. */}
-      <div className="overflow-x-auto">
-        <table className="w-full border-collapse text-left">
-          <caption className="pb-8 text-left text-caption-bold text-secondary">Employees on your roster</caption>
-          <thead>
-            <tr className="border-b border-default bg-subtle">
-              <th scope="col" className="px-16 py-8 text-caption-bold text-secondary">
-                Employee
-              </th>
-              <th scope="col" className="px-16 py-8 text-caption-bold text-secondary">
-                Contributions
-              </th>
-              <th scope="col" className="px-16 py-8 text-right text-caption-bold text-secondary">
-                <span className="sr-only">Actions</span>
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {EMPLOYEES.map((e) => (
-              <tr key={e.id} className="border-b border-default">
-                <td className="px-16 py-8 text-caption-regular text-primary">
-                  {e.name}
-                  <span className="block text-caption-regular text-muted">
-                    {e.id} · {e.role}
-                  </span>
-                </td>
-                <td className="px-16 py-8 text-caption-regular text-primary">{e.status}</td>
-                <td className="px-16 py-8 text-right">
-                  <DropdownMenu>
-                    <DropdownMenuTrigger>
-                      <Button variant="ghost" size="sm" iconOnly aria-label={`More actions for ${e.name}`}>
-                        <Icon name="more" />
-                      </Button>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end">
-                      <DropdownMenuItem leadingIcon="eye" asChild>
-                        <a href={`#employee-${e.id.toLowerCase()}`}>View employee</a>
-                      </DropdownMenuItem>
-                      <DropdownMenuItem leadingIcon="user-edit" onSelect={choose(`Edit details of ${e.name}`)}>
-                        Edit details
-                      </DropdownMenuItem>
-                      {e.status === "Suspended" ? (
-                        <DropdownMenuItem leadingIcon="refresh" onSelect={choose(`Resume contributions for ${e.name} (opens a confirmation)`)}>
-                          Resume contributions
-                        </DropdownMenuItem>
-                      ) : (
-                        <DropdownMenuItem leadingIcon="minus-circle" onSelect={choose(`Suspend contributions for ${e.name} (opens the Suspend contributions? dialog)`)}>
-                          Suspend contributions
-                        </DropdownMenuItem>
-                      )}
-                      <DropdownMenuSeparator />
-                      <DropdownMenuItem variant="destructive" leadingIcon="trash" onSelect={choose(`Remove ${e.name} from the roster (opens a confirmation)`)}>
-                        Remove from roster
-                      </DropdownMenuItem>
-                    </DropdownMenuContent>
-                  </DropdownMenu>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <ul className="m-0 grid list-none gap-24 p-0">
+        {EMPLOYEES.slice(1).map((e) => (
+          <li key={e.id} className="flex items-start justify-between gap-16">
+            <div className="grid gap-4">
+              <h3 className="m-0 text-highlight-medium text-primary">{e.name}</h3>
+              <p className="m-0 text-caption-regular text-secondary">
+                {e.id} · {e.role} · {e.status}
+              </p>
+            </div>
+            <DropdownMenu>
+              <DropdownMenuTrigger>
+                <Button variant="outline" iconOnly aria-label={`More actions for ${e.name}`}>
+                  <Icon name="more" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                <DropdownMenuItem leadingIcon="user-edit" onSelect={choose(`Edit details of ${e.name}`)}>
+                  Edit details
+                </DropdownMenuItem>
+                {e.status === "Suspended" ? (
+                  <DropdownMenuItem leadingIcon="refresh" onSelect={choose(`Resume contributions for ${e.name} (opens a confirmation)`)}>
+                    Resume contributions
+                  </DropdownMenuItem>
+                ) : (
+                  <DropdownMenuItem leadingIcon="minus-circle" onSelect={choose(`Suspend contributions for ${e.name} (opens the Suspend contributions? dialog)`)}>
+                    Suspend contributions
+                  </DropdownMenuItem>
+                )}
+                <DropdownMenuSeparator />
+                <DropdownMenuItem variant="destructive" leadingIcon="trash" onSelect={choose(`Remove ${e.name} from the roster (opens a confirmation)`)}>
+                  Remove from roster
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </li>
+        ))}
+      </ul>
       {status}
     </Demo>
   );

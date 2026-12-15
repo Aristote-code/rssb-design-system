@@ -3,7 +3,7 @@
   "name": "Avatar",
   "title": "Avatar",
   "status": "approved",
-  "summary": "A person (a circle) or an organisation (a rounded square) shown as a small mark beside or in place of their name: the first letter of the name in the monogram face (Cloister Black), or an icon when there is no name. Not interactive and never a status.",
+  "summary": "A person (a circle) or an organisation (a rounded square) shown as a small mark beside or in place of their name: the first letter of the name in the monogram face (Cloister Black), white on the person's own colour, or an icon when there is no name. Not interactive and never a status.",
   "group": "display",
   "page": "/components/avatar",
   "keywords": [
@@ -51,7 +51,7 @@
   "states": {
     "default": {
       "trigger": "At rest. The avatar is not interactive: no hover, focus or pressed state.",
-      "behaviour": "Fill bg-avatar; initials or icon in text-secondary. A person is round (radius-full); an organisation is a rounded square (radius-sm at 16 and 24, radius-md from 32)."
+      "behaviour": "A letter: white (text-on-avatar) on the person's gradient, one of eight (bg-gradient-avatar-blue, coral, pink, teal, violet, amber, rose, green) picked by a stable hash of the name. The icon: text-avatar on the lavender bg-avatar. A person is round (radius-full); an organisation is a rounded square (radius-sm at 16 and 24, radius-md from 32)."
     },
     "image-loading": {
       "trigger": "src is set and the image has not loaded yet.",
@@ -78,7 +78,7 @@
     "A named avatar is an image: role=\"img\" with aria-label set to the name (\"Uwase Mutoni\"), never \"Profile picture of ...\". The letters, the icon and the image inside are hidden from screen readers.",
     "When the name is printed beside the avatar, set decorative: the avatar gets aria-hidden=\"true\" and the name is read once, from the text. An avatar without a name is hidden too.",
     "Not interactive: no tab stop, no hover, no tooltip. To open a profile, make the name a link; for the signed-in person's menu use the User chip.",
-    "Initials are text-secondary on bg-avatar (6.80:1 light, 5.56:1 dark). Shape, not colour, tells a person (circle) from an organisation (rounded square); there is no status dot and no colour per person.",
+    "The letter is decorative: hidden from screen readers, white on the person's gradient (2:1 or more on every stop, exempt from 4.5:1 as decoration; the name is the text that is read). The icon is text-avatar on bg-avatar (7.61:1 light, 8.99:1 dark). The colour is picked from the name and means nothing: shape, not colour, tells a person (circle) from an organisation (rounded square), and there is no status dot.",
     "Initials keep the language's letters (é, É) by upper-casing with lang."
   ],
   "related": [
@@ -107,8 +107,8 @@
     "rounded": "kind (person is round, organisation a rounded square)",
     "isDecorative": "decorative",
     "status": "nothing: an avatar has no status dot; put the status in words in a Badge beside the name",
-    "color": "nothing: one neutral fill (bg-avatar) for everyone",
-    "colour": "nothing: one neutral fill (bg-avatar) for everyone",
+    "color": "nothing: the avatar picks the person's colour from the name",
+    "colour": "nothing: the avatar picks the person's colour from the name",
     "onClick": "nothing: an avatar is not a control; make the name a link, or use the User chip for the account menu"
   },
   "valueAliases": {

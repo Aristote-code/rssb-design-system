@@ -17,9 +17,9 @@ export function Example() {
    - `secondary`: a useful second action beside the primary (Save draft).
    - `outline`: neutral actions (Back, Cancel) and the safe choice beside a destructive button. White, a soft grey edge (`border-soft`), a faint shadow and a grey label: calm next to the primary.
    - `tertiary`: a lighter brand action that adds to the task (Add another dependant). Indigo label.
-   - `ghost`: actions that repeat in table rows, cards and toolbars (Edit, View details). Grey label, a faint grey fill on hover.
+   - `ghost`: actions that repeat on cards and in toolbars (Edit, View details). Grey label, a faint grey fill on hover. A Table row holds no Buttons: its link opens the record, and ticked rows act through the [Selection bar](selection-bar.md).
    - `link`: an inline or footer action that must line up with text: the forward action in a card footer (Pay contribution), a follow-up beside a line of text (Change date). No padding, fill or edge; an underlined indigo label (`text-link`), so its first letter or leading icon is its left edge. Navigation renders an `<a>` with `asChild`.
-   - Tertiary or ghost? If it appears once and moves the task on, `tertiary`. If it repeats per row or card, `ghost`. If it must line up with the text above or around it, `link`.
+   - Tertiary or ghost? If it appears once and moves the task on, `tertiary`. If it repeats per card, `ghost`. If it must line up with the text above or around it, `link`.
    - `primary` is the action gradient (`gradient-action`, Figma's `#4023ff` over `#1c099a`, eased) with a white label, over a solid `bg-primary` fallback (forced colours, print); its own 1 pixel border in the gradient's deep end (`border-action`), a 1 pixel lit edge just inside it (`border-action-edge`, faded from the top to clear by the middle) and a small drop at rest (`shadow-action-rest`) finish it, after AlignUI's fancy button; every layer inside the border (the gradient, the lit edge, the hover and pressed veils) takes the inner radius, so the corners are concentric; hover lays a light veil over it, pressed a dark one and loses the drop (as on keyboard focus, so the focus ring's gap stays clear); disabled is flat, with no edge and no shadow. The focus ring sits outside all of it. Every main button takes it: never paint it yourself, never another gradient on a button.
    - `on-brand`: the one action on a brand gradient surface (a [PromoCard](promo-card.md), the [MemberSummary](member-summary.md), a sign-in page's brand panel): the flat bright accent (`bg-brand-accent`) with the white focus ring, because a gradient button would vanish on a gradient. `on-brand-ghost`: a quiet control there (Show, Copy, Dismiss). Both only on a gradient (lint `on-brand-surface`).
      Do: `<PromoCard size="banner" title="Save for your retirement" description="Join the voluntary scheme." action={<Button variant="on-brand">Join the scheme</Button>} />`
@@ -149,31 +149,24 @@ export function DeleteClaimFooter({ deleting, onKeep, onDelete }: { deleting: bo
 }
 ```
 
-### Table row actions
+### Actions on ticked rows
 
-Repeated actions are ghost and sm; each one is tied to its row for screen readers.
+Rows carry no Buttons. Tick rows and the Selection bar holds the actions for all of them: sm Buttons with an icon and a verb, a destructive one last in red, which opens a confirmation.
 
 ```tsx
-import { Button } from "@/components/ui/button";
+import { SelectionBar } from "@/components/ui/selection-bar";
 
-export function DependantRow({ id, name, relation, onEdit, onView }: { id: string; name: string; relation: string; onEdit: () => void; onView: () => void }) {
+export function DependantsSelection({ count, onClear, onDownload, onAskRemove }: { count: number; onClear: () => void; onDownload: () => void; onAskRemove: () => void }) {
   return (
-    <tr className="hover:bg-subtle">
-      <td id={`dependant-${id}`} className="px-12 text-primary">
-        {name}
-      </td>
-      <td className="px-12 text-secondary">{relation}</td>
-      <td className="px-12">
-        <div className="flex justify-end gap-4">
-          <Button variant="ghost" size="sm" onClick={onEdit} aria-describedby={`dependant-${id}`}>
-            Edit
-          </Button>
-          <Button variant="ghost" size="sm" onClick={onView} aria-describedby={`dependant-${id}`}>
-            View details
-          </Button>
-        </div>
-      </td>
-    </tr>
+    <SelectionBar
+      label="Selected dependants"
+      count={count}
+      onClear={onClear}
+      actions={[
+        { id: "certificates", label: "Download certificates", icon: "document-download", onSelect: onDownload },
+        { id: "remove", label: "Remove", icon: "user-remove", destructive: true, onSelect: onAskRemove },
+      ]}
+    />
   );
 }
 ```
@@ -371,15 +364,15 @@ export function ClaimRow({ onDelete }: { onDelete: () => void }) {
 }
 ```
 
-Fix: the row offers a quiet action that opens the confirmation: a `ghost` `sm` button, or an item in the row's actions menu when there is one. The solid red button lives only in that dialog (see "Dialog footer: the last step of a confirmation"). The outlined red `destructive` button is for a single destructive action on a page, a card or a menu, never repeated on every row.
+Fix: the row holds no actions. Its link opens the claim, where an outlined red `destructive` Button opens the confirmation; ticked rows are deleted from the [Selection bar](selection-bar.md)'s destructive action, which confirms too. The solid red button lives only in that dialog (see "Dialog footer: the last step of a confirmation"). The outlined red `destructive` button is for a single destructive action on a page, a card or a menu, never repeated on every row.
 
 ```tsx
 import { Button } from "@/components/ui/button";
 
-export function ClaimRow({ claimId, onAskDelete }: { claimId: string; onAskDelete: () => void }) {
+export function ClaimDeleteAction({ onAskDelete }: { onAskDelete: () => void }) {
   return (
-    <div className="flex justify-end gap-4">
-      <Button variant="ghost" size="sm" onClick={onAskDelete} aria-describedby={`claim-${claimId}`}>
+    <div className="flex justify-end gap-8">
+      <Button variant="destructive" leadingIcon="trash" onClick={onAskDelete}>
         Delete claim
       </Button>
     </div>

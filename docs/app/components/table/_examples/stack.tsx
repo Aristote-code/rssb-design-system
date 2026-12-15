@@ -1,6 +1,5 @@
 import { Badge } from "@/registry/ui/badge";
-import { DropdownMenuItem } from "@/registry/ui/dropdown-menu";
-import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow, TableRowActions } from "@/registry/ui/table";
+import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "@/registry/ui/table";
 import { Link } from "@/registry/ui/link";
 
 const CLAIMS = [
@@ -20,9 +19,6 @@ export function MemberClaimsStack() {
           <TableHead hideInStack>Submitted on</TableHead>
           <TableHead align="end">Amount (RWF)</TableHead>
           <TableHead>Status</TableHead>
-          <TableHead>
-            <span className="sr-only">Actions</span>
-          </TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -38,12 +34,6 @@ export function MemberClaimsStack() {
             <TableCell align="end">{c.amount.toLocaleString("en-US")}</TableCell>
             <TableCell>
               <Badge variant={c.status === "Paid" ? "success" : c.status === "Needs documents" ? "warning" : "primary"}>{c.status}</Badge>
-            </TableCell>
-            <TableCell>
-              <TableRowActions label={`claim ${c.id}`}>
-                <DropdownMenuItem leadingIcon="eye">View claim</DropdownMenuItem>
-                <DropdownMenuItem leadingIcon="document-download">Download receipt</DropdownMenuItem>
-              </TableRowActions>
             </TableCell>
           </TableRow>
         ))}

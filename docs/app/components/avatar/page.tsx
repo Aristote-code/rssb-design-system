@@ -19,6 +19,7 @@ import { NamesAsStored } from "./_examples/names";
 import { Employer } from "./_examples/organisation";
 import { UnnamedEmployer } from "./_examples/organisation-icon";
 import { PensionPaidTo } from "./_examples/pension-bank";
+import { PersonColours } from "./_examples/colours";
 import { MemberProfileHeader } from "./_examples/profile-header";
 import { SizeTiny } from "./_examples/size-2xs";
 import { SizeLg } from "./_examples/size-lg";
@@ -62,11 +63,22 @@ export default function AvatarPage() {
       id: "initials",
       title: "Letter",
       notes: [
-        "With a name, the avatar shows the first letter of its first two words, as the name is stored: Uwase Mutoni is UM. One neutral fill for everyone, so no colour suggests a status.",
+        "With a name, the avatar shows the first letter of the name, as it is stored, in white on the person's colour: Uwase Mutoni is U.",
       ],
       a11y: 'The avatar is an image named by the name: role="img" with aria-label="Uwase Mutoni". The letters themselves are hidden from screen readers.',
       code: source("initials"),
       render: <ExampleWidth id="initials"><Initials /></ExampleWidth>,
+    },
+    {
+      id: "colours",
+      title: "A colour per person",
+      notes: [
+        "Each name falls on one of eight colours, picked from the name itself: the same person has the same colour on every screen and every visit, so people are easy to tell apart down a list. You never choose the colour.",
+        "The colour says nothing about the person: a status is always a Badge with words.",
+      ],
+      a11y: "The letter is decoration: the name beside it is what is read, and the colour carries no meaning.",
+      code: source("colours"),
+      render: <ExampleWidth id="colours"><PersonColours /></ExampleWidth>,
     },
     {
       id: "icon",
@@ -97,7 +109,7 @@ export default function AvatarPage() {
       title: "Names as stored",
       notes: [
         "The letter is the first letter of the name as it is stored, often the family name: Niyonshuti Kagaba Etienne is N.",
-        "Letters are upper-cased for the language in lang, so accented letters keep their accent: Élise Ndayisaba is ÉN.",
+        "Letters are upper-cased for the language in lang, so accented letters keep their accent: Élise Ndayisaba is É.",
       ],
       code: source("names"),
       render: <ExampleWidth id="names"><NamesAsStored /></ExampleWidth>,
@@ -264,7 +276,7 @@ export default function AvatarPage() {
           "Set decorative whenever the name is printed beside the avatar.",
           "One size per list: xs beside one line of text, md beside two, lg for the subject of a section, xl in a profile header.",
           "An avatar is not a control: to open a profile, make the name a link. For the signed-in person's menu, use the User chip.",
-          "No status dot and no colour per person: a status is a Badge with words.",
+          "The colour comes from the name: never choose one. No status dot: a status is a Badge with words.",
         ],
       }}
       examples={examples}

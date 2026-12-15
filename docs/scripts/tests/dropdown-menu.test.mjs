@@ -22,6 +22,14 @@
 // 7b. Context menu (DropdownMenuContextTrigger): a right-click on the area opens the same menu at the
 //     pointer, named by label; the area is marked open; Escape closes; the more Button still opens it
 //     below itself; at 390 the context menu stays inside the viewport.
+// 7c. Search: past 7 items the menu pins a search field (7 items: none; search forces it on, search={false}
+//     off); the field is outside role="menu", the list is the menu named by its trigger and the input
+//     controls it; focus starts in the field (keyboard and pointer); typing filters items by label and
+//     description, accents ignored, hides a group with no match and the separators, announces the count;
+//     "No matches"; the menu keeps its size while it narrows; ArrowDown to the first item shown (skips
+//     disabled), ArrowUp from the first back to the field; a letter on an item goes into the field;
+//     Enter in the field chooses the first item shown; Escape clears, then closes; Tab closes; at 390
+//     inside the viewport; the field and list fit in menu-max-height.
 // 8. No console errors or component warnings on the page and fixtures; axe on the page and on open
 //    menus (AXE_PATH), light and dark, 1440 and 390.
 import { existsSync } from "node:fs";
@@ -584,6 +592,146 @@ for (const colorScheme of ["light", "dark"]) {
   }
 }
 
+// ---- 7c. Search in a long menu ----------------------------------------------------------------------------
+{
+  section("SEARCH");
+  const FIELD = `${MENU} input[type="search"]`;
+  const s = (page) =>
+    page.evaluate(({ sel }) => {
+      const c = document.querySelector(sel);
+      const a = document.activeElement;
+      return {
+        open: !!c,
+        field: !!c?.querySelector('input[type="search"]'),
+        active: a?.matches?.('input[type="search"]') ? "field" : a?.closest('[role^="menuitem"]')?.querySelector("[id$='-label']")?.textContent ?? null,
+        shown: [...(c?.querySelectorAll('[role="menuitem"]:not([data-filtered])') ?? [])].map((e) => e.querySelector("[id$='-label']").textContent),
+        groups: [...(c?.querySelectorAll('[role="group"]') ?? [])].map((g) => !g.hidden),
+        separators: [...(c?.querySelectorAll('[role="separator"]') ?? [])].map((g) => !g.hidden),
+        status: c?.querySelector('[role="status"]')?.textContent ?? null,
+        empty: c?.querySelector('[data-part="no-matches"]')?.textContent ?? null,
+        value: c?.querySelector('input[type="search"]')?.value,
+        box: c ? c.getBoundingClientRect().toJSON() : null,
+      };
+    }, { sel: MENU });
+
+  const { ctx, page } = await open(browser, FIXTURES);
+  // Threshold: 7 items no search; forced on with 3.
+  await openWithKey(page, "seven-trigger", "Enter");
+  let st = await s(page);
+  check(st.open && !st.field && st.active === "January", `7 items: no search field, focus on the first item (${st.active})`);
+  await openWithKey(page, "forced-trigger", "Enter");
+  await page.waitForTimeout(80);
+  st = await s(page);
+  check(st.field && st.active === "field", `search forces the field on a 3-item menu, focus in it`);
+  await page.keyboard.type("francais");
+  await page.waitForTimeout(80);
+  st = await s(page);
+  check(st.shown.join() === "Français", `accents ignored: "francais" finds Français (${st.shown.join()})`);
+  await page.keyboard.press("Escape");
+  await page.keyboard.press("Escape");
+  await page.waitForTimeout(80);
+
+  // ARIA and focus.
+  await openWithKey(page, "search-trigger", "Enter");
+  await page.waitForTimeout(80);
+  st = await s(page);
+  const aria = await page.evaluate(({ sel }) => {
+    const c = document.querySelector(sel);
+    const list = c.querySelector('[data-part="list"]');
+    const input = c.querySelector('input[type="search"]');
+    return { outer: c.getAttribute("role"), list: list.getAttribute("role"), name: document.getElementById(list.getAttribute("aria-labelledby"))?.textContent, controls: input.getAttribute("aria-controls") === list.id, inside: !!input.closest('[role="menu"]'), placeholder: input.placeholder, label: input.labels?.[0]?.textContent };
+  }, { sel: MENU });
+  check(st.field && st.active === "field", `13 items: the search field shows and focus starts in it (${st.active})`);
+  check(aria.outer === null && aria.list === "menu" && aria.name === "Assign case" && aria.controls && !aria.inside, `the field is outside role="menu"; the list is the menu, named by its trigger; the input controls it (${JSON.stringify(aria)})`);
+  check(aria.placeholder === "Search people and teams" && aria.label === "Search people and teams", `placeholder and name from text ("${aria.placeholder}")`);
+  const maxH = await tokenPx(page, "menu-max-height");
+  const scroll = await page.evaluate(({ sel }) => { const l = document.querySelector(`${sel} [data-part="list"]`); return { overflow: getComputedStyle(l).overflowY, scroll: l.scrollHeight > l.clientHeight }; }, { sel: MENU });
+  check(st.box.height <= maxH + 0.5 && scroll.overflow === "auto" && scroll.scroll, `field and list within menu-max-height (${st.box.height} <= ${maxH}); the list scrolls under the field`);
+  const before = st.box;
+
+  // Down skips the disabled first item; Up from the first returns to the field.
+  await press(page, "ArrowDown");
+  st = await s(page);
+  check(st.active === "Mukamana Alice", `ArrowDown from the field: the first enabled item (${st.active})`);
+  await press(page, "ArrowUp");
+  st = await s(page);
+  check(st.active === "field", `ArrowUp on the first item: back to the field (${st.active})`);
+
+  // Filtering.
+  await page.keyboard.type("hab");
+  await page.waitForTimeout(80);
+  st = await s(page);
+  check(st.shown.join() === "Habineza Patrick,Habimana Eric", `"hab" shows ${st.shown.join(", ")}`);
+  check(st.groups.join() === "true,false" && st.separators.every((v) => !v), `the Teams group (no match) and the separators hide (${st.groups.join()})`);
+  check(st.status === "2 results", `the count is announced politely ("${st.status}")`);
+  check(Math.abs(st.box.height - before.height) < 1 && Math.abs(st.box.width - before.width) < 1 && Math.abs(st.box.top - before.top) < 1, `the menu keeps its size and place while it narrows (${Math.round(st.box.height)} x ${Math.round(st.box.width)})`);
+  await page.fill(FIELD, "");
+  await page.keyboard.type("medical");
+  await page.waitForTimeout(80);
+  st = await s(page);
+  check(st.shown.join() === "Habimana Eric,Medical board" && st.groups.join() === "true,true", `the description is searched too ("medical": ${st.shown.join(", ")})`);
+
+  // A letter on an item goes into the field; Backspace too.
+  await press(page, "ArrowDown");
+  await page.keyboard.type("x");
+  await page.waitForTimeout(80);
+  st = await s(page);
+  check(st.active === "field" && st.value === "medicalx", `a letter typed on an item goes on into the field ("${st.value}")`);
+  check(st.empty === "No matches" && st.status === "No matches" && st.shown.length === 0, `no match: "No matches" shows and is announced`);
+
+  // Escape clears, then closes.
+  await page.keyboard.press("Escape");
+  await page.waitForTimeout(80);
+  st = await s(page);
+  check(st.open && st.value === "" && st.active === "field" && st.shown.length === 13, `Escape with text clears it and keeps the menu open (${st.shown.length} items back)`);
+  await page.keyboard.press("Escape");
+  await page.waitForTimeout(120);
+  st = await s(page);
+  const back = await page.evaluate(() => document.activeElement?.getAttribute("data-testid"));
+  check(!st.open && back === "search-trigger", `Escape with no text closes; focus back on the trigger (${back})`);
+
+  // Enter in the field chooses the first item shown.
+  await openWithKey(page, "search-trigger", "Enter");
+  await page.waitForTimeout(80);
+  await page.keyboard.type("pension pay");
+  await page.waitForTimeout(80);
+  await press(page, "Enter");
+  await page.waitForTimeout(120);
+  const last = (await chosen(page)).split("|").pop();
+  check(!(await menuOpen(page)) && last.includes("Pension payments"), `Enter in the field chooses the first item shown and closes (${last})`);
+  // The avatar's letter is decorative: it is not searched ("pp" would find "P" + "Pension payments").
+  await openWithKey(page, "search-trigger", "Enter");
+  await page.waitForTimeout(80);
+  await page.keyboard.type("pp");
+  await page.waitForTimeout(80);
+  st = await s(page);
+  check(st.shown.length === 0, `the avatar's letter is not searched ("pp": ${st.shown.length} items)`);
+  await page.keyboard.press("Escape");
+  await page.keyboard.press("Escape");
+  await page.waitForTimeout(120);
+
+  // Tab closes; the pointer also starts in the field; the query is empty on the next opening.
+  await openWithKey(page, "search-trigger", "Enter");
+  await page.waitForTimeout(80);
+  await page.keyboard.type("ali");
+  await press(page, "Tab");
+  check(!(await menuOpen(page)), "Tab in the field closes the menu");
+  await page.getByTestId("search-trigger").click();
+  await page.locator(MENU).waitFor();
+  await page.waitForTimeout(120);
+  st = await s(page);
+  check(st.active === "field" && st.value === "" && st.shown.length === 13, `opened with the pointer: focus in the field, empty again (${st.active}, "${st.value}")`);
+  await ctx.close();
+
+  // 390: inside the viewport.
+  const m = await open(browser, `${FIXTURES}?open=search`, { width: 390, height: 844 });
+  await m.page.locator(MENU).waitFor();
+  await m.page.waitForTimeout(150);
+  const r = await s(m.page);
+  check(r.field && r.box.left >= 0 && r.box.right <= 390 && r.box.top >= 0 && r.box.bottom <= 844, `390: the menu with search is inside the viewport (${Math.round(r.box.left)}–${Math.round(r.box.right)})`);
+  await m.ctx.close();
+}
+
 // ---- 8. Console, warnings, axe -----------------------------------------------------------------------------
 section("CONSOLE");
 await noConsoleErrors(browser, PAGE);
@@ -637,7 +785,7 @@ async function axeMenu(id, triggerId) {
       await ctx.close();
     }
 }
-for (const [id, trigger] of [["keyboard", "trigger"], ["row", "row-trigger"], ["account", "account-trigger"], ["checkbox", "checkbox-trigger"], ["description", "description-trigger"], ["long", "long-trigger"]]) await axeMenu(id, trigger);
+for (const [id, trigger] of [["keyboard", "trigger"], ["row", "row-trigger"], ["account", "account-trigger"], ["checkbox", "checkbox-trigger"], ["description", "description-trigger"], ["long", "long-trigger"], ["search", "search-trigger"]]) await axeMenu(id, trigger);
 
 await browser.close();
 done("Dropdown menu");

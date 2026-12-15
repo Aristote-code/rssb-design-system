@@ -32,7 +32,7 @@ export function Example() {
 
 ## Good examples
 
-### Row action
+### An icon-only action
 
 ```tsx
 import { Button } from "@/components/ui/button";

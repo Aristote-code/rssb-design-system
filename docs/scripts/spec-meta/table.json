@@ -3,7 +3,7 @@
   "name": "Table",
   "title": "Table",
   "status": "approved",
-  "summary": "Rows of records people compare and act on, such as claims, contributions or members: a native table with sortable columns, row selection with select-all, expandable detail rows, row actions on a more Button and on right-click, status badges, right-aligned amounts and loading, empty and error states.",
+  "summary": "Rows of records people compare and act on, such as claims, contributions or members: a native table with sortable columns, row selection with select-all (ticked rows act through the Selection bar), expandable detail rows, status badges, right-aligned amounts and loading, empty and error states. No actions column: a row opens its record by the link in its primary cell.",
   "group": "display",
   "page": "/components/table",
   "keywords": [
@@ -23,8 +23,6 @@
     "select all",
     "row selection",
     "bulk actions",
-    "context menu",
-    "right-click",
     "sticky header",
     "detail panel",
     "useTableSort",
@@ -50,7 +48,7 @@
     },
     "selected": {
       "trigger": "TableRow selected, always with its Checkbox ticked.",
-      "behaviour": "The row turns bg-primary-subtle. With one or more rows selected, TableToolbar (selectedCount from useTableSelection) becomes the bulk bar (count, bulk actions, Clear selection) and row actions are turned off. The header Checkbox shows the mixed state while some rows shown are ticked."
+      "behaviour": "The row turns bg-primary-subtle. With one or more rows selected, the SelectionBar (count and clear from useTableSelection) floats at the bottom of the window with the actions for them; the toolbar stays as it is. The header Checkbox shows the mixed state while some rows shown are ticked."
     },
     "sorted": {
       "trigger": "TableHead sort=\"ascending\" or \"descending\".",
@@ -76,17 +74,13 @@
       "trigger": "TableExpandButton pressed (aria-expanded true).",
       "behaviour": "Its TableExpandedRow shows under the row: one cell spanning every column on bg-subtle, padding 24 / 16; the chevron turns 90 degrees."
     },
-    "context-menu-open": {
-      "trigger": "A right-click on a row whose TableRowActions has contextMenu (or Shift+F10 / the menu key inside it).",
-      "behaviour": "The row's menu opens at the pointer with the same items as the more Button; the row keeps its hover fill (bg-subtle) while the menu is open. A right-click on a link or selected text keeps the browser's menu."
-    },
     "sticky": {
       "trigger": "Table stickyHeader.",
       "behaviour": "The rows area is capped at about eight rows (nine comfortable row heights) and scrolls inside the frame; the header row stays on top (z-sticky) with its border-default edge under it."
     }
   },
   "slots": {
-    "toolbar": "Above the rows inside the frame, border-default under it, padding 16: the list's title, SearchField (at least 440 wide from 640 up, so its placeholder shows), filters and actions; while rows are selected, the selection bar.",
+    "toolbar": "Above the rows inside the frame, border-default under it, padding 16: the list's title, SearchField (at least 440 wide from 640 up, so its placeholder shows), filters and the table's own actions. Actions on ticked rows go in the SelectionBar, not here.",
     "footer": "Under the rows inside the frame, border-default over it, padding 16 / 12: PaginationSummary and PaginationPageSize on one line, Pagination full width."
   },
   "inheritedProps": {
@@ -101,15 +95,13 @@
   "accessibility": [
     "A native <table> with <th scope=\"col\"> and a <caption> (TableCaption, visuallyHidden when a heading already names the table); not an ARIA grid.",
     "The rows scroll sideways inside a role=\"region\" that is focusable (tabindex 0) and named by the caption, so keyboard users can scroll it.",
-    "Rows are not focusable and have no click of their own: the record's reference or name in the primary cell is a link, and Tab reaches the links, checkboxes and buttons in order.",
+    "Rows are not focusable and have no click of their own: the record's reference or name in the primary cell is a link, and Tab reaches the links, checkboxes and buttons in order. There is no actions column: the record holds that row's actions.",
     "Sortable headers hold a button; the sorted header has aria-sort, and after a press the table's own status region announces \"Sorted by Amount (RWF), descending\".",
-    "Every row Checkbox (TableSelectRow) is named for its row (\"Select claim CLM-0142\"); the header Checkbox (TableSelectAll, \"Select all claims\") selects the rows shown and shows the mixed state. Shift-click ticks a range; Space on a focused Checkbox ticks one. TableToolbar's status region announces the selected count. Selection is never shown by colour alone.",
-    "TableRowActions' more Button is named for its row (\"More actions for claim CLM-0142\") and opens a Dropdown menu; delete confirms in an alertdialog.",
-    "TableRowActions contextMenu opens the same menu on a right-click of the row, as a shortcut: the more Button stays, as the way on touch screens and keyboards. Shift+F10 or the menu key on a focused control in the row opens it on the first item; Escape closes it and focus returns. A right-click on the record link keeps the browser's menu (Open in new tab).",
+    "Every row Checkbox (TableSelectRow) is named for its row (\"Select claim CLM-0142\"); the header Checkbox (TableSelectAll, \"Select all claims\") selects the rows shown and shows the mixed state. Shift-click ticks a range; Space on a focused Checkbox ticks one. The SelectionBar's status region announces the selected count; Escape on a row Checkbox clears the selection. Selection is never shown by colour alone.",
     "TableExpandButton has aria-expanded and aria-controls naming its TableExpandedRow; Enter or Space toggles it.",
     "While loading, the body is aria-busy, the Skeleton rows are aria-hidden and the label is read once from the table's status region.",
     "Status is a Badge word; empty cells read \"None\" (TableNoValue); amounts are right-aligned with the unit in the header.",
-    "In responsive=\"stack\" the header row stays for screen readers and each value is read after its column's name. TableRowActions take the card's last line, after the values, and their Buttons are full touch targets: at least control-md-height (40) square, control-lg-height (48) under a coarse pointer."
+    "In responsive=\"stack\" the header row stays for screen readers and each value is read after its column's name."
   ],
   "related": [
     {
@@ -125,10 +117,6 @@
       "relation": "Row selection: Checkbox sm with an aria-label naming the row."
     },
     {
-      "id": "dropdown-menu",
-      "relation": "TableRowActions opens a Dropdown menu of the row's other actions."
-    },
-    {
       "id": "empty-state",
       "relation": "TableEmpty holds an EmptyState at size sm for empty, no results and error."
     },
@@ -142,7 +130,11 @@
     },
     {
       "id": "table-toolbar",
-      "relation": "The toolbar slot: title, search, filters and actions; the bulk bar while rows are selected (selectedCount and onClearSelection from useTableSelection)."
+      "relation": "The toolbar slot: title, search, filters and the table's own actions."
+    },
+    {
+      "id": "selection-bar",
+      "relation": "The actions for ticked rows: count and clear from useTableSelection, floating at the bottom of the window."
     }
   ],
   "propAliases": {
@@ -154,9 +146,7 @@
     "sticky": "stickyHeader",
     "header": "toolbar",
     "actions": "toolbar",
-    "pagination": "footer",
-    "rightClick": "contextMenu",
-    "onContextMenu": "contextMenu"
+    "pagination": "footer"
   },
   "valueAliases": {
     "density": {

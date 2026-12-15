@@ -9,6 +9,7 @@ const STATUS: FilterOption[] = [
   { value: "overdue", label: "Overdue" },
   { value: "pending", label: "Pending" },
 ];
+const DISTRICT: FilterOption[] = ["Bugesera", "Burera", "Gakenke", "Gasabo", "Gatsibo", "Gicumbi", "Gisagara", "Huye", "Kamonyi", "Karongi"].map((d) => ({ value: d.toLowerCase(), label: d }));
 const PERIOD: FilterOption[] = [
   { value: "30", label: "Last 30 days" },
   { value: "90", label: "Last 3 months" },
@@ -18,6 +19,7 @@ export function FilterBarCases() {
   const [status, setStatus] = React.useState(["overdue"]);
   const [period, setPeriod] = React.useState<string[]>([]);
   const [size, setSize] = React.useState("");
+  const [district, setDistrict] = React.useState<string[]>([]);
   const label = (v: string) => STATUS.find((s) => s.value === v)?.label;
   return (
     <div className="grid gap-32">
@@ -45,6 +47,13 @@ export function FilterBarCases() {
           </FilterBarMore>
         </FilterBar>
         <output data-testid="state">{JSON.stringify({ status, period, size })}</output>
+      </div>
+      {/* 10 districts: more than 7 values, so the menu has search. */}
+      <div data-case="long">
+        <FilterBar label="Filter employers" activeCount={district.length} onClearAll={() => setDistrict([])}>
+          <FilterMenu label="District" options={DISTRICT} value={district} onValueChange={setDistrict} />
+        </FilterBar>
+        <output data-testid="long-state">{JSON.stringify({ district })}</output>
       </div>
     </div>
   );

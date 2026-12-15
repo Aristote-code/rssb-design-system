@@ -99,7 +99,7 @@
   "parts": [
     {
       "name": "FilterMenu",
-      "description": "One filter: an sm Button (outline while off, secondary with the count while on, chevron-down) that opens a Dropdown menu of the values, and \"Clear\" while any is on.",
+      "description": "One filter: an sm Button (outline while off, secondary with the count while on, chevron-down) that opens a Dropdown menu of the values, and \"Clear\" while any is on. Past 7 values the menu has a search field.",
       "propsType": "FilterMenuProps",
       "extends": [],
       "props": [
@@ -117,7 +117,7 @@
           "default": null,
           "required": true,
           "source": "own",
-          "description": "The values to choose from, in the order people expect. About 2 to 12; a longer list goes in FilterBarMore as a Combobox."
+          "description": "The values to choose from, in the order people expect. Past 7 the menu pins a search field at its top (\"Search district\"); a list of hundreds goes in FilterBarMore as a Combobox."
         },
         {
           "name": "selection",
@@ -166,6 +166,14 @@
           "required": false,
           "source": "own",
           "description": "Unavailable: the Button is disabled."
+        },
+        {
+          "name": "search",
+          "type": "boolean",
+          "default": null,
+          "required": false,
+          "source": "own",
+          "description": "The menu's search field. Leave out (default) to show it when there are more than 7 options (the Dropdown menu's MENU_SEARCH_THRESHOLD, counted on the options, so Clear never turns it on); true or false forces it."
         }
       ],
       "htmlAttributes": null
@@ -266,6 +274,24 @@
         "type": "(count: number) => string",
         "description": "Announced (polite) when the number of active filters changes: \"3 filters on\", \"No filters\".",
         "default": "(n) => (n === 0 ? \"No filters\" : n === 1 ? \"1 filter on\" : `${n} filters on`)"
+      },
+      {
+        "name": "search",
+        "type": "(label: string) => string",
+        "description": "The search field of a long filter menu (more than 7 values): \"Search\" and the filter (\"Search district\").",
+        "default": "(label) => `Search ${label.toLowerCase()}`"
+      },
+      {
+        "name": "noMatches",
+        "type": "string",
+        "description": "Shown, and announced, when no value matches the search: \"No matches\".",
+        "default": "No matches"
+      },
+      {
+        "name": "results",
+        "type": "(count: number) => string",
+        "description": "Announced (polite) as people type in a filter's search: \"3 results\".",
+        "default": "(n) => (n === 1 ? \"1 result\" : `${n} results`)"
       }
     ]
   },
@@ -330,7 +356,7 @@
     },
     {
       "id": "combobox",
-      "relation": "A filter with a long list (district, employer) goes in FilterBarMore as a Combobox.",
+      "relation": "A list of hundreds (employer, sector) goes in FilterBarMore as a Combobox; a FilterMenu of more than 7 values has the Dropdown menu's search field.",
       "available": true
     }
   ],

@@ -6,6 +6,7 @@ import { CellText, Chip, DocTable } from "@/components/docs/DocTable";
 import { ExampleWidth } from "@/components/docs/ExampleWidth";
 import { ClaimsFilters } from "./_examples/claims";
 import { FacilitiesFiltersOff } from "./_examples/empty";
+import { EmployerDistrictFilters } from "./_examples/long-list";
 import { EmployersMoreFilters } from "./_examples/more-filters";
 import { ContributionChips } from "./_examples/quick-chips";
 import { FiltersInFrench } from "./_examples/translated";
@@ -16,10 +17,10 @@ const EXAMPLES = path.join(process.cwd(), "app", "components", "filter-bar", "_e
 const source = (file: string) => readFileSync(path.join(EXAMPLES, `${file}.tsx`), "utf8").replace(/@\/registry\/ui\//g, "@/components/ui/").trimEnd();
 
 const PARTS = [
-  { name: "FilterMenu", what: "One filter: label, options ({ value, label, description? }), selection (\"multiple\" checkbox items, the default, or \"single\" radio items), value (string[]), onValueChange, align, disabled. An sm Button, outline while off and secondary with the count while on; \"Clear\" ends the menu while any value is on." },
+  { name: "FilterMenu", what: "One filter: label, options ({ value, label, description? }), selection (\"multiple\" checkbox items, the default, or \"single\" radio items), value (string[]), onValueChange, align, disabled, search (on by itself past 7 options). An sm Button, outline while off and secondary with the count while on; \"Clear\" ends the menu while any value is on." },
   { name: "FilterBarMore", what: "\"More filters\": count (the filters on inside), children (the fields), onApply, onClear, onOpenChange. An sm Button (setting-4) that opens a Popover titled \"More filters\" with the fields, Clear and Apply." },
   { name: "ActiveFilter", what: "The type of one active filter: key, label (\"Status: Paid\"), onRemove. FilterBar shows each as a removable sm Tag." },
-  { name: "defaultFilterBarText", what: "The English words: active, clearAll, clear, more, apply, trigger(label, count), count(n). Pass the translations in text." },
+  { name: "defaultFilterBarText", what: "The English words: active, clearAll, clear, more, apply, trigger(label, count), count(n), search(label), noMatches, results(n). Pass the translations in text." },
 ];
 
 export default function FilterBarPage() {
@@ -34,6 +35,17 @@ export default function FilterBarPage() {
       a11y: "The bar is a group named by its label (\"Filter claims\"); the Tags are a group named \"Active filters\". The number of filters on is announced when it changes.",
       code: source("claims"),
       render: <ExampleWidth id="claims" width="fit"><ClaimsFilters /></ExampleWidth>,
+    },
+    {
+      id: "long-list",
+      title: "A long filter, with search",
+      notes: [
+        "A filter with more than 7 values (30 districts) pins the Dropdown menu's search field at the top of its menu, \"Search district\", and stays one comfortable height with the values scrolling under it. Typing narrows them; ticking keeps the menu and the text, so people can tick several. A short filter (Sector) has no search.",
+        "A list of hundreds, or one on a server, goes in FilterBarMore as a Combobox.",
+      ],
+      a11y: "Focus starts in the field; ArrowDown moves to the first value shown and ArrowUp on it returns to the field; Space ticks; Escape clears the text, then closes. The number found is announced.",
+      code: source("long-list"),
+      render: <ExampleWidth id="long-list" width="fit"><EmployerDistrictFilters /></ExampleWidth>,
     },
     {
       id: "more-filters",

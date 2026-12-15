@@ -29,7 +29,7 @@ export function ClaimFilters() {
 
 1. **The product filters.** FilterBar holds no rows: it shows the filters and the values on, and the product filters its list and says how many rows match.
 2. **2 to 4 filters in the row** as FilterMenus, the ones people use most; the rest in `FilterBarMore`, which takes fields of its own (a Combobox for a long list, a date range).
-3. **A filter is a noun** ("Status", "Benefit", "District"); its values in the order people expect. `selection="single"` for one value (a period); the default allows several.
+3. **A filter is a noun** ("Status", "Benefit", "District"); its values in the order people expect. `selection="single"` for one value (a period); the default allows several. A FilterMenu with more than 7 values pins the Dropdown menu's search field at the top of its menu ("Search district", from `text.search`), counted on the options so Clear never turns it on; `search` forces it on or off. A list of hundreds goes in FilterBarMore as a Combobox.
 4. **Active filters say the filter and the value** ("Status: Paid") as removable Tags, with Clear all (`onClearAll`). Without Tags (selectable Tags in the row), pass `activeCount`. Quick filters as selectable Tags are md: 36 like the sm controls beside them, and a 40 target on a phone.
 5. **In a table,** the filters go in the TableToolbar beside the search; every control there is sm.
 6. **When nothing matches,** show an EmptyState that offers to clear the filters.
@@ -53,6 +53,22 @@ export function PeriodFilter() {
   return (
     <FilterBar label="Filter statements" activeCount={period.length} onClearAll={() => setPeriod([])}>
       <FilterMenu label="Period" selection="single" options={PERIODS} value={period} onValueChange={setPeriod} />
+    </FilterBar>
+  );
+}
+```
+
+### A long filter: districts, with search
+
+```tsx
+import { useState } from "react";
+import { FilterBar, FilterMenu, type FilterOption } from "@/components/ui/filter-bar";
+
+export function DistrictFilter({ districts }: { districts: FilterOption[] }) {
+  const [district, setDistrict] = useState<string[]>([]);
+  return (
+    <FilterBar label="Filter employers" activeCount={district.length} onClearAll={() => setDistrict([])}>
+      <FilterMenu label="District" options={districts} value={district} onValueChange={setDistrict} />
     </FilterBar>
   );
 }
@@ -104,7 +120,7 @@ export function FiltresFr() {
   const [status, setStatus] = useState<string[]>([]);
   return (
     <div lang="fr">
-      <FilterBar label="Filtrer les demandes" activeCount={status.length} onClearAll={() => setStatus([])} text={{ clearAll: "Tout effacer", clear: "Effacer", active: "Filtres actifs" }}>
+      <FilterBar label="Filtrer les demandes" activeCount={status.length} onClearAll={() => setStatus([])} text={{ clearAll: "Tout effacer", clear: "Effacer", active: "Filtres actifs", search: (label) => `Rechercher : ${label.toLowerCase()}`, noMatches: "Aucun résultat" }}>
         <FilterMenu label="Statut" options={[{ value: "approved", label: "Approuvée" }]} value={status} onValueChange={setStatus} />
       </FilterBar>
     </div>

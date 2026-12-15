@@ -25,6 +25,8 @@
  * Keyboard: Tab moves through the filter Buttons, the Tags' remove buttons and Clear all; each menu
  * is the Dropdown menu's (Enter, Space or Down opens, arrows move, Space ticks and keeps it open,
  * Escape closes and returns focus). The number of active filters is announced when it changes.
+ * A filter with more than 7 values pins the Dropdown menu's search field at the top of its menu
+ * ("Search district"): focus starts there, typing narrows the values, Down moves into them.
  *
  * Needs: button.tsx, dropdown-menu.tsx (@radix-ui/react-dropdown-menu), popover.tsx
  * (@radix-ui/react-popover), tag.tsx, icon.tsx and icon-data.ts beside this file, the RSSB tokens
@@ -42,6 +44,7 @@ import {
   DropdownMenuRadioItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
+  MENU_SEARCH_THRESHOLD,
 } from "./dropdown-menu";
 import { Popover, PopoverClose, PopoverContent, PopoverTrigger } from "./popover";
 import { Tag, TagGroup } from "./tag";
@@ -80,6 +83,12 @@ export type FilterBarText = {
   trigger: (label: string, count: number) => string;
   /** Announced (polite) when the number of active filters changes: "3 filters on", "No filters". */
   count: (count: number) => string;
+  /** The search field of a long filter menu (more than 7 values): "Search" and the filter ("Search district"). */
+  search: (label: string) => string;
+  /** Shown, and announced, when no value matches the search: "No matches". */
+  noMatches: string;
+  /** Announced (polite) as people type in a filter's search: "3 results". */
+  results: (count: number) => string;
 };
 
 export const defaultFilterBarText: FilterBarText = {
@@ -90,6 +99,9 @@ export const defaultFilterBarText: FilterBarText = {
   apply: "Apply",
   trigger: (label, n) => (n > 0 ? `${label} (${n})` : label),
   count: (n) => (n === 0 ? "No filters" : n === 1 ? "1 filter on" : `${n} filters on`),
+  search: (label) => `Search ${label.toLowerCase()}`,
+  noMatches: "No matches",
+  results: (n) => (n === 1 ? "1 result" : `${n} results`),
 };
 
 const TextContext = React.createContext<FilterBarText>(defaultFilterBarText);
@@ -180,7 +192,7 @@ export type FilterOption = {
 export type FilterMenuProps = {
   /** The filter's name, a noun in sentence case ("Status", "Benefit", "District"). The Button shows it, with the count while on. */
   label: string;
-  /** The values to choose from, in the order people expect. About 2 to 12; a longer list goes in FilterBarMore as a Combobox. */
+  /** The values to choose from, in the order people expect. Past 7 the menu pins a search field at its top ("Search district"); a list of hundreds goes in FilterBarMore as a Combobox. */
   options: FilterOption[];
   /** "multiple" (default): checkbox items, the menu stays open while people tick. "single": radio items, choosing closes it. */
   selection?: FilterSelection;
@@ -192,12 +204,15 @@ export type FilterMenuProps = {
   align?: "start" | "end";
   /** Unavailable: the Button is disabled. */
   disabled?: boolean;
+  /** The menu's search field. Leave out (default) to show it when there are more than 7 options (the Dropdown menu's MENU_SEARCH_THRESHOLD, counted on the options, so Clear never turns it on); true or false forces it. */
+  search?: boolean;
 };
 
-/** One filter: an sm Button (outline while off, secondary with the count while on, chevron-down) that opens a Dropdown menu of the values, and "Clear" while any is on. */
-export function FilterMenu({ label, options, selection = "multiple", value, onValueChange, align = "start", disabled = false }: FilterMenuProps) {
+/** One filter: an sm Button (outline while off, secondary with the count while on, chevron-down) that opens a Dropdown menu of the values, and "Clear" while any is on. Past 7 values the menu has a search field. */
+export function FilterMenu({ label, options, selection = "multiple", value, onValueChange, align = "start", disabled = false, search }: FilterMenuProps) {
   const text = React.useContext(TextContext);
   const on = value.length > 0;
+  const menuText = React.useMemo(() => ({ search: text.search(label), noMatches: text.noMatches, results: text.results }), [text, label]);
   return (
     <DropdownMenu>
       <DropdownMenuTrigger>
@@ -205,7 +220,7 @@ export function FilterMenu({ label, options, selection = "multiple", value, onVa
           {text.trigger(label, value.length)}
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align={align}>
+      <DropdownMenuContent align={align} search={search ?? options.length > MENU_SEARCH_THRESHOLD} text={menuText}>
         {selection === "single" ? (
           <DropdownMenuRadioGroup value={value[0] ?? ""} onValueChange={(v) => onValueChange(v ? [v] : [])}>
             {options.map((o) => (

@@ -19,7 +19,7 @@ Before building, restate the request as: layout, pattern, the parts in order. Th
 | Asked | Layout | What to build |
 |---|---|---|
 | "make a nice dashboard for employers" | L6 Dashboard, employer variant | Dashboard pattern: PageHeader "Dashboard" with one sentence; one Alert warning for the declaration due, its action a link Button; a Grid of three StatCards (Employees declared, Contributions due (RWF) with Pay now, Last payment), never more than four; a Card with the contributions Chart (title and summary; CardTitle `size="lg"` beside the Table); the Recent declarations Table with View all. One primary at most. No greeting banner, no carousel. |
-| "an admin page to manage claims" | L2 List or queue, staff | List page pattern: PageHeader with the count; StatCard tiles for what is waiting; the Table with its TableToolbar (title, SearchField sm, two to four FilterMenus, bulk Assign); Badge status with its icon; Pagination; EmptyState and no-results states. A claim opens its Record detail; deciding is Review and decide. |
+| "an admin page to manage claims" | L2 List or queue, staff | List page pattern: PageHeader with the count; StatCard tiles for what is waiting; the Table with its TableToolbar (title, SearchField sm, two to four FilterMenus); a Selection bar with Assign for ticked rows; Badge status with its icon; Pagination; EmptyState and no-results states. A claim opens its Record detail; deciding is Review and decide. |
 | "let members update their info" | L7 Settings, member | Settings pattern: Tabs (Contact details, Messages, Consents); contact details are fields that end with Save changes; messages are a SwitchGroup that saves at once. A new bank account or ID is not a setting: it is a Form or wizard with a document check, opened from Settings. |
 | "something to approve payments" | L4 Review and decide, maker-checker | Review and decide pattern: the payment's header and status; what the maker changed first; the documents in Drawers; the Timeline decision log; the sticky footer with Request changes and a work-gated Approve with its reason beside it; the decision in a Modal. |
 | "a screen to upload stuff" | Ask what is uploaded, then L5 | A payroll or employee file: Monthly declaration. Documents for a claim: a FileUpload step of the Form wizard, or one task of a Task list hub. A photo of a face or an ID card: PhotoCapture in a Single-task flow. Never a page with a bare upload box. |
@@ -58,7 +58,7 @@ Before building, restate the request as: layout, pattern, the parts in order. Th
 | "check a patient's CBHI cover" | L1 App shell | [Lookup and confirm](lookup.md) | Lookup, LookupResult, DescriptionList, Button Confirm visit |
 | "submit a health facility claim" | L5 Form or wizard | [Form wizard](form-wizard.md) | FormWizard, Table of lines, AmountInput, SummaryTotal |
 | "health facility claims list" | L2 List or queue | [List page](list-page.md) | TableToolbar, SearchField, FilterMenu, Table, Badge, Pagination, EmptyState |
-| "returned claims to fix" | L2 List or queue | [List page](list-page.md) | Table filtered to Returned, Badge, row action Fix, Record detail per claim |
+| "returned claims to fix" | L2 List or queue | [List page](list-page.md) | Table filtered to Returned, Badge, the claim link opening its Record detail with Fix |
 | "medical claims paid report" | L2 List or queue | [Statements and reports](statements.md) | SegmentedControl period, Card with Chart, Table with TableToolbar, Export, Print |
 
 | Prompt | Layout | Pattern | Key components |
@@ -104,7 +104,7 @@ Before building, restate the request as: layout, pattern, the parts in order. Th
 | "staff dashboard / work overview" | L6 Dashboard | [Dashboard](dashboard.md) | StatCard banner, up to six StatCards with trend, ListRowCard shortcuts, one Chart |
 | "maker-checker review" | L4 Review and decide | [Review and decide](review-and-decide.md) | What changed Table, DescriptionList, Timeline decision log, work-gated Approve |
 | "review each uploaded document" | L4 Review and decide | [Review and decide](review-and-decide.md) | DocumentItem, Drawer with DocumentViewer and RadioGroup, reviewed count |
-| "assign cases to officers" | L2 List or queue | [List page](list-page.md) | Table with row selection, TableToolbar bulk Assign, Modal with SearchField and CardSelectable |
+| "assign cases to officers" | L2 List or queue | [List page](list-page.md) | Table with row selection, Assign in the Selection bar, Modal with SearchField and CardSelectable |
 | "resolve duplicate members" | L4 Review and decide | [Reconciliation](reconciliation.md) | Comparison Table, Badge Same or Differs, CardSelectable, Modal |
 | "unassigned and overdue cases" | L2 List or queue | [List page](list-page.md) | StatCard tiles, FilterMenu, Table, Badge, Pagination |
 

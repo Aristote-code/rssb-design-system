@@ -8,7 +8,7 @@ import { tokenExcerpt } from "@/lib/tokens";
 
 export const metadata: Metadata = { title: "Gradients" };
 
-type GradientToken = { name: string; value: { light: string; dark: string }; usage: string; text: string[]; marks?: string[]; ease?: { curve: string; extent?: string; end?: string } };
+type GradientToken = { name: string; value: { light: string; dark: string }; usage: string; text?: string[]; decorative?: string[]; marks?: string[]; ease?: { curve: string; extent?: string; end?: string } };
 
 /* The job of each gradient in a few words, in the order of the token file. */
 const JOB: Record<string, string> = {
@@ -20,6 +20,8 @@ const JOB: Record<string, string> = {
   "gradient-modal-wash-error": "Behind the header of an error modal (Modal sets it)",
   "gradient-modal-wash-warning": "Behind the header of a warning modal (Modal sets it)",
 };
+/* The eight avatar colours share one job. */
+const jobOf = (name: string) => JOB[name] ?? (name.startsWith("gradient-avatar-") ? "Behind a person's letter in an Avatar, picked from the name (Avatar sets it)" : "");
 
 const usageCode = `import { MemberSummary } from "@/components/ui/member-summary";
 
@@ -45,7 +47,7 @@ export default function GradientsPage() {
     <FoundationPage
       href="/foundations/gradients"
       title="Gradients"
-      lead="Six gradients with the colours of the RSSB member portal, each eased so the fade has no visible end. Each has one job: a brand surface under white text, the main button's fill, or a wash that fades into the surface under dark text."
+      lead="The gradients of the RSSB member portal and eight avatar colours, each eased so the fade has no visible end. Each has one job: a brand surface under white text, the main button's fill, a wash that fades into the surface under dark text, or a person's colour in an Avatar."
       families={[
         {
           id: "gradients",
@@ -64,7 +66,7 @@ export default function GradientsPage() {
                 <li key={t.name} className="flex min-w-0 flex-col gap-8">
                   <div aria-hidden="true" className="h-48 w-full rounded-md border border-default" style={{ backgroundImage: `var(${cssVar(t.name)})` }} />
                   <Code>{t.name}</Code>
-                  <p className="m-0">{JOB[t.name] ?? ""}</p>
+                  <p className="m-0">{jobOf(t.name)}</p>
                   <div className="flex min-w-0 flex-col gap-4 break-all">
                     <span>
                       Light: <Code>{t.value.light}</Code>
@@ -102,14 +104,19 @@ export default function GradientsPage() {
                       {t.ease ? <span className="break-words">Eased ({t.ease.curve}{t.ease.extent ? `, to ${t.ease.extent}` : ""}{t.ease.end ? `, ending in ${t.ease.end}` : ""})</span> : null}
                     </div>
                   </div>,
-                  JOB[t.name] ?? "",
+                  jobOf(t.name),
                   <span key="x">
-                    {t.text.map((n, i) => (
+                    {(t.text ?? []).map((n, i) => (
                       <span key={n}>
                         {i ? ", " : ""}
                         <Code>{n}</Code>
                       </span>
                     ))}
+                    {t.decorative?.length ? (
+                      <>
+                        <Code>{t.decorative[0]}</Code> (decorative)
+                      </>
+                    ) : null}
                     {t.marks?.length ? (
                       <>
                         ; focus ring <Code>{t.marks[0]}</Code>
@@ -149,6 +156,11 @@ export default function GradientsPage() {
                 it yourself.
               </p></li>
               <li><p className="contents">
+                A person&apos;s letter in an Avatar: one of the eight <Code>gradient-avatar-*</Code>, under a white letter (
+                <Code>text-on-avatar</Code>, decorative). The Avatar picks it from the name, so the same person always has the same
+                colour; never choose one or use it anywhere else.
+              </p></li>
+              <li><p className="contents">
                 A modal&apos;s header: <Code>gradient-modal-wash</Code>, amber (<Code>gradient-modal-wash-warning</Code>) on a warning
                 tone, red (<Code>gradient-modal-wash-error</Code>) on an error tone. The Modal sets it; never add it yourself.
               </p></li>
@@ -164,7 +176,7 @@ export default function GradientsPage() {
                 One gradient surface in the content panel, and at most the side menu&apos;s promo card beside it. On the member home
                 it is the member summary: no promo banner beside it (<Code>global/two-gradients</Code>).
               </p></li>
-              <li><p className="contents">Never on the Top bar, a table, a field, a card that holds a list, or text; on a button only through the primary Button.</p></li>
+              <li><p className="contents">Never on the Top bar, a table, a field, a card that holds a list, or text; on a button only through the primary Button. An Avatar in a table cell is not the table: it draws its own colour.</p></li>
               <li><p className="contents">
                 Never a gradient written by hand (<Code>linear-gradient()</Code>, <Code>radial-gradient()</Code>, a Tailwind
                 gradient class): <Code>npm run lint:usage</Code> flags it (<Code>hand-gradient</Code>).

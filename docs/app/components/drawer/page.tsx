@@ -226,9 +226,9 @@ export default function DrawerPage() {
       notes: [
         <>
           One controlled drawer for the whole table (<Code>open</Code>, <Code>onOpenChange</Code>), filled with the row that was chosen. It has no DrawerTrigger;
-          focus goes back to that row&apos;s View button when it closes.
+          focus goes back to that row&apos;s link when it closes.
         </>,
-        "The row's View button is named for its row (View Habimana Jean), so the buttons can be told apart.",
+        "The employee's name in the first cell is the link that opens the drawer: the table has no actions column.",
       ],
       code: source("from-row"),
       render: <ExampleWidth id="from-row" width="form"><EmployeeRows /></ExampleWidth>,

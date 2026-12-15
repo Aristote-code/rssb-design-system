@@ -59,7 +59,7 @@ if (run("RULES")) {
   check(R.patterns.length === 15 && R.patterns.every((p) => p.rules.length >= 11 && p.layout), `patterns with Don'ts: ${R.patterns.length}; each has 11 or more rules and a layout (${R.patternRules.length} pattern rules)`);
   check(R.layouts.length === 12 && R.layouts.every((l) => l.donts.length >= 3 && l.parts.length), `layouts: ${R.layouts.length} (L1 to L12), each with Don'ts and parts (${R.layoutRules.length} layout review items)`);
   const lu = R.lintUsage.map((r) => r.id);
-  check(lu.length === 22 && lu.every((id) => R.byId.has(id)), `lint-usage rules: ${lu.length}`);
+  check(lu.length === 23 && lu.every((id) => R.byId.has(id)), `lint-usage rules: ${lu.length}`);
   const unknown = [...AUTOMATED.static, ...Object.keys(AUTOMATED.coveredBy), ...Object.values(AUTOMATED.coveredBy)].filter((id) => !R.byId.has(id));
   check(!unknown.length, `every automated rule id exists in a rule source (${AUTOMATED.static.length} static)`, unknown);
   const dup = R.patternRules.map((r) => r.id).filter((id, i, a) => a.indexOf(id) !== i);
@@ -353,6 +353,12 @@ if (run("RENDER")) {
     const pg = new Set(pr.findings.map((f) => f.rule));
     const wantP = ["global/low-contrast", "global/heading-outline", "global/missing-lang", "render/off-scale-spacing", "render/control-height", "render/off-token-colour", "global/skip-link"];
     check(wantP.every((w) => pg.has(w)), `an HTML page with grey text, two h1s, a skipped level, no lang, 13px padding and a 31px button: ${wantP.filter((w) => pg.has(w)).join(", ")}`, wantP.filter((w) => !pg.has(w)).map((w) => `missing ${w}`));
+    // White text on a gradient (an Avatar's letter) is not measured against the page behind it: the
+    // gradient's token pairs are checked by npm run check:contrast. White on plain white still is.
+    const gradPage = path.join(tmp, "gradient.html");
+    writeFileSync(gradPage, `<!doctype html><html lang="en"><head><style>body{margin:0;font:16px/24px sans-serif}</style></head><body><main><h1>Title</h1><p><span id="grad" style="color:#fff;background-image:linear-gradient(135deg,#39b4dd,#348dcf)">U</span> <span id="flat" style="color:#fff">Gone</span></p></main></body></html>`);
+    const gr = (await runCheck([gradPage], {})).findings.filter((f) => f.rule === "global/low-contrast");
+    check(gr.length === 1 && gr[0].found.includes("Gone"), `text on a gradient is left to check:contrast; white on white is flagged (${gr.map((f) => f.found).join("; ") || "none"})`);
     // Padding flush with a bordered frame is the step minus the edge (a Table's first and last cells
     // pad 23 inside its 1px frame): not off the scale. The same 23 away from any edge still is.
     // A list still loading (aria-busy) is measured once it has loaded, not while it shows its

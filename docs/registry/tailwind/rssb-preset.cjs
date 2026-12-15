@@ -134,6 +134,7 @@ module.exports = {
       "on-warning": "var(--rssb-text-on-warning)",
       "on-success": "var(--rssb-text-on-success)",
       "avatar": "var(--rssb-text-avatar)",
+      "on-avatar": "var(--rssb-text-on-avatar)",
       "qr": "var(--rssb-text-qr)",
       "sms-android-bubble": "var(--rssb-text-sms-android-bubble)",
       "sms-android-link": "var(--rssb-text-sms-android-link)",
@@ -384,6 +385,7 @@ module.exports = {
       "on-warning": "var(--rssb-text-on-warning)",
       "on-success": "var(--rssb-text-on-success)",
       "avatar": "var(--rssb-text-avatar)",
+      "on-avatar": "var(--rssb-text-on-avatar)",
       "qr": "var(--rssb-text-qr)",
       "sms-android-bubble": "var(--rssb-text-sms-android-bubble)",
       "sms-android-link": "var(--rssb-text-sms-android-link)",
@@ -460,7 +462,15 @@ module.exports = {
       "gradient-modal-wash-error": "var(--rssb-gradient-modal-wash-error)",
       "gradient-modal-wash-warning": "var(--rssb-gradient-modal-wash-warning)",
       "gradient-guide": "var(--rssb-gradient-guide)",
-      "gradient-guide-raised": "var(--rssb-gradient-guide-raised)"
+      "gradient-guide-raised": "var(--rssb-gradient-guide-raised)",
+      "gradient-avatar-blue": "var(--rssb-gradient-avatar-blue)",
+      "gradient-avatar-coral": "var(--rssb-gradient-avatar-coral)",
+      "gradient-avatar-pink": "var(--rssb-gradient-avatar-pink)",
+      "gradient-avatar-teal": "var(--rssb-gradient-avatar-teal)",
+      "gradient-avatar-violet": "var(--rssb-gradient-avatar-violet)",
+      "gradient-avatar-amber": "var(--rssb-gradient-avatar-amber)",
+      "gradient-avatar-rose": "var(--rssb-gradient-avatar-rose)",
+      "gradient-avatar-green": "var(--rssb-gradient-avatar-green)"
     },
     "backdropBlur": {
       "none": "0",

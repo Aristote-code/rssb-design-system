@@ -42,14 +42,16 @@ const TSCONFIG = `{
   }
 }`;
 
-const FONT = `import { DM_Sans } from "next/font/google";
+const FONT = `import { DM_Sans, UnifrakturMaguntia } from "next/font/google";
 import "./globals.css";
 
 const dmSans = DM_Sans({ subsets: ["latin"], weight: ["400", "500", "700"], variable: "--font-dm-sans" });
+// The Avatar's letter (the monogram face); leave it out if the product shows no Avatar.
+const monogram = UnifrakturMaguntia({ subsets: ["latin"], weight: "400", variable: "--font-unifraktur" });
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={dmSans.variable}>
+    <html lang="en" className={\`\${dmSans.variable} \${monogram.variable}\`}>
       <body className="font-sans">{children}</body>
     </html>
   );
@@ -230,7 +232,7 @@ export default function InstallationPage() {
           <SourceBlock path="tsconfig.json" code={TSCONFIG} />
         </li>
         <li>
-          <h4 className="step-title">Load DM Sans (400, 500 and 700) into --font-dm-sans. Without it the system font is used:</h4>
+          <h4 className="step-title">Load DM Sans (400, 500 and 700) into --font-dm-sans, and UnifrakturMaguntia into --font-unifraktur for the Avatar&apos;s letter. Without them the system font and a plain serif are used:</h4>
           <SourceBlock path="app/layout.tsx" code={FONT} />
         </li>
       </ol>

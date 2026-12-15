@@ -6,6 +6,7 @@ import { Icon } from "@/components/ui/icon";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Fieldset } from "@/components/ui/field";
 import { SideNavigationHeader } from "@/components/ui/side-navigation";
+import { TableRowActions } from "@/components/ui/table";
 // expect: icon-import
 import { Search } from "lucide-react";
 // expect: icon-import
@@ -140,6 +141,8 @@ export function BadClaimActions({ onPay }: { onPay: () => void }) {
       <SideNavigationHeader title="Claims desk" subtitle="RSSB" />
       {/* expect: on-brand-surface */}
       <Button variant="on-brand">Start contributing</Button>
+      {/* expect: unknown-component */}
+      <TableRowActions label="claim CLM-0142" />
     </div>
   );
 }

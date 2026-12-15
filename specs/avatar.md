@@ -12,13 +12,14 @@ export function Example() {
 
 ## Rules
 
-1. **Pass the full name as stored.** The avatar shows the first letter of the name, in the monogram face (Cloister Black, else UnifrakturMaguntia): Niyonshuti Kagaba Etienne gives N. Never pass the letter yourself. With no name it shows the `user` icon (`building` for an organisation).
-2. **Shape by kind.** `kind="organisation"` for employers, health facilities and banks; people stay round.
-3. **`decorative` when the name is printed beside it**, which is most of the time, so the name is read once. A lone avatar keeps its name as `role="img"` and `aria-label`.
-4. **One size per list.** `xs` (24) beside one line of text, `sm` (32) or `md` (40, default) beside two, `lg` (48) for the subject of a section, `xl` (64) in a profile header. `2xs` (16) shows the icon only.
-5. **The letter first.** RSSB shows the letter, then the icon. Pass `src` only where a photo source is approved; it covers the letter once it loads and falls back if it fails.
-6. **Not a control and not a status.** No `onClick`, no tooltip, no status dot, no colour per person. Make the name a link to open a profile; show a status as a Badge with words. For the signed-in person's menu, use the User chip.
-7. **Never restyle.** `className` is for layout only (margin, flex); size, shape and colour come from `size` and `kind`.
+1. **Pass the full name as stored.** The avatar shows the first letter of the name, in the monogram face (Cloister Black, else UnifrakturMaguntia, which the product loads into `--font-unifraktur` as it loads DM Sans): Niyonshuti Kagaba Etienne gives N. Never pass the letter yourself. With no name it shows the `user` icon (`building` for an organisation) on the lavender `bg-avatar`.
+2. **The colour comes from the name.** The letter is white (`text-on-avatar`) on one of eight gradients (`bg-gradient-avatar-blue`, `-coral`, `-pink`, `-teal`, `-violet`, `-amber`, `-rose`, `-green`), picked by a stable hash of the name: the same person has the same colour on every screen. Never choose or pass a colour.
+3. **Shape by kind.** `kind="organisation"` for employers, health facilities and banks; people stay round.
+4. **`decorative` when the name is printed beside it**, which is most of the time, so the name is read once. A lone avatar keeps its name as `role="img"` and `aria-label`. The letter is decoration either way (white on the gradient, exempt from 4.5:1): the name is what is read.
+5. **One size per list.** `xs` (24) beside one line of text, `sm` (32) or `md` (40, default) beside two, `lg` (48) for the subject of a section, `xl` (64) in a profile header. `2xs` (16) shows the icon only.
+6. **The letter first.** RSSB shows the letter, then the icon. Pass `src` only where a photo source is approved; it covers the letter once it loads and falls back if it fails.
+7. **Not a control and not a status.** No `onClick`, no tooltip, no status dot; the person's colour means nothing. Make the name a link to open a profile; show a status as a Badge with words. For the signed-in person's menu, use the User chip.
+8. **Never restyle.** `className` is for layout only (margin, flex); size, shape and colour come from `size`, `kind` and the name.
 
 ## Good examples
 
@@ -179,7 +180,7 @@ export function Restyled() {
 }
 ```
 
-Fix: pick a `size`; the fill is always `bg-avatar`.
+Fix: pick a `size`; the colour comes from the name (one of the `bg-gradient-avatar-*` gradients), never from `className`.
 
 ### The name said twice
 

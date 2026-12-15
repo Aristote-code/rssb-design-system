@@ -9,6 +9,9 @@
 // 4. Tags: removing one removes the value and moves focus; Clear all clears everything; the count
 //    is announced.
 // 5. FilterBarMore: a Popover titled More filters with the fields; its count.
+// 5b. A FilterMenu with more than 7 values has the Dropdown menu's search ("Search district"), one
+//     with 3 has none; typing narrows the values; Down, Space ticks and keeps the menu and the text;
+//     Clear does not turn the search on.
 // 6. Controls are sm (36); light and dark; 390 without sideways scroll. No console errors.
 import { axe, check, done, loadPlaywright, noConsoleErrors, open, registryUsesPreset, section } from "./_lib.mjs";
 
@@ -66,6 +69,41 @@ const btn = (page, name) => page.locator(`[data-rssb-filter="${name}"]`);
   await page.getByRole("menuitem", { name: "Clear" }).click();
   await page.waitForTimeout(200);
   check((await state(page)).status.length === 0 && (await status.textContent()) === "Status", "Clear in the menu turns the filter off");
+  await ctx.close();
+}
+
+{
+  section("SEARCH IN A LONG FILTER");
+  const { ctx, page } = await open(browser, FIX);
+  const longState = async () => JSON.parse(await page.getByTestId("long-state").textContent());
+  const menu = '[data-rssb="dropdown-menu"]';
+  const field = `${menu} input[type="search"]`;
+  await btn(page, "Status").click();
+  await page.waitForTimeout(250);
+  check((await page.locator(field).count()) === 0, "a filter of 3 values (with Clear: 4 items) has no search");
+  await page.keyboard.press("Escape");
+  await page.waitForTimeout(150);
+  const district = btn(page, "District");
+  await district.focus();
+  await page.keyboard.press("Enter");
+  await page.waitForTimeout(300);
+  const f = await page.evaluate((sel) => ({ focused: document.activeElement?.matches(sel), placeholder: document.querySelector(sel)?.placeholder }), field);
+  check(f.focused && f.placeholder === "Search district", `10 values: "Search district" pinned at the top, focus in it (${JSON.stringify(f)})`);
+  await page.keyboard.type("gi");
+  await page.waitForTimeout(120);
+  const shown = await page.locator(`${menu} [role="menuitemcheckbox"]:not([data-filtered])`).allTextContents();
+  check(shown.join() === "Gicumbi,Gisagara,Karongi", `typing narrows the values to those holding "gi" (${shown.join(", ")})`);
+  await page.keyboard.press("ArrowDown");
+  await page.waitForTimeout(80);
+  await page.keyboard.press("Space");
+  await page.waitForTimeout(150);
+  const after = await page.evaluate((sel) => ({ open: !!document.querySelector(sel.m), value: document.querySelector(sel.f)?.value }), { m: menu, f: field });
+  check((await longState()).district.join() === "gicumbi" && after.open && after.value === "gi", `Space ticks, keeps the menu open and the text (${JSON.stringify(after)})`);
+  await page.keyboard.press("Escape");
+  await page.waitForTimeout(100);
+  await page.keyboard.press("Escape");
+  await page.waitForTimeout(150);
+  check((await page.locator(menu).count()) === 0 && (await district.textContent()) === "District (1)", "Escape clears the text, then closes; the count shows on the Button");
   await ctx.close();
 }
 

@@ -71,6 +71,18 @@ export default function AvatarFixtures() {
         </span>
       </section>
 
+      {/* One name per colour, in the order of the tints (blue ... green), and the same name twice. */}
+      <section aria-label="Colour per person" className="flex flex-wrap items-center gap-16">
+        {["Mugabo Robert", "Kamanzi Sandra", "Uwase Mutoni", "Uwimana Marie Claire", "Ingabire Marie", "Mutesi Aline", "Mugisha Eric", "Habimana Eric"].map((name, i) => (
+          <span key={name} data-case={`tint-${i}`} className="inline-flex">
+            <Avatar size="md" name={name} />
+          </span>
+        ))}
+        <span data-case="tint-again" className="inline-flex">
+          <Avatar size="xs" name=" uwase  MUTONI" decorative />
+        </span>
+      </section>
+
       <section aria-label="Image" className="flex flex-wrap items-center gap-16">
         <span data-case="image-loads" className="inline-flex">
           <Avatar name="Uwase Mutoni" src={LOADS} />

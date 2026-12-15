@@ -348,7 +348,7 @@ export async function checkText(text, file, options = {}) {
         const xa = attrs(x, sf);
         return (t === "Button" && xa.has("iconOnly")) || ((t === "button" || t === "a") && !textOf(x, sf) && elements(x).some((y) => /^(Icon|svg)$/.test(tagName(y, sf)) || /^[A-Z]/.test(tagName(y, sf))));
       });
-      if (icons.length >= 2) add("pattern/list-icon-row-actions", i0, `${icons.length} icon-only actions in a row`, "one labelled ghost Button at most; the rest in TableRowActions", "keep one labelled action; move the rest to TableRowActions");
+      if (icons.length >= 2) add("pattern/list-icon-row-actions", i0, `${icons.length} icon-only actions in a row`, "rows hold no actions: the record link in the primary cell opens the record, which holds them; ticked rows act through the SelectionBar", "remove the row's buttons; link the reference to the record and put actions on ticked rows in a SelectionBar");
     }
     if (tag === "TableToolbar") {
       for (const x of elements(el)) {

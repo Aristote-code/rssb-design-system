@@ -9,8 +9,9 @@ import { Link } from "@/registry/ui/link";
 import { PageHeader } from "@/registry/ui/page-header";
 import { Pagination, PaginationSummary } from "@/registry/ui/pagination";
 import { SearchField } from "@/registry/ui/search-field";
+import { SelectionBar } from "@/registry/ui/selection-bar";
 import { StatCard } from "@/registry/ui/stat-card";
-import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "@/registry/ui/table";
+import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow, TableSelectAll, TableSelectRow, useTableSelection } from "@/registry/ui/table";
 import { TableToolbar, TableToolbarActions } from "@/registry/ui/table-toolbar";
 
 const APPLICATIONS: { id: string; applicant: string; rssb: string; benefit: string; received: string; status: BadgeStatus; label: string }[] = [
@@ -23,11 +24,6 @@ const APPLICATIONS: { id: string; applicant: string; rssb: string; benefit: stri
   { id: "PA-2026-1036", applicant: "Nzeyimana Albert", rssb: "10512207C", benefit: "Old age pension", received: "20 Nov 2026", status: "approved", label: "Approved" },
   { id: "PA-2026-1035", applicant: "Karisa Phocas", rssb: "00346577", benefit: "Invalidity pension", received: "19 Nov 2026", status: "changes-requested", label: "Changes requested" },
 ];
-
-/* The statuses that wait for the officer: their row's action is the outline "Review"; every other
-   row has the quiet ghost "View", in the same place. Both fill the action column (md:w-full), which shrinks to the wider
-   button (w-0), so the column has one width at every window width and the two labels share one centre line. */
-const NEEDS_OFFICER: BadgeStatus[] = ["pending", "changes-requested"];
 
 const STATUSES = [
   { value: "pending", label: "Pending" },
@@ -43,11 +39,13 @@ const BENEFITS = [
 
 /* L2 List or queue, staff (Imisanzu's pension applications): the page's h1 for screen readers only
    (the menu says where the person is), three figures, then the Table with its title, search, two
-   filters and the one filled button on one row, the reference as a cell link, an outline Review on
-   the rows that wait for the officer and a ghost View on the rest, and the pages under the rows. */
+   filters and the one filled button on one row, the reference as a cell link that opens the
+   application (no actions column), the pages under the rows, and the Selection bar for ticked rows. */
 export function PensionApplications() {
   const [status, setStatus] = React.useState<string[]>([]);
   const [benefit, setBenefit] = React.useState<string[]>([]);
+  const selection = useTableSelection(APPLICATIONS.map((a) => a.id));
+  const [done, setDone] = React.useState("");
   return (
     <>
       <PageHeader title="Pension applications" hideTitle />
@@ -80,20 +78,23 @@ export function PensionApplications() {
         <TableCaption visuallyHidden>Pension applications, newest first</TableCaption>
         <TableHeader>
           <TableRow>
+            <TableHead>
+              <TableSelectAll selection={selection} label="applications" />
+            </TableHead>
             <TableHead>Application</TableHead>
             <TableHead>Applicant</TableHead>
             <TableHead>RSSB number</TableHead>
             <TableHead>Benefit</TableHead>
             <TableHead align="end">Received</TableHead>
             <TableHead>Status</TableHead>
-            <TableHead className="w-0">
-              <span className="sr-only">Action</span>
-            </TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
           {APPLICATIONS.map((a) => (
-            <TableRow key={a.id}>
+            <TableRow key={a.id} selected={selection.isSelected(a.id)}>
+              <TableCell>
+                <TableSelectRow selection={selection} value={a.id} label={`application ${a.id}`} />
+              </TableCell>
               <TableCell primary>
                 <Link variant="cell" href={`#${a.id}`}>
                   {a.id}
@@ -108,25 +109,28 @@ export function PensionApplications() {
                   {a.label}
                 </Badge>
               </TableCell>
-              <TableCell align="end" className="w-0">
-                {NEEDS_OFFICER.includes(a.status) ? (
-                  <Button asChild variant="outline" size="sm" className="md:w-full">
-                    <a href={`#${a.id}`} aria-label={`Review ${a.id}`}>
-                      Review
-                    </a>
-                  </Button>
-                ) : (
-                  <Button asChild variant="ghost" size="sm" className="md:w-full">
-                    <a href={`#${a.id}`} aria-label={`View ${a.id}`}>
-                      View
-                    </a>
-                  </Button>
-                )}
-              </TableCell>
             </TableRow>
           ))}
         </TableBody>
       </Table>
+      <p role="status" className="text-caption-regular text-secondary">{done}</p>
+      <SelectionBar
+        label="Selected applications"
+        count={selection.count}
+        onClear={selection.clear}
+        actions={[
+          {
+            id: "assign",
+            label: "Assign to me",
+            icon: "user-add",
+            onSelect: () => {
+              setDone(`${selection.count} applications assigned to you`);
+              selection.clear();
+            },
+          },
+          { id: "export", label: "Export", icon: "export", onSelect: () => setDone(`${selection.count} applications exported`) },
+        ]}
+      />
     </>
   );
 }

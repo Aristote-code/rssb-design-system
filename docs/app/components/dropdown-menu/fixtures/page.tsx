@@ -38,6 +38,23 @@ const LONG = [
   "December",
 ];
 
+const PEOPLE = [
+  ["Mukamana Alice", "Senior claims officer"],
+  ["Habineza Patrick", "Claims officer"],
+  ["Uwera Claudine", "Claims officer"],
+  ["Habimana Eric", "Medical adviser"],
+  ["Kayitesi Solange", "Pension officer"],
+  ["Niyonzima Jean", "Pension officer"],
+  ["Ingabire Grace", "Claims officer"],
+  ["Mugisha Olivier", "Compliance officer"],
+  ["Uwimana Diane", "Operations supervisor"],
+];
+const TEAMS = [
+  ["Claims review", "6 officers"],
+  ["Pension payments", "4 officers"],
+  ["Medical board", "5 members"],
+];
+
 export default async function DropdownMenuFixtures({ searchParams }: { searchParams: Promise<{ open?: string }> }) {
   // The static export (Netlify) has no query string; tests run against the dev server, which does.
   const { open } = process.env.NEXT_OUTPUT === "export" ? { open: undefined } : await searchParams;
@@ -193,7 +210,7 @@ export default async function DropdownMenuFixtures({ searchParams }: { searchPar
         </DropdownMenu>
       </section>
 
-      {/* Long: more than menu-max-height, so it scrolls. */}
+      {/* Long: more than menu-max-height, so it scrolls; search forced off, so the plain menu scrolls itself. */}
       <section data-case="long" aria-label="Long menu" className="flex flex-wrap items-center gap-8">
         <DropdownMenu {...opened("long")}>
           <DropdownMenuTrigger>
@@ -201,12 +218,70 @@ export default async function DropdownMenuFixtures({ searchParams }: { searchPar
               Download a statement
             </Button>
           </DropdownMenuTrigger>
-          <DropdownMenuContent>
+          <DropdownMenuContent search={false}>
             {LONG.map((m) => (
               <DropdownMenuItem key={m} trailingText="2026">
                 {m}
               </DropdownMenuItem>
             ))}
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </section>
+
+      {/* Search: 13 people in two labelled groups (more than 7 items), so the search field shows by itself.
+          A disabled item is skipped by ArrowDown from the field. Short: 7 items, no search. Forced: 3 items with search. */}
+      <section data-case="search" aria-label="Search" className="flex flex-wrap items-center gap-8">
+        <DropdownMenu {...opened("search")}>
+          <DropdownMenuTrigger>
+            <Button variant="outline" trailingIcon="chevron-down" data-testid="search-trigger">
+              Assign case
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent text={{ search: "Search people and teams" }}>
+            <DropdownMenuGroup>
+              <DropdownMenuLabel>People</DropdownMenuLabel>
+              <DropdownMenuItem avatar={{ name: "Ahishakiye Ange" }} description="On leave" disabled>
+                Ahishakiye Ange
+              </DropdownMenuItem>
+              {PEOPLE.map(([name, role]) => (
+                <DropdownMenuItem key={name} avatar={{ name }} description={role}>
+                  {name}
+                </DropdownMenuItem>
+              ))}
+            </DropdownMenuGroup>
+            <DropdownMenuSeparator />
+            <DropdownMenuGroup>
+              <DropdownMenuLabel>Teams</DropdownMenuLabel>
+              {TEAMS.map(([name, members]) => (
+                <DropdownMenuItem key={name} avatar={{ name }} description={members}>
+                  {name}
+                </DropdownMenuItem>
+              ))}
+            </DropdownMenuGroup>
+          </DropdownMenuContent>
+        </DropdownMenu>
+        <DropdownMenu {...opened("seven")}>
+          <DropdownMenuTrigger>
+            <Button variant="outline" trailingIcon="chevron-down" data-testid="seven-trigger">
+              Seven months
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent>
+            {LONG.slice(0, 7).map((m) => (
+              <DropdownMenuItem key={m}>{m}</DropdownMenuItem>
+            ))}
+          </DropdownMenuContent>
+        </DropdownMenu>
+        <DropdownMenu {...opened("forced")}>
+          <DropdownMenuTrigger>
+            <Button variant="outline" trailingIcon="chevron-down" data-testid="forced-trigger">
+              Three, with search
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent search text={{ search: "Search languages" }}>
+            <DropdownMenuItem lang="rw">Kinyarwanda</DropdownMenuItem>
+            <DropdownMenuItem lang="en">English</DropdownMenuItem>
+            <DropdownMenuItem lang="fr">Français</DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       </section>

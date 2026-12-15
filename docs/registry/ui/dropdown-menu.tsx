@@ -18,7 +18,8 @@
  * officer, switch account.
  *
  * Needs: @radix-ui/react-dropdown-menu (focus, keyboard, type-ahead, dismiss, collision handling),
- * @radix-ui/react-slot, the RSSB Icon (icon.tsx + icon-data.ts), the RSSB Avatar (avatar.tsx), the RSSB tokens (tokens.css) and
+ * @radix-ui/react-slot, the RSSB Icon (icon.tsx + icon-data.ts), the RSSB Avatar (avatar.tsx), the RSSB
+ * SearchField (search-field.tsx, with field.tsx and button.tsx) for a long menu's search, the RSSB tokens (tokens.css) and
  * Tailwind preset (rssb-preset.cjs), Tailwind CSS 3.4+ and the cn helper. Every class is an RSSB
  * preset class or reads an RSSB token, so every colour, size and space comes from a token.
  *
@@ -35,6 +36,20 @@
  * hidden on touch screens and on keyboards without a menu key. Shift+F10 or the menu key on a focused
  * element inside the area opens it too. A right-click on a link, a text field or selected text keeps
  * the browser's own menu (Open in new tab, Copy, Paste).
+ *
+ * Search in a long menu: past MENU_SEARCH_THRESHOLD (7) items the content pins an sm SearchField at
+ * its top ("Search people", from text), as ClickUp's share menu and Linear's pickers do, so a long
+ * list stays one comfortable height: menu-max-height in all, the items scrolling under the field.
+ * search={true|false} forces it. Typing filters the items (their label, description and trailing
+ * text, accents ignored); a group or heading with no match hides, separators hide while text is
+ * typed, "No matches" shows when nothing does, and the number found is announced politely. Once text
+ * is typed the menu keeps the size it had, so it never jumps or flips while it narrows.
+ * Keyboard: focus starts in the field (not on a touch screen opened by touch, where it would raise
+ * the keyboard over the list); ArrowDown moves to the first item shown (ArrowUp to the last); ArrowUp
+ * on the first item returns to the field; Enter in the field chooses the first item shown; a letter
+ * typed on an item goes on into the field (no type-ahead jump while search is on); Escape clears the
+ * text first, then closes. The field sits above the list, outside role="menu": the list itself is
+ * the menu, named by the trigger, and the input controls it (aria-controls).
  */
 import * as React from "react";
 import * as Menu from "@radix-ui/react-dropdown-menu";
@@ -43,6 +58,7 @@ import { Slottable } from "@radix-ui/react-slot";
 import { cn } from "@/lib/cn";
 import { Avatar } from "./avatar";
 import { Icon, type IconName } from "./icon";
+import { SearchField } from "./search-field";
 
 /** Item variant. "destructive" is only for an action that deletes or removes data. */
 export type DropdownMenuVariant = "default" | "destructive";
@@ -114,13 +130,99 @@ const COLLISION_PADDING = 8;
    at most menu-max-width (longer labels wrap). Height: at most menu-max-height, then it scrolls with the
    native scroll bar; both also shrink to the room left on screen. */
 const contentBase = [
-  "group/menu z-popover overflow-y-auto overscroll-contain",
-  "rounded-md border border-default bg-raised p-4 shadow-float font-sans",
+  "group/menu z-popover",
+  "rounded-md border border-default bg-raised shadow-float font-sans",
   "min-w-[max(var(--radix-dropdown-menu-trigger-width),var(--rssb-menu-min-width))]",
   "max-w-[min(var(--rssb-menu-max-width),var(--radix-dropdown-menu-content-available-width))]",
   "max-h-[min(var(--rssb-menu-max-height),var(--radix-dropdown-menu-content-available-height))]",
-  "[scrollbar-color:var(--rssb-border-strong)_transparent] scroll-py-4 outline-none",
+  "outline-none",
 ].join(" ");
+/* What scrolls: the content itself, or, in a menu with search, the list under the pinned field. */
+const scroller = "overflow-y-auto overscroll-contain p-4 scroll-py-4 [scrollbar-color:var(--rssb-border-strong)_transparent]";
+/* A menu with search: a column of the pinned field (space-4 round it, a border-default rule under it)
+   and the list, which takes the rest of menu-max-height and scrolls. */
+const searchFrame = "flex flex-col overflow-hidden";
+const searchHeader = "shrink-0 border-b border-default p-4";
+const searchList = "min-h-0 flex-1";
+/* "No matches": a quiet line where the items were, its text 16 from the menu edge as the labels are. */
+const noMatches = "px-16 py-12 text-caption-regular text-muted";
+
+/** A menu with more items than this shows its search field (DropdownMenuContent search, FilterMenu). */
+export const MENU_SEARCH_THRESHOLD = 7;
+
+/** Every word a menu with search shows or announces. English by default; pass the translations in text. */
+export type DropdownMenuText = {
+  /** The field's placeholder and name: "Search" and the thing ("Search people", "Search months"). */
+  search: string;
+  /** Shown, and announced, when no item matches the text. */
+  noMatches: string;
+  /** Announced (polite) as people type: "3 results". */
+  results: (count: number) => string;
+};
+
+export const defaultDropdownMenuText: DropdownMenuText = {
+  search: "Search this menu",
+  noMatches: "No matches",
+  results: (n) => (n === 1 ? "1 result" : `${n} results`),
+};
+
+/** Lower case, accents dropped: "Français" is found by "francais". */
+const fold = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
+const VISIBLE_ITEM = ':is([role="menuitem"],[role="menuitemcheckbox"],[role="menuitemradio"]):not([data-filtered])';
+
+/** The items written in the children (through groups, fragments and lists), so a long menu has its search from its first render. Items inside a component of the product's own are counted once the menu is open. */
+function countItems(node: React.ReactNode): number {
+  const types: unknown[] = [DropdownMenuItem, DropdownMenuCheckboxItem, DropdownMenuRadioItem];
+  let n = 0;
+  React.Children.forEach(node, (child) => {
+    if (!React.isValidElement(child)) return;
+    if (types.includes(child.type)) n += 1;
+    else n += countItems((child.props as { children?: React.ReactNode }).children);
+  });
+  return n;
+}
+
+/** The text people read in an item: its label, description and trailing text, without decorative parts (an avatar's letter). */
+function itemText(item: HTMLElement): string {
+  let out = "";
+  const walk = document.createTreeWalker(item, NodeFilter.SHOW_TEXT);
+  for (let node = walk.nextNode(); node; node = walk.nextNode()) {
+    if (!node.parentElement?.closest('[aria-hidden="true"]')) out += ` ${node.textContent ?? ""}`;
+  }
+  return out;
+}
+
+/**
+ * Shows the items whose text (label, description, trailing text) holds the query and hides the rest
+ * (data-filtered); hides a group or a heading with nothing left under it, and the separators while a
+ * query is typed. Returns how many items are shown. Runs on the DOM, so items made by any component
+ * (a mapped list, a wrapper of the product's) are found.
+ */
+function filterMenu(list: HTMLElement, query: string): number {
+  const q = fold(query);
+  let shown = 0;
+  for (const item of Array.from(list.querySelectorAll<HTMLElement>(ITEM_ROLES))) {
+    const match = !q || fold(itemText(item)).includes(q);
+    item.toggleAttribute("data-filtered", !match);
+    if (match) shown++;
+  }
+  for (const sep of Array.from(list.querySelectorAll<HTMLElement>('[role="separator"]'))) sep.hidden = q !== "";
+  for (const group of Array.from(list.querySelectorAll<HTMLElement>('[role="group"]'))) group.hidden = q !== "" && !group.querySelector(VISIBLE_ITEM);
+  for (const label of Array.from(list.querySelectorAll<HTMLElement>('[data-part="menu-label"]'))) {
+    if (label.closest('[role="group"]')) continue;
+    let next = label.nextElementSibling;
+    let any = false;
+    while (next && !next.matches('[data-part="menu-label"],[role="separator"],[role="group"]')) {
+      if (next.matches(VISIBLE_ITEM)) {
+        any = true;
+        break;
+      }
+      next = next.nextElementSibling;
+    }
+    label.hidden = q !== "" && !any;
+  }
+  return shown;
+}
 
 /* Item (base), measured on AlignUI and Untitled UI (14/20 label, 16 icon, 8 icon to label, text 16
    from the menu edge): label caption-medium (14/20/500); a 16 linear icon (icon-16) 8 before it;
@@ -140,6 +242,8 @@ const base = [
   "cursor-pointer text-caption-medium break-words outline-none",
   "transition-colors duration-fast ease-standard motion-reduce:transition-none",
   "data-[disabled]:cursor-not-allowed data-[disabled]:bg-transparent data-[disabled]:text-neutral-disabled",
+  // An item the search text does not match.
+  "data-[filtered]:hidden",
   "group-data-[modality=keyboard]/menu:data-[highlighted]:focus-ring",
   "group-data-[modality=keyboard]/menu:data-[highlighted]:![outline-offset:calc(var(--rssb-focus-ring-width)*-1)]",
 ].join(" ");
@@ -338,7 +442,7 @@ export const DropdownMenuTrigger = React.forwardRef<HTMLButtonElement, DropdownM
 export type DropdownMenuContextTriggerProps = {
   /** The area people right-click: one element (a card, a list item). It gets the context menu handler. Leave out and pass targetRef to listen on an element rendered elsewhere, such as a table row. */
   children?: React.ReactElement;
-  /** The element to listen on instead of children (TableRowActions passes its row). */
+  /** The element to listen on instead of children (a row or card the menu belongs to). */
   targetRef?: React.RefObject<HTMLElement | null>;
   /** Names the menu for screen readers, as the more Button's aria-label does: "More actions for claim CLM-0142". */
   label: string;
@@ -458,36 +562,146 @@ export type DropdownMenuContentProps = {
   align?: "start" | "end";
   /** Preferred side; the menu flips to the other side when there is no room. */
   side?: "bottom" | "top";
+  /** The search field pinned at the top of a long menu. Leave out (default) to show it once the menu has more than 7 items (MENU_SEARCH_THRESHOLD); true or false forces it on or off. */
+  search?: boolean;
+  /** The words of the search, from the translation files: search ("Search people": the placeholder and the field's name), noMatches, results(count). English by default. */
+  text?: Partial<DropdownMenuText>;
 };
 
-/** The menu panel, in a portal above the page (z-popover). Kept on screen: it flips, shifts and scrolls. */
-export const DropdownMenuContent = React.forwardRef<HTMLDivElement, DropdownMenuContentProps>(function DropdownMenuContent({ children, align: alignProp = "start", side: sideProp = "bottom" }, ref) {
+type Session = { id: number; items: number };
+
+/** The menu panel, in a portal above the page (z-popover). Kept on screen: it flips, shifts and scrolls. A long menu pins a search field at its top. */
+export const DropdownMenuContent = React.forwardRef<HTMLDivElement, DropdownMenuContentProps>(function DropdownMenuContent(
+  { children, align: alignProp = "start", side: sideProp = "bottom", search, text: textProp },
+  ref,
+) {
   const state = useMenuState("DropdownMenuContent");
   // A context menu opens to the end of the pointer, its first item level with it (flipping when there is no room).
   const context = state.point !== null;
   const align = context ? "start" : alignProp;
   const side = context ? "right" : sideProp;
+  const text = React.useMemo(() => ({ ...defaultDropdownMenuText, ...textProp }), [textProp]);
   const local = React.useRef<HTMLDivElement | null>(null);
+  const field = React.useRef<HTMLInputElement | null>(null);
+  const list = React.useRef<HTMLDivElement | null>(null);
+  const listId = `${React.useId()}-list`;
+  /* One session per opening: the content is a new element each time the menu opens. Its items are
+     counted then, so the search does not come and go while the menu is open. */
+  const mounted = React.useRef<HTMLDivElement | null>(null);
+  const [session, setSession] = React.useState<Session>({ id: 0, items: 0 });
+  const [query, setQuery] = React.useState("");
+  const [shown, setShown] = React.useState(0);
+  /* The size the menu had when people started typing: kept, so it does not shrink, jump or flip as it narrows. */
+  const [size, setSize] = React.useState<{ width: number; height: number } | null>(null);
+  const written = React.useMemo(() => countItems(children), [children]);
+  const searchOn = search ?? Math.max(written, session.items) > MENU_SEARCH_THRESHOLD;
+
   const mergedRef = useMergedRef(ref, local, (node: HTMLDivElement | null) => {
     if (!node) return;
     // Start in the mode that opened the menu; keydown and pointer moves switch it (no re-render).
     node.dataset.modality = state.modality.current;
     // The content mounts each time the menu opens: check its items once they are in place.
     if (process.env.NODE_ENV !== "production") requestAnimationFrame(() => checkItems(node));
+    if (node !== mounted.current) {
+      mounted.current = node;
+      const items = node.querySelectorAll(ITEM_ROLES).length;
+      setSession((s) => ({ id: s.id + 1, items }));
+      setQuery("");
+      setSize(null);
+    }
   });
 
+  const changeQuery = (next: string) => {
+    if (next && !size && local.current) {
+      const r = local.current.getBoundingClientRect();
+      setSize({ width: r.width, height: r.height });
+    }
+    setQuery(next);
+  };
+
+  // Filter on every render, so items that change while the menu is open are filtered too.
+  React.useLayoutEffect(() => {
+    if (!list.current) return;
+    const n = filterMenu(list.current, searchOn ? query : "");
+    setShown((s) => (s === n ? s : n));
+  });
+
+  // Focus starts in the field; not when a touch opened the menu (the keyboard would cover the list).
+  React.useEffect(() => {
+    if (!searchOn || session.id === 0) return;
+    const touch = state.modality.current === "pointer" && window.matchMedia("(pointer: coarse)").matches;
+    if (touch) return;
+    // After Radix has moved focus into the menu (to the content, or the first item from the keyboard).
+    const frame = requestAnimationFrame(() => {
+      state.focusLast.current = false;
+      field.current?.focus({ preventScroll: true });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [searchOn, session.id, state]);
+
+  /** The items shown and enabled, in order. */
+  const reachable = () => Array.from(list.current?.querySelectorAll<HTMLElement>(ITEM_ROLES) ?? []).filter((i) => !i.hasAttribute("data-filtered") && !i.hasAttribute("data-disabled"));
+  const focusItem = (which: "first" | "last") => {
+    const items = reachable();
+    const item = which === "first" ? items[0] : items[items.length - 1];
+    if (!item) return;
+    state.modality.current = "keyboard";
+    if (local.current) local.current.dataset.modality = "keyboard";
+    item.focus();
+  };
+
+  const onFieldKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
+    if (event.nativeEvent.isComposing || event.key === "Escape") return; // Escape: onEscapeKeyDown below
+    // Keys typed in the field are the field's: no type-ahead, no menu keys.
+    event.stopPropagation();
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      event.preventDefault();
+      focusItem(event.key === "ArrowDown" ? "first" : "last");
+    } else if (event.key === "Enter") {
+      event.preventDefault();
+      if (query) reachable()[0]?.click();
+    } else if (event.key === "Tab") {
+      // APG: Tab closes the menu and moves on from the trigger (see the content's onKeyDown).
+      event.preventDefault();
+      state.tabOut.current = event.shiftKey ? -1 : 1;
+      state.setOpen(false);
+    }
+  };
+
+  const triggerId = state.triggerRef.current?.id;
+  const status = searchOn && query ? (shown > 0 ? text.results(shown) : text.noMatches) : "";
+  const empty = searchOn && query !== "" && shown === 0;
 
   return (
     <Menu.Portal>
       <Menu.Content
         ref={mergedRef}
         data-rssb="dropdown-menu"
+        data-search={searchOn ? "" : undefined}
+        // With search the content is a frame: the field, then the list, which is the menu.
+        {...(searchOn ? { role: undefined, "aria-orientation": undefined, "aria-labelledby": undefined } : {})}
         align={align}
         side={side}
         sideOffset={context ? CONTEXT_OFFSET : SIDE_OFFSET}
         collisionPadding={COLLISION_PADDING}
         loop
-        className={contentBase}
+        className={cn(contentBase, searchOn ? searchFrame : scroller)}
+        style={size ? { width: size.width, height: size.height } : undefined}
+        onEscapeKeyDown={(event) => {
+          // Escape clears the search text first; with no text it closes the menu.
+          if (!searchOn || !query) return;
+          event.preventDefault();
+          changeQuery("");
+          field.current?.focus();
+        }}
+        onKeyDownCapture={(event) => {
+          // ArrowUp on the first item shown goes back to the field.
+          if (!searchOn || event.key !== "ArrowUp" || event.target === field.current) return;
+          if (event.target !== reachable()[0]) return;
+          event.preventDefault();
+          event.stopPropagation();
+          field.current?.focus();
+        }}
         onFocus={(event) => {
           // ArrowUp on the trigger opens on the last item: Radix moves focus to the first item when
           // a keyboard opens the menu; move it on to the last enabled one.
@@ -502,6 +716,17 @@ export const DropdownMenuContent = React.forwardRef<HTMLDivElement, DropdownMenu
         }}
         onKeyDown={(event) => {
           event.currentTarget.dataset.modality = "keyboard";
+          // With search, a letter typed on an item (or the content) goes on into the field: it filters
+          // instead of jumping (no type-ahead), and Backspace takes the last letter off.
+          if (searchOn && !event.ctrlKey && !event.metaKey && !event.altKey && !event.nativeEvent.isComposing) {
+            const letter = event.key.length === 1 && event.key !== " ";
+            if (letter || (event.key === "Backspace" && query)) {
+              event.preventDefault();
+              changeQuery(letter ? query + event.key : query.slice(0, -1));
+              field.current?.focus();
+              return;
+            }
+          }
           // APG: Tab closes the menu and moves on. The menu is in a portal at the end of the page, so
           // close it and move focus from the trigger ourselves (Radix keeps Tab inside the menu).
           if (event.key === "Tab") {
@@ -532,7 +757,39 @@ export const DropdownMenuContent = React.forwardRef<HTMLDivElement, DropdownMenu
           focusBeside(state.triggerRef.current, direction);
         }}
       >
-        {children}
+        {searchOn ? (
+          <div data-part="search" className={searchHeader}>
+            <SearchField
+              ref={field}
+              size="sm"
+              landmark={false}
+              label={text.search}
+              placeholder={text.search}
+              value={query}
+              onValueChange={changeQuery}
+              onKeyDown={onFieldKeyDown}
+              aria-controls={listId}
+            />
+          </div>
+        ) : null}
+        {/* Without search the items are the content's own children, as they always were. */}
+        {searchOn ? (
+          <div ref={list} id={listId} data-part="list" role="menu" aria-orientation="vertical" aria-labelledby={triggerId} hidden={empty || undefined} className={cn(scroller, searchList)}>
+            {children}
+          </div>
+        ) : (
+          children
+        )}
+        {empty ? (
+          <p data-part="no-matches" className={noMatches}>
+            {text.noMatches}
+          </p>
+        ) : null}
+        {searchOn ? (
+          <span role="status" className="sr-only">
+            {status}
+          </span>
+        ) : null}
       </Menu.Content>
     </Menu.Portal>
   );
@@ -787,7 +1044,7 @@ export const DropdownMenuLabel = React.forwardRef<HTMLDivElement, DropdownMenuLa
   const group = React.useContext(GroupLabelContext);
   React.useEffect(() => group?.register(), [group]);
   return (
-    <Menu.Label ref={ref} id={group?.id} className="px-12 pb-4 pt-8 text-caption-bold text-muted">
+    <Menu.Label ref={ref} id={group?.id} data-part="menu-label" className="px-12 pb-4 pt-8 text-caption-bold text-muted">
       {children}
     </Menu.Label>
   );

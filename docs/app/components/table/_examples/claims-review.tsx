@@ -2,8 +2,7 @@
 
 import * as React from "react";
 import { Badge } from "@/registry/ui/badge";
-import { Button } from "@/registry/ui/button";
-import { DropdownMenuItem, DropdownMenuSeparator } from "@/registry/ui/dropdown-menu";
+import { SelectionBar } from "@/registry/ui/selection-bar";
 import {
   Table,
   TableBody,
@@ -14,7 +13,6 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-  TableRowActions,
   TableSelectAll,
   TableSelectRow,
   useTableSelection,
@@ -50,8 +48,8 @@ const date = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", 
 const rwf = (n: number) => n.toLocaleString("en-US");
 const badge = { "In review": "primary", "Changes requested": "warning", Approved: "success" } as const;
 
-/* The claims officer's review queue: sticky header, sortable columns, selection with the bulk bar,
-   a detail panel per claim and the row menu on the more Button and on a right-click. */
+/* The claims officer's review queue: sticky header, sortable columns, a detail panel per claim and
+   selection with the Selection bar (the claims' actions, a grouped More menu). No actions column. */
 export function ClaimsReviewQueue() {
   const { rows, sortProps } = useTableSort(CLAIMS, {
     columns: { member: (c) => c.member, submitted: (c) => c.submitted, amount: (c) => c.amount },
@@ -61,9 +59,9 @@ export function ClaimsReviewQueue() {
   const selection = useTableSelection(rows.map((c) => c.id));
   const [open, setOpen] = React.useState<string[]>([]);
   const toggle = (id: string) => setOpen((o) => (o.includes(id) ? o.filter((x) => x !== id) : [...o, id]));
-  const busy = selection.count > 0;
 
   return (
+    <>
     <Table
       density="compact"
       stickyHeader
@@ -73,18 +71,6 @@ export function ClaimsReviewQueue() {
           title="Claims to review"
           titleAs="h3"
           count={`${CLAIMS.length} claims`}
-          selectedCount={selection.count}
-          onClearSelection={selection.clear}
-          bulkActions={
-            <>
-              <Button size="sm" variant="outline" leadingIcon="user-tick">
-                Assign to me
-              </Button>
-              <Button size="sm" variant="outline" leadingIcon="export">
-                Export selected
-              </Button>
-            </>
-          }
         />
       }
     >
@@ -104,9 +90,6 @@ export function ClaimsReviewQueue() {
             Amount (RWF)
           </TableHead>
           <TableHead>Status</TableHead>
-          <TableHead>
-            <span className="sr-only">Actions</span>
-          </TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -132,17 +115,6 @@ export function ClaimsReviewQueue() {
                 <TableCell align="end">{rwf(c.amount)}</TableCell>
                 <TableCell>
                   <Badge variant={badge[c.status]}>{c.status}</Badge>
-                </TableCell>
-                <TableCell>
-                  <TableRowActions label={`claim ${c.id}`} contextMenu disabled={busy}>
-                    <DropdownMenuItem leadingIcon="tick-circle">Approve claim</DropdownMenuItem>
-                    <DropdownMenuItem leadingIcon="message-text">Request changes</DropdownMenuItem>
-                    <DropdownMenuItem leadingIcon="user-tick">Assign to me</DropdownMenuItem>
-                    <DropdownMenuSeparator />
-                    <DropdownMenuItem variant="destructive" leadingIcon="close-circle">
-                      Reject claim
-                    </DropdownMenuItem>
-                  </TableRowActions>
                 </TableCell>
               </TableRow>
               <TableExpandedRow id={panel} expanded={expanded}>
@@ -175,5 +147,18 @@ export function ClaimsReviewQueue() {
         })}
       </TableBody>
     </Table>
+    <SelectionBar
+      label="Selected claims"
+      count={selection.count}
+      onClear={selection.clear}
+      actions={[
+        { id: "assign", label: "Assign to me", icon: "user-tick" },
+        { id: "approve", label: "Approve", icon: "tick-circle" },
+        { id: "changes", label: "Request changes", icon: "message-text" },
+        { id: "reject", label: "Reject", icon: "close-circle", destructive: true },
+      ]}
+      more={[{ label: "Apply an action", items: [{ id: "export", label: "Export", icon: "export" }] }]}
+    />
+    </>
   );
 }

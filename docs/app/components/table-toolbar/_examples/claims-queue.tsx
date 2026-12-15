@@ -6,6 +6,7 @@ import { Button } from "@/registry/ui/button";
 import { Checkbox } from "@/registry/ui/checkbox";
 import { FilterMenu, type FilterOption } from "@/registry/ui/filter-bar";
 import { SearchField } from "@/registry/ui/search-field";
+import { SelectionBar } from "@/registry/ui/selection-bar";
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "@/registry/ui/table";
 import { TableColumnsMenu, TableToolbar, TableToolbarActions, type TableColumn } from "@/registry/ui/table-toolbar";
 
@@ -40,24 +41,13 @@ export function ClaimsQueue({ caption = "Claims waiting for a decision" }: { cap
   const some = rows.some((r) => selected.includes(r.id));
 
   return (
+    <>
     <Table
       toolbar={
         <TableToolbar
           label="Claims"
           title="Claims"
           count={`${rows.length} of ${CLAIMS.length} claims`}
-          selectedCount={selected.length}
-          onClearSelection={() => setSelected([])}
-          bulkActions={
-            <>
-              <Button size="sm" variant="outline" leadingIcon="user-add">
-                Assign to me
-              </Button>
-              <Button size="sm" variant="outline" leadingIcon="export">
-                Export selected
-              </Button>
-            </>
-          }
         >
           <SearchField size="sm" landmark={false} label="Search claims" placeholder="Claim number or member" value={query} onValueChange={setQuery} />
           <FilterMenu label="Status" options={STATUSES} value={status} onValueChange={setStatus} />
@@ -109,5 +99,15 @@ export function ClaimsQueue({ caption = "Claims waiting for a decision" }: { cap
         })}
       </TableBody>
     </Table>
+    <SelectionBar
+      label="Selected claims"
+      count={selected.length}
+      onClear={() => setSelected([])}
+      actions={[
+        { id: "assign", label: "Assign to me", icon: "user-add" },
+        { id: "export", label: "Export", icon: "export" },
+      ]}
+    />
+    </>
   );
 }

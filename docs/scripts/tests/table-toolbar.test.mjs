@@ -5,12 +5,12 @@
 // 1. ARIA: a group named by its label, the title a heading; every control sm (36).
 // 2. Search and filter narrow the rows (the example's own filtering) and the count follows.
 // 3. Columns: a checkbox item hides a column; a required column is disabled.
-// 4. Selection: ticking rows turns the toolbar into the bulk bar with the count announced; select
-//    all; Clear selection clears it and moves focus to the search.
+// 4. Selection: ticking rows leaves the toolbar as it is (title and tools stay); the SelectionBar
+//    shows and announces the count; select all; Clear selection clears it. No selection props.
 // 5. Light and dark; 390: the tools wrap, no sideways scroll of the page. No console errors.
 // 6. One row: at 1280 the title and the search share a line (centred on each other, the tools at the
 //    end); at 390 the tools stack under the title with the search full width; the row keeps its
-//    height into and out of the bulk bar.
+//    height while rows are ticked.
 import { axe, check, done, loadPlaywright, noConsoleErrors, open, registryUsesPreset, section } from "./_lib.mjs";
 
 const PAGE = "/components/table-toolbar";
@@ -66,17 +66,20 @@ const rows = (page) => page.locator('[data-case="default"] tbody tr').count();
   await page.waitForTimeout(150);
   const b = await page.evaluate((sel) => {
     const bar = document.querySelector(sel);
-    return { bulk: bar.hasAttribute("data-bulk"), count: bar.querySelector('[data-part="bulk"] p')?.textContent, status: bar.querySelector('[role="status"]')?.textContent, tools: Boolean(bar.querySelector('[data-part="tools"]')), all: document.querySelector('[data-case="default"] thead input[type="checkbox"]')?.indeterminate ? "mixed" : "no" };
+    const sel2 = document.querySelector('[data-case="default"] [data-rssb="selection-bar"]');
+    return { bulk: bar.hasAttribute("data-bulk") || Boolean(bar.querySelector('[data-part="bulk"]')), count: sel2?.querySelector('[data-part="count"]')?.textContent, status: [...document.querySelectorAll('[data-case="default"] [role="status"]')].map((n) => n.textContent).join("|"), tools: Boolean(bar.querySelector('[data-part="tools"]')) && Boolean(bar.querySelector('[data-part="title"]')), all: document.querySelector('[data-case="default"] thead input[type="checkbox"]')?.indeterminate ? "mixed" : "no" };
   }, BAR);
-  check(b.bulk && b.count === "2 selected" && b.status === "2 selected" && !b.tools, `ticked rows turn the toolbar into the bulk bar; the count is shown and announced (${b.count})`);
+  check(!b.bulk && b.tools, "ticked rows leave the toolbar as it is: its title and tools stay, no bulk bar");
+  check(b.count === "2 selected" && b.status.includes("2 selected"), `the SelectionBar shows and announces the count (${b.count}; ${b.status})`);
   check(b.all === "mixed", `select all is indeterminate while some rows are ticked (${b.all})`);
   await page.getByRole("checkbox", { name: "Select all claims shown" }).click();
   await page.waitForTimeout(150);
-  check((await page.locator(`${BAR} [data-part="bulk"] p`).textContent()) === "5 selected", "select all ticks every row");
+  check((await page.locator('[data-case="default"] [data-rssb="selection-bar"] [data-part="count"]').textContent()) === "5 selected", "select all ticks every row");
   await page.getByRole("button", { name: "Clear selection" }).click();
   await page.waitForTimeout(200);
-  const after = await page.evaluate((sel) => ({ bulk: document.querySelector(sel).hasAttribute("data-bulk"), focus: document.activeElement?.getAttribute("type") }), BAR);
-  check(!after.bulk && after.focus === "search", `Clear selection brings the tools back and focus moves to the search (${after.focus})`);
+  const after = await page.evaluate(() => ({ bar: document.querySelectorAll('[data-case="default"] [data-rssb="selection-bar"]').length, ticked: document.querySelectorAll('[data-case="default"] tbody input[type="checkbox"]:checked').length, focus: document.activeElement?.getAttribute("aria-label") }));
+  check(after.bar === 0 && after.ticked === 0, "Clear selection clears the rows and the SelectionBar goes");
+  check(after.focus === "Select all claims shown", `focus goes back to where it was before the bar (${after.focus})`);
   await ctx.close();
 }
 
@@ -103,7 +106,7 @@ const rows = (page) => page.locator('[data-case="default"] tbody tr').count();
 }
 
 {
-  section("ONE ROW (1280), STACKED (390), BULK HEIGHT");
+  section("ONE ROW (1280), STACKED (390), HEIGHT WITH ROWS TICKED");
   const geo = (sel) => {
     const bar = document.querySelector(sel);
     const r = (n) => n.getBoundingClientRect();
@@ -124,7 +127,7 @@ const rows = (page) => page.locator('[data-case="default"] tbody tr').count();
     await page.getByRole("button", { name: "Clear selection" }).click();
     await page.waitForTimeout(200);
     const after = await page.evaluate((sel) => Math.round(document.querySelector(sel).getBoundingClientRect().height), BAR);
-    check(before === during && during === after, `the row keeps its height into and out of the bulk bar (${before}, ${during}, ${after})`);
+    check(before === during && during === after, `the row keeps its height while rows are ticked (${before}, ${during}, ${after})`);
     const title = await page.evaluate((sel) => {
       const s = getComputedStyle(document.querySelector(`${sel} h2`));
       return [s.fontSize, s.lineHeight, s.fontWeight].join("/");

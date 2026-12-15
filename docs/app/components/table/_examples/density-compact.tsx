@@ -1,5 +1,4 @@
 import { Badge } from "@/registry/ui/badge";
-import { Button } from "@/registry/ui/button";
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "@/registry/ui/table";
 import { Link } from "@/registry/ui/link";
 
@@ -21,9 +20,6 @@ export function ClaimsQueueCompact() {
           <TableHead>Health facility</TableHead>
           <TableHead align="end">Amount (RWF)</TableHead>
           <TableHead>Status</TableHead>
-          <TableHead>
-            <span className="sr-only">Actions</span>
-          </TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -38,11 +34,6 @@ export function ClaimsQueueCompact() {
             <TableCell align="end">{c.amount.toLocaleString("en-US")}</TableCell>
             <TableCell>
               <Badge variant={c.status === "Paid" ? "success" : c.status === "Refused" ? "error" : "primary"}>{c.status}</Badge>
-            </TableCell>
-            <TableCell>
-              <Button variant="ghost" size="sm">
-                Review
-              </Button>
             </TableCell>
           </TableRow>
         ))}

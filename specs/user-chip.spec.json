@@ -241,7 +241,7 @@
     {
       "name": "hover",
       "trigger": "The pointer over the chip.",
-      "behaviour": "Fill bg-muted, as the Outline Button; the edge and the shadow stay (duration-fast, ease-standard; no transition under reduced motion). The bg-avatar circle stays a step darker than the fill."
+      "behaviour": "Fill bg-muted, as the Outline Button; the edge and the shadow stay (duration-fast, ease-standard; no transition under reduced motion). The avatar keeps its person's colour (bg-avatar when it shows the icon), apart from the fill."
     },
     {
       "name": "focus-visible",

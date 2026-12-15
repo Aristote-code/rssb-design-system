@@ -4,6 +4,7 @@ import * as React from "react";
 import { Badge } from "@/registry/ui/badge";
 import { Button } from "@/registry/ui/button";
 import { Drawer, DrawerBody, DrawerClose, DrawerContent, DrawerDescription, DrawerDetail, DrawerDetails, DrawerFooter, DrawerHeader, DrawerTitle } from "@/registry/ui/drawer";
+import { Link } from "@/registry/ui/link";
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "@/registry/ui/table";
 
 type Employee = { name: string; id: string; role: string; salary: string; since: string; upToDate: boolean };
@@ -13,8 +14,21 @@ const EMPLOYEES: Employee[] = [
   { name: "Mukamana Alice", id: "RSSB-3310 0458", role: "Accountant", salary: "540,000 RWF", since: "January 2024", upToDate: true },
 ];
 
+const hashOf = (e: Employee) => `employee-${e.id.replace(/\W+/g, "-").toLowerCase()}`;
+
 export function EmployeeRows() {
   const [current, setCurrent] = React.useState<Employee | null>(null);
+  // The drawer follows the address: a row's link sets it, closing the drawer clears it.
+  React.useEffect(() => {
+    const follow = () => setCurrent(EMPLOYEES.find((e) => `#${hashOf(e)}` === window.location.hash) ?? null);
+    follow();
+    window.addEventListener("hashchange", follow);
+    return () => window.removeEventListener("hashchange", follow);
+  }, []);
+  const close = () => {
+    setCurrent(null);
+    history.replaceState(null, "", window.location.pathname + window.location.search);
+  };
   return (
     <>
       <Table>
@@ -23,26 +37,23 @@ export function EmployeeRows() {
           <TableRow>
             <TableHead>Name</TableHead>
             <TableHead>Job title</TableHead>
-            <TableHead align="end">
-              <span className="sr-only">Actions</span>
-            </TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
           {EMPLOYEES.map((e) => (
             <TableRow key={e.id}>
-              <TableCell>{e.name}</TableCell>
-              <TableCell>{e.role}</TableCell>
-              <TableCell align="end">
-                <Button variant="ghost" size="sm" aria-label={`View ${e.name}`} onClick={() => setCurrent(e)}>
-                  View
-                </Button>
+              <TableCell primary>
+                {/* The name is the link to the employee: its address opens the drawer. */}
+                <Link variant="cell" href={`#${hashOf(e)}`}>
+                  {e.name}
+                </Link>
               </TableCell>
+              <TableCell>{e.role}</TableCell>
             </TableRow>
           ))}
         </TableBody>
       </Table>
-      <Drawer open={current !== null} onOpenChange={(open) => !open && setCurrent(null)}>
+      <Drawer open={current !== null} onOpenChange={(open) => !open && close()}>
         {current && (
           <DrawerContent>
             <DrawerHeader icon="user-square">

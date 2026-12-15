@@ -14,7 +14,7 @@ import {
   DestructiveExample,
   DisabledItemsExample,
   DisabledTriggerExample,
-  EmployerRosterExample,
+  EmployeeActionsExample,
   GroupsExample,
   HeroExample,
   IconOnlyExample,
@@ -22,9 +22,10 @@ import {
   LinkItemsExample,
   LongLabelsExample,
   LongMenuExample,
+  SearchPeopleExample,
   PlacementExample,
   RadioExample,
-  RowActionsExample,
+  ClaimActionsExample,
   SeparatorsExample,
   SideTopExample,
   SimpleExample,
@@ -79,7 +80,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Icon } from "@/components/ui/icon";
 
-export function ClaimRowActions({ claimId, onDelete }: { claimId: string; onDelete: () => void }) {
+export function ClaimActions({ claimId, onDelete }: { claimId: string; onDelete: () => void }) {
   const router = useRouter();
   return (
     <DropdownMenu>
@@ -416,7 +417,7 @@ const placementCode = `<div className="flex flex-wrap items-start justify-betwee
     </DropdownMenuContent>
   </DropdownMenu>
 
-  {/* At the right edge (table rows, cards, the account menu): align="end". */}
+  {/* At the right edge (cards, a record's header, the account menu): align="end". */}
   <DropdownMenu>
     <DropdownMenuTrigger>
       <Button variant="ghost" size="sm" iconOnly aria-label="More actions for this statement">
@@ -450,10 +451,48 @@ const longCode = `const months = ["January", "February", "March", "April", "May"
   <DropdownMenuTrigger>
     <Button variant="outline" trailingIcon="chevron-down">Download a statement</Button>
   </DropdownMenuTrigger>
-  <DropdownMenuContent>
+  {/* 12 items: the menu pins a search field at its top. */}
+  <DropdownMenuContent text={{ search: "Search months" }}>
     {months.map((m) => (
       <DropdownMenuItem key={m} trailingText="2026" onSelect={() => download(m)}>{m}</DropdownMenuItem>
     ))}
+  </DropdownMenuContent>
+</DropdownMenu>`;
+
+const searchPeopleCode = `const people = [
+  { id: "alice", name: "Mukamana Alice", role: "Senior claims officer" },
+  { id: "patrick", name: "Habineza Patrick", role: "Claims officer" },
+  // ... 10 officers in all
+];
+const teams = [
+  { id: "claims", name: "Claims review", members: "6 officers" },
+  { id: "pensions", name: "Pension payments", members: "4 officers" },
+  { id: "medical", name: "Medical board", members: "5 members" },
+];
+
+<DropdownMenu>
+  <DropdownMenuTrigger>
+    <Button variant="outline" leadingIcon="user-add">Assign case</Button>
+  </DropdownMenuTrigger>
+  {/* More than 7 items: the search shows by itself. */}
+  <DropdownMenuContent text={{ search: "Search people and teams" }}>
+    <DropdownMenuGroup>
+      <DropdownMenuLabel>People</DropdownMenuLabel>
+      {people.map((p) => (
+        <DropdownMenuItem key={p.id} avatar={{ name: p.name }} description={p.role} onSelect={() => assign(p.id)}>
+          {p.name}
+        </DropdownMenuItem>
+      ))}
+    </DropdownMenuGroup>
+    <DropdownMenuSeparator />
+    <DropdownMenuGroup>
+      <DropdownMenuLabel>Teams</DropdownMenuLabel>
+      {teams.map((t) => (
+        <DropdownMenuItem key={t.id} avatar={{ name: t.name }} description={t.members} onSelect={() => assign(t.id)}>
+          {t.name}
+        </DropdownMenuItem>
+      ))}
+    </DropdownMenuGroup>
   </DropdownMenuContent>
 </DropdownMenu>`;
 
@@ -475,32 +514,29 @@ const longLabelsCode = `{/* The page is in French (lang="fr" on <html> in the pr
   </DropdownMenuContent>
 </DropdownMenu>`;
 
-const rowCode = `{claims.map((claim) => (
-  <tr key={claim.id}>
-    {/* … Claim, Status and Amount cells … */}
-    <td className="px-16 py-8 text-right">
-      <DropdownMenu>
-        <DropdownMenuTrigger>
-          <Button variant="ghost" size="sm" iconOnly aria-label={\`More actions for claim \${claim.id}\`}>
-            <Icon name="more" />
-          </Button>
-        </DropdownMenuTrigger>
-        <DropdownMenuContent align="end">
-          <DropdownMenuItem leadingIcon="eye" asChild>
-            <Link href={\`/claims/\${claim.id}\`}>View claim</Link>
-          </DropdownMenuItem>
-          <DropdownMenuItem leadingIcon="document-download" trailingText="PDF" onSelect={() => downloadReceipt(claim.id)}>
-            Download receipt
-          </DropdownMenuItem>
-          <DropdownMenuSeparator />
-          <DropdownMenuItem variant="destructive" leadingIcon="trash" onSelect={() => confirmDelete(claim.id)}>
-            Delete claim
-          </DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
-    </td>
-  </tr>
-))}`;
+const rowCode = `<header className="flex items-start justify-between gap-16">
+  <div className="grid gap-4">
+    <h1 className="m-0 text-feature-bold text-primary">Claim {claim.id}</h1>
+    <p className="m-0 text-caption-regular text-secondary">{claim.type} · {claim.status} · {claim.amount}</p>
+  </div>
+  <DropdownMenu>
+    <DropdownMenuTrigger>
+      <Button variant="outline" iconOnly aria-label={\`More actions for claim \${claim.id}\`}>
+        <Icon name="more" />
+      </Button>
+    </DropdownMenuTrigger>
+    <DropdownMenuContent align="end">
+      <DropdownMenuItem leadingIcon="document-download" trailingText="PDF" onSelect={() => downloadReceipt(claim.id)}>
+        Download receipt
+      </DropdownMenuItem>
+      <DropdownMenuItem leadingIcon="copy" onSelect={() => copyReference(claim.id)}>Copy reference</DropdownMenuItem>
+      <DropdownMenuSeparator />
+      <DropdownMenuItem variant="destructive" leadingIcon="trash" onSelect={() => confirmDelete(claim.id)}>
+        Delete claim
+      </DropdownMenuItem>
+    </DropdownMenuContent>
+  </DropdownMenu>
+</header>`;
 
 const accountCode = `const [language, setLanguage] = React.useState("en");
 
@@ -523,36 +559,26 @@ const accountCode = `const [language, setLanguage] = React.useState("en");
   </DropdownMenuContent>
 </DropdownMenu>`;
 
-const rosterCode = `{employees.map((employee) => (
-  <tr key={employee.id}>
-    {/* … Employee and Contributions cells … */}
-    <td className="px-16 py-8 text-right">
-      <DropdownMenu>
-        <DropdownMenuTrigger>
-          <Button variant="ghost" size="sm" iconOnly aria-label={\`More actions for \${employee.name}\`}>
-            <Icon name="more" />
-          </Button>
-        </DropdownMenuTrigger>
-        <DropdownMenuContent align="end">
-          <DropdownMenuItem leadingIcon="eye" asChild>
-            <Link href={\`/employees/\${employee.id}\`}>View employee</Link>
-          </DropdownMenuItem>
-          <DropdownMenuItem leadingIcon="user-edit" onSelect={() => editDetails(employee.id)}>Edit details</DropdownMenuItem>
-          {/* One of the pair, by the employee's state: never both, never a disabled one. */}
-          {employee.status === "Suspended" ? (
-            <DropdownMenuItem leadingIcon="refresh" onSelect={() => confirmResume(employee.id)}>Resume contributions</DropdownMenuItem>
-          ) : (
-            <DropdownMenuItem leadingIcon="minus-circle" onSelect={() => confirmSuspend(employee.id)}>Suspend contributions</DropdownMenuItem>
-          )}
-          <DropdownMenuSeparator />
-          <DropdownMenuItem variant="destructive" leadingIcon="trash" onSelect={() => confirmRemove(employee.id)}>
-            Remove from roster
-          </DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
-    </td>
-  </tr>
-))}`;
+const rosterCode = `<DropdownMenu>
+  <DropdownMenuTrigger>
+    <Button variant="outline" iconOnly aria-label={\`More actions for \${employee.name}\`}>
+      <Icon name="more" />
+    </Button>
+  </DropdownMenuTrigger>
+  <DropdownMenuContent align="end">
+    <DropdownMenuItem leadingIcon="user-edit" onSelect={() => editDetails(employee.id)}>Edit details</DropdownMenuItem>
+    {/* One of the pair, by the employee's state: never both, never a disabled one. */}
+    {employee.status === "Suspended" ? (
+      <DropdownMenuItem leadingIcon="refresh" onSelect={() => confirmResume(employee.id)}>Resume contributions</DropdownMenuItem>
+    ) : (
+      <DropdownMenuItem leadingIcon="minus-circle" onSelect={() => confirmSuspend(employee.id)}>Suspend contributions</DropdownMenuItem>
+    )}
+    <DropdownMenuSeparator />
+    <DropdownMenuItem variant="destructive" leadingIcon="trash" onSelect={() => confirmRemove(employee.id)}>
+      Remove from roster
+    </DropdownMenuItem>
+  </DropdownMenuContent>
+</DropdownMenu>`;
 
 const formatCode = `const [format, setFormat] = React.useState("pdf");
 
@@ -697,18 +723,20 @@ const parts: { name: string; summary: string; rows: PropRow[] }[] = [
       "Opens the same menu at the pointer when people right-click an area (or press Shift+F10 or the menu key on a focused element inside it). A shortcut beside the area's more Button, never instead of it. A right-click on a link, a text field or selected text keeps the browser's menu.",
     rows: [
       { prop: "children", type: ["ReactElement"], description: "The area: one element (a card, a list item). Leave out and pass targetRef for an element rendered elsewhere." },
-      { prop: "targetRef", type: ["RefObject<HTMLElement>"], description: "The element to listen on instead of children; TableRowActions contextMenu passes its row." },
+      { prop: "targetRef", type: ["RefObject<HTMLElement>"], description: "The element to listen on instead of children: the row or card the menu belongs to." },
       { prop: "label", type: ["string"], required: true, description: "Names the menu, as the more Button's aria-label does: \"More actions for claim CLM-0142\"." },
       { prop: "disabled", type: ["boolean"], default: "false", description: "A right-click shows the browser's menu. Turn it off together with the more Button." },
     ],
   },
   {
     name: "DropdownMenuContent",
-    summary: "The menu panel, in a portal at z-popover. Flips, shifts and scrolls to stay on screen.",
+    summary: "The menu panel, in a portal at z-popover. Flips, shifts and scrolls to stay on screen. Past 7 items it pins a search field at its top and the items scroll under it.",
     rows: [
       { prop: "children", type: ["ReactNode"], required: true, description: "Items, separators, groups and labels." },
-      { prop: "align", type: ['"start"', '"end"'], default: '"start"', description: "Edge of the trigger the menu lines up with: end for table rows, cards and the account menu; start under a left-aligned button." },
+      { prop: "align", type: ['"start"', '"end"'], default: '"start"', description: "Edge of the trigger the menu lines up with: end for cards, a record's header and the account menu; start under a left-aligned button." },
       { prop: "side", type: ['"bottom"', '"top"'], default: '"bottom"', description: "Preferred side; flips when there is no room." },
+      { prop: "search", type: ["boolean"], description: "The search field pinned at the top. Leave out to show it once the menu has more than 7 items; true or false forces it." },
+      { prop: "text", type: ["Partial<DropdownMenuText>"], description: 'The search\'s words, from the translation files: search ("Search people", the placeholder and the field\'s name), noMatches ("No matches"), results(count) ("3 results"). English by default.' },
     ],
   },
   {
@@ -774,10 +802,10 @@ export default function DropdownMenuPage() {
               ))}
             </div>}
       usage={{
-        path: "/app/claims/claim-row-actions.tsx",
+        path: "/app/claims/claim-actions.tsx",
         code: usageCode,
         intro:
-          "Use a dropdown menu for a short list of actions that do not each need a visible button: the actions of a table row or a card, the account menu, a More actions button. Not for picking a form value (Select) or for the main sections of a product (SideNav).",
+          "Use a dropdown menu for a short list of actions that do not each need a visible button: the actions of a card or a record, the account menu, a More actions button. A Table row has none: ticked rows act through the Selection bar. Not for picking a form value (Select) or for the main sections of a product (SideNav).",
         guidance: [
           <>
             The trigger is an RSSB <Code>Button</Code> inside <Code>DropdownMenuTrigger</Code>. An icon-only trigger uses the <Code>more</Code> icon and an{" "}
@@ -787,14 +815,14 @@ export default function DropdownMenuPage() {
             Red (<Code>variant=&quot;destructive&quot;</Code>) only for deleting or removing data: one per menu, last, after a separator, and it opens a
             confirmation. Sign out, Cancel and Close are default items.
           </>,
-          "Give every item a leading icon, or none, so the labels line up. Keep menus to about eight items.",
+          "Give every item a leading icon, or none, so the labels line up. Keep menus to about eight items; past seven the menu pins a search field at its top by itself.",
           <>
             Use <Code>onSelect</Code>, not <Code>onClick</Code>. An item that opens a page renders a link with <Code>asChild</Code>.
           </>,
           <>
             <Code>align=&quot;end&quot;</Code> for a trigger at the right edge; the default <Code>start</Code> under a left-aligned button.
           </>,
-          "No sub-menus: group items under a DropdownMenuLabel, or move a long set of choices onto the page.",
+          "No sub-menus: group items under a DropdownMenuLabel (a search hides a group with nothing left), or move a long set of choices onto the page.",
           <>
             A context menu (<Code>DropdownMenuContextTrigger</Code>) repeats the more Button&apos;s menu on a right-click; the more Button always stays, for touch and
             keyboards.
@@ -986,9 +1014,30 @@ export default function DropdownMenuPage() {
           render: <ExampleWidth id="side-top" width="form"><SideTopExample /></ExampleWidth>,
         },
         {
+          id: "search-people",
+          title: "Search in a long menu: people and teams",
+          notes: (
+            <>
+              Past 7 items the menu pins a search field at its top, and the menu stays one comfortable height (<Code>menu-max-height</Code>) with the
+              items scrolling under the field. Typing narrows the items by their name and second line; a group with nothing left hides, and
+              &quot;No matches&quot; shows when nothing does. Its placeholder is &quot;Search&quot; and the thing, from <Code>text</Code>.{" "}
+              <Code>search</Code> forces it on or off.
+            </>
+          ),
+          a11y: (
+            <>
+              Focus starts in the field. ArrowDown moves to the first item shown, ArrowUp on the first item goes back to the field, Enter in the field
+              chooses the first item shown, and a letter typed on an item goes on into the field. Escape clears the text first, then closes. The number
+              found is announced politely. The field sits above the list, which is the menu, named by the trigger.
+            </>
+          ),
+          code: searchPeopleCode,
+          render: <ExampleWidth id="search-people" width="fit"><SearchPeopleExample /></ExampleWidth>,
+        },
+        {
           id: "long-menus",
-          title: "Long menu that scrolls",
-          notes: "Past menu-max-height the menu scrolls; the arrow keys and type-ahead keep the highlighted item in view.",
+          title: "Long menu with search",
+          notes: "Twelve months: the search shows by itself, and the list scrolls under it; the arrow keys keep the highlighted item in view.",
           code: longCode,
           render: <ExampleWidth id="long-menus" width="fit"><LongMenuExample /></ExampleWidth>,
         },
@@ -1006,16 +1055,16 @@ export default function DropdownMenuPage() {
         },
         // ---- RSSB scenarios ----
         {
-          id: "claims-table",
-          title: "Claims table row actions",
-          notes: "An icon-only ghost Button at sm per row, aligned to the end. Delete claim is last, after a separator.",
+          id: "claim-actions",
+          title: "Claim record actions",
+          notes: "The claim's own actions, in an icon-only outline Button at the end of its record's header. Delete claim is last, after a separator. A Table row has no menu: its link opens this record, and ticked rows act through the Selection bar.",
           a11y: (
             <>
-              Each row&apos;s trigger names its row: <Code>aria-label=&quot;More actions for claim CLM-0142&quot;</Code>.
+              The trigger names its claim: <Code>aria-label=&quot;More actions for claim CLM-0142&quot;</Code>.
             </>
           ),
           code: rowCode,
-          render: <ExampleWidth id="claims-table" width="full"><RowActionsExample /></ExampleWidth>,
+          render: <ExampleWidth id="claim-actions" width="full"><ClaimActionsExample /></ExampleWidth>,
         },
         {
           id: "account-menu",
@@ -1030,12 +1079,12 @@ export default function DropdownMenuPage() {
           render: <ExampleWidth id="account-menu" width="fit"><AccountMenuExample /></ExampleWidth>,
         },
         {
-          id: "employer-roster",
-          title: "Employer roster row actions",
-          notes: "Each row shows only the action that fits the employee: Suspend or Resume, never both.",
-          a11y: "Each trigger names the employee, so the triggers down the table are told apart.",
+          id: "employee-actions",
+          title: "Employee actions that follow the state",
+          notes: "Each employee's record shows only the action that fits it: Suspend or Resume, never both.",
+          a11y: "Each trigger names the employee, so the triggers are told apart.",
           code: rosterCode,
-          render: <ExampleWidth id="employer-roster" width="full"><EmployerRosterExample /></ExampleWidth>,
+          render: <ExampleWidth id="employee-actions" width="full"><EmployeeActionsExample /></ExampleWidth>,
         },
         {
           id: "statement-format",

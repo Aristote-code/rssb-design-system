@@ -20,6 +20,8 @@
 //   unknown-prop            a prop that is not in the component's specs/<id>.spec.json (every
 //                           component with a spec, imported from @/components/ui/<id>, and every
 //                           part in its "parts": DropdownMenuContent, Fieldset ...)
+//   unknown-component       a JSX tag imported from a component file that is neither that component
+//                           nor one of its parts (TableRowActions, removed from table.tsx)
 //   unknown-value           a prop value the spec does not allow (variant, size, type, align ...)
 //   button-icon-only-label  <Button iconOnly> without aria-label or aria-labelledby
 //   raw-element             a raw element a component replaces (<button> where Button should be
@@ -96,6 +98,7 @@ export const RULES = [
   "chrome-class",
   "unknown-class",
   "unknown-prop",
+  "unknown-component",
   "unknown-value",
   "button-icon-only-label",
   "raw-element",
@@ -474,6 +477,7 @@ function lintScript(ctx, text, file, add) {
   let buttonName = "Button";
   let iconName = null;
   const componentTags = new Map(); // local tag -> spec
+  const unknownTags = new Map(); // local tag -> { imported, sp }: imported from a component file, not one of its parts
   const specById = new Map([...ctx.specs.values()].map((sp) => [sp.id, sp]));
   for (const st of sf.statements) {
     if (!ts.isImportDeclaration(st)) continue;
@@ -493,6 +497,9 @@ function lintScript(ctx, text, file, add) {
       // A part of a multi-part component (DropdownMenuContent, Fieldset): checked against its own props.
       const part = sp && (sp.parts ?? []).find((pt) => pt.name === imported);
       if (part) componentTags.set(el.name.text, partSpec(sp, part));
+      // A capitalised name that is neither the component, one of its parts nor its text provider
+      // (TableRowActions after it was removed): flagged where it is drawn as a JSX tag.
+      else if (sp && sp.name !== imported && /^[A-Z]/.test(imported) && imported !== sp.words?.provider) unknownTags.set(el.name.text, { imported, sp });
     }
   }
 
@@ -752,6 +759,11 @@ function lintScript(ctx, text, file, add) {
         add(node.getStart(sf), "raw-element", `raw ${hit.seen}`, `use <${replaced.name}> from "${replaced.import?.path ?? `@/components/ui/${replaced.id}`}"${replaced.id === "button" ? " (asChild for links)" : ""}${typeHint}; report a missing component instead of styling <${tag}>`);
       }
       if (componentTags.has(tag)) checkComponent(node, componentTags.get(tag));
+      else if (unknownTags.has(tag)) {
+        const { imported, sp } = unknownTags.get(tag);
+        const parts = [sp.name, ...(sp.parts ?? []).map((pt) => pt.name)].join(", ");
+        add(node.getStart(sf), "unknown-component", `${sp.id} has no component ${imported}`, `${sp.id} draws: ${parts} (specs/${sp.id}.spec.json)`);
+      }
       if (iconName && tag === iconName) checkIcon(node);
       if (tag === "svg") add(node.getStart(sf), "raw-svg", "raw <svg>", 'draw icons with <Icon name="..." /> from "@/components/ui/icon"; report a missing icon instead of drawing one');
       // style={{ ... }} values

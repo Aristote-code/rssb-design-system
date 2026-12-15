@@ -9,7 +9,7 @@ import ClaimFormFooter from "@/app/components/button/_examples/claim-form-footer
 import LongLabels from "@/app/components/button/_examples/long-labels";
 import PaymentConfirmation from "@/app/components/button/_examples/payment-confirmation";
 import SignIn from "@/app/components/button/_examples/sign-in";
-import TableRowActions from "@/app/components/button/_examples/table-row-actions";
+import { DependantsSelectionPicture, PaymentsSelectionPicture } from "@/app/components/button/_examples/selection-actions";
 import { NoClaimsIllustration } from "@/registry/illustrations";
 import { Button, type ButtonSize, type ButtonVariant } from "@/registry/ui/button";
 import { Card, CardDescription, CardFooter, CardHeader, CardTitle } from "@/registry/ui/card";
@@ -659,24 +659,6 @@ function DeleteClaimFooter() {
     </div>
   );
 }
-function DependantRow() {
-  return (
-    <div className="flex w-full items-center justify-between gap-16 border-b border-default py-8">
-      <span className="flex gap-24">
-        <span className="text-caption-regular text-primary">Keza Uwase</span>
-        <span className="text-caption-regular text-secondary">Daughter</span>
-      </span>
-      <span className="flex gap-4">
-        <Button variant="ghost" size="sm" tabIndex={-1}>
-          Edit
-        </Button>
-        <Button variant="ghost" size="sm" tabIndex={-1}>
-          View details
-        </Button>
-      </span>
-    </div>
-  );
-}
 function NoClaimsYet() {
   return (
     <EmptyState
@@ -743,7 +725,7 @@ function PaymentDate() {
 const TEXT: Record<string, string> = {
   "A link Button as the main action of a form": "A link has no control height, so it does not line up with the medium field and button around it, and it reads as a way out, not the step forward.",
   "Dialog footer: the last step of a confirmation": "The dialog title asks \"Delete claim?\" and its body names what will be lost. The confirm button is solid red, repeats the verb, comes last and loads while the claim is deleted; the safe choice is outline.",
-  "Table row actions": "Repeated actions are small ghost buttons; each one is tied to its row for screen readers.",
+  "Actions on ticked rows": "Rows carry no buttons. Tick rows and the selection bar holds small buttons for all of them, each an icon and a verb; a destructive one comes last in red and asks first.",
   "Empty state call to action": "One primary action in the empty state. It opens another page, so it works as a link.",
   "Labels in Kinyarwanda and French": "Labels grow by half or more in translation. No button has a fixed width: the row wraps, and on a phone the buttons stack at full width in the same order.",
   "Toolbar search and an unavailable action": "Icon-only buttons carry a name for screen readers; a disabled button says why next to it.",
@@ -751,7 +733,7 @@ const TEXT: Record<string, string> = {
   "A follow-up action in a line of text": "A link button inside a sentence takes the size of the text around it (small in caption text, medium in body text), so the line keeps its height and the label sits on the text's baseline.",
 };
 const FIX_TEXT: Record<string, string> = {
-  "Solid red as the first step": "The row offers a quiet action that opens the confirmation: a small ghost button, or an item in the row's actions menu. The solid red button lives only in that dialog. The outlined red button is for a single delete on a page, a card or a menu, never on every row.",
+  "Solid red as the first step": "The row holds no actions: its link opens the record, where an outlined red button asks first; ticked rows are deleted from the selection bar, which asks too. The solid red button lives only in that dialog. The outlined red button is for a single delete on a page, a card or a menu, never on every row.",
   "A link Button as the main action of a form": "The step forward is the primary; a link button is only for an action that lines up with text, in a card footer or a sentence.",
   "Props from another library": "Use the RSSB names for the variant, the size, the loading state and the icon, never names or icons from another library.",
   "An unlabelled icon button that navigates": "Going to another page is a link drawn as a button, and the icon-only button has a name for screen readers.",
@@ -775,7 +757,7 @@ export function liveExamples(): LiveExamples {
       "Contribution payment confirmation": <ConfirmContributionPayment />,
       "Starting a destructive action": <ClaimDangerZone />,
       "Dialog footer: the last step of a confirmation": <DeleteClaimFooter />,
-      "Table row actions": <DependantRow />,
+      "Actions on ticked rows": <DependantsSelectionPicture />,
       "Empty state call to action": <NoClaimsYet />,
       "Labels in Kinyarwanda and French": <LongLabels />,
       "Sign in with national ID": <SignIn />,
@@ -821,12 +803,12 @@ export function screens(): Screen[] {
     },
     {
       title: "Employer: contribution payments",
-      note: "Actions that repeat on every row are small ghost buttons; the page's one primary action sits in the page header.",
+      note: "Rows carry no buttons: ticked payments act through the selection bar's small buttons; the page's one primary action sits in the page header.",
       node: (
         <EmployerShell id="figma-payments" current="contributions">
           <PageHeader titleAs="h2" title="Contributions" description={`Every payment for ${EMPLOYER.name}, newest first.`} actions={<Button leadingIcon="card-send">Pay contribution</Button>} />
           <Card>
-            <TableRowActions />
+            <PaymentsSelectionPicture />
           </Card>
         </EmployerShell>
       ),

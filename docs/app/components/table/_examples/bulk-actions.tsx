@@ -2,9 +2,8 @@
 
 import * as React from "react";
 import { Badge } from "@/registry/ui/badge";
-import { Button } from "@/registry/ui/button";
-import { DropdownMenuItem, DropdownMenuSeparator } from "@/registry/ui/dropdown-menu";
-import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow, TableRowActions } from "@/registry/ui/table";
+import { SelectionBar } from "@/registry/ui/selection-bar";
+import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow, TableSelectAll, TableSelectRow, useTableSelection } from "@/registry/ui/table";
 import { Link } from "@/registry/ui/link";
 
 const CLAIMS = [
@@ -13,27 +12,31 @@ const CLAIMS = [
   { id: "CLM-2026-0117", patient: "Uwase Aline", amount: 92_000, status: "Needs documents" },
 ];
 
-export function ClaimRowActions() {
+export function ClaimBulkActions() {
   const [chosen, setChosen] = React.useState("");
-  const choose = (what: string) => () => setChosen(what);
+  const selection = useTableSelection(CLAIMS.map((c) => c.id));
+  const choose = (what: string) => () => setChosen(`${what} (${selection.selected.join(", ")})`);
   return (
     <div className="grid gap-8">
       <Table>
         <TableCaption visuallyHidden>Claims you submitted</TableCaption>
         <TableHeader>
           <TableRow>
+            <TableHead>
+              <TableSelectAll selection={selection} label="claims" />
+            </TableHead>
             <TableHead>Claim</TableHead>
             <TableHead>Patient</TableHead>
             <TableHead align="end">Amount (RWF)</TableHead>
             <TableHead>Status</TableHead>
-            <TableHead>
-              <span className="sr-only">Actions</span>
-            </TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
           {CLAIMS.map((c) => (
-            <TableRow key={c.id}>
+            <TableRow key={c.id} selected={selection.isSelected(c.id)}>
+              <TableCell>
+                <TableSelectRow selection={selection} value={c.id} label={`claim ${c.id}`} />
+              </TableCell>
               <TableCell primary>
                 <Link variant="cell" href={`#${c.id}`}>
                   {c.id}
@@ -44,33 +47,19 @@ export function ClaimRowActions() {
               <TableCell>
                 <Badge variant={c.status === "Paid" ? "success" : c.status === "Needs documents" ? "warning" : "primary"}>{c.status}</Badge>
               </TableCell>
-              <TableCell>
-                <TableRowActions
-                  label={`claim ${c.id}`}
-                  primaryAction={
-                    c.status === "Needs documents" ? (
-                      <Button variant="ghost" size="sm" onClick={choose(`Add documents to ${c.id}`)}>
-                        Add documents
-                      </Button>
-                    ) : undefined
-                  }
-                >
-                  <DropdownMenuItem leadingIcon="eye" onSelect={choose(`View ${c.id}`)}>
-                    View claim
-                  </DropdownMenuItem>
-                  <DropdownMenuItem leadingIcon="document-download" trailingText="PDF" onSelect={choose(`Download receipt for ${c.id}`)}>
-                    Download receipt
-                  </DropdownMenuItem>
-                  <DropdownMenuSeparator />
-                  <DropdownMenuItem variant="destructive" leadingIcon="trash" onSelect={choose(`Delete ${c.id} (opens the Delete claim? confirmation)`)}>
-                    Delete claim
-                  </DropdownMenuItem>
-                </TableRowActions>
-              </TableCell>
             </TableRow>
           ))}
         </TableBody>
       </Table>
+      <SelectionBar
+        label="Selected claims"
+        count={selection.count}
+        onClear={selection.clear}
+        actions={[
+          { id: "receipts", label: "Download receipts", icon: "document-download", onSelect: choose("Download receipts") },
+          { id: "delete", label: "Delete", icon: "trash", destructive: true, onSelect: choose("Delete (opens the Delete claims? confirmation)") },
+        ]}
+      />
       <p role="status" className="min-h-control-sm-height text-caption-regular text-secondary">
         {chosen ? `Chosen: ${chosen}` : ""}
       </p>

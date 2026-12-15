@@ -1443,8 +1443,10 @@ export function Guide({ children, pathname, resolvePlan, understand, describePag
                   const until = performance.now() + 4000;
                   while (pathRef.current === stepPath && performance.now() < until && !signal.aborted) await new Promise((r) => setTimeout(r, 100));
                 }
-                if (pathRef.current !== stepPath && plan.goal) {
-                  // Another page now: the way back starts from here.
+                if ((pathRef.current !== stepPath || !el.isConnected) && plan.goal) {
+                  // Another page now, or the step's target is gone from this one (a Selection bar's
+                  // action after the selection was cleared): the way back starts from here, so the
+                  // plan is built again from what the page shows now.
                   const again = resolveRef.current(plan.goal);
                   cleanups.forEach((c) => c());
                   if (again) void execute(again, 0);

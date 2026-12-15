@@ -476,6 +476,11 @@
       "utility": "color"
     },
     {
+      "class": "text-on-avatar",
+      "token": "text-on-avatar",
+      "utility": "color"
+    },
+    {
       "class": "text-qr",
       "token": "text-qr",
       "utility": "color"
@@ -1198,6 +1203,46 @@
     {
       "class": "bg-gradient-guide-raised",
       "token": "gradient-guide-raised",
+      "utility": "background-image"
+    },
+    {
+      "class": "bg-gradient-avatar-blue",
+      "token": "gradient-avatar-blue",
+      "utility": "background-image"
+    },
+    {
+      "class": "bg-gradient-avatar-coral",
+      "token": "gradient-avatar-coral",
+      "utility": "background-image"
+    },
+    {
+      "class": "bg-gradient-avatar-pink",
+      "token": "gradient-avatar-pink",
+      "utility": "background-image"
+    },
+    {
+      "class": "bg-gradient-avatar-teal",
+      "token": "gradient-avatar-teal",
+      "utility": "background-image"
+    },
+    {
+      "class": "bg-gradient-avatar-violet",
+      "token": "gradient-avatar-violet",
+      "utility": "background-image"
+    },
+    {
+      "class": "bg-gradient-avatar-amber",
+      "token": "gradient-avatar-amber",
+      "utility": "background-image"
+    },
+    {
+      "class": "bg-gradient-avatar-rose",
+      "token": "gradient-avatar-rose",
+      "utility": "background-image"
+    },
+    {
+      "class": "bg-gradient-avatar-green",
+      "token": "gradient-avatar-green",
       "utility": "background-image"
     },
     {

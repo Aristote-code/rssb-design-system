@@ -8,11 +8,12 @@
  *   <Avatar name="Umucyo Builders Ltd" kind="organisation" />   "UB" in a rounded square
  *   <Avatar size="xs" name="Uwase Mutoni" decorative />         beside the printed name
  *
- * Content, in this order: the image (src) once it has loaded; else the initials of the name; else an
- * icon (user for a person, building for an organisation). Initials: the first letter of the first two
- * words of the name as stored (family name first is kept), upper-cased for the language (lang); one
- * letter at xs (24), two from sm (32) up, none at 2xs (16), which shows the icon. One neutral fill
- * for everyone (bg-avatar), initials and icon in text-secondary.
+ * Content, in this order: the image (src) once it has loaded; else the first letter of the name, upper-
+ * cased for the language (lang), in the monogram face; else an icon (user for a person, building for an
+ * organisation). No letter at 2xs (16), which shows the icon. The letter sits in white
+ * (text-on-avatar) on its person's gradient: one of eight (bg-gradient-avatar-*), picked by a stable
+ * hash of the name, so the same name has the same colour on every screen. The icon sits on the one
+ * lavender fill (bg-avatar) in text-avatar.
  *
  * Needs: the RSSB tokens (tokens.css) and Tailwind preset (rssb-preset.cjs), Tailwind CSS 3.4+, the
  * RSSB Icon (icon.tsx + icon-data.ts) and the cn helper. Every class is an RSSB preset class, so
@@ -31,8 +32,8 @@ export type AvatarKind = "person" | "organisation";
 /**
  * Colour classes per kind, read by npm run check:contrast and npm run specs. Each class is a
  * semantic token of the same name. The avatar is not interactive: one state. The lavender fill
- * (bg-avatar, the RSSB Figma avatar) shows behind the letter and the bold (solid) icon (text-avatar), and
- * while an image loads.
+ * (bg-avatar, the RSSB Figma avatar) shows behind the bold (solid) icon (text-avatar): no name, or
+ * the 2xs size. A letter sits on its person's gradient instead (tints below).
  */
 const colours: Record<AvatarKind, { bg: string; fg: string }> = {
   person: {
@@ -44,6 +45,31 @@ const colours: Record<AvatarKind, { bg: string; fg: string }> = {
     fg: "text-avatar",
   },
 };
+
+/* A person's colour: the eight avatar gradients, in the order of tokens/tokens.json (the hash counts
+   them in this order, so never reorder them). The letter on each is text-on-avatar (white), decorative:
+   npm run check:contrast holds it to 2:1 on every stop from each token's "decorative" list. */
+const tints = [
+  "bg-gradient-avatar-blue",
+  "bg-gradient-avatar-coral",
+  "bg-gradient-avatar-pink",
+  "bg-gradient-avatar-teal",
+  "bg-gradient-avatar-violet",
+  "bg-gradient-avatar-amber",
+  "bg-gradient-avatar-rose",
+  "bg-gradient-avatar-green",
+] as const;
+
+/** The same name always gives the same gradient: FNV-1a over the name, trimmed, spaces collapsed, lower-cased. */
+function tintOf(name: string) {
+  const key = name.trim().replace(/\s+/g, " ").normalize("NFC").toLowerCase();
+  let h = 0x811c9dc5;
+  for (let i = 0; i < key.length; i++) {
+    h ^= key.charCodeAt(i);
+    h = Math.imul(h, 0x01000193) >>> 0;
+  }
+  return tints[h % tints.length];
+}
 
 /* Per size: the box (avatar-16 ... avatar-64) and the letter size, half the box (24 -> 12, as the RSSB
    Figma avatar). One letter in the monogram family (Cloister Black, else UnifrakturMaguntia), weight
@@ -126,6 +152,8 @@ export const Avatar = React.forwardRef<HTMLSpanElement, AvatarProps>(function Av
 
   const initials = initialsOf(name, s.letters, lang);
   const label = name?.trim();
+  // A letter takes its person's gradient and the white letter; the icon keeps the lavender fill.
+  const tint = initials && label ? tintOf(label) : null;
   const hidden = decorative || !label;
   const a11y = hidden ? { "aria-hidden": true as const } : { role: "img", "aria-label": label };
 
@@ -135,10 +163,11 @@ export const Avatar = React.forwardRef<HTMLSpanElement, AvatarProps>(function Av
       data-rssb="avatar"
       data-size={size}
       data-kind={kind}
+      data-tint={tint ? tint.replace("bg-gradient-avatar-", "") : undefined}
       lang={lang}
       {...a11y}
       {...props}
-      className={cn(base, box, kind === "organisation" ? s.square : "rounded-full", c.bg, c.fg, className)}
+      className={cn(base, box, kind === "organisation" ? s.square : "rounded-full", tint ?? c.bg, tint ? "text-on-avatar" : c.fg, className)}
     >
       {initials ? (
         <span aria-hidden="true" data-part="initials" className="font-monogram [font-weight:400]">

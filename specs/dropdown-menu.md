@@ -1,6 +1,6 @@
 # Dropdown menu: rules for agents
 
-A short list of actions that opens from an RSSB Button: the actions of a table row or a card, the account menu under a person's name, a More actions button. Facts (props, values, tokens) of the item are in [dropdown-menu.spec.json](dropdown-menu.spec.json), generated from the code; this file says how to choose and lists every part. Copy `docs/registry/ui/dropdown-menu.tsx` to `components/ui/dropdown-menu.tsx` unchanged (it needs `@radix-ui/react-dropdown-menu`, `@radix-ui/react-slot`, the Button and the Icon), then:
+A short list of actions that opens from an RSSB Button: the actions of a card or a record, the account menu under a person's name, a More actions button. Facts (props, values, tokens) of the item are in [dropdown-menu.spec.json](dropdown-menu.spec.json), generated from the code; this file says how to choose and lists every part. Copy `docs/registry/ui/dropdown-menu.tsx` to `components/ui/dropdown-menu.tsx` unchanged (it needs `@radix-ui/react-dropdown-menu`, `@radix-ui/react-slot`, the Button and the Icon), then:
 
 ```tsx
 import { Button } from "@/components/ui/button";
@@ -36,7 +36,7 @@ export function ClaimActions() {
 | DropdownMenu | The root; holds the open state | open, defaultOpen, onOpenChange, modal (default true) |
 | DropdownMenuTrigger | Wraps one RSSB Button; adds aria-haspopup, aria-expanded, aria-controls; adds no element | children: one Button |
 | DropdownMenuContextTrigger | Opens the same menu at the pointer on a right-click of an area (or Shift+F10 / the menu key inside it); a shortcut beside the more Button | children: one element, or targetRef; label; disabled |
-| DropdownMenuContent | The menu panel, in a portal at `z-popover` | align: "start" (default) or "end"; side: "bottom" (default) or "top" |
+| DropdownMenuContent | The menu panel, in a portal at `z-popover`; past 7 items it pins a search field at its top | align: "start" (default) or "end"; side: "bottom" (default) or "top"; search (on by itself past 7 items; true or false forces it); text: { search, noMatches, results } |
 | DropdownMenuItem | One action (menuitem) | `variant`, `leadingIcon`, `avatar`, `description`, `trailingText`, `disabled`, `onSelect`, `textValue`, `asChild` (spec) |
 | DropdownMenuCheckboxItem | A view setting turned on and off at once (menuitemcheckbox) | checked, onCheckedChange, description, disabled, onSelect |
 | DropdownMenuRadioGroup | One choice of several, applied at once (the language) | value, onValueChange |
@@ -50,21 +50,22 @@ There is no separate ContextMenu component: a context menu is this menu opened f
 ## Rules
 
 1. **Actions only.** A menu runs an action the moment it is chosen. Picking a value a form submits is a Select; the main sections of a product are the SideNav. An item that goes to another page (View claim, Profile and settings) renders a link with `asChild`.
-2. **The trigger is an RSSB Button** inside DropdownMenuTrigger: any variant and size (`sm` in tables and toolbars). An icon-only trigger uses `<Icon name="more" />` and an `aria-label` that names the object: "More actions for claim CLM-0142", never "More".
+2. **The trigger is an RSSB Button** inside DropdownMenuTrigger: any variant and size (`sm` in toolbars). An icon-only trigger uses `<Icon name="more" />` and an `aria-label` that names the object: "More actions for claim CLM-0142", never "More".
 3. **Red only for deleting.** `variant="destructive"` only for an action that deletes or removes data. One per menu, last, after a DropdownMenuSeparator, naming the thing ("Delete claim", "Remove Keza"), and its `onSelect` opens a confirmation (alertdialog) that repeats the words. Sign out, Cancel, Close, Archive and Hide lose nothing: they are default items. Sign out goes last in the account menu, after a separator.
 4. **Icons on every item or none.** Mixed icons push labels out of line. Use `leadingIcon` with an RSSB icon name; the item draws it at 16, linear, 8 before the label. Checkbox and radio items keep a 16 tick slot before the label, so in a menu that has them, give the other items icons too.
 5. **`onSelect`, not onClick.** It runs on click, Enter and Space; the menu then closes and focus returns to the trigger. Call event.preventDefault() in it only to keep the menu open.
 6. **Labels:** a verb and the thing, sentence case, no full stop, from the translation files. They wrap; never truncate or fix the width. A `description` explains a choice that is not obvious; `trailingText` is a few characters at the end (PDF, a shortcut with `aria-keyshortcuts`).
-7. **Placement:** `align="end"` for a trigger at the right edge (table rows, cards, the account menu); the default start under a left-aligned button. The menu flips above the trigger and scrolls past eight items by itself: never position it by hand.
-8. **Short menus.** About eight items; group related ones under a DropdownMenuLabel. No sub-menus. A menu taller than `menu-max-height` (352) scrolls, so keep the account menu within it: Sign out must stay in view without scrolling.
-9. **Language menus** write each language in its own language with `lang` on the item: Kinyarwanda (rw), English (en), Français (fr).
-10. **Context menus repeat a visible menu.** `DropdownMenuContextTrigger` goes in the same `DropdownMenu` as the area's more Button, so a right-click opens the same items at the pointer. Never a right-click-only menu: touch screens and keyboards without a menu key cannot reach it. In a table use `TableRowActions contextMenu`. A right-click on a link, a field or selected text keeps the browser's menu.
-11. **Never restyle.** `className` on an item is for layout only; colours, height, padding, radius and type come from the component.
-12. **Choosing a person: an avatar in place of the icon.** `avatar` (`{ name, src }`) puts a 24 Avatar at the start of the item, centred on the name and its second line: the person's role or email in `description`. Use it where the menu picks a person (assign a case to an officer, switch account); the label is the person's full name, so the avatar is decorative. Give every item in the menu an avatar or none, never with `leadingIcon`. A long list of people (more than about eight) is a Combobox, not a menu. Select and Combobox options have their own rows and take no avatar.
+7. **Placement:** `align="end"` for a trigger at the right edge (cards, a record's header, the account menu); the default start under a left-aligned button. The menu flips above the trigger and scrolls past eight items by itself: never position it by hand.
+8. **Short menus; search in long ones.** About eight items; group related ones under a DropdownMenuLabel. No sub-menus. A menu taller than `menu-max-height` (352) scrolls, so keep the account menu within it: Sign out must stay in view without scrolling.
+9. **Past 7 items the menu searches.** A menu with more than 7 items (`MENU_SEARCH_THRESHOLD`) pins an sm search field at its top and stays `menu-max-height` tall, the items scrolling under the field; `search` forces it on or off. Give it its words in `text`: `search` is "Search" and the thing ("Search people", "Search months"), from the translation files; the default "Search this menu" says nothing. Typing narrows the items by label, description and trailing text; a group with nothing left hides with its heading, and "No matches" shows when nothing does. Never put a SearchField (or any field) among the items by hand.
+10. **Language menus** write each language in its own language with `lang` on the item: Kinyarwanda (rw), English (en), Français (fr).
+11. **Context menus repeat a visible menu.** `DropdownMenuContextTrigger` goes in the same `DropdownMenu` as the area's more Button, so a right-click opens the same items at the pointer. Never a right-click-only menu: touch screens and keyboards without a menu key cannot reach it. A Table row has no menu: its link opens the record, and ticked rows act through the [Selection bar](selection-bar.md). A right-click on a link, a field or selected text keeps the browser's menu.
+12. **Never restyle.** `className` on an item is for layout only; colours, height, padding, radius and type come from the component.
+13. **Choosing a person: an avatar in place of the icon.** `avatar` (`{ name, src }`) puts a 24 Avatar at the start of the item, centred on the name and its second line: the person's role or email in `description`. Use it where the menu picks a person (assign a case to an officer, switch account); the label is the person's full name, so the avatar is decorative. Give every item in the menu an avatar or none, never with `leadingIcon`. A long list of people is the same menu with its search (rule 9), in groups ("People", "Teams"); a person a form submits as its value is a Combobox. Select and Combobox options have their own rows and take no avatar.
 
 ## Good examples
 
-### Row actions in a table
+### More actions on a record
 
 ```tsx
 import Link from "next/link";
@@ -78,7 +79,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Icon } from "@/components/ui/icon";
 
-export function ClaimRowActions({ onDownload, onDelete }: { onDownload: () => void; onDelete: () => void }) {
+export function ClaimMoreActions({ onDownload, onDelete }: { onDownload: () => void; onDelete: () => void }) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger>
@@ -308,7 +309,7 @@ export function ColumnsMenu({ visible, onChange }: { visible: Columns; onChange:
 
 The column that names each row (Month) is a checked, disabled item: it shows that it is on and cannot be hidden.
 
-### Row actions that follow the row's state
+### Actions that follow the record's state
 
 ```tsx
 import Link from "next/link";
@@ -324,7 +325,7 @@ import { Icon } from "@/components/ui/icon";
 
 type Employee = { id: string; name: string; suspended: boolean };
 
-export function EmployeeRowActions({ employee, onSuspend, onResume, onRemove }: { employee: Employee; onSuspend: () => void; onResume: () => void; onRemove: () => void }) {
+export function EmployeeActions({ employee, onSuspend, onResume, onRemove }: { employee: Employee; onSuspend: () => void; onResume: () => void; onRemove: () => void }) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger>
@@ -349,7 +350,7 @@ export function EmployeeRowActions({ employee, onSuspend, onResume, onRemove }: 
 }
 ```
 
-Show the one action that fits the row (Suspend or Resume), never both and never a disabled one. The trigger's `aria-label` names the person, so the triggers down the table are told apart.
+Show the one action that fits the employee (Suspend or Resume), never both and never a disabled one. The trigger's `aria-label` names the person.
 
 ### An action that is unavailable for now, with the reason
 
@@ -377,31 +378,30 @@ export function InReviewClaimActions({ onView }: { onView: () => void }) {
 
 A disabled item cannot explain itself: say why next to the trigger. Disable an item only when it will become possible (the receipt once the claim is paid); leave out an action this person can never take.
 
-### Actions bar at the bottom of the screen
+### More in the Selection bar
+
+The [Selection bar](selection-bar.md) draws its own More menu above the bar: the actions that do not fit, then labelled groups. Pass the groups; never build the bar or its menu by hand.
 
 ```tsx
-import { Button } from "@/components/ui/button";
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { SelectionBar } from "@/components/ui/selection-bar";
 
-export function SelectedClaimsBar({ count, onDownload, onPrint }: { count: number; onDownload: () => void; onPrint: () => void }) {
+export function SelectedClaimsBar({ count, onClear, onDownload, onPrint, onStatus }: { count: number; onClear: () => void; onDownload: () => void; onPrint: () => void; onStatus: () => void }) {
   return (
-    <div className="flex flex-wrap items-center justify-between gap-16 rounded-lg border border-default bg-subtle px-16 py-12">
-      <p className="text-caption-regular text-secondary">{count} claims selected</p>
-      <DropdownMenu>
-        <DropdownMenuTrigger>
-          <Button variant="outline" size="sm" trailingIcon="chevron-up">Selected claims</Button>
-        </DropdownMenuTrigger>
-        <DropdownMenuContent side="top" align="end">
-          <DropdownMenuItem leadingIcon="document-download" onSelect={onDownload}>Download receipts</DropdownMenuItem>
-          <DropdownMenuItem leadingIcon="printer" onSelect={onPrint}>Print claims</DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
-    </div>
+    <SelectionBar
+      label="Selected claims"
+      count={count}
+      onClear={onClear}
+      actions={[{ id: "download", label: "Download receipts", icon: "document-download", onSelect: onDownload }]}
+      more={[
+        { label: "Set or change", items: [{ id: "status", label: "Status", icon: "status-info", onSelect: onStatus }] },
+        { label: "Apply an action", items: [{ id: "print", label: "Print claims", icon: "printer", onSelect: onPrint }] },
+      ]}
+    />
   );
 }
 ```
 
-`side="top"` only where above is the expected place; every menu already flips above its trigger by itself when there is no room below.
+The bar opens More above itself (`side="top"`). Elsewhere use `side="top"` only where above is the expected place; every menu already flips above its trigger by itself when there is no room below.
 
 ### Assign a case to an officer
 
@@ -427,6 +427,79 @@ export function Reassign({ assign }: { assign: (id: string) => void }) {
         </DropdownMenuGroup>
       </DropdownMenuContent>
     </DropdownMenu>
+  );
+}
+```
+
+### Search in a long menu: people and teams
+
+More than 7 items, so the field shows by itself. Focus starts in it; ArrowDown moves to the first item shown, ArrowUp on the first item goes back to the field, Enter in the field chooses the first item shown, Escape clears the text, then closes.
+
+```tsx
+import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+
+type Officer = { id: string; name: string; role: string };
+type Team = { id: string; name: string; members: string };
+
+export function AssignCase({ officers, teams, assign }: { officers: Officer[]; teams: Team[]; assign: (id: string) => void }) {
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger>
+        <Button variant="outline" leadingIcon="user-add">Assign case</Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent text={{ search: "Search people and teams" }}>
+        <DropdownMenuGroup>
+          <DropdownMenuLabel>People</DropdownMenuLabel>
+          {officers.map((o) => (
+            <DropdownMenuItem key={o.id} avatar={{ name: o.name }} description={o.role} onSelect={() => assign(o.id)}>
+              {o.name}
+            </DropdownMenuItem>
+          ))}
+        </DropdownMenuGroup>
+        <DropdownMenuSeparator />
+        <DropdownMenuGroup>
+          <DropdownMenuLabel>Teams</DropdownMenuLabel>
+          {teams.map((t) => (
+            <DropdownMenuItem key={t.id} avatar={{ name: t.name }} description={t.members} onSelect={() => assign(t.id)}>
+              {t.name}
+            </DropdownMenuItem>
+          ))}
+        </DropdownMenuGroup>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
+```
+
+### Translated search
+
+```tsx
+import { Button } from "@/components/ui/button";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+
+export function RelevesMensuels({ months, download }: { months: string[]; download: (m: string) => void }) {
+  return (
+    <div lang="fr">
+      <DropdownMenu>
+        <DropdownMenuTrigger>
+          <Button variant="outline" trailingIcon="chevron-down">Télécharger un relevé</Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent text={{ search: "Rechercher un mois", noMatches: "Aucun résultat", results: (n) => (n === 1 ? "1 résultat" : `${n} résultats`) }}>
+          {months.map((m) => (
+            <DropdownMenuItem key={m} onSelect={() => download(m)}>{m}</DropdownMenuItem>
+          ))}
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </div>
   );
 }
 ```
@@ -546,7 +619,7 @@ import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Icon } from "@/components/ui/icon";
 
-export function RowMenu() {
+export function ClaimMenu() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger>
@@ -635,3 +708,29 @@ export function Officer() {
   );
 }
 ```
+
+### A search field built inside the menu
+
+```tsx bad
+import { Button } from "@/components/ui/button";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { SearchField } from "@/components/ui/search-field";
+
+export function OfficerMenu({ officers }: { officers: string[] }) {
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger>
+        <Button variant="outline">Assign case</Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent search={false}>
+        <SearchField label="Search officers" placeholder="Search officers" size="sm" landmark={false} />
+        {officers.map((o) => (
+          <DropdownMenuItem key={o}>{o}</DropdownMenuItem>
+        ))}
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
+```
+
+Review only: the field sits among the items inside `role="menu"`, the arrow keys and type-ahead take its keys, and nothing filters or says "No matches". Fix: leave `search` out (on by itself past 7 items) and pass `text={{ search: "Search officers" }}`.

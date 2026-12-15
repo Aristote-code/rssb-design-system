@@ -1,0 +1,97 @@
+{
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/selection-bar.spec.json (scaffolded by npm run new:component). Only judgement lives here; props, values, defaults, tokens and sizes are read from registry/ui/selection-bar.tsx and tokens/tokens.json. Set status to \"approved\" when the component is reviewed.",
+  "name": "SelectionBar",
+  "title": "Selection bar",
+  "status": "approved",
+  "summary": "The actions for the rows a person has ticked in a Table or list: a dark bar floating at the bottom centre of the window while one or more rows are ticked, with how many are selected and a button to clear them, up to four sm actions (a destructive one last, in red) and More for the rest, in groups. Rows keep no actions of their own.",
+  "group": "display",
+  "page": "/components/selection-bar",
+  "keywords": [
+    "selection bar",
+    "bulk actions",
+    "bulk action bar",
+    "batch actions",
+    "floating action bar",
+    "selected rows",
+    "multi select actions",
+    "action bar",
+    "BulkActions",
+    "BatchActionBar"
+  ],
+  "element": "div",
+  "importPath": "@/components/ui/selection-bar",
+  "dependencies": [
+    "RSSB Button, Dropdown menu (@radix-ui/react-dropdown-menu) and Icon (docs/registry/ui/), beside selection-bar.tsx",
+    "@/lib/cn (docs/lib/cn.ts)",
+    "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)",
+    "Exports: SelectionBar, SelectionBarAction, SelectionBarGroup, SelectionBarText, defaultSelectionBarText"
+  ],
+  "variants": {},
+  "sizes": {},
+  "states": {
+    "default": {
+      "trigger": "count is more than 0.",
+      "behaviour": "The bar slides up into place (translate and fade, duration-fast, ease-standard; at once under reduced motion) without taking focus: \"3 selected\" (caption-medium) with the clear icon Button, then the actions (sm Buttons with their icon), a destructive one last in red, then More when there are more actions or groups."
+    },
+    "hidden": {
+      "trigger": "count is 0.",
+      "behaviour": "Nothing shows; the polite status stays on the page (empty), so the next count is announced."
+    },
+    "collapsed": {
+      "trigger": "The actions do not fit the window (a phone), or there are more than four.",
+      "behaviour": "First the actions after the first show icon-only, named by their label with a Tooltip, from the end; what still does not fit goes into More, from the end, so the destructive one goes first; there they come before the groups, the destructive one last after a separator."
+    },
+    "phone": {
+      "trigger": "Below 640.",
+      "behaviour": "The bar spans the window at the bottom, its top corners rounded, over the phone's safe area, or on top of a fixed BottomNavigation when one shows. With a Guide on the page the Guide's launcher (and the orb at home) sits space-8 above the bar: the bar writes its top edge to --selection-bar-offset on the page root."
+    }
+  },
+  "slots": {
+    "actions": "Up to four actions on the ticked rows: { id, label, icon, onSelect or link, destructive?, disabled? }. A verb of one to three words; a destructive one last.",
+    "more": "Labelled groups of further actions in More: [{ label: \"Set or change\", items }, { label: \"Apply an action\", items }]."
+  },
+  "inheritedProps": {
+    "className": {
+      "description": "Layout only. Never colour, height, padding or radius."
+    }
+  },
+  "accessibility": [
+    "role=\"toolbar\" named by label (\"Selected messages\"); Tab reaches the clear Button, the actions and More in order, and Left and Right (Home, End) move between them.",
+    "The count is in a polite status that stays on the page, so every change is announced; the bar never takes focus when it appears.",
+    "Escape, with focus in the bar or on a Table's row or select-all Checkbox, clears the selection; from inside the bar focus then goes back to where it was before the bar. Escape in the More menu only closes the menu.",
+    "The clear Button is named \"Clear selection\"; every action has a visible label, its icon decorative.",
+    "A destructive action opens a confirmation (alertdialog) that names how many rows it changes."
+  ],
+  "related": [
+    {
+      "id": "table",
+      "relation": "useTableSelection's count and clear drive the bar; TableSelectAll and TableSelectRow tick the rows. The Table has no actions column."
+    },
+    {
+      "id": "button",
+      "relation": "Each action is an sm Button with its leading icon; the destructive one is the Destructive Button."
+    },
+    {
+      "id": "dropdown-menu",
+      "relation": "More opens a Dropdown menu above the bar, in labelled groups."
+    },
+    {
+      "id": "modal",
+      "relation": "A destructive or irreversible action confirms in a Modal that names how many rows it changes."
+    },
+    {
+      "id": "toast",
+      "relation": "Say what was done to the ticked rows in one Toast."
+    }
+  ],
+  "propAliases": {
+    "selectedCount": "count",
+    "selected": "count",
+    "onClearSelection": "onClear",
+    "onDeselectAll": "onClear",
+    "bulkActions": "actions",
+    "items": "actions",
+    "overflow": "more"
+  },
+  "valueAliases": {}
+}

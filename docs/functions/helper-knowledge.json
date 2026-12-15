@@ -2576,8 +2576,6 @@
     "pill",
     "count",
     "counter",
-    "status dot",
-    "dot badge",
     "claim status",
     "application status"
    ]
@@ -3509,8 +3507,8 @@
      "API reference"
     ]
    ],
-   "what": "The top of a member's home, the page's one gradient surface: the person's avatar and name, their status in words with its dot, and up to four facts as label over value, copyable and maskable where it helps.",
-   "use": "The top of a member's home, the page's one gradient surface: the person's avatar and name, their status in words with its dot, and up to four facts as label over value, copyable and maskable where it helps.",
+   "what": "The top of a member's home, the page's one gradient surface: the person's avatar and name, their status in words, and up to four facts as label over value, copyable and maskable where it helps.",
+   "use": "The top of a member's home, the page's one gradient surface: the person's avatar and name, their status in words, and up to four facts as label over value, copyable and maskable where it helps.",
    "related": [
     {
      "page": "/components/page-header",
@@ -4159,8 +4157,8 @@
      "API reference"
     ]
    ],
-   "what": "Rows of records people compare and act on, such as claims, contributions or members: a native table with sortable columns, row selection with select-all, expandable detail rows, row actions on a more Button and on right…",
-   "use": "Rows of records people compare and act on, such as claims, contributions or members: a native table with sortable columns, row selection with select-all, expandable detail rows, row actions on a more Button and on right-click, status badges, right-aligned amounts and loading, empty and error states.",
+   "what": "Rows of records people compare and act on, such as claims, contributions or members: a native table with sortable columns, row selection with select-all (ticked rows act through the Selection bar), expandable detail row…",
+   "use": "Rows of records people compare and act on, such as claims, contributions or members: a native table with sortable columns, row selection with select-all (ticked rows act through the Selection bar), expandable detail rows, status badges, right-aligned amounts and loading, empty and error states. No actions column: a row opens its record by the link in its primary cell.",
    "related": [
     {
      "page": "/components/pagination",
@@ -4175,12 +4173,12 @@
      "why": "Row selection: Checkbox sm with an aria-label naming the row."
     },
     {
-     "page": "/components/dropdown-menu",
-     "why": "TableRowActions opens a Dropdown menu of the row's other actions."
-    },
-    {
      "page": "/components/empty-state",
      "why": "TableEmpty holds an EmptyState at size sm for empty, no results and error."
+    },
+    {
+     "page": "/components/skeleton",
+     "why": "TableLoading draws Skeleton rows while the data loads."
     }
    ],
    "aliases": [
@@ -4228,12 +4226,12 @@
      "API reference"
     ]
    ],
-   "what": "The row above a Table's rows (its toolbar slot): title and count, a SearchField, filters, the columns menu and the table's actions; while rows are selected, the bulk bar with the count, the actions for them and Clear se…",
-   "use": "The row above a Table's rows (its toolbar slot): title and count, a SearchField, filters, the columns menu and the table's actions; while rows are selected, the bulk bar with the count, the actions for them and Clear selection. Every control is sm.",
+   "what": "The row above a Table's rows (its toolbar slot): title and count, a SearchField, filters, the columns menu and the table's own actions.",
+   "use": "The row above a Table's rows (its toolbar slot): title and count, a SearchField, filters, the columns menu and the table's own actions. Every control is sm. Ticked rows act through the Selection bar, not the toolbar.",
    "related": [
     {
      "page": "/components/table",
-     "why": "Goes in the Table's toolbar slot; selected rows use TableRow selected."
+     "why": "Goes in the Table's toolbar slot."
     },
     {
      "page": "/components/search-field",
@@ -4255,9 +4253,6 @@
    "aliases": [
     "table toolbar",
     "data table toolbar",
-    "bulk actions",
-    "bulk selection",
-    "selection bar",
     "column visibility",
     "columns menu",
     "table header actions",
@@ -4831,12 +4826,12 @@
      "API reference"
     ]
    ],
-   "what": "A short list of actions that opens from an RSSB Button: the actions of a table row, the account menu under a person's name, a More actions button.",
-   "use": "A short list of actions that opens from an RSSB Button: the actions of a table row, the account menu under a person's name, a More actions button. Built on the WAI-ARIA menu button pattern. Not a value picker in a form (Select) and not app navigation (SideNav).",
+   "what": "A short list of actions that opens from an RSSB Button: the actions of a card or a record, the account menu under a person's name, a More actions button.",
+   "use": "A short list of actions that opens from an RSSB Button: the actions of a card or a record, the account menu under a person's name, a More actions button. Built on the WAI-ARIA menu button pattern. Not a value picker in a form (Select) and not app navigation (SideNav).",
    "related": [
     {
      "page": "/components/button",
-     "why": "The trigger: any variant and size (sm in tables and toolbars), or iconOnly with the more icon and an aria-label."
+     "why": "The trigger: any variant and size (sm in toolbars), or iconOnly with the more icon and an aria-label."
     },
     {
      "page": "/components/select",
@@ -4847,8 +4842,8 @@
      "why": "The main sections of a product."
     },
     {
-     "page": "/components/table",
-     "why": "Row actions: at most one visible ghost Button, then an iconOnly ghost sm Button with the more icon opening this menu, align end."
+     "page": "/components/selection-bar",
+     "why": "Its More Button opens this menu above the bar, in labelled groups; a Table row has no menu of its own."
     }
    ],
    "aliases": [
@@ -4856,7 +4851,7 @@
     "dropdown",
     "menu button",
     "actions menu",
-    "row actions",
+    "record actions",
     "more actions",
     "overflow menu",
     "kebab menu",
@@ -5862,7 +5857,7 @@
     },
     {
      "page": "/components/badge",
-     "why": "Draws each status with its dot."
+     "why": "Draws each status as a Badge."
     },
     {
      "page": "/components/list-row-card",

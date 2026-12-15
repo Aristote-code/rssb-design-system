@@ -9,6 +9,8 @@
 //    border, focus, icon:    "Shown on `bg-…`, …"  -> 3:1
 //    decorative edges:       "Visible on `bg-…`, …" -> 1.15:1 light, 1.3:1 dark (border-default must
 //                            name its surfaces: a divider must never vanish into one)
+//    text on a gradient:     the gradient's "text" list -> 4.5:1 on every stop; its "decorative"
+//                            list (the Avatar's letter, aria-hidden beside the name) -> 2:1
 //    bulk icon mark:         icon-brand at full strength on its own 0.4 fill, over each surface
 //                            its note names -> 3:1 (section 1a)
 //    semi-transparent tokens are listed composited over each surface (informational)
@@ -160,6 +162,8 @@ function easedStops(g, th) {
 // ---- 1g. Text on a gradient: every stop ----------------------------------------------------------
 // A gradient token lists the text tokens read on it ("text"); each must keep 4.5:1 against every
 // colour stop of the gradient, in both themes (a stop is where the gradient is lightest or darkest).
+// Text it lists as "decorative" (drawn only as decoration, hidden from screen readers) keeps 2:1.
+const DECORATIVE_TEXT_MIN = 2;
 console.log(`\nTEXT ON GRADIENTS (${(json.gradient?.tokens ?? []).length} gradients, every eased stop, 4.5:1)`);
 for (const g of json.gradient?.tokens ?? []) {
   for (const th of ["light", "dark"]) {
@@ -173,6 +177,14 @@ for (const g of json.gradient?.tokens ?? []) {
       const worst = Math.min(...stops.map((st) => ratio(resolve(fg, th), st, resolve("bg-page", th))));
       const at = stops.find((st) => ratio(resolve(fg, th), st, resolve("bg-page", th)) === worst);
       line(worst >= 4.5, worst, 4.5, `${th}: ${fg} on ${g.name}, lowest at stop ${at}  (${resolve(fg, th)})`);
+    }
+    // Decorative text ("decorative": the Avatar's letter, hidden from screen readers beside the
+    // printed name) is exempt from 4.5:1 and 3:1, as decorative edges are from 3:1, but it must stay
+    // visible: DECORATIVE_TEXT_MIN against every stop.
+    for (const fg of g.decorative ?? []) {
+      const worst = Math.min(...stops.map((st) => ratio(resolve(fg, th), st, resolve("bg-page", th))));
+      const at = stops.find((st) => ratio(resolve(fg, th), st, resolve("bg-page", th)) === worst);
+      line(worst >= DECORATIVE_TEXT_MIN, worst, DECORATIVE_TEXT_MIN, `${th}: ${fg} (decorative, exempt from 4.5:1) on ${g.name}, lowest at stop ${at}  (${resolve(fg, th)})`);
     }
   }
 }
@@ -410,19 +422,22 @@ for (const comp of components) {
             line(worst >= fgMin, worst, fgMin, `${label} ${name} ${state}: label ${c[fgKey]} on every stop of ${fill}`);
             continue;
           }
-          const r = ratio(tokenHex(c[fgKey], th), tokenHex(fill, th));
-          line(r >= fgMin, r, fgMin, `${label} ${name} ${state}: ${fgMin === 3 ? "icon" : "label"} ${c[fgKey]} on ${where}`);
+          // A see-through hover or pressed veil is seen over the part's own opaque fill (bg).
+          const base = state !== "default" && c.bg && alphaOf(tokenHex(c.bg, th)) === 1 ? tokenHex(c.bg, th) : undefined;
+          const fillHex = base && alphaOf(tokenHex(fill, th)) < 1 ? composite(tokenHex(fill, th), base) : tokenHex(fill, th);
+          const r = ratio(tokenHex(c[fgKey], th), fillHex);
+          line(r >= fgMin, r, fgMin, `${label} ${name} ${state}: ${fgMin === 3 ? "icon" : "label"} ${c[fgKey]} on ${where}${base && alphaOf(fillHex) < 1 ? ` over ${c.bg}` : ""}`);
           // Border that identifies the control, against its own fill (a fully transparent edge
           // draws nothing: the fill is the boundary; see "Border against the surfaces" below).
           if (c.border && c[bgKey] && alphaOf(tokenHex(c.border, th)) > 0 && !softEdge.has(c.border)) {
-            const rb = ratio(tokenHex(c.border, th), tokenHex(fill, th));
+            const rb = ratio(tokenHex(c.border, th), fillHex);
             line(rb >= 3, rb, 3, `${label} ${name} ${state}: border ${c.border} on fill ${fill}`);
           }
           // Focus ring: 3:1 against the fill, or a 3:1 offset gap (the surface) between ring and fill.
           const ringToken = c.ring ?? "border-focus";
           for (const gap of NO_FOCUS.has(comp.id) ? [] : outer) {
-            const ringFill = ratio(tokenHex(ringToken, th), tokenHex(fill, th));
-            const gapFill = c[bgKey] ? ratio(tokenHex(gap, th), tokenHex(fill, th)) : Infinity;
+            const ringFill = ratio(tokenHex(ringToken, th), fillHex);
+            const gapFill = c[bgKey] ? ratio(tokenHex(gap, th), fillHex) : Infinity;
             const ok = ringFill >= 3 || gapFill >= 3;
             const best = ringFill >= 3 ? ringFill : gapFill;
             if (!c[bgKey] && gap !== fill) continue; // transparent: the fill is the surface itself
@@ -457,8 +472,11 @@ for (const comp of components) {
     }
   }
 }
-// Rings of variants made for gradients ("on") are checked on the gradients' stops above, not on these surfaces.
-const ringTokens = new Set(["border-focus", ...components.flatMap((comp) => comp.variants.filter((v) => !v.c.on).map((v) => v.c.ring).filter(Boolean))]);
+// Rings of variants made for gradients ("on") are checked on the gradients' stops above, not on these
+// surfaces; so are the rings of parts that only ever sit on a dark surface of their own (insideInverse:
+// the SelectionBar's controls on bg-guide), checked on that fill above.
+const insideInverse = (c) => typeof c.bg === "string" && c.bg === "bg-guide";
+const ringTokens = new Set(["border-focus", ...components.flatMap((comp) => comp.variants.filter((v) => !v.c.on && !insideInverse(v.c)).map((v) => v.c.ring).filter(Boolean))]);
 for (const th of ["light", "dark"]) {
   for (const ring of ringTokens) for (const s of outer) {
     const r = ratio(tokenHex(ring, th), tokenHex(s, th));

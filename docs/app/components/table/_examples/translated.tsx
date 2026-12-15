@@ -14,7 +14,7 @@ export function ContributionsInFrench() {
   return (
     <div lang="fr">
       <Table
-        text={{ none: "Aucune", moreActions: (row) => `Autres actions pour ${row}` }}
+        text={{ none: "Aucune" }}
         footer={
           <>
             <PaginationSummary page={1} pageSize={3} total={36} text={{ range: (from, to, total) => `${from}–${to} sur ${total}` }} />

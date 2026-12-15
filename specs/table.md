@@ -1,6 +1,6 @@
 # Table: rules for agents
 
-A table shows rows of records people compare across columns and act on: claims, contributions, members, health facilities. Facts (props, values, tokens) are in [table.spec.json](table.spec.json), generated from the code; this file says how to choose. Copy `docs/registry/ui/table.tsx` to `components/ui/table.tsx` unchanged, beside `button.tsx`, `checkbox.tsx`, `dropdown-menu.tsx`, `skeleton.tsx`, `spinner.tsx` and the Icon files, then:
+A table shows rows of records people compare across columns and act on: claims, contributions, members, health facilities. It has no actions column: a row opens its record by the link in its primary cell, and ticked rows act through the [Selection bar](selection-bar.md). Facts (props, values, tokens) are in [table.spec.json](table.spec.json), generated from the code; this file says how to choose. Copy `docs/registry/ui/table.tsx` to `components/ui/table.tsx` unchanged, beside `button.tsx`, `checkbox.tsx`, `skeleton.tsx`, `spinner.tsx` and the Icon files, then:
 
 ```tsx
 import { Badge } from "@/components/ui/badge";
@@ -36,11 +36,10 @@ export function ClaimsTable() {
 | Part | What it is |
 |---|---|
 | Frame | `Table`: `bg-surface`, a `border-default` edge, `radius-lg`. Holds the toolbar, the scrolling region with the `<table>`, and the footer. |
-| toolbar | Above the rows, `border-default` under it, padding 16: the title, a SearchField, filters and actions; the selection bar while rows are selected. |
+| toolbar | Above the rows, `border-default` under it, padding 16: the title, a SearchField, filters and the table's own actions. |
 | TableCaption | Names the table and its scrolling region. `visuallyHidden` when a heading or the toolbar already names it. |
 | TableHead | `caption-medium` `text-secondary`, no fill band, a `border-default` hairline under the header row, 48 tall (44 in compact). `align="end"` on a numeric column, as its cells. With `sort`, a button with the sort icon. |
 | TableCell | `caption-regular` `text-primary`; `align="end"` right-aligns with tabular figures. Rows are divided by `border-default`. |
-| TableRowActions | At most one visible ghost Button `sm`, then a ghost more Button opening a Dropdown menu; with `contextMenu`, the same menu on a right-click of the row. In a stacked card, its own last line from the start, the Buttons at full touch size. |
 | TableSelectAll / TableSelectRow | The header and row Checkboxes (`sm`) of a selectable table, driven by useTableSelection. |
 | TableExpandButton / TableExpandedRow | A chevron Button in the first cell and the detail row it opens (`bg-subtle`, spanning every column). |
 | TableLoading / TableEmpty | Skeleton rows; one row spanning every column for an EmptyState at size `sm`. |
@@ -51,14 +50,14 @@ export function ClaimsTable() {
 1. **A table for records, not layout.** Use it when people compare values down columns. One record's details are a description list; a list of a few items with one action each is a list.
 2. **Always a caption.** `TableCaption`, `visuallyHidden` when the heading or toolbar above already says it. It names the scrolling region too.
 3. **Headers:** one or two words, sentence case, the unit in the label ("Amount (RWF)", "Paid on"). No units in the cells when every row shares them.
-4. **One fact per cell, on one line.** No second line of muted text under a value (a phone under a name, a role under a person, a scheme under a message, a note under a status Badge): give the fact its own column, or leave it to the record's Drawer, which the primary cell opens. Amounts and counts `align="end"`. Dates in the product's format ("12 Nov 2026"). An empty cell is `<TableNoValue />`, never blank.
+4. **One fact per cell, on one line.** No second line of muted text under a value (a phone under a name, a role under a person, a scheme under a message, a note under a status Badge): give the fact its own column, or leave it to the record's Drawer, which the primary cell opens. Amounts and counts `align="end"`. Dates in the product's format ("12 Nov 2026"). An empty cell is `<TableNoValue />`, never blank. A person's name may lead with their [Avatar](avatar.md) at size xs, set decorative, 8 before the name (`flex items-center gap-8`): it is still one fact, the name, and the avatar's colour comes from the name.
 5. **Status is a Badge word** (`Badge` `sm`): "Paid", "Overdue". Never colour alone; money direction by sign ("+", "−").
-6. **The record link is the main action.** Put the reference or name as a link in the `primary` cell. Rows are never clickable as a whole.
-7. **Row actions:** `TableRowActions` with at most one visible labelled ghost Button and the rest in its menu. No eye / pencil / trash icon rows, no red icons in rows; delete is the last menu item and confirms in an alertdialog. `contextMenu` opens the same menu on a right-click of the row, for officer tables people work through all day; the more Button always stays (touch, keyboards). A row with one labelled action and no menu still puts it in `TableRowActions` (`primaryAction`, no children), never a bare Button in the cell: in a stacked table the actions take their own line at the end of the card, from its start (a labelled first Button pulled back by its own padding, so its label lines up with the text above), and their Buttons grow to full touch targets (at least 40 square, 48 under a coarse pointer), so a wide label ("View changes", "Resend") never runs over the card's title or values.
-8. **Selection:** useTableSelection(keys) with `TableSelectAll` in the first header and `TableSelectRow` in each first cell (named for the row); TableRow selected={selection.isSelected(key)}. The header Checkbox selects the rows shown and shows the mixed state; Shift-click ticks a range. Put selection.count and selection.clear in `TableToolbar` (`selectedCount`, `onClearSelection`): it becomes the bulk bar and announces the count. Turn row actions off while rows are selected.
+6. **The record link is how a row is opened.** Put the reference or name as a link in the `primary` cell; it opens the record in a [Drawer](drawer.md) or on its page. Rows are never clickable as a whole.
+7. **No actions column.** Rows hold no Buttons, more menus or icon trios. One row's actions live in its record (the Drawer or page its link opens). To act on rows from the list, tick them: the [Selection bar](selection-bar.md) floats at the bottom of the window with the actions for them, a destructive one last, confirmed in an alertdialog.
+8. **Selection:** useTableSelection(keys) with `TableSelectAll` in the first header and `TableSelectRow` in each first cell (named for the row); TableRow selected={selection.isSelected(key)}. The header Checkbox selects the rows shown and shows the mixed state; Shift-click ticks a range. Pass selection.count and selection.clear to a `SelectionBar` (`count`, `onClear`) after the Table: it shows while rows are ticked, announces the count, and Escape on a row Checkbox clears the selection. The toolbar stays as it is.
 9. **Sorting:** useTableSort(rows, { columns }) and {...sortProps("amount")} on sortable columns only. Dates and amounts start descending (firstDirection). The table announces "Sorted by Amount (RWF), descending" itself; a server-sorted table passes `sort` and `onSortChange` from its query.
 10. **Density by who reads the list:** `compact` (rows 44, `sm` controls in the cells) for dense staff grids read many rows at a time (a reconciliation, figures compared across columns); `comfortable` (rows 56, the default) for member and employer lists, and for staff queues and logs whose rows open a Drawer (an officer's queue, an audit log), on touch screens too. The first and last cells keep 24 to the frame's outer edge (23 of padding inside the 1px edge), the toolbar 24 all round, so the toolbar's title, the first column and the footer's count share one start line.
-11. **Phones:** a list whose columns do not fit a phone stacks: `responsive="stack"` turns each row into a card below 768, for member lists and for staff queues and logs alike, because scrolling sideways hides the columns people came for (an audit log's What and Details are off screen at 390). In a card every column is a label / value line under the primary cell; an empty cell (an action only some rows have) prints no line; the row actions take the card's last line (rule 7); `hideInStack` leaves out a column that does not matter on a phone. Keep `responsive="scroll"` (the default) only for a wide data grid people compare across columns, such as a reconciliation or figures month by month: it keeps the columns and scrolls sideways inside the region.
+11. **Phones:** a list whose columns do not fit a phone stacks: `responsive="stack"` turns each row into a card below 768, for member lists and for staff queues and logs alike, because scrolling sideways hides the columns people came for (an audit log's What and Details are off screen at 390). In a card every column is a label / value line under the primary cell; an empty cell prints no line; `hideInStack` leaves out a column that does not matter on a phone. Keep `responsive="scroll"` (the default) only for a wide data grid people compare across columns, such as a reconciliation or figures month by month: it keeps the columns and scrolls sideways inside the region.
 12. **States:** loading is `TableLoading`, shown after the Skeleton loading delay; nothing yet, no results and errors are `TableEmpty` with `EmptyState size="sm"`. The header, the search with its query and the filters stay.
 13. **Toolbar search** is a `SearchField size="sm"` with `landmark={false}` and no width class: the TableToolbar sets its width (320 on the title's row, the full width when the tools wrap under the title), the same on every table.
 14. **Never restyle.** `className` on `Table` is layout only (margin, width); colours, padding and type come from the component.
@@ -138,12 +137,11 @@ export function Contributions() {
 }
 ```
 
-### Claim row with a link and a menu
+### A claim row that opens its record
 
 ```tsx
-import { DropdownMenuItem, DropdownMenuSeparator } from "@/components/ui/dropdown-menu";
 import { Link } from "@/components/ui/link";
-import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow, TableRowActions } from "@/components/ui/table";
+import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 
 export function ClaimRow() {
   return (
@@ -153,27 +151,48 @@ export function ClaimRow() {
         <TableRow>
           <TableHead>Claim</TableHead>
           <TableHead align="end">Amount (RWF)</TableHead>
-          <TableHead>
-            <span className="sr-only">Actions</span>
-          </TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
         <TableRow>
           <TableCell primary>
+            {/* Opens the claim, which holds Download receipt and Delete claim. */}
             <Link variant="cell" href="/claims/CLM-2026-0142">
               CLM-2026-0142
             </Link>
           </TableCell>
           <TableCell align="end">184,500</TableCell>
+        </TableRow>
+      </TableBody>
+    </Table>
+  );
+}
+```
+
+### A person's name with their avatar
+
+```tsx
+import { Avatar } from "@/components/ui/avatar";
+import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+
+export function ReviewedBy() {
+  return (
+    <Table>
+      <TableCaption visuallyHidden>Claims reviewed</TableCaption>
+      <TableHeader>
+        <TableRow>
+          <TableHead>Claim</TableHead>
+          <TableHead>Reviewer</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        <TableRow>
+          <TableCell primary>CLM-2026-0142</TableCell>
           <TableCell>
-            <TableRowActions label="claim CLM-2026-0142">
-              <DropdownMenuItem leadingIcon="document-download">Download receipt</DropdownMenuItem>
-              <DropdownMenuSeparator />
-              <DropdownMenuItem variant="destructive" leadingIcon="trash">
-                Delete claim
-              </DropdownMenuItem>
-            </TableRowActions>
+            <span className="flex items-center gap-8">
+              <Avatar size="xs" name="Ingabire Claudine" decorative />
+              Ingabire Claudine
+            </span>
           </TableCell>
         </TableRow>
       </TableBody>
@@ -219,10 +238,10 @@ export function Employees() {
 }
 ```
 
-### Selection with the bulk bar
+### Selection with the Selection bar
 
 ```tsx
-import { Button } from "@/components/ui/button";
+import { SelectionBar } from "@/components/ui/selection-bar";
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow, TableSelectAll, TableSelectRow, useTableSelection } from "@/components/ui/table";
 import { TableToolbar } from "@/components/ui/table-toolbar";
 
@@ -231,40 +250,38 @@ const EMPLOYEES = [
   { id: "1198870023456782", name: "Habimana Eric" },
 ];
 
-export function Employees() {
+export function Employees({ onDeclare }: { onDeclare: (ids: string[]) => void }) {
   const selection = useTableSelection(EMPLOYEES.map((e) => e.id));
   return (
-    <Table
-      toolbar={
-        <TableToolbar
-          label="Employees"
-          title="Employees"
-          selectedCount={selection.count}
-          onClearSelection={selection.clear}
-          bulkActions={<Button size="sm" variant="outline">Declare for November</Button>}
-        />
-      }
-    >
-      <TableCaption visuallyHidden>Employees</TableCaption>
-      <TableHeader>
-        <TableRow>
-          <TableHead>
-            <TableSelectAll selection={selection} label="employees" />
-          </TableHead>
-          <TableHead>Name</TableHead>
-        </TableRow>
-      </TableHeader>
-      <TableBody>
-        {EMPLOYEES.map((e) => (
-          <TableRow key={e.id} selected={selection.isSelected(e.id)}>
-            <TableCell>
-              <TableSelectRow selection={selection} value={e.id} label={e.name} />
-            </TableCell>
-            <TableCell primary>{e.name}</TableCell>
+    <>
+      <Table toolbar={<TableToolbar label="Employees" title="Employees" />}>
+        <TableCaption visuallyHidden>Employees</TableCaption>
+        <TableHeader>
+          <TableRow>
+            <TableHead>
+              <TableSelectAll selection={selection} label="employees" />
+            </TableHead>
+            <TableHead>Name</TableHead>
           </TableRow>
-        ))}
-      </TableBody>
-    </Table>
+        </TableHeader>
+        <TableBody>
+          {EMPLOYEES.map((e) => (
+            <TableRow key={e.id} selected={selection.isSelected(e.id)}>
+              <TableCell>
+                <TableSelectRow selection={selection} value={e.id} label={e.name} />
+              </TableCell>
+              <TableCell primary>{e.name}</TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
+      <SelectionBar
+        label="Selected employees"
+        count={selection.count}
+        onClear={selection.clear}
+        actions={[{ id: "declare", label: "Declare for November", icon: "document-text", onSelect: () => onDeclare([...selection.selected]) }]}
+      />
+    </>
   );
 }
 ```
@@ -302,45 +319,6 @@ export function PensionPayments({ payments }: { payments: Payment[] }) {
             <TableCell align="end">{p.amount.toLocaleString("en-US")}</TableCell>
           </TableRow>
         ))}
-      </TableBody>
-    </Table>
-  );
-}
-```
-
-### The row menu on a right-click too
-
-```tsx
-import { DropdownMenuItem, DropdownMenuSeparator } from "@/components/ui/dropdown-menu";
-import { Link } from "@/components/ui/link";
-import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow, TableRowActions } from "@/components/ui/table";
-
-export function Facilities() {
-  return (
-    <Table density="compact">
-      <TableCaption visuallyHidden>Contracted health facilities</TableCaption>
-      <TableHeader>
-        <TableRow>
-          <TableHead>Facility</TableHead>
-          <TableHead>
-            <span className="sr-only">Actions</span>
-          </TableHead>
-        </TableRow>
-      </TableHeader>
-      <TableBody>
-        <TableRow>
-          <TableCell primary>Kibagabaga District Hospital</TableCell>
-          <TableCell>
-            <TableRowActions label="Kibagabaga District Hospital" contextMenu>
-              <DropdownMenuItem leadingIcon="task-square">Review claims</DropdownMenuItem>
-              <DropdownMenuItem leadingIcon="document-download">Download contract</DropdownMenuItem>
-              <DropdownMenuSeparator />
-              <DropdownMenuItem variant="destructive" leadingIcon="trash">
-                End contract
-              </DropdownMenuItem>
-            </TableRowActions>
-          </TableCell>
-        </TableRow>
       </TableBody>
     </Table>
   );
@@ -513,16 +491,16 @@ export function MemberClaims() {
 }
 ```
 
-### A staff log that stacks on a phone, its action on the card's last line
+### A staff log that stacks on a phone, each entry opening its record
 
 ```tsx
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow, TableRowActions } from "@/components/ui/table";
+import { Link } from "@/components/ui/link";
+import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 
-export function AuditLog({ onViewChanges }: { onViewChanges: () => void }) {
+export function AuditLog() {
   return (
-    <Table density="compact" responsive="stack">
+    <Table responsive="stack">
       <TableCaption visuallyHidden>Audit log, newest first</TableCaption>
       <TableHeader>
         <TableRow>
@@ -531,9 +509,6 @@ export function AuditLog({ onViewChanges }: { onViewChanges: () => void }) {
           <TableHead>Action</TableHead>
           <TableHead>What</TableHead>
           <TableHead>Details</TableHead>
-          <TableHead>
-            <span className="sr-only">Actions</span>
-          </TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -543,18 +518,13 @@ export function AuditLog({ onViewChanges }: { onViewChanges: () => void }) {
           <TableCell>
             <Badge variant="neutral">Edited and resent</Badge>
           </TableCell>
-          <TableCell primary>MSG-2026-18204</TableCell>
-          <TableCell>Wording changed</TableCell>
-          <TableCell>
-            <TableRowActions
-              label="entry MSG-2026-18204"
-              primaryAction={
-                <Button variant="ghost" size="sm" onClick={onViewChanges}>
-                  View changes
-                </Button>
-              }
-            />
+          <TableCell primary>
+            {/* Opens the entry's Drawer, with the changes. */}
+            <Link variant="cell" href="?entry=MSG-2026-18204">
+              MSG-2026-18204
+            </Link>
           </TableCell>
+          <TableCell>Wording changed</TableCell>
         </TableRow>
       </TableBody>
     </Table>
@@ -687,7 +657,7 @@ export function ClaimRow({ onMenu }: { onMenu: (x: number, y: number) => void })
 }
 ```
 
-Fix: `<TableRowActions label="claim CLM-2026-0142" contextMenu>` with the items: the more Button stays and the right-click opens the same menu.
+Fix: make the claim reference a link that opens the claim, which holds its actions; to act on several claims, tick them and use the [Selection bar](selection-bar.md).
 
 ### A column width borrowed from a menu (review only)
 
@@ -758,4 +728,4 @@ export function ClaimIcons() {
 }
 ```
 
-Fix: make the claim reference a link, and put the rest in `<TableRowActions label="claim CLM-2026-0142">` with Delete last in its menu, confirmed in a dialog.
+Fix: make the claim reference a link that opens the claim, which holds View, Edit and Delete (Delete last, confirmed in a dialog). For several claims at once, tick them and use the [Selection bar](selection-bar.md), its destructive action last.

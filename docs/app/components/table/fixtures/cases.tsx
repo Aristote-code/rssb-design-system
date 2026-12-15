@@ -4,8 +4,8 @@ import * as React from "react";
 import { Badge } from "@/registry/ui/badge";
 import { Button } from "@/registry/ui/button";
 import { Checkbox } from "@/registry/ui/checkbox";
-import { DropdownMenuItem } from "@/registry/ui/dropdown-menu";
 import { EmptyState } from "@/registry/ui/empty-state";
+import { SelectionBar } from "@/registry/ui/selection-bar";
 import { TableToolbar } from "@/registry/ui/table-toolbar";
 import {
   Table,
@@ -20,7 +20,6 @@ import {
   TableLoading,
   TableNoValue,
   TableRow,
-  TableRowActions,
   TableSelectAll,
   TableSelectRow,
   useTableSelection,
@@ -49,9 +48,6 @@ function Head({ sort, onSort }: { sort?: TableSort; onSort?: () => void }) {
           Amount (RWF)
         </TableHead>
         <TableHead>Status</TableHead>
-        <TableHead>
-          <span className="sr-only">Actions</span>
-        </TableHead>
       </TableRow>
     </TableHeader>
   );
@@ -75,25 +71,20 @@ function Rows({ selected = [] as string[] }) {
           <TableCell>
             <Badge variant={r.status === "Paid" ? "success" : r.status === "Refused" ? "error" : "primary"}>{r.status}</Badge>
           </TableCell>
-          <TableCell>
-            <TableRowActions label={`claim ${r.id}`}>
-              <DropdownMenuItem>View claim</DropdownMenuItem>
-              <DropdownMenuItem>Download receipt</DropdownMenuItem>
-            </TableRowActions>
-          </TableCell>
         </TableRow>
       ))}
     </>
   );
 }
 
-/* Selection with useTableSelection, TableSelectAll / TableSelectRow and TableToolbar's bulk bar. */
+/* Selection with useTableSelection, TableSelectAll / TableSelectRow and the floating SelectionBar (Escape on a row Checkbox clears it). */
 function SelectionCase() {
   const selection = useTableSelection(ROWS.map((r) => r.id));
   return (
+    <>
     <Table
       toolbar={
-        <TableToolbar label="Claims" title="Claims" selectedCount={selection.count} onClearSelection={selection.clear} bulkActions={<Button size="sm" variant="outline">Assign</Button>}>
+        <TableToolbar label="Claims" title="Claims">
           <Button size="sm" variant="outline">
             Export
           </Button>
@@ -120,6 +111,8 @@ function SelectionCase() {
         ))}
       </TableBody>
     </Table>
+    <SelectionBar label="Selected claims" count={selection.count} onClear={selection.clear} actions={[{ id: "assign", label: "Assign", icon: "user-add" }]} />
+    </>
   );
 }
 
@@ -147,45 +140,6 @@ function SortHookCase() {
         ))}
       </TableBody>
     </Table>
-  );
-}
-
-/* Row menus on the more Button and on a right-click of the row; the last row's actions are off. */
-function ContextMenuCase() {
-  const [chosen, setChosen] = React.useState("");
-  return (
-    <>
-      <Table>
-        <TableCaption visuallyHidden>Claims with row menus</TableCaption>
-        <TableHeader>
-          <TableRow>
-            <TableHead>Claim</TableHead>
-            <TableHead>
-              <span className="sr-only">Actions</span>
-            </TableHead>
-          </TableRow>
-        </TableHeader>
-        <TableBody>
-          {ROWS.map((r, i) => (
-            <TableRow key={r.id}>
-              <TableCell primary>
-                <a href={`#${r.id}`} className="text-link underline">
-                  {r.id}
-                </a>{" "}
-                <span data-part="plain">{r.name}</span>
-              </TableCell>
-              <TableCell>
-                <TableRowActions label={`claim ${r.id}`} contextMenu disabled={i === ROWS.length - 1}>
-                  <DropdownMenuItem onSelect={() => setChosen(`View ${r.id}`)}>View claim</DropdownMenuItem>
-                  <DropdownMenuItem onSelect={() => setChosen(`Download ${r.id}`)}>Download receipt</DropdownMenuItem>
-                </TableRowActions>
-              </TableCell>
-            </TableRow>
-          ))}
-        </TableBody>
-      </Table>
-      <p data-part="chosen">{chosen}</p>
-    </>
   );
 }
 
@@ -235,51 +189,6 @@ export function TableCases() {
           </TableBody>
         </Table>
       </div>
-      {/* A staff log stacked on a phone: wide labelled actions ("View changes") and a menu, on some rows only. */}
-      <div data-case="stack-row-actions" className="min-w-0">
-        <Table density="compact" responsive="stack">
-          <TableCaption visuallyHidden>Audit log with row actions</TableCaption>
-          <TableHeader>
-            <TableRow>
-              <TableHead>When</TableHead>
-              <TableHead>What</TableHead>
-              <TableHead>Details</TableHead>
-              <TableHead>
-                <span className="sr-only">Actions</span>
-              </TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            <TableRow>
-              <TableCell>14 Dec 2026, 09:12</TableCell>
-              <TableCell primary>
-                <a href="#MSG-2026-18204" className="text-link underline">
-                  MSG-2026-18204, edited and resent to Mukamana Grace
-                </a>
-              </TableCell>
-              <TableCell>Wording changed</TableCell>
-              <TableCell>
-                <TableRowActions
-                  label="entry MSG-2026-18204"
-                  primaryAction={
-                    <Button variant="ghost" size="sm">
-                      View changes
-                    </Button>
-                  }
-                >
-                  <DropdownMenuItem>Open the message</DropdownMenuItem>
-                </TableRowActions>
-              </TableCell>
-            </TableRow>
-            <TableRow>
-              <TableCell>14 Dec 2026, 08:40</TableCell>
-              <TableCell primary>MSG-2026-18190</TableCell>
-              <TableCell>Resent</TableCell>
-              <TableCell />
-            </TableRow>
-          </TableBody>
-        </Table>
-      </div>
       <div data-case="sortable" className="min-w-0">
         <Table>
           <TableCaption visuallyHidden>Sortable claims</TableCaption>
@@ -294,9 +203,6 @@ export function TableCases() {
       </div>
       <div data-case="sort-hook" className="min-w-0">
         <SortHookCase />
-      </div>
-      <div data-case="context-menu" className="min-w-0">
-        <ContextMenuCase />
       </div>
       <div data-case="loading" className="min-w-0">
         <Table>

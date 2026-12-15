@@ -177,9 +177,17 @@ function collect({ scope, spacing = [] }) {
     const ownText = [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
     // effective background: first non-transparent background up the tree, blended
     const bgs = [];
+    // Text drawn on a gradient (an Avatar's letter, a brand surface) cannot be measured from
+    // background colours: npm run check:contrast checks it against every stop of the token.
+    let onGradient = false;
     for (let e = el; e; e = e.parentElement) {
-      const b = getComputedStyle(e).backgroundColor;
+      const es = getComputedStyle(e);
+      const b = es.backgroundColor;
       bgs.push(b);
+      if (/gradient\(/.test(es.backgroundImage)) {
+        onGradient = true;
+        break;
+      }
       if (!/rgba\(0, 0, 0, 0\)|transparent/.test(b) && !/,\s*0\.\d+\)$/.test(b)) break;
     }
     const tag = el.tagName.toLowerCase();
@@ -199,6 +207,7 @@ function collect({ scope, spacing = [] }) {
       color: s.color,
       bg: s.backgroundColor,
       bgs,
+      onGradient,
       borders: ["Top", "Right", "Bottom", "Left"].filter((k) => parseFloat(s[`border${k}Width`]) > 0 && s[`border${k}Style`] !== "none").map((k) => s[`border${k}Color`]),
       outline: s.outlineStyle !== "none" && parseFloat(s.outlineWidth) > 0 ? s.outlineColor : null,
       fill: null,
@@ -344,7 +353,7 @@ function desktopRules(data, T, add, pattern) {
   }
   // contrast
   const contrastSeen = new Set();
-  for (const e of data.els.filter((x) => x.ownText && !x.disabled)) {
+  for (const e of data.els.filter((x) => x.ownText && !x.disabled && !x.onGradient)) {
     const fg = parseColour(e.color);
     if (!fg) continue;
     let bg = { r: 255, g: 255, b: 255, a: 1 };

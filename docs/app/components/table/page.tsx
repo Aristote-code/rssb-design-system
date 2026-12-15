@@ -6,15 +6,14 @@ import { ExampleWidth } from "@/components/docs/ExampleWidth";
 import { Code } from "@/components/docs/Typography";
 import { MembersWithAvatars } from "./_examples/avatar-cells";
 import { ContributionHistory } from "./_examples/basic";
+import { ClaimBulkActions } from "./_examples/bulk-actions";
 import { ClaimsReviewQueue } from "./_examples/claims-review";
-import { FacilitiesContextMenu } from "./_examples/context-menu";
 import { ClaimsQueueCompact } from "./_examples/density-compact";
 import { SurvivorBeneficiaries } from "./_examples/expandable";
 import { ApplicationsWithFilters } from "./_examples/filters";
 import { PensionApplications } from "./_examples/hero";
 import { StatementMovements } from "./_examples/money-direction";
 import { DependantsNoValue } from "./_examples/no-value";
-import { ClaimRowActions } from "./_examples/row-actions";
 import { EmployerPaymentsScroll } from "./_examples/scroll";
 import { EmployeesSelection } from "./_examples/selection";
 import { PensionPaymentsSortable } from "./_examples/sortable";
@@ -167,27 +166,13 @@ export default function TablePage() {
 
     /* ---- Actions ---- */
     {
-      id: "row-actions",
-      title: "Row actions",
-      notes: [
-        "The record link in the primary cell opens the record. TableRowActions at the end of the row holds at most one visible ghost Button (\"Add documents\") and a more Button that opens a Dropdown menu with the rest. Delete is the last menu item, after a separator, and confirms in a dialog.",
-      ],
-      a11y: 'The more Button is named for its row: "More actions for claim CLM-2026-0142". Rows themselves are not focusable; Tab reaches the link, then the buttons.',
-      code: source("row-actions"),
-      render: (
-        <ExampleWidth id="row-actions" width="full">
-          <ClaimRowActions />
-        </ExampleWidth>
-      ),
-    },
-    {
       id: "selection",
       title: "Row selection",
       notes: [
-        "useTableSelection holds the selected keys. TableSelectAll in the first header ticks every row shown and shows the mixed state when some are ticked; TableSelectRow in each first cell is named for its row. A selected row turns bg-primary-subtle.",
-        "Its count and clear go into TableToolbar: while rows are selected the toolbar becomes the bulk bar with the count, the bulk actions and Clear selection. Shift-click a second row Checkbox to tick every row between.",
+        "useTableSelection holds the selected keys. TableSelectAll in the first header ticks every row shown and shows the mixed state when some are ticked; TableSelectRow in each first cell is named for its row. A selected row turns bg-primary-subtle. Shift-click a second row Checkbox to tick every row between.",
+        "Its count and clear go into the SelectionBar, which slides up at the bottom of the window while rows are ticked: tick a row to see it. The toolbar stays as it is.",
       ],
-      a11y: 'The toolbar\'s status region announces the count ("2 selected"). Row actions are turned off while rows are selected.',
+      a11y: 'The SelectionBar\'s status region announces the count ("2 selected"). Escape on a row Checkbox clears the selection.',
       code: source("selection"),
       render: (
         <ExampleWidth id="selection" width="full">
@@ -196,17 +181,16 @@ export default function TablePage() {
       ),
     },
     {
-      id: "context-menu",
-      title: "Row menu on right-click",
+      id: "bulk-actions",
+      title: "Actions on ticked rows",
       notes: [
-        "TableRowActions contextMenu: a right-click anywhere on the row opens the row's menu at the pointer, with the same items as the more Button. The row keeps its hover fill while the menu is open. For officer tables people work through all day; right-click a row to try it.",
-        "A right-click on the facility link keeps the browser's menu, so Open in new tab still works. The more Button stays: it is the way on touch screens and for keyboards.",
+        "Rows have no actions column. The claim link in the primary cell opens the claim (a Drawer or its page), and the claim holds its own actions. Tick claims and the SelectionBar offers what applies to all of them, a destructive one last in red; Delete confirms in a dialog.",
       ],
-      a11y: "Shift+F10 or the menu key on a focused control in the row opens the menu on its first item; Escape closes it and focus goes back. The menu is named like the more Button.",
-      code: source("context-menu"),
+      a11y: "Rows themselves are not focusable; Tab reaches each row's Checkbox and link. The bar never takes focus when it appears.",
+      code: source("bulk-actions"),
       render: (
-        <ExampleWidth id="context-menu" width="full">
-          <FacilitiesContextMenu />
+        <ExampleWidth id="bulk-actions" width="full">
+          <ClaimBulkActions />
         </ExampleWidth>
       ),
     },
@@ -304,7 +288,7 @@ export default function TablePage() {
       id: "stack",
       title: "Cards on phones",
       notes: [
-        'responsive="stack": below 768 each row becomes a card. The primary cell is the title, the other columns are label / value lines with the header as the label, and the row actions take the last line, the first label lined up with the text above, with Buttons at full touch size (40, 48 on a touch screen). hideInStack leaves a column out of the cards. Use it for any list whose columns do not fit a phone: member lists, and staff queues and logs too, where scrolling sideways would hide the columns people came for.',
+        'responsive="stack": below 768 each row becomes a card. The primary cell is the title (its link opens the record), the other columns are label / value lines with the header as the label. hideInStack leaves a column out of the cards. Use it for any list whose columns do not fit a phone: member lists, and staff queues and logs too, where scrolling sideways would hide the columns people came for.',
       ],
       a11y: "The header row stays for screen readers, and every value is read after its column's name.",
       code: source("stack"),
@@ -331,7 +315,7 @@ export default function TablePage() {
       id: "translated",
       title: "Words in French",
       notes: [
-        "The table has few words of its own (the more Button's name, \"None\"); pass them in text, and the Pagination words in its own text. Headers, cells and badges come from the product's translation files. French runs longer: cells never truncate.",
+        "The table has few words of its own (\"None\", the names of the selection Checkboxes); pass them in text, and the Pagination words in its own text. Headers, cells and badges come from the product's translation files. French runs longer: cells never truncate.",
       ],
       code: source("translated"),
       render: (
@@ -346,8 +330,8 @@ export default function TablePage() {
       id: "claims-review",
       title: "Claims review queue",
       notes: [
-        "The claims officer's queue puts it together: compact rows, a sticky header, Member, Submitted and Amount sortable, selection with the bulk bar (Assign to me, Export selected), a detail panel with the billed items, and the row menu on the more Button and on a right-click.",
-        "While claims are selected the row menus turn off, so one action never applies to a different set of claims than the person expects.",
+        "The claims officer's queue puts it together: compact rows, a sticky header, Member, Submitted and Amount sortable, a detail panel with the billed items, and the SelectionBar for ticked claims: Assign to me, Approve, Request changes and Reject, with Export in More.",
+        "Each claim's own actions are on the claim the link opens; there is no actions column, so one action never applies to a different set of claims than the person expects.",
       ],
       code: source("claims-review"),
       render: (
@@ -385,8 +369,8 @@ export default function TablePage() {
         intro: (
           <>
             Use a table for records people compare across columns and act on: claims, contributions, members, health facilities. Compose it from{" "}
-            <Code>TableHeader</Code>, <Code>TableBody</Code>, <Code>TableRow</Code>, <Code>TableHead</Code> and <Code>TableCell</Code>; put Badges, Avatars,
-            <Code>TableSelectRow</Code> and <Code>TableRowActions</Code> in the cells. For one record&apos;s details, use a description list instead.
+            <Code>TableHeader</Code>, <Code>TableBody</Code>, <Code>TableRow</Code>, <Code>TableHead</Code> and <Code>TableCell</Code>; put Badges, Avatars
+            and <Code>TableSelectRow</Code> in the cells. Ticked rows act through the <a href="/components/selection-bar">Selection bar</a>. For one record&apos;s details, use a description list instead.
           </>
         ),
         guidance: [
@@ -395,9 +379,9 @@ export default function TablePage() {
           "One fact per cell. Amounts and counts align=\"end\". Empty cells show TableNoValue.",
           "Status is a Badge sm with a word. Never colour alone.",
           "The record's reference or name is a link in the primary cell; rows are never clickable as a whole.",
-          "At most one visible row action (ghost Button sm) plus the more menu, always inside TableRowActions, also when there is no menu. Delete lives in the menu and confirms. contextMenu repeats that menu on a right-click of the row.",
-          'Phones: responsive="stack" for any list whose columns do not fit, staff logs and queues included; the row actions take the card\'s last line. responsive="scroll" only for a wide data grid people compare across columns.',
-          "Sorting with useTableSort, selection with useTableSelection, TableSelectAll and TableSelectRow; the selection's count and clear go into TableToolbar.",
+          "No actions column: the primary cell's link opens the record (a Drawer or its page), and the record holds that row's actions. Ticked rows act through the SelectionBar.",
+          'Phones: responsive="stack" for any list whose columns do not fit, staff logs and queues included. responsive="scroll" only for a wide data grid people compare across columns.',
+          "Sorting with useTableSort, selection with useTableSelection, TableSelectAll and TableSelectRow; the selection's count and clear go into the SelectionBar.",
           "comfortable (56) for member and employer lists; compact (44) for staff queues and logs, with sm controls.",
           "Loading: TableLoading. Nothing yet, no results or an error: TableEmpty with an EmptyState at size sm. Keep the header and the toolbar.",
           "The toolbar (title, search, filters, actions) and the footer (summary, rows per page, Pagination) go in the toolbar and footer props.",

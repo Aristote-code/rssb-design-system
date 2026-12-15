@@ -4,7 +4,7 @@
   "title": "Dropdown menu",
   "propsType": "DropdownMenuItemProps",
   "status": "approved",
-  "summary": "A short list of actions that opens from an RSSB Button: the actions of a table row, the account menu under a person's name, a More actions button. Built on the WAI-ARIA menu button pattern. Not a value picker in a form (Select) and not app navigation (SideNav).",
+  "summary": "A short list of actions that opens from an RSSB Button: the actions of a card or a record, the account menu under a person's name, a More actions button. Built on the WAI-ARIA menu button pattern. Not a value picker in a form (Select) and not app navigation (SideNav).",
   "group": "overlay",
   "page": "/components/dropdown-menu",
   "keywords": [
@@ -12,7 +12,7 @@
     "dropdown",
     "menu button",
     "actions menu",
-    "row actions",
+    "record actions",
     "more actions",
     "overflow menu",
     "kebab menu",
@@ -24,7 +24,12 @@
     "popover menu",
     "right-click menu",
     "ContextMenu",
-    "DropdownMenuContextTrigger"
+    "DropdownMenuContextTrigger",
+    "searchable menu",
+    "menu search",
+    "filter menu",
+    "search in dropdown",
+    "people picker"
   ],
   "element": "div",
   "importPath": "@/components/ui/dropdown-menu",
@@ -35,8 +40,9 @@
     "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)",
     "RSSB Icon: icon.tsx and icon-data.ts (docs/registry/ui/), beside dropdown-menu.tsx",
     "RSSB Avatar (docs/registry/ui/avatar.tsx), for an item's avatar",
+    "RSSB SearchField (docs/registry/ui/search-field.tsx, with field.tsx and button.tsx), for a long menu's search field",
     "RSSB Button (docs/registry/ui/button.tsx) as the trigger",
-    "Exports: DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuCheckboxItem, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuGroup, DropdownMenuLabel, DropdownMenuSeparator"
+    "Exports: DropdownMenu, DropdownMenuTrigger, DropdownMenuContextTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuCheckboxItem, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuGroup, DropdownMenuLabel, DropdownMenuSeparator, MENU_SEARCH_THRESHOLD, defaultDropdownMenuText"
   ],
   "variants": {
     "default": {
@@ -74,7 +80,15 @@
     },
     "context-open": {
       "trigger": "A right-click on the area of a DropdownMenuContextTrigger, or Shift+F10 / the menu key on a focused element inside it.",
-      "behaviour": "The same menu opens at the pointer, to the end of it with its first item level with it (space-2 off), flipping where there is no room. The area carries data-context-menu-open while it is open; a table row keeps its hover fill. Escape or a choice closes it and focus goes back to what had it."
+      "behaviour": "The same menu opens at the pointer, to the end of it with its first item level with it (space-2 off), flipping where there is no room. The area carries data-context-menu-open while it is open. Escape or a choice closes it and focus goes back to what had it."
+    },
+    "searching": {
+      "trigger": "A menu with more than 7 items (MENU_SEARCH_THRESHOLD), or search={true} on DropdownMenuContent, while text is typed in its search field.",
+      "behaviour": "An sm SearchField pinned at the top (space-4 round it, a border-default rule under it), its placeholder and name from text.search; the items scroll under it within menu-max-height. Items whose label, description and trailing text do not hold the text (accents ignored) hide; a group or heading with nothing left hides, and the separators hide while text is typed. The menu keeps the size it had when typing began. The number found is announced (role=\"status\", polite)."
+    },
+    "no-matches": {
+      "trigger": "Nothing matches the search text.",
+      "behaviour": "The list hides and a quiet line, text.noMatches (\"No matches\", caption-regular, text-muted, 16 from the menu edge), shows under the field; it is also announced."
     }
   },
   "slots": {
@@ -102,8 +116,9 @@
   },
   "accessibility": [
     "The trigger is an RSSB Button inside DropdownMenuTrigger; it gets aria-haspopup=\"menu\", aria-expanded and aria-controls. An icon-only trigger needs an aria-label that names the menu and its object: \"More actions for claim CLM-0142\", not \"More\".",
-    "The menu is role=\"menu\", named by its trigger; items are menuitem, menuitemcheckbox or menuitemradio. Never put links, buttons, fields or other controls inside a menu except as items.",
+    "The menu is role=\"menu\", named by its trigger; items are menuitem, menuitemcheckbox or menuitemradio. Never put links, buttons, fields or other controls inside a menu except as items. A long menu's search field is the one exception, drawn by DropdownMenuContent above the list and outside role=\"menu\": the list is then the menu, named by the trigger, and the input controls it (aria-controls).",
     "Keyboard (APG menu button): Enter, Space or ArrowDown open the menu on the first item, ArrowUp on the last; ArrowDown and ArrowUp move and wrap; Home and End jump; a typed letter jumps to the next item starting with it; Enter or Space choose; Escape closes and returns focus to the trigger; Tab closes and moves on to the next control.",
+    "Search (more than 7 items): focus starts in the field (not when a touch opened the menu, so the keyboard does not cover the list); typing filters; ArrowDown moves to the first item shown, ArrowUp to the last; ArrowUp on the first item returns to the field; Enter in the field chooses the first item shown; a letter typed on an item goes on into the field (no type-ahead jump); Escape clears the text first, then closes; Tab closes. The count found is announced politely.",
     "Disabled items stay in the menu, are skipped by the arrows and are announced as unavailable. If an action is never possible for this person, leave it out.",
     "Choosing an item closes the menu and returns focus to the trigger. A destructive item opens a confirmation (alertdialog) whose confirm button repeats the item's words (Delete claim).",
     "Colour is never the only cue: a destructive item says what it deletes (Delete claim, not Delete), and its icon is trash.",
@@ -115,7 +130,7 @@
   "related": [
     {
       "id": "button",
-      "relation": "The trigger: any variant and size (sm in tables and toolbars), or iconOnly with the more icon and an aria-label. A destructive Button inside a confirmation dialog finishes a destructive menu action."
+      "relation": "The trigger: any variant and size (sm in toolbars), or iconOnly with the more icon and an aria-label. A destructive Button inside a confirmation dialog finishes a destructive menu action."
     },
     {
       "id": "select",
@@ -130,8 +145,16 @@
       "relation": "A destructive item opens an alertdialog that confirms it (Delete claim? with Keep claim and Delete claim)."
     },
     {
-      "id": "table",
-      "relation": "Row actions: at most one visible ghost Button, then an iconOnly ghost sm Button with the more icon opening this menu, align end."
+      "id": "selection-bar",
+      "relation": "Its More Button opens this menu above the bar, in labelled groups; a Table row has no menu of its own."
+    },
+    {
+      "id": "combobox",
+      "relation": "A value a form submits, from a list people search (hundreds of options, a server search). A menu's search narrows actions or people to act on at once."
+    },
+    {
+      "id": "search-field",
+      "relation": "The sm field a long menu pins at its top; DropdownMenuContent draws it, never by hand among the items."
     }
   ],
   "propAliases": {
@@ -165,7 +188,9 @@
     "label": "the children (the visible label)",
     "checked": "DropdownMenuCheckboxItem checked, or DropdownMenuRadioItem inside a DropdownMenuRadioGroup",
     "selected": "DropdownMenuCheckboxItem checked, or DropdownMenuRadioItem inside a DropdownMenuRadioGroup",
-    "size": "nothing: menu items have one size (at least 40 tall, 48 on touch screens)"
+    "size": "nothing: menu items have one size (at least 40 tall, 48 on touch screens)",
+    "searchable": "search on DropdownMenuContent (on by itself past 7 items)",
+    "filterable": "search on DropdownMenuContent (on by itself past 7 items)"
   },
   "valueAliases": {
     "variant": {

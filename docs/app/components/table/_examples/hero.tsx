@@ -4,9 +4,9 @@ import * as React from "react";
 import { Avatar } from "@/registry/ui/avatar";
 import { Badge, type BadgeVariant } from "@/registry/ui/badge";
 import { Button } from "@/registry/ui/button";
-import { DropdownMenuItem, DropdownMenuSeparator } from "@/registry/ui/dropdown-menu";
 import { Pagination, PaginationPageSize, PaginationSummary } from "@/registry/ui/pagination";
 import { SearchField } from "@/registry/ui/search-field";
+import { SelectionBar } from "@/registry/ui/selection-bar";
 import {
   Table,
   TableBody,
@@ -15,7 +15,6 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-  TableRowActions,
   TableSelectAll,
   TableSelectRow,
   useTableSelection,
@@ -62,27 +61,15 @@ export function PensionApplications() {
   const shown = rows.slice((current - 1) * pageSize, current * pageSize);
   // The header Checkbox selects the rows on this page; selections on other pages stay.
   const selection = useTableSelection(shown.map((a) => a.id));
-  const busy = selection.count > 0;
 
   return (
+    <>
     <Table
       toolbar={
         <TableToolbar
           label="Pension applications"
           title="Pension applications"
           count={`${found.length} applications`}
-          selectedCount={selection.count}
-          onClearSelection={selection.clear}
-          bulkActions={
-            <>
-              <Button size="sm" variant="outline" leadingIcon="user-add">
-                Assign
-              </Button>
-              <Button size="sm" variant="outline" leadingIcon="document-download">
-                Export selected
-              </Button>
-            </>
-          }
         >
           <SearchField
             size="sm"
@@ -133,9 +120,6 @@ export function PensionApplications() {
             Monthly pension (RWF)
           </TableHead>
           <TableHead>Status</TableHead>
-          <TableHead>
-            <span className="sr-only">Actions</span>
-          </TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -164,28 +148,20 @@ export function PensionApplications() {
             <TableCell>
               <Badge variant={STATUS[a.status]}>{a.status}</Badge>
             </TableCell>
-            <TableCell>
-              <TableRowActions
-                label={`application ${a.id}`}
-                contextMenu
-                disabled={busy}
-                primaryAction={
-                  <Button variant="ghost" size="sm" disabled={busy}>
-                    Review
-                  </Button>
-                }
-              >
-                <DropdownMenuItem leadingIcon="user-add">Assign to me</DropdownMenuItem>
-                <DropdownMenuItem leadingIcon="document-download">Download file</DropdownMenuItem>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem variant="destructive" leadingIcon="trash">
-                  Withdraw application
-                </DropdownMenuItem>
-              </TableRowActions>
-            </TableCell>
           </TableRow>
         ))}
       </TableBody>
     </Table>
+    <SelectionBar
+      label="Selected applications"
+      count={selection.count}
+      onClear={selection.clear}
+      actions={[
+        { id: "assign", label: "Assign", icon: "user-add" },
+        { id: "download", label: "Download files", icon: "document-download" },
+        { id: "withdraw", label: "Withdraw", icon: "trash", destructive: true },
+      ]}
+    />
+    </>
   );
 }

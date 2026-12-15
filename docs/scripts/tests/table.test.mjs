@@ -8,18 +8,16 @@
 //    border-default hairline; no line under the last row; row hover bg-subtle; selected row
 //    bg-primary-subtle; radius-xl frame.
 // 4. Sorting: the sort button toggles aria-sort ascending / descending.
-// 5. Row actions: the more Button is named for its row and opens a menu (Escape closes it).
+// 5. No actions column: no TableRowActions part, no "More actions" Button in any row.
 // 6. Expandable rows: aria-expanded / aria-controls; Enter opens and closes the detail row.
-// 6b. Selection (useTableSelection): select-all and the mixed state, Shift-click ranges, the bulk bar.
+// 6b. Selection (useTableSelection): select-all and the mixed state, Shift-click ranges, the
+//     SelectionBar's count; Escape on a row Checkbox clears the selection.
 // 6c. useTableSort: aria-sort, the sorted order (empty values last), the announcement.
-// 6d. Context menu: right-click on a row opens the row menu at the pointer; links keep the browser
-//     menu; disabled rows open nothing; Escape closes; Shift+F10 opens on the first item.
 // 6e. Sticky header: the header stays at the top of the scrolled region with its bottom edge.
 // 7. States: loading (aria-busy, aria-hidden Skeleton rows, status text), empty and error rows span every column.
 // 7b. Stack from 768 (1440): a stacked table is an ordinary table: header row, cells, heights and
 //     padding as the scroll table's (the card rules apply below 768 only).
-// 8. Phones (390): scroll keeps the page from scrolling sideways; stack turns rows into cards with labels;
-//    the row actions take the card's last line, from its start, as full touch targets (48 on touch).
+// 8. Phones (390): scroll keeps the page from scrolling sideways; stack turns rows into cards with labels.
 // 9. Page: no-results Clear search refocuses the field; Try again loads rows; no console errors; axe.
 import { axe, base, check, done, loadPlaywright, noConsoleErrors, open, registryUsesPreset, section } from "./_lib.mjs";
 
@@ -104,16 +102,9 @@ section("STRUCTURE AND DENSITY");
   await th.locator("button").press("Enter");
   check((await th.getAttribute("aria-sort")) === "descending", "Enter on it sorts descending");
 
-  section("ROW ACTIONS");
-  const more = page.getByRole("button", { name: "More actions for claim CLM-0142" }).first();
-  check((await more.count()) > 0, "the more Button is named for its row");
-  await more.focus();
-  await page.keyboard.press("Enter");
-  await page.waitForTimeout(150);
-  check((await page.getByRole("menu").count()) === 1, "Enter opens the row's menu");
-  await page.keyboard.press("Escape");
-  await page.waitForTimeout(150);
-  check((await page.getByRole("menu").count()) === 0, "Escape closes it");
+  section("NO ACTIONS COLUMN");
+  check((await page.locator('[data-rssb="table-row-actions"]').count()) === 0, "no row holds row actions (the record link opens the record)");
+  check((await page.getByRole("button", { name: /^More actions for/ }).count()) === 0, "no row has a more Button");
 
   section("EXPANDABLE ROWS");
   const expand = page.getByRole("button", { name: "Show details of Uwimana Claudine" });
@@ -137,8 +128,10 @@ section("STRUCTURE AND DENSITY");
     check(await row("CLM-0141").isChecked(), "a row Checkbox ticks its row");
     check((await all.evaluate((el) => el.indeterminate)) === true, "the header Checkbox shows the mixed state when some rows are ticked");
     check((await root.locator('tbody tr[data-selected]').count()) === 1, "TableRow selected follows the selection");
-    const bulk = await root.locator('[data-part="bulk"]').textContent();
-    check(bulk?.includes("1 selected"), `the toolbar becomes the bulk bar with the count ("${bulk?.slice(0, 20)}")`);
+    const bar = root.locator('[data-rssb="selection-bar"]');
+    const said = await bar.textContent();
+    check(said?.includes("1 selected"), `the SelectionBar shows the count ("${said?.slice(0, 20)}")`);
+    check((await root.locator('[data-rssb="table-toolbar"] [data-part="title"]').count()) === 1, "the toolbar keeps its title while rows are ticked");
     await all.click();
     check((await root.locator('tbody input[type="checkbox"]:checked').count()) === 3 && (await all.isChecked()), "select-all ticks every row shown");
     await all.click();
@@ -149,8 +142,9 @@ section("STRUCTURE AND DENSITY");
     await row("CLM-0141").focus();
     await page.keyboard.press("Space");
     check(!(await row("CLM-0141").isChecked()), "Space on a focused row Checkbox clears it");
-    await root.getByRole("button", { name: "Clear selection" }).click();
-    check((await root.locator('tbody tr[data-selected]').count()) === 0 && (await root.locator('[data-part="bulk"]').count()) === 0, "Clear selection clears the rows and the toolbar returns");
+    await row("CLM-0142").focus();
+    await page.keyboard.press("Escape");
+    check((await root.locator('tbody tr[data-selected]').count()) === 0 && (await bar.count()) === 0, "Escape on a row Checkbox clears the selection and the bar goes");
   }
 
   section("SORT HOOK");
@@ -171,56 +165,6 @@ section("STRUCTURE AND DENSITY");
     const amounts = await root.locator("tbody tr td:last-child").allTextContents();
     check(amounts[0] === "184,500" && amounts[amounts.length - 1].includes("None"), `descending by amount, the empty amount last (${amounts.join(" | ")})`);
     check((await root.locator("thead th").first().getAttribute("aria-sort")) === null, "only the sorted column has aria-sort");
-  }
-
-  section("CONTEXT MENU");
-  {
-    const root = page.locator('[data-case="context-menu"]');
-    const rows = root.locator("tbody tr");
-    const name = rows.nth(0).locator('[data-part="plain"]');
-    await name.scrollIntoViewIfNeeded();
-    const box = await name.boundingBox();
-    await page.mouse.click(box.x + 4, box.y + 4, { button: "right" });
-    await page.waitForTimeout(200);
-    const menu = page.getByRole("menu");
-    check((await menu.count()) === 1, "a right-click on the row opens its menu");
-    const items = await menu.getByRole("menuitem").allTextContents();
-    check(items.join("|") === "View claim|Download receipt", `with the same items as the more Button (${items.join(", ")})`);
-    const mbox = await menu.boundingBox();
-    check(Math.abs(mbox.x - (box.x + 4)) <= 12 && Math.abs(mbox.y - (box.y + 4)) <= 12, `the menu opens at the pointer (${Math.round(mbox.x)}, ${Math.round(mbox.y)} vs ${Math.round(box.x + 4)}, ${Math.round(box.y + 4)})`);
-    check((await menu.getAttribute("aria-labelledby")) && (await page.evaluate(() => document.getElementById(document.querySelector('[role="menu"]').getAttribute("aria-labelledby"))?.textContent)) === "More actions for claim CLM-0142", "the menu is named like the more Button");
-    check((await rows.nth(0).getAttribute("data-context-menu-open")) === "", "the row is marked open");
-    const fill = await rows.nth(0).evaluate((el) => getComputedStyle(el).backgroundColor);
-    check(fill === (await tokenColour(page, "bg-subtle", "backgroundColor")), "the row keeps its hover fill (bg-subtle) while the menu is open");
-    await page.keyboard.press("ArrowDown");
-    await page.keyboard.press("Enter");
-    await page.waitForTimeout(150);
-    check((await menu.count()) === 0 && (await root.locator('[data-part="chosen"]').textContent()) === "View CLM-0142", "choosing an item runs it and closes the menu");
-    check((await rows.nth(0).getAttribute("data-context-menu-open")) === null, "the row is no longer marked open");
-    // A link keeps the browser's menu: the page's handler does not cancel the event.
-    const linkPrevented = await root.locator("tbody tr a").first().evaluate((a) => {
-      const e = new MouseEvent("contextmenu", { bubbles: true, cancelable: true, clientX: 10, clientY: 10 });
-      a.dispatchEvent(e);
-      return e.defaultPrevented;
-    });
-    check(!linkPrevented && (await page.getByRole("menu").count()) === 0, "a right-click on the record link keeps the browser's menu");
-    const lastBox = await rows.nth(2).locator('[data-part="plain"]').boundingBox();
-    await page.mouse.click(lastBox.x + 4, lastBox.y + 4, { button: "right" });
-    await page.waitForTimeout(150);
-    check((await page.getByRole("menu").count()) === 0, "a row whose actions are disabled opens no menu");
-    // Keyboard: Shift+F10 on the focused more Button fires contextmenu; the menu opens on its first item.
-    const more = root.getByRole("button", { name: "More actions for claim CLM-0141" });
-    await more.focus();
-    await more.evaluate((el) => {
-      el.dispatchEvent(new KeyboardEvent("keydown", { key: "F10", shiftKey: true, bubbles: true }));
-      el.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true, clientX: 0, clientY: 0 }));
-    });
-    await page.waitForTimeout(200);
-    const first = await page.evaluate(() => document.activeElement?.getAttribute("role") === "menuitem" && document.activeElement.textContent);
-    check(first === "View claim", `Shift+F10 opens the menu on its first item (${first})`);
-    await page.keyboard.press("Escape");
-    await page.waitForTimeout(150);
-    check((await page.getByRole("menu").count()) === 0 && (await more.evaluate((el) => document.activeElement === el)), "Escape closes it and focus goes back to the more Button");
   }
 
   section("STICKY HEADER");
@@ -258,7 +202,8 @@ section("STRUCTURE AND DENSITY");
   check(loading.status === "Loading claims", `loading: the status region says "${loading.status}"`);
   for (const cse of ["empty", "error"]) {
     const s = await page.locator(`[data-case="${cse}"] tbody td`).first().getAttribute("colspan");
-    check(s === "6", `${cse}: one cell spanning all 6 columns (colspan ${s})`);
+    const cols = String(await page.locator(`[data-case="${cse}"] thead th`).count());
+    check(s === cols, `${cse}: one cell spanning all ${cols} columns (colspan ${s})`);
   }
   await ctx.close();
 }
@@ -322,90 +267,12 @@ section("PHONES (390)"); // stack-empty-cell: an empty cell prints no label line
   check(stack.label.includes("Amount (RWF)"), `stack: values carry their column label (${stack.label})`);
   check(stack.hidden === "none", "stack: hideInStack leaves the Patient column out");
   check(stack.fits, "stack: the cards fit at 390");
-  // A cell with nothing in it prints no label line in the card (an action only some rows have).
+  // A cell with nothing in it prints no label line in the card (a value only some rows have).
   const empty = await page.evaluate(() => {
     const rows = [...document.querySelectorAll('[data-case="stack-empty-cell"] tbody tr')];
     return rows.map((tr) => getComputedStyle(tr.cells[2]).display);
   });
   check(empty[0] !== "none" && empty[1] === "none", `stack: an empty cell has no label line, a filled one keeps it (${empty.join(", ")})`);
-  // Row actions in a card: their own line at the end, over nothing else; the first labelled Button
-  // pulled back by its own inline padding (button-sm-padding-x) so its label starts where the values'
-  // labels start; the same gap above it as between the label lines; every Button a full touch
-  // target (40 square with a fine pointer).
-  const acts = await page.evaluate(() => {
-    const rows = [...document.querySelectorAll('[data-case="stack-row-actions"] tbody tr')];
-    const tr = rows[0];
-    const box = (el) => el.getBoundingClientRect();
-    const cell = tr.querySelector('[data-rssb="table-row-actions"]').closest("td");
-    const actions = cell.querySelector('[data-rssb="table-row-actions"]');
-    const others = [...tr.cells].filter((c) => c !== cell && getComputedStyle(c).display !== "none");
-    const card = box(tr);
-    const pad = parseFloat(getComputedStyle(tr).paddingLeft) + parseFloat(getComputedStyle(tr).borderLeftWidth);
-    const a = box(cell);
-    const overlaps = others.filter((c) => {
-      const b = box(c);
-      return a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
-    });
-    const buttons = [...actions.querySelectorAll('[data-rssb="button"]')].map((b) => ({ w: Math.round(box(b).width), h: Math.round(box(b).height), text: b.textContent.trim() || b.getAttribute("aria-label") }));
-    return {
-      position: getComputedStyle(cell).position,
-      below: others.every((c) => box(c).bottom <= a.top + 0.5),
-      last: Math.round(card.bottom - a.bottom - pad),
-      start: (() => {
-        const first = actions.firstElementChild;
-        const range = document.createRange();
-        range.selectNodeContents(first);
-        const text = [...range.getClientRects()].filter((r) => r.width > 0).reduce((m, r) => Math.min(m, r.left), Infinity);
-        const probe = document.createElement("span");
-        probe.style.width = "var(--rssb-button-sm-padding-x)";
-        probe.style.position = "absolute";
-        document.body.append(probe);
-        const padX = probe.getBoundingClientRect().width;
-        probe.remove();
-        const content = card.left + pad;
-        // the label lines' text starts where their ::before label starts: the card's content start
-        return { label: Math.round(text - content), box: Math.round(box(first).left - (content - padX)), padX };
-      })(),
-      gap: (() => {
-        // the gap between two label lines' content boxes, and between the last one and the actions
-        const inner = (c) => { const b = box(c), st = getComputedStyle(c); return { top: b.top + parseFloat(st.paddingTop), bottom: b.bottom - parseFloat(st.paddingBottom) }; };
-        const lines = others;
-        const between = inner(lines[1]).top - inner(lines[0]).bottom;
-        const above = box(actions).top - inner(lines[lines.length - 1]).bottom;
-        return { between: Math.round(between), above: Math.round(above) };
-      })(),
-      full: Math.round(a.width) === Math.round(card.width - 2 * pad),
-      overlaps: overlaps.length,
-      label: getComputedStyle(cell, "::before").content,
-      buttons,
-      emptyRow: getComputedStyle(rows[1].cells[3]).display,
-    };
-  });
-  check(acts.position !== "absolute", `stack: the row actions are not pinned over the card (${acts.position})`);
-  check(acts.below && acts.overlaps === 0, `stack: the row actions sit on their own line under every other line, over nothing (${acts.overlaps} overlaps)`);
-  check(acts.full && Math.abs(acts.last) <= 1, `stack: the actions line is the card's last line, full width (bottom gap ${acts.last})`);
-  check(Math.abs(acts.start.label) <= 1, `stack: the first action's label starts where the values' labels start (${acts.start.label})`);
-  check(Math.abs(acts.start.box) <= 1, `stack: its box is pulled back by its own inline padding, button-sm-padding-x ${acts.start.padX} (${acts.start.box})`);
-  check(acts.gap.above === acts.gap.between, `stack: the gap above the actions line is the gap between the label lines (${acts.gap.above} vs ${acts.gap.between})`);
-  check(acts.label === "none" || acts.label === "normal", `stack: the actions line has no column label (${acts.label})`);
-  check(acts.buttons.length === 2 && acts.buttons.every((b) => b.h >= 40 && b.w >= 40), `stack: every row action is a full touch target, 40 or more (${acts.buttons.map((b) => `${b.text} ${b.w}x${b.h}`).join(", ")})`);
-  check(acts.emptyRow === "none", `stack: a row without actions prints no actions line (${acts.emptyRow})`);
-  await ctx.close();
-}
-{
-  // Under a coarse pointer (a phone) the row actions grow to 48.
-  const ctx = await browser.newContext({ viewport: { width: 390, height: 900 }, deviceScaleFactor: 1, hasTouch: true, isMobile: true });
-  const page = await ctx.newPage();
-  await page.goto(base + FIXTURES, { waitUntil: "networkidle", timeout: Number(process.env.PAGE_TIMEOUT ?? 120000) });
-  const sizes = await page.evaluate(() =>
-    [...document.querySelectorAll('[data-case="stack-row-actions"] [data-rssb="table-row-actions"] [data-rssb="button"]')].map((b) => {
-      const r = b.getBoundingClientRect();
-      return [Math.round(r.width), Math.round(r.height)];
-    }),
-  );
-  const coarse = await page.evaluate(() => matchMedia("(pointer: coarse)").matches);
-  if (coarse) check(sizes.length === 2 && sizes.every(([w, h]) => w >= 48 && h >= 48), `stack, touch: row actions are 48 or more (${sizes.map((s) => s.join("x")).join(", ")})`);
-  else console.log("skip  stack, touch: this browser does not report a coarse pointer");
   await ctx.close();
 }
 {

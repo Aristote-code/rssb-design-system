@@ -85,10 +85,12 @@ for (const scheme of ["light", "dark"]) {
   await page.waitForTimeout(250);
   const hs = await page.getByTestId("chip").evaluate((el) => {
     const s = getComputedStyle(el);
-    return [s.backgroundColor, s.borderTopColor, s.boxShadow, getComputedStyle(el.querySelector('[data-rssb="avatar"]')).backgroundColor];
+    const a = getComputedStyle(el.querySelector('[data-rssb="avatar"]'));
+    return [s.backgroundColor, s.borderTopColor, s.boxShadow, a.backgroundColor, a.backgroundImage];
   });
   check(hs[0] === hover && hs[1] === "rgba(0, 0, 0, 0)" && hs[2] === "none", `hover: fill bg-muted, no edge or shadow (${hs.slice(0, 3).join(" ")})`);
-  check(hs[3] === avatarFill && hs[3] !== hs[0], `hover: the avatar (bg-avatar ${hs[3]}) differs from the chip fill`);
+  // A named avatar draws its letter on the person's gradient (gradient-avatar-*); without a letter, bg-avatar.
+  check(/gradient/.test(hs[4]) || (hs[3] === avatarFill && hs[3] !== hs[0]), `hover: the avatar (its person's gradient, or bg-avatar ${avatarFill}) stands apart from the chip fill (${hs[4] === "none" ? hs[3] : "gradient"})`);
   await page.mouse.move(0, 0);
   await ctx.close();
 

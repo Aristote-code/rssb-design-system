@@ -2,7 +2,8 @@
   "$comment": "Figma values the RSSB tokens are checked against. Read by docs/scripts/validate-tokens.mjs (a token marked same must equal its Figma value; every other row says why) and by the docs' Same as Figma tables. figma: the value in token notation (hex with alpha, px). source: the Figma file it was read from. node: one Figma node that shows it.",
   "sources": {
     "RSSB Design System library": "Design System file (wXMuCSXqDHWSS7UnEGMVko)",
-    "IMISANZU, FRONT OFFICE page": "IMISANZU file (F1tX8Qw1e3zbrN1VJxX3jI), page FRONT OFFICE (611:3102); audit/imisanzu-front-office-foundations.md"
+    "IMISANZU, FRONT OFFICE page": "IMISANZU file (F1tX8Qw1e3zbrN1VJxX3jI), page FRONT OFFICE (611:3102); audit/imisanzu-front-office-foundations.md",
+    "Verification queue reference": "file ud9tBrLO5CyGvROokD6oiZ, node 8016:5104, the Verification Queue table (a code layer: only its render is readable)"
   },
   "colour": [
     {
@@ -494,6 +495,62 @@
       "figma": null,
       "source": "IMISANZU, FRONT OFFICE page",
       "reason": "Ours (G11, owner 2026-12-02): the Guide panel on its light surface; primary-50 into bg-raised, as the modal wash but quieter."
+    },
+    {
+      "token": "gradient-avatar-blue",
+      "figma": null,
+      "source": "Verification queue reference",
+      "node": "8016:5104",
+      "reason": "Ours (user, 2026-12-15: initials beside names \"like it was done here with colors\"): the reference draws each avatar on a diagonal two-stop gradient, a different hue per person, but only its render can be read. Eight hues after it, set a step deeper so the white letter keeps 2:1 on every stop and the fill reads on dark surfaces too."
+    },
+    {
+      "token": "gradient-avatar-coral",
+      "figma": null,
+      "source": "Verification queue reference",
+      "node": "8016:5104",
+      "reason": "Ours (user, 2026-12-15: initials beside names \"like it was done here with colors\"): the reference draws each avatar on a diagonal two-stop gradient, a different hue per person, but only its render can be read. Eight hues after it, set a step deeper so the white letter keeps 2:1 on every stop and the fill reads on dark surfaces too."
+    },
+    {
+      "token": "gradient-avatar-pink",
+      "figma": null,
+      "source": "Verification queue reference",
+      "node": "8016:5104",
+      "reason": "Ours (user, 2026-12-15: initials beside names \"like it was done here with colors\"): the reference draws each avatar on a diagonal two-stop gradient, a different hue per person, but only its render can be read. Eight hues after it, set a step deeper so the white letter keeps 2:1 on every stop and the fill reads on dark surfaces too."
+    },
+    {
+      "token": "gradient-avatar-teal",
+      "figma": null,
+      "source": "Verification queue reference",
+      "node": "8016:5104",
+      "reason": "Ours (user, 2026-12-15: initials beside names \"like it was done here with colors\"): the reference draws each avatar on a diagonal two-stop gradient, a different hue per person, but only its render can be read. Eight hues after it, set a step deeper so the white letter keeps 2:1 on every stop and the fill reads on dark surfaces too."
+    },
+    {
+      "token": "gradient-avatar-violet",
+      "figma": null,
+      "source": "Verification queue reference",
+      "node": "8016:5104",
+      "reason": "Ours (user, 2026-12-15: initials beside names \"like it was done here with colors\"): the reference draws each avatar on a diagonal two-stop gradient, a different hue per person, but only its render can be read. Eight hues after it, set a step deeper so the white letter keeps 2:1 on every stop and the fill reads on dark surfaces too."
+    },
+    {
+      "token": "gradient-avatar-amber",
+      "figma": null,
+      "source": "Verification queue reference",
+      "node": "8016:5104",
+      "reason": "Ours (user, 2026-12-15: initials beside names \"like it was done here with colors\"): the reference draws each avatar on a diagonal two-stop gradient, a different hue per person, but only its render can be read. Eight hues after it, set a step deeper so the white letter keeps 2:1 on every stop and the fill reads on dark surfaces too."
+    },
+    {
+      "token": "gradient-avatar-rose",
+      "figma": null,
+      "source": "Verification queue reference",
+      "node": "8016:5104",
+      "reason": "Ours (user, 2026-12-15: initials beside names \"like it was done here with colors\"): the reference draws each avatar on a diagonal two-stop gradient, a different hue per person, but only its render can be read. Eight hues after it, set a step deeper so the white letter keeps 2:1 on every stop and the fill reads on dark surfaces too."
+    },
+    {
+      "token": "gradient-avatar-green",
+      "figma": null,
+      "source": "Verification queue reference",
+      "node": "8016:5104",
+      "reason": "Ours (user, 2026-12-15: initials beside names \"like it was done here with colors\"): the reference draws each avatar on a diagonal two-stop gradient, a different hue per person, but only its render can be read. Eight hues after it, set a step deeper so the white letter keeps 2:1 on every stop and the fill reads on dark surfaces too."
     }
   ],
   "radius": [

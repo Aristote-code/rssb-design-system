@@ -3,6 +3,7 @@
 import { Badge } from "@/registry/ui/badge";
 import { Button } from "@/registry/ui/button";
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow, TableSelectAll, TableSelectRow, useTableSelection } from "@/registry/ui/table";
+import { SelectionBar } from "@/registry/ui/selection-bar";
 import { TableToolbar } from "@/registry/ui/table-toolbar";
 
 const EMPLOYEES = [
@@ -14,26 +15,13 @@ const EMPLOYEES = [
 ];
 
 export function EmployeesSelection() {
-  const selection = useTableSelection(
-    EMPLOYEES.map((e) => e.id),
-    { defaultSelected: ["1200080034567893"] },
-  );
+  const selection = useTableSelection(EMPLOYEES.map((e) => e.id));
 
   return (
+    <>
     <Table
       toolbar={
-        <TableToolbar
-          label="Employees"
-          title="Employees"
-          count="5 employees"
-          selectedCount={selection.count}
-          onClearSelection={selection.clear}
-          bulkActions={
-            <Button size="sm" variant="outline">
-              Declare for November
-            </Button>
-          }
-        >
+        <TableToolbar label="Employees" title="Employees" count="5 employees">
           <Button size="sm" variant="outline" leadingIcon="user-add" className="ms-auto">
             Add employee
           </Button>
@@ -68,5 +56,12 @@ export function EmployeesSelection() {
         ))}
       </TableBody>
     </Table>
+    <SelectionBar
+      label="Selected employees"
+      count={selection.count}
+      onClear={selection.clear}
+      actions={[{ id: "declare", label: "Declare for November", icon: "document-text", onSelect: () => {} }]}
+    />
+    </>
   );
 }

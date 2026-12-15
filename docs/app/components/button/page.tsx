@@ -71,7 +71,7 @@ import SecondaryLoading from "./_examples/secondary-loading";
 import SecondarySizes from "./_examples/secondary-sizes";
 import SecondaryTrailingIcon from "./_examples/secondary-trailing-icon";
 import SignIn from "./_examples/sign-in";
-import TableRowActions from "./_examples/table-row-actions";
+import SelectionActions from "./_examples/selection-actions";
 import Tertiary from "./_examples/tertiary";
 import TertiaryDisabled from "./_examples/tertiary-disabled";
 import TertiaryIconOnly from "./_examples/tertiary-icon-only";
@@ -459,12 +459,12 @@ const examples: ButtonExample[] = [
     notes: "The content of the confirmation dialog: a title that asks the question, what will be lost, then Cancel and the solid red confirm button that repeats the verb.",
   },
   {
-    id: "table-row-actions",
-    title: "Table row actions",
-    Component: TableRowActions,
+    id: "selection-actions",
+    title: "Actions on ticked rows",
+    Component: SelectionActions,
     width: "full",
-    notes: "Actions that repeat on every row are ghost and sm. Less common ones go in a More menu. The table scrolls sideways on a narrow screen.",
-    a11y: "Each button is described by its row's period (aria-describedby), and the More button's aria-label names the row, so a screen reader says which payment the action is for.",
+    notes: "Rows carry no Buttons: the record link opens a row's record. Tick payments and the Selection bar slides up at the bottom of the window with sm Buttons, each an icon and a verb.",
+    a11y: "The Selection bar is a toolbar named \"Selected payments\"; it announces the count and never takes focus when it appears.",
   },
   {
     id: "empty-state",

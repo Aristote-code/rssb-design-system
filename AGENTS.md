@@ -48,7 +48,7 @@ npx rssb init
 
    The preset replaces Tailwind's palette, spacing, radius, shadow and type scales, so only RSSB values have classes.
 3. Map `@/` to the project folder in the tsconfig `paths`, so `@/components/ui/<id>` and `@/lib/cn` resolve. By hand, copy `docs/lib/cn.ts` to `lib/cn.ts`.
-4. Load DM Sans (weights 400, 500, 700) and put its family name in `--font-dm-sans`, or edit nothing and accept the system fallback.
+4. Load DM Sans (weights 400, 500, 700) and put its family name in `--font-dm-sans`, or edit nothing and accept the system fallback. If the product shows an Avatar, also load UnifrakturMaguntia (weight 400) into `--font-unifraktur` for its letter (with `next/font/google`, as `docs/app/layout.tsx` does); without it the letter falls back to a plain serif.
 5. Copy components as below (`npx rssb add <id>` copies a component and the registry files it imports into `components/ui` and prints the npm packages to install). When `tokens.json` changes, copy the generated files again (`npx rssb init --force`).
 
 ## How to build with it
