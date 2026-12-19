@@ -59,12 +59,12 @@ export function ClaimsList({ claims }: { claims: Claim[] }) {
 
 export default function EmptyStatePage() {
   const examples: ComponentExample[] = [
-    /* ---- Variants ---- */
+    /* ---- Kinds ---- */
     {
       id: "empty",
       title: "Empty",
       notes: [
-        'variant="empty" (the default): nothing has been created or received yet. The title says what is not here, the description what will appear and how, and the one action starts it. The default icon is folder-open, bulk in indigo on a bg-primary-subtle circle.',
+        'kind="empty" (the default): nothing has been created or received yet. The title says what is not here, the description what will appear and how, and the one action starts it. The default icon is folder-open, bulk in indigo on a bg-primary-subtle circle.',
       ],
       code: source("variant-empty"),
       render: (
@@ -77,7 +77,7 @@ export default function EmptyStatePage() {
       id: "no-results",
       title: "No results",
       notes: [
-        'variant="no-results": a search or filter matched nothing. Name what was searched, say how to widen it, and offer Clear search (or Clear filters) as a secondary Button. The search field keeps the query above it. The default icon is search-normal, drawn linear: its two-tone drawing fills the lens into a disc.',
+        'kind="no-results": a search or filter matched nothing. Name what was searched, say how to widen it, and offer Clear search (or Clear filters) as a secondary Button. The search field keeps the query above it. The default icon is search-normal, drawn linear: its two-tone drawing fills the lens into a disc.',
       ],
       code: source("variant-no-results"),
       render: (
@@ -90,7 +90,7 @@ export default function EmptyStatePage() {
       id: "error",
       title: "Error",
       notes: [
-        'variant="error": the region could not load. Say what failed and what to do, then offer Try again as the primary Button and a route to people as a link: Contact RSSB support, a Button tertiary with asChild around an a. The icon is the status-error octagon in text-error on bg-error-subtle.',
+        'kind="error": the region could not load. Say what failed and what to do, then offer Try again as the primary Button and a route to people as a link: Contact RSSB support, a Button tertiary with asChild around an a. The icon is the status-error octagon in text-error on bg-error-subtle.',
         "The link comes first in the DOM, Try again last, so on a phone the actions stack with the primary at the bottom.",
       ],
       a11y: "The title says what happened; the red octagon is decorative. Try again shows loading while it retries and keeps focus.",
@@ -175,7 +175,7 @@ export default function EmptyStatePage() {
       id: "icon",
       title: "Icon for the content",
       notes: [
-        "icon replaces the variant's default with an RSSB icon that names what is missing: document-text for statements, receipt-text for claims, people for employees. It is drawn at 24, bulk for empty and no-results.",
+        "icon replaces the kind's default with an RSSB icon that names what is missing: document-text for statements, receipt-text for claims, people for employees. It is drawn at 24, bulk for empty and no-results.",
       ],
       code: source("custom-icon"),
       render: (
@@ -400,7 +400,7 @@ export default function EmptyStatePage() {
           </>
         ),
         guidance: [
-          "Pick the variant by what happened: empty (nothing yet), no-results (a search or filter), error (it could not load).",
+          "Pick the kind by what happened: empty (nothing yet), no-results (a search or filter), error (it could not load).",
           "Title: what is or is not here, in the person's words: \"No claims yet\", not \"No data\" or \"Oops\". Sentence case, no full stop.",
           "Description: one or two sentences on why and what happens next. For no-results, name the search or filters.",
           "At most one Button primary and one Button secondary, secondary first. A help route is a link (Button tertiary asChild), never a second main button. With two or three filters on, one outline \"Remove …\" Button per filter is allowed.",

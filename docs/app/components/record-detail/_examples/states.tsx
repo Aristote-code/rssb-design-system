@@ -33,7 +33,7 @@ export function RecordTabError() {
   return (
     <EmptyState
       size="sm"
-      variant="error"
+      kind="error"
       titleAs="h4"
       media={<CouldNotLoadIllustration />}
       title="Payments could not load"

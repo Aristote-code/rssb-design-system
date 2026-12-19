@@ -9,7 +9,7 @@ import { SideNavigationItem, SideNavigationSection, SideNavigationHeader } from 
 import { TopBar, TopBarNotifications } from "@/registry/ui/top-bar";
 
 /* A docs preview of a 390 phone: layout="compact" pins the phone layout in this box. On a product
-   screen leave contained, layout, mainId, navigationLabel, text and titleAs out: below 1024 the
+   screen leave contained, layout, mainId, text and titleAs out: below 1024 the
    shell draws the Bottom navigation on its own. */
 export function MemberClaimsPhone() {
   return (
@@ -19,8 +19,7 @@ export function MemberClaimsPhone() {
         layout="compact"
         variant="member"
         mainId="member-phone-main"
-        navigationLabel="Member app"
-        text={{ main: "Member app page" }}
+        text={{ main: "Member app page", navigation: "Member app" }}
         navigation={
           <>
             <SideNavigationHeader logo={<img src="/rssb-logo.svg" alt="" />} title="My RSSB" subtitle="Member" />
@@ -66,21 +65,21 @@ export function MemberClaimsPhone() {
             icon="receipt-text"
             title="Maternity leave"
             description="CLM-2026-0142 · Sent 12 Nov 2026"
-            badge={<Badge variant="warning" showDot>Changes requested</Badge>}
+            badge={<Badge tone="warning" showDot>Changes requested</Badge>}
           />
           <ListRowCard
             href="#claim-0117"
             icon="receipt-text"
             title="Medical refund"
             description="CLM-2026-0117 · Sent 3 Oct 2026"
-            badge={<Badge variant="success" showDot>Paid</Badge>}
+            badge={<Badge tone="success" showDot>Paid</Badge>}
           />
           <ListRowCard
             href="#claim-0098"
             icon="receipt-text"
             title="Medical refund"
             description="CLM-2026-0098 · Sent 21 Aug 2026"
-            badge={<Badge variant="success" showDot>Paid</Badge>}
+            badge={<Badge tone="success" showDot>Paid</Badge>}
           />
         </ListRowCardGroup>
       </AppShell>

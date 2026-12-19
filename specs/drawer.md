@@ -35,7 +35,7 @@ export function ClaimDrawer() {
             <DrawerDetail icon="user" label="Member">Uwase Diane</DrawerDetail>
             <DrawerDetail icon="money" label="Amount">86,500 RWF</DrawerDetail>
             <DrawerDetail icon="status-info" label="Status">
-              <Badge variant="warning">In review</Badge>
+              <Badge tone="warning">In review</Badge>
             </DrawerDetail>
           </DrawerDetails>
         </DrawerBody>
@@ -59,7 +59,7 @@ export function ClaimDrawer() {
 |---|---|---|
 | Drawer | The root; holds the open state | open, defaultOpen, onOpenChange |
 | DrawerTrigger | Wraps the RSSB Button that opens it; adds aria-haspopup, aria-expanded, aria-controls; adds no element | children: one Button |
-| DrawerContent | The panel on the bg-scrim layer (z-overlay), with the close button | `size`, `side`, `dismissible`, `hideClose`, `closeLabel`, `onEscapeKeyDown`, `onOpenAutoFocus` (spec) |
+| DrawerContent | The panel on the bg-scrim layer (z-overlay), with the close button | `size`, `side`, `dismissible`, `hideClose`, `text`, `onEscapeKeyDown`, `onOpenAutoFocus` (spec) |
 | DrawerHeader | Icon, title and description, over a line | `icon`, `iconTone`, children |
 | DrawerTitle | The h2 that names the drawer (highlight-medium) | children |
 | DrawerDescription | One line under the title (caption-regular, text-secondary) | children |
@@ -84,7 +84,7 @@ Sizes, from 640 wide: `sm` 400 (notifications, settings, a one-column form), `md
 8. **Never stack.** No modal and no second drawer on top of a drawer: a confirmation replaces the drawer's content.
 9. **One drawer for a table.** Control it with `open` and `onOpenChange` and fill it with the chosen row; each row's button is named for its row ("View Habimana Jean"). Focus goes back to that button on close.
 10. **Review surfaces.** Each document of a case is reviewed in a Drawer, so the case stays in view; the final Approve, Reject or Request changes decision is a Modal opened from the page, never from the drawer (rule 8).
-11. **Never restyle or reposition.** `className` is for layout only; width comes from `size`, and side, colours, padding, radius and the bottom sheet come from the component. Translate the close button's name with `closeLabel`.
+11. **Never restyle or reposition.** `className` is for layout only; width comes from `size`, and side, colours, padding, radius and the bottom sheet come from the component. Translate the close button's name with `text={{ close }}`.
 
 ## Good examples
 
@@ -112,7 +112,7 @@ export function ClaimDetail() {
             <DrawerDetail icon="user" label="Member">Uwase Diane</DrawerDetail>
             <DrawerDetail icon="money" label="Amount">86,500 RWF</DrawerDetail>
             <DrawerDetail icon="status-info" label="Status">
-              <Badge variant="warning">In review</Badge>
+              <Badge tone="warning">In review</Badge>
             </DrawerDetail>
             <DrawerDetail icon="profile-circle" label="Assigned to">
               <Avatar size="xs" name="Niyonzima Patrick" decorative />
@@ -463,3 +463,21 @@ export function Payment() {
 ```
 
 Fix (review only): give DrawerHeader an `icon` and a DrawerDescription, and use `DrawerDetails` with `DrawerDetail icon="money" label="Amount"` so every row lines up.
+
+### The close button's name in its own prop
+
+```tsx bad unknown-prop
+import { Drawer, DrawerContent } from "@/components/ui/drawer";
+
+export function Filters() {
+  return (
+    <Drawer>
+      <DrawerContent lang="rw" closeLabel="Funga">
+        …
+      </DrawerContent>
+    </Drawer>
+  );
+}
+```
+
+Fix: `<DrawerContent lang="rw" text={{ close: "Funga" }}>`. The drawer's own words go in `text`, from the translation files (see Localisation). The old prop still works for one release, and `npm run lint:usage` names the text key.

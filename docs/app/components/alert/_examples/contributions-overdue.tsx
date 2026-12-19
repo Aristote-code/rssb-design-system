@@ -11,7 +11,7 @@ export function ContributionsWithAlert() {
     <section className="grid gap-16">
       <h3 className="text-feature-bold text-primary">Contributions</h3>
       <Alert
-        variant="error"
+        tone="error"
         title="October contribution overdue"
         actions={
           <Button variant="link" size="sm">

@@ -10,7 +10,7 @@
  *              label, linear star in text-icon-default when empty, bold star in text-icon-brand when
  *              filled (DESIGN.md: bold marks the selected state). Each star's radio is a target as tall
  *              as a control of the size (36, 40, 48) and 24 or more wide. Pointing at a star previews the fill up to it.
- *   value word the word for the value beside the stars (labels: "Very poor" ... "Excellent"),
+ *   value word the word for the value beside the stars (text.stars: "Very poor" ... "Excellent"),
  *              caption-medium text-secondary, so the meaning is not the stars alone
  *   readOnly   role="img" named "4.5 out of 5 stars": the stars at their size with no target,
  *              halves drawn by clipping the bold star; the figure and the count beside them
@@ -43,6 +43,8 @@ export type RatingText = {
   summary: (value: number, max: number) => string;
   /** The count beside a read-only rating: "128 reviews". */
   count: (count: number) => string;
+  /** One word per value, shown beside the stars for the chosen or pointed star and read after each star's name: ["Very poor", "Poor", "Okay", "Good", "Excellent"]. None by default. */
+  stars?: string[];
 };
 
 export const defaultRatingText: RatingText = {
@@ -154,7 +156,7 @@ export type RatingProps = Omit<
   size?: RatingSize;
   /** Shows the stars only, as an image named "4.5 out of 5 stars" with the figure beside them. */
   readOnly?: boolean;
-  /** One word per value, shown beside the stars for the chosen or pointed star: ["Very poor", "Poor", "Okay", "Good", "Excellent"]. */
+  /** @deprecated Use text.stars. Removed in the next minor version. */
   labels?: string[];
   /** Read-only: the figure beside the stars (default true). */
   showValue?: boolean;
@@ -168,7 +170,7 @@ export type RatingProps = Omit<
   required?: boolean;
   hideNecessity?: boolean;
   disabled?: boolean;
-  /** The words, from the translation files. */
+  /** The words, from the translation files (the stars' names, the read-only summary and count, and text.stars, the word for each value); English by default. */
   text?: Partial<RatingText>;
 };
 
@@ -185,7 +187,7 @@ export const Rating = React.forwardRef<HTMLElement, RatingProps>(
       max = 5,
       size = "md",
       readOnly = false,
-      labels,
+      labels: labelsProp,
       showValue = true,
       count,
       clearable = false,
@@ -199,7 +201,9 @@ export const Rating = React.forwardRef<HTMLElement, RatingProps>(
     },
     ref,
   ) {
-    const t = { ...defaultRatingText, ...textProp };
+    const t: RatingText = { ...defaultRatingText, ...textProp };
+    // The word for each value: text.stars wins over the old labels.
+    const stars = textProp?.stars ?? labelsProp;
     const auto = React.useId().replace(/:/g, "");
     const group = name ?? `rating-${auto}`;
     const [own, setOwn] = React.useState(defaultValue);
@@ -260,7 +264,7 @@ export const Rating = React.forwardRef<HTMLElement, RatingProps>(
     }
 
     const shown = hover || value;
-    const word = labels && shown > 0 ? labels[shown - 1] : undefined;
+    const word = stars && shown > 0 ? stars[shown - 1] : undefined;
     return (
       <div
         data-rssb="rating"
@@ -314,8 +318,8 @@ export const Rating = React.forwardRef<HTMLElement, RatingProps>(
                       className={cn("peer absolute m-0 cursor-[inherit] appearance-none rounded-sm bg-transparent focus-visible:focus-ring", target[size].hit)}
                     />
                     <span className="sr-only">
-                      {labels?.[i]
-                        ? `${t.star(v, max)}, ${labels[i]}`
+                      {stars?.[i]
+                        ? `${t.star(v, max)}, ${stars[i]}`
                         : t.star(v, max)}
                     </span>
                     <Star
@@ -327,7 +331,7 @@ export const Rating = React.forwardRef<HTMLElement, RatingProps>(
                 );
               })}
             </div>
-            {labels ? (
+            {stars ? (
               <span
                 data-part="word"
                 aria-hidden="true"

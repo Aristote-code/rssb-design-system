@@ -26,7 +26,7 @@ export function MemberBookingPhone() {
       }}
     >
       <PageHeader title="Book your assessment" />
-      <Alert variant="info" title="Bring your National ID">
+      <Alert tone="info" title="Bring your National ID">
         And every medical report about your condition.
       </Alert>
       <SlotPicker

@@ -9,7 +9,7 @@ export function BankAccounts() {
         icon="bank"
         title="Bank of Kigali"
         description="Account ending 4821 · Uwase Mutoni"
-        badge={<Badge variant="success">Default</Badge>}
+        badge={<Badge tone="success">Default</Badge>}
         action={
           <Button variant="tertiary" size="sm" aria-label="Edit Bank of Kigali">
             Edit

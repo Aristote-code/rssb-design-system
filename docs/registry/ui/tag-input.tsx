@@ -213,7 +213,7 @@ const TagInputControl = React.forwardRef<HTMLInputElement, ControlProps>(functio
                   key={v}
                   size="sm"
                   disabled={field.disabled}
-                  removeLabel={text.remove(v)}
+                  text={{ remove: () => text.remove(v) }}
                   onRemove={() => {
                     setValues(values.filter((x) => x !== v));
                     setStatus(text.removedOne(v));

@@ -3,7 +3,7 @@ import { BreadcrumbItem, Breadcrumbs } from "@/registry/ui/breadcrumbs";
 
 export function RouterLinkTrail() {
   return (
-    <Breadcrumbs label="Dependants breadcrumb">
+    <Breadcrumbs text={{ navigation: "Dependants breadcrumb" }}>
       <BreadcrumbItem asChild>
         <NextLink href="#members">Members</NextLink>
       </BreadcrumbItem>

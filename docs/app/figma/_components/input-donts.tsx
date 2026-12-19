@@ -18,10 +18,32 @@ function AsteriskAndGenericError() {
   return <Input label="Email *" hideNecessity type="email" error="This field is required" className="w-full" />;
 }
 
+/* A tick on fields nobody checked: "Valid" and "OK" say nothing the person did not know. */
+function TickOnEveryField() {
+  return (
+    <div className="flex w-full flex-col gap-24">
+      <Input label="Full name" required defaultValue="Ineza Julie" success="Valid" className="w-full" />
+      <Input label="Email address" type="email" defaultValue="julie@example.com" success="OK" className="w-full" />
+    </div>
+  );
+}
+
+/* Copy on values people read, not type somewhere else. */
+function CopyOnEverything() {
+  return (
+    <div className="flex w-full flex-col gap-24">
+      <Input label="Full name" readOnly copyable defaultValue="Ineza Julie" className="w-full" />
+      <Input label="Date of birth" readOnly copyable defaultValue="27 March 1985" className="w-full" />
+    </div>
+  );
+}
+
 /** Keyed by the ### title of the bad example in specs/input.md. */
 export function liveDonts(): Record<string, React.ReactNode> {
   return {
     "A fixed country code and a button inside the box": <FixedCountryCode />,
     "An asterisk and a generic error": <AsteriskAndGenericError />,
+    "A tick on every field": <TickOnEveryField />,
+    "A copy button on a value nobody needs to copy": <CopyOnEverything />,
   };
 }

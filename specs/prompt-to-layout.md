@@ -142,7 +142,7 @@ export default function EmployerDashboard() {
   return (
     <div className="flex flex-col gap-24">
       <PageHeader title="Dashboard" description="What Umucyo Builders Ltd owes, has paid and must send next." />
-      <Alert variant="warning" title="November declaration is due in 4 days" actions={<Button size="sm" variant="link" trailingIcon="arrow-right">Start declaration</Button>}>
+      <Alert tone="warning" title="November declaration is due in 4 days" actions={<Button size="sm" variant="link" trailingIcon="arrow-right">Start declaration</Button>}>
         Declare your employees&apos; salaries by 15 December 2026 to avoid a penalty.
       </Alert>
       <Grid as="ul" columns={3} aria-label="Your figures">

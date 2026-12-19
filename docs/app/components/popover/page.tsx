@@ -38,7 +38,7 @@ function source(file: string) {
 
 const PARTS: { name: string; kind: string; what: string }[] = [
   { name: "PopoverTrigger", kind: "component", what: "Wraps the one RSSB Button that opens the popover; adds aria-haspopup=\"dialog\", aria-expanded and aria-controls." },
-  { name: "PopoverContent", kind: "component", what: "The panel: title (required, names the dialog), description, children, footer, side (bottom), align (center), showClose (true), closeLabel (\"Close\")." },
+  { name: "PopoverContent", kind: "component", what: "The panel: title (required, names the dialog), description, children, footer, side (bottom), align (center), showClose (true), text (close: \"Close\")." },
   { name: "PopoverClose", kind: "component", what: "Wraps a Button that closes the popover and returns focus to the trigger: a footer Cancel." },
   { name: "PopoverGroup", kind: "component", what: "One detail pop-over for a row of like triggers (buttons with data-popover-key): the left and right arrow keys move it to the next one and it glides there. MonthStatus uses it." },
 ];
@@ -188,7 +188,7 @@ export default function PopoverPage() {
     {
       id: "translated",
       title: "French",
-      notes: ["Titles and text wrap; closeLabel translates the close button's name."],
+      notes: ["Titles and text wrap; text.close translates the close button's name."],
       code: source("translated"),
       render: (
         <ExampleWidth id="translated">

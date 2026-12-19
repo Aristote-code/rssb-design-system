@@ -9,7 +9,7 @@ export function CaseRecordHeader() {
       title="Chantal Maombi"
       description="Deceased member"
       badge={
-        <Badge size="md" variant="primary" showIcon>
+        <Badge size="md" tone="primary" showIcon>
           In review
         </Badge>
       }

@@ -5,7 +5,7 @@ import { EmptyState } from "@/registry/ui/empty-state";
 export function StatementsFailed() {
   return (
     <EmptyState media={<CouldNotLoadIllustration />}
-      variant="error"
+      kind="error"
       title="Statements could not load"
       description="Check your connection and try again. If it keeps happening, contact RSSB support."
       actions={

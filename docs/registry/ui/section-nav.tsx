@@ -307,7 +307,7 @@ export const SectionNav = React.forwardRef<HTMLElement, SectionNavProps>(functio
                   {item.label}
                 </span>
                 {typeof item.count === "number" ? (
-                  <Badge size="sm" variant={item.countTone === "error" ? "error" : "primary"} data-part="count">
+                  <Badge size="sm" tone={item.countTone === "error" ? "error" : "primary"} data-part="count">
                     {item.count}
                   </Badge>
                 ) : null}

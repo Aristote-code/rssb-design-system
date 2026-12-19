@@ -17,7 +17,7 @@ export default function NotFoundPage() {
 
 ## Rules
 
-1. **A whole page that cannot be shown.** A part of a page that failed is an EmptyState with the error variant; a failed action on a working page is an `Alert`.
+1. **A whole page that cannot be shown.** A part of a page that failed is an EmptyState of kind error; a failed action on a working page is an `Alert`.
 2. **`kind` sets the illustration, the code and the default words.** Replace `title` and `description` when you know more (why the page is gone, until when the service is down).
 3. **Two actions at most:** a safe way back (outline), then the main action (primary) last. The main action animates the illustration.
 4. **Server errors always show `reference`,** and a help line in `children` to quote it on.

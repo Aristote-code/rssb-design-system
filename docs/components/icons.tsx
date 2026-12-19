@@ -105,8 +105,12 @@ const glyphs: Partial<Record<NavIconKey, (p: P) => ReactElement>> = {
 const rssb: Partial<Record<NavIconKey, IconName>> = {
   intro: "document-text",
   install: "import",
+  localisation: "translate",
+  status: "shield-tick",
+  changelog: "clock",
   icons: "category",
   illustration: "gallery",
+  accessibility: "profile-circle",
 };
 
 /** Sidebar item mark (20px): the RSSB icon when one fits, else the chrome glyph above. */

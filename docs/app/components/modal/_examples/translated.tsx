@@ -34,7 +34,7 @@ export function RemoveDependantTranslated() {
                 {w.trigger}
               </Button>
             </ModalTrigger>
-            <ModalContent role="alertdialog" lang={lang} closeLabel={w.close}>
+            <ModalContent role="alertdialog" lang={lang} text={{ close: w.close }}>
               <ModalHeader icon="user-remove" iconTone="error">
                 <ModalTitle>{w.title}</ModalTitle>
                 <ModalDescription>{w.description}</ModalDescription>

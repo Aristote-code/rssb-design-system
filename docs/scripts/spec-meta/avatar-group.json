@@ -29,7 +29,7 @@
       "use": "24 avatars overlapping 4, the count in label-xs. Inline in a table cell or a list row."
     },
     "sm": {
-      "use": "32 avatars overlapping 8, the count in label-sm. The default: a card, a queue row, a record header."
+      "use": "32 avatars overlapping 8, the count in label-sm. The default: a card, a queue row, a record header. sm is the default because a group usually sits in a card, a queue row or a record header, where 32 matches the text beside it."
     },
     "md": {
       "use": "40 avatars overlapping 12, the count in caption-medium. A panel header or a team section."

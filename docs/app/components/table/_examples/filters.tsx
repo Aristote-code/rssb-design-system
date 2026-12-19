@@ -2,7 +2,7 @@
 import { NoResultsIllustration } from "@/registry/illustrations";
 
 import * as React from "react";
-import { Badge, type BadgeVariant } from "@/registry/ui/badge";
+import { Badge, type BadgeTone } from "@/registry/ui/badge";
 import { Button } from "@/registry/ui/button";
 import { EmptyState } from "@/registry/ui/empty-state";
 import { SearchField } from "@/registry/ui/search-field";
@@ -11,7 +11,7 @@ import { Table, TableBody, TableCaption, TableCell, TableEmpty, TableHead, Table
 import { Link } from "@/registry/ui/link";
 
 type Status = "Pending" | "In review" | "Changes requested" | "Approved";
-const TONE: Record<Status, BadgeVariant> = { Pending: "neutral", "In review": "primary", "Changes requested": "warning", Approved: "success" };
+const TONE: Record<Status, BadgeTone> = { Pending: "neutral", "In review": "primary", "Changes requested": "warning", Approved: "success" };
 const APPLICATIONS: { id: string; name: string; benefit: string; submitted: string; status: Status }[] = [
   { id: "PA-2026-01042", name: "Uwase Aline", benefit: "Old age pension", submitted: "28 Nov 2026", status: "Pending" },
   { id: "PA-2026-01041", name: "Habimana Eric", benefit: "Invalidity pension", submitted: "27 Nov 2026", status: "In review" },
@@ -77,7 +77,7 @@ export function ApplicationsWithFilters() {
             <TableEmpty>
               <EmptyState media={<NoResultsIllustration />}
                 size="sm"
-                variant="no-results"
+                kind="no-results"
                 titleAs="h3"
                 title="No applications match these filters"
                 description="Remove a filter or search for another name."
@@ -100,7 +100,7 @@ export function ApplicationsWithFilters() {
                 <TableCell>{a.benefit}</TableCell>
                 <TableCell>{a.submitted}</TableCell>
                 <TableCell>
-                  <Badge variant={TONE[a.status]}>{a.status}</Badge>
+                  <Badge tone={TONE[a.status]}>{a.status}</Badge>
                 </TableCell>
                 <TableCell>
                   <Button variant="outline" size="sm">

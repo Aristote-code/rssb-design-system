@@ -45,7 +45,7 @@ import {
   type Screen,
   type SizeLike,
 } from "../_lib/frames";
-import { tokenValue, type Spec, type SpecSize } from "../_lib/source";
+import { tokenValue, type Spec, type SpecSize, type TokenRef } from "../_lib/source";
 import { EmployerShell, MemberShell } from "../_lib/shells";
 import { liveDonts } from "./button-donts";
 import { EMPLOYER } from "../_lib/samples";
@@ -66,11 +66,29 @@ function forced(spec: Spec, variant: ButtonVariant, state: State): React.CSSProp
   if (state !== "hover" && state !== "pressed") return undefined;
   const t = spec.variants.find((v) => v.name === variant)?.tokens[state];
   if (!t) return undefined;
+  /* A gradient fill (the primary's gradient-action) is an image over its solid fallback; the state's veil is
+     the Button's own ::after layer (veilClass). */
+  const bg = t.background?.var;
+  const gradient = bg?.includes("gradient");
   return {
-    backgroundColor: t.background?.var ? `var(${t.background.var})` : "transparent",
+    backgroundColor: gradient ? (t.fallback?.var ? `var(${t.fallback.var})` : undefined) : bg ? `var(${bg})` : "transparent",
+    backgroundImage: gradient ? `var(${bg})` : undefined,
     color: t.label?.var ? `var(${t.label.var})` : undefined,
     borderColor: t.border?.var ? `var(${t.border.var})` : undefined,
   };
+}
+
+/* The veil a state lays over the gradient (bg-action-hover, bg-action-pressed), on the layer the Button keeps for it. */
+const VEILS: Record<string, string> = { "bg-action-hover": "after:bg-action-hover", "bg-action-pressed": "after:bg-action-pressed" };
+function veilClass(spec: Spec, variant: ButtonVariant, state: State): string | undefined {
+  if (state !== "hover" && state !== "pressed") return undefined;
+  const token = spec.variants.find((v) => v.name === variant)?.tokens[state]?.veil?.token;
+  return token ? VEILS[token] : undefined;
+}
+
+/** The brand gradient the on-brand variants are made for, as the ground of a sample. */
+function BrandGround({ children }: { children: React.ReactNode }) {
+  return <span className="inline-flex rounded-md bg-gradient-brand p-12">{children}</span>;
 }
 
 /* Focus: the ring is drawn as a real border around the button (figma.css .figma-ring), as wide and
@@ -94,6 +112,7 @@ function StateButton({ spec, variant, size, state, icon }: { spec: Spec; variant
     disabled: state === "disabled",
     loading: state === "loading",
     style: forced(spec, variant, state),
+    className: veilClass(spec, variant, state),
     tabIndex: -1,
   };
   const button =
@@ -113,7 +132,7 @@ function StateButton({ spec, variant, size, state, icon }: { spec: Spec; variant
 
 export const DESCRIPTION = [
   "Starts an action, such as submitting a form, saving changes or opening a dialog. When it takes people to another page, it is drawn the same way but works as a link.",
-  "Eight variants set how loud the action is, from the one primary on a view to a quiet ghost in a table row. Three sizes match the fields beside them, and every state is drawn from tokens.",
+  "Ten variants set how loud the action is, from the one primary on a view, drawn in the action gradient, to a quiet ghost in a table row; two of them are made for brand gradient surfaces. Three sizes match the fields beside them, and every state is drawn from tokens.",
 ];
 
 /** The hero illustration (public/figma/button-hero.svg, drawn by scripts/figma-art.mjs). */
@@ -157,7 +176,7 @@ export function overviewParts(): Part[] {
   const radius = tokenValue("button-radius") ?? "";
   const ring = `${tokenValue("focus-ring-width")} wide and ${tokenValue("focus-ring-offset")} away`;
   return [
-    { name: "Container", description: `Fill and edge from the variant, height and padding from the size, and one ${radius} radius for every variant. The link variant has no height, padding, fill or edge.` },
+    { name: "Container", description: `Fill, edge and shadow from the variant, height and padding from the size, and one ${radius} radius for every variant. The primary's fill is the action gradient, with a deep edge, a lit edge just inside it and a small drop. The link variant has no height, padding, fill or edge.` },
     { name: "Leading icon", description: "Optional: an RSSB icon before the label, 16px at small and 20px at medium and large. The loading spinner takes its place." },
     { name: "Label", description: "A verb and a noun in sentence case, one to three words, such as Submit claim. Never a fixed width: labels grow in other languages." },
     { name: "Trailing icon", description: "Optional: an icon after the label for moving forward, such as the arrow on Continue." },
@@ -182,7 +201,7 @@ export const PROPERTY_NOTES: Record<string, string> = {
 
 export const RULES: Rule[] = [
   { title: "One primary per view", text: "The primary is the action that moves the person forward; every other action uses a quieter variant. In a confirmation dialog the solid red button takes the primary's place." },
-  { title: "Variant by job", text: "Secondary for a useful second action, outline for neutral ones such as Back and Cancel, tertiary for a lighter action that adds to the task, ghost for actions that repeat in rows and cards, link for an action that lines up with text." },
+  { title: "Variant by job", text: "Secondary for a useful second action, outline for neutral ones such as Back and Cancel, tertiary for a lighter action that adds to the task, ghost for actions that repeat in rows and cards, link for an action that lines up with text. On a brand gradient surface, on-brand for its one action and on-brand ghost for quiet controls: the gradient primary would vanish there." },
   { title: "Red for deleting or irreversible actions", text: "The outlined red button starts a delete or an irreversible action and opens a confirmation; the solid red button is only the last step inside it. Never solid red as a first step, never red repeated on every row, and never red for something that is not destructive, such as Sign out." },
   { title: "Size by context", text: "Medium for forms, pages and dialogs; large for one main action on a phone; small only in dense desktop tables and toolbars used with a pointer. Every control in a row has the same size. The link variant has no control height: it is as tall as its line and never sits in a row of controls." },
   { title: "Loading while it runs", text: "After the press the button shows its spinner and ignores more presses, so nothing is sent twice, and the result is announced. It is not disabled while it loads." },
@@ -191,7 +210,7 @@ export const RULES: Rule[] = [
   { title: "RSSB icons only", text: "Icons come from the RSSB set and are drawn at the button's own size: 16px at small, 20px at medium and large. Never an icon from another library." },
   { title: "Navigation is a link", text: "A button that goes to another page is drawn as a button but works as a link. Working as a link it cannot show loading, and when disabled it cannot be reached or pressed." },
   { title: "One submit per form", text: "Only the button that sends the form submits it; every other button in the form does not." },
-  { title: "Never restyle", text: "No other colours, edges, shadows, heights, padding, radius or fonts. The soft edges of outline and outlined red are deliberate: never darken them. The focus ring keeps its colour. If no variant fits, ask for one." },
+  { title: "Never restyle", text: "No other colours, edges, shadows, heights, padding, radius or fonts, and never another gradient on a button: the primary carries the only one. The soft edges of outline and outlined red are deliberate: never darken them. The focus ring keeps its colour. If no variant fits, ask for one." },
   { title: "Short labels", text: "A verb and a noun, sentence case, one to three words, no full stop, from the translation files." },
 ];
 
@@ -208,7 +227,7 @@ export function overviewFeatures(spec: Spec): Feature[] {
 
 /* Designer-facing notes on each variant (the spec's intent text is written for developers). */
 const VARIANT_NOTES: Record<ButtonVariant, string> = {
-  primary: "The one action that moves the person forward on a view.",
+  primary: "The one action that moves the person forward on a view: the action gradient with a white label, a lit edge and a small drop.",
   secondary: "A useful second action beside the primary, such as Save draft.",
   tertiary: "A lighter brand action that adds to the task, such as Add another dependant.",
   outline: "Neutral actions such as Back and Cancel, and the safe choice beside a red button.",
@@ -302,11 +321,11 @@ export function propertyExamples(spec: Spec): Record<string, PropExample[]> {
     variant: variantsOf(spec).map((v) => ({
       caption: v,
       node: /^on-brand/.test(v) ? (
-        <span className="inline-flex rounded-md bg-gradient-brand p-12">
+        <BrandGround>
           <Button variant={v} tabIndex={-1}>
             Save
           </Button>
-        </span>
+        </BrandGround>
       ) : (
         <Button variant={v} tabIndex={-1}>
           Save
@@ -501,7 +520,7 @@ export function SpacingFrame({ spec, tokenTable, sharedTokens }: { spec: DocSpec
       spec={spec}
       lead="The measurements of each size and the token behind every part and state. Change a token, never a single button."
       tokenTable={tokenTable}
-      tokensLead={`Fill, label and edge of each variant in each state. The focus ring is ${ring}.`}
+      tokensLead={`Fill, label, edge and shadow of each variant in each state. The primary's fill is the action gradient over a solid fallback, with a light veil on hover and a dark one when pressed. The focus ring is ${ring}.`}
       sharedTokens={sharedTokens}
     >
       <Block title="Sizes" lead="Height, padding, gap, icon and label per size. Padding is measured from the outer edge, border included.">
@@ -533,13 +552,19 @@ export function SpacingFrame({ spec, tokenTable, sharedTokens }: { spec: DocSpec
   );
 }
 
-/** The variant as it stands in a token card. */
+/** The variant as it stands in a token card; the on-brand variants on the brand gradient they are made for. */
 export function tokenSample(variant: string) {
-  return (
+  const button = (
     <Button variant={variant as ButtonVariant} leadingIcon="add" tabIndex={-1}>
       Add dependant
     </Button>
   );
+  return variant.startsWith("on-brand") ? <BrandGround>{button}</BrandGround> : button;
+}
+
+/** Colours a token card adds under its sample: the primary's lit edge, which the spec's table leaves out. */
+export function tokenExtra(variant: string): { part: string; token: TokenRef }[] {
+  return variant === "primary" ? [{ part: "lit edge just inside the edge, faded from the top; none when disabled", token: { token: "border-action-edge", var: "--rssb-border-action-edge", value: tokenValue("border-action-edge") } }] : [];
 }
 
 /* ---------- 06 live do's and fixes (keys are the ### titles in specs/button.md) ---------- */
@@ -832,4 +857,56 @@ export function screens(): Screen[] {
       ),
     },
   ];
+}
+
+/* ---------- the component sheet (/figma/button/kit) ---------- */
+/* Every variant of the Figma component sets, one button each, named "Hierarchy=…, Size=…, State=…" for
+   scripts/figma-make-components.js (orchestration folder), which turns each into a variant. Every text
+   variant carries both icons (the component's booleans hide them), and loading shows the spinner in the
+   leading icon's place. The on-brand rows stand on the brand gradient they are made for. */
+
+const KIT_STATES: Record<State, string> = { default: "Default", hover: "Hover", "focus-visible": "Focus", pressed: "Pressed", disabled: "Disabled", loading: "Loading" };
+/** A variant's name in Figma: sentence case, the "on-brand" compound kept whole. */
+export const kitHierarchy = (variant: string) => titleOf(variant).replace(/^On brand/, "On-brand");
+
+function KitCell({ spec, variant, size, state, iconOnly }: { spec: Spec; variant: ButtonVariant; size: ButtonSize; state: State; iconOnly: boolean }) {
+  const name = `Hierarchy=${kitHierarchy(variant)}, Size=${SIZE_TITLES[size]}, State=${KIT_STATES[state]}`;
+  const common = { variant, size, disabled: state === "disabled", loading: state === "loading", style: forced(spec, variant, state), className: veilClass(spec, variant, state), tabIndex: -1 };
+  /* The name rides on the button itself: Figma names the layer "Button - <name>" (a wrapper the size of its child is merged away). */
+  const button = iconOnly ? (
+    <Button {...common} iconOnly aria-label={name}>
+      <Icon name="search-normal" />
+    </Button>
+  ) : (
+    <Button {...common} leadingIcon="add" trailingIcon="arrow-right" aria-label={name}>
+      Submit claim
+    </Button>
+  );
+  return state === "focus-visible" ? <Ring token={ringToken(spec, variant)}>{button}</Ring> : button;
+}
+
+export function Kit({ spec }: { spec: Spec }) {
+  const sheets = [
+    { id: "button", title: "Button", iconOnly: false, variants: variantsOf(spec) },
+    { id: "button-icon-only", title: "Button / Icon only", iconOnly: true, variants: variantsOf(spec).filter((v) => v !== "link") },
+  ];
+  return (
+    <>
+      {sheets.map((sheet) => (
+        <section key={sheet.id} data-frame={sheet.id} aria-label={sheet.title} className="inline-flex flex-col gap-8 bg-surface p-32">
+          {sheet.variants.flatMap((variant) =>
+            sizesOf(spec).map((size) => (
+              <div key={`${variant}-${size}`} className={`flex items-center gap-24 rounded-md p-8 ${variant.startsWith("on-brand") ? "bg-gradient-brand" : ""}`}>
+                {statesOf(spec).map((state) => (
+                  <div key={state} className="flex w-[calc(var(--rssb-space-64)_*_3)] items-center">
+                    <KitCell spec={spec} variant={variant} size={size} state={state} iconOnly={sheet.iconOnly} />
+                  </div>
+                ))}
+              </div>
+            )),
+          )}
+        </section>
+      ))}
+    </>
+  );
 }

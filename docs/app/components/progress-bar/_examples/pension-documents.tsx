@@ -6,7 +6,7 @@ export function PensionDocuments() {
       <h4 id="pension-docs-title" className="text-content-bold text-primary">
         Pension application documents
       </h4>
-      <ProgressBar status="success" label="All 4 documents" value={100} valueText="4 of 4" hint="Uploaded. We will review them within 10 working days" />
+      <ProgressBar tone="success" label="All 4 documents" value={100} valueText="4 of 4" hint="Uploaded. We will review them within 10 working days" />
     </section>
   );
 }

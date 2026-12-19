@@ -86,6 +86,15 @@ const iconSize: Record<LinkSize, IconSize> = { sm: 16, md: 20 };
    heavier), no resting underline; underlined on hover and on keyboard focus. */
 const cell = "text-caption-medium no-underline hover:underline focus-visible:underline";
 
+/** The Link's own words, from the translation files. English by default. */
+export type LinkText = {
+  /** Read after the label of an external link, visually hidden: "(opens in a new tab)" (French "(s'ouvre dans un nouvel onglet)"). */
+  newTab: string;
+};
+export const defaultLinkText: LinkText = {
+  newTab: "(opens in a new tab)",
+};
+
 export type LinkProps = React.AnchorHTMLAttributes<HTMLAnchorElement> & {
   /** "inline" (default) inside a sentence: takes the text's size and weight. "standalone" on its own line, at the end of a card or a row, or as a back link: its own size, optional arrow. "cell": the record's reference alone in a table's first cell: caption-medium, underlined on hover and focus only. */
   variant?: LinkVariant;
@@ -93,9 +102,11 @@ export type LinkProps = React.AnchorHTMLAttributes<HTMLAnchorElement> & {
   size?: LinkSize;
   /** Standalone only. "forward" draws arrow-right after the label (View all claims →); "back" draws arrow-left before it (← Claims). Decorative. */
   arrow?: "forward" | "back";
-  /** Opens the page in a new tab: target="_blank", rel="noopener noreferrer", a trailing export icon and the visually hidden words from newTabLabel. Only for another site or a file the member keeps open beside the form. */
+  /** Opens the page in a new tab: target="_blank", rel="noopener noreferrer", a trailing export icon and the visually hidden words text.newTab. Only for another site or a file the member keeps open beside the form. */
   external?: boolean;
-  /** The visually hidden words read after the label of an external link, from the translation files. Default "(opens in a new tab)". */
+  /** The Link's own words (what an external link reads after its label), from the translation files; English by default. */
+  text?: Partial<LinkText>;
+  /** @deprecated Use text.newTab. Removed in the next minor version. */
   newTabLabel?: string;
   /** Renders the single child (next/link's <Link>, a router link) with the link's styles. The child carries the href. */
   asChild?: boolean;
@@ -104,9 +115,11 @@ export type LinkProps = React.AnchorHTMLAttributes<HTMLAnchorElement> & {
 };
 
 export const Link = React.forwardRef<HTMLAnchorElement, LinkProps>(function Link(
-  { variant = "inline", size = "md", arrow, external = false, newTabLabel = "(opens in a new tab)", asChild = false, className, target, rel, children, ...props },
+  { variant = "inline", size = "md", arrow, external = false, text: textProp, newTabLabel, asChild = false, className, target, rel, children, ...props },
   ref,
 ) {
+  // The words: text wins over the old newTabLabel.
+  const text: LinkText = { ...defaultLinkText, ...(newTabLabel !== undefined ? { newTab: newTabLabel } : {}), ...textProp };
   if (process.env.NODE_ENV !== "production") {
     if (variant === "inline" && arrow) console.warn('Link: arrow is for variant="standalone"; an inline link is part of its sentence.');
     if (variant === "cell" && (arrow || external)) console.warn('Link: a cell link is the record\'s reference alone; leave out arrow and external.');
@@ -122,7 +135,7 @@ export const Link = React.forwardRef<HTMLAnchorElement, LinkProps>(function Link
   const forward = own && arrow === "forward" && !external ? <Icon name="arrow-right" size={icon} /> : null;
   const newTab = external ? (
     <>
-      <span className="sr-only"> {newTabLabel}</span>
+      <span className="sr-only"> {text.newTab}</span>
       <Icon name="export" size={icon} />
     </>
   ) : null;

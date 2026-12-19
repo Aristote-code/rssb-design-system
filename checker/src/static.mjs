@@ -89,7 +89,7 @@ const DEFAULT_FORBID = ["colour", "height", "padding", "radius", "font"];
  * plus any text style or weight: the component draws its own look. Used by rssb fix to remove them.
  */
 export function restyleTokens(ctx, tag, toks) {
-  const names = new Set([...ctx.specs.values()].flatMap((s) => [s.name, ...(s.parts ?? []).map((p) => p.name ?? p)]));
+  const names = new Set([...ctx.specs.values()].flatMap((s) => [s.propsOf ?? s.name, ...(s.parts ?? []).map((p) => p.name ?? p)]));
   if (!names.has(tag) || tag === "Icon") return [];
   const forbid = forbiddenFor(ctx, tag) ?? [];
   return toks.filter((t) => !LAYOUT_OK.test(t.util) && ([...forbid, "font"].some((k) => FORBID[k].test(t.util.replace(/^-/, ""))) || /^text-(xs|sm|base|lg|[2-9]?xl)$/.test(t.util)));
@@ -97,7 +97,7 @@ export function restyleTokens(ctx, tag, toks) {
 /** The class families a component's className must not carry, from its spec (null: not checked). */
 function forbiddenFor(ctx, tag) {
   for (const s of ctx.specs.values()) {
-    const part = s.name === tag ? s : (s.parts ?? []).find((p) => (p.name ?? p) === tag);
+    const part = (s.propsOf ?? s.name) === tag ? s : (s.parts ?? []).find((p) => (p.name ?? p) === tag);
     if (!part) continue;
     const desc = (part.props ?? []).find((p) => p.name === "className")?.description;
     if (!desc) return part === s ? DEFAULT_FORBID : null;
@@ -149,7 +149,7 @@ export async function checkText(text, file, options = {}) {
   const used = new Set(all.map((e) => tagName(e, sf)).filter((t) => !isIntrinsic(t)));
   const { loadContext } = await lintUsage();
   const ctx = loadContext();
-  const rssbNames = new Set([...ctx.specs.values()].flatMap((s) => [s.name, ...(s.parts ?? []).map((p) => p.name ?? p)]));
+  const rssbNames = new Set([...ctx.specs.values()].flatMap((s) => [s.name, ...(s.propsOf ? [s.propsOf] : []), ...(s.parts ?? []).map((p) => p.name ?? p)]));
   const isRssb = (tag) => {
     if (!rssbNames.has(tag)) return false;
     const i = imp.get(tag);
@@ -275,7 +275,7 @@ export async function checkText(text, file, options = {}) {
     if (tag === "label" && /\*\s*$/.test(txt) && !opening(el).getText(sf).includes("*")) add(pick({ "long-form": "pattern/longform-asterisk" }, "global/required-asterisk"), i0, `label "${txt}"`, 'no asterisk; "(Optional)" on the optional fields', "remove the asterisk", { autofix: true });
 
     // Status by colour alone
-    if (tag === "Badge" && isRssb("Badge") && !hasContent(el) && !hasSpread(el)) add(pick({ "list-page": "pattern/list-status-colour-only", reconciliation: "pattern/reconcile-colour-only" }, "global/status-colour-only"), i0, "a Badge with no word", "<Badge variant=… showIcon>Approved</Badge>", "write the status word in the Badge");
+    if (tag === "Badge" && isRssb("Badge") && !hasContent(el) && !hasSpread(el)) add(pick({ "list-page": "pattern/list-status-colour-only", reconciliation: "pattern/reconcile-colour-only" }, "global/status-colour-only"), i0, "a Badge with no word", "<Badge tone=… showIcon>Approved</Badge>", "write the status word in the Badge");
     if (isIntrinsic(tag) && !hasContent(el)) {
       const cls = a.get("className")?.value;
       if (typeof cls === "string" && /\brounded-full\b/.test(cls) && /\bbg-/.test(cls) && /\b(h|size|w)-(\d|\[)/.test(cls)) {
@@ -290,7 +290,7 @@ export async function checkText(text, file, options = {}) {
     if ((tag === "div" || tag === "section") && /\b(items-center|text-center)\b/.test(String(a.get("className")?.value ?? "")) && !used.has("EmptyState")) {
       const inner = elements(el).slice(1).map((x) => tagName(x, sf));
       if (inner.some((t) => /^h[2-4]$/.test(t)) && inner.some((t) => /^(button|Button)$/.test(t)) && inner.length <= 8 && /\b(no |nothing|not added|empty|yet)\b/i.test(textOf(el, sf))) {
-        add("pattern/empty-hand-built", i0, "an empty state built from a centred div", "EmptyState (variant, media, title, description, actions)", "use EmptyState");
+        add("pattern/empty-hand-built", i0, "an empty state built from a centred div", "EmptyState (kind, media, title, description, actions)", "use EmptyState");
         if (!inner.some((t) => t === "img" || /Illustration$/.test(t))) add("pattern/empty-no-illustration", i0, "an empty state without an illustration", "media with the RSSB illustration for the scenario", "use EmptyState with media", { severity: "warning" });
       }
     }
@@ -354,7 +354,7 @@ export async function checkText(text, file, options = {}) {
     // Figures and charts
     if (tag === "Chart" && (!a.has("title") || !a.has("summary"))) add(pick({ statements: "pattern/statement-chart-unnamed" }, "pattern/dashboard-chart-unnamed"), i0, `a Chart without ${!a.has("title") ? "title" : "summary"}`, "title and a one-sentence summary", "add title and summary");
     if (tag === "StatCard" && a.has("change") && (!a.has("trend") || !a.has("changeContext"))) add("pattern/dashboard-trend-colour-only", i0, "a change without its trend or context", 'change with trend, tone and changeContext ("vs last week")', "add trend and changeContext");
-    if (tag === "EmptyState" && isRssb("EmptyState") && !a.has("media") && (pid === "first-run" || !a.has("icon")) && (a.get("variant")?.value ?? "empty") === "empty") add("pattern/empty-no-illustration", i0, "an EmptyState without media", "media with the RSSB illustration for the scenario", "add media={<…Illustration />} from the RSSB set", { severity: "warning" });
+    if (tag === "EmptyState" && isRssb("EmptyState") && !a.has("media") && (pid === "first-run" || !a.has("icon")) && ((a.get("kind") ?? a.get("variant"))?.value ?? "empty") === "empty") add("pattern/empty-no-illustration", i0, "an EmptyState without media", "media with the RSSB illustration for the scenario", "add media={<…Illustration />} from the RSSB set", { severity: "warning" });
 
     // Forms and settings
     if (pid === "payment-flow" && /^(Input)$/.test(tag) && isRssb("Input") && /\b(amount|phone|telephone|mobile number)\b/i.test(String(a.get("label")?.value ?? ""))) add("pattern/payment-number-input", i0, `Input "${a.get("label").value}"`, /phone|telephone|mobile/i.test(a.get("label").value) ? "PhoneInput" : "AmountInput", "use the component that formats it");
@@ -400,7 +400,7 @@ export async function checkText(text, file, options = {}) {
     for (const el of all) {
       const tag = tagName(el, sf);
       const a = attrs(el, sf);
-      if (tag === "PromoCard") (a.get("size")?.value === "compact" ? menuPromos : content).push(el);
+      if (tag === "PromoCard") ((a.get("variant") ?? a.get("size"))?.value === "compact" ? menuPromos : content).push(el); // size: the name before variant
       else if (tag === "MemberSummary") content.push(el);
       else if (isIntrinsic(tag) && GRADIENT.test(String(a.get("className")?.value ?? ""))) content.push(el);
     }

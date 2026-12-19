@@ -3,7 +3,7 @@ import { BreadcrumbItem, Breadcrumbs } from "@/registry/ui/breadcrumbs";
 export function EditEmployeePage() {
   return (
     <header className="grid gap-8">
-      <Breadcrumbs label="Edit employee breadcrumb">
+      <Breadcrumbs text={{ navigation: "Edit employee breadcrumb" }}>
         <BreadcrumbItem href="#employees">Employees</BreadcrumbItem>
         <BreadcrumbItem href="#employees/uwimana">Uwimana Marie Claire</BreadcrumbItem>
         <BreadcrumbItem>Edit details</BreadcrumbItem>

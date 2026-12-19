@@ -8,7 +8,7 @@ import { Link } from "@/registry/ui/link";
 export function SignInError() {
   return (
     <AuthLayout titleAs="h2" logo={<img src="/rssb-logo.svg" alt="RSSB" />} title="Sign in" description="Use your National ID or phone number.">
-      <Alert variant="error" live="assertive" title="National ID or password is wrong">
+      <Alert tone="error" live="assertive" title="National ID or password is wrong">
         Check both and try again. After 2 more tries your account is locked for 30 minutes.
       </Alert>
       <Input required label="National ID" inputMode="numeric" autoComplete="username" defaultValue="1199580023450022" />

@@ -137,7 +137,7 @@ export default function BreadcrumbsPage() {
 
     /* ---- Content ---- */
     example("translated", "Kinyarwanda and French", "translated", <TrailsInThreeLanguages />, [
-      "Titles come from the translation files and run longer in French. The landmark name (label) and the more Button's name (moreLabel) are translated too.",
+      "Titles come from the translation files and run longer in French. The landmark name (text.navigation) and the more Button's name (text.moreLevels) are translated too.",
     ], { width: "fit", a11y: "Set lang on the Breadcrumbs when its titles are in another language than the page." }),
     example("router-link", "With a router link", "router-link", <RouterLinkTrail />, [
       "asChild renders your router's link (next/link here) as the ancestor, with the breadcrumb's look. The child carries the href.",

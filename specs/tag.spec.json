@@ -76,12 +76,12 @@
       "description": "Makes the tag removable: an × button at the end calls it (click, Enter, Space, Delete or Backspace). Remove the tag from your state here; TagGroup moves focus to the next tag."
     },
     {
-      "name": "removeLabel",
-      "type": "string",
+      "name": "text",
+      "type": "Partial<TagText>",
       "default": null,
       "required": false,
       "source": "own",
-      "description": "Accessible name of the × button, from the translation files. Default \"Remove \" + the label (\"Remove Overdue\")."
+      "description": "The Tag's own words (the × button's name), from the translation files; English by default."
     },
     {
       "name": "selected",
@@ -183,6 +183,19 @@
       }
     }
   ],
+  "words": {
+    "type": "TagText",
+    "defaults": "defaultTagText",
+    "provider": "TagTextProvider",
+    "items": [
+      {
+        "name": "remove",
+        "type": "(label: string) => string",
+        "description": "The accessible name of the × button, from the tag's label: \"Remove Overdue\" (French \"Retirer Overdue\"). Gets the label as plain text, \"\" when it is not.",
+        "default": "(label) => `Remove ${label}`"
+      }
+    ]
+  },
   "variants": [],
   "sizes": [
     {
@@ -272,7 +285,7 @@
   ],
   "accessibility": [
     "A tag is removable or selectable, never both and never neither: a read-only status or category is a Badge.",
-    "Removable: the tag is a <span>; its × is a real <button> named \"Remove <label>\" (removeLabel, from the translation files), so each one says what it removes. Enter, Space, Delete or Backspace on it removes the tag.",
+    "Removable: the tag is a <span>; its × is a real <button> named \"Remove <label>\" (text.remove, from the translation files), so each one says what it removes. Enter, Space, Delete or Backspace on it removes the tag.",
     "Selectable: the tag is a toggle <button> with aria-pressed; the tick and the tinted fill both show the on state, so it is never colour alone.",
     "Put tags in a TagGroup: role=\"group\" with an aria-label (\"Active filters\") names the set, and a list says how many there are.",
     "When a tag is removed, focus moves to the × button of the tag that took its place, else the one before it, else the group itself (which announces its name), so keyboard users never lose their place.",
@@ -282,7 +295,7 @@
   "devWarnings": [
     "Tag: a tag is removable (onRemove) or selectable (selected / onSelectedChange), not both.",
     "Tag: a tag without onRemove or selected does nothing; a read-only status or category is a Badge.",
-    "Tag: give removeLabel (\"Remove Gasabo\") when the label is not plain text."
+    "Tag: give text.remove (\"Remove Gasabo\") when the label is not plain text."
   ],
   "related": [
     {
@@ -318,15 +331,15 @@
     "icon": "leadingIcon",
     "startIcon": "leadingIcon",
     "label": "children",
-    "text": "children",
     "variant": "nothing: one look (selected is a state)",
     "color": "nothing: one look",
     "colour": "nothing: one look",
-    "closeLabel": "removeLabel",
-    "dismissLabel": "removeLabel",
+    "closeLabel": "text={{ remove: (label) => \"...\" }}",
+    "dismissLabel": "text={{ remove: (label) => \"...\" }}",
     "avatar": "nothing: label and optional leadingIcon only",
     "dot": "nothing: use leadingIcon",
-    "count": "nothing: put the count in the label (\"Overdue (3)\")"
+    "count": "nothing: put the count in the label (\"Overdue (3)\")",
+    "removeLabel": "text={{ remove: (label) => \"...\" }}"
   },
   "valueAliases": {
     "size": {

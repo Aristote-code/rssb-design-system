@@ -35,7 +35,7 @@ export function ClaimsQueue() {
               title={c.member}
               description={`${c.type}, ${c.facility}`}
               meta={rwf(c.amount)}
-              badge={<Badge variant={tone[c.status]}>{c.status}</Badge>}
+              badge={<Badge tone={tone[c.status]}>{c.status}</Badge>}
             />
           ))}
         </MasterDetailList>
@@ -50,7 +50,7 @@ export function ClaimsQueue() {
             <DescriptionItem label="Amount" amount={claim.amount} />
             <DescriptionItem label="Received" date={claim.received} />
             <DescriptionItem label="Status">
-              <Badge variant={tone[claim.status]} showIcon>
+              <Badge tone={tone[claim.status]} showIcon>
                 {claim.status}
               </Badge>
             </DescriptionItem>

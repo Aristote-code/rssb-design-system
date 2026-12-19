@@ -326,7 +326,7 @@ export default function ModalPage() {
       notes: [
         <>
           French and Kinyarwanda labels run longer: titles and text wrap, and footer buttons that do not fit side by side stack. Set <Code>lang</Code> on the
-          content when it differs from the page, and translate the close button&apos;s name with <Code>closeLabel</Code>.
+          content when it differs from the page, and translate the close button&apos;s name with <Code>text.close</Code>.
         </>,
       ],
       code: source("translated"),

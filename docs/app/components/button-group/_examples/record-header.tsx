@@ -8,7 +8,7 @@ export function ClaimHeader() {
       <div className="flex flex-col gap-4">
         <span className="text-feature-bold text-primary">CLM-2026-0142</span>
         <span className="flex items-center gap-8 text-caption-regular text-secondary">
-          Uwase Mutoni, outpatient <Badge variant="primary">In review</Badge>
+          Uwase Mutoni, outpatient <Badge tone="primary">In review</Badge>
         </span>
       </div>
       <ButtonGroup size="sm" aria-label="Claim CLM-2026-0142">

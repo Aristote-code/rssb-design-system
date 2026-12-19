@@ -65,7 +65,7 @@ export type FieldText = {
   passwordHidden: string;
   /** CheckboxGroup: read after the legend of a required group, visually hidden, because its checkboxes cannot carry required ("Which benefits are you applying for? (Required)"). */
   required: string;
-  /** SearchField: the accessible name of Clear (a SearchField's clearLabel overrides it). */
+  /** SearchField: the accessible name of Clear (a SearchField's text.clear overrides it). */
   clearSearch: string;
   /** ErrorSummary: the heading (an ErrorSummary's title overrides it). */
   errorSummaryTitle: string;

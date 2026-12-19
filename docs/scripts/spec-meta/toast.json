@@ -23,6 +23,7 @@
     "the RSSB Button (docs/registry/ui/button.tsx) and Icon (docs/registry/ui/icon.tsx + icon-data.ts)",
     "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)"
   ],
+  "variantsProp": "tone",
   "variants": {
     "info": {
       "intent": "Something happened that is worth knowing: status-info icon in text-info. The default.",
@@ -98,11 +99,10 @@
     }
   ],
   "propAliases": {
-    "status": "variant",
-    "type": "variant",
-    "tone": "variant",
-    "intent": "variant",
-    "severity": "variant",
+    "status": "tone",
+    "type": "tone",
+    "intent": "tone",
+    "severity": "tone",
     "message": "title",
     "heading": "title",
     "body": "description",
@@ -112,10 +112,11 @@
     "timeout": "duration (in toast() options)",
     "autoHideDuration": "duration (in toast() options)",
     "position": "nothing: toasts are at the bottom right (bottom, full width, on phones)",
-    "icon": "nothing: each variant draws its own status icon"
+    "icon": "nothing: each tone draws its own status icon",
+    "variant": "tone"
   },
   "valueAliases": {
-    "variant": {
+    "tone": {
       "default": "info",
       "information": "info",
       "neutral": "info",

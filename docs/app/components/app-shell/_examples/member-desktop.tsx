@@ -12,7 +12,7 @@ import { StatCard } from "@/registry/ui/stat-card";
 import { TopBar, TopBarLanguage, TopBarNotifications } from "@/registry/ui/top-bar";
 import { UserChip } from "@/registry/ui/user-chip";
 
-/* A docs preview: on a product screen leave contained, mainId, navigationLabel, the Breadcrumbs label, text and titleAs out. */
+/* A docs preview: on a product screen leave contained, mainId, text, the Breadcrumbs text and titleAs out. */
 export function MemberHomeDesktop() {
   return (
     <div className="h-[calc(var(--rssb-space-64)_*_10)] w-full overflow-hidden rounded-lg border border-solid border-default">
@@ -20,8 +20,7 @@ export function MemberHomeDesktop() {
         contained
         variant="member"
         mainId="member-desktop-main"
-        navigationLabel="Member services"
-        text={{ main: "Member services page" }}
+        text={{ main: "Member services page", navigation: "Member services" }}
         navigation={
           <>
             <SideNavigationHeader logo={<img src="/rssb-logo.svg" alt="" />} title="My RSSB" subtitle="Member" />
@@ -70,7 +69,7 @@ export function MemberHomeDesktop() {
         topBar={
           <TopBar
             breadcrumbs={
-              <Breadcrumbs label="Member services breadcrumb">
+              <Breadcrumbs text={{ navigation: "Member services breadcrumb" }}>
                 <BreadcrumbItem>Home</BreadcrumbItem>
               </Breadcrumbs>
             }

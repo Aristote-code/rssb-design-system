@@ -24,8 +24,8 @@ export function OfficerOverview() {
       />
       <Grid as="ul" columns={4} aria-label="This week">
         <li className="grid"><StatCard icon="document-text" label="Received this week" value="86" change="12" trend="up" tone="neutral" changeContext="vs last week" /></li>
-        <li className="grid"><StatCard icon="tick-circle" label="Decided this week" value="71" change="5" trend="up" tone="positive" changeContext="vs last week" /></li>
-        <li className="grid"><StatCard icon="clock" label="Older than 10 days" value="9" change="3" trend="down" tone="positive" changeContext="vs last week" /></li>
+        <li className="grid"><StatCard icon="tick-circle" label="Decided this week" value="71" change="5" trend="up" tone="success" changeContext="vs last week" /></li>
+        <li className="grid"><StatCard icon="clock" label="Older than 10 days" value="9" change="3" trend="down" tone="success" changeContext="vs last week" /></li>
         <li className="grid"><StatCard icon="message-text" label="Waiting on members" value="23" changeContext="Documents asked for" /></li>
       </Grid>
       <Grid columns={2} gap={24}>

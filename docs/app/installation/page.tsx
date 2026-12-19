@@ -7,6 +7,7 @@ import { DocTable } from "@/components/docs/DocTable";
 import type { TocItem } from "@/components/docs/OnThisPage";
 import { SourceBlock } from "@/components/docs/SourceBlock";
 import { Code, H2, H3, P, PageHeader } from "@/components/docs/Typography";
+import { SITE } from "@/lib/nav";
 
 export const metadata: Metadata = { title: "Installation" };
 
@@ -152,6 +153,48 @@ npx rssb check app/page.tsx --render       # also render the screen and measure 
 npx rssb fix app                           # apply the safe mechanical fixes, in place
 npx rssb layout "a page to list claims"    # the layout, pattern and components for a request`;
 
+const RENDER_SETUP = `# once, in the repository beside the product
+cd ../rb-design-system/docs
+npm ci
+npx playwright install chromium`;
+
+const RENDER_CHECK = `npx rssb check app/claims/page.tsx --render   # render it, measure it, run axe
+npx rssb check http://localhost:3000/claims    # a running screen`;
+
+const AXE_INSTALL = `npm install --save-dev @playwright/test @axe-core/playwright
+npx playwright install chromium`;
+
+const AXE_TEST = `import { test, expect } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+
+const WCAG_22_AA = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
+
+for (const colorScheme of ["light", "dark"] as const) {
+  test(\`claims page meets WCAG 2.2 AA (\${colorScheme})\`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme });
+    await page.goto("/claims");
+    const { violations } = await new AxeBuilder({ page }).withTags(WCAG_22_AA).analyze();
+    expect(violations).toEqual([]);
+  });
+}`;
+
+const VERSION_HEADER = `// RSSB design system ${SITE.version} · docs/registry/ui/button.tsx · copied by rssb add`;
+
+const STATUS = `npx rssb version    # the version of the repository beside the product
+npx rssb status     # every copied file, its version, and the ones that are older`;
+
+const STATUS_OUTPUT = `RSSB design system ${SITE.version} (this repository)
+
+up to date   ${SITE.version}   app/tokens.css                       docs/app/tokens.css
+up to date   ${SITE.version}   components/ui/button.tsx             docs/registry/ui/button.tsx
+up to date   ${SITE.version}   components/ui/icon-data.ts           docs/registry/ui/icon-data.ts
+up to date   ${SITE.version}   components/ui/icon.tsx               docs/registry/ui/icon.tsx
+up to date   ${SITE.version}   lib/cn.ts                            docs/lib/cn.ts
+up to date   ${SITE.version}   rssb-preset.cjs                      docs/registry/tailwind/rssb-preset.cjs
+up to date   ${SITE.version}   rssb-preset.d.cts                    docs/registry/tailwind/rssb-preset.d.cts
+
+7 copied file(s): 7 up to date.`;
+
 const UPDATE = `npx rssb init --force
 npx rssb add button badge card --force`;
 
@@ -168,6 +211,7 @@ const toc: TocItem[] = [
   { id: "agents-md", title: "Editors without skills", level: 3 },
   { id: "check-it-worked", title: "Check it worked", level: 3 },
   { id: "check-your-work", title: "Check your work", level: 2 },
+  { id: "testing", title: "Testing", level: 2 },
   { id: "keep-up-to-date", title: "Keep up to date", level: 2 },
   { id: "for-designers", title: "For designers", level: 2 },
 ];
@@ -260,6 +304,13 @@ export default function InstallationPage() {
       <div className="mt-16"><CodeBlock code={ADD_BY_HAND} lang="bash" lineNumbers={false} label="Add a component by hand" /></div>
       <P>Then import it from the product:</P>
       <div className="mt-16"><CodeBlock code={USE} lang="tsx" lineNumbers={false} label="Use a component" /></div>
+      <P>
+        Its own words (Close, Previous, Next) are English until you pass your translations in its <Code>text</Code> prop:{" "}
+        <Link href="/localisation" className="prose-a">
+          Localisation
+        </Link>
+        .
+      </P>
 
       <H2 id="icons">Icons</H2>
       <P>
@@ -366,13 +417,57 @@ export default function InstallationPage() {
         .
       </P>
 
+      <H2 id="testing">Testing</H2>
+      <P>
+        Two checks keep your screens at WCAG 2.2 AA: <Code>rssb check</Code> on rendered screens, and axe in your own browser tests. What the system already checks, and what your
+        team still checks by hand:{" "}
+        <Link href="/foundations/accessibility" className="prose-a">
+          Accessibility
+        </Link>
+        .
+      </P>
+      <P>Render checks open Chromium with the Playwright and axe-core of the repository beside the product. Install them once:</P>
+      <div className="mt-16"><CodeBlock code={RENDER_SETUP} lang="bash" lineNumbers={false} label="Set up render checks" /></div>
+      <div className="mt-16"><CodeBlock code={RENDER_CHECK} lang="bash" lineNumbers={false} label="Check rendered screens" /></div>
+      <P>To run axe in your own Playwright tests, with the same rules the design system runs:</P>
+      <div className="mt-16"><CodeBlock code={AXE_INSTALL} lang="bash" lineNumbers={false} label="Add axe to your tests" /></div>
+      <SourceBlock path="tests/accessibility.spec.ts" code={AXE_TEST} lang="tsx" />
+      <P>Run both on every pull request, beside your other tests.</P>
+
       <H2 id="keep-up-to-date">Keep up to date</H2>
       <P>
-        When the design system changes, update your copy of the repository, then copy the files again. <Code>rssb init</Code> and <Code>rssb add</Code> keep a file that differs from the repository and say so;{" "}
-        <Code>--force</Code> replaces it. Name every component the product uses.
+        Every file <Code>rssb init</Code> and <Code>rssb add</Code> copy starts with one comment line: the design system version it came from and its path in the repository. Below it, the file is the repository&apos;s, unchanged.
+      </P>
+      <SourceBlock path="components/ui/button.tsx" code={VERSION_HEADER} />
+      <P>
+        When the design system changes, update your copy of the repository and see which files are older than it. What changed in each version is on the{" "}
+        <Link href="/changelog" className="prose-a">
+          Changelog
+        </Link>
+        ; which components are approved is on{" "}
+        <Link href="/status" className="prose-a">
+          Status
+        </Link>
+        .
+      </P>
+      <div className="mt-16"><CodeBlock code={STATUS} lang="bash" lineNumbers={false} label="See which copied files are older" /></div>
+      <div className="mt-16"><CodeBlock code={STATUS_OUTPUT} lang="bash" lineNumbers={false} label="What rssb status prints" /></div>
+      <DocTable
+        caption="What rssb status says of a copied file"
+        columns={[{ label: "State", width: "24%" }, { label: "What it means" }]}
+        rows={[
+          { key: "current", cells: ["up to date", "The repository's version and content."] },
+          { key: "older", cells: ["older", "Copied from an earlier version. Copy it again."] },
+          { key: "differs", cells: ["differs", "The repository's version, but not its content: edited in the product, or the repository changed after the copy. Copy it again; never edit a copied file."] },
+          { key: "no-header", cells: ["no version", "A component file with no header: copied by hand or before v0.1.0."] },
+          { key: "newer", cells: ["newer", "Copied from a later version than the repository beside the product. Update the repository."] },
+        ]}
+      />
+      <P>
+        Then copy them again, with the command it prints under Update. <Code>rssb init</Code> and <Code>rssb add</Code> keep a file whose content differs from the repository and say so; <Code>--force</Code> replaces the whole file, header included.
       </P>
       <div className="mt-16"><CodeBlock code={UPDATE} lang="bash" lineNumbers={false} label="Copy the latest files" /></div>
-      <P>By hand, copy the same files again. The checker reads the repository each time it runs, so it needs nothing.</P>
+      <P>By hand, copy the same files again; a file copied by hand has no header, and <Code>rssb status</Code> lists it as having no version. The checker reads the repository each time it runs, so it needs nothing.</P>
 
       <H2 id="for-designers">For designers</H2>
       <P>

@@ -47,7 +47,7 @@
 import * as React from "react";
 import { cn } from "@/lib/cn";
 import { Avatar } from "./avatar";
-import { Badge, type BadgeVariant } from "./badge";
+import { Badge, type BadgeTone } from "./badge";
 import { Button } from "./button";
 import { Icon } from "./icon";
 
@@ -118,7 +118,7 @@ const colours: Record<"block" | "label" | "value", { bg: string; fg: string }> =
 };
 
 /* The status Badge per tone: the word carries the status, the dot backs it up. */
-const statusBadge: Record<MemberSummaryStatusTone, BadgeVariant> = {
+const statusBadge: Record<MemberSummaryStatusTone, BadgeTone> = {
   success: "success",
   warning: "warning",
   neutral: "neutral",
@@ -238,7 +238,7 @@ export const MemberSummary = React.forwardRef<HTMLElement, MemberSummaryProps>(f
             {name}
           </Heading>
           {status ? (
-            <Badge data-part="status" data-tone={status.tone} variant={statusBadge[status.tone]} appearance="solid" showDot>
+            <Badge data-part="status" data-tone={status.tone} tone={statusBadge[status.tone]} variant="solid" showDot>
               {status.label}
             </Badge>
           ) : null}

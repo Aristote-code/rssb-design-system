@@ -30,7 +30,7 @@
  */
 import * as React from "react";
 import { cn } from "@/lib/cn";
-import { Badge, type BadgeVariant } from "./badge";
+import { Badge, type BadgeTone } from "./badge";
 import { Button } from "./button";
 import { checkFiles, defaultFileUploadText } from "./file-upload";
 import { Icon, type IconName } from "./icon";
@@ -127,7 +127,7 @@ const slotIcon = "text-icon-default";
 const tile = { bg: "bg-primary-subtle", fg: "text-icon-brand" };
 
 /* The status Badge per status: the word carries it, the colour backs it up. */
-export const documentStatusBadge: Record<Exclude<DocumentStatus, "to-upload">, BadgeVariant> = {
+export const documentStatusBadge: Record<Exclude<DocumentStatus, "to-upload">, BadgeTone> = {
   "to-review": "warning",
   reviewed: "success",
   rejected: "error",
@@ -270,7 +270,7 @@ export const DocumentItem = React.forwardRef<HTMLDivElement, DocumentItemProps>(
         </span>
         <div className="flex min-w-0 flex-col gap-4 self-center">
           {sending ? (
-            <ProgressBar size="sm" label={name} value={Math.min(100, Math.max(0, progress))} status="active" />
+            <ProgressBar size="sm" label={name} value={Math.min(100, Math.max(0, progress))} tone="primary" />
           ) : (
             <>
               <span id={nameId} data-part="name" className={cn("min-w-0 text-caption-medium [overflow-wrap:anywhere]", colours.slot.fg)}>
@@ -314,7 +314,7 @@ export const DocumentItem = React.forwardRef<HTMLDivElement, DocumentItemProps>(
             {name}
           </span>
           {status ? (
-            <Badge variant={documentStatusBadge[status as Exclude<DocumentStatus, "to-upload">]} data-part="status">
+            <Badge tone={documentStatusBadge[status as Exclude<DocumentStatus, "to-upload">]} data-part="status">
               {text.status[status]}
             </Badge>
           ) : null}

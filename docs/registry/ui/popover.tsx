@@ -118,6 +118,15 @@ function Arrow() {
 
 const TABBABLE = 'a[href],button:not([disabled]),input:not([disabled]):not([type="hidden"]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
 
+/** The Popover's own words, from the translation files. English by default. */
+export type PopoverText = {
+  /** The accessible name of the close button: "Close" (Kinyarwanda "Funga", French "Fermer"). */
+  close: string;
+};
+export const defaultPopoverText: PopoverText = {
+  close: "Close",
+};
+
 export type PopoverProps = {
   /** PopoverTrigger, then PopoverContent. */
   children: React.ReactNode;
@@ -214,7 +223,9 @@ export type PopoverContentProps = {
   align?: "start" | "center" | "end";
   /** Shows the close button (close icon) at the end of the title row. Default true. */
   showClose?: boolean;
-  /** The close button's accessible name, from the translation files. */
+  /** The Popover's own words (the close button's name), from the translation files; English by default. */
+  text?: Partial<PopoverText>;
+  /** @deprecated Use text.close. Removed in the next minor version. */
   closeLabel?: string;
   /** Points the panel at its trigger with a small arrow in the panel's fill, edge and shadow. Not with wash. */
   arrow?: boolean;
@@ -229,9 +240,11 @@ const DetailContext = React.createContext<DetailContext | null>(null);
 
 /** The panel, in a portal above the page (z-popover), kept on screen: it flips, shifts and scrolls. */
 export const PopoverContent = React.forwardRef<HTMLDivElement, PopoverContentProps>(function PopoverContent(
-  { title, description, children, footer, side = "bottom", align = "center", showClose = true, closeLabel = "Close", arrow = false, wash = false, glideKey },
+  { title, description, children, footer, side = "bottom", align = "center", showClose = true, text: textProp, closeLabel, arrow = false, wash = false, glideKey },
   ref,
 ) {
+  // The words: text wins over the old closeLabel.
+  const text: PopoverText = { ...defaultPopoverText, ...(closeLabel !== undefined ? { close: closeLabel } : {}), ...textProp };
   const panelRef = React.useRef<HTMLDivElement | null>(null);
   // The panel mounts a frame after the portal does: the glide waits for it.
   const [panelNode, setPanelNode] = React.useState<HTMLDivElement | null>(null);
@@ -342,7 +355,7 @@ export const PopoverContent = React.forwardRef<HTMLDivElement, PopoverContentPro
               </div>
               {showClose ? (
                 <Primitive.Close asChild>
-                  <Button variant="ghost" size="sm" iconOnly aria-label={closeLabel} className="-my-8 -mr-8 shrink-0">
+                  <Button variant="ghost" size="sm" iconOnly aria-label={text.close} className="-my-8 -mr-8 shrink-0">
                     <Icon name="close" />
                   </Button>
                 </Primitive.Close>
@@ -390,12 +403,16 @@ export type PopoverHeaderProps = Omit<React.HTMLAttributes<HTMLDivElement>, "tit
   title: React.ReactNode;
   /** One line under it ("Your contribution for this month"); describes the dialog. */
   description?: React.ReactNode;
-  /** The close button's accessible name. Default "Close". */
+  /** The Popover's own words (the close button's name), from the translation files; English by default. */
+  text?: Partial<PopoverText>;
+  /** @deprecated Use text.close. Removed in the next minor version. */
   closeLabel?: string;
 };
 
 /** The detail form's header: the title (content-bold) and one line (caption-regular, text-secondary) on the wash, a hairline under it, the close button at the end. */
-export const PopoverHeader = React.forwardRef<HTMLDivElement, PopoverHeaderProps>(function PopoverHeader({ title, description, closeLabel = "Close", className, ...props }, ref) {
+export const PopoverHeader = React.forwardRef<HTMLDivElement, PopoverHeaderProps>(function PopoverHeader({ title, description, text: textProp, closeLabel, className, ...props }, ref) {
+  // The words: text wins over the old closeLabel.
+  const text: PopoverText = { ...defaultPopoverText, ...(closeLabel !== undefined ? { close: closeLabel } : {}), ...textProp };
   const { titleId, descriptionId, setHasDescription } = useDetail("PopoverHeader");
   React.useLayoutEffect(() => {
     setHasDescription(Boolean(description));
@@ -413,7 +430,7 @@ export const PopoverHeader = React.forwardRef<HTMLDivElement, PopoverHeaderProps
         ) : null}
       </div>
       <Primitive.Close asChild>
-        <Button variant="ghost" size="sm" iconOnly aria-label={closeLabel} className="-my-8 -mr-8 shrink-0">
+        <Button variant="ghost" size="sm" iconOnly aria-label={text.close} className="-my-8 -mr-8 shrink-0">
           <Icon name="close" />
         </Button>
       </Primitive.Close>

@@ -9,8 +9,8 @@
  *
  *   // anywhere inside it:
  *   const { toast } = useToast();
- *   toast({ variant: "success", title: "Bank details saved" });
- *   toast({ variant: "info", title: "Dependant removed", action: { label: "Undo", onClick: restore } });
+ *   toast({ tone: "success", title: "Bank details saved" });
+ *   toast({ tone: "info", title: "Dependant removed", action: { label: "Undo", onClick: restore } });
  *
  * A toast confirms; it never carries the only copy of something the person needs. An error that
  * stops a task is also shown where it happened (an Alert, a field error, the Error summary): the
@@ -33,15 +33,17 @@ import { Button } from "./button";
 import { Icon, type IconName } from "./icon";
 
 /** The meaning: info (default), success, warning or error. */
-export type ToastVariant = "info" | "success" | "warning" | "error";
+export type ToastTone = "info" | "success" | "warning" | "error";
+/** @deprecated Use ToastTone. Removed in the next minor version. */
+export type ToastVariant = ToastTone;
 
 /**
- * Colour classes per variant, read by npm run check:contrast and npm run specs. Each class is a
- * semantic token of the same name. A toast floats over any content, so every variant is the raised
+ * Colour classes per tone, read by npm run check:contrast and npm run specs. Each class is a
+ * semantic token of the same name. A toast floats over any content, so every tone is the raised
  * surface (bg-raised + shadow-float, DESIGN.md elevation) with a border-default edge; the meaning is
  * the status icon in its status colour (toastIconColours) and the hidden status word, never the fill.
  */
-const colours: Record<ToastVariant, { bg: string; fg: string; border: string }> = {
+const colours: Record<ToastTone, { bg: string; fg: string; border: string }> = {
   info: {
     bg: "bg-raised",
     fg: "text-primary",
@@ -64,16 +66,16 @@ const colours: Record<ToastVariant, { bg: string; fg: string; border: string }> 
   },
 };
 
-/** The status icon of each variant (one icon per meaning, as Badge and Alert). */
-export const toastIcons: Record<ToastVariant, IconName> = {
+/** The status icon of each tone (one icon per meaning, as Badge and Alert). */
+export const toastIcons: Record<ToastTone, IconName> = {
   info: "status-info",
   success: "status-success",
   warning: "status-warning",
   error: "status-error",
 };
 
-/** The icon colour of each variant: the status text token, 3:1 or more on bg-raised. */
-export const toastIconColours: Record<ToastVariant, string> = {
+/** The icon colour of each tone: the status text token, 3:1 or more on bg-raised. */
+export const toastIconColours: Record<ToastTone, string> = {
   info: "text-info",
   success: "text-success",
   warning: "text-warning",
@@ -112,7 +114,9 @@ const base = "pointer-events-auto flex w-full items-start gap-12 rounded-lg bord
 
 export type ToastProps = Omit<React.HTMLAttributes<HTMLDivElement>, "title"> & {
   /** The meaning: info (default), success for something done, warning for something to check, error for something that failed (also shown where it happened). */
-  variant?: ToastVariant;
+  tone?: ToastTone;
+  /** @deprecated Use tone. Removed in the next minor version. */
+  variant?: ToastTone;
   /** What happened, in a few words, sentence case, no full stop ("Statement downloaded"). */
   title: React.ReactNode;
   /** One optional sentence more ("Sent to your email, mugisha@example.rw"). */
@@ -127,19 +131,21 @@ export type ToastProps = Omit<React.HTMLAttributes<HTMLDivElement>, "title"> & {
 
 /** One toast, as drawn in the Notifications region. Use useToast to show one; render Toast yourself only in a static layout. */
 export const Toast = React.forwardRef<HTMLDivElement, ToastProps>(function Toast(
-  { variant = "info", title, description, action, onDismiss, text, className, ...props },
+  { tone: toneProp, variant, title, description, action, onDismiss, text, className, ...props },
   ref,
 ) {
   const words = { ...defaultToastText, ...text };
-  const c = colours[variant] ?? colours.info;
+  // variant is the deprecated name of tone, kept for one release; tone wins.
+  const tone = toneProp ?? variant ?? "info";
+  const c = colours[tone] ?? colours.info;
   return (
-    <div ref={ref} data-rssb="toast" data-variant={variant} className={cn(base, c.bg, c.fg, c.border, className)} {...props}>
-      <span aria-hidden="true" className={cn("flex shrink-0", toastIconColours[variant])}>
-        <Icon name={toastIcons[variant] ?? toastIcons.info} size={20} />
+    <div ref={ref} data-rssb="toast" data-tone={tone} className={cn(base, c.bg, c.fg, c.border, className)} {...props}>
+      <span aria-hidden="true" className={cn("flex shrink-0", toastIconColours[tone])}>
+        <Icon name={toastIcons[tone] ?? toastIcons.info} size={20} />
       </span>
       <div className="flex min-w-0 flex-1 flex-col gap-4 break-words">
         <p className="text-caption-bold">
-          <span className="sr-only">{`${words[variant]}: `}</span>
+          <span className="sr-only">{`${words[tone]}: `}</span>
           {title}
         </p>
         {description ? <p className="text-secondary">{description}</p> : null}
@@ -158,7 +164,10 @@ export const Toast = React.forwardRef<HTMLDivElement, ToastProps>(function Toast
 
 /** What toast() takes. */
 export type ToastOptions = {
-  variant?: ToastVariant;
+  /** The meaning: info (default), success, warning or error. */
+  tone?: ToastTone;
+  /** @deprecated Use tone. Removed in the next minor version. */
+  variant?: ToastTone;
   /** What happened, in a few words ("Statement downloaded"). Plain text: it is also what is announced. */
   title: string;
   /** One optional sentence more, plain text. */
@@ -171,7 +180,7 @@ export type ToastOptions = {
   id?: string;
 };
 
-type ToastRecord = Required<Pick<ToastOptions, "variant" | "title" | "id">> & Omit<ToastOptions, "variant" | "title" | "id"> & { duration: number };
+type ToastRecord = Required<Pick<ToastOptions, "tone" | "title" | "id">> & Omit<ToastOptions, "tone" | "variant" | "title" | "id"> & { duration: number };
 
 type ToastApi = {
   /** Shows a toast and returns its id. */
@@ -228,9 +237,9 @@ export function ToastProvider(props: ToastProviderProps) {
      text is not read reliably. Clear first, then write, so the same words twice are read twice. */
   const announce = React.useCallback(
     (t: ToastRecord) => {
-      const el = t.variant === "error" ? assertiveRef.current : politeRef.current;
+      const el = t.tone === "error" ? assertiveRef.current : politeRef.current;
       if (!el) return;
-      const message = `${words[t.variant]}: ${t.title}.${t.description ? ` ${t.description}` : ""}`;
+      const message = `${words[t.tone]}: ${t.title}.${t.description ? ` ${t.description}` : ""}`;
       el.textContent = "";
       window.setTimeout(() => {
         el.textContent = message;
@@ -245,16 +254,18 @@ export function ToastProvider(props: ToastProviderProps) {
 
   const toast = React.useCallback(
     (o: ToastOptions) => {
-      const variant = o.variant ?? "info";
+      // variant is the deprecated name of tone, kept for one release; tone wins.
+      const { variant, ...rest } = o;
+      const tone = o.tone ?? variant ?? "info";
       const id = o.id ?? `rssb-toast-${++counter}`;
-      const auto = variant === "error" ? Infinity : variant === "warning" || o.action ? Math.max(duration, LONG) : duration;
-      const record: ToastRecord = { ...o, variant, id, duration: o.duration ?? auto };
+      const auto = tone === "error" ? Infinity : tone === "warning" || o.action ? Math.max(duration, LONG) : duration;
+      const record: ToastRecord = { ...rest, tone, id, duration: o.duration ?? auto };
       setToasts((list) => {
         const without = list.filter((t) => t.id !== id);
         const next = [...without, record];
         // Past the limit, close the oldest toast that is not an error (it has been announced).
         while (next.length > max) {
-          const i = next.findIndex((t) => t.variant !== "error" && t.id !== id);
+          const i = next.findIndex((t) => t.tone !== "error" && t.id !== id);
           next.splice(i === -1 ? 0 : i, 1);
         }
         return next;
@@ -392,7 +403,7 @@ function ToastItem({ record, paused, onClose, text }: ToastItemProps) {
       }}
     >
       <Toast
-        variant={record.variant}
+        tone={record.tone}
         title={record.title}
         description={record.description}
         text={text}

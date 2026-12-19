@@ -21,5 +21,5 @@ export function LifeCertificateEmail() {
       EmailSubcopy("If the button does not work, copy this address into your browser:", url),
     ],
   });
-  return <EmailPreview from={{ name: "RSSB", address: "no-reply@rssb.rw" }} subject={email.subject} preheader={email.preheader} html={email.html} text={email.text} defaultWidth="phone" />;
+  return <EmailPreview from={{ name: "RSSB", address: "no-reply@rssb.rw" }} subject={email.subject} preheader={email.preheader} html={email.html} plainText={email.text} defaultWidth="phone" />;
 }

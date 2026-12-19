@@ -160,7 +160,7 @@ export function Wrong() {
   return (
     <>
       <Spinner label="Checking" percent={62} />
-      <Toast variant="error" title="Invalid file" />
+      <Toast tone="error" title="Invalid file" />
     </>
   );
 }

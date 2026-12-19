@@ -13,6 +13,7 @@ import { FrenchAmount } from "@/app/components/amount-input/_examples/french";
 import { AmountInput, type AmountInputProps } from "@/registry/ui/amount-input";
 import { Button } from "@/registry/ui/button";
 import { Card } from "@/registry/ui/card";
+import { InfoTip } from "@/registry/ui/info-tip";
 import { PageHeader } from "@/registry/ui/page-header";
 import {
   Block,
@@ -149,10 +150,11 @@ export function OverviewStage() {
           </div>
         </div>
       </div>
-      {/* The hint under the box, and the error in its place. */}
+      {/* The hint under the box, and the error or the success in its place. */}
       {[
         { n: 5, node: <AmountInput label="Contribution amount in RWF" hint="The amount on your payment slip" required defaultValue={25000} tabIndex={-1} /> },
         { n: 6, node: <AmountInput label="Claim amount in RWF" required error="Enter the amount on the medical invoice" tabIndex={-1} /> },
+        { n: 7, node: <AmountInput label="Gross salary in RWF" required success="Matches the gross salary on the payslip" defaultValue={320000} tabIndex={-1} /> },
       ].map(({ n, node }) => (
         <div key={n} className="flex items-end gap-16">
           <span className="flex h-icon-20 items-center">
@@ -167,23 +169,24 @@ export function OverviewStage() {
 
 export function overviewParts(): Part[] {
   return [
-    { name: "Label", description: "The question with the currency in it, such as Contribution amount in RWF, always visible. An optional field ends with (Optional); a required one has no mark." },
+    { name: "Label", description: "The question with the currency in it, such as \"Contribution amount in RWF\", always visible. An optional field ends with (Optional); a required one has no mark. An info mark may follow it." },
     { name: "Box", description: `White, a soft 1px grey edge, ${v("radius-md")} corners and a light shadow; 36px, 40px or 48px tall. The edge turns indigo on hover and focus.` },
     { name: "Currency", description: "The currency code at the start, RWF unless set, in muted grey. Screen readers skip it, so the label says it too." },
     { name: "Amount", description: "At the end of the box, in figures of one width so amounts line up, the thousands grouped as people type: 14px text at small, 16px at medium and large." },
     { name: "Hint", description: "One short sentence under the box: where the amount comes from, or its limits." },
     { name: "Error message", description: "In place of the hint: what to do, with the error icon. The edge turns red." },
+    { name: "Success message", description: "In place of the hint, only after the system checked the amount: what matched, with a green tick at the end of the box. The edge does not change." },
   ];
 }
 
 export const RULES: Rule[] = [
   { title: "Every amount of money", text: "Any amount of money is an amount input, never a text field with a number keyboard: a text field neither groups the thousands nor gives a number." },
-  { title: "Currency in the label", text: "Say the currency in the label, as in Contribution amount in RWF. Screen readers do not read the code in the box." },
+  { title: "Currency in the label", text: "Say the currency in the label, as in \"Contribution amount in RWF\". Screen readers do not read the code in the box." },
   { title: "RWF is whole", text: "Rwandan francs are paid in whole amounts. Two decimal places are only for a foreign currency, with its own code in the box." },
-  { title: "Set and say the limits", text: "Give the smallest and largest amount, and say them in the hint, as in From RWF 1,000 to RWF 5,000,000. The field checks them when people leave the box." },
+  { title: "Set and say the limits", text: "Give the smallest and largest amount, and say them in the hint, as in \"From RWF 1,000 to RWF 5,000,000\". The field checks them when people leave the box." },
   { title: "The value is a number", text: "The box shows 25,000; the form receives 25000, without separators. Nobody reads the box text to get the number." },
   { title: "Worked-out amounts are text", text: "An amount the service works out, such as a contribution from a salary, is shown as text in the same format, never as a disabled amount input." },
-  { title: "Messages say what to do", text: "Such as Enter the amount on the medical invoice, never Invalid amount. A required amount left empty is flagged when the form is sent." },
+  { title: "Messages say what to do", text: "Such as \"Enter the amount on the medical invoice\", never \"Invalid amount\". A required amount left empty is flagged when the form is sent." },
   { title: "Separators follow the language", text: "A comma between thousands in English and Kinyarwanda; a narrow space between thousands and a comma before decimals in French." },
 ];
 
@@ -196,8 +199,10 @@ export const PROPERTY_VALUES: Record<string, string[]> = { decimals: DECIMALS };
 /* What each property does, for designers (the spec's descriptions are written for developers). */
 export const PROPERTY_NOTES: Record<string, string> = {
   label: "The question above the box, with the currency in it. Always visible.",
+  info: "An info mark after the label that opens a short note, for a second, optional layer such as how a figure is worked out. Anything people need to answer goes in the hint.",
   hint: "One short sentence under the box: where the amount comes from, or its limits.",
   error: "What to do, in place of the hint, such as for a required amount left empty when the form is sent. The box turns red.",
+  success: "What the system checked, in plain words: a green tick at the end of the box and the sentence in place of the hint. Only after a real check; an error wins over it.",
   size: "Small, medium or large, the heights of the buttons beside it.",
   currency: "The currency code at the start of the box. Say it in the label too.",
   decimals: "0: whole amounts, as RWF is paid. 2: two decimal places, for a foreign currency.",
@@ -218,7 +223,7 @@ export const PROPERTY_NOTES: Record<string, string> = {
   onBlur: "Runs when people leave the box, when the smallest and largest amount are checked.",
 };
 
-export const PROPERTY_ORDER = ["label", "hint", "error", "size", "currency", "decimals", "min", "max", "required", "hideNecessity", "invalid", "disabled", "readOnly", "value", "defaultValue", "onValueChange", "text"];
+export const PROPERTY_ORDER = ["label", "info", "hint", "error", "success", "size", "currency", "decimals", "min", "max", "required", "hideNecessity", "invalid", "disabled", "readOnly", "value", "defaultValue", "onValueChange", "text"];
 
 const PROP_W = "w-[calc(var(--rssb-space-64)_*_4)]";
 const field = (props: Partial<AmountInputProps>) => <AmountInput label={FIELD.label} required tabIndex={-1} className={PROP_W} {...props} />;
@@ -230,9 +235,17 @@ export function propertyExamples(spec: Spec): Record<string, PropExample[]> {
       { caption: "not set", node: field({}) },
       { caption: "one short sentence", node: field({ hint: FIELD.hint }) },
     ],
+    info: [
+      { caption: "not set", node: field({ label: "Gross salary in RWF" }) },
+      { caption: "an InfoTip", node: field({ label: "Gross salary in RWF", info: <InfoTip label="About gross salary" content="The salary before tax and contributions" /> }) },
+    ],
     error: [
       { caption: "not set", node: field({ hint: FIELD.hint }) },
       { caption: "an amount left empty", node: field({ label: "Claim amount in RWF", error: "Enter the amount on the medical invoice" }) },
+    ],
+    success: [
+      { caption: "not set", node: field({ label: "Gross salary in RWF", defaultValue: 320000 }) },
+      { caption: "what the payslip matched", node: field({ label: "Gross salary in RWF", defaultValue: 320000, success: "Matches the gross salary on the payslip" }) },
     ],
     size: spec.sizes.map((z) => ({ caption: `"${z.name}"`, node: field({ size: z.name as ControlSize, defaultValue: FIELD.value }) })),
     currency: [
@@ -428,14 +441,14 @@ const TEXT: Record<string, string> = {
   "French separators": "A narrow space between thousands; the label and hint in French.",
   "A number input for money": "A plain number field for an amount: no label, no currency and no grouping.",
   "Restyled box": "A pale indigo fill typed onto the box as a colour code.",
-  "A prefix prop": "A prefix setting the amount input does not have, used to put Frw in the box.",
-  "The currency only in the box (review only)": "The label says Amount and nothing more: screen readers skip RWF in the box, so they hear no currency.",
+  "A prefix prop": "A prefix setting the amount input does not have, used to put \"Frw\" in the box.",
+  "The currency only in the box (review only)": "The label says \"Amount\" and nothing more: screen readers skip RWF in the box, so they hear no currency.",
 };
 const FIX_TEXT: Record<string, string> = {
   "A number input for money": "An amount input with the currency in the label. A number field drops the grouping, changes when people scroll and adds a spinner.",
   "Restyled box": "Leave the colours to the component; class names are for layout only.",
   "A prefix prop": "The currency setting, RWF unless another currency is set.",
-  "The currency only in the box (review only)": "Say the currency in the label: Amount paid in RWF.",
+  "The currency only in the box (review only)": "Say the currency in the label: \"Amount paid in RWF\".",
 };
 
 export function liveExamples(): LiveExamples {
@@ -516,4 +529,78 @@ export function screens(): Screen[] {
       ),
     },
   ];
+}
+
+/* ---------- the Figma kit (KITS["amount-input"]): every size in every state, on both themes ----------
+   One variant per Size x State, each a field 320 wide (5 x space-64) with the words of a contribution
+   amount: the label with the currency in it, the currency at the start of the box, the amount at its end,
+   the hint (the error takes its place in Error). Default is filled, as the spec's default is "empty or
+   filled": the amount is a text property. Error keeps its own amount, under the smallest the field takes,
+   with the registry's message for it (errorMin), so the variant never pairs the message with an amount
+   that meets it. Success is a prop, not a state of the spec: it is not drawn here. */
+
+export const KIT_WORDS = {
+  label: "Contribution amount in RWF",
+  value: 25000,
+  shown: "25,000",
+  errorValue: 500,
+  errorShown: "500",
+  error: "Enter an amount of RWF 1,000 or more",
+  hint: "The amount on your payment slip",
+  currency: "RWF",
+};
+const KIT_W = "w-[calc(var(--rssb-space-64)_*_5)]";
+
+function KitAmount({ size, state }: { size: ControlSize; state: State }) {
+  const w = KIT_WORDS;
+  const field = (
+    <AmountInput
+      size={size}
+      label={w.label}
+      required
+      hint={state === "error" ? undefined : w.hint}
+      error={state === "error" ? w.error : undefined}
+      defaultValue={state === "error" ? w.errorValue : w.value}
+      disabled={state === "disabled"}
+      readOnly={state === "readOnly"}
+      tabIndex={-1}
+      className="w-full"
+    />
+  );
+  return (
+    <div aria-label={`Size=${SIZE_TITLES[size]}, State=${stateTitle(state)}`} className={`flex ${KIT_W}`}>
+      {state === "hover" || state === "focus" ? (
+        <div data-figma-force={state} className="flex w-full">
+          {field}
+        </div>
+      ) : (
+        field
+      )}
+    </div>
+  );
+}
+
+export function Kit({ spec }: { spec: Spec }) {
+  const sizes = spec.sizes.map((z) => z.name as ControlSize);
+  return (
+    <>
+      {(["light", "dark"] as const).map((theme) => (
+        <section
+          key={theme}
+          data-frame={`amount-input-${theme}`}
+          data-theme={theme === "dark" ? "dark" : undefined}
+          aria-label={theme === "dark" ? "Amount input / dark theme" : "Amount input"}
+          className="inline-flex flex-col gap-32 bg-surface p-32"
+        >
+          {sizes.map((size) => (
+            <div key={size} className="flex items-start gap-24">
+              {statesOf(spec).map((state) => (
+                <KitAmount key={state} size={size} state={state} />
+              ))}
+            </div>
+          ))}
+        </section>
+      ))}
+    </>
+  );
 }

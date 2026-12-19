@@ -1,6 +1,7 @@
 {
-  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/drawer.spec.json. Only judgement lives here; props, values, defaults and tokens are read from registry/ui/drawer.tsx and tokens/tokens.json. The spec's top-level props describe DrawerContent (name and propsType below); every other exported part (Drawer, DrawerTrigger, DrawerClose, DrawerHeader, DrawerTitle, DrawerDescription, DrawerBody, DrawerDetails, DrawerDetail, DrawerSection, DrawerFooter) is generated into the spec's \"parts\".",
-  "name": "DrawerContent",
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/drawer.spec.json. Only judgement lives here; props, values, defaults and tokens are read from registry/ui/drawer.tsx and tokens/tokens.json. The spec is named for the root export, Drawer; its top-level props describe DrawerContent (propsOf and propsType below); every other exported part (Drawer, DrawerTrigger, DrawerClose, DrawerHeader, DrawerTitle, DrawerDescription, DrawerBody, DrawerDetails, DrawerDetail, DrawerSection, DrawerFooter) is generated into the spec's \"parts\".",
+  "name": "Drawer",
+  "propsOf": "DrawerContent",
   "title": "Drawer",
   "propsType": "DrawerContentProps",
   "status": "approved",
@@ -91,7 +92,7 @@
     "Tab and Shift+Tab cycle inside the drawer; the page behind is hidden from assistive tech and inert (Radix aria-hidden on siblings: never remove it) and does not scroll.",
     "Escape closes the drawer; a Select, menu or calendar open inside closes first. A click on the scrim closes it only when it holds no form field; a drawer with fields and one with dismissible={false} ignore it. Ask \"Discard changes?\" before closing a form with changes.",
     "Focus returns to the element that opened the drawer (the row's View button).",
-    "The close button is an RSSB Button ghost iconOnly md (40) with aria-label \"Close\" (translated with closeLabel), space-16 from the top-end corner as in Modal.",
+    "The close button is an RSSB Button ghost iconOnly md (40) with aria-label \"Close\" (translated with text.close), space-16 from the top-end corner as in Modal.",
     "DrawerDetails is a <dl>: each DrawerDetail is a <dt> label and a <dd> value; its icon is decorative. DrawerSection is a group named by its h3 heading.",
     "The drawer comes from the end edge: the right in Kinyarwanda, English and French, the left in a right-to-left language.",
     "On phones it is a bottom sheet; the drag handle is decorative and dragging is never the only way to close (the close button, Escape). Every word comes from the translation files and wraps."
@@ -142,8 +143,8 @@
     "preventClose": "dismissible",
     "isDismissable": "dismissible",
     "persistent": "dismissible",
-    "closeButtonLabel": "closeLabel",
-    "closeText": "closeLabel",
+    "closeButtonLabel": "text={{ close: \"...\" }}",
+    "closeText": "text={{ close: \"...\" }}",
     "isOpen": "open",
     "visible": "open",
     "show": "open",
@@ -153,7 +154,8 @@
     "placement": "side",
     "position": "side",
     "anchor": "side",
-    "direction": "side"
+    "direction": "side",
+    "closeLabel": "text={{ close: \"...\" }}"
   },
   "valueAliases": {
     "side": {

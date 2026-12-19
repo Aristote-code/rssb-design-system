@@ -13,13 +13,13 @@ export function StatusesInThreeLanguages() {
         <div key={l.lang} className="grid gap-8">
           <dt className="text-caption-medium text-secondary">{l.name}</dt>
           <dd lang={l.lang} className="flex flex-wrap items-center gap-8">
-            <Badge variant="success">
+            <Badge tone="success">
               {l.paid}
             </Badge>
-            <Badge variant="primary" showIcon>
+            <Badge tone="primary" showIcon>
               {l.review}
             </Badge>
-            <Badge variant="error">
+            <Badge tone="error">
               {l.overdue}
             </Badge>
           </dd>

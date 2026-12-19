@@ -6,7 +6,7 @@ import { ToastProvider, useToast } from "@/registry/ui/toast";
 function StatementDownloadedButton() {
   const { toast } = useToast();
   return (
-    <Button variant="outline" onClick={() => toast({ variant: "success", title: "Statement downloaded" })}>
+    <Button variant="outline" onClick={() => toast({ tone: "success", title: "Statement downloaded" })}>
       Download statement
     </Button>
   );

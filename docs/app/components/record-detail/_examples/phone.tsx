@@ -1,7 +1,7 @@
 "use client";
 
 import { Alert } from "@/registry/ui/alert";
-import { Badge, badgeStatusVariants } from "@/registry/ui/badge";
+import { Badge, badgeStatusTones } from "@/registry/ui/badge";
 import { Button } from "@/registry/ui/button";
 import { DescriptionItem, DescriptionList } from "@/registry/ui/description-list";
 import { DocumentItem } from "@/registry/ui/document-item";
@@ -16,10 +16,10 @@ export function ClaimRecord() {
       <PageHeader
         icon="receipt-text"
         title="Maternity leave"
-        badge={<Badge size="md" variant={badgeStatusVariants["changes-requested"]} showIcon>Changes requested</Badge>}
+        badge={<Badge size="md" tone={badgeStatusTones["changes-requested"]} showIcon>Changes requested</Badge>}
         meta={["CLM-2026-0142"]}
       />
-      <Alert variant="warning" title="Add your child's birth certificate" actions={<Button size="sm" variant="link" trailingIcon="arrow-right">Add document</Button>}>
+      <Alert tone="warning" title="Add your child's birth certificate" actions={<Button size="sm" variant="link" trailingIcon="arrow-right">Add document</Button>}>
         We need it to pay your leave. Add it by 10 December 2026.
       </Alert>
       <DescriptionList aria-label="Claim details">

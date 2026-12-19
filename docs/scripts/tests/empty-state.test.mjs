@@ -1,7 +1,7 @@
 // Empty state checks, run by npm run test:components (or: npm run test:components -- --only empty-state).
 //
 // 0. Source: empty-state.tsx styles itself with RSSB preset classes only.
-// 1. Anatomy per variant and theme: the round holder (64 md, 48 sm) in bg-primary-subtle with a bulk
+// 1. Anatomy per kind and theme: the round holder (64 md, 48 sm) in bg-primary-subtle with a bulk
 //    icon-brand icon (empty), search-normal linear (no-results), status-error linear in text-error on
 //    bg-error-subtle (error); the icon 24, aria-hidden; the title a heading in feature-bold (md) or
 //    content-bold (sm), text-primary; the description content-regular / caption-regular,
@@ -17,7 +17,7 @@
 // 6. Long French text at 390: wraps, nothing overflows.
 // 7. Page behaviour: the member search shows no-results, Clear search empties the box and keeps
 //    focus there; Try again shows loading, then the list and focus on the region's heading.
-// 8. No console errors on the page and fixtures; axe (AXE_PATH) on the page.
+// 8. No console errors on the page and fixtures; axe on the page.
 import { axe, check, done, loadPlaywright, noConsoleErrors, open, registryUsesPreset, section } from "./_lib.mjs";
 
 const PAGE = "/components/empty-state";
@@ -208,7 +208,7 @@ for (const colorScheme of ["light", "dark"]) {
   check(r.mediaShown && !r.holderShown && r.mediaHidden === "true", "md: media shows in place of the holder, aria-hidden");
   check(r.smMedia && !r.smHolder, "sm: media shows in place of the holder");
   check(r.titleOnly.desc === null && r.titleOnly.actions === null, "title only: no empty description or actions row");
-  check(r.icon === "receipt-text", "icon replaces the variant's default");
+  check(r.icon === "receipt-text", "icon replaces the kind's default");
   check(r.attrs.testid === "attrs" && r.attrs.described === "fx-attrs-note" && r.attrs.margin === "16px", "id, className (layout), data-* and aria-* pass through");
   await ctx.close();
 }
@@ -237,7 +237,7 @@ for (const colorScheme of ["light", "dark"]) {
   const { ctx, page } = await open(browser, PAGE);
   const search = page.locator('section[aria-labelledby="search"] [data-preview-frame]');
   const input = search.locator('input[type="search"]');
-  check((await search.locator('[data-rssb="empty-state"][data-variant="no-results"]').count()) === 1, "the member search starts with no results for the misspelt name");
+  check((await search.locator('[data-rssb="empty-state"][data-kind="no-results"]').count()) === 1, "the member search starts with no results for the misspelt name");
   await search.getByRole("button", { name: "Clear search" }).last().click();
   const after = await page.evaluate(() => {
     const frame = document.querySelector('section[aria-labelledby="search"] [data-preview-frame]');

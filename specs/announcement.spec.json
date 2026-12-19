@@ -97,12 +97,12 @@
       "description": "Called with the release when the announcement closes, however it closes. Store it per person."
     },
     {
-      "name": "labels",
-      "type": "Partial<AnnouncementLabels>",
+      "name": "text",
+      "type": "Partial<AnnouncementText>",
       "default": null,
       "required": false,
       "source": "own",
-      "description": "Translated words (see AnnouncementLabels); anything left out stays English."
+      "description": "The words, from the translation files (see AnnouncementText); anything left out stays English."
     },
     {
       "name": "reducedMotion",
@@ -130,6 +130,61 @@
     }
   ],
   "parts": [],
+  "words": {
+    "type": "AnnouncementText",
+    "defaults": "defaultAnnouncementText",
+    "provider": "AnnouncementTextProvider",
+    "items": [
+      {
+        "name": "next",
+        "type": "string",
+        "description": "The main button before the last step: \"Next\".",
+        "default": "Next"
+      },
+      {
+        "name": "back",
+        "type": "string",
+        "description": "The button back to the step before: \"Back\".",
+        "default": "Back"
+      },
+      {
+        "name": "done",
+        "type": "string",
+        "description": "The last step's main button, which closes: \"Got it\".",
+        "default": "Got it"
+      },
+      {
+        "name": "play",
+        "type": "string",
+        "description": "The name of the button that starts a paused demo: \"Play\".",
+        "default": "Play"
+      },
+      {
+        "name": "pause",
+        "type": "string",
+        "description": "The name of the button that pauses a playing demo: \"Pause\".",
+        "default": "Pause"
+      },
+      {
+        "name": "close",
+        "type": "string",
+        "description": "The name of the close button: \"Close\".",
+        "default": "Close"
+      },
+      {
+        "name": "stepOf",
+        "type": "(step: number, total: number) => string",
+        "description": "The footer's step count: (2, 3) => \"2 of 3\".",
+        "default": "(step, total) => `${step} of ${total}`"
+      },
+      {
+        "name": "stepAnnouncement",
+        "type": "(step: number, total: number, title: string) => string",
+        "description": "Read out when the step changes: (2, 3, title) => \"Step 2 of 3: <title>\".",
+        "default": "(step, total, title) => `Step ${step} of ${total}: ${title}`"
+      }
+    ]
+  },
   "variants": [],
   "sizes": [],
   "states": [
@@ -174,8 +229,8 @@
     "role=\"dialog\" with aria-modal=\"true\" (the RSSB Modal), named by the current step's title (h2) and described by its text. All words are in the window, never in the video, so every language reads and translates them.",
     "Focus opens on Next (Got it on the last step), and returns to the element that opened the window. Tab and Shift+Tab cycle inside; the page behind is inert. Escape and the close button dismiss it at any step.",
     "Left and Right arrows move to the previous and next step when focus is not in a text field (reversed in right-to-left text). Back is not shown on the first step; when it goes away, focus moves to Next.",
-    "Each step change is announced politely: \"Step 2 of 3: Download statements as PDF\" (aria-live=\"polite\", translated with labels.stepAnnouncement). The footer prints \"2 of 3\".",
-    "Motion longer than 5 seconds can be paused (WCAG 2.2.2): an icon-only Button named Pause or Play (labels.pause, labels.play). Under prefers-reduced-motion nothing starts or advances on its own.",
+    "Each step change is announced politely: \"Step 2 of 3: Download statements as PDF\" (aria-live=\"polite\", translated with text.stepAnnouncement). The footer prints \"2 of 3\".",
+    "Motion longer than 5 seconds can be paused (WCAG 2.2.2): an icon-only Button named Pause or Play (text.pause, text.play). Under prefers-reduced-motion nothing starts or advances on its own.",
     "The media is decorative: a video is muted, aria-hidden and out of the tab order; a live demo is aria-hidden and inert. An image has alt text that says what the screen shows.",
     "Below 640 the window is a full-height sheet; the footer stacks: step count, Back and Next sharing the width, then the action."
   ],
@@ -216,11 +271,11 @@
     "isOpen": "open",
     "show": "open",
     "visible": "open",
-    "translations": "labels",
-    "text": "labels",
-    "strings": "labels",
+    "translations": "text",
+    "strings": "text",
     "disableAutoplay": "reducedMotion",
-    "autoplay": "reducedMotion"
+    "autoplay": "reducedMotion",
+    "labels": "text"
   },
   "valueAliases": {},
   "htmlAttributes": [

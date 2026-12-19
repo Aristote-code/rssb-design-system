@@ -136,12 +136,12 @@
       "description": "Runs after Clear or Escape empties the box (onValueChange has already run with \"\")."
     },
     {
-      "name": "clearLabel",
-      "type": "string",
+      "name": "text",
+      "type": "Partial<SearchFieldText>",
       "default": null,
       "required": false,
       "source": "own",
-      "description": "Accessible name of Clear when it should name what is searched (\"Clear member search\"). Defaults to clearSearch from FieldTextProvider (\"Clear search\"), so one provider translates it."
+      "description": "The Search field's own words (Clear's name), from the translation files. Without text.clear, Clear takes clearSearch from FieldTextProvider (\"Clear search\"), so one provider translates it."
     },
     {
       "name": "submitLabel",
@@ -313,6 +313,19 @@
     }
   ],
   "parts": [],
+  "words": {
+    "type": "SearchFieldText",
+    "defaults": "defaultSearchFieldText",
+    "provider": "SearchFieldTextProvider",
+    "items": [
+      {
+        "name": "clear",
+        "type": "string",
+        "description": "The accessible name of Clear: \"Clear search\", or what is searched (\"Clear member search\"). Left out, FieldTextProvider's clearSearch.",
+        "default": "Clear search"
+      }
+    ]
+  },
   "variants": [],
   "sizes": [
     {
@@ -412,11 +425,11 @@
     "A native input type search inside a <search> landmark (role search) named by the label. One landmark per distinct search; set landmark={false} for a search inside another landmark that filters what is next to it (a table toolbar), so a page does not fill up with search landmarks.",
     "The label is specific (Search members) and translated. hideLabel (default) keeps it for screen readers only, so the input is named by it; the magnifier and a specific placeholder show the purpose. No \"(Optional)\".",
     "The magnifier is decorative (aria-hidden). There is no search button inside the box: a submitted search gets an RSSB Button beside it (submitLabel), at the same size.",
-    "Clear is a real button named by clearLabel (Clear search), shown only while there is a value. Tab reaches it after the input; it empties the box and puts focus back in it. A pointer press keeps focus in the box.",
+    "Clear is a real button named by text.clear (Clear search), shown only while there is a value. Tab reaches it after the input; it empties the box and puts focus back in it. A pointer press keeps focus in the box.",
     "Escape empties the box and keeps focus there, and stops there (it does not bubble on to a dialog or menu around it); with an empty box Escape goes on as usual. Enter runs onSearch. The browser's own clear button is hidden, so there is one Clear.",
     "Results are announced, not focused: when the search filters as people type, the product shows the count in a polite role=\"status\" region, updated 300 ms after typing stops (12 members found). Never move focus to the results.",
     "The hint sits under the box and the error takes its place, linked with aria-describedby; an error sets aria-invalid and border-error. No results is not an error: say it with the results and suggest what to try.",
-    "Labels, placeholders, clearLabel and submitLabel come from the translation files (Kinyarwanda, English, French) and may grow by half; the box shrinks, the Button label never truncates."
+    "Labels, placeholders, text.clear and submitLabel come from the translation files (Kinyarwanda, English, French) and may grow by half; the box shrinks, the Button label never truncates."
   ],
   "devWarnings": [
     "SearchField: with a hidden label, give a placeholder that says what can be searched (\"Member ID or name\").",
@@ -467,9 +480,9 @@
     "showClear": "nothing: Clear is built in and shows while there is a value",
     "allowClear": "nothing: Clear is built in and shows while there is a value",
     "clearButton": "nothing: Clear is built in and shows while there is a value",
-    "clearButtonLabel": "clearLabel",
-    "clearAriaLabel": "clearLabel",
-    "clearText": "clearLabel",
+    "clearButtonLabel": "text={{ clear: \"...\" }}",
+    "clearAriaLabel": "text={{ clear: \"...\" }}",
+    "clearText": "text={{ clear: \"...\" }}",
     "buttonText": "submitLabel",
     "buttonLabel": "submitLabel",
     "submitText": "submitLabel",
@@ -513,7 +526,8 @@
     "fullWidth": "nothing: the field fills its container by default",
     "width": "className with a layout width class",
     "rounded": "nothing: the radius is fixed (radius-md)",
-    "pill": "nothing: the radius is fixed (radius-md)"
+    "pill": "nothing: the radius is fixed (radius-md)",
+    "clearLabel": "text={{ clear: \"...\" }}"
   },
   "valueAliases": {
     "size": {

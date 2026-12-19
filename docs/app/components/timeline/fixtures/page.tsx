@@ -14,7 +14,7 @@ export default function TimelineFixtures() {
           <Timeline size={s} aria-label={`Claim history ${s}`}>
             <TimelineItem avatar={{ name: "Habimana Jean" }} title="Habimana Jean" time="2 hours ago" dateTime="2026-11-28T08:40">
               <span className="flex flex-wrap items-center gap-8">
-                Changed the status <Badge variant="primary">In review</Badge> to <Badge variant="success">Approved</Badge>
+                Changed the status <Badge tone="primary">In review</Badge> to <Badge tone="success">Approved</Badge>
               </span>
               <TimelineComment>Invoice and treatment sheet match.</TimelineComment>
             </TimelineItem>

@@ -24,7 +24,7 @@
 // 6. Height behaviour: without maxRows the textarea resizes vertically only; with maxRows it grows
 //    line by line up to maxRows, then scrolls, and shrinks back; disabled has no resize handle.
 // 7. Layout: a long translated label, hint, error and count wrap at 390 wide with no sideways overflow.
-// 8. No console errors on the page and fixtures; axe on the Textarea page (AXE_PATH), light and dark,
+// 8. No console errors on the page and fixtures; axe on the Textarea page, light and dark,
 //    1440 and 390.
 import { axe, check, done, loadPlaywright, noConsoleErrors, open, registryUsesPreset, section } from "./_lib.mjs";
 

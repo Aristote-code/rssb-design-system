@@ -19,7 +19,7 @@ function ClaimSubmittedModal() {
       // Clipboard blocked (an iframe, an old browser): the reference stays on screen to write down.
     }
     setCopied(true);
-    toast({ variant: "success", title: "Copied", id: "copied" });
+    toast({ tone: "success", title: "Copied", id: "copied" });
     window.setTimeout(() => setCopied(false), 2000);
   };
 

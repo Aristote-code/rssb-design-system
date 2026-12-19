@@ -68,7 +68,7 @@ export function ListNoResults() {
         <TableEmpty>
           <EmptyState
             size="sm"
-            variant="no-results"
+            kind="no-results"
             titleAs="h4"
             media={<NoResultsIllustration />}
             title={`No paid claims match "${query}"`}
@@ -101,7 +101,7 @@ export function ListError() {
         <TableEmpty>
           <EmptyState
             size="sm"
-            variant="error"
+            kind="error"
             titleAs="h4"
             media={<CouldNotLoadIllustration />}
             title="Claims could not load"

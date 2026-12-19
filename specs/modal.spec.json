@@ -1,5 +1,6 @@
 {
-  "name": "ModalContent",
+  "name": "Modal",
+  "propsOf": "ModalContent",
   "title": "Modal",
   "id": "modal",
   "status": "approved",
@@ -22,7 +23,7 @@
     "dark": "PROPOSAL, not yet in Figma (tokens/PROPOSALS.md section 1). Use the semantic tokens; never hard-code a dark value."
   },
   "import": {
-    "statement": "import { ModalContent } from \"@/components/ui/modal\";",
+    "statement": "import { Modal } from \"@/components/ui/modal\";",
     "path": "@/components/ui/modal",
     "registry": "docs/registry/ui/modal.tsx",
     "howToInstall": "Copy docs/registry/ui/modal.tsx to components/ui/modal.tsx unchanged.",
@@ -97,12 +98,12 @@
       "description": "Leaves out the close button of a dialog. Only when the footer has a Cancel; an alertdialog never has one."
     },
     {
-      "name": "closeLabel",
-      "type": "string",
-      "default": "Close",
+      "name": "text",
+      "type": "Partial<ModalText>",
+      "default": null,
       "required": false,
       "source": "own",
-      "description": "Accessible name of the close button (translated). Default \"Close\"."
+      "description": "The Modal's own words (the close button's name), from the translation files; English by default."
     },
     {
       "name": "onEscapeKeyDown",
@@ -369,12 +370,25 @@
       }
     }
   ],
+  "words": {
+    "type": "ModalText",
+    "defaults": "defaultModalText",
+    "provider": "ModalTextProvider",
+    "items": [
+      {
+        "name": "close",
+        "type": "string",
+        "description": "The accessible name of the close button: \"Close\" (Kinyarwanda \"Funga\", French \"Fermer\").",
+        "default": "Close"
+      }
+    ]
+  },
   "variants": [],
   "sizes": [
     {
       "name": "sm",
       "default": true,
-      "use": "440 wide (dialog-sm-width), the default: confirmations, alertdialogs, notices. Centred by default: icon in two shells, title, text, full-width stacked buttons (safe first, main action last).",
+      "use": "440 wide (dialog-sm-width), the default: confirmations, alertdialogs, notices. Centred by default: icon in two shells, title, text, full-width stacked buttons (safe first, main action last). sm is the default because most modals are short confirmations, where a narrow box keeps the question and its buttons together.",
       "width": {
         "token": "dialog-sm-width",
         "var": "--rssb-dialog-sm-width",
@@ -464,7 +478,7 @@
     "Tab and Shift+Tab cycle inside the modal; the page behind is hidden from assistive tech and inert (Radix aria-hidden on siblings: never remove it) and does not scroll.",
     "Escape closes a dialog; in an alertdialog Escape is the safe choice. A click on the scrim closes a dialog only when it holds no form field: a dialog with fields, an alertdialog and a modal with dismissible={false} ignore it. Ask \"Discard changes?\" before closing a form with changes.",
     "Focus returns to the element that opened the modal; if that element is gone (the row was deleted), move focus to the next logical place, such as the list it was in.",
-    "The close button is an RSSB Button ghost iconOnly md (40) with aria-label \"Close\" (translated with closeLabel); an alertdialog has none.",
+    "The close button is an RSSB Button ghost iconOnly md (40) with aria-label \"Close\" (translated with text.close); an alertdialog has none.",
     "One modal at a time: a second step replaces the content of the first; never open a modal on top of a modal. A Dropdown menu or Select opened inside shows above it (z-popover above z-overlay).",
     "Below breakpoint-sm (640) the modal docks to the bottom, full width minus space-16 a side, and its footer buttons stack full width (a centred modal: the safe one on top, the main action last). Every word comes from the translation files and wraps."
   ],
@@ -522,15 +536,16 @@
     "isDismissable": "dismissible",
     "persistent": "dismissible",
     "static": "dismissible",
-    "closeButtonLabel": "closeLabel",
-    "closeText": "closeLabel",
+    "closeButtonLabel": "text={{ close: \"...\" }}",
+    "closeText": "text={{ close: \"...\" }}",
     "isOpen": "open",
     "visible": "open",
     "show": "open",
     "onClose": "onOpenChange",
     "onDismiss": "onOpenChange",
     "onOpenChanged": "onOpenChange",
-    "initialFocus": "onOpenAutoFocus"
+    "initialFocus": "onOpenAutoFocus",
+    "closeLabel": "text={{ close: \"...\" }}"
   },
   "valueAliases": {
     "role": {

@@ -72,7 +72,7 @@
   "slots": {
     "children": "The words of the link: where it goes (\"View all claims\", \"contribution rates\"), never \"click here\" or \"read more\" alone. From the translation files.",
     "arrow": "Standalone only: arrow-right after the label (forward) or arrow-left before it (back), 16 at sm and 20 at md, 4 from the label, decorative.",
-    "external": "The export icon after the label (16 inline and at sm, 20 at md) and the visually hidden newTabLabel, read after the label."
+    "external": "The export icon after the label (16 inline and at sm, 20 at md) and the visually hidden text.newTab, read after the label."
   },
   "inheritedProps": {
     "href": {
@@ -100,7 +100,7 @@
     "A real <a href>: Enter follows it, it is in the tab order, and its name is its text. Never a link without href, never onClick on an <a> for an action (use a Button).",
     "Underlined in every state, so it is told apart from the text around it by more than colour (WCAG 1.4.1). text-link is at least 4.5:1 on the page and card in both themes.",
     "Link text says where it goes and makes sense alone (screen readers list links out of context): \"View all claims\", not \"click here\".",
-    "external adds target=\"_blank\" rel=\"noopener noreferrer\", the export icon (aria-hidden) and the visually hidden words \"(opens in a new tab)\" (newTabLabel, from the translation files), so the change of context is announced.",
+    "external adds target=\"_blank\" rel=\"noopener noreferrer\", the export icon (aria-hidden) and the visually hidden words \"(opens in a new tab)\" (text.newTab, from the translation files), so the change of context is announced.",
     "Arrows and icons are decorative (aria-hidden); the words carry the meaning.",
     "Visited links are not styled differently: no colour change after a click.",
     "A standalone sm link's target reaches 24 tall (a transparent area 2 above and below its 20 line, WCAG 2.5.8). Inline links take the line of their sentence (exempt)."
@@ -135,7 +135,8 @@
     "tone": "nothing: a link is always text-link",
     "disabled": "nothing: a link that cannot be followed is plain text",
     "onClick": "a Button (a Link only navigates)",
-    "as": "asChild"
+    "as": "asChild",
+    "newTabLabel": "text={{ newTab: \"...\" }}"
   },
   "valueAliases": {
     "variant": {

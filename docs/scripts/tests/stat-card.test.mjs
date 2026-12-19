@@ -85,7 +85,7 @@ for (const scheme of ["light", "dark"]) {
   // differ until the product loads a DM Sans build with tabular figures (reported as a gap).
   console.log(`  info  tabular figures in the loaded DM Sans: "1111" ${glyphs[0].toFixed(2)}, "8888" ${glyphs[1].toFixed(2)}${Math.abs(glyphs[0] - glyphs[1]) < 0.5 ? " (equal)" : " (not equal: the font has no tnum)"}`);
 
-  const want = { "up-auto": ["arrow-up", "text-success", "Up"], "down-auto": ["arrow-down", "text-error", "Down"], "flat-auto": ["minus", "text-secondary", "No change"], "down-positive": ["arrow-down", "text-success", "Down"], "up-negative": ["arrow-up", "text-error", "Up"], "up-neutral": ["arrow-up", "text-secondary", "Up"] };
+  const want = { "up-auto": ["arrow-up", "text-success", "Up"], "down-auto": ["arrow-down", "text-error", "Down"], "flat-auto": ["minus", "text-secondary", "No change"], "down-success": ["arrow-down", "text-success", "Down"], "up-error": ["arrow-up", "text-error", "Up"], "up-neutral": ["arrow-up", "text-secondary", "Up"] };
   for (const [k, [icon, tone, word]] of Object.entries(want)) {
     const m = await page.locator(`[data-case="trend-${k}"] [data-part="change"]`).evaluate((el) => {
       const toneEl = el.firstElementChild;

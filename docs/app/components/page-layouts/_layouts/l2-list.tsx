@@ -1,6 +1,6 @@
 "use client";
 
-import { Badge, badgeStatusVariants, type BadgeStatus } from "@/registry/ui/badge";
+import { Badge, badgeStatusTones, type BadgeStatus } from "@/registry/ui/badge";
 import { Button } from "@/registry/ui/button";
 import { Grid } from "@/registry/ui/grid";
 import { PageHeader } from "@/registry/ui/page-header";
@@ -47,7 +47,7 @@ export function ListLayout() {
               <TableCell>{name}</TableCell>
               <TableCell>{benefit}</TableCell>
               <TableCell>
-                <Badge variant={badgeStatusVariants[status]} showDot>
+                <Badge tone={badgeStatusTones[status]} showDot>
                   {label}
                 </Badge>
               </TableCell>

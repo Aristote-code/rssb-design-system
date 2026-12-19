@@ -46,7 +46,7 @@ export function RemoveDependant({ onRemove }: { onRemove: () => void }) {
 |---|---|---|
 | Modal | The root; holds the open state | open, defaultOpen, onOpenChange |
 | ModalTrigger | Wraps the RSSB Button that opens it; adds aria-haspopup, aria-expanded, aria-controls; adds no element | children: one Button |
-| ModalContent | The dialog on the bg-scrim layer (z-overlay), with the close button | `size`, `align`, `role`, `dismissible`, `hideClose`, `closeLabel`, `onEscapeKeyDown`, `onOpenAutoFocus` (spec) |
+| ModalContent | The dialog on the bg-scrim layer (z-overlay), with the close button | `size`, `align`, `role`, `dismissible`, `hideClose`, `text`, `onEscapeKeyDown`, `onOpenAutoFocus` (spec) |
 | ModalHeader | Icon or media, title and description | icon, iconTone ("primary", "success", "warning", "error"), media, result ("success", "warning", "error") |
 | ModalTitle | The h2 that names the dialog (highlight-medium) | children |
 | ModalDescription | One or two sentences that describe it (caption-regular, text-secondary) | children |
@@ -95,7 +95,7 @@ Every pattern is a live example on the Modal page, grouped as here. The icon ton
 10. **Focus.** Never remove the focus trap, the aria-hidden on the page, or the return of focus. A modal opened from code (controlled, no ModalTrigger) returns focus to the element that opened it.
 11. **Content that changes under the person moves focus.** When a step replaces the content (Stop upload?, Payment approved, You were signed out), move focus to its first safe or main button; a clock or a count is never a live region on its own: announce it at steps through a polite status.
 12. **The final decision on a case is a Modal.** Approve, Reject and Request changes open a Modal from the case page once its documents are reviewed (each one in a Drawer, which stays the place for per-document review).
-13. **Never restyle.** `className` is for layout only; colours, width, padding, radius and type come from the component. Translate the close button's name with `closeLabel`.
+13. **Never restyle.** `className` is for layout only; colours, width, padding, radius and type come from the component. Translate the close button's name with `text={{ close }}`.
 14. **A result is a modal only when it must be acknowledged.** A payment the operator declined, a claim sent with a document still missing: `ModalHeader result` ("success", "warning", "error") draws the status icon in the result's tone above the title. The tone is never the only signal: the title says the result in words ("Payment not made", not "Oops"), the description says what happens next in one sentence, then the actions, the main one primary for every result. The result's mark is the large one (96). A reference the result gave (an application or payment number) goes in `reference` (label and value): its own box on `bg-subtle` under the description, the value bold, selectable and with a Copy button, because people read it out on the phone; the description stays a sentence. No coloured strip across the top, no illustration.
 15. **Celebrate a milestone, never routine success.** `celebrate` (with `result="success"`) draws one still spray of confetti, wider than the panel and rising above it over the scrim, behind the panel's content: for a milestone the person worked for (an application sent, a registration finished, a pension granted). Routine success (a file downloaded, details saved or updated, a reminder set) gets the tick alone, or a Toast. Never on a warning or an error. `rssb check` warns when a celebrating title says downloaded, saved or updated (`global/routine-celebrate`).
    - Do: `<ModalHeader result="success" celebrate reference={{ label: "Application number", value: "PA2502A014" }}><ModalTitle>Application sent</ModalTitle></ModalHeader>`
@@ -721,3 +721,21 @@ export function Failed({ open }: { open: boolean }) {
   );
 }
 ```
+
+### The close button's name in its own prop
+
+```tsx bad unknown-prop
+import { Modal, ModalContent } from "@/components/ui/modal";
+
+export function RemoveDependant() {
+  return (
+    <Modal>
+      <ModalContent lang="rw" closeLabel="Funga">
+        …
+      </ModalContent>
+    </Modal>
+  );
+}
+```
+
+Fix: `<ModalContent lang="rw" text={{ close: "Funga" }}>`. The modal's own words go in `text`, from the translation files (see Localisation). The old prop still works for one release, and `npm run lint:usage` names the text key.

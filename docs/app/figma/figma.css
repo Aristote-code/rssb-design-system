@@ -183,6 +183,45 @@ body:has([data-figma-doc]) .docs-frame {
   border-end-end-radius: calc(var(--rssb-button-radius) + var(--rssb-focus-ring-offset) + var(--rssb-focus-ring-width));
 }
 
+/* Tag: hover steps a selectable chip's fill one shade (off bg-subtle, on bg-primary-subtle-pressed) and gives a
+   removable tag's × button its bg-muted square and icon-strong icon; none while disabled. Focus: the touch-target
+   layer (::before) becomes the ring, focus-ring-offset + focus-ring-width outside the chip (selectable, past its
+   1px edge) or the × button (removable), with the radius grown by the same. Longhands only (see Radio). */
+[data-figma-doc] [data-figma-force="hover"] button[data-rssb="tag"]:not([data-selected]):not([data-disabled]) {
+  background-color: var(--rssb-bg-subtle);
+}
+[data-figma-doc] [data-figma-force="hover"] button[data-rssb="tag"][data-selected]:not([data-disabled]) {
+  background-color: var(--rssb-bg-primary-subtle-pressed);
+}
+[data-figma-doc] [data-figma-force="hover"] [data-tag-remove]:not(:disabled) {
+  background-color: var(--rssb-bg-muted);
+  color: var(--rssb-icon-strong);
+}
+[data-figma-doc] [data-figma-force="focus"] button[data-rssb="tag"]::before {
+  content: "";
+  position: absolute;
+  top: calc(-1 * (var(--rssb-border-width) + var(--rssb-focus-ring-offset) + var(--rssb-focus-ring-width)));
+  right: calc(-1 * (var(--rssb-border-width) + var(--rssb-focus-ring-offset) + var(--rssb-focus-ring-width)));
+  bottom: calc(-1 * (var(--rssb-border-width) + var(--rssb-focus-ring-offset) + var(--rssb-focus-ring-width)));
+  left: calc(-1 * (var(--rssb-border-width) + var(--rssb-focus-ring-offset) + var(--rssb-focus-ring-width)));
+  border: var(--rssb-focus-ring-width) solid var(--rssb-border-focus);
+  border-radius: calc(var(--rssb-radius-md) + var(--rssb-focus-ring-offset) + var(--rssb-focus-ring-width));
+}
+[data-figma-doc] [data-figma-force="focus"] [data-tag-remove]::before {
+  top: calc(-1 * (var(--rssb-focus-ring-offset) + var(--rssb-focus-ring-width)));
+  right: calc(-1 * (var(--rssb-focus-ring-offset) + var(--rssb-focus-ring-width)));
+  bottom: calc(-1 * (var(--rssb-focus-ring-offset) + var(--rssb-focus-ring-width)));
+  left: calc(-1 * (var(--rssb-focus-ring-offset) + var(--rssb-focus-ring-width)));
+  border: var(--rssb-focus-ring-width) solid var(--rssb-border-focus);
+  border-radius: calc(var(--rssb-radius-sm) + var(--rssb-focus-ring-offset) + var(--rssb-focus-ring-width));
+}
+
+/* Spinner: in Figma it cannot turn, so its page and kit draw the arc still at its quarter turn, as reduced
+   motion shows it (spinner.md), and every picture of it is the same. */
+[data-figma-doc="spinner"] [data-rssb="spinner"] svg > g {
+  animation: none;
+}
+
 /* ---------- documentation type: softer than product type, so components carry the contrast ---------- */
 
 /* Code-style text in DM Mono, a font Figma has (the system mono fallback arrives in Figma as an

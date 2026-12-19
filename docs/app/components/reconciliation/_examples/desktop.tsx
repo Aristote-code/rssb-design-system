@@ -37,10 +37,10 @@ export function DuplicateMember() {
       <PageHeader
         icon="profile-2user"
         title="Possible duplicate member"
-        badge={<Badge size="md" variant={merged ? "success" : "warning"} showIcon>{merged ? "Merged" : "To resolve"}</Badge>}
+        badge={<Badge size="md" tone={merged ? "success" : "warning"} showIcon>{merged ? "Merged" : "To resolve"}</Badge>}
         meta={["Match on National ID", "Found 26 Nov 2026"]}
       />
-      <Alert variant="info" title="Two records share one National ID">
+      <Alert tone="info" title="Two records share one National ID">
         Compare them and choose the record to keep. The other record&apos;s contributions move to it.
       </Alert>
       <Table>
@@ -60,7 +60,7 @@ export function DuplicateMember() {
               <TableCell>{r.a}</TableCell>
               <TableCell>{r.b}</TableCell>
               <TableCell>
-                {r.a === r.b ? <Badge variant="neutral" showIcon>Same</Badge> : <Badge variant="warning" showIcon>Differs</Badge>}
+                {r.a === r.b ? <Badge tone="neutral" showIcon>Same</Badge> : <Badge tone="warning" showIcon>Differs</Badge>}
               </TableCell>
             </TableRow>
           ))}

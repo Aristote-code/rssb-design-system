@@ -44,6 +44,15 @@ import { Button } from "./button";
 import { FeaturedIcon } from "./featured-icon";
 import { Icon, type IconName } from "./icon";
 
+/** The Drawer's own words, from the translation files. English by default. */
+export type DrawerText = {
+  /** The accessible name of the close button: "Close" (Kinyarwanda "Funga", French "Fermer"). */
+  close: string;
+};
+export const defaultDrawerText: DrawerText = {
+  close: "Close",
+};
+
 /** Width from breakpoint-sm: sm 400, md 480 (default), lg 560. Below breakpoint-sm every size is a bottom sheet the width of the screen. */
 export type DrawerSize = "sm" | "md" | "lg";
 
@@ -202,7 +211,9 @@ export type DrawerContentProps = Omit<React.HTMLAttributes<HTMLDivElement>, "rol
   dismissible?: boolean;
   /** Leaves out the close button. Only when the footer has a Cancel or Done. */
   hideClose?: boolean;
-  /** Accessible name of the close button (translated). Default "Close". */
+  /** The Drawer's own words (the close button's name), from the translation files; English by default. */
+  text?: Partial<DrawerText>;
+  /** @deprecated Use text.close. Removed in the next minor version. */
   closeLabel?: string;
   /** Escape was pressed (or the bottom sheet dragged down): call event.preventDefault() to keep the drawer open (ask "Discard changes?" first on a form with changes). */
   onEscapeKeyDown?: (event: KeyboardEvent) => void;
@@ -220,9 +231,11 @@ export type DrawerContentProps = Omit<React.HTMLAttributes<HTMLDivElement>, "rol
  * sheet can be dragged down by its handle or header to close, as Escape does.
  */
 export const DrawerContent = React.forwardRef<HTMLDivElement, DrawerContentProps>(function DrawerContent(
-  { size = "md", side = "end", dismissible = true, hideClose = false, closeLabel = "Close", onEscapeKeyDown, onOpenAutoFocus, className, children, ...props },
+  { size = "md", side = "end", dismissible = true, hideClose = false, text: textProp, closeLabel, onEscapeKeyDown, onOpenAutoFocus, className, children, ...props },
   ref,
 ) {
+  // The words: text wins over the old closeLabel.
+  const text: DrawerText = { ...defaultDrawerText, ...(closeLabel !== undefined ? { close: closeLabel } : {}), ...textProp };
   const entered = useEntered();
   const panel = React.useRef<HTMLDivElement | null>(null);
   // The element that had focus when the drawer opened: the trigger, or the button that opened a
@@ -340,7 +353,7 @@ export const DrawerContent = React.forwardRef<HTMLDivElement, DrawerContentProps
                  bottom sheet, under its handle). */
               <div className={cn("absolute end-16 flex", side === "end" ? "top-24 sm:top-16" : "top-16")}>
                 <Dialog.Close asChild>
-                  <Button variant="ghost" size="md" iconOnly aria-label={closeLabel} disabled={!dismissible} data-part="close">
+                  <Button variant="ghost" size="md" iconOnly aria-label={text.close} disabled={!dismissible} data-part="close">
                     <Icon name="close" />
                   </Button>
                 </Dialog.Close>

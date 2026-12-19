@@ -13,7 +13,7 @@ import {
 import { TopBar, TopBarNotifications, TopBarSearchTrigger } from "@/registry/ui/top-bar";
 import { UserChip } from "@/registry/ui/user-chip";
 
-/* A docs preview: on a product screen leave contained, persistCollapsed, mainId, navigationLabel, the Breadcrumbs label,
+/* A docs preview: on a product screen leave contained, persistCollapsed, mainId, text, the Breadcrumbs
    text and titleAs out, so the officer's choice is saved in the browser. */
 export function CollapsedRail() {
   return (
@@ -24,8 +24,7 @@ export function CollapsedRail() {
         defaultCollapsed
         persistCollapsed={false}
         mainId="collapsed-main"
-        navigationLabel="Benefits desk"
-        text={{ main: "Benefits desk page" }}
+        text={{ main: "Benefits desk page", navigation: "Benefits desk" }}
         navigation={
           <>
             <SideNavigationHeader logo={<img src="/rssb-logo.svg" alt="" />} title="Benefits desk" subtitle="RSSB" />
@@ -53,7 +52,7 @@ export function CollapsedRail() {
         topBar={
           <TopBar
             breadcrumbs={
-              <Breadcrumbs label="Benefits desk breadcrumb">
+              <Breadcrumbs text={{ navigation: "Benefits desk breadcrumb" }}>
                 <BreadcrumbItem>My queue</BreadcrumbItem>
               </Breadcrumbs>
             }

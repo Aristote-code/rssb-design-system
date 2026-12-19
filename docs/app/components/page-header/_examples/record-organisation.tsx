@@ -9,7 +9,7 @@ export function EmployerRecordHeader() {
       avatar={<Avatar size="xl" kind="organisation" name="Umucyo Builders Ltd" decorative />}
       title="Umucyo Builders Ltd"
       badge={
-        <Badge size="md" variant="success" showIcon>
+        <Badge size="md" tone="success" showIcon>
           Up to date
         </Badge>
       }

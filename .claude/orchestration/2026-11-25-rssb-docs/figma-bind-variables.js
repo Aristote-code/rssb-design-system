@@ -5,9 +5,16 @@
 // variant frames (03 and 04) are walked in parallel so each colour is matched on BOTH values (exact token);
 // what is learned there decides the other frames, with a role priority as fallback; a token's swatch is
 // bound to its own token; (3) binds gaps, padding and radii by value.
+// (4) A specimen named "<token> swatch", "<token> card", "<style> sample", "<token> bar" or "<token> corner" (the
+// foundation pages draw them) takes its own token: a swatch its colour variable (a gradient its paint style, the
+// "/ Dark" one in a dark-theme frame), a card its effect style, a sample its text style, a bar its width and a
+// corner its radii, bound to the variable of the same name (found by its WEB code syntax var(--rssb-<token>)).
 // Never binds: transparent or semi-transparent paints, images, the hero illustration and the logo, text in
 // a font Figma does not have. Safe to run twice.
+// __PAIR__: the numbers of the light and dark frames walked in parallel, "03,04" when left as it is (component
+// pages); a foundation page passes its own ("03,04" for Colour, "02,03" for Gradients ...).
 const PAGE = "__PAGE__";
+const PAIR = "__PAIR__".startsWith("__") ? ["03", "04"] : "__PAIR__".split(",");
 const page = await figma.getNodeByIdAsync(PAGE);
 await figma.setCurrentPageAsync(page);
 // Order by the frame number in the name ("… / 05 Properties"), so a re-sent frame takes its place; id order breaks ties.
@@ -16,7 +23,7 @@ const frames = page.children.filter((c) => c.type === "FRAME").sort((a, b) => { 
 let x = 0;
 for (const f of frames) { f.name = f.name.replace(/^Section - /, "").replace(/ \([^()]*, RSSB\)$/, ""); f.x = x; f.y = 0; x += f.width + 160; }
 page.name = page.name.replace(" ∙ [Upcoming]", "");
-const lightFrame = frames.find((f) => / \/ 03 /.test(f.name)), darkFrame = frames.find((f) => / \/ 04 /.test(f.name) && /dark/i.test(f.name));
+const lightFrame = frames.find((f) => f.name.includes(` / ${PAIR[0]} `)), darkFrame = frames.find((f) => f.name.includes(` / ${PAIR[1]} `) && /dark/i.test(f.name));
 const others = frames.filter((f) => f !== lightFrame && f !== darkFrame);
 const all = await figma.variables.getLocalVariablesAsync();
 const cols = await figma.variables.getLocalVariableCollectionsAsync();
@@ -126,4 +133,56 @@ function swatches(frame) {
 if (lightFrame) { await walk(lightFrame, darkFrame || null); lightFrame.setExplicitVariableModeForCollection(colour, lm); }
 if (darkFrame) darkFrame.setExplicitVariableModeForCollection(colour, dm);
 for (const f of others) { await walk(f, null); swatches(f); }
-return { mutatedNodeIds: frames.map((f) => f.id), page: page.name, frames: frames.map((f) => f.id + " " + f.name), light: lightFrame && lightFrame.id, dark: darkFrame && darkFrame.id, ...stats, learned: learned.size };
+// (4) Named specimens.
+const WEB = new Map(all.filter((v) => v.codeSyntax && v.codeSyntax.WEB).map((v) => [v.codeSyntax.WEB.replace(/^var\(--rssb-/, "").replace(/\)$/, ""), v]));
+const styleMap = (list) => { const m = new Map(); for (const st of list) { const t = st.description.split(/[\s.,:;]/)[0]; const k = t + (/ \/ Dark$/.test(st.name) ? "|dark" : ""); if (!m.has(k)) m.set(k, st); } return m; };
+const TSTY = styleMap(await figma.getLocalTextStylesAsync()), ESTY = styleMap(await figma.getLocalEffectStylesAsync()), PSTY = styleMap(await figma.getLocalPaintStylesAsync());
+const MARK = /(?:^|\s)([a-z][a-z0-9-]*[a-z0-9]) (swatch|card|sample|bar|corner)(?=$|\s|\))/;
+const firstValue = (v) => { let val = v.valuesByMode[Object.keys(v.valuesByMode)[0]]; let g = 0; while (val && val.type === "VARIABLE_ALIAS" && g++ < 5) { const p = byId.get(val.id); val = p.valuesByMode[Object.keys(p.valuesByMode)[0]]; } return val; };
+const named = { swatches: 0, gradients: 0, cards: 0, darkCardsKeptRaw: 0, samples: 0, bars: 0, corners: 0, missing: {} };
+const nmiss = (k) => (named.missing[k] = (named.missing[k] || 0) + 1);
+for (const f of frames) {
+  const dark = /dark theme/i.test(f.name);
+  for (const n of f.findAll((x) => x.type !== "TEXT" && MARK.test(x.name))) { // a text layer is named by its words: never a specimen
+    const [, token, kind] = MARK.exec(n.name);
+    if (kind === "swatch" && token.startsWith("gradient-")) {
+      const st = (dark && PSTY.get(token + "|dark")) || PSTY.get(token);
+      if (st) { await n.setFillStyleIdAsync(st.id); named.gradients++; } else nmiss(token);
+    } else if (kind === "swatch") {
+      const v = WEB.get(token);
+      if (!v || !("fills" in n)) { nmiss(token); continue; }
+      // The paint also carries the colour the variable has in this frame's theme (its mode), so the layer draws right
+      // wherever the binding is not resolved (exports, thumbnails).
+      const c = v.resolveForConsumer(n).value;
+      if (!c || !("r" in c)) { nmiss(token); continue; }
+      n.fills = [figma.variables.setBoundVariableForPaint({ type: "SOLID", color: { r: c.r, g: c.g, b: c.b }, opacity: "a" in c ? c.a : 1 }, "color", v)];
+      named.swatches++;
+    } else if (kind === "card") {
+      const st = ESTY.get(token);
+      if (!st) { nmiss(token); continue; }
+      // A shadow style whose colour is not a variable keeps its light colour: in a dark-theme frame the card keeps the
+      // dark shadow the page drew, instead of a style that would show the light one.
+      if (dark && !st.effects.some((e) => e.boundVariables && e.boundVariables.color)) { named.darkCardsKeptRaw++; continue; }
+      await n.setEffectStyleIdAsync(st.id); named.cards++;
+    } else if (kind === "sample") {
+      const st = TSTY.get(token);
+      if (!st) { nmiss(token); continue; }
+      await figma.loadFontAsync(st.fontName);
+      for (const t of n.type === "TEXT" ? [n] : n.findAll((x) => x.type === "TEXT")) {
+        if (t.fontName === figma.mixed) { nmiss(token + " (mixed font)"); continue; }
+        await figma.loadFontAsync(t.fontName);
+        await t.setTextStyleIdAsync(st.id); named.samples++;
+      }
+    } else if (kind === "bar") {
+      const v = WEB.get(token);
+      if (!v) { nmiss(token); continue; }
+      if (Number(firstValue(v)) > 0) { n.setBoundVariable("width", v); named.bars++; }
+    } else if (kind === "corner") {
+      const v = WEB.get(token);
+      if (!v || !("topLeftRadius" in n)) { nmiss(token); continue; }
+      for (const k of ["topLeftRadius", "topRightRadius", "bottomLeftRadius", "bottomRightRadius"]) n.setBoundVariable(k, v);
+      named.corners++;
+    }
+  }
+}
+return { mutatedNodeIds: frames.map((f) => f.id), page: page.name, frames: frames.map((f) => f.id + " " + f.name), light: lightFrame && lightFrame.id, dark: darkFrame && darkFrame.id, ...stats, learned: learned.size, named };

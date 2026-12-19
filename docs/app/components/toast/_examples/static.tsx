@@ -9,13 +9,13 @@ export function AllVariants() {
         <Toast title="Export started" onDismiss={() => {}} />
       </li>
       <li>
-        <Toast variant="success" title="Statement downloaded" onDismiss={() => {}} />
+        <Toast tone="success" title="Statement downloaded" onDismiss={() => {}} />
       </li>
       <li>
-        <Toast variant="warning" title="Phone number not verified" onDismiss={() => {}} />
+        <Toast tone="warning" title="Phone number not verified" onDismiss={() => {}} />
       </li>
       <li>
-        <Toast variant="error" title="Download failed" onDismiss={() => {}} />
+        <Toast tone="error" title="Download failed" onDismiss={() => {}} />
       </li>
     </ol>
   );

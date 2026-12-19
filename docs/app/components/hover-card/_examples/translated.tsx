@@ -12,7 +12,7 @@ export function TranslatedPreview() {
             <Link href="#employer-rw">Umucyo Builders Ltd</Link>
           </HoverCardTrigger>
           <HoverCardContent lang="rw">
-            <HoverCardHeader organisation={{ name: "Umucyo Builders Ltd" }} title="Umucyo Builders Ltd" description="TIN 102 345 678" badge={<Badge variant="success">Arakora</Badge>} />
+            <HoverCardHeader organisation={{ name: "Umucyo Builders Ltd" }} title="Umucyo Builders Ltd" description="TIN 102 345 678" badge={<Badge tone="success">Arakora</Badge>} />
             <HoverCardDetails>
               <HoverCardDetail label="Abakozi bamenyekanishijwe">42</HoverCardDetail>
               <HoverCardDetail label="Imenyekanisha riheruka">Ugushyingo 2026</HoverCardDetail>
@@ -27,7 +27,7 @@ export function TranslatedPreview() {
             <Link href="#employer-fr">Umucyo Builders Ltd</Link>
           </HoverCardTrigger>
           <HoverCardContent lang="fr">
-            <HoverCardHeader organisation={{ name: "Umucyo Builders Ltd" }} title="Umucyo Builders Ltd" description="NIF 102 345 678" badge={<Badge variant="success">Actif</Badge>} />
+            <HoverCardHeader organisation={{ name: "Umucyo Builders Ltd" }} title="Umucyo Builders Ltd" description="NIF 102 345 678" badge={<Badge tone="success">Actif</Badge>} />
             <HoverCardDetails>
               <HoverCardDetail label="Salariés déclarés">42</HoverCardDetail>
               <HoverCardDetail label="Dernière déclaration">Novembre 2026</HoverCardDetail>

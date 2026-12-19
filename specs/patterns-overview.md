@@ -134,7 +134,7 @@ import { PageHeader } from "@/components/ui/page-header";
 export default function ClaimPage() {
   return (
     <div className="flex flex-col gap-24">
-      <PageHeader title="Maternity leave" badge={<Badge size="md" variant="warning" showIcon>Changes requested</Badge>} meta={["CLM-2026-0142"]} />
+      <PageHeader title="Maternity leave" badge={<Badge size="md" tone="warning" showIcon>Changes requested</Badge>} meta={["CLM-2026-0142"]} />
     </div>
   );
 }
@@ -193,7 +193,7 @@ The page-level card keeps its hairline edge; what it holds is a fill tile, never
 import { Badge } from "@/components/ui/badge";
 
 export function Paid() {
-  return <Badge variant="success" showIcon>Paid</Badge>;
+  return <Badge tone="success" showIcon>Paid</Badge>;
 }
 ```
 

@@ -7,19 +7,19 @@ import { Badge } from "@/registry/ui/badge";
 export function SolidBadges() {
   return (
     <div className="flex flex-wrap items-center gap-12">
-      <Badge variant="primary" appearance="solid">
+      <Badge tone="primary" variant="solid">
         3<span className="sr-only"> new</span>
       </Badge>
-      <Badge variant="error" appearance="solid" size="md" showIcon>
+      <Badge tone="error" variant="solid" size="md" showIcon>
         Overdue
       </Badge>
-      <Badge variant="warning" appearance="solid" showIcon>
+      <Badge tone="warning" variant="solid" showIcon>
         Due today
       </Badge>
-      <Badge variant="success" appearance="solid" showIcon>
+      <Badge tone="success" variant="solid" showIcon>
         Paid
       </Badge>
-      <Badge variant="neutral" appearance="solid" showDot>
+      <Badge tone="neutral" variant="solid" showDot>
         Closed
       </Badge>
     </div>

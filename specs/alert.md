@@ -7,7 +7,7 @@ import { Alert } from "@/components/ui/alert";
 
 export function Example() {
   return (
-    <Alert variant="warning" title="November contribution due in 3 days">
+    <Alert tone="warning" title="November contribution due in 3 days">
       Pay 45,000 RWF by 15 December to avoid a penalty.
     </Alert>
   );
@@ -16,7 +16,7 @@ export function Example() {
 
 ## Rules
 
-1. **Variant by meaning.** `info` (default): something to know. `success`: something finished, on the page the person lands on after doing it. `warning`: something to act on soon. `error`: something failed or blocks the task. The icon comes with the variant (`status-info`, `status-success`, `status-warning`, `status-error`); there is no icon prop.
+1. **Tone by meaning.** `info` (default): something to know. `success`: something finished, on the page the person lands on after doing it. `warning`: something to act on soon. `error`: something failed or blocks the task. The icon comes with the tone (`status-info`, `status-success`, `status-warning`, `status-error`); there is no icon prop.
 2. **Layout by scope.** `inline` (default) directly above or beside the content it is about. `banner` at the very top of the page or work area, for the whole service or account: maintenance, an outage, a session about to end.
 3. **Words.** Say what happened and what to do, in one or two sentences. `title` is a short summary in sentence case without a full stop; leave it out when one sentence says it all. Give dates and amounts ("Pay 45,000 RWF by 15 December").
 4. **Actions.** At most two Buttons at `size="sm"`: link Buttons inline; outline or secondary Buttons in a banner. An action is never the only way to do the task.
@@ -38,7 +38,7 @@ import { Button } from "@/components/ui/button";
 export function OverdueNotice() {
   return (
     <Alert
-      variant="error"
+      tone="error"
       title="October contribution overdue"
       actions={
         <Button variant="link" size="sm">
@@ -59,7 +59,7 @@ import { Alert } from "@/components/ui/alert";
 
 export function ClaimSubmitted() {
   return (
-    <Alert variant="success" title="Claim submitted">
+    <Alert tone="success" title="Claim submitted">
       Reference CLM-2026-0142. We will reply within 10 working days.
     </Alert>
   );
@@ -73,7 +73,7 @@ import { Alert } from "@/components/ui/alert";
 
 export function MaintenanceBanner() {
   return (
-    <Alert layout="banner" variant="warning" title="Planned maintenance on Saturday 5 December 2026">
+    <Alert layout="banner" tone="warning" title="Planned maintenance on Saturday 5 December 2026">
       Online services are unavailable from 22:00 to 02:00.
     </Alert>
   );
@@ -122,7 +122,7 @@ export function SaveResult() {
   return (
     <div className="grid gap-12">
       <Button onClick={() => setSaved(true)}>Save contact details</Button>
-      <Alert live="polite" variant="success" open={saved}>
+      <Alert live="polite" tone="success" open={saved}>
         Contact details saved.
       </Alert>
     </div>
@@ -160,7 +160,7 @@ export function Restyled() {
 }
 ```
 
-Fix: choose `variant="error"`; the fill comes with the variant.
+Fix: choose `tone="error"`; the fill comes with the tone.
 
 ### A free icon
 
@@ -176,19 +176,31 @@ export function CustomIcon() {
 }
 ```
 
-Fix: leave the icon to the variant (`variant="warning"` draws `status-warning`).
+Fix: leave the icon to the tone (`tone="warning"` draws `status-warning`).
 
-### A variant that does not exist
+### A tone that does not exist
 
 ```tsx bad unknown-value
 import { Alert } from "@/components/ui/alert";
 
 export function Danger() {
-  return <Alert variant="danger">Payment failed.</Alert>;
+  return <Alert tone="danger">Payment failed.</Alert>;
 }
 ```
 
-Fix: `variant="error"`.
+Fix: `tone="error"`.
+
+### The old prop name
+
+```tsx bad unknown-prop
+import { Alert } from "@/components/ui/alert";
+
+export function Overdue() {
+  return <Alert variant="warning">Your November contribution is overdue.</Alert>;
+}
+```
+
+Fix: `tone="warning"`. The meaning of an alert is its `tone`; `variant` still works for one release, and `npm run lint:usage` names the new prop.
 
 ### Form errors in an alert (review only)
 

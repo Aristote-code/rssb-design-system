@@ -54,7 +54,7 @@ Each is checkable. `lint` is caught in the source, `render` in a browser, `revie
 | Loading | Each card shows its own Skeleton in its own shape; what has loaded shows at once. |
 | Empty | Nothing yet: each card keeps its place with an EmptyState `sm` and its drawing (NoContributionsIllustration). A whole product with nothing yet is [First run](first-run.md). |
 | No results | No data for the period chosen: the Chart's own empty state (`<Chart state="empty">`). |
-| Error | One card could not load: `<EmptyState variant="error">` in that card with Try again; the rest still works. |
+| Error | One card could not load: `<EmptyState kind="error">` in that card with Try again; the rest still works. |
 | Permission denied | A card the person may not see: an EmptyState with NoAccessIllustration saying who can, or leave the card out when the role never sees it. |
 
 ## Breakpoints
@@ -108,7 +108,7 @@ export function EmployerDashboard() {
   return (
     <div className="flex flex-col gap-24">
       <PageHeader title="Dashboard" description="What your company owes, has paid and must send next." />
-      <Alert variant="warning" title="November declaration is due in 4 days" actions={<Button size="sm" variant="link" trailingIcon="arrow-right">Start declaration</Button>}>
+      <Alert tone="warning" title="November declaration is due in 4 days" actions={<Button size="sm" variant="link" trailingIcon="arrow-right">Start declaration</Button>}>
         Declare your employees&apos; salaries by 15 December 2026 to avoid a penalty.
       </Alert>
       <Grid as="ul" columns={3} aria-label="Your figures">
@@ -138,7 +138,7 @@ export function WorkWaiting() {
 import { StatCard } from "@/components/ui/stat-card";
 
 export function DecidedThisWeek() {
-  return <StatCard icon="tick-circle" label="Decided this week" value="71" change="5" trend="up" tone="positive" changeContext="vs last week" />;
+  return <StatCard icon="tick-circle" label="Decided this week" value="71" change="5" trend="up" tone="success" changeContext="vs last week" />;
 }
 ```
 
@@ -156,7 +156,7 @@ export function DeclarationsError() {
       <CardHeader>
         <CardTitle as="h2">Recent declarations</CardTitle>
       </CardHeader>
-      <EmptyState size="sm" variant="error" media={<CouldNotLoadIllustration />} title="Declarations could not load" description="Your figures above are up to date. Try again in a moment." actions={<Button variant="secondary" leadingIcon="refresh">Try again</Button>} />
+      <EmptyState size="sm" kind="error" media={<CouldNotLoadIllustration />} title="Declarations could not load" description="Your figures above are up to date. Try again in a moment." actions={<Button variant="secondary" leadingIcon="refresh">Try again</Button>} />
     </Card>
   );
 }

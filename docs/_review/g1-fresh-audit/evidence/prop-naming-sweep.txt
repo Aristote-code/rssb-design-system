@@ -1,0 +1,58 @@
+SIZES (* = default)
+  sm/md*/lg => amount-input, button-group, button, chart, combobox, date-picker, drawer, input, location-select, phone-input, progress-circle, qr-code, rating, search-field, select, tag-input, time-input
+  xs/sm*/md/lg => avatar-group
+  2xs/xs/sm/md*/lg/xl => avatar
+  sm*/md => badge
+  sm/md* => checkbox, comment-thread, empty-state, kbd, link, pagination, progress-bar, radio, segmented-control, switch, tag, timeline, tree-view
+  sm/md*/lg/xl/2xl => featured-icon
+  16/20*/24 => icon
+  sm/md/lg => id-number-input
+  sm*/md/lg/xl => modal
+  md/lg* => otp-input
+  compact/banner => promo-card
+VARIANT-LIKE AXES
+  variant: accordion=separated | flush ; alert=info | success | warning | error ; app-shell=staff | employer | member | public ; badge=neutral | primary | success | warning | error ; button=primary | secondary | tertiary | outline | ghost | destructive | destr ; card=outline | subtle ; chart=bar | line | donut ; dropdown-menu=default | destructive ; empty-state=empty | no-results | error ; featured-icon=light | ring | solid | outline ; icon=linear | bulk | twotone | bold ; language-switcher=menu | inline ; link=inline | standalone | cell ; section-nav=fill | line ; stat-card=card | tile | banner ; stepper=default | dots ; summary-total=outline | highlight ; toast=info | success | warning | error
+  kind: avatar=person | organisation ; error-page=not-found | forbidden | server-error | maintenance ; id-number-input=national-id | rssb-number | employer-number | national-id-or-rssb
+  appearance: badge=soft | solid
+  status: document-item=to-upload | to-review | reviewed | rejected ; member-summary=MemberSummaryStatus ; progress-bar=active | success | error ; user-chip=UserChipStatus
+  tone: featured-icon=primary | success | warning | error | neutral ; spinner=brand | current ; stat-card=positive | negative | neutral
+WORDS / BOOLEANS / EVENTS
+  backLabel: page-header
+  bool:hideClose: drawer, modal
+  bool:hideKeyHints: command-menu
+  bool:hideLabel: field, otp-input, progress-circle, search-field
+  bool:hideMeter: password-strength
+  bool:hideNecessity: amount-input, combobox, date-picker, field, file-upload, id-number-input, input, phone-input, radio, rating, select, slider, tag-input, textarea, time-input
+  bool:hideSummary: chart
+  bool:hideTitle: chart, page-header
+  bool:showDot: badge
+  bool:showIcon: badge
+  bool:showLabel: spinner
+  bool:showMentions: notification-center
+  bool:showSummary: task-list
+  bool:showValue: rating
+  categoryLabel: chart
+  clearLabel: search-field
+  closeLabel: drawer, master-detail, modal, side-navigation
+  collapseLabel: side-navigation
+  dismissLabel: promo-card
+  event:onChange: date-picker, slot-picker
+  event:onCheckedChange: checkbox, switch
+  event:onItemSelect: notification-center
+  event:onSelect: dropdown-menu
+  event:onSelectedChange: tag, tree-view
+  event:onStepSelect: form-wizard, stepper
+  event:onValueChange: accordion, amount-input, combobox, id-number-input, language-switcher, location-select, lookup, master-detail, otp-input, phone-input, radio, rating, rich-text-editor, search-field, segmented-control, select, slider, tabs, tag-input, time-input
+  expandLabel: side-navigation
+  hideLabel: field, otp-input, progress-circle, search-field
+  labels: announcement, email-preview, rating
+  menuLabel: top-bar
+  moreLabel: breadcrumbs
+  navigationLabel: app-shell
+  newTabLabel: link
+  removeLabel: tag
+  showLabel: spinner
+  submitLabel: search-field
+  text: accordion, alert, amount-input, app-shell, avatar-group, carousel, chart, combobox, command-menu, comment-thread, confirmation, date-picker, description-list, document-item, document-viewer, editable-card, email-preview, error-page, file-upload, filter-bar, guide-panel, id-number-input, input, kbd, list-row-card, location-select, lookup, member-summary, month-status, notification-center, pagination, password-strength, phone-input, photo-capture, qr-code, rating, rich-text-editor, signature-pad, slider, slot-picker, sms-preview, stat-card, stepper, summary-total, table-toolbar, table, tag-input, task-list, time-input, timeline, toast, tree-view, video-player
+  totalLabel: chart
+  valueLabel: list-row-card, slider

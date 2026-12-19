@@ -34,7 +34,7 @@ export function RateVisit({ value, onChange }: { value: number; onChange: (v: nu
   return (
     <Rating
       label="How was the service at the facility?"
-      labels={["Very poor", "Poor", "Okay", "Good", "Excellent"]}
+      text={{ stars: ["Very poor", "Poor", "Okay", "Good", "Excellent"] }}
       value={value}
       onValueChange={onChange}
       required
@@ -63,7 +63,7 @@ export default function RatingPage() {
         code: usageCode,
         intro: "Use a rating to ask how good something was on a five-star scale (a facility visit, how a claim was handled), or to show the average others gave. For a yes or no, or named choices, use Radio.",
         guidance: [
-          "Ask one clear question as the label; give a word to each value with labels.",
+          "Ask one clear question as the label; give a word to each value with text.stars.",
           "Always five stars. A different count is a different scale people have to learn.",
           "Read-only ratings show the figure and how many ratings it is from.",
           "Filled stars are the brand colour (bold star); never recolour them yellow.",

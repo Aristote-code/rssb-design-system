@@ -15,7 +15,7 @@ function Items({ n = 4 }: { n?: number }) {
       10467015E
     </DescriptionItem>,
     <DescriptionItem key="f" label="Status">
-      <Badge variant="success" showIcon>
+      <Badge tone="success" showIcon>
         Paid
       </Badge>
     </DescriptionItem>,

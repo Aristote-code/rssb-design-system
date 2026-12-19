@@ -27,10 +27,10 @@ export function Example() {
 3. **Show the words** (`showLabel`, on by default). Set `showLabel={false}` only when visible text right beside the spinner already says what is loading; the label is still read.
 4. **Wait a second, then stay half a second.** A spinner that stands for a region shows through `useLoadingDelay(isLoading)`: nothing for `LOADING_DELAY_MS` (1000), then at least `LOADING_MIN_VISIBLE_MS` (500). Answers under a second show nothing.
 5. **Size follows the text beside it:** `size={16}` beside caption text (rows, lines under a field), `20` (default) beside body text, `24` on its own, centred in the region it stands for.
-6. **Tone:** `brand` (default) everywhere on page, surface and raised fills. `tone="current"` only inside coloured text, such as an information callout, where arc and label take that colour.
+6. **Variant:** `primary` (default) everywhere on page, surface and raised fills. `variant="current"` only inside coloured text, such as an information callout, where arc and label take that colour.
 7. **Never inside a Button.** A pressed button shows `loading` on the Button itself, which keeps its label and sets `aria-busy`.
 8. **Keep what is already there.** The page title, the region's heading and loaded content stay; the spinner takes the place of the one part that is loading, so the layout does not jump.
-9. **Never restyle.** `className` is for layout only (margin, alignment). Colour, size and the label style come from `tone` and `size`.
+9. **Never restyle.** `className` is for layout only (margin, alignment). Colour, size and the label style come from `variant` and `size`.
 10. **Labels** come from the translation files (Kinyarwanda, English, French). They wrap beside the spinner; never fix their width or truncate them.
 
 ## Good examples
@@ -129,7 +129,7 @@ export function CheckingNationalId() {
   return (
     <div className="grid gap-4 rounded-lg border border-info bg-info-subtle p-16 text-info">
       <p className="text-caption-bold">National ID</p>
-      <Spinner tone="current" size={16} label="Checking your national ID with NIDA" />
+      <Spinner variant="current" size={16} label="Checking your national ID with NIDA" />
     </div>
   );
 }
@@ -152,17 +152,17 @@ export function StatementRow() {
 
 ## Bad examples, with the fix
 
-### A variant instead of a tone
+### The old prop name
 
 ```tsx bad unknown-prop
 import { Spinner } from "@/components/ui/spinner";
 
 export function Loading() {
-  return <Spinner variant="primary" label="Loading payments" />;
+  return <Spinner tone="brand" label="Loading payments" />;
 }
 ```
 
-Fix: leave `tone` out (brand is the default), or `tone="current"` inside coloured text.
+Fix: leave `variant` out (`primary` is the default), or `variant="current"` inside coloured text. The look of a spinner is its `variant`; the old name still works for one release, and `npm run lint:usage` names the new one.
 
 ### Recoloured
 
@@ -174,7 +174,7 @@ export function Loading() {
 }
 ```
 
-Fix: the colours come from `tone`; `className` is for layout only.
+Fix: the colours come from `variant`; `className` is for layout only.
 
 ### A spinner inside a button
 

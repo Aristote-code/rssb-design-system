@@ -1,14 +1,14 @@
 // Alert checks in a real browser, plus a static check of its source. Run by npm run test:components
 // (or alone: npm run test:components -- --only alert).
 //
-// 1. Structure: one status icon per variant (D-C1), a visually hidden status word, no role when
-//    static, role="status" / role="alert" with live; tokens per variant (fill, text, icon colour).
+// 1. Structure: one status icon per tone (D-C1), a visually hidden status word, no role when
+//    static, role="status" / role="alert" with live; tokens per tone (fill, text, icon colour).
 // 2. Layouts: inline (radius-lg, 16 padding), banner (no radius, edge under it, full width);
 //    actions under the text at 390 in a banner.
 // 3. Dismiss: named "Dismiss", hides the alert, runs onDismiss, focus moves to the next control.
 // 4. Live: the polite alert appears after a press with role="status".
 // 5. Long translated text wraps inside 390 with no horizontal overflow.
-// 6. No console errors; axe (AXE_PATH) on the page and fixtures.
+// 6. No console errors; axe on the page and fixtures.
 import { axe, check, done, loadPlaywright, noConsoleErrors, open, registryUsesPreset, section } from "./_lib.mjs";
 
 const FIX = "/components/alert/fixtures";

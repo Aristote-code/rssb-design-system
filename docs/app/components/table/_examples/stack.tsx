@@ -37,7 +37,7 @@ export function MemberClaimsStack() {
             <TableCell>{c.submitted}</TableCell>
             <TableCell align="end">{c.amount.toLocaleString("en-US")}</TableCell>
             <TableCell>
-              <Badge variant={c.status === "Paid" ? "success" : c.status === "Needs documents" ? "warning" : "primary"}>{c.status}</Badge>
+              <Badge tone={c.status === "Paid" ? "success" : c.status === "Needs documents" ? "warning" : "primary"}>{c.status}</Badge>
             </TableCell>
             <TableCell>
               <TableRowActions label={`claim ${c.id}`}>

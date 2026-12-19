@@ -28,7 +28,7 @@
  */
 import * as React from "react";
 import { cn } from "@/lib/cn";
-import { Badge, type BadgeVariant } from "./badge";
+import { Badge, type BadgeTone } from "./badge";
 import { Link } from "./link";
 
 /** not-started (the task can be done now), in-progress (begun, not finished), completed, or cannot-start (waits for another task). */
@@ -94,7 +94,7 @@ const colours = {
 };
 
 /* The Badge per status that has one; cannot-start is words in text-muted. */
-const statusBadge: Record<Exclude<TaskStatus, "cannot-start">, BadgeVariant> = {
+const statusBadge: Record<Exclude<TaskStatus, "cannot-start">, BadgeTone> = {
   "not-started": "primary",
   "in-progress": "warning",
   completed: "success",
@@ -251,7 +251,7 @@ export const TaskListItem = React.forwardRef<HTMLLIElement, TaskListItemProps>(f
         {waiting ? (
           <span className={cn("text-caption-medium", colours.waiting.fg)}>{text.status[status]}</span>
         ) : (
-          <Badge variant={statusBadge[status]} showDot>
+          <Badge tone={statusBadge[status]} showDot>
             {text.status[status]}
           </Badge>
         )}

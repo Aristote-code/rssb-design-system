@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import type { Metadata } from "next";
+import { DesktopFrame } from "@/components/docs/DesktopFrame";
 import { ComponentDocPage, type ComponentExample } from "@/components/docs/ComponentDocPage";
 import { ExampleWidth } from "@/components/docs/ExampleWidth";
 import { Code } from "@/components/docs/Typography";
@@ -70,11 +71,11 @@ export default function TopBarPage() {
       title: "Where you are",
       notes: [
         "In a product with a side navigation the bar starts with breadcrumbs: the menu's section, then the page; Home alone on the home page; a record or a step last. It is not a heading: the page keeps its h1.",
-        "The search then moves to the end, before the notifications and the person. Below 1024 the bar leaves the trail out.",
+        "The search then moves to the centre, before the notifications and the person. Below 1024 the trail becomes one back link under the bar; from 1024, a trail with no room left beside the search is left out, and the page's heading says where you are.",
         "In the App shell the bar is a strip on the canvas (bg-canvas), where the search and the User chip are bg-surface.",
       ],
       code: source("where-you-are"),
-      render: <ExampleWidth id="where-you-are" width="full"><WhereYouAre /></ExampleWidth>,
+      render: <ExampleWidth id="where-you-are" width="full"><DesktopFrame width={1024}><WhereYouAre /></DesktopFrame></ExampleWidth>,
     },
     {
       id: "title",

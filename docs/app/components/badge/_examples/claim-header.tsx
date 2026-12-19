@@ -5,7 +5,7 @@ export function ClaimHeader() {
     <header className="grid gap-8">
       <div className="flex flex-wrap items-center gap-12">
         <h4 className="text-feature-bold text-primary">Maternity leave claim</h4>
-        <Badge size="md" variant="primary" showIcon>
+        <Badge size="md" tone="primary" showIcon>
           In review
         </Badge>
       </div>

@@ -500,7 +500,7 @@
     },
     {
       "id": "combobox",
-      "relation": "For hundreds of options or options people search for (administrative sectors, health facilities, member names). Not in the system yet: report the gap.",
+      "relation": "For hundreds of options or options people search for (administrative sectors, health facilities, member names).",
       "available": true
     },
     {

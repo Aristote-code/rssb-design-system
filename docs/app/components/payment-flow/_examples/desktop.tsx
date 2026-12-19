@@ -121,7 +121,7 @@ export function PayContributions() {
           <ModalBody>
             <div className="flex flex-col gap-16">
               <Spinner label="Waiting for your approval" showLabel />
-              <Alert variant="info">No request on your phone? Dial *182*7*1# and choose Pending payments.</Alert>
+              <Alert tone="info">No request on your phone? Dial *182*7*1# and choose Pending payments.</Alert>
             </div>
           </ModalBody>
           <ModalFooter>

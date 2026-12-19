@@ -8,10 +8,10 @@ function Download() {
   const attempt = () =>
     toast({
       id: "statement-download",
-      variant: "error",
+      tone: "error",
       title: "Statement not downloaded",
       description: "The connection was lost. Your statement is still in Statements.",
-      action: { label: "Try again", onClick: () => toast({ id: "statement-download", variant: "success", title: "Statement downloaded" }) },
+      action: { label: "Try again", onClick: () => toast({ id: "statement-download", tone: "success", title: "Statement downloaded" }) },
     });
   return (
     <Button variant="outline" leadingIcon="document-download" onClick={attempt}>

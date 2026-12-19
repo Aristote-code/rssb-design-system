@@ -10,12 +10,11 @@
 // taken by a server that does not answer). A base URL argument, or VERIFY_BASE=<url> in the
 // environment (the argument wins), skips that and uses the given server.
 import { spawn, spawnSync, execFileSync } from "node:child_process";
-import { existsSync, readdirSync } from "node:fs";
-import { createRequire } from "node:module";
+import { readdirSync } from "node:fs";
 import net from "node:net";
-import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { axePath, playwrightPath } from "./lib/browser-deps.mjs";
 import { routes } from "./tests/_lib.mjs";
 
 const DOCS = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -57,15 +56,13 @@ if (args.includes("--changed")) {
   }
 }
 
-function playwrightPath() {
-  if (process.env.PLAYWRIGHT_PATH) return process.env.PLAYWRIGHT_PATH;
-  try {
-    createRequire(path.join(DOCS, "package.json")).resolve("playwright");
-    return null;
-  } catch {}
-  const fallback = path.join(os.homedir(), ".claude", "skills", "extract-site", "node_modules", "playwright");
-  if (existsSync(fallback)) return fallback;
-  console.error("test:components: Playwright not found. Install it in docs/ or set PLAYWRIGHT_PATH to a playwright package folder.");
+// Playwright and axe-core come from docs/node_modules (npm ci), or PLAYWRIGHT_PATH / AXE_PATH.
+function requireBrowserDeps() {
+  const pw = playwrightPath();
+  const ax = axePath();
+  if (pw && ax) return;
+  if (!pw) console.error("test:components: Playwright not found. Run `npm ci` in docs/ (then `npx playwright install chromium`), or set PLAYWRIGHT_PATH to a playwright package folder.");
+  if (!ax) console.error("test:components: axe-core not found. Run `npm ci` in docs/, or set AXE_PATH to axe-core's axe.min.js.");
   process.exit(1);
 }
 async function up(base) {
@@ -112,8 +109,7 @@ const files = readdirSync(TESTS)
   .filter((f) => !only || only.includes(f.replace(".test.mjs", "")))
   .sort();
 const env = { ...process.env };
-const pw = playwrightPath();
-if (pw) env.PLAYWRIGHT_PATH = pw;
+requireBrowserDeps();
 const server = await ensureServer();
 // Warm-up: a dev server compiles each page on first request. Load every page (and component
 // fixtures page) once, a few at a time, so parallel test files do not all wait on compiling.

@@ -77,7 +77,7 @@ export function EmployerLink() {
           organisation={{ name: "Nyabugogo Transport Co." }}
           title="Nyabugogo Transport Co."
           description="TIN 109 876 543"
-          badge={<Badge variant="error">Suspended</Badge>}
+          badge={<Badge tone="error">Suspended</Badge>}
         />
         <HoverCardDetails>
           <HoverCardDetail label="Overdue">3 months</HoverCardDetail>

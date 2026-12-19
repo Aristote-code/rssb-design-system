@@ -3,7 +3,7 @@ import { BreadcrumbItem, Breadcrumbs } from "@/registry/ui/breadcrumbs";
 export function ClaimAttachmentsPage() {
   return (
     <header className="grid gap-8">
-      <Breadcrumbs label="Claim breadcrumb">
+      <Breadcrumbs text={{ navigation: "Claim breadcrumb" }}>
         <BreadcrumbItem href="#claims">Claims</BreadcrumbItem>
         <BreadcrumbItem href="#claims/CLM-2026-0142">CLM-2026-0142</BreadcrumbItem>
         <BreadcrumbItem>Attachments</BreadcrumbItem>

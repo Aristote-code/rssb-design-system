@@ -25,8 +25,8 @@ export default function MemberDashboard() {
       </header>
       <div className="flex flex-col gap-6 p-8">
         <h1 className="text-3xl font-bold">Welcome Back, Jean!</h1>
-        <Alert variant="warning" title="Your Phone Number Is Not Verified">Verify it to receive payment messages.</Alert>
-        <Alert variant="info" title="New Services Available">Ejo Heza is now in the app.</Alert>
+        <Alert tone="warning" title="Your Phone Number Is Not Verified">Verify it to receive payment messages.</Alert>
+        <Alert tone="info" title="New Services Available">Ejo Heza is now in the app.</Alert>
         <div className="rounded-2xl bg-gradient-to-r from-[#3F35D6] to-[#6C63FF] p-8 text-white">
           <p className="text-2xl font-bold">Save for your future with Ejo Heza</p>
           <div className="mt-4 flex gap-3">

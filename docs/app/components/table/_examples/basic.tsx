@@ -29,7 +29,7 @@ export function ContributionHistory() {
             <TableCell align="end">{c.due.toLocaleString("en-US")}</TableCell>
             <TableCell>{c.paidOn}</TableCell>
             <TableCell>
-              <Badge variant={c.status === "Paid" ? "success" : "warning"}>{c.status}</Badge>
+              <Badge tone={c.status === "Paid" ? "success" : "warning"}>{c.status}</Badge>
             </TableCell>
           </TableRow>
         ))}

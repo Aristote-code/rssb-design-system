@@ -75,8 +75,8 @@
     "role=\"dialog\" with aria-modal=\"true\" (the RSSB Modal), named by the current step's title (h2) and described by its text. All words are in the window, never in the video, so every language reads and translates them.",
     "Focus opens on Next (Got it on the last step), and returns to the element that opened the window. Tab and Shift+Tab cycle inside; the page behind is inert. Escape and the close button dismiss it at any step.",
     "Left and Right arrows move to the previous and next step when focus is not in a text field (reversed in right-to-left text). Back is not shown on the first step; when it goes away, focus moves to Next.",
-    "Each step change is announced politely: \"Step 2 of 3: Download statements as PDF\" (aria-live=\"polite\", translated with labels.stepAnnouncement). The footer prints \"2 of 3\".",
-    "Motion longer than 5 seconds can be paused (WCAG 2.2.2): an icon-only Button named Pause or Play (labels.pause, labels.play). Under prefers-reduced-motion nothing starts or advances on its own.",
+    "Each step change is announced politely: \"Step 2 of 3: Download statements as PDF\" (aria-live=\"polite\", translated with text.stepAnnouncement). The footer prints \"2 of 3\".",
+    "Motion longer than 5 seconds can be paused (WCAG 2.2.2): an icon-only Button named Pause or Play (text.pause, text.play). Under prefers-reduced-motion nothing starts or advances on its own.",
     "The media is decorative: a video is muted, aria-hidden and out of the tab order; a live demo is aria-hidden and inert. An image has alt text that says what the screen shows.",
     "Below 640 the window is a full-height sheet; the footer stacks: step count, Back and Next sharing the width, then the action."
   ],
@@ -112,11 +112,11 @@
     "isOpen": "open",
     "show": "open",
     "visible": "open",
-    "translations": "labels",
-    "text": "labels",
-    "strings": "labels",
+    "translations": "text",
+    "strings": "text",
     "disableAutoplay": "reducedMotion",
-    "autoplay": "reducedMotion"
+    "autoplay": "reducedMotion",
+    "labels": "text"
   },
   "valueAliases": {}
 }

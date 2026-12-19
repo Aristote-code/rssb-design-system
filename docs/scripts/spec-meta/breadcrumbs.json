@@ -71,7 +71,7 @@
     "Every ancestor is a real link (<a href>). The current page is the last item, plain text with aria-current=\"page\", never a link to itself.",
     "The chevrons are aria-hidden icons, so screen readers do not read \"chevron\" between levels.",
     "Keyboard: Tab moves through the ancestor links and the more Button; Enter follows a link. The more Button is an APG menu button (aria-haspopup, aria-expanded): Enter, Space or ArrowDown open the menu of hidden levels, the arrows move, Enter follows, Escape closes and returns focus.",
-    "The more Button is named by the number it hides (\"Show 2 more levels\", moreLabel with {count}, from the translation files).",
+    "The more Button is named by the number it hides (\"Show 2 more levels\", text.moreLevels, from the translation files).",
     "Ancestor links are text-secondary (at least 4.5:1 in both themes) and show an underline on hover; their target is 28 tall (a transparent area 4 above and below the 20 line).",
     "Below its breakpoint (640; 1024 in the Top bar) the trail becomes one back link to the parent with its title, never \"Back\": the link says where it goes.",
     "The current page's name is cut visually only: its whole text stays in the DOM for screen readers, and in a title tooltip on hover. Parents keep their whole names and wrap if they must.",
@@ -98,14 +98,17 @@
     "max": "maxItems",
     "itemsBeforeCollapse": "maxItems",
     "collapse": "maxItems",
-    "ariaLabel": "label",
+    "ariaLabel": "text={{ navigation: \"...\" }}",
     "responsive": "layout",
     "variant": "nothing: one look",
     "size": "nothing: one size (caption-medium)",
     "showHome": "nothing: write a Home item on public pages only",
     "homeIcon": "nothing: no icons in the trail",
     "active": "current (on BreadcrumbItem)",
-    "isCurrentPage": "current (on BreadcrumbItem)"
+    "isCurrentPage": "current (on BreadcrumbItem)",
+    "label": "text={{ navigation: \"...\" }}",
+    "moreLabel": "text={{ moreLevels: (count) => \"...\" }}",
+    "moreLabelOne": "text={{ moreLevels: (count) => \"...\" }}"
   },
   "valueAliases": {
     "layout": {
@@ -114,6 +117,11 @@
       "desktop": "full",
       "responsive": "auto",
       "default": "auto"
+    }
+  },
+  "partPropAliases": {
+    "BreadcrumbItem": {
+      "currentLabel": "text={{ current: \"...\" }}"
     }
   }
 }

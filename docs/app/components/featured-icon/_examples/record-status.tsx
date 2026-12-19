@@ -17,7 +17,7 @@ export function ClaimStatusRows() {
             <span className="text-caption-bold text-primary">{c.id}</span>
             <span className="text-caption-regular text-secondary">{c.who}</span>
           </div>
-          <Badge variant={c.badge}>{c.status}</Badge>
+          <Badge tone={c.badge}>{c.status}</Badge>
         </li>
       ))}
     </ul>

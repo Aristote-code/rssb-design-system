@@ -23,9 +23,8 @@
 //     pointer, named by label; the area is marked open; Escape closes; the more Button still opens it
 //     below itself; at 390 the context menu stays inside the viewport.
 // 8. No console errors or component warnings on the page and fixtures; axe on the page and on open
-//    menus (AXE_PATH), light and dark, 1440 and 390.
-import { existsSync } from "node:fs";
-import { axe, base, check, done, loadPlaywright, noConsoleErrors, open, registryUsesPreset, section } from "./_lib.mjs";
+//    menus, light and dark, 1440 and 390.
+import { axe, axeCheck, base, check, done, loadPlaywright, noConsoleErrors, open, registryUsesPreset, section } from "./_lib.mjs";
 
 const PAGE = "/components/dropdown-menu";
 const FIXTURES = "/components/dropdown-menu/fixtures";
@@ -615,25 +614,15 @@ await axe(browser, PAGE);
    keyboard or screen reader user opens it (focus on the first item), light and dark, 1440 and 390. */
 async function axeMenu(id, triggerId) {
   const url = `${FIXTURES} (${id} menu, opened with Enter)`;
-  const axePath = process.env.AXE_PATH;
-  if (!axePath || !existsSync(axePath)) return console.log(`skip  axe ${url}: AXE_PATH not set`);
   for (const colorScheme of ["light", "dark"])
     for (const width of [1440, 390]) {
       const { ctx, page } = await open(browser, FIXTURES, { width, colorScheme });
       await openWithKey(page, triggerId, "Enter");
       await page.waitForTimeout(400);
-      await page.addScriptTag({ path: axePath });
-      const res = await page.evaluate(async (sel) => {
-        const r = await window.axe.run({ include: [[sel]] }, {
-          resultTypes: ["violations"],
-          // A long menu scrolls, but it is a roving-focus menu: every item is focusable (tabindex -1) and
-          // the arrow keys, Home and End move focus and scroll it (checked under VIEWPORT). axe only counts
-          // tab stops, so this rule misreads APG menus; the menu itself is not a tab stop by design.
-          rules: { "scrollable-region-focusable": { enabled: false } },
-        });
-        return { version: window.axe.version, v: r.violations.map((x) => `${x.id} (${x.nodes.length}): ${x.nodes[0]?.target}`) };
-      }, MENU);
-      check(res.v.length === 0, `axe ${res.version} open menu ${url} ${colorScheme} ${width}: ${res.v.length} violations`, res.v);
+      // A long menu scrolls, but it is a roving-focus menu: every item is focusable (tabindex -1) and
+      // the arrow keys, Home and End move focus and scroll it (checked under VIEWPORT). axe only counts
+      // tab stops, so this rule misreads APG menus; the menu itself is not a tab stop by design.
+      await axeCheck(page, `open menu ${url} ${colorScheme} ${width}`, { include: MENU, disable: { "scrollable-region-focusable": "an APG menu scrolls with roving focus; the menu is not a tab stop by design" } });
       await ctx.close();
     }
 }

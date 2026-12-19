@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Badge, type BadgeVariant } from "@/registry/ui/badge";
+import { Badge, type BadgeTone } from "@/registry/ui/badge";
 import { Button } from "@/registry/ui/button";
 import { Checkbox } from "@/registry/ui/checkbox";
 import { FilterMenu, type FilterOption } from "@/registry/ui/filter-bar";
@@ -10,7 +10,7 @@ import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, Tabl
 import { TableColumnsMenu, TableToolbar, TableToolbarActions, type TableColumn } from "@/registry/ui/table-toolbar";
 
 type Status = "Pending" | "In review" | "Changes requested" | "Approved";
-const TONE: Record<Status, BadgeVariant> = { Pending: "neutral", "In review": "primary", "Changes requested": "warning", Approved: "success" };
+const TONE: Record<Status, BadgeTone> = { Pending: "neutral", "In review": "primary", "Changes requested": "warning", Approved: "success" };
 const CLAIMS: { id: string; member: string; benefit: string; district: string; submitted: string; status: Status }[] = [
   { id: "CL-2026-00418", member: "Uwase Aline", benefit: "Occupational hazard", district: "Gasabo", submitted: "27 Nov 2026", status: "Pending" },
   { id: "CL-2026-00417", member: "Habimana Eric", benefit: "Maternity leave", district: "Kicukiro", submitted: "27 Nov 2026", status: "In review" },
@@ -101,7 +101,7 @@ export function ClaimsQueue({ caption = "Claims waiting for a decision" }: { cap
               {show("submitted") && <TableCell>{c.submitted}</TableCell>}
               {show("status") && (
                 <TableCell>
-                  <Badge variant={TONE[c.status]}>{c.status}</Badge>
+                  <Badge tone={TONE[c.status]}>{c.status}</Badge>
                 </TableCell>
               )}
             </TableRow>

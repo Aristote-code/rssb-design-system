@@ -15,7 +15,7 @@ export function EmployerPreview() {
             organisation={{ name: "Umucyo Builders Ltd" }}
             title="Umucyo Builders Ltd"
             description="TIN 102 345 678"
-            badge={<Badge variant="success">Active</Badge>}
+            badge={<Badge tone="success">Active</Badge>}
           />
           <HoverCardDetails>
             <HoverCardDetail label="Employees">42</HoverCardDetail>

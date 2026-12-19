@@ -11,7 +11,7 @@
 // shows no in-between places. Part B: Show me after an answer; the Radio example's bubble clear of the
 // page's controls and text; I'll stay keeps the goal quietly; idle parks and stays; the speaker control
 // goes away when the voice is refused.
-import { DOCS, base, check, done, loadPlaywright, registryUsesPreset, screenRoutes, section } from "./_lib.mjs";
+import { DOCS, axeCheck, base, check, done, loadPlaywright, registryUsesPreset, screenRoutes, section } from "./_lib.mjs";
 
 console.log(`server ${base}`);
 section("SOURCE");
@@ -382,7 +382,7 @@ section("CONTRAST AND AXE");
       check(worst && worst.r >= 4.5, `${colorScheme}, ${surface} surface: every text pair 4.5:1 or more (lowest ${worst?.r.toFixed(2)} on "${worst?.t}")`);
     }
     await ctx.close();
-    if (process.env.AXE_PATH) {
+    {
       // The Guide panel page: both surfaces and every tab as still samples, with the live helper.
       const c2 = await browser.newContext({ viewport: { width: 1440, height: 900 }, colorScheme });
       await c2.route(BRAIN, (r) => r.abort());
@@ -390,22 +390,16 @@ section("CONTRAST AND AXE");
       await p2.goto(base + "/components/guide-panel", { waitUntil: "networkidle" });
       // The samples fade in: measure contrast only once every finite animation has ended.
       await p2.waitForFunction(() => document.getAnimations().every((a) => a.playState !== "running" || a.effect?.getComputedTiming().iterations === Infinity), null, { timeout: 5000 }).catch(() => {});
-      await p2.addScriptTag({ path: process.env.AXE_PATH });
-      const a = await p2.evaluate(async () => (await window.axe.run(document, { resultTypes: ["violations"] })).violations.map((x) => `${x.id}: ${x.nodes[0]?.target}`));
-      check(a.length === 0, `axe ${colorScheme}: the Guide panel page (both surfaces, every tab)`, a);
+      await axeCheck(p2, `${colorScheme}: the Guide panel page (both surfaces, every tab)`);
       await c2.close();
     }
   }
-  if (process.env.AXE_PATH) {
-    for (const colorScheme of ["light", "dark"]) {
-      const { ctx, page } = await fresh("/components/checkbox", { colorScheme });
-      await openPanel(page);
-      await page.addScriptTag({ path: process.env.AXE_PATH });
-      const a = await page.evaluate(async () => (await window.axe.run(document, { resultTypes: ["violations"] })).violations.map((x) => `${x.id}: ${x.nodes[0]?.target}`));
-      check(a.length === 0, `axe ${colorScheme}: the page with the panel open`, a);
-      await ctx.close();
-    }
-  } else console.log("skip  axe: AXE_PATH not set");
+  for (const colorScheme of ["light", "dark"]) {
+    const { ctx, page } = await fresh("/components/checkbox", { colorScheme });
+    await openPanel(page);
+    await axeCheck(page, `${colorScheme}: the page with the panel open`);
+    await ctx.close();
+  }
 }
 
 section("NOT ON SCREENS");

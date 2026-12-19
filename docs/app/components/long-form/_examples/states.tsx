@@ -54,7 +54,7 @@ export function LongFormErrors() {
 export function LongFormReadOnly() {
   return (
     <div className="flex flex-col gap-24">
-      <Alert variant="info" title="Submitted on 28 Nov 2026 by Mugisha Patrick">
+      <Alert tone="info" title="Submitted on 28 Nov 2026 by Mugisha Patrick">
         The report is read only. To correct it, add a note on the case.
       </Alert>
       <Input readOnly label="Site" defaultValue="Kimihurura residential block C" />
@@ -65,7 +65,7 @@ export function LongFormReadOnly() {
 /* Someone else is editing: say who; the form stays read only until they close it. */
 export function LongFormLocked() {
   return (
-    <Alert variant="warning" title="Ingabire Diane is editing this report">
+    <Alert tone="warning" title="Ingabire Diane is editing this report">
       Since 09:58. You can read it; you can edit it when she closes it.
     </Alert>
   );

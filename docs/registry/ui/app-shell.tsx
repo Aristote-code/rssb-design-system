@@ -63,7 +63,7 @@
  * children (a page returns them in a fragment).
  *
  * Accessibility: the Skip link comes first, then the navigation, the Top bar and the main region.
- * One <main>, one banner (the Top bar's <header>), the navigation landmarks named (navigationLabel;
+ * One <main>, one banner (the Top bar's <header>), the navigation landmarks named (text.navigation;
  * the Side navigation and the Bottom navigation are never shown at once), a <footer> on public pages.
  * useRouteFocus(pathname) moves focus to the page's <h1> after a client-side route change.
  *
@@ -145,21 +145,26 @@ const footerColours = { bg: "bg-surface", fg: "text-secondary", border: "border-
 
 /** Every word the shell itself shows or reads out, from the translation files. */
 export type AppShellText = {
-  /** The skip link. */
+  /** The skip link: "Skip to main content". */
   skipLink: string;
   /** The name of the main region when contained (a preview inside another page's <main>). */
   main: string;
-  /** The Side navigation's collapse and expand buttons (staff). */
+  /** The name of the navigation landmarks (the Side navigation and the Bottom navigation): "Main". */
+  navigation: string;
+  /** The Side navigation's collapse button while the panel is open (staff): "Collapse menu". */
   collapseMenu: string;
+  /** The same button while the panel is collapsed (staff): "Expand menu". */
   expandMenu: string;
-  /** The Side navigation drawer's close button and its title for screen readers (staff and employer, below 1024). */
+  /** The Side navigation drawer's close button (staff and employer, below 1024): "Close menu". */
   closeMenu: string;
+  /** The Side navigation drawer's title for screen readers: "Menu". */
   menu: string;
 };
 
 export const defaultAppShellText: AppShellText = {
   skipLink: "Skip to main content",
   main: "Page content",
+  navigation: "Main",
   collapseMenu: "Collapse menu",
   expandMenu: "Expand menu",
   closeMenu: "Close menu",
@@ -174,7 +179,7 @@ export type AppShellProps = Omit<React.HTMLAttributes<HTMLDivElement>, "children
   variant?: AppShellVariant;
   /** The Side navigation's content: SideNavigationHeader, one or more SideNavigationSection, SideNavigationFooter. Not for public. */
   navigation?: React.ReactNode;
-  /** The navigation landmarks' name. Default "Main"; from the translation files. */
+  /** @deprecated Use text.navigation. Removed in the next minor version. */
   navigationLabel?: string;
   /** member: three to five BottomNavigationItem, the same destinations as the Side navigation, shown below 1024. */
   bottomNavigation?: React.ReactNode;
@@ -297,7 +302,7 @@ export const AppShell = React.forwardRef<HTMLDivElement, AppShellProps>(function
   {
     variant = "employer",
     navigation,
-    navigationLabel = "Main",
+    navigationLabel,
     bottomNavigation,
     topBar,
     footer,
@@ -319,7 +324,8 @@ export const AppShell = React.forwardRef<HTMLDivElement, AppShellProps>(function
   },
   ref,
 ) {
-  const text = { ...defaultAppShellText, ...textProp };
+  // The words: text wins over the old navigationLabel.
+  const text: AppShellText = { ...defaultAppShellText, ...(navigationLabel !== undefined ? { navigation: navigationLabel } : {}), ...textProp };
   const L = LAYOUT[layout];
   const staff = variant === "staff";
   const member = variant === "member";
@@ -406,15 +412,12 @@ export const AppShell = React.forwardRef<HTMLDivElement, AppShellProps>(function
   const navLayout = cn("shrink-0", L.nav, contained ? (layout === "compact" ? "" : "self-stretch") : L.navSticky, member && L.memberPanel);
   const sideNavigation = (
     <SideNavigation
-      aria-label={navigationLabel}
+      aria-label={text.navigation}
       mode={member ? "panel" : layout === "wide" ? "panel" : layout === "compact" ? "drawer" : "auto"}
       collapsible={staff}
       collapsed={collapsed}
       onCollapsedChange={staff ? (controlled ? onCollapsedChange : setSavedCollapsed) : undefined}
-      collapseLabel={text.collapseMenu}
-      expandLabel={text.expandMenu}
-      closeLabel={text.closeMenu}
-      drawerTitle={text.menu}
+      text={{ collapse: text.collapseMenu, expand: text.expandMenu, close: text.closeMenu, drawerTitle: text.menu }}
       className={navLayout}
     >
       {navigation}
@@ -438,7 +441,7 @@ export const AppShell = React.forwardRef<HTMLDivElement, AppShellProps>(function
         </div>
       </div>
       {showBottom ? (
-        <BottomNavigation aria-label={navigationLabel} position={contained ? "static" : "fixed"} className={cn("shrink-0", L.bottomBar)}>
+        <BottomNavigation aria-label={text.navigation} position={contained ? "static" : "fixed"} className={cn("shrink-0", L.bottomBar)}>
           {bottomNavigation}
         </BottomNavigation>
       ) : null}

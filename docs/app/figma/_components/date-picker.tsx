@@ -16,6 +16,7 @@ import { StatementWithPresets } from "@/app/components/date-picker/_examples/pre
 import { WeekdaysOnly } from "@/app/components/date-picker/_examples/unavailable";
 import { Button } from "@/registry/ui/button";
 import { Card } from "@/registry/ui/card";
+import { FieldTextProvider } from "@/registry/ui/field";
 import { Calendar, DatePicker, DateRangePicker, MonthPicker, type DatePickerProps } from "@/registry/ui/date-picker";
 import { PageHeader } from "@/registry/ui/page-header";
 import {
@@ -71,6 +72,10 @@ const DOB = new Date(1985, 2, 27);
 const FIELD = { label: "Date of birth", hint: "For example, 27/03/1985", error: "Enter your date of birth" };
 const DISABLED = { label: "Retirement date", hint: "Set by RSSB from your date of birth", value: new Date(2041, 2, 27) };
 const READ_ONLY = { label: "Registration date", value: new Date(2019, 5, 3) };
+/** The day these pictures are drawn on: the registry reads today from the clock (bold with a dot, the Today
+ * Button), so the export fixes the browser's clock to this day and the pictures never move with the
+ * day they are exported. The samples' "today" (RECEIVED.max, "Up to today") is this day. */
+export const FIGMA_TODAY = "2026-11-27";
 /* The open calendar: the registry's own example date (Thursday 26 November 2026) on the docs' filled
    example, with the last day that can be chosen the date of the registry's after-max message (27/11/2026). */
 const RECEIVED = { label: "Date the contribution was received", value: new Date(2026, 10, 26), max: new Date(2026, 10, 27) };
@@ -427,7 +432,10 @@ export const PART_DOCS: PartDocs = {
           caption: "French",
           node: (
             <span className={`flex ${PROP_W}`}>
-              <FrenchMonth />
+              {/* The docs example sets the picker's words only; its "(Optional)" comes from the Field's words. */}
+              <FieldTextProvider text={{ optional: "(Facultatif)" }}>
+                <FrenchMonth />
+              </FieldTextProvider>
             </span>
           ),
         },
@@ -494,8 +502,8 @@ export const FRAME_TAGS = { matrix: "States", "matrix-dark": "States" };
 
 /* Every row is as tall as a field with its label and its hint or error (the lg one: 20 + 4 + 48 + 4 + 20). */
 const CELL = "flex h-[calc(var(--rssb-space-48)_*_2_+_var(--rssb-space-16))] items-center";
-/* The open row: the box, 8px, then the calendar panel. */
-const OPEN_CELL = "flex h-[calc(var(--rssb-space-64)_*_9)] items-start";
+/* The open row: the box, 8px, then the calendar panel (the lg one: 20 + 4 + 48 + 8 + 410 = 490). */
+const OPEN_CELL = "flex h-[calc(var(--rssb-space-64)_*_7_+_var(--rssb-space-48))] items-start";
 
 export function MatrixFrame({ spec, theme }: { spec: DocSpec; theme?: "dark" }) {
   const cell: MatrixCell = ({ row, group }) => <StateDate size={group as ControlSize} state={row as State} />;
@@ -848,4 +856,89 @@ export function screens(): Screen[] {
       ),
     },
   ];
+}
+
+/* ---------- the Figma kit (KITS["date-picker"]): every size in every state, on both themes ----------
+   One variant per Size x State, each a field 320 wide (5 x space-64) with the matrix's words for a date of birth:
+   Default and Error empty (the format in grey; the error takes the hint's place), the rest filled with 27/03/1985.
+   Hover and focus are forced. Open draws the calendar panel 8 under the box with March 1985 and the 27th chosen;
+   its Today Button sits in a holder named so the component script puts an instance of Button (Outline, Small) in
+   its place (the holder's padding goes with it). The month arrows stay the panel's own layers: Button / Icon only
+   has no icon to change. */
+export const KIT_WORDS = {
+  label: "Date of birth",
+  placeholder: "DD/MM/YYYY",
+  value: "27/03/1985",
+  hint: "For example, 27/03/1985",
+  error: "Enter your date of birth",
+  month: "March 1985",
+  today: "Today",
+};
+const KIT_W = "w-[calc(var(--rssb-space-64)_*_5)]";
+
+function KitPanel() {
+  return (
+    <div aria-label="Calendar panel" className={PANEL}>
+      <div className="flex flex-col gap-12">
+        <Calendar defaultMonth={DOB} value={DOB} showToday={false} />
+        <div className="flex items-center justify-start">
+          <span aria-label="Nest=Button, Hierarchy=Outline, Size=Small, State=Default, Name=Today button" className="flex p-4">
+            <Button variant="outline" size="sm" tabIndex={-1}>
+              {KIT_WORDS.today}
+            </Button>
+          </span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function KitDate({ size, state }: { size: ControlSize; state: State }) {
+  const w = KIT_WORDS;
+  const own: Partial<DatePickerProps> =
+    state === "default"
+      ? { hint: w.hint }
+      : state === "error"
+        ? { error: w.error }
+        : state === "open"
+          ? { defaultValue: DOB }
+          : { hint: w.hint, defaultValue: DOB, disabled: state === "disabled", readOnly: state === "readOnly" };
+  const field = <DatePicker size={size} label={w.label} required tabIndex={-1} className="w-full" {...own} />;
+  return (
+    <div aria-label={`Size=${SIZE_TITLES[size]}, State=${stateTitle(state)}`} className={`flex flex-col gap-8 ${KIT_W}`}>
+      {state === "hover" || state === "focus" ? (
+        <div data-figma-force={state} className="flex w-full">
+          {field}
+        </div>
+      ) : (
+        field
+      )}
+      {state === "open" ? <KitPanel /> : null}
+    </div>
+  );
+}
+
+export function Kit({ spec }: { spec: Spec }) {
+  const sizes = spec.sizes.map((z) => z.name as ControlSize);
+  return (
+    <>
+      {(["light", "dark"] as const).map((theme) => (
+        <section
+          key={theme}
+          data-frame={`date-picker-${theme}`}
+          data-theme={theme === "dark" ? "dark" : undefined}
+          aria-label={theme === "dark" ? "Date picker / dark theme" : "Date picker"}
+          className="inline-flex flex-col gap-32 bg-surface p-32"
+        >
+          {sizes.map((size) => (
+            <div key={size} className="flex items-start gap-24">
+              {statesOf(spec).map((state) => (
+                <KitDate key={state} size={size} state={state} />
+              ))}
+            </div>
+          ))}
+        </section>
+      ))}
+    </>
+  );
 }

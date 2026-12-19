@@ -168,7 +168,7 @@ export default function SideNavigationPage() {
         "For people who work in more than one RSSB product, such as an officer moving between the claims desk, compliance and benefits: apps on the header adds a ghost icon Button at its end that opens a menu of the products, the current one marked Current.",
         "Members and employers use one product; leave it off.",
       ],
-      a11y: 'The Button is named "Switch product" (appsLabel) and is a menu button. The products are links in the menu; the current one has aria-current="page".',
+      a11y: 'The Button is named "Switch product" (text.switchProduct) and is a menu button. The products are links in the menu; the current one has aria-current="page".',
       code: source("app-switcher"),
       render: <ExampleWidth id="app-switcher"><AppSwitcher /></ExampleWidth>,
     },

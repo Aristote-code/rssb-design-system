@@ -141,7 +141,7 @@ export function PopoverCases() {
               </PopoverDetailRow>
               <PopoverDetailRow icon="calendar">Working period: 8 Aug 2020 to today</PopoverDetailRow>
               <PopoverStatusRow label="Status">
-                <Badge variant="warning">No contribution paid</Badge>
+                <Badge tone="warning">No contribution paid</Badge>
               </PopoverStatusRow>
             </PopoverBody>
             <PopoverFooter>
@@ -159,7 +159,7 @@ export function PopoverCases() {
               Personnes à charge
             </Button>
           </PopoverTrigger>
-          <PopoverContent title="Personnes à charge couvertes par vos prestations" description="Votre conjoint et vos enfants de moins de 21 ans, ou de moins de 25 ans pendant leurs études." closeLabel="Fermer" />
+          <PopoverContent title="Personnes à charge couvertes par vos prestations" description="Votre conjoint et vos enfants de moins de 21 ans, ou de moins de 25 ans pendant leurs études." text={{ close: "Fermer" }} />
         </Popover>
       </div>
     </main>

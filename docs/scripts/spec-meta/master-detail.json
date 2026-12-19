@@ -99,7 +99,8 @@
     "onSelect": "onValueChange",
     "items": "list (MasterDetailList with MasterDetailItems)",
     "placeholder": "empty",
-    "actions": "detailActions"
+    "actions": "detailActions",
+    "closeLabel": "text={{ close: \"...\" }}"
   },
   "valueAliases": {}
 }

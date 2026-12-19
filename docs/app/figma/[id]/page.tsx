@@ -1,5 +1,5 @@
 /**
- * Figma documentation page for one component: up to nine frames (1440 wide, a wide matrix 1920) on a neutral canvas, made from
+ * Figma documentation page for one component or foundation: up to nine frames (1440 wide, a wide matrix 1920) on a neutral canvas, made from
  * specs/<id>.spec.json, specs/<id>.md and the live registry component. Sent to Figma as a Code
  * Layer (scripts/figma-export.mjs <id> writes it as a static folder), then Extract designs turns
  * each frame into editable layers. Not in the nav, search, llms or sitemap; not indexed.
@@ -17,13 +17,24 @@ import * as buttonGroup from "../_components/button-group";
 import * as checkbox from "../_components/checkbox";
 import * as combobox from "../_components/combobox";
 import * as datePicker from "../_components/date-picker";
+import * as divider from "../_components/divider";
 import * as input from "../_components/input";
 import * as phoneInput from "../_components/phone-input";
 import * as radio from "../_components/radio";
 import * as searchField from "../_components/search-field";
 import * as select from "../_components/select";
+import * as spinner from "../_components/spinner";
 import * as switchDoc from "../_components/switch";
+import * as tag from "../_components/tag";
 import * as textarea from "../_components/textarea";
+import * as fColour from "../_components/foundation-colour";
+import * as fGradients from "../_components/foundation-gradients";
+import * as fTypography from "../_components/foundation-typography";
+import * as fSpacing from "../_components/foundation-spacing";
+import * as fRadius from "../_components/foundation-radius";
+import * as fShadow from "../_components/foundation-shadow";
+import * as fIcons from "../_components/foundation-icons";
+import * as fIllustration from "../_components/foundation-illustration";
 import {
   AnatomyFrame,
   CanvasNav,
@@ -47,16 +58,21 @@ import {
   type PropExample,
   type Screen,
 } from "../_lib/frames";
+import { foundationSpec, type FoundationFrame } from "../_lib/foundation";
 import { generatedDate, readMd, readSpec, type Spec, type TokenRef } from "../_lib/source";
 
 /** What a component's module supplies: the parts of its page that are its own. */
 type FigmaModule = {
   DESCRIPTION: string[];
   HERO_ALT: string;
+  /** A component with no hero art yet: its live specimen, drawn on the hero's dark stage in place of the art. */
+  HeroSpecimen?: () => React.ReactNode;
   /** Titles of its own for some frames ("Sizes and states" for a component with no variants). */
   FRAME_TITLES?: Record<string, string>;
   /** Tags of its own for some frames ("States" above "Sizes and states"). */
   FRAME_TAGS?: Record<string, string>;
+  /** The day its pictures are drawn on (YYYY-MM-DD), for a component that reads today from the clock: the export fixes the clock to it. */
+  FIGMA_TODAY?: string;
   OverviewStage: () => React.ReactNode;
   overviewParts: () => Part[];
   /** The rules for using it, written for designers (never cut from the md). */
@@ -105,16 +121,21 @@ type FigmaModule = {
 };
 
 /* The components that have a Figma page; each module draws the parts that are its own. */
-const MODULES: Record<string, FigmaModule> = { button, "button-group": buttonGroup, input, checkbox, badge, alert, radio, select, switch: switchDoc, textarea, "amount-input": amountInput, "phone-input": phoneInput, "search-field": searchField, combobox, "date-picker": datePicker };
+const MODULES: Record<string, FigmaModule> = { button, "button-group": buttonGroup, input, checkbox, badge, alert, radio, select, switch: switchDoc, textarea, "amount-input": amountInput, "phone-input": phoneInput, "search-field": searchField, combobox, "date-picker": datePicker, tag, spinner, divider };
+
+/* The foundations that have a Figma page; each module draws every frame but the footer. */
+type FoundationModule = { NAME: string; PAGE: string; FRAMES: FoundationFrame[]; Doc: (p: { spec: DocSpec }) => React.ReactNode };
+const FOUNDATIONS: Record<string, FoundationModule> = { colour: fColour, gradients: fGradients, typography: fTypography, spacing: fSpacing, radius: fRadius, shadow: fShadow, icons: fIcons, illustration: fIllustration };
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return Object.keys(MODULES).map((id) => ({ id }));
+  return [...Object.keys(MODULES), ...Object.keys(FOUNDATIONS)].map((id) => ({ id }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id } = await params;
+  if (id in FOUNDATIONS) return { title: { absolute: `${FOUNDATIONS[id].NAME}, RSSB` }, robots: { index: false, follow: false } };
   const spec = readSpec(id);
   // Short on purpose: Figma appends the page title to every extracted frame's layer name.
   return { title: { absolute: spec ? `${spec.title ?? spec.name}, RSSB` : "RSSB" }, robots: { index: false, follow: false } };
@@ -122,6 +143,17 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 
 export default async function FigmaPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
+  if (id in FOUNDATIONS) {
+    const f = FOUNDATIONS[id];
+    const spec = foundationSpec(id, f.NAME, f.PAGE, f.FRAMES);
+    return (
+      <div id="main" data-figma-doc={id}>
+        <CanvasNav spec={spec} />
+        <f.Doc spec={spec} />
+        <FooterFrame spec={spec} date={generatedDate()} kind="Foundation" />
+      </div>
+    );
+  }
   const read = readSpec(id);
   if (!read || !(id in MODULES)) notFound();
   const m = MODULES[id];
@@ -154,9 +186,9 @@ export default async function FigmaPage({ params }: { params: Promise<{ id: stri
   const otherTokens = [...spec.sharedTokens.map((t) => t.token ?? ""), ...(m.EXTRA_TOKENS ?? [])].filter((t) => t && !shownTokens.includes(t));
 
   return (
-    <div id="main" data-figma-doc={id}>
+    <div id="main" data-figma-doc={id} data-figma-today={m.FIGMA_TODAY}>
       <CanvasNav spec={spec} />
-      <HeroFrame spec={spec} groupTitle={groupTitle} description={m.DESCRIPTION} art={<HeroArt id={id} alt={m.HERO_ALT} />} glance={m.overviewFeatures(spec)} />
+      <HeroFrame spec={spec} groupTitle={groupTitle} description={m.DESCRIPTION} art={<HeroArt id={id} alt={m.HERO_ALT} live={m.HeroSpecimen ? <m.HeroSpecimen /> : undefined} />} glance={m.overviewFeatures(spec)} />
       <AnatomyFrame spec={spec} rules={m.RULES} stage={<m.OverviewStage />} parts={m.overviewParts()} />
       {m.MatrixFrame ? (
         <>

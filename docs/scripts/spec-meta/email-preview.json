@@ -36,7 +36,7 @@
       "behaviour": "The email 360 wide (email-preview-phone-width), fluid as on a phone."
     },
     "plain-text": {
-      "trigger": "Plain text chosen (only when text is given).",
+      "trigger": "Plain text chosen (only when plainText is given).",
       "behaviour": "The text twin in place of the email, text-primary, wrapped."
     },
     "dark": {
@@ -76,9 +76,9 @@
     "sender": "from",
     "preview": "preheader",
     "previewText": "preheader",
-    "plainText": "text",
     "width": "defaultWidth",
-    "theme": "colorScheme"
+    "theme": "colorScheme",
+    "labels": "text"
   },
   "valueAliases": {}
 }

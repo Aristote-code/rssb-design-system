@@ -9,11 +9,11 @@
 import type * as React from "react";
 import { Badge } from "@/registry/ui/badge";
 import { Button } from "@/registry/ui/button";
-import { Card } from "@/registry/ui/card";
 import { FieldTextProvider } from "@/registry/ui/field";
 import { PageHeader } from "@/registry/ui/page-header";
 import { SearchField, type SearchFieldProps } from "@/registry/ui/search-field";
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "@/registry/ui/table";
+import { TableToolbar, TableToolbarActions } from "@/registry/ui/table-toolbar";
 import {
   Block,
   Callout,
@@ -216,8 +216,8 @@ export const RULES: Rule[] = [
 
 /* ---------- 05 properties ---------- */
 
-/* Left out, invalid follows the error of the group the field is in; clearLabel follows the translated words. */
-export const PROPERTY_DEFAULTS: Record<string, string> = { invalid: "the group's error state", clearLabel: 'not set: "Clear search", translated' };
+/* Left out, invalid follows the error of the group the field is in; text follows the translated words. */
+export const PROPERTY_DEFAULTS: Record<string, string> = { invalid: "the group's error state", text: 'not set: Clear is "Clear search", translated' };
 
 /* What each property does, for designers (the spec's descriptions are written for developers). */
 export const PROPERTY_NOTES: Record<string, string> = {
@@ -232,7 +232,7 @@ export const PROPERTY_NOTES: Record<string, string> = {
   submitVariant: "The submit button's look: primary when finding is the view's main action, outline or secondary when the view already has a primary button.",
   landmark: "Makes the search a search area of its own for screen readers. Off for a search in a table toolbar that filters the table beside it.",
   disabled: "Greyed out, no Clear, cannot be focused and is not sent; the submit button is off too. Say why in the hint.",
-  clearLabel: "Clear's hidden name, to name one search on its own, such as Clear member search.",
+  text: "The search's own words: clear is Clear's hidden name, to name one search on its own, such as Clear member search.",
   value: "The text in the box, set by the screen.",
   defaultValue: "The text in the box at first; Clear shows with it.",
   onValueChange: "What happens each time the text changes: typing, Clear and Escape.",
@@ -252,7 +252,7 @@ export const PROPERTY_NOTES: Record<string, string> = {
   style: "Layout only. Never colours or sizes: the size and the state set them.",
 };
 
-export const PROPERTY_ORDER = ["label", "hideLabel", "placeholder", "hint", "error", "invalid", "size", "submitLabel", "submitVariant", "landmark", "disabled", "clearLabel", "value", "defaultValue", "onValueChange", "onSearch", "onClear"];
+export const PROPERTY_ORDER = ["label", "hideLabel", "placeholder", "hint", "error", "invalid", "size", "submitLabel", "submitVariant", "landmark", "disabled", "text", "value", "defaultValue", "onValueChange", "onSearch", "onClear"];
 
 const PROP_W = "w-[calc(var(--rssb-space-64)_*_5)]";
 const field = (props: Partial<SearchFieldProps>) => <SearchField label="Search members" placeholder="Member ID or name" landmark={false} tabIndex={-1} className={PROP_W} {...props} />;
@@ -277,11 +277,11 @@ export function propertyExamples(spec: Spec): Record<string, PropExample[]> {
     size: spec.sizes.map((z) => ({ caption: `"${z.name}"`, node: field({ size: z.name as ControlSize, defaultValue: VALUE }) })),
     submitLabel: [
       { caption: "not set: a live search", node: field({}) },
-      { caption: '"Find member"', node: field({ label: "Find a member", submitLabel: "Find member" }) },
+      { caption: '"Find member"', node: field({ label: "Find a member", placeholder: "Member ID", submitLabel: "Find member" }) },
     ],
     submitVariant: (["primary", "outline", "secondary"] as const).map((variant) => ({
       caption: `"${variant}"`,
-      node: field({ label: "Search help", placeholder: "e.g. pension age", submitLabel: "Search", submitVariant: variant, className: "w-[calc(var(--rssb-space-64)_*_4)]" }),
+      node: field({ label: "Search help", placeholder: "e.g. pension age", submitLabel: "Search", submitVariant: variant }),
     })),
     disabled: [{ caption: "true, with the reason", node: field({ label: DISABLED.label, placeholder: DISABLED.placeholder, hint: DISABLED.hint, disabled: true }) }],
     defaultValue: [
@@ -470,17 +470,22 @@ function ClaimsSearch() {
   );
 }
 
-function RosterToolbar() {
+/* The roster's toolbar; in a narrow Do card only Filter sits beside the search, so the row stays one row. */
+function RosterToolbar({ download = true }: { download?: boolean }) {
   return (
-    <div className="flex w-full items-center gap-8">
-      <SearchField size="sm" landmark={false} label="Search employees" placeholder="Name or member ID" tabIndex={-1} className="min-w-0 flex-1" />
-      <Button size="sm" variant="outline" leadingIcon="filter" tabIndex={-1}>
-        Filter
-      </Button>
-      <Button size="sm" variant="outline" leadingIcon="document-download" tabIndex={-1}>
-        Download
-      </Button>
-    </div>
+    <TableToolbar label="Employees">
+      <SearchField size="sm" landmark={false} label="Search employees" placeholder="Name or member ID" tabIndex={-1} />
+      <TableToolbarActions>
+        <Button size="sm" variant="outline" leadingIcon="filter" tabIndex={-1}>
+          Filter
+        </Button>
+        {download ? (
+          <Button size="sm" variant="outline" leadingIcon="document-download" tabIndex={-1}>
+            Download
+          </Button>
+        ) : null}
+      </TableToolbarActions>
+    </TableToolbar>
   );
 }
 
@@ -568,7 +573,7 @@ export function liveExamples(): LiveExamples {
     good: {
       "Find a member on submit": <FindMember />,
       "Filter claims as people type": <ClaimsSearch />,
-      "A table toolbar": <RosterToolbar />,
+      "A table toolbar": <RosterToolbar download={false} />,
       "The help centre's main search": <SearchField size="lg" label="Search help" placeholder="e.g. pension age" name="q" submitLabel="Search" landmark={false} tabIndex={-1} className="w-full" />,
       "No results, with a way back": <MemberResults />,
       "Search on a phone, with Cancel": <MobileSearch />,
@@ -612,44 +617,113 @@ export function screens(): Screen[] {
     },
     {
       title: "Employer: employees",
-      note: "A desktop table toolbar: a small live search filling the row, with small Filter and Download buttons beside it, above the table it filters.",
+      note: "A desktop table toolbar: a small live search at the start of the row, small Filter and Download buttons at its end, above the table it filters.",
       node: (
         <EmployerShell id="figma-search-employees" current="employees" heightClass={SHELL_HEIGHTS[10]}>
           <PageHeader titleAs="h2" title="Employees" description={`Everyone working for ${EMPLOYER.name}.`} />
-          <Card>
-            <div className="flex flex-col gap-16">
-              <RosterToolbar />
-              <Table density="compact">
-                <TableCaption>Employees of {EMPLOYER.name}</TableCaption>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Employee</TableHead>
-                    <TableHead>Member ID</TableHead>
-                    <TableHead align="end">Contribution (RWF)</TableHead>
-                    <TableHead>Status</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {EMPLOYEES.map((p) => (
-                    <TableRow key={p.id}>
-                      <TableCell primary>{p.name}</TableCell>
-                      <TableCell className="tabular-nums">{p.memberId}</TableCell>
-                      <TableCell align="end" className="tabular-nums">
-                        {p.amount}
-                      </TableCell>
-                      <TableCell>
-                        <Badge variant={p.status === "Paid" ? "success" : "error"} showDot>
-                          {p.status}
-                        </Badge>
-                      </TableCell>
-                    </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
-            </div>
-          </Card>
+          <Table density="compact" toolbar={<RosterToolbar />}>
+            <TableCaption visuallyHidden>Employees of {EMPLOYER.name}</TableCaption>
+            <TableHeader>
+              <TableRow>
+                <TableHead>Employee</TableHead>
+                <TableHead>Member ID</TableHead>
+                <TableHead align="end">Contribution (RWF)</TableHead>
+                <TableHead>Status</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {EMPLOYEES.map((p) => (
+                <TableRow key={p.id}>
+                  <TableCell primary>{p.name}</TableCell>
+                  <TableCell className="tabular-nums">{p.memberId}</TableCell>
+                  <TableCell align="end" className="tabular-nums">
+                    {p.amount}
+                  </TableCell>
+                  <TableCell>
+                    <Badge tone={p.status === "Paid" ? "success" : "error"} showDot>
+                      {p.status}
+                    </Badge>
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
         </EmployerShell>
       ),
     },
   ];
+}
+
+/* ---------- Figma component set: the kit ----------
+   Every size in every state, light and dark, each variant in an element named "Size=…, State=…". Every
+   variant draws every part the set can show: the label (shown here; the set hides it by default, as the
+   field does), the hint (the error takes its place in Error), and the submit button beside the box, which
+   the script turns into an instance of the Button set (hidden by default: a live search has none). The
+   width leaves the box its 192 minimum beside the large button, so the row never wraps. */
+
+export const KIT_WORDS = {
+  label: "Search members",
+  placeholder: "Member ID or name",
+  value: "40021734",
+  errorValue: "Mu",
+  error: "Enter at least 3 letters of the name",
+  hint: "Searches names, member IDs and national ID numbers",
+  submit: "Find member",
+};
+const KIT_W = "w-[calc(var(--rssb-space-64)_*_6)]";
+
+function KitSearch({ size, state }: { size: ControlSize; state: State }) {
+  const w = KIT_WORDS;
+  const field = (
+    <SearchField
+      size={size}
+      label={w.label}
+      hideLabel={false}
+      placeholder={w.placeholder}
+      hint={state === "error" ? undefined : w.hint}
+      error={state === "error" ? w.error : undefined}
+      submitLabel={w.submit}
+      defaultValue={state === "default" || state === "disabled" ? undefined : state === "error" ? w.errorValue : w.value}
+      disabled={state === "disabled"}
+      landmark={false}
+      tabIndex={-1}
+      className="w-full"
+    />
+  );
+  return (
+    <div aria-label={`Size=${SIZE_TITLES[size]}, State=${stateTitle(state)}`} className={`flex ${KIT_W}`}>
+      {state === "hover" || state === "focus" ? (
+        <div data-figma-force={state} className="flex w-full">
+          {field}
+        </div>
+      ) : (
+        field
+      )}
+    </div>
+  );
+}
+
+export function Kit({ spec }: { spec: Spec }) {
+  const sizes = spec.sizes.map((z) => z.name as ControlSize);
+  return (
+    <>
+      {(["light", "dark"] as const).map((theme) => (
+        <section
+          key={theme}
+          data-frame={`search-field-${theme}`}
+          data-theme={theme === "dark" ? "dark" : undefined}
+          aria-label={theme === "dark" ? "Search field / dark theme" : "Search field"}
+          className="inline-flex flex-col gap-32 bg-surface p-32"
+        >
+          {sizes.map((size) => (
+            <div key={size} className="flex items-start gap-24">
+              {statesOf(spec).map((state) => (
+                <KitSearch key={state} size={size} state={state} />
+              ))}
+            </div>
+          ))}
+        </section>
+      ))}
+    </>
+  );
 }

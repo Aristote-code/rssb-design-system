@@ -6,7 +6,7 @@ import { ToastProvider, useToast } from "@/registry/ui/toast";
 function ContactSavedButton() {
   const { toast } = useToast();
   return (
-    <Button variant="outline" onClick={() => toast({ variant: "success", title: "Contact details saved", description: "We will use 0788 123 456 for payment messages." })}>
+    <Button variant="outline" onClick={() => toast({ tone: "success", title: "Contact details saved", description: "We will use 0788 123 456 for payment messages." })}>
       Save contact details
     </Button>
   );

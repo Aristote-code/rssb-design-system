@@ -1,7 +1,7 @@
 // Spinner checks, run by npm run test:components (--only spinner).
-// Fixtures: /components/spinner/fixtures, one [data-case] per tone x size x label state, a long
+// Fixtures: /components/spinner/fixtures, one [data-case] per variant x size x label state, a long
 // Kinyarwanda label, and a timing harness. Checks: role="status" with the label as its text, the
-// drawing hidden, sizes 16/20/24, the hidden label still in the accessible name, the brand arc
+// drawing hidden, sizes 16/20/24, the hidden label still in the accessible name, the primary arc
 // colour, the delay (none before 1000 ms) and minimum time (500 ms), reduced motion, wrapping at
 // 390, console errors and axe.
 import { axe, check, done, loadPlaywright, noConsoleErrors, open, registryUsesPreset, section } from "./_lib.mjs";
@@ -16,7 +16,7 @@ const browser = await chromium.launch();
 section("STRUCTURE AND SIZES");
 {
   const { ctx, page } = await open(browser, FIX);
-  for (const tone of ["brand", "current"])
+  for (const variant of ["primary", "current"])
     for (const size of [16, 20, 24]) {
       const r = await page.evaluate(([c]) => {
         const s = document.querySelector(`[data-case="${c}"] [data-rssb="spinner"]`);
@@ -26,21 +26,21 @@ section("STRUCTURE AND SIZES");
         const arc = getComputedStyle(svg.querySelector("path")).stroke;
         const text = getComputedStyle(s).color;
         return { role: s.getAttribute("role"), text: s.textContent, hidden: svg.getAttribute("aria-hidden"), w: box.width, h: box.height, labelVisible: label.getBoundingClientRect().width > 2, arc, textColour: text, progress: getComputedStyle(document.documentElement).getPropertyValue("--rssb-bg-progress").trim() };
-      }, [`${tone}-${size}`]);
-      check(r.role === "status" && r.text === "Loading contributions" && r.hidden === "true", `${tone} ${size}: role="status" holding the label, drawing aria-hidden`);
-      check(r.w === size && r.h === size, `${tone} ${size}: drawing ${r.w}x${r.h}`);
-      check(r.labelVisible, `${tone} ${size}: label shown by default`);
-      if (tone === "current") check(r.arc === r.textColour, `current ${size}: arc takes the text colour (${r.arc})`);
+      }, [`${variant}-${size}`]);
+      check(r.role === "status" && r.text === "Loading contributions" && r.hidden === "true", `${variant} ${size}: role="status" holding the label, drawing aria-hidden`);
+      check(r.w === size && r.h === size, `${variant} ${size}: drawing ${r.w}x${r.h}`);
+      check(r.labelVisible, `${variant} ${size}: label shown by default`);
+      if (variant === "current") check(r.arc === r.textColour, `current ${size}: arc takes the text colour (${r.arc})`);
       const hidden = await page.evaluate(([c]) => {
         const s = document.querySelector(`[data-case="${c}"] [data-rssb="spinner"]`);
         const label = s.querySelector("span");
         return { text: s.textContent, w: label.getBoundingClientRect().width, cls: label.className };
-      }, [`${tone}-${size}-hidden`]);
-      check(hidden.text === "Loading contributions" && hidden.w <= 1, `${tone} ${size}: showLabel={false} hides the label on screen and keeps it as text (${hidden.cls})`);
+      }, [`${variant}-${size}-hidden`]);
+      check(hidden.text === "Loading contributions" && hidden.w <= 1, `${variant} ${size}: showLabel={false} hides the label on screen and keeps it as text (${hidden.cls})`);
     }
   const statuses = await page.getByRole("status").filter({ hasText: "Loading contributions" }).count();
   check(statuses === 12, `every spinner is one status region holding its label (${statuses})`);
-  const anim = await page.evaluate(() => getComputedStyle(document.querySelector('[data-case="brand-20"] svg g')).animationName);
+  const anim = await page.evaluate(() => getComputedStyle(document.querySelector('[data-case="primary-20"] svg g')).animationName);
   check(anim === "spin", `the arc turns (animation ${anim})`);
   await ctx.close();
 }
@@ -56,10 +56,10 @@ for (const colorScheme of ["light", "dark"]) {
     probe.style.color = "var(--rssb-bg-muted)";
     const ring = getComputedStyle(probe).color;
     probe.remove();
-    const svg = document.querySelector('[data-case="brand-24"] svg');
+    const svg = document.querySelector('[data-case="primary-24"] svg');
     return { arc: getComputedStyle(svg.querySelector("path")).stroke, want, ring: getComputedStyle(svg.querySelector("circle")).stroke, wantRing: ring };
   });
-  check(r.arc === r.want && r.ring === r.wantRing, `${colorScheme}: brand arc bg-progress (${r.arc}) on a bg-muted ring (${r.ring})`);
+  check(r.arc === r.want && r.ring === r.wantRing, `${colorScheme}: primary arc bg-progress (${r.arc}) on a bg-muted ring (${r.ring})`);
   await ctx.close();
 }
 
@@ -91,7 +91,7 @@ section("TIMING");
 section("REDUCED MOTION");
 {
   const { ctx, page } = await open(browser, FIX, { reducedMotion: "reduce" });
-  const r = await page.evaluate(() => ({ anim: getComputedStyle(document.querySelector('[data-case="brand-20"] svg g')).animationName, text: document.querySelector('[data-case="brand-20"]').textContent }));
+  const r = await page.evaluate(() => ({ anim: getComputedStyle(document.querySelector('[data-case="primary-20"] svg g')).animationName, text: document.querySelector('[data-case="primary-20"]').textContent }));
   check(r.anim === "none" && r.text === "Loading contributions", `reduced motion: the arc stands still (${r.anim}) and the label stays`);
   await ctx.close();
 }

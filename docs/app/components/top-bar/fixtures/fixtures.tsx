@@ -63,7 +63,7 @@ export function Fixtures() {
       </div>
       <div data-case="long" className="max-w-measure-narrow">
         <TopBar lang="rw" title="Imenyekanisha ry'imisanzu y'abakozi bose" data-testid="long-bar">
-          <TopBarNotifications count={2} label="Ubutumwa" countLabel="bushya" />
+          <TopBarNotifications count={2} text={{ notifications: "Ubutumwa", unread: (count) => `${count} bushya` }} />
         </TopBar>
       </div>
     </main>

@@ -14,9 +14,8 @@
 // 7. Layout: 800 wide on desktop, stage 16:10 inset 16 with radius-lg; at 390 a full-height sheet with
 //    Back and Next sharing the width.
 // 8. Media: an image shows its alt and no progress; a video is muted, inline, with its poster.
-// 9. No console errors (page and fixtures, light and dark, 1440 and 390); axe when AXE_PATH is set.
-import { existsSync } from "node:fs";
-import { axe, check, done, loadPlaywright, noConsoleErrors, open, registryUsesPreset, section } from "./_lib.mjs";
+// 9. No console errors (page and fixtures, light and dark, 1440 and 390); axe.
+import { axe, axeCheck, check, done, loadPlaywright, noConsoleErrors, open, registryUsesPreset, section } from "./_lib.mjs";
 
 const PAGE = "/components/announcement";
 const FIX = "/components/announcement/fixtures";
@@ -311,20 +310,16 @@ section("AXE");
 await axe(browser, PAGE);
 await axe(browser, FIX);
 // axe on an open announcement (each media kind), light and dark, 1440 and 390.
-if (process.env.AXE_PATH && existsSync(process.env.AXE_PATH)) {
-  for (const colorScheme of ["light", "dark"])
-    for (const width of [1440, 390]) {
-      const { ctx, page } = await open(browser, FIX, { width, colorScheme });
-      for (const id of ["slow", "demos", "image", "video"]) {
-        await openCase(page, id);
-        await page.waitForTimeout(300);
-        await page.addScriptTag({ path: process.env.AXE_PATH });
-        const v = await page.evaluate(async () => (await window.axe.run(document, { resultTypes: ["violations"] })).violations.map((x) => `${x.id} (${x.nodes.length}): ${x.nodes[0]?.target}`));
-        check(v.length === 0, `axe open "${id}" ${colorScheme} ${width}: ${v.length} violations`, v);
-      }
-      await ctx.close();
+for (const colorScheme of ["light", "dark"])
+  for (const width of [1440, 390]) {
+    const { ctx, page } = await open(browser, FIX, { width, colorScheme });
+    for (const id of ["slow", "demos", "image", "video"]) {
+      await openCase(page, id);
+      await page.waitForTimeout(300);
+      await axeCheck(page, `open "${id}" ${colorScheme} ${width}`);
     }
-}
+    await ctx.close();
+  }
 
 await browser.close();
 done("Announcement");

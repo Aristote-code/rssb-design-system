@@ -212,20 +212,50 @@ function withPassedDefaults(fn, defaults, inner, sf) {
 }
 
 /** One prop of a props type literal: name, type, allowed values, default, required, JSDoc. */
-function ownProp(m, sf, aliases, defaults) {
+/** A @deprecated JSDoc tag on a node: an old name kept for one release (RELEASING.md, Deprecation). */
+const isDeprecated = (node) => ts.getJSDocTags(node).some((t) => t.tagName.text === "deprecated");
+
+/** The value of a `@default "soft"` JSDoc tag (a prop whose default the code cannot state in its destructuring), or undefined. */
+function jsDocDefault(m) {
+  const tag = ts.getJSDocTags(m).find((t) => t.tagName.text === "default");
+  if (!tag) return undefined;
+  const raw = (typeof tag.comment === "string" ? tag.comment : "").trim();
+  if (/^".*"$/.test(raw)) return raw.slice(1, -1);
+  if (raw === "true" || raw === "false") return raw === "true";
+  return raw !== "" && !Number.isNaN(Number(raw)) ? Number(raw) : raw || undefined;
+}
+
+/**
+ * The allowed values of a union type: string literals and named unions (ButtonVariant). A member that
+ * names a @deprecated alias (old values kept for one release) is left out: the spec lists only what
+ * to write, and lint:usage flags the rest with its valueAliases. Null when a member is not a value.
+ */
+function unionValuesOf(node, sf, aliases, deprecatedTypes) {
+  if (!node || !ts.isUnionTypeNode(node)) return null;
+  const out = [];
+  for (const t of node.types) {
+    if (ts.isLiteralTypeNode(t) && ts.isStringLiteral(t.literal)) out.push(t.literal.text);
+    else if (ts.isTypeReferenceNode(t) && deprecatedTypes?.has(t.typeName.getText(sf))) continue;
+    else if (ts.isTypeReferenceNode(t) && aliases.has(t.typeName.getText(sf))) out.push(...aliases.get(t.typeName.getText(sf)));
+    else return null;
+  }
+  return out.length ? out : null;
+}
+
+function ownProp(m, sf, aliases, defaults, deprecatedTypes) {
   const name = m.name.getText(sf).replace(/^"|"$/g, "");
   const typeText = m.type ? m.type.getText(sf) : "unknown";
   const doc = ts.getJSDocCommentsAndTags(m).map((d) => (typeof d.comment === "string" ? d.comment : "")).join(" ").trim();
   // A named union (ButtonVariant) or an inline one ("start" | "end"): its values are the allowed values.
-  const inline = m.type && ts.isUnionTypeNode(m.type) && m.type.types.every((t) => ts.isLiteralTypeNode(t) && ts.isStringLiteral(t.literal)) ? m.type.types.map((t) => t.literal.text) : null;
-  const values = aliases.get(typeText) ?? inline;
+  const values = aliases.get(typeText) ?? unionValuesOf(m.type, sf, aliases, deprecatedTypes);
+  const docDefault = jsDocDefault(m);
   return {
     name,
     type: values ? values.map((v) => `"${v}"`).join(" | ") : typeText.replace(/^React\./, ""),
     ...(values ? { values } : {}),
     // An RSSB icon name: the allowed values are the names list of the Icon spec.
     ...(typeText === "IconName" ? { valuesFrom: "icon.spec.json#/names" } : {}),
-    default: defaults.has(name) ? defaults.get(name) : null,
+    default: defaults.has(name) ? defaults.get(name) : docDefault !== undefined ? docDefault : null,
     required: !m.questionToken,
     source: "own",
     description: doc,
@@ -258,7 +288,7 @@ function elementOf(typeName) {
  * props come from its props type (named or inline): own props from the type literal; element
  * attributes from React.*HTMLAttributes<HTML*Element> (with Omit<..., "x"> taken off).
  */
-function parseParts(file, mainName, aliases, react) {
+function parseParts(file, mainName, aliases, react, deprecatedTypes) {
   const text = readFileSync(file, "utf8");
   const sf = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
   const typeAliases = new Map();
@@ -282,7 +312,7 @@ function parseParts(file, mainName, aliases, react) {
       return out;
     }
     if (ts.isTypeLiteralNode(node)) {
-      out.members.push(...node.members.filter((m) => ts.isPropertySignature(m) && !omit.includes(m.name.getText(sf).replace(/^"|"$/g, ""))));
+      out.members.push(...node.members.filter((m) => ts.isPropertySignature(m) && !isDeprecated(m) && !omit.includes(m.name.getText(sf).replace(/^"|"$/g, ""))));
       return out;
     }
     if (ts.isTypeReferenceNode(node)) {
@@ -340,7 +370,7 @@ function parseParts(file, mainName, aliases, react) {
         description: f.doc,
         propsType: typeName,
         extends: r.extendsText,
-        props: r.members.map((m) => ownProp(m, sf, aliases, defaults)),
+        props: r.members.map((m) => ownProp(m, sf, aliases, defaults, deprecatedTypes)),
         htmlAttributes: inherit ? { element: inherit.element, from: inherit.iface, omit: inherit.omit } : null,
       };
     });
@@ -372,9 +402,10 @@ function parseWords(file) {
   );
   const items = type.type.members.filter(ts.isPropertySignature).map((m) => {
     const name = m.name.getText(sf).replace(/^"|"$/g, "");
-    if (!defaultOf.has(name)) fail(`${rel(file)}: ${constName} has no English default for ${name}`);
+    // An optional key (Rating's stars) may have no default: nothing is shown until the product gives it.
+    if (!defaultOf.has(name) && !m.questionToken) fail(`${rel(file)}: ${constName} has no English default for ${name}`);
     const doc = ts.getJSDocCommentsAndTags(m).map((d) => (typeof d.comment === "string" ? d.comment : "")).join(" ").replace(/\s+/g, " ").trim();
-    return { name, type: m.type ? m.type.getText(sf) : "string", description: doc, default: defaultOf.get(name) };
+    return { name, type: m.type ? m.type.getText(sf) : "string", ...(m.questionToken ? { optional: true } : {}), description: doc, default: defaultOf.has(name) ? defaultOf.get(name) : null };
   });
   return { type: type.name.text, defaults: constName, provider: `${type.name.text}Provider`, items };
 }
@@ -420,6 +451,7 @@ function parseComponent(file, propsTypeName) {
   const text = readFileSync(file, "utf8");
   const sf = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
   const aliases = new Map(); // type alias name -> union values
+  const deprecatedTypes = new Set(); // type aliases marked @deprecated: old names kept for one release
   const consts = new Map(); // const name -> initializer node
   let propsType = null;
   let defaults = new Map();
@@ -431,7 +463,8 @@ function parseComponent(file, propsTypeName) {
   const warnings = [];
 
   const visit = (n) => {
-    if (ts.isTypeAliasDeclaration(n)) {
+    if (ts.isTypeAliasDeclaration(n) && isDeprecated(n)) deprecatedTypes.add(n.name.text);
+    else if (ts.isTypeAliasDeclaration(n)) {
       if (ts.isUnionTypeNode(n.type) && n.type.types.every((t) => ts.isLiteralTypeNode(t) && ts.isStringLiteral(t.literal))) {
         aliases.set(n.name.text, n.type.types.map((t) => t.literal.text));
       }
@@ -492,7 +525,9 @@ function parseComponent(file, propsTypeName) {
   const parts = ts.isIntersectionTypeNode(propsType) ? propsType.types : [propsType];
   const literal = parts.find(ts.isTypeLiteralNode);
   const extendsText = parts.filter((p) => !ts.isTypeLiteralNode(p)).map((p) => p.getText(sf));
-  const own = literal.members.filter(ts.isPropertySignature).map((m) => ownProp(m, sf, aliases, defaults));
+  // A @deprecated prop (an old name kept for one release) is accepted by the code but left out of the
+  // spec: its propAliases entry points lint:usage at the new name.
+  const own = literal.members.filter((m) => ts.isPropertySignature(m) && !isDeprecated(m)).map((m) => ownProp(m, sf, aliases, defaults, deprecatedTypes));
 
   // Object literal of string-keyed objects, e.g. `const colours = { primary: { bg: "bg-primary" } }`.
   const objectOf = (name) => {
@@ -508,7 +543,7 @@ function parseComponent(file, propsTypeName) {
   const baseInit = consts.get("base");
   const baseText = baseInit ? baseInit.getText(sf) : "";
 
-  return { aliases, own, extendsText, defaults, colours, sizes: classesOf("sizes"), paddingX: classesOf("paddingX"), baseText, warnings };
+  return { aliases, deprecatedTypes, own, extendsText, defaults, colours, sizes: classesOf("sizes"), paddingX: classesOf("paddingX"), baseText, warnings };
 }
 
 // ---- Classes -> tokens ------------------------------------------------------------------------------
@@ -544,7 +579,14 @@ function build({ id, source, propsType, meta }, react) {
   if (!existsSync(file)) fail(`${rel(metaFile)}: component source ${source} does not exist`);
   const c = parseComponent(file, propsType);
   const pascal = pascalOf(id);
-  const variantValues = c.aliases.get(`${pascal}Variant`) ?? [];
+  // The axis the spec's "variants" (guidance and colour tokens) describe: the variant prop, or the
+  // prop the meta names in variantsProp when the colour table is keyed by another axis (Badge and
+  // Alert by tone, EmptyState by kind: DESIGN.md, Naming). Values from the <Name><Axis> union.
+  const variantsProp = meta.variantsProp ?? "variant";
+  const variantValues = c.aliases.get(`${pascal}${variantsProp[0].toUpperCase()}${variantsProp.slice(1)}`) ?? [];
+  // The component whose props are the spec's top-level props, when it is not the root export
+  // (Drawer's are DrawerContent's): propsOf. The root and every other part go in "parts".
+  const propsOf = meta.propsOf ?? meta.name;
   // Sizes: the <Name>Size union, or the values of the size prop (Input: ControlSize from field.tsx).
   const sizeValues = c.aliases.get(`${pascal}Size`) ?? c.own.find((p) => p.name === "size")?.values ?? [];
   const metaVariants = meta.variants ?? {};
@@ -616,7 +658,7 @@ function build({ id, source, propsType, meta }, react) {
     // The focus ring: border-focus, or the table's ring (border-focus-error on the red variants).
     tokensByState["focus-visible"] = { ...tokensByState.default, outline: colourRef(col.ring ?? "border-focus") };
     if (meta.states?.loading) tokensByState.loading = tokensByState.default;
-    return { name: v, default: c.defaults.get("variant") === v, ...metaVariants[v], tokens: tokensByState };
+    return { name: v, default: c.defaults.get(variantsProp) === v || c.own.find((p) => p.name === variantsProp)?.default === v, ...metaVariants[v], tokens: tokensByState };
   });
   for (const v of variants) for (const s of Object.values(v.tokens)) for (const [part, r] of Object.entries(s)) if (part !== "shadow" && r.token && !r.gradient && !isSemanticColour(r.token)) fail(`${v.name} uses primitive ${r.token}`);
 
@@ -660,7 +702,10 @@ function build({ id, source, propsType, meta }, react) {
   });
 
   // Parts: every other component the file exports, with its props and element attributes.
-  const parts = parseParts(file, meta.name, c.aliases, react);
+  // A part's old prop names (TopBarNotifications label ...): spec-meta partPropAliases, by part name.
+  const partAliases = meta.partPropAliases ?? {};
+  const parts = parseParts(file, propsOf, c.aliases, react, c.deprecatedTypes).map((p) => (partAliases[p.name] ? { ...p, propAliases: partAliases[p.name] } : p));
+  for (const name of Object.keys(partAliases)) if (!parts.some((p) => p.name === name)) fail(`${rel(metaFile)}: partPropAliases names ${name}, which is not a part of ${source}`);
   const words = parseWords(file);
   const htmlAttributeSets = Object.fromEntries([...new Set(parts.map((p) => p.htmlAttributes?.from).filter(Boolean))].sort().map((iface) => [iface, attributeSet(iface, react)]));
 
@@ -681,6 +726,7 @@ function build({ id, source, propsType, meta }, react) {
 
   return {
     name: meta.name,
+    ...(propsOf !== meta.name ? { propsOf } : {}),
     ...(meta.title ? { title: meta.title } : {}),
     id,
     status: meta.status,
@@ -710,6 +756,7 @@ function build({ id, source, propsType, meta }, react) {
     props: [...c.own, ...inherited],
     parts,
     ...(words ? { words } : {}),
+    ...(variantsProp !== "variant" ? { variantsProp } : {}),
     variants,
     sizes,
     states,
@@ -895,8 +942,8 @@ function componentsBlock(comps) {
     "|---|---|---|---|---|",
     ...rows,
     "",
-    ...(drafts.length ? [`In progress (draft, do not use yet): ${drafts.join(", ")}.`, ""] : []),
-    `Not in the system yet: ${missing.length ? missing.join(", ") : "none"}. Report the need; do not build them.`,
+    ...(drafts.length ? [`Draft, not for products until approved: ${drafts.join(", ")}.`, ""] : []),
+    `Not in the system: ${missing.length ? missing.join(", ") : "none"}. Report the need; do not build them.`,
     END,
   ].join("\n");
 }

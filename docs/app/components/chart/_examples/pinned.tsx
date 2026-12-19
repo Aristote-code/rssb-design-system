@@ -32,7 +32,7 @@ export function PinnedMonth() {
             <p className="m-0 text-feature-bold text-primary tabular-nums">RWF {(d.values.paid ?? 0).toLocaleString("en-US")}</p>
             {d.change ? (
               <PopoverStatusRow label="Change">
-                <Badge variant={d.change.tone}>{d.change.label}</Badge>
+                <Badge tone={d.change.tone}>{d.change.label}</Badge>
               </PopoverStatusRow>
             ) : null}
           </PopoverBody>

@@ -306,7 +306,7 @@ export default function PageHeaderPage() {
       notes: [
         <>
           A record that is not a person takes <Code>icon</Code>: a bulk RSSB icon on a 64 round bg-primary-subtle holder in place of the avatar. The case
-          status comes from badgeStatusVariants; the decision buttons sit at the end, with the rest in a menu before them.
+          status comes from badgeStatusTones; the decision buttons sit at the end, with the rest in a menu before them.
         </>,
       ],
       code: source("record-case-review"),

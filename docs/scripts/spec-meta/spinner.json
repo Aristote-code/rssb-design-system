@@ -39,7 +39,7 @@
   },
   "inheritedProps": {
     "className": {
-      "description": "Layout only (margin, alignment in its region). Never colour, size or font: tone and size set them."
+      "description": "Layout only (margin, alignment in its region). Never colour, size or font: variant and size set them."
     },
     "aria-live": {
       "description": "Leave it: role=\"status\" is already a polite live region."
@@ -55,7 +55,7 @@
     "Region indicators wait LOADING_DELAY_MS (1000 ms) before they appear and stay at least LOADING_MIN_VISIBLE_MS (500 ms): use useLoadingDelay, so fast answers never flash a spinner.",
     "When loading ends, the content replaces the spinner. Announce the result only when it is not visible where focus is (\"Statement ready\" in a role=\"status\" message).",
     "Under prefers-reduced-motion the arc stops turning (motion-safe:animate-spin); the words still say it is loading.",
-    "The brand arc (bg-progress) is at least 3:1 against its bg-muted ring and the page, surface and raised fills in both themes; the label is text-secondary.",
+    "The primary arc (bg-progress) is at least 3:1 against its bg-muted ring and the page, surface and raised fills in both themes; the label is text-secondary.",
     "Never inside a Button: Button loading sets aria-busy and keeps the button's name."
   ],
   "related": [
@@ -83,11 +83,11 @@
     "title": "label",
     "hideLabel": "showLabel={false}",
     "labelHidden": "showLabel={false}",
-    "color": "tone",
-    "variant": "tone",
+    "color": "variant",
     "isLoading": "nothing: render the Spinner only while loading (useLoadingDelay)",
     "delay": "useLoadingDelay(loading)",
-    "type": "nothing: one drawing"
+    "type": "nothing: one drawing",
+    "tone": "variant; brand is now primary"
   },
   "valueAliases": {
     "size": {
@@ -100,9 +100,9 @@
       "large": "24",
       "xl": "24"
     },
-    "tone": {
-      "primary": "brand",
-      "default": "brand",
+    "variant": {
+      "brand": "primary",
+      "default": "primary",
       "inherit": "current",
       "currentColor": "current"
     }

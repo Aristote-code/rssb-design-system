@@ -8,7 +8,7 @@ export function ToastStack() {
   return (
     <ol className="grid gap-8">
       <li>
-        <Toast variant="success" title="Bank details saved" description="Pension payments go to Bank of Kigali, account ending 4821." onDismiss={() => {}} />
+        <Toast tone="success" title="Bank details saved" description="Pension payments go to Bank of Kigali, account ending 4821." onDismiss={() => {}} />
       </li>
       <li>
         <Toast

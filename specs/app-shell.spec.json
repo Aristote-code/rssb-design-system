@@ -65,14 +65,6 @@
       "description": "The Side navigation's content: SideNavigationHeader, one or more SideNavigationSection, SideNavigationFooter. Not for public."
     },
     {
-      "name": "navigationLabel",
-      "type": "string",
-      "default": "Main",
-      "required": false,
-      "source": "own",
-      "description": "The navigation landmarks' name. Default \"Main\"; from the translation files."
-    },
-    {
       "name": "bottomNavigation",
       "type": "ReactNode",
       "default": null,
@@ -243,7 +235,7 @@
       {
         "name": "skipLink",
         "type": "string",
-        "description": "The skip link.",
+        "description": "The skip link: \"Skip to main content\".",
         "default": "Skip to main content"
       },
       {
@@ -253,27 +245,33 @@
         "default": "Page content"
       },
       {
+        "name": "navigation",
+        "type": "string",
+        "description": "The name of the navigation landmarks (the Side navigation and the Bottom navigation): \"Main\".",
+        "default": "Main"
+      },
+      {
         "name": "collapseMenu",
         "type": "string",
-        "description": "The Side navigation's collapse and expand buttons (staff).",
+        "description": "The Side navigation's collapse button while the panel is open (staff): \"Collapse menu\".",
         "default": "Collapse menu"
       },
       {
         "name": "expandMenu",
         "type": "string",
-        "description": "",
+        "description": "The same button while the panel is collapsed (staff): \"Expand menu\".",
         "default": "Expand menu"
       },
       {
         "name": "closeMenu",
         "type": "string",
-        "description": "The Side navigation drawer's close button and its title for screen readers (staff and employer, below 1024).",
+        "description": "The Side navigation drawer's close button (staff and employer, below 1024): \"Close menu\".",
         "default": "Close menu"
       },
       {
         "name": "menu",
         "type": "string",
-        "description": "",
+        "description": "The Side navigation drawer's title for screen readers: \"Menu\".",
         "default": "Menu"
       }
     ]
@@ -548,7 +546,7 @@
   "accessibility": [
     "The Skip link is the first focusable element: Tab once, then Enter, and focus is in the main region (WCAG 2.4.1 Bypass blocks). Its words come from text.skipLink.",
     "Keyboard order: the Skip link, the Side navigation (or, below 1024, the Top bar's Menu button), the Top bar, then the page.",
-    "One <main id=\"main\" tabIndex={-1}> per page; the Top bar's <header> is the banner; the Side navigation and the Bottom navigation are <nav> landmarks named by navigationLabel and never shown at the same time; a public page's <footer> is the contentinfo landmark.",
+    "One <main id=\"main\" tabIndex={-1}> per page; the Top bar's <header> is the banner; the Side navigation and the Bottom navigation are <nav> landmarks named by text.navigation and never shown at the same time; a public page's <footer> is the contentinfo landmark.",
     "One h1 per page: the PageHeader's title. The Top bar carries no h1 inside the shell unless the screen has no PageHeader.",
     "After a client-side route change, useRouteFocus(pathname) moves focus to the page's h1 (or the main region), so a screen reader announces the new page and the next Tab starts in it.",
     "Below 1024 the Side navigation is a modal drawer (APG Dialog (Modal)): focus moves in and is trapped; Escape, the scrim, the close button or a link closes it and focus returns to the Menu button.",
@@ -612,7 +610,8 @@
     "sidebarCollapsed": "collapsed",
     "mini": "collapsed",
     "rail": "collapsed",
-    "frame": "contained"
+    "frame": "contained",
+    "navigationLabel": "text={{ navigation: \"...\" }}"
   },
   "valueAliases": {
     "variant": {

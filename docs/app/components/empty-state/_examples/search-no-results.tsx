@@ -49,7 +49,7 @@ export function MemberSearch() {
       ) : (
         <EmptyState media={<NoResultsIllustration />}
           size="sm"
-          variant="no-results"
+          kind="no-results"
           title={`No members match “${query.trim()}”`}
           description="Check the spelling, or search by member ID."
           actions={

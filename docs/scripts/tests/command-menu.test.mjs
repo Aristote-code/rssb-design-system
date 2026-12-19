@@ -15,7 +15,7 @@
 // 5. Layout and colours: 640 wide (dialog-lg-width) at 1440, full width minus 16 a side at 390;
 //    results at least 40 tall; the key bar shows from 640 only; highlight bg-primary-subtle with
 //    text-link (light and dark).
-// 6. No console errors on the page and fixtures; axe (AXE_PATH).
+// 6. No console errors on the page and fixtures; axe.
 import { axe, check, done, loadPlaywright, noConsoleErrors, open, registryUsesPreset, section } from "./_lib.mjs";
 
 const PAGE = "/components/command-menu";

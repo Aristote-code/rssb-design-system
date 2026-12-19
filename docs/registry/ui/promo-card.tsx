@@ -10,7 +10,7 @@
  *   <SideNavigationFooter
  *     promo={
  *       <PromoCard
- *         size="compact"
+ *         variant="compact"
  *         title="Want to go further?"
  *         description="Contribute voluntarily and build a stronger pension."
  *         action={<Button variant="on-brand" asChild><a href="/voluntary">Start contributing</a></Button>}
@@ -20,7 +20,7 @@
  *   >…</SideNavigationFooter>
  *
  *   // In the content, a banner:
- *   <PromoCard size="banner" title="Save for your retirement" description="…" action={<Button variant="on-brand">Join the scheme</Button>} media={<img src="…" alt="" />} />
+ *   <PromoCard variant="banner" title="Save for your retirement" description="…" action={<Button variant="on-brand">Join the scheme</Button>} media={<img src="…" alt="" />} />
  *
  * Anatomy (the RSSB member portal's "Want to go further?" card and its "Voluntary Scheme" banner):
  *   compact  bg-gradient-brand, radius-md, the hard indigo underline (shadow-brand-underline),
@@ -46,11 +46,13 @@ import { Button } from "./button";
 import { Icon } from "./icon";
 
 /** compact: the side menu's card, at the foot of the menu. banner: one band in the content. */
-export type PromoCardSize = "compact" | "banner";
+export type PromoCardVariant = "compact" | "banner";
+/** @deprecated Use PromoCardVariant. Removed in the next minor version. */
+export type PromoCardSize = PromoCardVariant;
 
 /**
  * Colour classes per part, read by npm run check:contrast (every word against every stop of the
- * gradient) and npm run specs. Both sizes sit on the brand gradient.
+ * gradient) and npm run specs. Both variants sit on the brand gradient.
  */
 const colours = {
   compact: {
@@ -63,7 +65,7 @@ const colours = {
   },
 };
 
-const sizes: Record<PromoCardSize, string> = {
+const variants: Record<PromoCardVariant, string> = {
   compact: "rounded-md shadow-brand-underline p-16 gap-12",
   banner: "rounded-xl p-16 gap-16 sm:p-24",
 };
@@ -81,9 +83,18 @@ function neighbourOf(el: HTMLElement): HTMLElement | null {
   return after ?? before ?? null;
 }
 
+/** The Promo card's own words, from the translation files. English by default. */
+export type PromoCardText = {
+  /** The accessible name of the Dismiss button: "Dismiss" (Kinyarwanda "Funga", French "Fermer"). */
+  dismiss: string;
+};
+export const defaultPromoCardText: PromoCardText = {
+  dismiss: "Dismiss",
+};
+
 export type PromoCardProps = Omit<React.HTMLAttributes<HTMLElement>, "title" | "children"> & {
   /** compact: the side menu's card (SideNavigationFooter promo). banner: one band in the content. */
-  size: PromoCardSize;
+  variant: PromoCardVariant;
   /** A short invitation, sentence case, no full stop: "Want to go further?". */
   title: string;
   /** One sentence on what the person gets: "Contribute voluntarily and build a stronger pension." */
@@ -96,18 +107,31 @@ export type PromoCardProps = Omit<React.HTMLAttributes<HTMLElement>, "title" | "
   dismissible?: boolean;
   /** Called after the card is dismissed: remember it, so it does not come back. */
   onDismiss?: () => void;
-  /** The Dismiss button's name, from the translation files. Default "Dismiss". */
+  /** The Promo card's own words (the Dismiss button's name), from the translation files; English by default. */
+  text?: Partial<PromoCardText>;
+  /** @deprecated Use text.dismiss. Removed in the next minor version. */
   dismissLabel?: string;
   /** The title's element: "p" (default in the compact card, which sits in the menu) or a heading at the level the page needs ("h2", the banner's default). */
   titleAs?: "p" | "h2" | "h3";
 };
 
+/** @deprecated The props before variant, with size in its place: use variant. Removed in the next minor version. */
+type PromoCardLegacyProps = Omit<PromoCardProps, "variant"> & {
+  /** @deprecated Use variant. Removed in the next minor version. */
+  size: PromoCardSize;
+  variant?: PromoCardVariant;
+};
+
 /** One invitation on the brand gradient with one action: the side menu's card, or a banner in the content. */
-export const PromoCard = React.forwardRef<HTMLElement, PromoCardProps>(function PromoCard(
-  { size, title, description, action, media, dismissible: dismissibleProp, onDismiss, dismissLabel = "Dismiss", titleAs, id, className, ...props },
+export const PromoCard = React.forwardRef<HTMLElement, PromoCardProps | PromoCardLegacyProps>(function PromoCard(
+  { variant: variantProp, size, title, description, action, media, dismissible: dismissibleProp, onDismiss, text: textProp, dismissLabel, titleAs, id, className, ...props }: Omit<PromoCardProps, "variant"> & { variant?: PromoCardVariant; size?: PromoCardSize },
   ref,
 ) {
-  const compact = size === "compact";
+  // size is the deprecated name of variant, kept for one release; variant wins.
+  const variant = variantProp ?? (size as PromoCardVariant);
+  // The words: text wins over the old dismissLabel.
+  const text: PromoCardText = { ...defaultPromoCardText, ...(dismissLabel !== undefined ? { dismiss: dismissLabel } : {}), ...textProp };
+  const compact = variant === "compact";
   const dismissible = dismissibleProp ?? compact;
   const [gone, setGone] = React.useState(false);
   const local = React.useRef<HTMLElement | null>(null);
@@ -131,7 +155,7 @@ export const PromoCard = React.forwardRef<HTMLElement, PromoCardProps>(function 
   };
 
   const Title = titleAs ?? (compact ? "p" : "h2");
-  const c = colours[size];
+  const c = colours[variant];
   const Root = compact ? "div" : "section";
   return (
     <Root
@@ -140,9 +164,9 @@ export const PromoCard = React.forwardRef<HTMLElement, PromoCardProps>(function 
       role={compact ? "group" : undefined}
       aria-labelledby={titleId}
       data-rssb="promo-card"
-      data-size={size}
+      data-variant={variant}
       {...props}
-      className={cn("relative flex min-w-0 font-sans", compact ? "flex-col" : "flex-row items-center", sizes[size], c.bg, c.fg, className)}
+      className={cn("relative flex min-w-0 font-sans", compact ? "flex-col" : "flex-row items-center", variants[variant], c.bg, c.fg, className)}
     >
       <div className={cn("flex min-w-0 flex-1 flex-col items-start", compact ? "gap-12" : "gap-16")}>
         <div className={cn("flex min-w-0 flex-col gap-4 self-stretch break-words", dismissible && "pe-32")}>
@@ -164,7 +188,7 @@ export const PromoCard = React.forwardRef<HTMLElement, PromoCardProps>(function 
       ) : null}
       {dismissible ? (
         <div className={cn("absolute flex", compact ? "end-8 top-8" : "end-12 top-12")}>
-          <Button type="button" variant="on-brand-ghost" size="sm" iconOnly aria-label={dismissLabel} data-part="dismiss" onClick={dismiss}>
+          <Button type="button" variant="on-brand-ghost" size="sm" iconOnly aria-label={text.dismiss} data-part="dismiss" onClick={dismiss}>
             <Icon name="close" />
           </Button>
         </div>

@@ -103,36 +103,12 @@
       "description": "The landmark's name. Default \"Main\"."
     },
     {
-      "name": "collapseLabel",
-      "type": "string",
-      "default": "Collapse menu",
+      "name": "text",
+      "type": "Partial<SideNavigationText>",
+      "default": null,
       "required": false,
       "source": "own",
-      "description": "The collapse button's names, from the translation files."
-    },
-    {
-      "name": "expandLabel",
-      "type": "string",
-      "default": "Expand menu",
-      "required": false,
-      "source": "own",
-      "description": ""
-    },
-    {
-      "name": "closeLabel",
-      "type": "string",
-      "default": "Close menu",
-      "required": false,
-      "source": "own",
-      "description": "The drawer's close button's name and the drawer's title, from the translation files."
-    },
-    {
-      "name": "drawerTitle",
-      "type": "string",
-      "default": "Menu",
-      "required": false,
-      "source": "own",
-      "description": ""
+      "description": "The words, from the translation files (text.collapse and text.expand, the collapse button's names; text.close and text.drawerTitle, the drawer's close button and title); English by default."
     },
     {
       "name": "className",
@@ -202,12 +178,12 @@
       ],
       "props": [
         {
-          "name": "label",
-          "type": "string",
-          "default": "Menu",
+          "name": "text",
+          "type": "Partial<SideNavigationText>",
+          "default": null,
           "required": false,
           "source": "own",
-          "description": "The visible word on the button. Default \"Menu\"; from the translation files (\"Menu\" in Kinyarwanda and French too)."
+          "description": "The words, from the translation files (text.menu, the visible word on the button); English by default."
         }
       ],
       "htmlAttributes": {
@@ -216,6 +192,9 @@
         "omit": [
           "children"
         ]
+      },
+      "propAliases": {
+        "label": "text={{ menu: \"...\" }}"
       }
     },
     {
@@ -267,20 +246,12 @@
           "description": "The other RSSB products this person can open (officers move between the claims desk, compliance and benefits tools). Adds the app switcher: a ghost icon Button (category) at the end of the header that opens a menu of the products. Two or more, the current one among them."
         },
         {
-          "name": "appsLabel",
-          "type": "string",
-          "default": "Switch product",
+          "name": "text",
+          "type": "Partial<SideNavigationText>",
+          "default": null,
           "required": false,
           "source": "own",
-          "description": "The app switcher Button's name and the menu's heading. Default \"Switch product\"; from the translation files."
-        },
-        {
-          "name": "currentLabel",
-          "type": "string",
-          "default": "Current",
-          "required": false,
-          "source": "own",
-          "description": "Read after the current product in the menu. Default \"Current\"."
+          "description": "The words, from the translation files (text.switchProduct, the app switcher's name and heading; text.current, read after the current product); English by default."
         }
       ],
       "htmlAttributes": {
@@ -290,6 +261,10 @@
           "children",
           "title"
         ]
+      },
+      "propAliases": {
+        "appsLabel": "text={{ switchProduct: \"...\" }}",
+        "currentLabel": "text={{ current: \"...\" }}"
       }
     },
     {
@@ -510,6 +485,55 @@
       }
     }
   ],
+  "words": {
+    "type": "SideNavigationText",
+    "defaults": "defaultSideNavigationText",
+    "provider": "SideNavigationTextProvider",
+    "items": [
+      {
+        "name": "menu",
+        "type": "string",
+        "description": "SideNavigationTrigger: the visible word on the button that opens the drawer: \"Menu\" (the same in Kinyarwanda and French).",
+        "default": "Menu"
+      },
+      {
+        "name": "drawerTitle",
+        "type": "string",
+        "description": "SideNavigation: the drawer's title, for screen readers: \"Menu\".",
+        "default": "Menu"
+      },
+      {
+        "name": "close",
+        "type": "string",
+        "description": "SideNavigation: the name of the drawer's close button: \"Close menu\".",
+        "default": "Close menu"
+      },
+      {
+        "name": "collapse",
+        "type": "string",
+        "description": "SideNavigation collapsible: the name of the collapse button while the panel is open: \"Collapse menu\".",
+        "default": "Collapse menu"
+      },
+      {
+        "name": "expand",
+        "type": "string",
+        "description": "SideNavigation collapsible: the name of the same button while the panel is collapsed: \"Expand menu\".",
+        "default": "Expand menu"
+      },
+      {
+        "name": "switchProduct",
+        "type": "string",
+        "description": "SideNavigationHeader: the app switcher Button's name and the menu's heading: \"Switch product\".",
+        "default": "Switch product"
+      },
+      {
+        "name": "current",
+        "type": "string",
+        "description": "SideNavigationHeader: read after the current product in the app switcher: \"Current\".",
+        "default": "Current"
+      }
+    ]
+  },
   "variants": [],
   "sizes": [],
   "states": [
@@ -551,7 +575,7 @@
     {
       "name": "app-switcher",
       "trigger": "apps on SideNavigationHeader (two or more products).",
-      "behaviour": "A ghost icon Button md (category) at the end of the header, under the logo when collapsed, opening a Dropdown menu: appsLabel as the group heading, then each product as a link with its 16 icon, the current one with \"Current\" at the end."
+      "behaviour": "A ghost icon Button md (category) at the end of the header, under the logo when collapsed, opening a Dropdown menu: text.switchProduct as the group heading, then each product as a link with its 16 icon, the current one with \"Current\" at the end."
     }
   ],
   "slots": [
@@ -570,7 +594,7 @@
     "Collapsed: labels are visually hidden, not removed, so each link keeps its name (and count); a tooltip shows the label on hover and keyboard focus. The collapse button is named \"Collapse menu\" / \"Expand menu\" with aria-expanded and aria-controls, and keeps focus after it changes.",
     "Items are at least 48 tall (control-lg-height: space-12 above and below a 24 line), space-4 apart, and fill the panel's width; long Kinyarwanda and French labels wrap, never cut.",
     "Motion (width change, drawer slide, chevron turn) is duration-fast with ease-standard and off under reduced motion.",
-    "The app switcher is an APG menu button named by appsLabel (\"Switch product\"); its items are links (role menuitem) to each product, the current one with aria-current=\"page\" and \"Current\" read as part of its name."
+    "The app switcher is an APG menu button named by text.switchProduct (\"Switch product\"); its items are links (role menuitem) to each product, the current one with aria-current=\"page\" and \"Current\" read as part of its name."
   ],
   "devWarnings": [
     "SideNavigation: wrap the app shell in <SideNavigationProvider> so the Menu button can open the drawer below 1024, or set mode=\"panel\".",
@@ -641,7 +665,11 @@
     "search": "nothing: search belongs in the TopBar (TopBarSearchTrigger)",
     "appSwitcher": "apps (on SideNavigationHeader)",
     "products": "apps (on SideNavigationHeader)",
-    "workspaces": "apps (on SideNavigationHeader)"
+    "workspaces": "apps (on SideNavigationHeader)",
+    "collapseLabel": "text={{ collapse: \"...\" }}",
+    "expandLabel": "text={{ expand: \"...\" }}",
+    "closeLabel": "text={{ close: \"...\" }}",
+    "drawerTitle": "text={{ drawerTitle: \"...\" }}"
   },
   "valueAliases": {
     "mode": {

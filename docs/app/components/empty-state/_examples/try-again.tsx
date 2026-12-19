@@ -47,7 +47,7 @@ export function MembersRetry() {
       ) : (
         <EmptyState media={<CouldNotLoadIllustration />}
           size="sm"
-          variant="error"
+          kind="error"
           titleAs="h3"
           title="Members could not load"
           description="Check your connection and try again. If it keeps happening, contact RSSB support."

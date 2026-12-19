@@ -8,7 +8,7 @@
 // 2. Pointer: a remove button removes its Tag; a paste is split.
 // 3. ARIA and form: the input is named by the label, the Tags are a named group, hidden inputs.
 // 4. Sizes and states: least heights 36/40/48, error and disabled, light and dark, 390.
-// 5. No console errors; axe (AXE_PATH).
+// 5. No console errors; axe.
 import { axe, check, done, loadPlaywright, noConsoleErrors, open, registryUsesPreset, section } from "./_lib.mjs";
 
 const PAGE = "/components/tag-input";

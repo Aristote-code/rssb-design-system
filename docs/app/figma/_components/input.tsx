@@ -14,9 +14,11 @@ import { Badge } from "@/registry/ui/badge";
 import { Button } from "@/registry/ui/button";
 import { Card, CardHeader, CardTitle } from "@/registry/ui/card";
 import { FieldTextProvider, type ControlSize, type FieldText } from "@/registry/ui/field";
+import { InfoTip } from "@/registry/ui/info-tip";
 import { Input, type InputProps } from "@/registry/ui/input";
 import { PageHeader } from "@/registry/ui/page-header";
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "@/registry/ui/table";
+import { TableToolbar } from "@/registry/ui/table-toolbar";
 import {
   Block,
   Callout,
@@ -46,21 +48,22 @@ import { tokenValue, type Spec } from "../_lib/source";
 import { liveDonts } from "./input-donts";
 
 /* Sizes and states come from the spec, in its order (one order on the whole page). */
-type State = "default" | "hover" | "focus" | "error" | "disabled" | "read-only";
+type State = "default" | "hover" | "focus" | "error" | "success" | "disabled" | "read-only";
 const statesOf = (spec: Spec) => spec.states.map((s) => s.name as State);
 const heightOf = (z: Record<string, unknown>) => `${parseInt(String((z.height as { value: string }).value), 10)}px`;
 /* The type values in a designer's words. */
 const TYPE_WORDS: Record<string, string> = { text: "text", email: "email", tel: "phone number", password: "password", url: "web address" };
 
-/* The slot options, each with the words it has in RSSB screens. */
-const OPTIONS = ["plain", "icon", "leading", "trailing", "password"] as const;
+/* The slot options, each with the words it has in RSSB screens. A success names what the system checked (rule 16). */
+const OPTIONS = ["plain", "icon", "leading", "trailing", "end-icon", "password"] as const;
 type Option = (typeof OPTIONS)[number];
-const OPTION: Record<Option, { title: string; props: Partial<InputProps> & { label: string }; hint: string; value: string; wrong: string; error: string }> = {
-  plain: { title: "Text", props: { label: "Member ID", inputMode: "numeric" }, hint: "8 digits, on your card", value: "40021734", wrong: "4002173", error: "Enter all 8 digits" },
-  icon: { title: "Leading icon", props: { label: "Phone number", type: "tel", leadingIcon: "call" }, hint: "Mobile or landline", value: "0788 123 456", wrong: "0788 12", error: "Enter a full phone number" },
-  leading: { title: "Leading text", props: { label: "Amount in RWF", leadingText: "RWF", inputMode: "numeric" }, hint: "At least 1,000", value: "45,000", wrong: "450", error: "Enter at least 1,000" },
-  trailing: { title: "Trailing text", props: { label: "Contribution rate in %", trailingText: "%", inputMode: "decimal" }, hint: "Of the gross salary", value: "6", wrong: "60", error: "Enter a rate up to 20" },
-  password: { title: "Password", props: { label: "Password", type: "password", autoComplete: "current-password" }, hint: "At least 8 characters", value: "Kigali2026", wrong: "Kigali", error: "Use at least 8 characters" },
+const OPTION: Record<Option, { title: string; props: Partial<InputProps> & { label: string }; hint: string; value: string; wrong: string; error: string; success: string }> = {
+  plain: { title: "Text", props: { label: "Member ID", inputMode: "numeric" }, hint: "8 digits, on your card", value: "40021734", wrong: "4002173", error: "Enter all 8 digits", success: "Found in the member register" },
+  icon: { title: "Leading icon", props: { label: "Phone number", type: "tel", leadingIcon: "call" }, hint: "Mobile or landline", value: "0788 123 456", wrong: "0788 12", error: "Enter a full phone number", success: "Registered with MTN MoMo" },
+  leading: { title: "Leading text", props: { label: "Amount in RWF", leadingText: "RWF", inputMode: "numeric" }, hint: "At least 1,000", value: "45,000", wrong: "450", error: "Enter at least 1,000", success: "Matches the amount due" },
+  trailing: { title: "Trailing text", props: { label: "Contribution rate in %", trailingText: "%", inputMode: "decimal" }, hint: "Of the gross salary", value: "6", wrong: "60", error: "Enter a rate up to 20", success: "Matches the employer's rate" },
+  "end-icon": { title: "Trailing icon", props: { label: "Health facility", trailingIcon: "hospital" }, hint: "Where you were treated", value: "CHUK", wrong: "CH", error: "Enter the facility's full name", success: "Found in the facility register" },
+  password: { title: "Password", props: { label: "Password", type: "password", autoComplete: "current-password" }, hint: "At least 8 characters", value: "Kigali2026", wrong: "Kigali", error: "Use at least 8 characters", success: "Meets every password rule" },
 };
 
 /* A disabled field says why in its hint (rule 12). */
@@ -77,6 +80,7 @@ function StateInput({ size = "md", state, option, className = "w-full" }: { size
       name={`figma-${option}`}
       hint={state === "error" ? undefined : state === "disabled" ? DISABLED_HINT : o.hint}
       error={state === "error" ? o.error : undefined}
+      success={state === "success" ? o.success : undefined}
       defaultValue={state === "default" ? undefined : state === "error" ? o.wrong : o.value}
       disabled={state === "disabled"}
       readOnly={state === "read-only"}
@@ -97,7 +101,7 @@ function StateInput({ size = "md", state, option, className = "w-full" }: { size
 
 export const DESCRIPTION = [
   "A labelled box for one line of text: a member ID, a phone number, an amount, a password. The label sits above the box and the hint or the error under it.",
-  "Three sizes match the buttons beside it. A leading icon, a leading or trailing text such as RWF, and the password's Show action are built in; every state, from hover to read-only, is drawn from tokens.",
+  "Three sizes match the buttons beside it. An icon at either end, a leading or trailing text such as RWF, the password's Show action and Copy on a read-only reference are built in; every state, from hover to success and read-only, is drawn from tokens.",
 ];
 
 export const HERO_ALT = "An abstract text field with a typing cursor";
@@ -154,6 +158,7 @@ export function OverviewStage() {
       {[
         { n: 6, node: <Input label="Member ID" hint="8 digits, on your RSSB membership card" required inputMode="numeric" defaultValue="40021734" tabIndex={-1} /> },
         { n: 7, node: <Input label="National ID number" error="Enter all 16 digits of your national ID" required inputMode="numeric" defaultValue="11985801234" tabIndex={-1} /> },
+        { n: 8, node: <Input label="National ID number" success="Matches the national ID register: Ineza Julie" required inputMode="numeric" defaultValue="1 1990 8 0012345 0 12" tabIndex={-1} /> },
       ].map(({ n, node }) => (
         <div key={n} className="flex items-end gap-16">
           <span className="flex h-icon-20 items-center">
@@ -175,6 +180,7 @@ export function overviewParts(): Part[] {
     { name: "Trailing text", description: "Optional fixed text such as RWF or %, in a muted grey. Screen readers skip it, so the label says the unit too." },
     { name: "Hint", description: "One sentence under the box: the format, or where to find the answer. Better than a placeholder." },
     { name: "Error message", description: "In place of the hint: what went wrong and how to fix it, with the error icon. The edge turns red." },
+    { name: "Success message", description: "In place of the hint, only after the system checked the value: what matched, with a green tick at the end of the box. The edge does not change." },
   ];
 }
 
@@ -187,13 +193,15 @@ export const RULES: Rule[] = [
   { title: "Numbers are text", text: "IDs and amounts are text fields with a number keyboard, never a number field, which drops leading zeros and changes on scroll." },
   { title: "Phone numbers in any format", text: "No fixed country code and no reformatting. The hint says how to enter a number from outside Rwanda." },
   { title: "Units in the label", text: "Screen readers skip leading and trailing text such as RWF, so the label says the unit too: Contribution amount in RWF." },
-  { title: "Passwords have Show built in", text: "A password field has its own Show and Hide action. No extra icon or button goes inside a box." },
+  { title: "Only built-in actions in the box", text: "A password field has its own Show and Hide action, and a read-only reference its Copy action. No other button goes inside a box. A decorative icon may sit at either end, but never a trailing icon with trailing text." },
   { title: "Size by context", text: "Medium for forms, pages and dialogs; large for forms on a phone; small only in dense desktop tables and toolbars. A field and the button beside it share one size." },
   { title: "Group one question's fields", text: "Fields that answer one question, such as a date of birth, sit in a group with one legend, one hint and one error; the parts that are right stay neutral." },
   { title: "Read-only is not disabled", text: "A read-only field can be focused and is sent, but not changed. A disabled field does not apply yet, says why in its hint, and is skipped." },
   { title: "Never restyle", text: "Only the field's width and placement may change, never its colours, height, padding, corners or font." },
   { title: "Translated words", text: "Labels, hints and errors are translated, and so are (Optional), Error, Show and Hide. Never fix the width of text." },
   { title: "Fill in what the browser knows", text: "Name, email, phone, password and date of birth fields let the browser offer what the person saved before." },
+  { title: "Success says what was checked", text: "Only after the system really checked the value, such as Matches the national ID register: Ineza Julie. Never Valid, OK or a lone tick, never on every filled field; it goes as soon as the value changes, and an error wins over it." },
+  { title: "Copy only what people type elsewhere", text: "Copy is for a read-only value people must type exactly in another place: a bank transfer reference, a payment code, a USSD code. It is quiet at rest, shows a tick for 2 seconds and says Copied." },
 ];
 
 /* Left out, invalid follows the error of the group the field is in. */
@@ -211,6 +219,11 @@ export const PROPERTY_NOTES: Record<string, string> = {
   invalid: "The red error look without a message of its own, for a field in a group whose error names it.",
   disabled: "Greyed out, cannot be focused and is not sent. Say why in the hint.",
   readOnly: "Shown with no fill: people can focus it and it is sent, but they cannot change it.",
+  info: "An info mark after the label that opens a short note, for a second, optional layer such as how a figure is worked out. Anything people need to answer goes in the hint.",
+  success: "What the system checked, in plain words: a green tick at the end of the box and the sentence in place of the hint. Only after a real check; an error wins over it.",
+  copyable: "With read-only only: a Copy action at the end of the box for a value people type somewhere else exactly, such as a payment reference or a USSD code.",
+  trailingIcon: "A decorative RSSB icon at the end of the box. Never with a trailing text; a success tick takes its place.",
+  text: "The Copy action's words (Copy, Copied, Could not copy), from the translation files.",
   leadingIcon: "A decorative RSSB icon at the start of the box.",
   leadingText: "Fixed text before the value, such as a currency. Screen readers skip it, so the label says it too.",
   trailingText: "Fixed text after the value, such as RWF or %. Screen readers skip it, so the label says it too.",
@@ -219,14 +232,15 @@ export const PROPERTY_NOTES: Record<string, string> = {
 };
 
 /* What changes in each state, for the token cards (the spec's state descriptions are written for developers). */
-/* The error card also shows the message colour and, as the error stays on focus, the focus ring. */
-export const STATE_EXTRA_TOKENS: Record<string, string[]> = { error: ["text-error", "border-focus"] };
+/* The error card also shows the message colour and, as the error stays on focus, the focus ring; the success card the tick's and sentence's colour. */
+export const STATE_EXTRA_TOKENS: Record<string, string[]> = { error: ["text-error", "border-focus"], success: ["text-success"] };
 
 export const STATE_NOTES: Record<string, string> = {
   default: "White fill, a soft grey edge with a light shadow, the value in the main text colour and any placeholder in a muted grey.",
   hover: "The edge turns indigo; nothing else changes.",
   focus: "The edge turns indigo and the focus ring appears around the box, from the keyboard or a click. With an error the edge stays red.",
   error: "A red edge at rest, on hover and on focus, and the message with the error icon in place of the hint. The value is kept.",
+  success: "A green tick at the end of the box and the sentence under it in green, in place of the hint. The edge does not change.",
   disabled: "A light grey fill, a pale edge, no shadow and faded text. The label keeps its colour.",
   "read-only": "No fill, a grey edge and the value in the main text colour. No hover change; it still takes focus.",
 };
@@ -272,7 +286,7 @@ export function MatrixFrame({ spec, theme }: { spec: DocSpec; theme?: "dark" }) 
 
 /* ---------- 05 properties ---------- */
 
-export const PROPERTY_ORDER = ["label", "hint", "error", "size", "type", "required", "hideNecessity", "invalid", "disabled", "readOnly", "leadingIcon", "leadingText", "trailingText", "inputMode", "placeholder"];
+export const PROPERTY_ORDER = ["label", "info", "hint", "error", "success", "size", "type", "required", "hideNecessity", "invalid", "disabled", "readOnly", "copyable", "leadingIcon", "leadingText", "trailingText", "trailingIcon", "inputMode", "placeholder"];
 
 const PROP_W = "w-[calc(var(--rssb-space-64)_*_4)]";
 const field = (props: InputProps) => <Input required tabIndex={-1} className={PROP_W} {...props} />;
@@ -283,6 +297,10 @@ export function propertyExamples(spec: Spec): Record<string, PropExample[]> {
       { caption: '"Member ID"', node: field({ label: "Member ID", inputMode: "numeric" }) },
       { caption: "with its unit", node: field({ label: "Contribution amount in RWF", inputMode: "numeric", trailingText: "RWF" }) },
     ],
+    info: [
+      { caption: "none", node: field({ label: "Gross monthly salary in RWF", inputMode: "numeric", trailingText: "RWF" }) },
+      { caption: "an InfoTip", node: field({ label: "Gross monthly salary in RWF", inputMode: "numeric", trailingText: "RWF", info: <InfoTip label="About gross salary" content="The salary before tax and contributions" /> }) },
+    ],
     hint: [
       { caption: "none", node: field({ label: "Full name" }) },
       { caption: '"8 digits, on your card"', node: field({ label: "Member ID", hint: "8 digits, on your card", inputMode: "numeric" }) },
@@ -290,6 +308,10 @@ export function propertyExamples(spec: Spec): Record<string, PropExample[]> {
     error: [
       { caption: "none", node: field({ label: "Member ID", hint: "8 digits, on your card", defaultValue: "40021734" }) },
       { caption: "a message", node: field({ label: "Member ID", error: "Enter all 8 digits", defaultValue: "4002173" }) },
+    ],
+    success: [
+      { caption: "none", node: field({ label: "National ID number", inputMode: "numeric", defaultValue: "1 1990 8 0012345 0 12" }) },
+      { caption: "what the register matched", node: field({ label: "National ID number", inputMode: "numeric", defaultValue: "1 1990 8 0012345 0 12", success: "Matches the national ID register: Ineza Julie" }) },
     ],
     size: spec.sizes.map((z) => z.name as ControlSize).map((s) => ({ caption: s, node: field({ label: "Member ID", size: s, defaultValue: "40021734" }) })),
     type: [
@@ -319,6 +341,10 @@ export function propertyExamples(spec: Spec): Record<string, PropExample[]> {
       { caption: "false", node: field({ label: "Employer", defaultValue: "Bank of Kigali" }) },
       { caption: "true", node: field({ label: "Employer", defaultValue: "Bank of Kigali", readOnly: true }) },
     ],
+    copyable: [
+      { caption: "false", node: field({ label: "Payment reference", readOnly: true, defaultValue: "PAY-2026-11-03318" }) },
+      { caption: "true, with read-only", node: field({ label: "Payment reference", readOnly: true, copyable: true, defaultValue: "PAY-2026-11-03318" }) },
+    ],
     leadingIcon: [
       { caption: "none", node: field({ label: "Phone number", type: "tel" }) },
       { caption: '"call"', node: field({ label: "Phone number", type: "tel", leadingIcon: "call" }) },
@@ -330,6 +356,10 @@ export function propertyExamples(spec: Spec): Record<string, PropExample[]> {
     trailingText: [
       { caption: "none", node: field({ label: "Contribution rate in %", inputMode: "decimal" }) },
       { caption: '"%"', node: field({ label: "Contribution rate in %", inputMode: "decimal", trailingText: "%" }) },
+    ],
+    trailingIcon: [
+      { caption: "none", node: field({ label: "Health facility" }) },
+      { caption: '"hospital"', node: field({ label: "Health facility", trailingIcon: "hospital" }) },
     ],
     inputMode: [
       { caption: '"numeric": IDs and amounts', node: field({ label: "Member ID", inputMode: "numeric", defaultValue: "40021734" }) },
@@ -501,13 +531,18 @@ const TEXT: Record<string, string> = {
   "An optional email, checked only when filled": "(Optional) shows because the field is not required. An empty value is never an error; a value is checked when someone leaves the field.",
   "A form on a phone": "Forms on a phone use the large size on every control, the button too, and the button may take the full width.",
   "Contact details with errors": "Each message comes from the form's checks; on submit, focus moves to the first field in error.",
+  "A number the system checked": "The check ran against the register, and the sentence says what matched. It goes as soon as the value changes.",
+  "A reference to copy": "A bank transfer needs the reference exactly as shown: read-only, with the Copy action at the end of the box.",
+  "A decorative icon at the end": "A trailing icon only decorates; screen readers skip it, so the label and hint carry the meaning.",
 };
 const FIX_TEXT: Record<string, string> = {
   "A hand-made field with the placeholder as its label": "The RSSB field draws the label, box, height and states. A placeholder disappears as people type, so the hint carries the format.",
   "Props from another library": "Use the RSSB field's own hint, error, required and size settings, and an error that says how to fix it.",
   "A number input for an amount": "A text field with a number keyboard, and the unit in the label.",
-  "A fixed country code and a button inside the box": "Any format, with a hint for numbers from abroad. No extra icon or button goes inside a box.",
+  "A fixed country code and a button inside the box": "Any format, with a hint for numbers from abroad. Only the built-in actions go inside a box: Show on a password, Copy on a read-only reference.",
   "An asterisk and a generic error": "No symbol: a required field has no mark, and screen readers are told it is required. The message says what to do.",
+  "A tick on every field": "No success on a value nobody checked. Keep it for a real check, and say what was checked.",
+  "A copy button on a value nobody needs to copy": "Plain read-only values, or a summary list. Copy only on a reference people type into another system.",
 };
 
 export function liveExamples(): LiveExamples {
@@ -521,6 +556,18 @@ export function liveExamples(): LiveExamples {
       "A number input for an amount": <Input label="Contribution amount in RWF" required inputMode="numeric" trailingText="RWF" className="w-full" />,
       "A fixed country code and a button inside the box": <Input label="Phone number" hint="For a number outside Rwanda, start with + and the country code" required type="tel" name="phone" autoComplete="tel" className="w-full" />,
       "An asterisk and a generic error": <Input label="Email address" required type="email" autoComplete="email" error="Enter an email address with an @, like name@example.com" className="w-full" />,
+      "A tick on every field": (
+        <div className={col}>
+          <Input label="Full name" required autoComplete="name" defaultValue="Ineza Julie" className="w-full" />
+          <Input label="Email address" type="email" autoComplete="email" defaultValue="julie@example.com" className="w-full" />
+        </div>
+      ),
+      "A copy button on a value nobody needs to copy": (
+        <div className={col}>
+          <Input label="Full name" readOnly defaultValue="Ineza Julie" className="w-full" />
+          <Input label="Date of birth" readOnly defaultValue="27 March 1985" className="w-full" />
+        </div>
+      ),
     },
     good: {
       "Contact details with errors": <ContactDetails />,
@@ -529,6 +576,11 @@ export function liveExamples(): LiveExamples {
       "Validate on submit, then as people fix": <FindMember />,
       "A field and a button in one toolbar row": <StatementFilter />,
       "Date of birth as one group": <DateOfBirth />,
+      "A number the system checked": (
+        <Input label="National ID number" hint="16 digits, as on the ID card" required name="nationalId" inputMode="numeric" spellCheck={false} defaultValue="1 1990 8 0012345 0 12" success="Matches the national ID register: Ineza Julie" className="w-full" />
+      ),
+      "A reference to copy": <Input label="Payment reference" hint="Write it in the description of your bank transfer" readOnly copyable name="reference" defaultValue="PAY-2026-11-03318" className="w-full" />,
+      "A decorative icon at the end": <Input label="Health facility" hint="The hospital or health centre that treated you" required name="facility" trailingIcon="hospital" className="w-full" />,
       "A value people can read but not change": <MemberIdReadOnly />,
       "Translated words": <FrenchSignIn />,
       "National ID number, pasted with spaces": (
@@ -555,7 +607,7 @@ export function screens(): Screen[] {
       title: "Member: contact details",
       note: "Two medium fields side by side, each with its error under it in place of the hint; what the member typed stays in the box.",
       node: (
-        <MemberShell id="figma-input-contact" current="card">
+        <MemberShell id="figma-input-contact" current="profile">
           <PageHeader titleAs="h2" title="Contact details" description="We use these to send your statements and payment receipts." />
           <Card>
             <ContactDetails />
@@ -593,38 +645,126 @@ export function screens(): Screen[] {
       node: (
         <EmployerShell id="figma-input-filter" current="contributions" heightClass={SHELL_HEIGHTS[10]}>
           <PageHeader titleAs="h2" title="Contributions" description="November 2026, every employee." />
-          <Card>
-            <ContributionsToolbar />
-            <Table density="compact">
-              <TableCaption>Contributions for November 2026</TableCaption>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Employee</TableHead>
-                  <TableHead>Member ID</TableHead>
-                  <TableHead align="end">Amount (RWF)</TableHead>
-                  <TableHead>Status</TableHead>
+          <Table
+            density="compact"
+            toolbar={
+              <TableToolbar label="Contributions">
+                <div className="w-full">
+                  <ContributionsToolbar />
+                </div>
+              </TableToolbar>
+            }
+          >
+            <TableCaption visuallyHidden>Contributions for November 2026</TableCaption>
+            <TableHeader>
+              <TableRow>
+                <TableHead>Employee</TableHead>
+                <TableHead>Member ID</TableHead>
+                <TableHead align="end">Amount (RWF)</TableHead>
+                <TableHead>Status</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {PAYMENTS.map((p) => (
+                <TableRow key={p.id}>
+                  <TableCell primary>{p.member}</TableCell>
+                  <TableCell className="tabular-nums">{p.memberId}</TableCell>
+                  <TableCell align="end" className="tabular-nums">
+                    {p.amount}
+                  </TableCell>
+                  <TableCell>
+                    <Badge tone={p.status === "Paid" ? "success" : "error"} showDot>
+                      {p.status}
+                    </Badge>
+                  </TableCell>
                 </TableRow>
-              </TableHeader>
-              <TableBody>
-                {PAYMENTS.map((p) => (
-                  <TableRow key={p.id}>
-                    <TableCell primary>{p.member}</TableCell>
-                    <TableCell className="tabular-nums">{p.memberId}</TableCell>
-                    <TableCell align="end" className="tabular-nums">
-                      {p.amount}
-                    </TableCell>
-                    <TableCell>
-                      <Badge variant={p.status === "Paid" ? "success" : "error"} showDot>
-                        {p.status}
-                      </Badge>
-                    </TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </Card>
+              ))}
+            </TableBody>
+          </Table>
         </EmployerShell>
       ),
     },
   ];
+}
+
+/* ---------- the component sheet (/figma/input/kit) ---------- */
+/* Every variant of the Figma component sets, one field each, named "Size=…, State=…" for
+   figma-make-components.js (orchestration folder), which turns each into a variant. Each sheet is drawn
+   twice, on the light and on the dark theme, so the script binds every colour to the token that has both
+   values. Every text field carries a leading icon, a leading and a trailing text (the component's booleans
+   hide them); the trailing icon cannot sit beside a trailing text, so a second field per variant (Donor)
+   lends the script its trailing icon. The words are the ones the docs frames use. */
+
+const KIT_STATES: Record<State, string> = { default: "Default", hover: "Hover", focus: "Focus", error: "Error", success: "Success", disabled: "Disabled", "read-only": "Read-only" };
+export const KIT_WORDS = { label: "Member ID", value: "40021734", hint: "8 digits, on your card", error: "Enter all 8 digits", success: "Found in the member register", leadingText: "RWF", trailingText: "%", password: "Password", passwordValue: "Kigali2026", passwordHint: "At least 8 characters", passwordError: "Use at least 8 characters", passwordSuccess: "Meets every password rule" };
+const KIT_W = "w-[calc(var(--rssb-space-64)_*_5)]";
+
+function KitField({ size, state, password, donor }: { size: ControlSize; state: State; password: boolean; donor?: boolean }) {
+  const w = KIT_WORDS;
+  const name = `Size=${SIZE_TITLES[size]}, State=${KIT_STATES[state]}${donor ? ", Donor=Trailing icon" : ""}`;
+  const parts: Partial<InputProps> = password
+    ? { type: "password", label: w.password, defaultValue: w.passwordValue, hint: w.passwordHint, error: state === "error" ? w.passwordError : undefined, success: state === "success" ? w.passwordSuccess : undefined }
+    : {
+        label: w.label,
+        inputMode: "numeric",
+        defaultValue: state === "error" ? w.value.slice(0, -1) : w.value,
+        hint: w.hint,
+        error: state === "error" ? w.error : undefined,
+        success: state === "success" ? w.success : undefined,
+        leadingIcon: "personalcard",
+        leadingText: w.leadingText,
+        ...(donor ? { trailingIcon: "hospital" as const } : { trailingText: w.trailingText }),
+      };
+  const field = <Input {...parts} label={parts.label ?? ""} size={size} required name={`kit-${password ? "password" : "text"}`} disabled={state === "disabled"} readOnly={state === "read-only"} tabIndex={-1} className="w-full" />;
+  return (
+    <div aria-label={name} className={`flex ${KIT_W}`}>
+      {state === "hover" || state === "focus" ? (
+        <div data-figma-force={state} className="flex w-full">
+          {field}
+        </div>
+      ) : (
+        field
+      )}
+    </div>
+  );
+}
+
+export function Kit({ spec }: { spec: Spec }) {
+  const sheets = [
+    { id: "input", title: "Input", password: false },
+    { id: "input-password", title: "Input / Password", password: true },
+  ];
+  const sizes = spec.sizes.map((z) => z.name as ControlSize);
+  return (
+    <>
+      {sheets.flatMap((sheet) =>
+        (["light", "dark"] as const).map((theme) => (
+          <section
+            key={`${sheet.id}-${theme}`}
+            data-frame={`${sheet.id}-${theme}`}
+            data-theme={theme === "dark" ? "dark" : undefined}
+            aria-label={theme === "dark" ? `${sheet.title} / dark theme` : sheet.title}
+            className="inline-flex flex-col gap-32 bg-surface p-32"
+          >
+            {sizes.map((size) => (
+              <div key={size} className="flex flex-col gap-24">
+                <div className="flex items-start gap-24">
+                  {statesOf(spec).map((state) => (
+                    <KitField key={state} size={size} state={state} password={sheet.password} />
+                  ))}
+                </div>
+                {sheet.password ? null : (
+                  <div className="flex items-start gap-24">
+                    {statesOf(spec).map((state) => (
+                      <KitField key={state} size={size} state={state} password={false} donor />
+                    ))}
+                  </div>
+                )}
+              </div>
+            ))}
+          </section>
+        )),
+      )}
+    </>
+  );
 }

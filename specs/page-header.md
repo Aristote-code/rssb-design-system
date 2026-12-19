@@ -24,7 +24,7 @@ export function ApplicationsHeader() {
 3. **A title stands alone.** Leave `description` out by default: the title and the navigation item already say what the page is. Add one sentence only when the person needs it to act (a deadline, a consequence: "Declare by the 15th of the next month"). The same goes for section, card and table titles under it. Status goes in `badge`, facts in `meta`, never in the description.
 4. **Actions:** the page's own, at most two Buttons, the main one last and at most one `primary` on the page. More actions go in a Dropdown menu behind an outline icon Button placed before the main action. Row actions stay in their table row.
 5. **Way back: inside the App shell the breadcrumb is the way back; no back link.** A page that shows this title sets the trail's `parentsOnly`, so the trail ends at the parent and never repeats the title. The Top bar's breadcrumb names the parent (from 1024 as a link in the trail, below as its short form, one back link), so a page in the shell never sets `backHref`, `onBack` or `breadcrumbs`. Outside the shell (a public page, a flow with no menu): `backHref` + `backLabel` (the parent page's name) one level down, `breadcrumbs` two or more levels down. Never both; none on a top-level page.
-6. **Record header:** `avatar` (the Avatar at its xl size, decorative) for a person or an organisation, or `icon` (an RSSB icon name, drawn bulk on a 64 round holder) for a claim, an application or a case; `badge` (one Badge `size="md"` with `showIcon`: a case status takes its variant from the Badge's badgeStatusVariants map; the dot is for lists and tables, the icon for record pages and headers); and `meta` (an array of short facts: the IDs first, "RSSB number 10467015E", "National ID 1 1995 8 0023450 0 22"). Use them only on a page about one record.
+6. **Record header:** `avatar` (the Avatar at its xl size, decorative) for a person or an organisation, or `icon` (an RSSB icon name, drawn bulk on a 64 round holder) for a claim, an application or a case; `badge` (one Badge `size="md"` with `showIcon`: a case status takes its tone from the Badge's badgeStatusTones map; the dot is for lists and tables, the icon for record pages and headers); and `meta` (an array of short facts: the IDs first, "RSSB number 10467015E", "National ID 1 1995 8 0023450 0 22"). Use them only on a page about one record.
 7. **No line under the header.** `divider` is off by default: space, not rules, separates the header from the page. Turn it on only for the rare page that needs it; never above Tabs, whose own line is then the only one. Lines are for rows of data and the edges of cards and fields.
 8. **Never restyle or fix the width.** `className` is for layout only (margin, grid placement). Every word comes from the translation files and wraps.
 9. **Back link kinds:** `backHref` for a link (with `backAs` for a router link); `onBack` alone for a step back without an address, drawn as a button. Name the place it goes back to.
@@ -164,7 +164,7 @@ export function MemberHeader() {
 ### A record header for a case under review
 
 ```tsx
-import { Badge, badgeStatusVariants } from "@/components/ui/badge";
+import { Badge, badgeStatusTones } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/ui/page-header";
 
@@ -176,7 +176,7 @@ export function CaseReviewHeader() {
       icon="health"
       title="Occupational hazard claim"
       badge={
-        <Badge size="md" variant={badgeStatusVariants["in-review"]} showIcon>
+        <Badge size="md" tone={badgeStatusTones["in-review"]} showIcon>
           In review
         </Badge>
       }
@@ -205,7 +205,7 @@ export function EmployerHeader() {
       avatar={<Avatar size="xl" kind="organisation" name="Umucyo Builders Ltd" decorative />}
       title="Umucyo Builders Ltd"
       badge={
-        <Badge size="md" variant="success" showIcon>
+        <Badge size="md" tone="success" showIcon>
           Up to date
         </Badge>
       }

@@ -39,7 +39,7 @@
   ],
   "props": [
     {
-      "name": "variant",
+      "name": "tone",
       "type": "\"info\" | \"success\" | \"warning\" | \"error\"",
       "values": [
         "info",
@@ -195,6 +195,7 @@
       }
     ]
   },
+  "variantsProp": "tone",
   "variants": [
     {
       "name": "info",
@@ -507,11 +508,10 @@
     }
   ],
   "propAliases": {
-    "status": "variant",
-    "type": "variant",
-    "tone": "variant",
-    "intent": "variant",
-    "severity": "variant",
+    "status": "tone",
+    "type": "tone",
+    "intent": "tone",
+    "severity": "tone",
     "message": "title",
     "heading": "title",
     "body": "description",
@@ -521,10 +521,11 @@
     "timeout": "duration (in toast() options)",
     "autoHideDuration": "duration (in toast() options)",
     "position": "nothing: toasts are at the bottom right (bottom, full width, on phones)",
-    "icon": "nothing: each variant draws its own status icon"
+    "icon": "nothing: each tone draws its own status icon",
+    "variant": "tone"
   },
   "valueAliases": {
-    "variant": {
+    "tone": {
       "default": "info",
       "information": "info",
       "neutral": "info",

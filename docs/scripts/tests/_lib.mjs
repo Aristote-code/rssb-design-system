@@ -1,12 +1,14 @@
 // Shared helpers for scripts/tests/*.test.mjs (run them all with npm run test:components).
 // Every test file is a plain Node script: `node scripts/tests/<id>.test.mjs [baseUrl]`, exit 1 on a
-// failed check. Browser tests need a docs server (the runner passes its URL) and Playwright: a
-// local install, PLAYWRIGHT_PATH, or ~/.claude/skills/extract-site/node_modules/playwright.
-// AXE_PATH (axe-core's axe.min.js) turns on the accessibility pass; without it axe is skipped.
+// failed check. Browser tests need a docs server (the runner passes its URL), Playwright and
+// axe-core: both devDependencies of docs/, found by scripts/lib/browser-deps.mjs (PLAYWRIGHT_PATH
+// and AXE_PATH override them). axe always runs, with the WCAG 2.2 A and AA rules (AXE_TAGS).
 import { existsSync, readdirSync, readFileSync } from "node:fs";
-import os from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { AXE_EXCEPTIONS, AXE_TAGS, dropExceptions, loadPlaywright, requireAxePath } from "../lib/browser-deps.mjs";
+
+export { AXE_TAGS, loadPlaywright };
 
 export const DOCS = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 export const ROOT = path.join(DOCS, "..");
@@ -24,17 +26,6 @@ export const section = (title) => console.log(`\n${title}`);
 export function done(what) {
   console.log(failures ? `\n${failures} check(s) failed in ${what}` : `\nAll ${what} checks pass`);
   process.exit(failures ? 1 : 0);
-}
-
-export async function loadPlaywright() {
-  try {
-    return await import("playwright");
-  } catch {
-    const candidates = [process.env.PLAYWRIGHT_PATH, path.join(os.homedir(), ".claude", "skills", "extract-site", "node_modules", "playwright")].filter(Boolean);
-    const p = candidates.find((c) => existsSync(path.join(c, "index.mjs")));
-    if (!p) throw new Error("Playwright not found. Install it in docs/ or set PLAYWRIGHT_PATH to a playwright package folder.");
-    return import(pathToFileURL(path.join(p, "index.mjs")).href);
-  }
 }
 
 /** Open a page in a fresh context. Returns { ctx, page }. */
@@ -92,22 +83,40 @@ export async function registryUsesPreset(id) {
   check(findings.length === 0, `${file} uses RSSB preset classes only (no arbitrary value where a class exists, no literal, palette, primitive or chrome class)`, findings.map((f) => `${file}:${f.line} ${f.rule} ${f.message} (${f.hint})`));
 }
 
-/** axe-core on a page (both themes, desktop and mobile), when AXE_PATH is set. */
+/**
+ * Run axe-core (WCAG 2.2 A and AA: AXE_TAGS) in an open page and fail on any violation, printing the
+ * rule id, every failing selector (up to 5) and the page. include: a selector to limit the run to (an
+ * open overlay); disable: { "<rule-id>": "<one-line reason>" } turns a rule off for this run only.
+ * The per-element exceptions in AXE_EXCEPTIONS (scripts/lib/browser-deps.mjs) apply to every run.
+ */
+export async function axeCheck(page, label, { include = null, disable = {} } = {}) {
+  if (!(await page.evaluate(() => Boolean(window.axe)))) await page.addScriptTag({ path: requireAxePath() });
+  const rules = Object.fromEntries(Object.keys(disable).map((id) => [id, { enabled: false }]));
+  const res = await page.evaluate(
+    async ([sel, tags, rules, exceptions]) => {
+      const r = await window.axe.run(sel ? { include: [[sel]] } : document, { runOnly: { type: "tag", values: tags }, rules, resultTypes: ["violations"] });
+      const excepted = (id, n) => n.target.length === 1 && exceptions.some((x) => x.rule === id && document.querySelector(n.target[0])?.matches(x.selector));
+      return {
+        version: window.axe.version,
+        v: r.violations.map((x) => ({ id: x.id, impact: x.impact, help: x.help, nodes: x.nodes.map((n) => ({ target: n.target.join(" "), excepted: excepted(x.id, n) })) })),
+      };
+    },
+    [include, AXE_TAGS, rules, AXE_EXCEPTIONS],
+  );
+  res.v = dropExceptions(res.v).map((x) => ({ ...x, targets: x.nodes.map((n) => n.target) }));
+  const where = page.url().replace(/^https?:\/\/[^/]+/, "");
+  const lines = res.v.map((x) => `${x.id} (${x.impact}, ${x.targets.length}): ${x.targets.slice(0, 5).join(" | ")}${x.targets.length > 5 ? " | ..." : ""} on ${where}: ${x.help}`);
+  const off = Object.keys(disable);
+  check(res.v.length === 0, `axe ${res.version} ${label}: ${res.v.length} violations${off.length ? ` (off for this run: ${off.join(", ")})` : ""}`, lines);
+  return res.v;
+}
+
+/** axe-core on a page (WCAG 2.2 A and AA), light and dark, desktop and mobile. */
 export async function axe(browser, url, { widths = [1440, 390] } = {}) {
-  const axePath = process.env.AXE_PATH;
-  if (!axePath || !existsSync(axePath)) {
-    console.log(`skip  axe ${url}: AXE_PATH not set`);
-    return;
-  }
   for (const colorScheme of ["light", "dark"])
     for (const width of widths) {
       const { ctx, page } = await open(browser, url, { width, colorScheme });
-      await page.addScriptTag({ path: axePath });
-      const res = await page.evaluate(async () => {
-        const r = await window.axe.run(document, { resultTypes: ["violations"] });
-        return { version: window.axe.version, v: r.violations.map((x) => `${x.id} (${x.nodes.length}): ${x.nodes[0]?.target}`) };
-      });
-      check(res.v.length === 0, `axe ${res.version} ${url} ${colorScheme} ${width}: ${res.v.length} violations`, res.v);
+      await axeCheck(page, `${url} ${colorScheme} ${width}`);
       await ctx.close();
     }
 }

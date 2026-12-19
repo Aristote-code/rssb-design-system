@@ -6,7 +6,7 @@ export function SessionBanner() {
     <div className="overflow-hidden rounded-lg border border-default bg-surface">
       <Alert
         layout="banner"
-        variant="warning"
+        tone="warning"
         actions={
           <Button variant="outline" size="sm">
             Stay signed in

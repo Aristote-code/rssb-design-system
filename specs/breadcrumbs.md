@@ -169,7 +169,7 @@ import { BreadcrumbItem, Breadcrumbs } from "@/components/ui/breadcrumbs";
 
 export function FrenchTrail() {
   return (
-    <Breadcrumbs lang="fr" label="Fil d'Ariane" moreLabel="Afficher {count} niveaux de plus">
+    <Breadcrumbs lang="fr" text={{ navigation: "Fil d'Ariane", moreLevels: (count) => `Afficher ${count} niveaux de plus` }}>
       <BreadcrumbItem href="/demandes">Demandes de remboursement</BreadcrumbItem>
       <BreadcrumbItem>Pièces justificatives</BreadcrumbItem>
     </Breadcrumbs>
@@ -265,3 +265,20 @@ export function VagueTrail() {
 ```
 
 Fix: name the record: `<BreadcrumbItem>CLM-2026-0142</BreadcrumbItem>`, matching the page's `h1`.
+
+### The landmark and more-levels names in their own props
+
+```tsx bad unknown-prop
+import { Breadcrumbs, BreadcrumbItem } from "@/components/ui/breadcrumbs";
+
+export function ClaimTrail() {
+  return (
+    <Breadcrumbs lang="fr" label="Fil d'Ariane" moreLabel="Afficher {count} niveaux de plus">
+      <BreadcrumbItem href="/demandes">Demandes</BreadcrumbItem>
+      <BreadcrumbItem>CLM-2026-0142</BreadcrumbItem>
+    </Breadcrumbs>
+  );
+}
+```
+
+Fix: `` text={{ navigation: "Fil d'Ariane", moreLevels: (count) => `Afficher ${count} niveaux de plus` }} ``. `label`, `moreLabel`, `moreLabelOne` and BreadcrumbItem's `currentLabel` still work for one release.

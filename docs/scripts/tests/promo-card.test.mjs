@@ -60,7 +60,7 @@ for (const colorScheme of ["light", "dark"]) {
   });
   const c = r.compact;
   const b = r.banner;
-  check(c.bg === gradient && b.bg === gradient, `${colorScheme}: both sizes on bg-gradient-brand`);
+  check(c.bg === gradient && b.bg === gradient, `${colorScheme}: both variants on bg-gradient-brand`);
   check(c.radius === "8px" && c.shadow.endsWith(underline), `${colorScheme}: compact radius-md with the hard indigo underline (${c.radius}, ${c.shadow})`);
   check(b.radius === "16px" && b.shadow === "none", `${colorScheme}: banner radius-xl, no shadow (${b.radius})`);
   check([c.titleColour, c.descColour, b.titleColour, b.descColour].every((x) => x === white), `${colorScheme}: every word text-on-primary`);
@@ -125,7 +125,7 @@ section("IN THE SIDE MENU");
     const nav = document.querySelector('nav[data-rssb="side-navigation"]');
     const row = nav.querySelector('[data-part="promo-row"]');
     const footer = nav.querySelector('[data-part="footer-row"]');
-    return { has: !!row?.querySelector('[data-rssb="promo-card"][data-size="compact"]'), above: row && footer ? row.getBoundingClientRect().bottom <= footer.getBoundingClientRect().top + 1 : false, inMain: document.querySelectorAll('main [data-rssb="promo-card"]').length };
+    return { has: !!row?.querySelector('[data-rssb="promo-card"][data-variant="compact"]'), above: row && footer ? row.getBoundingClientRect().bottom <= footer.getBoundingClientRect().top + 1 : false, inMain: document.querySelectorAll('main [data-rssb="promo-card"]').length };
   });
   check(r.has && r.above && r.inMain === 0, `member menu: the card sits above the footer, and nothing in the content promotes it again (${JSON.stringify(r)})`);
   await ctx.close();

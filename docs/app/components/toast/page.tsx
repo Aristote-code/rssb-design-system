@@ -34,20 +34,20 @@ function source(file: string) {
 const PARTS: { name: string; kind: string; what: string }[] = [
   { name: "ToastProvider", kind: "component", what: "Put once around the app. Props: duration (6000, info and success), max (3 at once), text (translated words). Draws the Notifications region and the two live regions." },
   { name: "useToast", kind: "hook", what: "Returns { toast, dismiss }. toast(options) shows one and returns its id; dismiss(id) closes it, dismiss() closes all." },
-  { name: "ToastOptions", kind: "type", what: "variant, title (plain text), description, action { label, onClick }, duration (ms; Infinity stays), id (reuse to replace a toast)." },
-  { name: "ToastVariant", kind: "type", what: '"info" | "success" | "warning" | "error".' },
+  { name: "ToastOptions", kind: "type", what: "tone, title (plain text), description, action { label, onClick }, duration (ms; Infinity stays), id (reuse to replace a toast)." },
+  { name: "ToastTone", kind: "type", what: '"info" | "success" | "warning" | "error".' },
   { name: "ToastText", kind: "type", what: "info, success, warning, error (hidden status words), dismiss (close button name), region (region name)." },
   { name: "defaultToastText", kind: "const", what: 'English defaults: "Information", "Success", "Warning", "Error", "Dismiss", "Notifications".' },
   { name: "toastIcons", kind: "const", what: "status-info, status-success, status-warning, status-error." },
   { name: "toastIconColours", kind: "const", what: "text-info, text-success, text-warning, text-error." },
 ];
 
-const TIMING: { variant: string; time: string; announced: string }[] = [
-  { variant: "info", time: "6 s (duration)", announced: 'role="status", polite' },
-  { variant: "success", time: "6 s (duration)", announced: 'role="status", polite' },
-  { variant: "warning", time: "10 s", announced: 'role="status", polite' },
-  { variant: "with an action", time: "10 s", announced: "by its variant" },
-  { variant: "error", time: "until dismissed", announced: 'role="alert", assertive' },
+const TIMING: { tone: string; time: string; announced: string }[] = [
+  { tone: "info", time: "6 s (duration)", announced: 'role="status", polite' },
+  { tone: "success", time: "6 s (duration)", announced: 'role="status", polite' },
+  { tone: "warning", time: "10 s", announced: 'role="status", polite' },
+  { tone: "with an action", time: "10 s", announced: "by its tone" },
+  { tone: "error", time: "until dismissed", announced: 'role="alert", assertive' },
 ];
 
 function Parts() {
@@ -73,8 +73,8 @@ function Parts() {
           { label: "Announced", width: "40%" },
         ]}
         rows={TIMING.map((t) => ({
-          key: t.variant,
-          cells: [<Chip key="v">{t.variant}</Chip>, <CellText key="t">{t.time}</CellText>, <CellText key="a">{t.announced}</CellText>],
+          key: t.tone,
+          cells: [<Chip key="v">{t.tone}</Chip>, <CellText key="t">{t.time}</CellText>, <CellText key="a">{t.announced}</CellText>],
         }))}
       />
     </>
@@ -102,19 +102,19 @@ export function useSaveBankDetails() {
   const { toast } = useToast();
   return async (details: FormData) => {
     await fetch("/api/bank-details", { method: "POST", body: details });
-    toast({ variant: "success", title: "Bank details saved" });
+    toast({ tone: "success", title: "Bank details saved" });
   };
 }`;
 
 export default function ToastPage() {
   const examples: ComponentExample[] = [
     {
-      id: "all-variants",
-      title: "Variants",
+      id: "all-tones",
+      title: "Tones",
       notes: ["Info (the default), success, warning and error. Every toast is the raised surface with an edge; the meaning is the status icon and the words, never the fill."],
       code: source("static"),
       render: (
-        <ExampleWidth id="all-variants" width="form">
+        <ExampleWidth id="all-tones" width="form">
           <AllVariants />
         </ExampleWidth>
       ),

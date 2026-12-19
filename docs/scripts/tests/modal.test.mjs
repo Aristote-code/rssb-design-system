@@ -10,7 +10,7 @@
 //    trigger (or to the button that opened a controlled modal).
 // 3. Dismissal: a scrim click closes a dialog without fields, not a dialog with fields, not an
 //    alertdialog; dismissible={false} stops Escape and disables Close; the page does not scroll.
-// 4. Close button: ghost iconOnly md (40), named "Close" or closeLabel; none in an alertdialog or with hideClose.
+// 4. Close button: ghost iconOnly md (40), named "Close" or text.close; none in an alertdialog or with hideClose.
 // 5. Layout: widths 440 / 576 / 640 centred at 1440; at 390 full width minus 16 a side, docked to the
 //    bottom, buttons stacked with the primary on top; sm and centred footers share the width, md and
 //    lg line up at the end; a long body scrolls inside the viewport minus 32 a side as a focusable
@@ -18,13 +18,12 @@
 // 6. Colours (light and dark): panel bg-raised, title text-primary, description text-secondary,
 //    radius-lg, z-overlay, the scrim blurred (scrim-blur), the modal wash (red on an error tone);
 //    reduced motion keeps the fade only. A celebrating success draws still confetti.
-// 7. No console errors on the page and fixtures; axe on the page and on open modals (AXE_PATH).
+// 7. No console errors on the page and fixtures; axe on the page and on open modals.
 // 8. Patterns on the page: upload progress, size error and Try again; the session countdown is a
 //    title clock with a polite status only at whole minutes; reject needs a reason (ErrorSummary,
 //    focused); assign moves the choice with the arrow keys; the success tone (green icon, primary
 //    button).
-import { existsSync } from "node:fs";
-import { axe, base, check, done, loadPlaywright, noConsoleErrors, open, registryUsesPreset, section } from "./_lib.mjs";
+import { axe, axeCheck, base, check, done, loadPlaywright, noConsoleErrors, open, registryUsesPreset, section } from "./_lib.mjs";
 
 const PAGE = "/components/modal";
 const FIX = "/components/modal/fixtures";
@@ -175,7 +174,7 @@ const tokenColour = (page, token, prop = "color") =>
   check(c.rssb === "button" && c.label === "Close" && c.w === 40 && c.h === 40, `RSSB Button, 40 x 40, aria-label "Close" (${JSON.stringify(c)})`);
   check(c.top === 16 && c.end === 16, `top-right, 16 from the edges (${c.top}, ${c.end})`);
   await openCase(page, "close-label");
-  check((await page.locator(`${PANEL} [data-part="close"]`).getAttribute("aria-label")) === "Funga", "closeLabel names the close button");
+  check((await page.locator(`${PANEL} [data-part="close"]`).getAttribute("aria-label")) === "Funga", "text.close names the close button");
   await openCase(page, "hide-close");
   check((await page.locator(`${PANEL} [data-part="close"]`).count()) === 0, "hideClose leaves it out");
   await openCase(page, "alert");
@@ -540,18 +539,11 @@ await noConsoleErrors(browser, FIX);
 section("AXE");
 await axe(browser, PAGE);
 async function axeOpen(id) {
-  const axePath = process.env.AXE_PATH;
-  if (!axePath || !existsSync(axePath)) return console.log(`skip  axe open ${id}: AXE_PATH not set`);
   for (const colorScheme of ["light", "dark"])
     for (const width of [1440, 390]) {
       const { ctx, page } = await open(browser, FIX, { width, colorScheme });
       await openCase(page, id);
-      await page.addScriptTag({ path: axePath });
-      const res = await page.evaluate(async (sel) => {
-        const r = await window.axe.run({ include: [[sel]] }, { resultTypes: ["violations"] });
-        return { version: window.axe.version, v: r.violations.map((x) => `${x.id} (${x.nodes.length}): ${x.nodes[0]?.target}`) };
-      }, PANEL);
-      check(res.v.length === 0, `axe ${res.version} open modal ${id} ${colorScheme} ${width}: ${res.v.length} violations`, res.v);
+      await axeCheck(page, `open modal ${id} ${colorScheme} ${width}`, { include: PANEL });
       await ctx.close();
     }
 }

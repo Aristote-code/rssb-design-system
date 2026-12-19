@@ -383,7 +383,7 @@ export const TabsTrigger = React.forwardRef<HTMLButtonElement, TabsTriggerProps>
         {count !== undefined ? <span className="sr-only">{`, ${countLabel ?? count}`}</span> : null}
       </span>
       {count !== undefined ? (
-        <Badge aria-hidden="true" data-part="count" variant={selected && !disabled ? "primary" : "neutral"} size="sm" className="shrink-0">
+        <Badge aria-hidden="true" data-part="count" tone={selected && !disabled ? "primary" : "neutral"} size="sm" className="shrink-0">
           {count}
         </Badge>
       ) : null}

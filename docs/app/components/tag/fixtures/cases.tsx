@@ -78,13 +78,13 @@ export function TagCases() {
         <RemoveList />
         <div data-case="long" lang="fr" className="w-sidenav-width">
           <TagGroup label="Filtres actifs">
-            <Tag removeLabel="Retirer Secteur" onRemove={() => {}}>
+            <Tag text={{ remove: () => "Retirer Secteur" }} onRemove={() => {}}>
               Secteur : organisations non gouvernementales
             </Tag>
           </TagGroup>
         </div>
         <div data-case="attrs">
-          <Tag id="tag-attrs" title="District" className="ms-8" onRemove={() => {}} removeLabel="Remove the Gasabo district">
+          <Tag id="tag-attrs" title="District" className="ms-8" onRemove={() => {}} text={{ remove: () => "Remove the Gasabo district" }}>
             Gasabo
           </Tag>
         </div>

@@ -121,7 +121,7 @@ export default function StatCardPage() {
       notes: [
         <>
           <Code>tone</Code> sets the colour by what the change means, apart from its direction: fewer overdue declarations is good (down,{" "}
-          <Code>positive</Code>), more claims waiting is bad (up, <Code>negative</Code>). Use <Code>neutral</Code> for a count that is neither, such as
+          <Code>success</Code>), more claims waiting is bad (up, <Code>error</Code>). Use <Code>neutral</Code> for a count that is neither, such as
           applications received.
         </>,
       ],
@@ -336,7 +336,7 @@ export default function StatCardPage() {
         guidance: [
           "Show only figures someone acts on. The label says what is counted and when (\"Approved this month\"); the value is formatted the way people read it (\"RWF 4.2B\", \"94%\", \"1,046\").",
           "A change needs what it is compared with: \"vs last month\", \"from yesterday\". Without a comparison, leave the change out.",
-          "Set tone by meaning, not direction: fewer overdue declarations is positive. A count that is neither good nor bad is neutral.",
+          "Set tone by meaning, not direction: fewer overdue declarations is success. A count that is neither good nor bad is neutral.",
           "Use featured icons on every card in a row or on none, and pick the icon for the subject (document-text for applications), not the trend.",
           "One action per card at most, at the top end: a View all link, or a menu for several.",
           "Cards in a row are the same height (grid) and fill their column; never fix their width. Labels wrap; values never truncate.",

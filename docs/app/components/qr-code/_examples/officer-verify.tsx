@@ -7,7 +7,7 @@ export function OfficerVerify() {
     <div className="flex flex-col gap-16">
       <div className="flex items-center justify-between gap-12">
         <h3 className="m-0 text-content-bold text-primary">Claim CLM-2026-0142</h3>
-        <Badge variant="success" showIcon>
+        <Badge tone="success" showIcon>
           Approved
         </Badge>
       </div>

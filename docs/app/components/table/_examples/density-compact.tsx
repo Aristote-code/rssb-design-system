@@ -37,7 +37,7 @@ export function ClaimsQueueCompact() {
             <TableCell>{c.facility}</TableCell>
             <TableCell align="end">{c.amount.toLocaleString("en-US")}</TableCell>
             <TableCell>
-              <Badge variant={c.status === "Paid" ? "success" : c.status === "Refused" ? "error" : "primary"}>{c.status}</Badge>
+              <Badge tone={c.status === "Paid" ? "success" : c.status === "Refused" ? "error" : "primary"}>{c.status}</Badge>
             </TableCell>
             <TableCell>
               <Button variant="ghost" size="sm">

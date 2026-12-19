@@ -8,7 +8,7 @@ import { UserChip } from "@/registry/ui/user-chip";
 export function BannerInAppShell() {
   return (
     <div className="overflow-hidden rounded-lg border border-default bg-page">
-      <Alert layout="banner" variant="warning" title="Planned maintenance on Saturday 5 December 2026">
+      <Alert layout="banner" tone="warning" title="Planned maintenance on Saturday 5 December 2026">
         Online services are unavailable from 22:00 to 02:00.
       </Alert>
       <TopBar titleAs="p" title="Declarations">

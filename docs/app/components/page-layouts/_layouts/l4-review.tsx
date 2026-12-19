@@ -20,7 +20,7 @@ export function ReviewLayout() {
         backLabel="My queue"
         icon="health"
         title="Occupational injury claim"
-        badge={<Badge size="md" variant="primary" showIcon>In review</Badge>}
+        badge={<Badge size="md" tone="primary" showIcon>In review</Badge>}
         meta={["Case OH-2026-0412", "Niyonsaba Jean Paul, RSSB number 10233419K"]}
       />
       <div className="grid grid-cols-[auto_1fr] gap-24">

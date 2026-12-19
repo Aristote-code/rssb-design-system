@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Fragment, useEffect, useId, useState, useSyncExternalStore, type ReactNode } from "react";
+import { StatusBadge } from "@/components/docs/StatusBadge";
 import { NavIcon } from "@/components/icons";
 import type { NavCategory, NavItem } from "@/lib/nav";
 import { Icon } from "@/registry/ui/icon";
@@ -197,11 +198,12 @@ function Category({
                 aria-current={active ? "page" : undefined}
                 onClick={onNavigate}
                 className={cn(
-                  "flex h-20 items-center rounded-2xs text-sm font-semibold tracking-label transition-colors duration-fast ease-linear",
+                  "flex h-20 items-center gap-8 rounded-2xs text-sm font-semibold tracking-label transition-colors duration-fast ease-linear",
                   active ? "text-accent-text" : "text-text hover:text-text-strong",
                 )}
               >
                 {item.title}
+                {item.status && <StatusBadge status={item.status} />}
               </Link>
             </li>
           );

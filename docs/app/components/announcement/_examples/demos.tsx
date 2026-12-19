@@ -9,7 +9,7 @@
 import * as React from "react";
 import { Alert } from "@/registry/ui/alert";
 import { Avatar } from "@/registry/ui/avatar";
-import { Badge, type BadgeVariant } from "@/registry/ui/badge";
+import { Badge, type BadgeTone } from "@/registry/ui/badge";
 import { Button } from "@/registry/ui/button";
 import { Card } from "@/registry/ui/card";
 import { PageHeader } from "@/registry/ui/page-header";
@@ -55,7 +55,7 @@ function Shell({ current, children }: { current: "claims" | "statements" | "depe
 /* ---- 1. Filter claims by status ---- */
 
 type ClaimStatus = "Approved" | "Pending" | "Rejected";
-const CLAIM_BADGE: Record<ClaimStatus, BadgeVariant> = { Approved: "success", Pending: "warning", Rejected: "error" };
+const CLAIM_BADGE: Record<ClaimStatus, BadgeTone> = { Approved: "success", Pending: "warning", Rejected: "error" };
 const CLAIMS: { id: string; facility: string; date: string; amount: string; status: ClaimStatus }[] = [
   { id: "CL-2026-0412", facility: "King Faisal Hospital", date: "24 Nov 2026", amount: "48,500 RWF", status: "Pending" },
   { id: "CL-2026-0398", facility: "CHUK", date: "17 Nov 2026", amount: "12,000 RWF", status: "Approved" },
@@ -81,7 +81,7 @@ function ClaimsScreen({ filtered }: { filtered: boolean }) {
             <SegmentedControlItem value="rejected">Rejected</SegmentedControlItem>
           </SegmentedControl>
         </span>
-        <Badge variant="primary">New</Badge>
+        <Badge tone="primary">New</Badge>
       </div>
       <Table responsive="scroll">
         <TableCaption visuallyHidden>Claims</TableCaption>
@@ -102,7 +102,7 @@ function ClaimsScreen({ filtered }: { filtered: boolean }) {
               <TableCell>{c.date}</TableCell>
               <TableCell align="end">{c.amount}</TableCell>
               <TableCell>
-                <Badge variant={CLAIM_BADGE[c.status]}>{c.status}</Badge>
+                <Badge tone={CLAIM_BADGE[c.status]}>{c.status}</Badge>
               </TableCell>
             </TableRow>
           ))}
@@ -150,7 +150,7 @@ function StatementsScreen({ phase }: { phase: number }) {
     <Shell current="statements">
       <PageHeader titleAs="h2" title="Statements" description="Your monthly contribution statements from every employer." />
       {phase >= 2 && (
-        <Alert variant="success" title="Statement downloaded">
+        <Alert tone="success" title="Statement downloaded">
           October 2026 statement saved as a PDF in your downloads.
         </Alert>
       )}
@@ -216,13 +216,13 @@ export function StatementPdfDemo({ at }: { at?: number }) {
 
 /* ---- 3. Add dependants online ---- */
 
-const DEPENDANTS: { name: string; relation: string; status: string; tone: BadgeVariant }[] = [
+const DEPENDANTS: { name: string; relation: string; status: string; tone: BadgeTone }[] = [
   { name: "Ishimwe Grace", relation: "Daughter", status: "Covered", tone: "success" },
   { name: "Mugisha Eric", relation: "Son", status: "Covered", tone: "success" },
 ];
 
 function DependantsScreen({ added }: { added: boolean }) {
-  const people = added ? [...DEPENDANTS, { name: "Uwase Diane", relation: "Spouse", status: "In review", tone: "warning" as BadgeVariant }] : DEPENDANTS;
+  const people = added ? [...DEPENDANTS, { name: "Uwase Diane", relation: "Spouse", status: "In review", tone: "warning" as BadgeTone }] : DEPENDANTS;
   return (
     <Shell current="dependants">
       <PageHeader
@@ -244,7 +244,7 @@ function DependantsScreen({ added }: { added: boolean }) {
                 <span className="text-content-bold text-primary">{d.name}</span>
                 <span className="text-caption-regular text-secondary">{d.relation}</span>
               </div>
-              <Badge variant={d.tone}>{d.status}</Badge>
+              <Badge tone={d.tone}>{d.status}</Badge>
             </li>
           ))}
         </ul>

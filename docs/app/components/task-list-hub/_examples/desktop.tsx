@@ -16,7 +16,7 @@ export function EmployerRegistrationHub() {
     <>
       {/* The hub opens a group of tasks: its intro says what the page is for, with an illustration. */}
       <PageHeader title="Register your company" description="Six short tasks. Do them in any order; your answers are saved as you go." illustration={<NoDocumentsIllustration />} />
-      <Alert variant="info" title="Saved on 27 November 2026">
+      <Alert tone="info" title="Saved on 27 November 2026">
         Your registration stays open for 30 days, until 27 December 2026.
       </Alert>
       <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-32">

@@ -242,10 +242,11 @@
       "phone": "tel",
       "mobile": "tel",
       "search": "SearchField",
-      "date": "nothing yet: report the gap (a date input is not in the system)",
+      "date": "DatePicker",
+      "time": "TimeInput",
       "checkbox": "Checkbox",
       "radio": "Radio",
-      "file": "nothing yet: report the gap",
+      "file": "FileUpload",
       "hidden": "a native input type hidden, not Input"
     }
   }

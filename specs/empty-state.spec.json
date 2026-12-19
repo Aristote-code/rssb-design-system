@@ -40,7 +40,7 @@
   ],
   "props": [
     {
-      "name": "variant",
+      "name": "kind",
       "type": "\"empty\" | \"no-results\" | \"error\"",
       "values": [
         "empty",
@@ -71,7 +71,7 @@
       "default": null,
       "required": false,
       "source": "own",
-      "description": "The icon in the holder, in place of the variant's default; pick one that names the content (receipt-text for claims). Drawn at 24: bulk for empty and no-results (search-normal stays linear), linear for error."
+      "description": "The icon in the holder, in place of the kind's default; pick one that names the content (receipt-text for claims). Drawn at 24: bulk for empty and no-results (search-normal stays linear), linear for error."
     },
     {
       "name": "media",
@@ -144,6 +144,7 @@
     }
   ],
   "parts": [],
+  "variantsProp": "kind",
   "variants": [
     {
       "name": "empty",
@@ -338,7 +339,7 @@
   "states": [
     {
       "name": "default",
-      "trigger": "Static: the variant is the state of the region it replaces.",
+      "trigger": "Static: the kind is the state of the region it replaces.",
       "behaviour": "The icon holder (or the illustration), the title, the description and the actions in one column, centred."
     }
   ],
@@ -404,10 +405,9 @@
     }
   ],
   "propAliases": {
-    "type": "variant",
-    "kind": "variant",
-    "state": "variant",
-    "status": "variant",
+    "type": "kind",
+    "state": "kind",
+    "status": "kind",
     "heading": "title",
     "headline": "title",
     "label": "title",
@@ -426,10 +426,11 @@
     "action": "actions",
     "buttons": "actions",
     "footer": "actions",
-    "iconName": "icon"
+    "iconName": "icon",
+    "variant": "kind"
   },
   "valueAliases": {
-    "variant": {
+    "kind": {
       "default": "empty",
       "blank": "empty",
       "zero": "empty",

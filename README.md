@@ -1,33 +1,56 @@
-# RS Design System
+# RSSB design system
 
-The local npm package ships the RS light and dark design tokens and the Tailwind CSS 3.4 preset. It uses the same generated files as the docs site. React components, icon data and internal docs are not included.
+The design system for Rwanda Social Security Board products: tokens, a Tailwind CSS 3.4 preset, React components, icons, patterns and page layouts, with the rules written so people and AI agents build the same way.
 
-## Try the package in another app
+Docs: <https://rssb-design-system.netlify.app>
 
-From this repository, run `npm run pack:check` to preview the files. Then use `npm pack` to create `rs-design-system-0.1.0.tgz`. In your app, run:
+## How you use it
+
+It is not an npm package. You copy its files into your product, from this repository sitting beside it. The `rssb` tool does the copying and checks your screens against the rules. The full steps are on the [Installation](https://rssb-design-system.netlify.app/installation) page.
+
+You need Node 22 or later, React 19 and Tailwind CSS 3.4.
+
+From your product folder:
 
 ```sh
-npm install /absolute/path/to/rs-design-system-0.1.0.tgz
+npm install --save-dev ../rb-design-system/checker
+npx rssb init
+npx rssb add button
 ```
 
-Load the stylesheet once. If you use Tailwind, put the import before the Tailwind directives and make sure your CSS pipeline resolves package imports:
+- `rssb init` copies the tokens (`tokens.css`), the Tailwind preset and `lib/cn.ts`, and writes the RSSB block into your `AGENTS.md`.
+- `rssb add <id>` copies a component and the files it imports into `components/ui`, and prints the npm packages it needs.
+- `rssb check <files>` checks your code against the rules.
 
-```css
-@import "rs-design-system/tokens.css";
+Run `npx rssb` only inside a product: an unrelated public npm package is also called `rssb`.
+
+## What is in this repository
+
+| Path | What it is |
+|---|---|
+| `DESIGN.md` | The rules: colour, type, spacing, sizes, radius, elevation, focus, writing |
+| `AGENTS.md` | How an agent (or a person) builds with the system. Read it before writing RSSB UI |
+| `specs/` | One guide and one machine spec per component and pattern |
+| `tokens/tokens.json` | Every token. The single source |
+| `docs/registry/` | The component sources you copy, the Tailwind preset and the email parts |
+| `checker/` | The `rssb` tool: CLI, MCP server and skill |
+| `docs/` | The docs site (Next.js) |
+| `CHANGELOG.md` | What changed in each version (live: /changelog) |
+| `RELEASING.md` | How a version is cut and tagged |
+| `handover/HISTORY.md` | How the system was built: the owner's requests and the decisions, in order |
+
+## Work on the design system
+
+From `docs/`:
+
+```sh
+npm install
+npm run dev
+npm run verify
 ```
 
-To use the preset with Tailwind CSS 3.4, add it to your Tailwind config:
+`npm run verify` runs every check: tokens, contrast, icons, specs, docs links, lint rules, the checker's tests, component tests, the build and the static export. A change is ready when it passes. `AGENTS.md` lists what each step does and how to add a component.
 
-```js
-// tailwind.config.cjs
-module.exports = {
-  presets: [require("rs-design-system/tailwind")],
-  content: ["./app/**/*.{js,jsx,ts,tsx}", "./components/**/*.{js,jsx,ts,tsx}"],
-};
-```
+## Licences
 
-Adjust the content paths to match your app. The preset is optional for consumers using CSS variables directly.
-
-## Maintain the package
-
-Run `npm run tokens` after updating the token source, then check the archive again. The package is marked private to block registry publishing. Confirm the owner, registry, package scope, and distribution permissions before enabling it.
+The code is internal to RSSB. Icons are licensed for use inside RSSB products only (`ICONS-LICENSE.md`). Country flags come from circle-flags, MIT (`FLAGS-LICENSE.md`).

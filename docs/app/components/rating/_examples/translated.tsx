@@ -7,9 +7,8 @@ export function Translated() {
     <div lang="rw">
       <Rating
         label="Serivisi wahawe ku ivuriro yari imeze ite?"
-        labels={["Mbi cyane", "Mbi", "Biringaniye", "Nziza", "Nziza cyane"]}
         defaultValue={5}
-        text={{ star: (v) => `Inyenyeri ${v}`, summary: (v, m) => `${v} kuri ${m}`, count: (n) => `ibitekerezo ${n}` }}
+        text={{ star: (v) => `Inyenyeri ${v}`, summary: (v, m) => `${v} kuri ${m}`, count: (n) => `ibitekerezo ${n}`, stars: ["Mbi cyane", "Mbi", "Biringaniye", "Nziza", "Nziza cyane"] }}
         required
       />
     </div>

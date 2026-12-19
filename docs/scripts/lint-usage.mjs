@@ -188,7 +188,8 @@ export function loadContext() {
   const specDir = path.join(ROOT, "specs");
   for (const f of existsSync(specDir) ? globSync("*.spec.json", { cwd: specDir }) : []) {
     const s = JSON.parse(readFileSync(path.join(specDir, f), "utf8"));
-    specs.set(s.name, s);
+    // Keyed by the component whose props the spec's top-level props are (propsOf: DrawerContent for Drawer).
+    specs.set(s.propsOf ?? s.name, s);
   }
   const componentVars = new Set([...specs.values()].flatMap((s) => s.cssVariables?.names ?? []));
   // Class lists: everything the RSSB preset generates, and what only the docs config adds (chrome).
@@ -487,7 +488,7 @@ function lintScript(ctx, text, file, add) {
       if (imported === "Icon" && ICON_MODULE.test(from)) iconName = el.name.text;
       const ui = /(?:^|\/)(?:ui|registry\/ui)\/([\w-]+)$/.exec(from);
       const sp = ui && specById.get(ui[1]);
-      if (sp && sp.name === imported && sp.id !== "icon") componentTags.set(el.name.text, sp);
+      if (sp && (sp.propsOf ?? sp.name) === imported && sp.id !== "icon") componentTags.set(el.name.text, sp);
       // A part of a multi-part component (DropdownMenuContent, Fieldset): checked against its own props.
       const part = sp && (sp.parts ?? []).find((pt) => pt.name === imported);
       if (part) componentTags.set(el.name.text, partSpec(sp, part));
@@ -651,7 +652,8 @@ function lintScript(ctx, text, file, add) {
   /** A part as a spec checkComponent can read: its props, and the element attributes it accepts. */
   function partSpec(sp, part) {
     const set = part.htmlAttributes ? (sp.htmlAttributeSets?.[part.htmlAttributes.from] ?? []).filter((a) => !part.htmlAttributes.omit.includes(a)) : [];
-    return { name: part.name, id: sp.id, element: part.htmlAttributes?.element ?? null, props: part.props, htmlAttributes: set, propAliases: {}, valueAliases: {}, part: true };
+    // A part's old prop names point at their replacement too (spec-meta partPropAliases).
+    return { name: part.name, id: sp.id, element: part.htmlAttributes?.element ?? null, props: part.props, htmlAttributes: set, propAliases: part.propAliases ?? {}, valueAliases: {}, part: true };
   }
 
   /** Any RSSB component: props and values from its spec.json (own props, inherited attributes, aliases). */
@@ -662,7 +664,7 @@ function lintScript(ctx, text, file, add) {
     for (const a of attrs) if (ts.isJsxAttribute(a)) props.set(attrName(a), a);
     const known = new Set([...spec.props.map((p) => p.name), ...(spec.htmlAttributes ?? []), "key", "ref"]);
     const own = spec.props.filter((p) => p.source === "own").map((p) => p.name).join(", ");
-    const tag = spec.name;
+    const tag = spec.propsOf ?? spec.name;
     for (const [name, a] of props) {
       const at = a.getStart(sf);
       const p = spec.props.find((q) => q.name === name);
@@ -683,6 +685,14 @@ function lintScript(ctx, text, file, add) {
           add(at, "unknown-value", `${name}="${lit.value}" is not a ${tag} ${name}`, alias ? `use ${alias}` : `allowed: ${p.values.join(" | ")}`);
         }
       }
+    }
+    // EmailPreview text holds the words; its plain-text twin was text before, and is plainText now.
+    const words = props.get("text");
+    if (tag === "EmailPreview" && words) {
+      let e = words.initializer && ts.isJsxExpression(words.initializer) ? words.initializer.expression : words.initializer;
+      while (e && (ts.isParenthesizedExpression(e) || ts.isAsExpression(e))) e = e.expression;
+      const plain = e && (ts.isStringLiteralLike(e) || ts.isTemplateExpression(e) || (ts.isPropertyAccessExpression(e) && e.name.text === "text") || (ts.isCallExpression(e) && /(^|\.)toText$/.test(e.expression.getText(sf))));
+      if (plain) add(words.getStart(sf), "unknown-value", "EmailPreview text takes the preview's words, not the plain-text email", `use plainText={${e.getText(sf)}}`);
     }
     if (tag === "SideNavigationHeader" && !hasSpread && !props.has("logo")) {
       add(node.getStart(sf), "side-nav-logo", "SideNavigationHeader has no logo: every side menu starts with the RSSB logo", 'add logo={<img src="/rssb-logo.svg" alt="" />}');

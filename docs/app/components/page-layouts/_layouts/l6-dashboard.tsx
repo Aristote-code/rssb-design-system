@@ -28,7 +28,7 @@ export function DashboardLayout() {
         </CardFooter>
       </Card>
       <ListRowCardGroup aria-label="Recent claims">
-        <ListRowCard href="#l6-claim-1" icon="receipt-text" title="Medical refund" description="CLM-2026-0117 · Sent 3 Oct 2026" badge={<Badge variant="success" showDot>Paid</Badge>} />
+        <ListRowCard href="#l6-claim-1" icon="receipt-text" title="Medical refund" description="CLM-2026-0117 · Sent 3 Oct 2026" badge={<Badge tone="success" showDot>Paid</Badge>} />
       </ListRowCardGroup>
     </LayoutShell>
   );

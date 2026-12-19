@@ -11,7 +11,7 @@ export function StatementsFailedInFrench() {
       </CardHeader>
       <EmptyState media={<CouldNotLoadIllustration />}
         size="sm"
-        variant="error"
+        kind="error"
         titleAs="h3"
         title="Les relevés de cotisations n'ont pas pu être chargés"
         description="Vérifiez votre connexion, puis réessayez. Si le problème persiste, contactez le service d'assistance de la RSSB."

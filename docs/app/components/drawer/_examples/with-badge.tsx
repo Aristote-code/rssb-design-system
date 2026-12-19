@@ -17,7 +17,7 @@ export function ClaimStatus() {
           <DrawerTitle>Claim CLM-2026-0142</DrawerTitle>
           <DrawerDescription>Where your refund is and what happens next.</DrawerDescription>
           <div className="flex pt-4">
-            <Badge variant="warning">In review</Badge>
+            <Badge tone="warning">In review</Badge>
           </div>
         </DrawerHeader>
         <DrawerBody>

@@ -42,7 +42,7 @@ export function FacilitiesContextMenu() {
               <TableCell>{f.district}</TableCell>
               <TableCell align="end">{f.claims}</TableCell>
               <TableCell>
-                <Badge variant={f.status === "Contracted" ? "success" : f.status === "Renewal due" ? "warning" : "error"}>{f.status}</Badge>
+                <Badge tone={f.status === "Contracted" ? "success" : f.status === "Renewal due" ? "warning" : "error"}>{f.status}</Badge>
               </TableCell>
               <TableCell>
                 {/* contextMenu: a right-click anywhere on the row opens this same menu at the pointer. */}

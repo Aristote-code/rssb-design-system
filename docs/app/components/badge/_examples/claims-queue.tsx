@@ -1,4 +1,4 @@
-import { Badge, badgeStatusVariants, type BadgeStatus } from "@/registry/ui/badge";
+import { Badge, badgeStatusTones, type BadgeStatus } from "@/registry/ui/badge";
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "@/registry/ui/table";
 
 const claims: { id: string; member: string; amount: string; status: BadgeStatus; label: string }[] = [
@@ -31,7 +31,7 @@ export function ClaimsQueue() {
               {c.amount}
             </TableCell>
             <TableCell>
-              <Badge variant={badgeStatusVariants[c.status]} showDot>
+              <Badge tone={badgeStatusTones[c.status]} showDot>
                 {c.label}
               </Badge>
             </TableCell>

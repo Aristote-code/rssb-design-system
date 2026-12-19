@@ -13,7 +13,7 @@ export function SaveResult() {
       <Button onClick={() => setSaved(true)}>
         Save contact details
       </Button>
-      <Alert live="polite" variant="success" open={saved}>
+      <Alert live="polite" tone="success" open={saved}>
         Contact details saved.
       </Alert>
     </div>

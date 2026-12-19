@@ -48,8 +48,8 @@ export function ClaimsQueue() {
       onValueChange={setValue}
       list={
         <MasterDetailList aria-label="Claims to review">
-          <MasterDetailItem value="CLM-2026-0142" title="Uwase Diane" description="Hospital stay, King Faisal Hospital" meta="86,500 RWF" badge={<Badge variant="warning">In review</Badge>} />
-          <MasterDetailItem value="CLM-2026-0141" title="Habimana Jean" description="Occupational injury, CHUK" meta="412,000 RWF" badge={<Badge variant="primary">New</Badge>} />
+          <MasterDetailItem value="CLM-2026-0142" title="Uwase Diane" description="Hospital stay, King Faisal Hospital" meta="86,500 RWF" badge={<Badge tone="warning">In review</Badge>} />
+          <MasterDetailItem value="CLM-2026-0141" title="Habimana Jean" description="Occupational injury, CHUK" meta="412,000 RWF" badge={<Badge tone="primary">New</Badge>} />
         </MasterDetailList>
       }
       detailTitle="Claim CLM-2026-0142"
@@ -152,3 +152,15 @@ export function RowWithButton() {
 ```
 
 Fix: rows hold text; Approve goes in `detailActions`.
+
+### The close button's name in its own prop
+
+```tsx bad unknown-prop
+import { MasterDetail } from "@/components/ui/master-detail";
+
+export function Claims({ list, detail }: { list: React.ReactNode; detail: React.ReactNode }) {
+  return <MasterDetail list={list} detail={detail} open closeLabel="Funga" />;
+}
+```
+
+Fix: `text={{ close: "Funga" }}`. The drawer's close button is a fixed word, so it goes in `text`. The old prop still works for one release.

@@ -30,8 +30,7 @@ export function MemberShell({ id, current, children, heightClass = SHELL_H }: { 
         layout="wide"
         variant="member"
         mainId={`${id}-main`}
-        navigationLabel="Member services"
-        text={{ main: "Member services page" }}
+        text={{ main: "Member services page", navigation: "Member services" }}
         navigation={
           <>
             <SideNavigationHeader logo={<img src="/rssb-logo.svg" alt="" />} title="My RSSB" subtitle="Member" href="#home" />
@@ -44,7 +43,7 @@ export function MemberShell({ id, current, children, heightClass = SHELL_H }: { 
             </SideNavigationSection>
             <SideNavigationFooter>
               <SideNavigationSection>
-                <SideNavigationItem href="#profile" icon="profile-circle">
+                <SideNavigationItem href="#profile" icon="profile-circle" current={current === "profile"}>
                   Profile
                 </SideNavigationItem>
               </SideNavigationSection>
@@ -54,8 +53,8 @@ export function MemberShell({ id, current, children, heightClass = SHELL_H }: { 
         topBar={
           <TopBar
             breadcrumbs={
-              <Breadcrumbs label={`${id} breadcrumb`}>
-                <BreadcrumbItem>{items.find(([href]) => href === current)?.[1] ?? "Home"}</BreadcrumbItem>
+              <Breadcrumbs text={{ navigation: `${id} breadcrumb` }}>
+                <BreadcrumbItem>{current === "profile" ? "Profile" : (items.find(([href]) => href === current)?.[1] ?? "Home")}</BreadcrumbItem>
               </Breadcrumbs>
             }
           >
@@ -87,8 +86,7 @@ export function EmployerShell({ id, current, children, heightClass = SHELL_H }: 
         layout="wide"
         variant="employer"
         mainId={`${id}-main`}
-        navigationLabel="Employer portal"
-        text={{ main: "Employer portal page" }}
+        text={{ main: "Employer portal page", navigation: "Employer portal" }}
         navigation={
           <>
             <SideNavigationHeader logo={<img src="/rssb-logo.svg" alt="" />} title="Employer portal" subtitle={EMPLOYER.name} href="#dashboard" />
@@ -111,7 +109,7 @@ export function EmployerShell({ id, current, children, heightClass = SHELL_H }: 
         topBar={
           <TopBar
             breadcrumbs={
-              <Breadcrumbs label={`${id} breadcrumb`}>
+              <Breadcrumbs text={{ navigation: `${id} breadcrumb` }}>
                 <BreadcrumbItem>{items.find(([href]) => href === current)?.[1] ?? "Home"}</BreadcrumbItem>
               </Breadcrumbs>
             }

@@ -39,7 +39,7 @@
   ],
   "props": [
     {
-      "name": "size",
+      "name": "variant",
       "type": "\"compact\" | \"banner\"",
       "values": [
         "compact",
@@ -99,12 +99,12 @@
       "description": "Called after the card is dismissed: remember it, so it does not come back."
     },
     {
-      "name": "dismissLabel",
-      "type": "string",
-      "default": "Dismiss",
+      "name": "text",
+      "type": "Partial<PromoCardText>",
+      "default": null,
       "required": false,
       "source": "own",
-      "description": "The Dismiss button's name, from the translation files. Default \"Dismiss\"."
+      "description": "The Promo card's own words (the Dismiss button's name), from the translation files; English by default."
     },
     {
       "name": "titleAs",
@@ -129,29 +129,132 @@
     }
   ],
   "parts": [],
-  "variants": [],
-  "sizes": [
+  "words": {
+    "type": "PromoCardText",
+    "defaults": "defaultPromoCardText",
+    "provider": "PromoCardTextProvider",
+    "items": [
+      {
+        "name": "dismiss",
+        "type": "string",
+        "description": "The accessible name of the Dismiss button: \"Dismiss\" (Kinyarwanda \"Funga\", French \"Fermer\").",
+        "default": "Dismiss"
+      }
+    ]
+  },
+  "variants": [
     {
       "name": "compact",
       "default": false,
-      "use": "The side menu's card: brand gradient, radius-md, the hard indigo underline (shadow-brand-underline), padding 16, title content-bold, one sentence caption-regular, one on-brand action, Dismiss at the top end. Dismissible by default. Use: Want to go further? Contribute voluntarily. Start contributing, in a member's SideNavigationFooter promo. Avoid: A staff (back office) menu. A second card in the menu. The collapsed rail (it is not shown there).",
-      "tokens": [
-        "radius-md",
-        "space-12",
-        "space-16"
-      ]
+      "intent": "The side menu's card: brand gradient, radius-md, the hard indigo underline (shadow-brand-underline), padding 16, title content-bold, one sentence caption-regular, one on-brand action, Dismiss at the top end. Dismissible by default.",
+      "use": "Want to go further? Contribute voluntarily. Start contributing, in a member's SideNavigationFooter promo.",
+      "avoid": "A staff (back office) menu. A second card in the menu. The collapsed rail (it is not shown there).",
+      "tokens": {
+        "default": {
+          "background": {
+            "token": "gradient-brand",
+            "var": "--rssb-gradient-brand",
+            "gradient": true,
+            "eased": true,
+            "light": "linear-gradient(0deg, #4023ff 0%, #2c1e9f 100%)",
+            "dark": "linear-gradient(0deg, #4023ff 0%, #2c1e9f 100%)"
+          },
+          "label": {
+            "token": "text-on-primary",
+            "var": "--rssb-text-on-primary",
+            "light": "#ffffff",
+            "dark": "#ffffff"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          }
+        },
+        "focus-visible": {
+          "background": {
+            "token": "gradient-brand",
+            "var": "--rssb-gradient-brand",
+            "gradient": true,
+            "eased": true,
+            "light": "linear-gradient(0deg, #4023ff 0%, #2c1e9f 100%)",
+            "dark": "linear-gradient(0deg, #4023ff 0%, #2c1e9f 100%)"
+          },
+          "label": {
+            "token": "text-on-primary",
+            "var": "--rssb-text-on-primary",
+            "light": "#ffffff",
+            "dark": "#ffffff"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          },
+          "outline": {
+            "token": "border-focus",
+            "var": "--rssb-border-focus",
+            "light": "#3725c7",
+            "dark": "#afa8e9"
+          }
+        }
+      }
     },
     {
       "name": "banner",
       "default": false,
-      "use": "One band in the content: brand gradient, radius-xl, padding 24 (16 below 640), title highlight-medium, one sentence, one on-brand action, an optional picture at the end that may rise past the top edge (hidden below 768). Use: Save for your retirement: join the voluntary scheme, on a member's services page. Avoid: Beside a MemberSummary or another gradient surface in the content (global/two-gradients). Promoting what the menu card already promotes. More than one action.",
-      "tokens": [
-        "radius-xl",
-        "space-16",
-        "space-24"
-      ]
+      "intent": "One band in the content: brand gradient, radius-xl, padding 24 (16 below 640), title highlight-medium, one sentence, one on-brand action, an optional picture at the end that may rise past the top edge (hidden below 768).",
+      "use": "Save for your retirement: join the voluntary scheme, on a member's services page.",
+      "avoid": "Beside a MemberSummary or another gradient surface in the content (global/two-gradients). Promoting what the menu card already promotes. More than one action.",
+      "tokens": {
+        "default": {
+          "background": {
+            "token": "gradient-brand",
+            "var": "--rssb-gradient-brand",
+            "gradient": true,
+            "eased": true,
+            "light": "linear-gradient(0deg, #4023ff 0%, #2c1e9f 100%)",
+            "dark": "linear-gradient(0deg, #4023ff 0%, #2c1e9f 100%)"
+          },
+          "label": {
+            "token": "text-on-primary",
+            "var": "--rssb-text-on-primary",
+            "light": "#ffffff",
+            "dark": "#ffffff"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          }
+        },
+        "focus-visible": {
+          "background": {
+            "token": "gradient-brand",
+            "var": "--rssb-gradient-brand",
+            "gradient": true,
+            "eased": true,
+            "light": "linear-gradient(0deg, #4023ff 0%, #2c1e9f 100%)",
+            "dark": "linear-gradient(0deg, #4023ff 0%, #2c1e9f 100%)"
+          },
+          "label": {
+            "token": "text-on-primary",
+            "var": "--rssb-text-on-primary",
+            "light": "#ffffff",
+            "dark": "#ffffff"
+          },
+          "border": {
+            "token": null,
+            "value": "transparent"
+          },
+          "outline": {
+            "token": "border-focus",
+            "var": "--rssb-border-focus",
+            "light": "#3725c7",
+            "dark": "#afa8e9"
+          }
+        }
+      }
     }
   ],
+  "sizes": [],
   "states": [
     {
       "name": "default",
@@ -173,7 +276,7 @@
   "sharedTokens": [],
   "accessibility": [
     "The compact card is a group named by its title (the menu's own headings are not interrupted); the banner is a section named by its h2 (titleAs for another level).",
-    "Dismiss is an icon-only on-brand-ghost Button named \"Dismiss\" (dismissLabel), 36 square, with the white focus ring; the action is an on-brand Button with the white focus ring, so both rings show on the gradient.",
+    "Dismiss is an icon-only on-brand-ghost Button named \"Dismiss\" (text.dismiss), 36 square, with the white focus ring; the action is an on-brand Button with the white focus ring, so both rings show on the gradient.",
     "When the card is dismissed, focus moves to the next focusable element, never to the page's start.",
     "Every word is text-on-primary, 4.5:1 or more on every stop of the gradient (npm run check:contrast).",
     "The picture (media) is decorative: alt=\"\" and hidden from screen readers."
@@ -225,7 +328,10 @@
       "available": false
     }
   ],
-  "propAliases": {},
+  "propAliases": {
+    "size": "variant",
+    "dismissLabel": "text={{ dismiss: \"...\" }}"
+  },
   "valueAliases": {},
   "htmlAttributes": [
     "about",

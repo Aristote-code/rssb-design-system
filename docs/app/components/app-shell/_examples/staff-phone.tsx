@@ -6,7 +6,7 @@ import { SideNavigationHeader, SideNavigationItem, SideNavigationSection } from 
 import { TopBar, TopBarNotifications, TopBarSearchTrigger } from "@/registry/ui/top-bar";
 
 /* A docs preview of a phone or tablet: layout="compact" pins the drawer layout in this box. On a
-   product screen leave contained, layout, mainId, navigationLabel, text and titleAs out: below 1024
+   product screen leave contained, layout, mainId, text and titleAs out: below 1024
    the shell draws the Menu button and the drawer on its own. */
 export function StaffDrawer() {
   return (
@@ -17,8 +17,7 @@ export function StaffDrawer() {
         variant="staff"
         persistCollapsed={false}
         mainId="staff-phone-main"
-        navigationLabel="Compliance desk"
-        text={{ main: "Compliance desk page" }}
+        text={{ main: "Compliance desk page", navigation: "Compliance desk" }}
         navigation={
           <>
             <SideNavigationHeader logo={<img src="/rssb-logo.svg" alt="" />} title="Compliance" subtitle="RSSB" />

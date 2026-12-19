@@ -17,7 +17,7 @@ export function CheckBeforeSending() {
           <Button leadingIcon="directbox-send">Send email</Button>
         </div>
       </div>
-      <EmailPreview from={{ name: "RSSB", address: "no-reply@rssb.rw" }} subject={email.subject} preheader={email.preheader} html={email.html} text={email.text} />
+      <EmailPreview from={{ name: "RSSB", address: "no-reply@rssb.rw" }} subject={email.subject} preheader={email.preheader} html={email.html} plainText={email.text} />
     </section>
   );
 }

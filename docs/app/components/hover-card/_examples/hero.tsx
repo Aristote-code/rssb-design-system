@@ -31,7 +31,7 @@ export function ClaimsWithMemberPreview() {
                   <Link href={`#member-${c.number.replace(/ /g, "")}`}>{c.member}</Link>
                 </HoverCardTrigger>
                 <HoverCardContent arrow>
-                  <HoverCardHeader avatar={{ name: c.member }} title={c.member} description={`RSSB ${c.number}`} badge={<Badge variant="success">Active</Badge>} />
+                  <HoverCardHeader avatar={{ name: c.member }} title={c.member} description={`RSSB ${c.number}`} badge={<Badge tone="success">Active</Badge>} />
                   <HoverCardDetails>
                     <HoverCardDetail label="Employer">{c.employer}</HoverCardDetail>
                     <HoverCardDetail label="Scheme">Medical, pension</HoverCardDetail>
@@ -42,7 +42,7 @@ export function ClaimsWithMemberPreview() {
             </TableCell>
             <TableCell align="end">{c.amount}</TableCell>
             <TableCell>
-              <Badge variant={c.status === "Approved" ? "success" : "primary"}>{c.status}</Badge>
+              <Badge tone={c.status === "Approved" ? "success" : "primary"}>{c.status}</Badge>
             </TableCell>
           </TableRow>
         ))}

@@ -43,7 +43,7 @@ export function InjuryClaimReview() {
       <PageHeader
         icon="health"
         title="Occupational injury claim"
-        badge={<Badge size="md" variant={approved ? "success" : "primary"} showIcon>{approved ? "Approved" : "In review"}</Badge>}
+        badge={<Badge size="md" tone={approved ? "success" : "primary"} showIcon>{approved ? "Approved" : "In review"}</Badge>}
         meta={["Case OH-2026-0412", "Niyonsaba Jean Paul, RSSB number 10233419K"]}
         actions={
           /* Choosing a person: each officer is a row with their avatar, name and role. */
@@ -62,7 +62,7 @@ export function InjuryClaimReview() {
           </DropdownMenu>
         }
       />
-      <Alert variant="info" title="Prepared by Ingabire Diane on 26 Nov 2026">
+      <Alert tone="info" title="Prepared by Ingabire Diane on 26 Nov 2026">
         Check what changed, review each document, then approve or send it back.
       </Alert>
       <div className="grid grid-cols-[auto_1fr] gap-24">

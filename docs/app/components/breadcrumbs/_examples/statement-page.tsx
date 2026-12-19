@@ -3,7 +3,7 @@ import { BreadcrumbItem, Breadcrumbs } from "@/registry/ui/breadcrumbs";
 export function EmployerStatementPage() {
   return (
     <header className="grid gap-8">
-      <Breadcrumbs label="October statement breadcrumb">
+      <Breadcrumbs text={{ navigation: "October statement breadcrumb" }}>
         <BreadcrumbItem href="#employers">Employers</BreadcrumbItem>
         <BreadcrumbItem href="#employers/EMP-104233">Kigali Health Supplies Ltd</BreadcrumbItem>
         <BreadcrumbItem href="#employers/EMP-104233/statements">Statements</BreadcrumbItem>

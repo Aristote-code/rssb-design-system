@@ -11,7 +11,7 @@ import { Alert } from "@/registry/ui/alert";
    and the fields themselves carry no error. */
 function FormErrorsInAnAlert() {
   return (
-    <Alert variant="error" title="Please correct the errors" className="w-full">
+    <Alert tone="error" title="Please correct the errors" className="w-full">
       Member ID is required. Phone number is invalid.
     </Alert>
   );

@@ -11,7 +11,7 @@
 // 4. Focus on submit: useErrorSummary().focus() moves focus to the summary after a pointer or
 //    keyboard submit; the keyboard case shows the focus ring.
 // 5. Long translated text at 390: wraps, no overflow. Both themes use the tokens.
-// 6. Pages: the Field page's example uses ErrorSummary; no console errors; axe (AXE_PATH).
+// 6. Pages: the Field page's example uses ErrorSummary; no console errors; axe.
 import { axe, check, done, loadPlaywright, noConsoleErrors, open, registryUsesPreset, section } from "./_lib.mjs";
 
 const PAGE = "/components/error-summary";

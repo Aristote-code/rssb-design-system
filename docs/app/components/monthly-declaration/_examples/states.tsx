@@ -48,7 +48,7 @@ export function DeclarationNoAccess() {
 /* Already submitted for this month: show it, and the way to ask for a correction. */
 export function DeclarationAlreadySent() {
   return (
-    <Alert variant="info" title="November is already declared" actions={<Button size="sm" variant="link">Ask for a correction</Button>}>
+    <Alert tone="info" title="November is already declared" actions={<Button size="sm" variant="link">Ask for a correction</Button>}>
       Submitted on 28 November 2026 by Uwase Mutoni, reference DCL-2026-11-00418.
     </Alert>
   );

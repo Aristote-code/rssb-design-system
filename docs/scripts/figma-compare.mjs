@@ -3,11 +3,12 @@
 // _review/t6/figma-vs-code.png: Figma render | code | code at 50% over Figma |
 // states Figma does not have. Needs a docs server on :3310 (or pass a base URL)
 // for the site CSS and fonts. Usage: node scripts/figma-compare.mjs [baseUrl]
-// PLAYWRIGHT_PATH as in screenshots.mjs.
+// Playwright: docs/node_modules (npm ci), or PLAYWRIGHT_PATH (scripts/lib/browser-deps.mjs).
 import { mkdirSync, readFileSync } from "node:fs";
 import Module, { createRequire } from "node:module";
 import path from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { fileURLToPath } from "node:url";
+import { loadPlaywright } from "./lib/browser-deps.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.join(here, "..");
@@ -124,15 +125,6 @@ const extra = renderToStaticMarkup(
 );
 
 // ---- Compose in the browser and capture ----
-async function loadPlaywright() {
-  try {
-    return await import("playwright");
-  } catch {
-    const p = process.env.PLAYWRIGHT_PATH;
-    if (!p) throw new Error("Playwright not found. Set PLAYWRIGHT_PATH to a playwright package folder.");
-    return import(pathToFileURL(path.join(p, "index.mjs")).href);
-  }
-}
 const base = process.argv[2] ?? "http://localhost:3310";
 const figma = `data:image/png;base64,${readFileSync(path.join(root, "..", "audit", "shots-2", "354-1501@2x.png")).toString("base64")}`;
 const out = path.join(root, "_review", "t6");

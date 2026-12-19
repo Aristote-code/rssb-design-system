@@ -13,7 +13,7 @@ export function ApplicationDetailHeader() {
       avatar={<Avatar size="xl" name="Josette Mukamwiza" decorative />}
       title="Josette Mukamwiza"
       badge={
-        <Badge size="md" variant="warning" showIcon>
+        <Badge size="md" tone="warning" showIcon>
           Changes requested
         </Badge>
       }

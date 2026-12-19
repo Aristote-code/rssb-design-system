@@ -9,7 +9,7 @@ export function OverdueEmployer() {
       icon="building"
       title="Umucyo Builders Ltd"
       badge={
-        <Badge size="md" variant="error" appearance="solid" showIcon>
+        <Badge size="md" tone="error" variant="solid" showIcon>
           Declaration overdue
         </Badge>
       }

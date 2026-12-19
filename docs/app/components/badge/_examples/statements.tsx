@@ -18,7 +18,7 @@ export function EmployerStatements() {
           <p className="flex flex-wrap items-center gap-8 text-content-regular text-primary">
             {s.amount}{" "}
             {s.overdue ? (
-              <Badge variant="error">
+              <Badge tone="error">
                 Overdue
               </Badge>
             ) : null}

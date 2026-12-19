@@ -133,7 +133,7 @@ import { TaskList, TaskListItem } from "@/components/ui/task-list";
 export function OwnBadge() {
   return (
     <TaskList title="Register your company">
-      <TaskListItem href="/register/company" title="Company details" status="completed" badge={<Badge variant="success">Done</Badge>} />
+      <TaskListItem href="/register/company" title="Company details" status="completed" badge={<Badge tone="success">Done</Badge>} />
     </TaskList>
   );
 }

@@ -50,7 +50,7 @@ export function StatementVerification() {
             <Button type="submit">Check statement</Button>
           </div>
         </form>
-        <Alert variant="success" title="This statement is genuine" className="max-w-measure-narrow">
+        <Alert tone="success" title="This statement is genuine" className="max-w-measure-narrow">
           Issued to Mukamana Grace on 28 November 2026.
         </Alert>
       </AppShell>

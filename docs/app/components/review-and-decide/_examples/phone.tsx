@@ -17,7 +17,7 @@ export function InvalidityReviewPhone() {
       <PageHeader
         icon="health"
         title="Invalidity pension"
-        badge={<Badge size="md" variant="primary" showIcon>In review</Badge>}
+        badge={<Badge size="md" tone="primary" showIcon>In review</Badge>}
         meta={["Case IV-2026-0207"]}
       />
       <SectionNav

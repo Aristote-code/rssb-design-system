@@ -27,7 +27,7 @@
 //    underlined and text-link-hover on hover, text-link-disabled with no underline when disabled;
 //    Enter and Space press it, Enter follows the asChild link; inside a sentence the line keeps its
 //    height and the label sits on the text's baseline.
-// 5. No console errors on the Button page and fixtures; axe on the Button page (AXE_PATH).
+// 5. No console errors on the Button page and fixtures; axe on the Button page.
 import { axe, base, check, done, loadPlaywright, noConsoleErrors, open, registryUsesPreset, section } from "./_lib.mjs";
 
 const PAGE = "/components/button";

@@ -15,13 +15,17 @@ import type { ReactNode } from "react";
 import ColourPage from "@/app/foundations/colour/page";
 import IconsPage from "@/app/foundations/icons/page";
 import IllustrationPage from "@/app/foundations/illustration/page";
+import AccessibilityPage from "@/app/foundations/accessibility/page";
 import GradientsPage from "@/app/foundations/gradients/page";
 import RadiusPage from "@/app/foundations/radius/page";
 import ShadowPage from "@/app/foundations/shadow/page";
 import SpacingPage from "@/app/foundations/spacing/page";
 import TypographyPage from "@/app/foundations/typography/page";
+import ChangelogPage from "@/app/changelog/page";
 import InstallationPage from "@/app/installation/page";
 import IntroductionPage from "@/app/introduction/page";
+import LocalisationPage from "@/app/localisation/page";
+import StatusPage from "@/app/status/page";
 import { SITE } from "@/lib/nav";
 import { getFlatNav, getNav } from "@/lib/nav-server";
 import { renderPage, type PageMarkdown } from "./render";
@@ -30,6 +34,9 @@ import { renderPage, type PageMarkdown } from "./render";
 const PAGES: Record<string, () => ReactNode> = {
   "/introduction": IntroductionPage,
   "/installation": InstallationPage,
+  "/localisation": LocalisationPage,
+  "/status": StatusPage,
+  "/changelog": ChangelogPage,
   "/foundations/colour": ColourPage,
   "/foundations/typography": TypographyPage,
   "/foundations/spacing": SpacingPage,
@@ -38,6 +45,7 @@ const PAGES: Record<string, () => ReactNode> = {
   "/foundations/shadow": ShadowPage,
   "/foundations/icons": IconsPage,
   "/foundations/illustration": IllustrationPage,
+  "/foundations/accessibility": AccessibilityPage,
 };
 
 /**

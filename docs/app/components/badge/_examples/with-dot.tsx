@@ -5,16 +5,16 @@ export function BadgesWithDots() {
     <div className="grid gap-16">
       <div className="flex flex-wrap items-center gap-8">
         <Badge showDot>Not sent</Badge>
-        <Badge variant="primary" showDot>
+        <Badge tone="primary" showDot>
           Processing
         </Badge>
-        <Badge variant="success" showDot>
+        <Badge tone="success" showDot>
           Active
         </Badge>
-        <Badge variant="warning" showDot>
+        <Badge tone="warning" showDot>
           Suspended
         </Badge>
-        <Badge variant="error" showDot>
+        <Badge tone="error" showDot>
           Overdue
         </Badge>
       </div>
@@ -22,16 +22,16 @@ export function BadgesWithDots() {
         <Badge size="md" showDot>
           Not sent
         </Badge>
-        <Badge size="md" variant="primary" showDot>
+        <Badge size="md" tone="primary" showDot>
           Processing
         </Badge>
-        <Badge size="md" variant="success" showDot>
+        <Badge size="md" tone="success" showDot>
           Active
         </Badge>
-        <Badge size="md" variant="warning" showDot>
+        <Badge size="md" tone="warning" showDot>
           Suspended
         </Badge>
-        <Badge size="md" variant="error" showDot>
+        <Badge size="md" tone="error" showDot>
           Overdue
         </Badge>
       </div>

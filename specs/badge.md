@@ -6,24 +6,24 @@ A short read-only label that states the status or category of one thing: "Paid",
 import { Badge } from "@/components/ui/badge";
 
 export function Example() {
-  return <Badge variant="success">Paid</Badge>;
+  return <Badge tone="success">Paid</Badge>;
 }
 ```
 
 ## Rules
 
-1. **Variant by meaning, one meaning per variant, the same everywhere.** `success`: done, approved, active ("Paid", "Approved", "Active", "Verified"). `warning`: needs attention soon ("Due soon", "Suspended", "Expiring", "Incomplete"). `error`: failed, refused, overdue ("Overdue", "Rejected", "Failed"). `primary`: in progress, submitted, new ("In review", "Submitted", "Processing", "New"). `neutral` (the default): a category or a state with no urgency ("Dependant", "Not sent", "Private sector"). The claims list, the claim page and the notification all use the same word and variant for one state.
+1. **Tone by meaning, one meaning per tone, the same everywhere.** `success`: done, approved, active ("Paid", "Approved", "Active", "Verified"). `warning`: needs attention soon ("Due soon", "Suspended", "Expiring", "Incomplete"). `error`: failed, refused, overdue ("Overdue", "Rejected", "Failed"). `primary`: in progress, submitted, new ("In review", "Submitted", "Processing", "New"). `neutral` (the default): a category or a state with no urgency ("Dependant", "Not sent", "Private sector"). The claims list, the claim page and the notification all use the same word and tone for one state.
 2. **The word is the status.** One to three words, sentence case, no full stop, an adjective or a state. Never an action ("Pay now" is a Button), never a date (write "Due 15 December" as text), never colour alone (no empty badge, no dot without its word).
 3. **A rectangle with a small corner.** Every badge has the `radius-sm` (4) corner of the RSSB member portal's badges, tinted by default, a step tighter than the 8-radius controls around it; the status keeps its word, and in lists its dot. **Size:** `sm` (the default, 24 tall) in table cells, list rows, for counts and inline after a name or an amount; `md` (28 tall) beside a record's title, in card headers and summaries. Both have a 14px label (`caption-medium`) and a 16 icon; never make a badge bigger to make it stand out (use `showIcon`).
 4. **Where:** in a Status column every row has a badge. Inline, after a name or an amount, badge only the states that need attention: a list where every row says "Paid" hides the one "Overdue". A record's page shows one `md` badge beside its title; the history of a status is a timeline, not more badges.
-5. **Icon:** `showIcon` draws the variant's own icon before the label (`status-success`, `status-warning`, `status-error`, `clock` for `primary`; `neutral` has none). Use it on a record page and in its header; a status in a table or a list takes the dot instead (rule 6), never both. Leave it off for "New" and for counts, which are not in progress. There is no free icon prop: the same status always has the same icon.
-6. **Case statuses and the dot.** Applications, claims and benefit payments use six statuses, each with one variant from the badgeStatusVariants map: pending neutral, in-review primary, changes-requested warning, approved success, rejected error, paid success. Pick the variant from the map (`variant={badgeStatusVariants[status]}`), never by eye. **Dot in lists, icon on records:** in a Status column, a table, a queue row or a list row add `showDot` (a 6 dot before the word, in the status colour; muted grey on neutral); on a record page and in its header (the PageHeader's badge, a summary card) add `showIcon`. A badge has a dot or an icon, never both.
+5. **Icon:** `showIcon` draws the tone's own icon before the label (`status-success`, `status-warning`, `status-error`, `clock` for `primary`; `neutral` has none). Use it on a record page and in its header; a status in a table or a list takes the dot instead (rule 6), never both. Leave it off for "New" and for counts, which are not in progress. There is no free icon prop: the same status always has the same icon.
+6. **Case statuses and the dot.** Applications, claims and benefit payments use six statuses, each with one tone from the badgeStatusTones map: pending neutral, in-review primary, changes-requested warning, approved success, rejected error, paid success. Pick the tone from the map (`tone={badgeStatusTones[status]}`), never by eye. **Dot in lists, icon on records:** in a Status column, a table, a queue row or a list row add `showDot` (a 6 dot before the word, in the status colour; muted grey on neutral); on a record page and in its header (the PageHeader's badge, a summary card) add `showIcon`. A badge has a dot or an icon, never both.
 7. **Counts:** a count of new or pending items is `primary` at `sm`; `error` only for a count of failed or overdue items, with its noun ("2 overdue"). A number alone gets its noun for screen readers: `3<span className="sr-only"> new</span>`, or the count goes in the accessible name of the link it sits in.
 8. **Read-only.** A badge is a `<span>`: never a link, a button or a click target, never removable. An action is a Button; a removable filter is a future Tag. No `aria-label` on a badge: its word is what is read.
 9. **Inline after text, put a space before it** (`{name}{" "}<Badge …>`), so screen readers do not run the two words together ("Mugisha Eric Suspended", not "Mugisha EricSuspended"). In a flex row the space takes no room.
 10. **Never restyle.** No colour, height, padding, radius or font classes; `className` is for layout only (margin, alignment). Never set a badge's width or truncate it: it hugs its label on one line, and the row around it wraps (`flex flex-wrap`).
 11. **Labels** come from the translation files (Kinyarwanda, English, French) and can be twice as long in French. Set `lang` on a label, or its container, in another language.
-12. **Solid, rarely.** `appearance="solid"` is the tone's strong fill with white text, for the one badge on a screen that must be seen first: a count that waits on the person ("3" new messages on a tab or a menu item) or "Overdue" on a record header. The default stays `soft`. Every tone has one, each white on a fill that carries it at 4.5:1 in both themes: `bg-primary`, `bg-error`, `bg-success-strong`, `bg-warning-strong`, `bg-neutral-strong`. The dot and the icon still work and turn white with the word. Never solid badges down a table column or a list: in a column, the soft badges are what let the one exception stand out.
+12. **Solid, rarely.** `variant="solid"` is the tone's strong fill with white text, for the one badge on a screen that must be seen first: a count that waits on the person ("3" new messages on a tab or a menu item) or "Overdue" on a record header. The default stays `soft`. Every tone has one, each white on a fill that carries it at 4.5:1 in both themes: `bg-primary`, `bg-error`, `bg-success-strong`, `bg-warning-strong`, `bg-neutral-strong`. The dot and the icon still work and turn white with the word. Never solid badges down a table column or a list: in a column, the soft badges are what let the one exception stand out.
 
 ## Good examples
 
@@ -32,13 +32,13 @@ export function Example() {
 Every row has a badge with its dot, at the size of the cell text.
 
 ```tsx
-import { Badge, type BadgeVariant } from "@/components/ui/badge";
+import { Badge, type BadgeTone } from "@/components/ui/badge";
 
-const MONTHS: { id: string; period: string; amount: string; status: string; variant: BadgeVariant }[] = [
-  { id: "2026-11", period: "November 2026", amount: "45,000 RWF", status: "Due soon", variant: "warning" },
-  { id: "2026-10", period: "October 2026", amount: "45,000 RWF", status: "Processing", variant: "primary" },
-  { id: "2026-09", period: "September 2026", amount: "42,500 RWF", status: "Overdue", variant: "error" },
-  { id: "2026-08", period: "August 2026", amount: "42,500 RWF", status: "Paid", variant: "success" },
+const MONTHS: { id: string; period: string; amount: string; status: string; tone: BadgeTone }[] = [
+  { id: "2026-11", period: "November 2026", amount: "45,000 RWF", status: "Due soon", tone: "warning" },
+  { id: "2026-10", period: "October 2026", amount: "45,000 RWF", status: "Processing", tone: "primary" },
+  { id: "2026-09", period: "September 2026", amount: "42,500 RWF", status: "Overdue", tone: "error" },
+  { id: "2026-08", period: "August 2026", amount: "42,500 RWF", status: "Paid", tone: "success" },
 ];
 
 export function MonthlyContributions() {
@@ -58,7 +58,7 @@ export function MonthlyContributions() {
             <th scope="row" className="px-12 py-8 text-start text-caption-regular text-primary">{m.period}</th>
             <td className="px-12 py-8 text-end text-caption-regular text-primary">{m.amount}</td>
             <td className="px-12 py-8">
-              <Badge variant={m.variant} showDot>{m.status}</Badge>
+              <Badge tone={m.tone} showDot>{m.status}</Badge>
             </td>
           </tr>
         ))}
@@ -70,14 +70,14 @@ export function MonthlyContributions() {
 
 ### Case statuses in a claims queue
 
-The variant comes from the status map; the dot helps the eye run down the column, the word says the status.
+The tone comes from the status map; the dot helps the eye run down the column, the word says the status.
 
 ```tsx
-import { Badge, badgeStatusVariants, type BadgeStatus } from "@/components/ui/badge";
+import { Badge, badgeStatusTones, type BadgeStatus } from "@/components/ui/badge";
 
 export function ClaimStatus({ status, label }: { status: BadgeStatus; label: string }) {
   return (
-    <Badge variant={badgeStatusVariants[status]} showDot>
+    <Badge tone={badgeStatusTones[status]} showDot>
       {label}
     </Badge>
   );
@@ -94,7 +94,7 @@ export function ClaimHeader() {
     <header className="grid gap-8">
       <div className="flex flex-wrap items-center gap-12">
         <h1 className="text-feature-bold text-primary">Maternity leave claim</h1>
-        <Badge size="md" variant="primary" showIcon>
+        <Badge size="md" tone="primary" showIcon>
           In review
         </Badge>
       </div>
@@ -114,7 +114,7 @@ export function DependantName({ name, suspended }: { name: string; suspended: bo
     <p className="flex flex-wrap items-center gap-8 text-content-accent text-primary">
       {name}{" "}
       {suspended ? (
-        <Badge variant="warning">
+        <Badge tone="warning">
           Suspended
         </Badge>
       ) : null}
@@ -132,7 +132,7 @@ export function MessagesHeading() {
   return (
     <h2 className="flex flex-wrap items-center gap-8 text-feature-bold text-primary">
       Messages{" "}
-      <Badge variant="primary">
+      <Badge tone="primary">
         3<span className="sr-only"> new</span>
       </Badge>
     </h2>
@@ -153,7 +153,7 @@ export function PensionDecision() {
         <h2 id="pension" className="text-feature-bold text-primary">
           Old-age pension
         </h2>
-        <Badge size="md" variant="success" showIcon>
+        <Badge size="md" tone="success" showIcon>
           Approved
         </Badge>
       </div>
@@ -196,7 +196,7 @@ export function ClaimStatusFr() {
   return (
     <p lang="fr" className="flex flex-wrap items-center gap-8 text-content-regular text-primary">
       Demande de pension{" "}
-      <Badge variant="primary" showIcon>
+      <Badge tone="primary" showIcon>
         En cours d&apos;examen
       </Badge>
     </p>
@@ -216,7 +216,7 @@ export function OverdueEmployer() {
       icon="building"
       title="Umucyo Builders Ltd"
       badge={
-        <Badge size="md" variant="error" appearance="solid" showIcon>
+        <Badge size="md" tone="error" variant="solid" showIcon>
           Declaration overdue
         </Badge>
       }
@@ -238,7 +238,7 @@ export function Restyled() {
 }
 ```
 
-Fix: `<Badge variant="success">Paid</Badge>`. The variant sets the fill and the label colour in both themes.
+Fix: `<Badge tone="success">Paid</Badge>`. The tone sets the fill and the label colour in both themes.
 
 ### A colour name instead of a meaning
 
@@ -246,11 +246,27 @@ Fix: `<Badge variant="success">Paid</Badge>`. The variant sets the fill and the 
 import { Badge } from "@/components/ui/badge";
 
 export function Rejected() {
-  return <Badge variant="danger">Rejected</Badge>;
+  return <Badge tone="danger">Rejected</Badge>;
 }
 ```
 
-Fix: `variant="error"`. Variants are named by meaning: `neutral`, `primary`, `success`, `warning`, `error`.
+Fix: `tone="error"`. Tones are named by meaning: `neutral`, `primary`, `success`, `warning`, `error`.
+
+### The old prop names
+
+```tsx bad unknown-value unknown-prop
+import { Badge } from "@/components/ui/badge";
+
+export function Overdue() {
+  return (
+    <Badge variant="error" appearance="solid">
+      Overdue
+    </Badge>
+  );
+}
+```
+
+Fix: `<Badge tone="error" variant="solid">Overdue</Badge>`. `tone` is what the badge means; `variant` is how it looks (`soft` or `solid`). The old names still work for one release, and `npm run lint:usage` names the new ones.
 
 ### A free icon
 
@@ -259,14 +275,14 @@ import { Badge } from "@/components/ui/badge";
 
 export function Verified() {
   return (
-    <Badge variant="success" icon="tick-circle">
+    <Badge tone="success" icon="tick-circle">
       Verified
     </Badge>
   );
 }
 ```
 
-Fix: `showIcon`. Each variant has one icon, so the same status never gets two.
+Fix: `showIcon`. Each tone has one icon, so the same status never gets two.
 
 ### A dot and an icon together (review only)
 
@@ -275,14 +291,14 @@ import { Badge } from "@/components/ui/badge";
 
 export function Approved() {
   return (
-    <Badge variant="success" showIcon showDot>
+    <Badge tone="success" showIcon showDot>
       Approved
     </Badge>
   );
 }
 ```
 
-Fix: one or the other: `<Badge variant="success" showDot>Approved</Badge>` in a list or table, `<Badge size="md" variant="success" showIcon>Approved</Badge>` on the record's page. The badge warns and leaves the dot out.
+Fix: one or the other: `<Badge tone="success" showDot>Approved</Badge>` in a list or table, `<Badge size="md" tone="success" showIcon>Approved</Badge>` on the record's page. The badge warns and leaves the dot out.
 
 ### A badge used as a button (review only)
 
@@ -291,7 +307,7 @@ import { Badge } from "@/components/ui/badge";
 
 export function PayNow({ pay }: { pay: () => void }) {
   return (
-    <Badge variant="primary" onClick={pay}>
+    <Badge tone="primary" onClick={pay}>
       Pay now
     </Badge>
   );
@@ -306,11 +322,11 @@ Fix: `<Button onClick={pay}>Pay contribution</Button>`. A badge states a status;
 import { Badge } from "@/components/ui/badge";
 
 export function DueDate() {
-  return <Badge variant="warning">15 December 2026</Badge>;
+  return <Badge tone="warning">15 December 2026</Badge>;
 }
 ```
 
-Fix: the state in the badge, the date as text: `<p>Due 15 December 2026{" "}<Badge variant="warning">Due soon</Badge></p>`.
+Fix: the state in the badge, the date as text: `<p>Due 15 December 2026{" "}<Badge tone="warning">Due soon</Badge></p>`.
 
 ### Solid badges down a table column (review only)
 
@@ -323,7 +339,7 @@ export function ContributionRow({ month, status }: { month: string; status: "Pai
     <TableRow>
       <TableCell primary>{month}</TableCell>
       <TableCell>
-        <Badge variant={status === "Paid" ? "primary" : "error"} appearance="solid" showDot>
+        <Badge tone={status === "Paid" ? "primary" : "error"} variant="solid" showDot>
           {status}
         </Badge>
       </TableCell>
@@ -343,7 +359,7 @@ export function ContributionRow({ month, status }: { month: string; status: "Pai
     <TableRow>
       <TableCell primary>{month}</TableCell>
       <TableCell>
-        <Badge variant={status === "Paid" ? "success" : "error"} showDot>
+        <Badge tone={status === "Paid" ? "success" : "error"} showDot>
           {status}
         </Badge>
       </TableCell>

@@ -68,20 +68,20 @@
       "default": null,
       "required": false,
       "source": "own",
-      "description": "One line under the bar. While active: time left in words, text-muted (\"About 15 seconds left\"). On success or error: the outcome, after its status icon, in text-success (\"Uploaded\") or text-error (what happened and how to fix it), announced once."
+      "description": "One line under the bar. While running (primary): time left in words, text-muted (\"About 15 seconds left\"). On success or error: the outcome, after its status icon, in text-success (\"Uploaded\") or text-error (what happened and how to fix it), announced once."
     },
     {
-      "name": "status",
-      "type": "\"active\" | \"success\" | \"error\"",
+      "name": "tone",
+      "type": "\"primary\" | \"success\" | \"error\"",
       "values": [
-        "active",
+        "primary",
         "success",
         "error"
       ],
-      "default": "active",
+      "default": "primary",
       "required": false,
       "source": "own",
-      "description": "\"active\" (default) while it runs; \"success\" when it is done; \"error\" when it stopped. The bar keeps its colour: the icon and the words under it carry the outcome."
+      "description": "\"primary\" (default) while it runs; \"success\" when it is done; \"error\" when it stopped. The bar keeps its colour: the icon and the words under it carry the outcome."
     },
     {
       "name": "size",
@@ -155,17 +155,17 @@
   "states": [
     {
       "name": "default",
-      "trigger": "status \"active\" (default), value 0 to 100.",
+      "trigger": "tone \"primary\" (default), value 0 to 100.",
       "behaviour": "bg-progress indicator on a bg-muted track, width = value %, moving in duration-fast (at once under reduced motion). Value at the end of the label row; hint (time left) in text-muted under the bar."
     },
     {
       "name": "success",
-      "trigger": "status \"success\" when the task is done.",
+      "trigger": "tone \"success\" when the task is done.",
       "behaviour": "The bar keeps bg-progress (at 100). The hint line starts with the status-success icon and says the outcome in the past tense, both in text-success, and is announced once."
     },
     {
       "name": "error",
-      "trigger": "status \"error\" when the task stopped.",
+      "trigger": "tone \"error\" when the task stopped.",
       "behaviour": "The bar stays where it stopped, in bg-progress. The hint line starts with the status-error icon and says what happened and how to fix it, in text-error, announced once."
     }
   ],
@@ -180,7 +180,7 @@
     },
     {
       "name": "hint",
-      "description": "One line under the bar. Active: time left in words, generously rounded: \"About 15 seconds left\" (never \"15s\"). Success: the past tense, \"Uploaded\". Error: what happened and how to fix it: \"The file is larger than 5 MB. Choose a smaller file\"."
+      "description": "One line under the bar. While it runs: time left in words, generously rounded: \"About 15 seconds left\" (never \"15s\"). Success: the past tense, \"Uploaded\". Error: what happened and how to fix it: \"The file is larger than 5 MB. Choose a smaller file\"."
     }
   ],
   "sharedTokens": [
@@ -250,13 +250,14 @@
     "caption": "hint",
     "timeLeft": "hint",
     "message": "hint",
-    "variant": "status",
-    "state": "status",
-    "color": "nothing: status sets the icon and words; the bar keeps its colour",
-    "isComplete": "status=\"success\"",
-    "isError": "status=\"error\"",
+    "variant": "tone",
+    "state": "tone",
+    "color": "nothing: tone sets the icon and words; the bar keeps its colour",
+    "isComplete": "tone=\"success\"",
+    "isError": "tone=\"error\"",
     "indeterminate": "nothing: use Spinner",
-    "labelPosition": "nothing: label above, value at the end of its row, hint below"
+    "labelPosition": "nothing: label above, value at the end of its row, hint below",
+    "status": "tone; active is now primary"
   },
   "valueAliases": {
     "size": {
@@ -266,10 +267,11 @@
       "lg": "md",
       "large": "md"
     },
-    "status": {
-      "default": "active",
-      "loading": "active",
-      "inProgress": "active",
+    "tone": {
+      "active": "primary",
+      "default": "primary",
+      "loading": "primary",
+      "inProgress": "primary",
       "complete": "success",
       "completed": "success",
       "done": "success",

@@ -216,7 +216,7 @@ export default function AnnouncementPage() {
       title: "Translated",
       notes: [
         <>
-          Every word is in the window, never in the clip. Translate the buttons and the step count with <Code>labels</Code>, and set <Code>lang</Code> when the
+          Every word is in the window, never in the clip. Translate the buttons and the step count with <Code>text</Code>, and set <Code>lang</Code> when the
           steps differ from the page. Longer French titles and text wrap; the window keeps the height of its longest step.
         </>,
       ],

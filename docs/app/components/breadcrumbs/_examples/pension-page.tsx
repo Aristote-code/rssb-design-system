@@ -3,7 +3,7 @@ import { BreadcrumbItem, Breadcrumbs } from "@/registry/ui/breadcrumbs";
 export function PensionApplicationPage() {
   return (
     <header className="grid gap-8">
-      <Breadcrumbs label="Pension application breadcrumb">
+      <Breadcrumbs text={{ navigation: "Pension application breadcrumb" }}>
         <BreadcrumbItem href="#home">Home</BreadcrumbItem>
         <BreadcrumbItem href="#pensions">Pensions</BreadcrumbItem>
         <BreadcrumbItem>Apply for an old-age pension</BreadcrumbItem>

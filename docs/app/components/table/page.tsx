@@ -59,7 +59,7 @@ export function ClaimsTable({ claims }: { claims: Claim[] }) {
             <TableCell primary>{claim.id}</TableCell>
             <TableCell align="end">{claim.amount.toLocaleString("en-US")}</TableCell>
             <TableCell>
-              <Badge variant={claim.paid ? "success" : "primary"}>{claim.paid ? "Paid" : "In review"}</Badge>
+              <Badge tone={claim.paid ? "success" : "primary"}>{claim.paid ? "Paid" : "In review"}</Badge>
             </TableCell>
           </TableRow>
         ))}
@@ -265,7 +265,7 @@ export default function TablePage() {
     {
       id: "error",
       title: "Error",
-      notes: ["The rows could not load. EmptyState variant=\"error\" says what failed; Try again shows the Skeleton rows while it retries, then the rows."],
+      notes: ["The rows could not load. EmptyState kind=\"error\" says what failed; Try again shows the Skeleton rows while it retries, then the rows."],
       code: source("state-error"),
       render: (
         <ExampleWidth id="error" width="full">

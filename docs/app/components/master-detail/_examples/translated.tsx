@@ -10,11 +10,11 @@ export function Translated() {
     <div lang="rw">
       <MasterDetail
         defaultValue="a"
-        closeLabel="Funga"
+        text={{ close: "Funga" }}
         list={
           <MasterDetailList aria-label="Ibirego byo gusuzuma">
-            <MasterDetailItem value="a" title="Uwase Diane" description="Kurara mu bitaro, Ibitaro byitiriwe Umwami Faisal" meta="86,500 RWF" badge={<Badge variant="warning">Kirasuzumwa</Badge>} />
-            <MasterDetailItem value="b" title="Habimana Jean" description="Impanuka y'akazi, CHUK" meta="412,000 RWF" badge={<Badge variant="primary">Gishya</Badge>} />
+            <MasterDetailItem value="a" title="Uwase Diane" description="Kurara mu bitaro, Ibitaro byitiriwe Umwami Faisal" meta="86,500 RWF" badge={<Badge tone="warning">Kirasuzumwa</Badge>} />
+            <MasterDetailItem value="b" title="Habimana Jean" description="Impanuka y'akazi, CHUK" meta="412,000 RWF" badge={<Badge tone="primary">Gishya</Badge>} />
           </MasterDetailList>
         }
         detailTitle="Ikirego CLM-2026-0142"

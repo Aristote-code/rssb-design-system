@@ -28,7 +28,7 @@ export function MemberMenu() {
         <SideNavigationFooter
           promo={
             <PromoCard
-              size="compact"
+              variant="compact"
               title="Want to go further?"
               description="Contribute voluntarily and build a stronger pension."
               action={

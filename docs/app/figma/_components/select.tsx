@@ -18,6 +18,7 @@ import { PageHeader } from "@/registry/ui/page-header";
 import { Radio, RadioGroup } from "@/registry/ui/radio";
 import { Select, SelectGroup, SelectItem, type SelectProps } from "@/registry/ui/select";
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "@/registry/ui/table";
+import { TableToolbar } from "@/registry/ui/table-toolbar";
 import {
   Block,
   Callout,
@@ -48,7 +49,7 @@ import { EMPLOYEES, EMPLOYER } from "../_lib/samples";
 import { EmployerShell, MemberShell, SHELL_HEIGHTS } from "../_lib/shells";
 import { tokenValue, type Spec } from "../_lib/source";
 import { liveDonts } from "./select-donts";
-import { OpenList, type ListGroup } from "./select-list";
+import { OpenList, OptionRow, type ListGroup } from "./select-list";
 
 /* Sizes and states come from the spec, in its order (one order on the whole page). Open is drawn
    in a section of its own: the list needs room under the box. */
@@ -233,7 +234,7 @@ export function overviewParts(): Part[] {
 export const RULES: Rule[] = [
   { title: "Choose the right control", text: "One choice from 8 or more known options people can scan, such as districts or months. 2 options, or 3 to 7 that people compare, are radios; several choices are checkboxes; hundreds of options, or options people search for, need a search field or a first question that narrows the list." },
   { title: "Always a visible label", text: "The thing chosen, as a noun phrase in sentence case such as District, never an instruction such as Select district and never a placeholder in its place." },
-  { title: "Every question has a placeholder", text: "Select a and the noun, such as Select a district, in muted grey until an option is chosen. It is never a valid answer and nothing is sent. Never pre-select an answer; only a setting or a filter starts on a sensible value." },
+  { title: "Every question has a placeholder", text: "The words \"Select a\" and the noun, such as Select a district, in muted grey until an option is chosen. It is never a valid answer and nothing is sent. Never pre-select an answer; only a setting or a filter starts on a sensible value." },
   { title: "Short options", text: "Sentence case, with the words that tell options apart first, as the box shows the start of a long one. No descriptions. An icon only when every option has one. A long list goes under headings, one level deep." },
   { title: "Order as people expect", text: "Closest relationship first (Spouse, Child, Parent), months in calendar order, recent years first, long neutral lists such as districts alphabetically." },
   { title: "Label, box, then hint", text: "The hint sits under the box and says what the choice means or where to find it. While there is an error, the error takes its place, in red with the error icon." },
@@ -261,7 +262,7 @@ export const PROPERTY_NOTES: Record<string, string> = {
   label: "The thing chosen, a noun phrase in sentence case above the box. Always visible.",
   hint: "One sentence under the box: what the choice means or where to find it.",
   error: "What to choose, in place of the hint. The box turns red.",
-  placeholder: "Select a and the noun, in muted grey until an option is chosen. Every question has one; never a valid answer.",
+  placeholder: "The words \"Select a\" and the noun, in muted grey until an option is chosen. Every question has one; never a valid answer.",
   size: "Small, medium or large, the heights of the buttons beside it.",
   required: "No mark on the label when required; without it the label ends with (Optional).",
   hideNecessity: "Hides (Optional) on a filter in a toolbar or table header.",
@@ -409,6 +410,22 @@ export const PART_DOCS: PartDocs = {
           node: <OpenList groups={[{ options: ["August", "September", "October", "November", "December"].map((m, i) => ({ value: m, label: `${m} 2026`, disabled: i > 2 })) }]} className={LIST_W} />,
         },
       ],
+      leadingIcon: [
+        {
+          caption: "every option has one",
+          node: (
+            <OpenList
+              chosen="mobile"
+              groups={[{ options: [
+                { value: "mobile", label: "Mobile money", leadingIcon: "wallet" },
+                { value: "bank", label: "Bank account", leadingIcon: "bank" },
+                { value: "card", label: "Bank card", leadingIcon: "card" },
+              ] }]}
+              className={LIST_W}
+            />
+          ),
+        },
+      ],
     },
   },
   SelectGroup: {
@@ -518,7 +535,8 @@ const LIST_ROWS: [string, string, string][] = [
   ["Radius", v("radius-md"), "radius-md"],
   ["Option row", `${v("control-md-height")} tall at least`, "control-md-height"],
   ["Option row on touch screens", `${v("control-lg-height")} tall at least`, "control-lg-height"],
-  ["Option padding", `${v("space-8")} across, ${v("space-8")} above and below (${v("space-12")} on touch screens)`, "space-8"],
+  ["Option padding", `${v("space-8")} all round`, "space-8"],
+  ["Option padding on touch screens", `${v("space-12")} above and below`, "space-12"],
   ["Option radius", v("radius-sm"), "radius-sm"],
   ["Group heading", "14px/20px bold", "caption-bold"],
 ];
@@ -823,7 +841,7 @@ export function screens(): Screen[] {
       title: "Member: where you live",
       note: "Two dependent selects in one group: the district stays disabled, with the group's hint saying why, until a province is chosen.",
       node: (
-        <MemberShell id="figma-select-address" current="card">
+        <MemberShell id="figma-select-address" current="profile">
           <PageHeader titleAs="h2" title="Contact details" />
           <Card>
             <div className="flex flex-col gap-24">
@@ -856,47 +874,151 @@ export function screens(): Screen[] {
       node: (
         <EmployerShell id="figma-select-contributions" current="contributions" heightClass={SHELL_HEIGHTS[10]}>
           <PageHeader titleAs="h2" title="Contributions" description={`Every employee of ${EMPLOYER.name}.`} />
-          <Card>
-            <div className="flex flex-col gap-16">
-              <div className="flex flex-wrap items-end gap-8">
-                <Select size="sm" label="Period" hideNecessity defaultValue="this-month" tabIndex={-1} className="min-w-0 flex-1">
-                  <PeriodItems />
-                </Select>
-                <Button size="sm" variant="outline" leadingIcon="document-download" tabIndex={-1}>
-                  Download statement
-                </Button>
-              </div>
-              <Table density="compact">
-                <TableCaption>Contributions for November 2026</TableCaption>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Employee</TableHead>
-                    <TableHead>Member ID</TableHead>
-                    <TableHead align="end">Amount (RWF)</TableHead>
-                    <TableHead>Status</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {EMPLOYEES.map((p) => (
-                    <TableRow key={p.id}>
-                      <TableCell primary>{p.name}</TableCell>
-                      <TableCell className="tabular-nums">{p.memberId}</TableCell>
-                      <TableCell align="end" className="tabular-nums">
-                        {p.amount}
-                      </TableCell>
-                      <TableCell>
-                        <Badge variant={p.status === "Paid" ? "success" : "error"} showDot>
-                          {p.status}
-                        </Badge>
-                      </TableCell>
-                    </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
-            </div>
-          </Card>
+          <Table
+            density="compact"
+            toolbar={
+              <TableToolbar label="Contributions">
+                <div className="flex w-full flex-wrap items-end gap-8">
+                  <Select size="sm" label="Period" hideNecessity defaultValue="this-month" tabIndex={-1} className="min-w-0 flex-1">
+                    <PeriodItems />
+                  </Select>
+                  <Button size="sm" variant="outline" leadingIcon="document-download" tabIndex={-1}>
+                    Download statement
+                  </Button>
+                </div>
+              </TableToolbar>
+            }
+          >
+            <TableCaption visuallyHidden>Contributions for November 2026</TableCaption>
+            <TableHeader>
+              <TableRow>
+                <TableHead>Employee</TableHead>
+                <TableHead>Member ID</TableHead>
+                <TableHead align="end">Amount (RWF)</TableHead>
+                <TableHead>Status</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {EMPLOYEES.map((p) => (
+                <TableRow key={p.id}>
+                  <TableCell primary>{p.name}</TableCell>
+                  <TableCell className="tabular-nums">{p.memberId}</TableCell>
+                  <TableCell align="end" className="tabular-nums">
+                    {p.amount}
+                  </TableCell>
+                  <TableCell>
+                    <Badge tone={p.status === "Paid" ? "success" : "error"} showDot>
+                      {p.status}
+                    </Badge>
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
         </EmployerShell>
       ),
     },
   ];
+}
+
+/* ---------- the Figma kit ---------- */
+
+/* Two sets: "Select / Option" (a row of the list, built first) and "Select" (the field in every size and state;
+   its Open variant holds instances of the option set). Each sheet on the light and the dark theme. */
+export const KIT_WORDS = { label: "District", placeholder: "Select a district", value: "Huye", hint: "Where you live now", error: "Select the district you live in", options: ["Gasabo", "Gatsibo", "Gicumbi", "Gisagara", "Huye", "Kamonyi"], option: "Huye" };
+const KIT_W = "w-[calc(var(--rssb-space-64)_*_5)]";
+const KIT_OPTION_STATES = ["Default", "Highlighted", "Disabled"] as const;
+
+function KitSelect({ size, state }: { size: ControlSize; state: State }) {
+  const w = KIT_WORDS;
+  const filled = state === "filled" || state === "hover" || state === "focus" || state === "open";
+  const field = (
+    <Select
+      size={size}
+      label={w.label}
+      required
+      placeholder={w.placeholder}
+      hint={state === "error" || state === "open" ? undefined : w.hint}
+      error={state === "error" ? w.error : undefined}
+      disabled={state === "disabled"}
+      leadingIcon="location"
+      defaultValue={filled ? w.value : undefined}
+      tabIndex={-1}
+      className="w-full"
+    >
+      {w.options.map((d) => (
+        <SelectItem key={d} value={d}>
+          {d}
+        </SelectItem>
+      ))}
+    </Select>
+  );
+  const forced = state === "hover" || state === "focus" || state === "open";
+  return (
+    <div aria-label={`Size=${SIZE_TITLES[size]}, State=${stateTitle(state)}`} className={`flex flex-col gap-4 ${KIT_W}`}>
+      {forced ? (
+        <div data-figma-force={state === "hover" ? "hover" : "focus"} className="flex w-full">
+          {field}
+        </div>
+      ) : (
+        field
+      )}
+      {state === "open" ? (
+        <OpenList
+          size={size}
+          groups={[{ options: w.options.map((d) => ({ value: d, label: d })) }]}
+          chosen={w.option}
+          rowNames={Object.fromEntries(w.options.map((d) => [d, `Nest=Select / Option, State=${d === w.option ? "Highlighted" : "Default"}, Chosen=${d === w.option}`]))}
+          className="w-full"
+        />
+      ) : null}
+    </div>
+  );
+}
+
+export function Kit({ spec }: { spec: Spec }) {
+  const sizes = spec.sizes.map((z) => z.name as ControlSize);
+  const sheets = [
+    {
+      id: "select-option",
+      title: "Select / Option",
+      body: sizes.map((size) => (
+        <div key={size} role="listbox" aria-label={`${SIZE_TITLES[size]} options`} className="flex items-start gap-24">
+          {KIT_OPTION_STATES.map((s) => (
+            <div key={s} className={`flex ${KIT_W}`}>
+              <OptionRow size={size} name={`Size=${SIZE_TITLES[size]}, State=${s}`} label={KIT_WORDS.option} highlighted={s === "Highlighted"} disabled={s === "Disabled"} />
+            </div>
+          ))}
+        </div>
+      )),
+    },
+    {
+      id: "select",
+      title: "Select",
+      body: sizes.map((size) => (
+        <div key={size} className="flex items-start gap-24">
+          {statesOf(spec).map((state) => (
+            <KitSelect key={state} size={size} state={state} />
+          ))}
+        </div>
+      )),
+    },
+  ];
+  return (
+    <>
+      {sheets.flatMap((sheet) =>
+        (["light", "dark"] as const).map((theme) => (
+          <section
+            key={`${sheet.id}-${theme}`}
+            data-frame={`${sheet.id}-${theme}`}
+            data-theme={theme === "dark" ? "dark" : undefined}
+            aria-label={theme === "dark" ? `${sheet.title} / dark theme` : sheet.title}
+            className="inline-flex flex-col gap-32 bg-surface p-32"
+          >
+            {sheet.body}
+          </section>
+        )),
+      )}
+    </>
+  );
 }

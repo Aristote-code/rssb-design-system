@@ -53,6 +53,15 @@ import { Button } from "./button";
 import { FeaturedIcon } from "./featured-icon";
 import { Icon, type IconName } from "./icon";
 
+/** The Modal's own words, from the translation files. English by default. */
+export type ModalText = {
+  /** The accessible name of the close button: "Close" (Kinyarwanda "Funga", French "Fermer"). */
+  close: string;
+};
+export const defaultModalText: ModalText = {
+  close: "Close",
+};
+
 /** Width on screens from breakpoint-sm (640): sm 440 (default), md 576, lg 640. Below 640 every size is the full width minus space-16 a side. */
 export type ModalSize = "sm" | "md" | "lg" | "xl";
 
@@ -229,7 +238,9 @@ export type ModalContentProps = Omit<React.HTMLAttributes<HTMLDivElement>, "role
   dismissible?: boolean;
   /** Leaves out the close button of a dialog. Only when the footer has a Cancel; an alertdialog never has one. */
   hideClose?: boolean;
-  /** Accessible name of the close button (translated). Default "Close". */
+  /** The Modal's own words (the close button's name), from the translation files; English by default. */
+  text?: Partial<ModalText>;
+  /** @deprecated Use text.close. Removed in the next minor version. */
   closeLabel?: string;
   /** Escape was pressed: call event.preventDefault() to keep the modal open (ask "Discard changes?" first on a form with changes). */
   onEscapeKeyDown?: (event: KeyboardEvent) => void;
@@ -247,9 +258,11 @@ export type ModalContentProps = Omit<React.HTMLAttributes<HTMLDivElement>, "role
  * modal that is not dismissible ignore it.
  */
 export const ModalContent = React.forwardRef<HTMLDivElement, ModalContentProps>(function ModalContent(
-  { size = "sm", align: alignProp, role = "dialog", dismissible = true, hideClose = false, closeLabel = "Close", onEscapeKeyDown, onOpenAutoFocus, className, children, ...props },
+  { size = "sm", align: alignProp, role = "dialog", dismissible = true, hideClose = false, text: textProp, closeLabel, onEscapeKeyDown, onOpenAutoFocus, className, children, ...props },
   ref,
 ) {
+  // The words: text wins over the old closeLabel.
+  const text: ModalText = { ...defaultModalText, ...(closeLabel !== undefined ? { close: closeLabel } : {}), ...textProp };
   // Every modal is centred by default (icon, title, description), as the RSSB Figma modals; the body's
   // fields and details keep their own left-aligned layout inside it.
   const align: ModalAlign = alignProp ?? "center";
@@ -331,7 +344,7 @@ export const ModalContent = React.forwardRef<HTMLDivElement, ModalContentProps>(
                  the top-right corner, space-12 from the edges. */
               <div className="absolute end-[calc(var(--rssb-space-16)-var(--rssb-rim-width))] top-[calc(var(--rssb-space-16)-var(--rssb-rim-width))] flex">
                 <Dialog.Close asChild>
-                  <Button variant="ghost" size="md" iconOnly aria-label={closeLabel} disabled={!dismissible} data-part="close">
+                  <Button variant="ghost" size="md" iconOnly aria-label={text.close} disabled={!dismissible} data-part="close">
                     <Icon name="close" />
                   </Button>
                 </Dialog.Close>

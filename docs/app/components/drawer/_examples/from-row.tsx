@@ -61,7 +61,7 @@ export function EmployeeRows() {
                   {current.since}
                 </DrawerDetail>
                 <DrawerDetail icon="shield-tick" label="Contributions">
-                  {current.upToDate ? <Badge variant="success">Up to date</Badge> : <Badge variant="error">1 month overdue</Badge>}
+                  {current.upToDate ? <Badge tone="success">Up to date</Badge> : <Badge tone="error">1 month overdue</Badge>}
                 </DrawerDetail>
               </DrawerDetails>
             </DrawerBody>

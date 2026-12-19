@@ -7,25 +7,17 @@
 //   render/control-height     controls not 36, 40 or 48 tall, or two heights in one row (size parity)
 //   global/small-touch-targets, global/low-contrast, global/heading-outline, global/skip-link,
 //   global/no-focus-ring, global/stacked-overlays, global/mixed-card-titles, global/missing-lang,
-//   pattern/list-no-pagination, pattern/list-no-empty-state, and axe (axe/<id>) when AXE_PATH is set.
+//   pattern/list-no-pagination, pattern/list-no-empty-state, and axe-core's WCAG 2.2 A and AA rules (axe/<id>).
 // The DS values come from tokens/tokens.json and docs/app/tokens.css; nothing is typed in here.
 import { existsSync, mkdirSync, readFileSync } from "node:fs";
-import os from "node:os";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
+import { AXE_EXCEPTIONS, AXE_TAGS, axePath, dropExceptions, loadPlaywright } from "../../docs/scripts/lib/browser-deps.mjs";
 import { DOCS, ROOT } from "./paths.mjs";
 import { finding } from "./findings.mjs";
 
-export async function loadPlaywright() {
-  try {
-    return await import("playwright");
-  } catch {
-    const candidates = [process.env.PLAYWRIGHT_PATH, path.join(DOCS, "node_modules", "playwright"), path.join(os.homedir(), ".claude", "skills", "extract-site", "node_modules", "playwright")].filter(Boolean);
-    const p = candidates.find((c) => existsSync(path.join(c, "index.mjs")));
-    if (!p) throw new Error("Playwright not found. Install it, or set PLAYWRIGHT_PATH to a playwright package folder.");
-    return import(pathToFileURL(path.join(p, "index.mjs")).href);
-  }
-}
+// Playwright and axe-core: docs/node_modules (npm ci in docs/), or PLAYWRIGHT_PATH / AXE_PATH.
+export { loadPlaywright };
 
 /** The token values the page is measured against, for one theme. */
 export function tokenValues(theme = "light") {
@@ -211,7 +203,7 @@ const near = (v, list, tol = 0.5) => list.some((x) => Math.abs(x - v) <= tol);
  * product UI, e.g. the example previews of the docs), theme, pattern, shots (a folder for
  * screenshots), widths ([1440, 390]).
  */
-export async function checkPage(target, { scope = null, theme = "light", pattern = null, shots = null, label = null, browser: shared = null, axe = process.env.AXE_PATH, widths = [1440, 390] } = {}) {
+export async function checkPage(target, { scope = null, theme = "light", pattern = null, shots = null, label = null, browser: shared = null, axe = axePath(), widths = [1440, 390] } = {}) {
   const url = /^https?:|^file:/.test(target) ? target : pathToFileURL(path.resolve(target)).href;
   const where = label ?? target;
   const T = tokenValues(theme);
@@ -241,7 +233,14 @@ export async function checkPage(target, { scope = null, theme = "light", pattern
       if (width === widths[0]) await focusRule(page, add, scope);
       if (width === widths[0] && axe && existsSync(axe)) {
         await page.addScriptTag({ content: readFileSync(axe, "utf8") });
-        const res = await page.evaluate(async (sc) => (await window.axe.run(sc ? { include: [[sc]] } : document, { resultTypes: ["violations"] })).violations.map((v) => ({ id: v.id, impact: v.impact, help: v.help, nodes: v.nodes.slice(0, 3).map((n) => n.target.join(" ")), count: v.nodes.length })), scope);
+        const raw = await page.evaluate(
+          async ([sc, tags, exceptions]) => {
+            const excepted = (id, n) => n.target.length === 1 && exceptions.some((x) => x.rule === id && document.querySelector(n.target[0])?.matches(x.selector));
+            return (await window.axe.run(sc ? { include: [[sc]] } : document, { runOnly: { type: "tag", values: tags }, resultTypes: ["violations"] })).violations.map((v) => ({ id: v.id, impact: v.impact, help: v.help, nodes: v.nodes.map((n) => ({ target: n.target.join(" "), excepted: excepted(v.id, n) })) }));
+          },
+          [scope, AXE_TAGS, AXE_EXCEPTIONS],
+        );
+        const res = dropExceptions(raw).map((v) => ({ ...v, nodes: v.nodes.slice(0, 3).map((n) => n.target), count: v.nodes.length }));
         for (const v of res) add(`axe/${v.id}`, v.nodes[0], `${v.help} (${v.count} element${v.count > 1 ? "s" : ""})`, "no axe violation", `see https://dequeuniversity.com/rules/axe/4.10/${v.id}`, { severity: /critical|serious/.test(v.impact ?? "") ? "error" : "warning" });
       }
       await ctx.close();

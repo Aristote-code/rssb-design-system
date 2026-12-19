@@ -112,7 +112,7 @@ section("KEYBOARD AND ATTRIBUTES");
   const at = await link(page, "attrs").evaluate((el) => ({ id: el.id, title: el.title, ms: getComputedStyle(el).marginInlineStart, hl: el.hreflang }));
   check(at.id === "rates-link" && at.title === "Rates" && at.ms === "8px" && at.hl === "en", "attributes and className pass through", [JSON.stringify(at)]);
   const tr = await m(link(page, "translated"));
-  check(tr.sr?.trim() === "(s'ouvre dans un nouvel onglet)", "newTabLabel is translatable", [tr.sr]);
+  check(tr.sr?.trim() === "(s'ouvre dans un nouvel onglet)", "text.newTab is translatable", [tr.sr]);
   await ctx.close();
 }
 

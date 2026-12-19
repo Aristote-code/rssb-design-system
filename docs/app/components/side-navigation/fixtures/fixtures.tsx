@@ -124,7 +124,7 @@ export function Fixtures() {
           <SideNavigationHeader logo={<img src="/rssb-logo.svg" alt="" />}
             title="Compliance"
             subtitle="RSSB"
-            appsLabel="Hindura serivisi"
+            text={{ switchProduct: "Hindura serivisi" }}
             apps={[
               { label: "Claims desk", href: "#claims-desk", icon: "clipboard-text" },
               { label: "Compliance", href: "#compliance", icon: "shield-tick", current: true },

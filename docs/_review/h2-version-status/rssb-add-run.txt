@@ -1,0 +1,33 @@
+# in a fresh product folder; rssb = node ../rb-design-system/checker/bin/rssb.mjs
+$ rssb version
+RSSB design system v0.1.0
+
+$ rssb add button
+created        components/ui/button.tsx
+created        components/ui/icon.tsx
+created        components/ui/icon-data.ts
+
+Install: npm install @radix-ui/react-slot
+
+$ head -3 components/ui/button.tsx
+// RSSB design system v0.1.0 · docs/registry/ui/button.tsx · copied by rssb add
+"use client";
+
+
+$ rssb add button --force
+up to date     components/ui/button.tsx
+up to date     components/ui/icon.tsx
+up to date     components/ui/icon-data.ts
+
+Install: npm install @radix-ui/react-slot
+$ grep -c "RSSB design system v" components/ui/button.tsx
+1
+
+$ rssb status
+RSSB design system v0.1.0 (this repository)
+
+up to date   v0.1.0   components/ui/button.tsx             docs/registry/ui/button.tsx
+up to date   v0.1.0   components/ui/icon-data.ts           docs/registry/ui/icon-data.ts
+up to date   v0.1.0   components/ui/icon.tsx               docs/registry/ui/icon.tsx
+
+3 copied file(s): 3 up to date.

@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Badge, badgeStatusVariants, type BadgeStatus } from "@/registry/ui/badge";
+import { Badge, badgeStatusTones, type BadgeStatus } from "@/registry/ui/badge";
 import { Button } from "@/registry/ui/button";
 import { FilterMenu } from "@/registry/ui/filter-bar";
 import { Grid } from "@/registry/ui/grid";
@@ -103,7 +103,7 @@ export function PensionApplications() {
               <TableCell>{a.benefit}</TableCell>
               <TableCell align="end">{a.received}</TableCell>
               <TableCell>
-                <Badge variant={badgeStatusVariants[a.status]} showDot>
+                <Badge tone={badgeStatusTones[a.status]} showDot>
                   {a.label}
                 </Badge>
               </TableCell>

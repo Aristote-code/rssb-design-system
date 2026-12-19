@@ -19,7 +19,7 @@ export function EmptyNoResults() {
   return (
     <EmptyState
       titleAs="h4"
-      variant="no-results"
+      kind="no-results"
       media={<NoResultsIllustration />}
       title={'No employees match "Mukamana"'}
       description="Check the spelling, or search by National ID."
@@ -33,7 +33,7 @@ export function EmptyError() {
   return (
     <EmptyState
       titleAs="h4"
-      variant="error"
+      kind="error"
       media={<CouldNotLoadIllustration />}
       title="Employees could not load"
       description="Your list is safe. Check your connection and try again."
@@ -47,7 +47,7 @@ export function EmptyOffline() {
   return (
     <EmptyState
       titleAs="h4"
-      variant="error"
+      kind="error"
       media={<OfflineIllustration />}
       title="You are offline"
       description="Your claims show again when your phone is back online."

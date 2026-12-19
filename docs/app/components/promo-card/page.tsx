@@ -28,7 +28,7 @@ export function MemberMenuFooter({ showPromo, hidePromo }: { showPromo: boolean;
       promo={
         showPromo ? (
           <PromoCard
-            size="compact"
+            variant="compact"
             title="Want to go further?"
             description="Contribute voluntarily and build a stronger pension."
             action={<Button variant="on-brand" asChild><a href="/voluntary">Start contributing</a></Button>}
@@ -59,7 +59,7 @@ export default function PromoCardPage() {
       id: "banner",
       title: "A banner in the content",
       notes: [
-        "size=\"banner\": one band with a title, one sentence and one on-brand action. It is the content's one gradient surface: never beside a MemberSummary, and never promoting what the menu card already promotes.",
+        "variant=\"banner\": one band with a title, one sentence and one on-brand action. It is the content's one gradient surface: never beside a MemberSummary, and never promoting what the menu card already promotes.",
       ],
       code: source("banner"),
       render: (
@@ -82,7 +82,7 @@ export default function PromoCardPage() {
     {
       id: "translated",
       title: "In Kinyarwanda",
-      notes: ["Every word is yours, from the translation files, Dismiss's name too (dismissLabel). The card grows with the words; nothing is cut."],
+      notes: ["Every word is yours, from the translation files, Dismiss's name too (text.dismiss). The card grows with the words; nothing is cut."],
       code: source("translated"),
       render: <MuKinyarwanda />,
     },

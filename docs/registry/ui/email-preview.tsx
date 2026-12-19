@@ -40,14 +40,23 @@ export type EmailPreviewWidth = "phone" | "desktop";
 
 /** Every word the preview shows, from the translation files. English by default. */
 export type EmailPreviewText = {
+  /** The label of the sender's row: "From". */
   from: string;
+  /** The label of the subject's row: "Subject". */
   subject: string;
+  /** The label of the preheader's row: "First line". */
   firstLine: string;
+  /** The name of the width control: "Width". */
   width: string;
+  /** The width control's phone option: "Phone". */
   phone: string;
+  /** The width control's desktop option: "Desktop". */
   desktop: string;
+  /** The name of the view control (with plainText given): "View". */
   view: string;
+  /** The view control's email option: "Email". */
   email: string;
+  /** The view control's plain-text option: "Plain text". */
   plainText: string;
   /** The iframe's name: "Email: <subject>". */
   frameTitle: (subject: string) => string;
@@ -88,21 +97,26 @@ export type EmailPreviewProps = Omit<React.HTMLAttributes<HTMLElement>, "childre
   /** The complete HTML document (EmailTemplate from registry/email). Shown in a sandboxed iframe. */
   html: string;
   /** The plain-text twin (toText). When given, a View control switches between the email and its text. */
-  text?: string;
+  plainText?: string;
   /** The width at first: "desktop" (600, default) or "phone" (360). */
   defaultWidth?: EmailPreviewWidth;
   /** Force the email's light or dark colours (its own prefers-color-scheme block); left out, the device decides. */
   colorScheme?: "light" | "dark";
-  /** The words, from the translation files; English by default. */
+  /** The words, from the translation files; English by default. (A string here is the plain-text twin, as before: use plainText. Removed in the next minor version.) */
+  text?: Partial<EmailPreviewText> | string;
+  /** @deprecated Use text. Removed in the next minor version. */
   labels?: Partial<EmailPreviewText>;
 };
 
 /** An email shown as the person will get it: sender, subject and first line, then the email in a sandboxed frame at phone or desktop width. */
 export const EmailPreview = React.forwardRef<HTMLElement, EmailPreviewProps>(function EmailPreview(
-  { from, subject, preheader, html, text, defaultWidth = "desktop", colorScheme, labels, className, ...props },
+  { from, subject, preheader, html, plainText: plainTextProp, defaultWidth = "desktop", colorScheme, text: textProp, labels, className, ...props },
   ref,
 ) {
-  const t = { ...defaultEmailPreviewText, ...labels };
+  // text was the plain-text twin before it held the words: a string there is still read as plainText for one release.
+  const plainText = plainTextProp ?? (typeof textProp === "string" ? textProp : undefined);
+  // The words: text wins over the old labels.
+  const t: EmailPreviewText = { ...defaultEmailPreviewText, ...labels, ...(typeof textProp === "object" ? textProp : {}) };
   const [width, setWidth] = React.useState<EmailPreviewWidth>(defaultWidth);
   const [view, setView] = React.useState<"email" | "text">("email");
   const [height, setHeight] = React.useState<number | null>(null);
@@ -150,7 +164,7 @@ export const EmailPreview = React.forwardRef<HTMLElement, EmailPreviewProps>(fun
             <SegmentedControlItem value="phone">{t.phone}</SegmentedControlItem>
             <SegmentedControlItem value="desktop">{t.desktop}</SegmentedControlItem>
           </SegmentedControl>
-          {text ? (
+          {plainText ? (
             <SegmentedControl aria-label={t.view} size="sm" value={view} onValueChange={(v) => setView(v as "email" | "text")}>
               <SegmentedControlItem value="email">{t.email}</SegmentedControlItem>
               <SegmentedControlItem value="text">{t.plainText}</SegmentedControlItem>
@@ -174,7 +188,7 @@ export const EmailPreview = React.forwardRef<HTMLElement, EmailPreviewProps>(fun
           />
         ) : (
           <pre data-part="text" className={cn("m-0 w-email-preview-desktop-width max-w-full whitespace-pre-wrap break-words font-sans text-caption-regular", colours.stage.fg)}>
-            {text}
+            {plainText}
           </pre>
         )}
       </div>

@@ -13,7 +13,7 @@ import { UserChip } from "@/registry/ui/user-chip";
 
 /* The App shell every layout picture sits in: the product's navigation for its variant, the Top bar
    and the page. A docs picture (contained, the 1024 layout pinned); a product passes its own
-   navigation to AppShell and leaves contained, layout, mainId and navigationLabel out. */
+   navigation to AppShell and leaves contained, layout, mainId and text.navigation out. */
 /* The names of the menu's items, for the Top bar's breadcrumb (where you are). */
 const LABELS: Record<string, string> = { dashboard: "Dashboard", queue: "My queue", members: "Members", reports: "Reports", declarations: "Declarations", employees: "Employees", settings: "Settings", home: "Home", payments: "Payments", claims: "Claims", profile: "Profile" };
 
@@ -64,8 +64,7 @@ export function LayoutShell({ id, variant = "staff", current, children }: { id: 
       variant={variant}
       persistCollapsed={false}
       mainId={`${id}-main`}
-      navigationLabel={`${id} navigation`}
-      text={{ main: `${id} page` }}
+      text={{ main: `${id} page`, navigation: `${id} navigation` }}
       navigation={variant === "public" ? undefined : navigation}
       bottomNavigation={
         variant === "member" ? (
@@ -99,7 +98,7 @@ export function LayoutShell({ id, variant = "staff", current, children }: { id: 
         ) : (
           <TopBar
             breadcrumbs={
-              <Breadcrumbs label={`${id} breadcrumb`}>
+              <Breadcrumbs text={{ navigation: `${id} breadcrumb` }}>
                 <BreadcrumbItem>{LABELS[current ?? (variant === "member" ? "home" : "dashboard")] ?? "Home"}</BreadcrumbItem>
               </Breadcrumbs>
             }

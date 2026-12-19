@@ -114,7 +114,7 @@
   "accessibility": [
     "The Skip link is the first focusable element: Tab once, then Enter, and focus is in the main region (WCAG 2.4.1 Bypass blocks). Its words come from text.skipLink.",
     "Keyboard order: the Skip link, the Side navigation (or, below 1024, the Top bar's Menu button), the Top bar, then the page.",
-    "One <main id=\"main\" tabIndex={-1}> per page; the Top bar's <header> is the banner; the Side navigation and the Bottom navigation are <nav> landmarks named by navigationLabel and never shown at the same time; a public page's <footer> is the contentinfo landmark.",
+    "One <main id=\"main\" tabIndex={-1}> per page; the Top bar's <header> is the banner; the Side navigation and the Bottom navigation are <nav> landmarks named by text.navigation and never shown at the same time; a public page's <footer> is the contentinfo landmark.",
     "One h1 per page: the PageHeader's title. The Top bar carries no h1 inside the shell unless the screen has no PageHeader.",
     "After a client-side route change, useRouteFocus(pathname) moves focus to the page's h1 (or the main region), so a screen reader announces the new page and the next Tab starts in it.",
     "Below 1024 the Side navigation is a modal drawer (APG Dialog (Modal)): focus moves in and is trapped; Escape, the scrim, the close button or a link closes it and focus returns to the Menu button.",
@@ -167,7 +167,8 @@
     "sidebarCollapsed": "collapsed",
     "mini": "collapsed",
     "rail": "collapsed",
-    "frame": "contained"
+    "frame": "contained",
+    "navigationLabel": "text={{ navigation: \"...\" }}"
   },
   "valueAliases": {
     "variant": {

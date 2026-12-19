@@ -72,7 +72,7 @@ export default function SearchFieldPage() {
       notes: [
         "With a value, Clear appears at the end of the box: a close-circle in icon-strong, in a square as tall as the box inside its border (34, 38 or 46), so it is easy to hit with a thumb. Pointer over it fills a radius-sm square bg-muted. It disappears again once the box is empty.",
       ],
-      a11y: 'Clear is a real button named "Clear search" (the clearSearch word of FieldTextProvider; clearLabel names one search on its own). Tab reaches it after the input.',
+      a11y: 'Clear is a real button named "Clear search" (the clearSearch word of FieldTextProvider; text.clear names one search on its own). Tab reaches it after the input.',
       code: source("filled"),
       render: <ExampleWidth id="filled" width="field"><SearchPensioners /></ExampleWidth>,
     },

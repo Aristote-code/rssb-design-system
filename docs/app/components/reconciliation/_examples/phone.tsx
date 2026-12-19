@@ -20,7 +20,7 @@ export function SurvivorsComparePhone() {
   return (
     <>
       <PageHeader title="Compare the two claims" />
-      <Alert variant="warning" title="The claims list different dependants">
+      <Alert tone="warning" title="The claims list different dependants">
         Check each one against the civil register.
       </Alert>
       <Table responsive="stack">
@@ -41,7 +41,7 @@ export function SurvivorsComparePhone() {
               <TableCell>{d.widow}</TableCell>
               <TableCell>{d.brother}</TableCell>
               <TableCell>{d.register}</TableCell>
-              <TableCell>{d.same ? <Badge variant="neutral" showIcon>Same</Badge> : <Badge variant="warning" showIcon>Differs</Badge>}</TableCell>
+              <TableCell>{d.same ? <Badge tone="neutral" showIcon>Same</Badge> : <Badge tone="warning" showIcon>Differs</Badge>}</TableCell>
             </TableRow>
           ))}
         </TableBody>

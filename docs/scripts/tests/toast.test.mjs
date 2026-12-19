@@ -1,7 +1,7 @@
 // Toast checks in a real browser, plus a static check of its source. Run by npm run test:components
 // (or alone: npm run test:components -- --only toast).
 //
-// 1. Static: status icon per variant, hidden status word, bg-raised + border-default + shadow.
+// 1. Static: status icon per tone, hidden status word, bg-raised + border-default + shadow.
 // 2. Live regions: a polite role="status" and an assertive role="alert" region are in the page
 //    before any toast; info/success/warning go to the polite one, error to the assertive one.
 // 3. Region: a labelled "Notifications" section at the bottom right, 400 wide at 1440; at 390 it

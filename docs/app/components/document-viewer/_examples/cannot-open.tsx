@@ -14,7 +14,7 @@ export function CannotOpen() {
       error={
         <EmptyState
           size="sm"
-          variant="error"
+          kind="error"
           media={<CouldNotLoadIllustration />}
           title="We could not show this document"
           titleAs="h3"

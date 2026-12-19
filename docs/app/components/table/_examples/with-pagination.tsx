@@ -39,7 +39,7 @@ export function HealthFacilitiesPaged() {
             <TableCell>{f.district}</TableCell>
             <TableCell>{f.type}</TableCell>
             <TableCell>
-              <Badge variant={f.status === "Contracted" ? "success" : "primary"}>{f.status}</Badge>
+              <Badge tone={f.status === "Contracted" ? "success" : "primary"}>{f.status}</Badge>
             </TableCell>
           </TableRow>
         ))}

@@ -8,13 +8,13 @@ export function ClaimAttachments() {
       </h4>
       <ul className="grid gap-16">
         <li>
-          <ProgressBar size="sm" status="success" label="hospital invoice.pdf" value={100} hint="Uploaded" />
+          <ProgressBar size="sm" tone="success" label="hospital invoice.pdf" value={100} hint="Uploaded" />
         </li>
         <li>
           <ProgressBar size="sm" label="Uploading medical report.pdf" value={64} hint="About 15 seconds left" />
         </li>
         <li>
-          <ProgressBar size="sm" status="error" label="prescription photo.heic" value={0} valueText="0%" hint="This file type is not accepted. Upload a PDF, JPG or PNG" />
+          <ProgressBar size="sm" tone="error" label="prescription photo.heic" value={0} valueText="0%" hint="This file type is not accepted. Upload a PDF, JPG or PNG" />
         </li>
       </ul>
     </section>

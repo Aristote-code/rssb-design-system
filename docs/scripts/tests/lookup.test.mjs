@@ -63,8 +63,8 @@ for (const scheme of ["light", "dark"]) {
   const { ctx, page } = await open(browser, FIX, { colorScheme: scheme });
   const res = (k) =>
     page.locator(`[data-case="${k}"] [data-rssb="lookup-result"]`).evaluate((el) => ({
-      badge: el.querySelector('[data-rssb="badge"]')?.getAttribute("data-variant"),
-      alert: el.querySelector('[data-rssb="alert"]')?.getAttribute("data-variant"),
+      badge: el.querySelector('[data-rssb="badge"]')?.getAttribute("data-tone"),
+      alert: el.querySelector('[data-rssb="alert"]')?.getAttribute("data-tone"),
       confirm: [...el.querySelectorAll('[data-rssb="button"]')].some((b) => /Confirm/.test(b.textContent)),
       empty: !!el.querySelector('[data-rssb="empty-state"]'),
       name: el.getAttribute("aria-labelledby") ? document.getElementById(el.getAttribute("aria-labelledby"))?.textContent : null,

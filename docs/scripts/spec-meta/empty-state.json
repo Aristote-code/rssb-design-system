@@ -29,6 +29,7 @@
     "RSSB Icon: icon.tsx and icon-data.ts (docs/registry/ui/), beside empty-state.tsx",
     "RSSB Button (docs/registry/ui/button.tsx) for the actions"
   ],
+  "variantsProp": "kind",
   "variants": {
     "empty": {
       "intent": "Nothing has been created or received yet: say what will appear here and how to start.",
@@ -56,7 +57,7 @@
   },
   "states": {
     "default": {
-      "trigger": "Static: the variant is the state of the region it replaces.",
+      "trigger": "Static: the kind is the state of the region it replaces.",
       "behaviour": "The icon holder (or the illustration), the title, the description and the actions in one column, centred."
     }
   },
@@ -107,10 +108,9 @@
     }
   ],
   "propAliases": {
-    "type": "variant",
-    "kind": "variant",
-    "state": "variant",
-    "status": "variant",
+    "type": "kind",
+    "state": "kind",
+    "status": "kind",
     "heading": "title",
     "headline": "title",
     "label": "title",
@@ -129,10 +129,11 @@
     "action": "actions",
     "buttons": "actions",
     "footer": "actions",
-    "iconName": "icon"
+    "iconName": "icon",
+    "variant": "kind"
   },
   "valueAliases": {
-    "variant": {
+    "kind": {
       "default": "empty",
       "blank": "empty",
       "zero": "empty",

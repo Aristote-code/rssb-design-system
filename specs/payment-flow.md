@@ -147,7 +147,7 @@ export function Waiting({ open, onOpenChange }: { open: boolean; onOpenChange: (
         </ModalHeader>
         <ModalBody>
           <Spinner label="Waiting for your approval" />
-          <Alert variant="info">No request on your phone? Dial *182*7*1# and choose Pending payments.</Alert>
+          <Alert tone="info">No request on your phone? Dial *182*7*1# and choose Pending payments.</Alert>
         </ModalBody>
         <ModalFooter>
           <ModalClose>

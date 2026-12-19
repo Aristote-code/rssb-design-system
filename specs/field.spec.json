@@ -614,7 +614,7 @@
       {
         "name": "clearSearch",
         "type": "string",
-        "description": "SearchField: the accessible name of Clear (a SearchField's clearLabel overrides it).",
+        "description": "SearchField: the accessible name of Clear (a SearchField's text.clear overrides it).",
         "default": "Clear search"
       },
       {

@@ -38,7 +38,7 @@ export function MembersWithAvatars() {
               </span>
             </TableCell>
             <TableCell>
-              <Badge variant={m.status === "Active" ? "success" : "warning"}>{m.status}</Badge>
+              <Badge tone={m.status === "Active" ? "success" : "warning"}>{m.status}</Badge>
             </TableCell>
           </TableRow>
         ))}

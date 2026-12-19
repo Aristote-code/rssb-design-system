@@ -28,7 +28,7 @@ export function ContributionHistory() {
               <li key={r.month} className="flex flex-wrap items-center justify-between gap-8 border-b border-default py-12">
                 <span className="text-caption-medium text-primary">{r.month}</span>
                 <span className="flex items-center gap-8">
-                  {r.late && <Badge variant="warning">Paid late</Badge>}
+                  {r.late && <Badge tone="warning">Paid late</Badge>}
                   <span className="text-caption-regular text-primary tabular-nums">{r.amount}</span>
                 </span>
               </li>

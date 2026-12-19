@@ -48,7 +48,7 @@ export function TaskNoAccess() {
 /* Overdue: payments are paused. Say it plainly and what restarts them. */
 export function TaskOverdue() {
   return (
-    <Alert variant="error" title="Your pension payments are paused">
+    <Alert tone="error" title="Your pension payments are paused">
       We did not receive your life certificate by 31 December 2026. Send it now and we pay what you missed with your next payment.
     </Alert>
   );

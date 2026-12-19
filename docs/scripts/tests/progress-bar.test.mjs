@@ -1,5 +1,5 @@
 // ProgressBar checks, run by npm run test:components (--only progress-bar).
-// Fixtures: /components/progress-bar/fixtures, one [data-case] per size x status, plus no hint,
+// Fixtures: /components/progress-bar/fixtures, one [data-case] per size x tone, plus no hint,
 // steps, values out of range, a long French label and a status harness. Checks: progressbar role,
 // values, name and description wiring; track heights 4/8; indicator width and colour; the
 // outcome icon, colour and status region; the value read once; wrapping at 390; console; axe.
@@ -52,24 +52,24 @@ const tokenColour = (page, token) =>
     return c;
   }, token);
 
-section("STRUCTURE, SIZES AND STATUSES");
+section("STRUCTURE, SIZES AND TONES");
 for (const colorScheme of ["light", "dark"]) {
   const { ctx, page } = await open(browser, FIX, { colorScheme });
   const progress = await tokenColour(page, "bg-progress");
   const muted = await tokenColour(page, "bg-muted");
-  const tones = { active: await tokenColour(page, "text-muted"), success: await tokenColour(page, "text-success"), error: await tokenColour(page, "text-error") };
+  const hints = { primary: await tokenColour(page, "text-muted"), success: await tokenColour(page, "text-success"), error: await tokenColour(page, "text-error") };
   for (const size of ["sm", "md"])
-    for (const status of ["active", "success", "error"]) {
-      const r = await read(page, `${size}-${status}`);
-      const want = { active: 0.64, success: 1, error: 0.38 }[status];
-      check(r.label === "payslip.pdf" && r.min === "0" && r.max === "100" && r.now === String(Math.round(want * 100)) && r.text === `${Math.round(want * 100)}%`, `${colorScheme} ${size} ${status}: progressbar named by the label, valuenow ${r.now}, valuetext "${r.text}"`);
-      check(r.trackH === (size === "sm" ? 4 : 8) && r.radius !== "0px", `${colorScheme} ${size} ${status}: track ${r.trackH} tall, rounded`);
-      check(Math.abs(r.ratio - want) < 0.01, `${colorScheme} ${size} ${status}: indicator ${(r.ratio * 100).toFixed(1)}% wide`);
-      check(r.indBg === progress && r.trackBg === muted, `${colorScheme} ${size} ${status}: bg-progress indicator on a bg-muted track in every status`);
-      check(r.valueHidden === "true", `${colorScheme} ${size} ${status}: the visible value is aria-hidden (read once, as valuetext)`);
-      check(r.hintColour === tones[status], `${colorScheme} ${size} ${status}: hint colour ${status === "active" ? "text-muted" : `text-${status}`}`);
-      if (status === "active") check(r.icon === 0 && r.desc === r.hint && r.status === "" && r.hintHidden === null, `${colorScheme} ${size} active: no icon; described by the hint; status region empty`);
-      else check(r.icon === 16 && r.status === r.hint && r.desc === r.hint && r.hintHidden === "true", `${colorScheme} ${size} ${status}: 16 status icon; outcome in the status region, read once`);
+    for (const tone of ["primary", "success", "error"]) {
+      const r = await read(page, `${size}-${tone}`);
+      const want = { primary: 0.64, success: 1, error: 0.38 }[tone];
+      check(r.label === "payslip.pdf" && r.min === "0" && r.max === "100" && r.now === String(Math.round(want * 100)) && r.text === `${Math.round(want * 100)}%`, `${colorScheme} ${size} ${tone}: progressbar named by the label, valuenow ${r.now}, valuetext "${r.text}"`);
+      check(r.trackH === (size === "sm" ? 4 : 8) && r.radius !== "0px", `${colorScheme} ${size} ${tone}: track ${r.trackH} tall, rounded`);
+      check(Math.abs(r.ratio - want) < 0.01, `${colorScheme} ${size} ${tone}: indicator ${(r.ratio * 100).toFixed(1)}% wide`);
+      check(r.indBg === progress && r.trackBg === muted, `${colorScheme} ${size} ${tone}: bg-progress indicator on a bg-muted track in every tone`);
+      check(r.valueHidden === "true", `${colorScheme} ${size} ${tone}: the visible value is aria-hidden (read once, as valuetext)`);
+      check(r.hintColour === hints[tone], `${colorScheme} ${size} ${tone}: hint colour ${tone === "primary" ? "text-muted" : `text-${tone}`}`);
+      if (tone === "primary") check(r.icon === 0 && r.desc === r.hint && r.status === "" && r.hintHidden === null, `${colorScheme} ${size} primary: no icon; described by the hint; status region empty`);
+      else check(r.icon === 16 && r.status === r.hint && r.desc === r.hint && r.hintHidden === "true", `${colorScheme} ${size} ${tone}: 16 status icon; outcome in the status region, read once`);
     }
   await ctx.close();
 }
@@ -91,7 +91,7 @@ section("OUTCOME ANNOUNCEMENT");
 {
   const { ctx, page } = await open(browser, FIX);
   const region = page.locator('[data-case="harness"] [role="status"]');
-  check((await region.count()) === 1 && (await region.textContent()) === "", "the status region is present and empty while active");
+  check((await region.count()) === 1 && (await region.textContent()) === "", "the status region is present and empty while it runs");
   await page.click('[data-case="harness"] [data-to="success"]');
   await page.waitForTimeout(100);
   check((await region.textContent()) === "Uploaded", "on success the region says the outcome");
@@ -104,7 +104,7 @@ section("OUTCOME ANNOUNCEMENT");
 section("REDUCED MOTION");
 {
   const { ctx, page } = await open(browser, FIX, { reducedMotion: "reduce" });
-  const t = await page.evaluate(() => getComputedStyle(document.querySelector('[data-case="md-active"] [data-part="indicator"]')).transitionProperty);
+  const t = await page.evaluate(() => getComputedStyle(document.querySelector('[data-case="md-primary"] [data-part="indicator"]')).transitionProperty);
   check(t === "none", `reduced motion: the indicator does not animate (transition ${t})`);
   await ctx.close();
 }

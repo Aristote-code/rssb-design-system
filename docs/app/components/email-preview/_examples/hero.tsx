@@ -6,5 +6,5 @@ import { EmailPreview } from "@/registry/ui/email-preview";
    own hosted copy of the logo (https); the docs use theirs. */
 export function ApplicationReceivedPreview() {
   const email = renderEmail(exampleEmails("/email/rssb-logo.png")["application-received"]);
-  return <EmailPreview from={{ name: "RSSB", address: "no-reply@rssb.rw" }} subject={email.subject} preheader={email.preheader} html={email.html} text={email.text} />;
+  return <EmailPreview from={{ name: "RSSB", address: "no-reply@rssb.rw" }} subject={email.subject} preheader={email.preheader} html={email.html} plainText={email.text} />;
 }

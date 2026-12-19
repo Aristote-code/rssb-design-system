@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
 import { Button } from "@/registry/ui/button";
-import { EmptyState, type EmptyStateSize, type EmptyStateVariant } from "@/registry/ui/empty-state";
+import { EmptyState, type EmptyStateSize, type EmptyStateKind } from "@/registry/ui/empty-state";
 
-/** Test fixture (not in the nav, not indexed): every variant x size, the slots and long text, one per [data-case] cell. */
+/** Test fixture (not in the nav, not indexed): every kind x size, the slots and long text, one per [data-case] cell. */
 export const metadata: Metadata = { title: "Empty state fixtures", robots: { index: false } };
 
-const VARIANTS: EmptyStateVariant[] = ["empty", "no-results", "error"];
+const KINDS: EmptyStateKind[] = ["empty", "no-results", "error"];
 const SIZES: EmptyStateSize[] = ["md", "sm"];
 const ALIGNS = ["center"] as const;
 
-const WORDS: Record<EmptyStateVariant, { title: string; description: string; primary: string; secondary: string }> = {
+const WORDS: Record<EmptyStateKind, { title: string; description: string; primary: string; secondary: string }> = {
   empty: { title: "No claims yet", description: "When you claim a medical or pension benefit, it appears here.", primary: "Start a claim", secondary: "Read about benefits" },
   "no-results": { title: "No members match “Uwase”", description: "Check the spelling, or search by member ID.", primary: "Add member", secondary: "Clear search" },
   error: { title: "Members could not load", description: "Check your connection and try again.", primary: "Try again", secondary: "Contact RSSB support" },
@@ -25,21 +25,21 @@ export default function EmptyStateFixtures() {
     <main id="main" className="flex flex-col gap-24 px-16 py-24">
       <h1 className="text-heading-4 text-primary">Empty state fixtures</h1>
 
-      {VARIANTS.flatMap((variant) =>
+      {KINDS.flatMap((kind) =>
         SIZES.flatMap((size) =>
           ALIGNS.map((align) => {
-            const w = WORDS[variant];
-            const id = `fx-${variant}-${size}-${align}`;
+            const w = WORDS[kind];
+            const id = `fx-${kind}-${size}-${align}`;
             return (
               <div key={id} data-case={id} className="rounded-lg border border-default bg-surface">
                 <EmptyState
                   id={id}
-                  variant={variant}
+                  kind={kind}
                   size={size}
                   title={w.title}
                   description={w.description}
                   actions={
-                    variant === "error" ? (
+                    kind === "error" ? (
                       <>
                         <Button asChild variant="tertiary" size={size}>
                           <a href="#support">{w.secondary}</a>
@@ -89,7 +89,7 @@ export default function EmptyStateFixtures() {
       <div data-case="long" lang="fr" className="rounded-lg border border-default bg-surface">
         <EmptyState
           id="fx-long"
-          variant="error"
+          kind="error"
           title="Les relevés de cotisations de vos employés n'ont pas pu être chargés aujourd'hui"
           description="Vérifiez votre connexion, puis réessayez. Si le problème persiste, contactez le service d'assistance de la RSSB pour obtenir de l'aide."
           actions={

@@ -7,7 +7,7 @@
  *   description one or two sentences: why, and what happens next
  *   actions     at most one primary and one secondary Button; a help route is a link
  *
- * Variants set the default icon and its colours: empty (folder-open), no-results (search-normal),
+ * The kind sets the default icon and its colours: empty (folder-open), no-results (search-normal),
  * error (status-error). Sizes: md on a page; sm in a table body and inside a card, side panel or
  * menu. Always centred.
  *
@@ -26,16 +26,19 @@ import * as React from "react";
 import { cn } from "@/lib/cn";
 import { Icon, type IconName } from "./icon";
 
-export type EmptyStateVariant = "empty" | "no-results" | "error";
+/** What the region shows: empty, no-results or error. */
+export type EmptyStateKind = "empty" | "no-results" | "error";
+/** @deprecated Use EmptyStateKind. Removed in the next minor version. */
+export type EmptyStateVariant = EmptyStateKind;
 export type EmptyStateSize = "sm" | "md";
 
 /**
- * Colour tokens per variant, read by npm run check:contrast and npm run specs: bg is the round
+ * Colour tokens per kind, read by npm run check:contrast and npm run specs: bg is the round
  * holder's fill, fg the icon on it (4.5:1, above the 3:1 an icon needs). Values are token names;
  * the classes that draw them are in holderClasses below (text-icon-brand draws icon-brand).
  * The bulk icon's faded back shape is checked on bg-primary-subtle from the icon-brand note.
  */
-const colours: Record<EmptyStateVariant, { bg: string; fg: string }> = {
+const colours: Record<EmptyStateKind, { bg: string; fg: string }> = {
   empty: {
     bg: "bg-primary-subtle",
     fg: "icon-brand",
@@ -50,17 +53,17 @@ const colours: Record<EmptyStateVariant, { bg: string; fg: string }> = {
   },
 };
 
-/* The holder's classes per variant: the fill and the icon colour from the table above. */
-const holderClasses: Record<EmptyStateVariant, string> = {
+/* The holder's classes per kind: the fill and the icon colour from the table above. */
+const holderClasses: Record<EmptyStateKind, string> = {
   empty: "bg-primary-subtle text-icon-brand",
   "no-results": "bg-primary-subtle text-icon-brand",
   error: "bg-error-subtle text-error",
 };
 
-/* Default icon per variant. empty and no-results draw their icon bulk (two-tone indigo, the
+/* Default icon per kind. empty and no-results draw their icon bulk (two-tone indigo, the
    standalone style). error draws the status-error octagon linear: in text-error its mark on a bulk
    0.4 fill would drop under 3:1 in light. */
-const defaultIcon: Record<EmptyStateVariant, IconName> = {
+const defaultIcon: Record<EmptyStateKind, IconName> = {
   empty: "folder-open",
   "no-results": "search-normal",
   error: "status-error",
@@ -97,10 +100,12 @@ const base = "group/empty-state flex w-full flex-col font-sans";
 
 export type EmptyStateProps = Omit<React.HTMLAttributes<HTMLDivElement>, "title" | "children"> & {
   /** What the region shows: "empty" (nothing created yet, the default), "no-results" (a search or filter matched nothing) or "error" (it could not load). Sets the default icon and its colours. */
-  variant?: EmptyStateVariant;
+  kind?: EmptyStateKind;
+  /** @deprecated Use kind. Removed in the next minor version. */
+  variant?: EmptyStateKind;
   /** "md" (default) on a page or in a table body; "sm" inside a card, side panel or menu. */
   size?: EmptyStateSize;
-  /** The icon in the holder, in place of the variant's default; pick one that names the content (receipt-text for claims). Drawn at 24: bulk for empty and no-results (search-normal stays linear), linear for error. */
+  /** The icon in the holder, in place of the kind's default; pick one that names the content (receipt-text for claims). Drawn at 24: bulk for empty and no-results (search-normal stays linear), linear for error. */
   icon?: IconName;
   /** An RSSB illustration in place of the icon holder (NoClaimsIllustration ...), at every size and screen width; the preferred picture. It sizes itself and comes alive while the main action is hovered or focused. Decorative: hidden from screen readers. Without media the icon holder shows. */
   media?: React.ReactNode;
@@ -115,21 +120,23 @@ export type EmptyStateProps = Omit<React.HTMLAttributes<HTMLDivElement>, "title"
 };
 
 export const EmptyState = React.forwardRef<HTMLDivElement, EmptyStateProps>(function EmptyState(
-  { variant = "empty", size = "md", icon, media, title, titleAs = "h2", description, actions, className, ...props },
+  { kind: kindProp, variant, size = "md", icon, media, title, titleAs = "h2", description, actions, className, ...props },
   ref,
 ) {
+  // variant is the deprecated name of kind, kept for one release; kind wins.
+  const kind = kindProp ?? variant ?? "empty";
   const s = sizes[size];
   const a = centred;
   const Heading = titleAs;
   const showMedia = media != null;
-  const name = icon ?? defaultIcon[variant];
+  const name = icon ?? defaultIcon[kind];
   const holder = (
     <div
       aria-hidden="true"
       data-slot="icon"
-      className={cn("flex shrink-0 items-center justify-center rounded-full", s.media, holderClasses[variant])}
+      className={cn("flex shrink-0 items-center justify-center rounded-full", s.media, holderClasses[kind])}
     >
-      <Icon name={name} size={24} variant={variant === "error" || linearOnly.has(name) ? "linear" : "bulk"} />
+      <Icon name={name} size={24} variant={kind === "error" || linearOnly.has(name) ? "linear" : "bulk"} />
     </div>
   );
 
@@ -137,7 +144,7 @@ export const EmptyState = React.forwardRef<HTMLDivElement, EmptyStateProps>(func
     <div
       ref={ref}
       data-rssb="empty-state"
-      data-variant={variant}
+      data-kind={kind}
       data-size={size}
       className={cn(base, a.root, s.root, className)}
       {...props}

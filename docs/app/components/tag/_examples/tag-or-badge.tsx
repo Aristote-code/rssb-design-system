@@ -14,7 +14,7 @@ export function TagOrBadge() {
         </Tag>
       </TagGroup>
       <p className="flex flex-wrap items-center gap-8 text-content-regular text-primary">
-        September 2026 · RWF 1,204,500 <Badge variant="error">Overdue</Badge>
+        September 2026 · RWF 1,204,500 <Badge tone="error">Overdue</Badge>
       </p>
     </div>
   );

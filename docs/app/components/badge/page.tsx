@@ -5,7 +5,7 @@ import { ComponentDocPage, type ComponentExample } from "@/components/docs/Compo
 import { CellText, Chip, DocTable } from "@/components/docs/DocTable";
 import { ExampleWidth } from "@/components/docs/ExampleWidth";
 import { Code } from "@/components/docs/Typography";
-import { Badge, badgeIcons, type BadgeSize, type BadgeVariant } from "@/registry/ui/badge";
+import { Badge, badgeIcons, type BadgeSize, type BadgeTone } from "@/registry/ui/badge";
 import { ClaimHeader } from "./_examples/claim-header";
 import { MonthlyContributions } from "./_examples/contributions-table";
 import { Counts } from "./_examples/count";
@@ -53,7 +53,7 @@ function badgeColours(): Record<string, { bg?: string; fg?: string }> {
   return out;
 }
 
-const MEANING: Record<BadgeVariant, string> = {
+const MEANING: Record<BadgeTone, string> = {
   neutral: "A category, or a state with no urgency: Dependant, Not sent, Private sector",
   primary: "In progress, submitted, new; counts of new items: In review, Processing, New",
   success: "Done, approved, active: Paid, Approved, Active, Verified",
@@ -61,19 +61,19 @@ const MEANING: Record<BadgeVariant, string> = {
   error: "Failed, refused, overdue; counts of overdue items: Overdue, Rejected, Failed",
 };
 
-function VariantTable() {
+function ToneTable() {
   const colours = badgeColours();
   return (
     <DocTable
-      caption="Badge variants: meaning, colour tokens and icon"
+      caption="Badge tones: meaning, colour tokens and icon"
       columns={[
-        { label: "Variant", width: "14%" },
+        { label: "Tone", width: "14%" },
         { label: "Meaning", width: "40%" },
         { label: "Fill", width: "16%" },
         { label: "Label and icon", width: "15%" },
         { label: "showIcon", width: "15%" },
       ]}
-      rows={(Object.keys(MEANING) as BadgeVariant[]).map((v) => ({
+      rows={(Object.keys(MEANING) as BadgeTone[]).map((v) => ({
         key: v,
         cells: [
           <Chip key="v">{v}</Chip>,
@@ -89,8 +89,10 @@ function VariantTable() {
 
 /* The other exports of badge.tsx. */
 const PARTS: { name: string; kind: string; what: string }[] = [
-  { name: "badgeIcons", kind: "const", what: "The icon each variant draws with showIcon: status-success, status-warning, status-error, clock for primary, none (null) for neutral." },
-  { name: "BadgeVariant", kind: "type", what: '"neutral" | "primary" | "success" | "warning" | "error".' },
+  { name: "badgeIcons", kind: "const", what: "The icon each tone draws with showIcon: status-success, status-warning, status-error, clock for primary, none (null) for neutral." },
+  { name: "badgeStatusTones", kind: "const", what: "The one tone of each case status: pending neutral, in-review primary, changes-requested warning, approved and paid success, rejected error." },
+  { name: "BadgeTone", kind: "type", what: '"neutral" | "primary" | "success" | "warning" | "error": what the badge means.' },
+  { name: "BadgeVariant", kind: "type", what: '"soft" | "solid": how the badge looks.' },
   { name: "BadgeSize", kind: "type", what: '"sm" | "md": 24 and 28 tall, both with a 14px label.' },
 ];
 
@@ -109,7 +111,7 @@ function Parts() {
           cells: [<Chip key="n">{p.name}</Chip>, <CellText key="k">{p.kind}</CellText>, <CellText key="w">{p.what}</CellText>],
         }))}
       />
-      <VariantTable />
+      <ToneTable />
     </>
   );
 }
@@ -117,14 +119,14 @@ function Parts() {
 const usageCode = `import { Badge } from "@/components/ui/badge";
 
 export function ClaimStatus({ status }: { status: "submitted" | "approved" | "rejected" }) {
-  if (status === "approved") return <Badge variant="success">Approved</Badge>;
-  if (status === "rejected") return <Badge variant="error">Rejected</Badge>;
-  return <Badge variant="primary">In review</Badge>;
+  if (status === "approved") return <Badge tone="success">Approved</Badge>;
+  if (status === "rejected") return <Badge tone="error">Rejected</Badge>;
+  return <Badge tone="primary">In review</Badge>;
 }`;
 
 export default function BadgePage() {
   const examples: ComponentExample[] = [
-    /* ---- Variants ---- */
+    /* ---- Tones ---- */
     {
       id: "neutral",
       title: "Neutral",
@@ -208,7 +210,7 @@ export default function BadgePage() {
       id: "with-icon",
       title: "With icon",
       notes: [
-        "showIcon draws the variant's own icon before the label, 4 from it: clock for primary, then the status icons status-success, status-warning (triangle) and status-error (octagon). 16 at both sizes, in the label colour. Neutral has no icon.",
+        "showIcon draws the tone's own icon before the label, 4 from it: clock for primary, then the status icons status-success, status-warning (triangle) and status-error (octagon). 16 at both sizes, in the label colour. Neutral has no icon.",
         'The icon repeats the word, so the same status always has the same icon. Leave it off for "New" and for counts, which are not in progress.',
       ],
       a11y: "The icon is decorative (aria-hidden): the word is what is read.",
@@ -239,11 +241,11 @@ export default function BadgePage() {
       title: "Case statuses",
       notes: [
         <>
-          Applications, claims and benefit payments share six statuses, and each always takes the same variant from <Code>badgeStatusVariants</Code>: Pending
+          Applications, claims and benefit payments share six statuses, and each always takes the same tone from <Code>badgeStatusTones</Code>: Pending
           neutral (received, nobody has picked it up), In review primary, Changes requested warning (the member or employer must act), Approved and Paid
           success, Rejected error.
         </>,
-        "Pick the variant from the map, never by eye, so the list, the case page and the notification agree.",
+        "Pick the tone from the map, never by eye, so the list, the case page and the notification agree.",
       ],
       code: source("case-statuses"),
       render: (
@@ -271,7 +273,7 @@ export default function BadgePage() {
       title: "Solid",
       notes: [
         <>
-          <Code>appearance=&quot;solid&quot;</Code> is the tone&apos;s strong fill with white text, for the rare badge that must be seen first: a count that
+          <Code>variant=&quot;solid&quot;</Code> is the tone&apos;s strong fill with white text, for the rare badge that must be seen first: a count that
           waits on the person, &quot;Overdue&quot; on a record header. The dot and the icon turn white with the word. The default stays the soft tint.
         </>,
         "Every tone has a solid fill that carries white text at 4.5:1 in both themes: bg-primary, bg-error, and the badge fills bg-success-strong, bg-warning-strong and bg-neutral-strong.",
@@ -327,7 +329,7 @@ export default function BadgePage() {
     {
       id: "claims-queue",
       title: "Claims officer: claims queue",
-      notes: ["The Status column of a claims queue: every row has a dot badge, the variant from badgeStatusVariants."],
+      notes: ["The Status column of a claims queue: every row has a dot badge, the tone from badgeStatusTones."],
       code: source("claims-queue"),
       render: (
         <ExampleWidth id="claims-queue" width="full">
@@ -421,7 +423,7 @@ export default function BadgePage() {
         code: usageCode,
         intro: (
           <>
-            A badge states the status of one thing in a word or two. Choose the <Code>variant</Code> by meaning, the same word and variant for the same state
+            A badge states the status of one thing in a word or two. Choose the <Code>tone</Code> by meaning, the same word and tone for the same state
             everywhere: the claims list, the claim page and the notification all say &quot;In review&quot;.
           </>
         ),
@@ -437,7 +439,7 @@ export default function BadgePage() {
       }}
       examples={examples}
       cell={({ variant, size }) => (
-        <Badge variant={variant as BadgeVariant} size={(size as BadgeSize | undefined) ?? "sm"}>
+        <Badge tone={variant as BadgeTone} size={(size as BadgeSize | undefined) ?? "sm"}>
           {variant === "neutral" ? "Not sent" : variant === "primary" ? "In review" : variant === "success" ? "Paid" : variant === "warning" ? "Due soon" : "Overdue"}
         </Badge>
       )}

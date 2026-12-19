@@ -17,7 +17,7 @@ function detail(month: number, year: number, status: MonthState) {
         </PopoverDetailRow>
         <PopoverDetailRow icon="calendar">Working period: 8 Aug 2020 to today</PopoverDetailRow>
         <PopoverStatusRow label="Status">
-          <Badge variant={paid ? "success" : status === "due" ? "warning" : "error"}>{paid ? `Paid on 28 ${LONG[month - 1].slice(0, 3)}` : status === "due" ? "Due by 15 Dec" : "No contribution paid"}</Badge>
+          <Badge tone={paid ? "success" : status === "due" ? "warning" : "error"}>{paid ? `Paid on 28 ${LONG[month - 1].slice(0, 3)}` : status === "due" ? "Due by 15 Dec" : "No contribution paid"}</Badge>
         </PopoverStatusRow>
       </PopoverBody>
       <PopoverFooter>{paid ? <Button leadingIcon="document-download">Download receipt</Button> : <Button leadingIcon="message-question">Report issue</Button>}</PopoverFooter>

@@ -31,7 +31,7 @@ export function Example() {
 5. **Close button** stays on (`showClose`) unless the footer already has the way out.
 6. **Not a tooltip, not a menu.** A label on hover is a Tooltip; a list of actions is a Dropdown menu. No popover inside a popover.
 7. **Never restyle.** The panel has one look and a 320 width; `side` and `align` only set the position.
-8. **Translations.** Titles and text wrap; `closeLabel` translates the close button's name.
+8. **Translations.** Titles and text wrap; `text={{ close }}` translates the close button's name.
 9. **Point it at its trigger** with `arrow`: a small triangle in the panel's fill, edge and shadow that follows the side and the alignment and flips with the panel. Tooltip and HoverCard take the same `arrow`. A link inside is `text-link`, never a light grey.
 10. **The detail form** (`wash`, with `PopoverHeader`, `PopoverBody`, `PopoverFooter`): the detail of one month or one point (the contribution, the employer, the period, the status). The modal wash behind the header inside a 2 pixel rim (`border-rim`), the facts as `PopoverDetailRow` (a small bulk icon in a `bg-subtle` disc), the status as `PopoverStatusRow` with its Badge, and at most one full-width primary Button in the footer, which takes the glow (`shadow-action`). 400 wide at most. It opens from a MonthStatus month and a Chart's pinned point (their details prop); never as a form.
 11. **One job, one main action, one recipe.** A pop-over does one thing and holds at most one main action. Its layout is one of the [Recipes](#recipes) below, chosen, not invented; a layout that fits none of them is an `RSSB-GAP`.
@@ -248,7 +248,7 @@ export function ContributionDetails() {
           </PopoverDetailRow>
           <PopoverDetailRow icon="calendar">Working period: 8 Aug 2020 to today</PopoverDetailRow>
           <PopoverStatusRow label="Status">
-            <Badge variant="warning">No contribution paid</Badge>
+            <Badge tone="warning">No contribution paid</Badge>
           </PopoverStatusRow>
         </PopoverBody>
         <PopoverFooter>
@@ -465,7 +465,7 @@ export function PersonnesACharge() {
           Personnes à charge
         </Button>
       </PopoverTrigger>
-      <PopoverContent title="Personnes à charge" closeLabel="Fermer">
+      <PopoverContent title="Personnes à charge" text={{ close: "Fermer" }}>
         <p lang="fr">Votre conjoint et vos enfants de moins de 21 ans.</p>
       </PopoverContent>
     </Popover>
@@ -544,3 +544,25 @@ A popover holding "View", "Download" and "Delete" buttons. Fix: a Dropdown menu.
 ### A layout of its own (review only)
 
 A pop-over with a filter, a summary of the results and two main Buttons ("Apply" and "Export"). Fix: one job per pop-over: the filter is the Filter example with one Apply; the export is a Button on the page. If no recipe fits, leave an `RSSB-GAP` marker and report it.
+
+### The close button's name in its own prop
+
+```tsx bad unknown-prop
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Button } from "@/components/ui/button";
+
+export function Dependants() {
+  return (
+    <Popover>
+      <PopoverTrigger asChild>
+        <Button variant="outline">Personnes à charge</Button>
+      </PopoverTrigger>
+      <PopoverContent lang="fr" title="Personnes à charge" closeLabel="Fermer">
+        …
+      </PopoverContent>
+    </Popover>
+  );
+}
+```
+
+Fix: `<PopoverContent lang="fr" title="Personnes à charge" text={{ close: "Fermer" }}>`. The old prop still works for one release, on PopoverContent and PopoverHeader, and `npm run lint:usage` names the text key.

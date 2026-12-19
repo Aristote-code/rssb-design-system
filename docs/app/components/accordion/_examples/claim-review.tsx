@@ -8,7 +8,7 @@ export function ClaimSummary() {
         <h3 id="clm-title" className="m-0 text-feature-bold text-primary">
           Claim CLM-2026-0142
         </h3>
-        <Badge variant="primary">In review</Badge>
+        <Badge tone="primary">In review</Badge>
       </div>
       <Accordion type="single" defaultValue="treatment">
         <AccordionItem value="patient" headingLevel={4}>

@@ -26,11 +26,13 @@ import { PageMarkdownActions } from "@/components/docs/PageMarkdownActions";
 import { PrevNext } from "@/components/docs/PrevNext";
 import { PropsTable, type PropRow } from "@/components/docs/PropsTable";
 import { SourceBlock } from "@/components/docs/SourceBlock";
+import { StatusBadge } from "@/components/docs/StatusBadge";
 import { TokenGrid, type Token, type TokenKind } from "@/components/docs/TokenGrid";
 import { TypeSpecimens, Typefaces } from "@/components/docs/TypeSpecimens";
 import { Footer, PageHeader } from "@/components/docs/Typography";
 import { VariantMatrix } from "@/components/docs/VariantMatrix";
 import { getFlatNav } from "@/lib/nav-server";
+import { statusInfo } from "@/lib/status";
 import { cssVar, rssb, type TypeGroup } from "@/lib/rssb";
 import { tokenValue, type Theme } from "@/lib/tokens";
 import { Button } from "@/registry/ui/button";
@@ -287,13 +289,16 @@ const HANDLERS = new Map<unknown, Handler>([
   [DocPage, (p: { children: ReactNode }, ctx, st) => blocks(p.children, ctx, st)],
   [
     PageHeader,
-    (p: { title: string; lead?: ReactNode }, ctx, st) => {
+    (p: { title: string; lead?: ReactNode; status?: string }, ctx, st) => {
       st.title = p.title;
       const lead = p.lead ? tidy(inline(p.lead, ctx, st)) : "";
       if (lead) st.summary = lead;
-      return [`# ${p.title}`, ...(lead ? [`> ${lead}`] : [])];
+      const status = p.status && p.status !== "approved" ? [`**Status:** ${codeSpan(p.status)}, ${statusInfo(p.status).note}`] : [];
+      return [`# ${p.title}`, ...status, ...(lead ? [`> ${lead}`] : [])];
     },
   ],
+  // A status is a value, printed as code: `draft`, `approved`.
+  [StatusBadge, (p: { status: string }) => [codeSpan(p.status)]],
   [PageMarkdownActions, SKIP],
   [MobileToc, SKIP],
   [Rail, SKIP],

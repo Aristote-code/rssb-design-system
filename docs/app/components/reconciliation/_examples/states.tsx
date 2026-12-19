@@ -20,13 +20,13 @@ export function CompareLoading() {
 
 /* Nothing to compare: the queue of possible duplicates is empty. */
 export function CompareNothing() {
-  return <EmptyState variant="no-results" media={<NoResultsIllustration />} title="No possible duplicates" description="New matches on a National ID or a name and date of birth appear here every night." />;
+  return <EmptyState kind="no-results" media={<NoResultsIllustration />} title="No possible duplicates" description="New matches on a National ID or a name and date of birth appear here every night." />;
 }
 
 /* The merge did not save: nothing moved, the choice and the reason are kept. */
 export function CompareFailed() {
   return (
-    <Alert variant="error" title="The records were not merged" live="assertive" actions={<Button size="sm" variant="link">Try again</Button>}>
+    <Alert tone="error" title="The records were not merged" live="assertive" actions={<Button size="sm" variant="link">Try again</Button>}>
       Nothing has moved. Your choice and your reason are kept.
     </Alert>
   );
@@ -47,7 +47,7 @@ export function CompareNoAccess() {
 /* Resolved: what was decided, by whom, and where the member's one record now is. */
 export function CompareResolved() {
   return (
-    <Alert variant="success" title="Merged into 10233419K by Mugisha Patrick" actions={<Button size="sm" variant="link">Open the record</Button>}>
+    <Alert tone="success" title="Merged into 10233419K by Mugisha Patrick" actions={<Button size="sm" variant="link">Open the record</Button>}>
       19 months of contributions moved. The member was told by SMS.
     </Alert>
   );

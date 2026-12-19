@@ -12,10 +12,10 @@
 //
 // To add a component: write one function in SUBJECTS that returns its shapes, the x of its left and
 // right edges (where the lines plug in) and where the cursor clicks (or null). The stage is shared.
-import { createRequire } from "node:module";
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { loadPlaywright } from "./lib/browser-deps.mjs";
 
 const DOCS = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const W = 768, H = 432, cx = 384, cy = 216;
@@ -27,6 +27,8 @@ const DEFS = `
   <radialGradient id="fade" cx="50%" cy="50%" r="55%"><stop offset="0" stop-color="#fff"/><stop offset=".7" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
   <mask id="gridmask"><rect width="${W}" height="${H}" fill="url(#fade)"/></mask>
   <radialGradient id="halo" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#4c3bcd" stop-opacity=".55"/><stop offset=".5" stop-color="#3725c7" stop-opacity=".18"/><stop offset="1" stop-color="#3725c7" stop-opacity="0"/></radialGradient>
+  <linearGradient id="actionBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4023ff"/><stop offset=".23" stop-color="#3c20f4"/><stop offset=".46" stop-color="#3018d3"/><stop offset=".7" stop-color="#230eac"/><stop offset="1" stop-color="#1c099a"/></linearGradient>
+  <linearGradient id="actionEdge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
   <linearGradient id="indigoBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6656e6"/><stop offset=".45" stop-color="#4332d0"/><stop offset="1" stop-color="#2a1c9c"/></linearGradient>
   <linearGradient id="darkBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3344"/><stop offset=".5" stop-color="#1b2230"/><stop offset="1" stop-color="#141a24"/></linearGradient>
   <linearGradient id="greenBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fd48e"/><stop offset=".5" stop-color="#1bb56a"/><stop offset="1" stop-color="#128a50"/></linearGradient>
@@ -71,15 +73,20 @@ const pill = (x, y, w, h, fill, o = 1) => `<rect x="${x}" y="${y}" width="${w}" 
 /* ---------- subjects: each returns { shapes, left, right, cursor } ---------- */
 
 const SUBJECTS = {
-  /** An indigo glass button with an icon and a label as shapes, being clicked. */
+  /** The main button as it is drawn in code: the action gradient (bright at the top, deep at the foot), its own
+      deep border, a lit 1px edge that fades by the middle, a soft drop; an icon and a label as shapes, being clicked. */
   button() {
-    const w = 288, h = 92, x = cx - w / 2, y = cy - h / 2;
+    const w = 288, h = 92, x = cx - w / 2, y = cy - h / 2, r = 24;
     const sx = cx - (18 + 14 + 104) / 2 - 14;
     return {
       left: x,
       right: x + w,
       cursor: [cx + 98, cy + 20],
-      shapes: `${glass(x, y, w, h, 24)}
+      shapes: `<ellipse cx="${cx}" cy="${y + h + 18}" rx="${w / 2 - 12}" ry="12" fill="#000" opacity=".55" filter="url(#blur10)"/>
+<rect x="${x + 18}" y="${y + 16}" width="${w - 36}" height="${h - 10}" rx="${r}" fill="#3725c7" opacity=".55" filter="url(#blur24)"/>
+<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="#1c099a"/>
+<rect x="${x + 2}" y="${y + 2}" width="${w - 4}" height="${h - 4}" rx="${r - 2}" fill="url(#actionBody)"/>
+<rect x="${x + 2.75}" y="${y + 2.75}" width="${w - 5.5}" height="${h - 5.5}" rx="${r - 2.75}" stroke="url(#actionEdge)" stroke-width="1.5"/>
 <rect x="${sx}" y="${cy - 9}" width="18" height="18" rx="5" fill="#fff" opacity=".6"/>
 <rect x="${sx + 32}" y="${cy - 7}" width="104" height="14" rx="7" fill="url(#bar)"/>`,
     };
@@ -439,8 +446,7 @@ const made = ids.map((id) => {
 console.log(`figma-art: wrote ${made.map(([id]) => `public/figma/${id}-hero.svg`).join(", ")}`);
 
 if (previewDir) {
-  const require = createRequire((process.env.PLAYWRIGHT_PATH ?? process.env.HOME + "/.claude/skills/extract-site/node_modules") + "/");
-  const { chromium } = require("playwright");
+  const { chromium } = await loadPlaywright();
   mkdirSync(previewDir, { recursive: true });
   const b = await chromium.launch();
   for (const [id, svg] of made) {

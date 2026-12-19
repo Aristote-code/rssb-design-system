@@ -32,7 +32,7 @@ export function SettingsSaving() {
 export function SettingsSaveFailed() {
   return (
     <form className="flex flex-col gap-24" onSubmit={(e) => e.preventDefault()}>
-      <Alert variant="error" title="Your changes were not saved" live="assertive">
+      <Alert tone="error" title="Your changes were not saved" live="assertive">
         Check your connection and press Save changes again. What you typed is kept.
       </Alert>
       <Input required type="tel" label="Phone number" defaultValue="0788 123 457" />

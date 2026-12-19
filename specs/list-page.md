@@ -47,8 +47,8 @@ Each is checkable. `lint` is caught in the source, `render` in a browser, `revie
 |---|---|
 | Loading | TableLoading rows under the kept header and toolbar, after the Skeleton delay. |
 | Empty | Nothing yet: an EmptyState `sm` with the drawing for the records (NoClaimsIllustration, NoEmployeesIllustration) in TableEmpty, and the first action when the person can start. |
-| No results | `<EmptyState variant="no-results">` naming the search and filters, with Clear; the search words and filters stay. A status region announces the count. |
-| Error | `<EmptyState variant="error">` with CouldNotLoadIllustration and Try again; never "No claims" for a failed load. |
+| No results | `<EmptyState kind="no-results">` naming the search and filters, with Clear; the search words and filters stay. A status region announces the count. |
+| Error | `<EmptyState kind="error">` with CouldNotLoadIllustration and Try again; never "No claims" for a failed load. |
 | Permission denied | `<ErrorPage kind="forbidden" inShell>` with a way on. A row they cannot open stays listed without its link and says why. |
 
 ## Breakpoints
@@ -136,7 +136,7 @@ export function PensionApplications() {
             <TableCell>Uwase Aline</TableCell>
             <TableCell align="end">26 Nov 2026</TableCell>
             <TableCell>
-              <Badge variant="neutral" showDot>Pending</Badge>
+              <Badge tone="neutral" showDot>Pending</Badge>
             </TableCell>
             <TableCell align="end">
               <Button asChild variant="outline" size="sm">
@@ -151,7 +151,7 @@ export function PensionApplications() {
             <TableCell>Niyonzima Jean</TableCell>
             <TableCell align="end">24 Nov 2026</TableCell>
             <TableCell>
-              <Badge variant="primary" showDot>In review</Badge>
+              <Badge tone="primary" showDot>In review</Badge>
             </TableCell>
             <TableCell align="end">
               <Button asChild variant="ghost" size="sm">
@@ -178,7 +178,7 @@ export function MyClaims() {
     <div className="flex flex-col gap-24">
       <PageHeader title="Claims" hideTitle />
       <ListRowCardGroup aria-label="Your claims">
-        <ListRowCard href="/claims/CLM-2026-0142" icon="receipt-text" title="Maternity leave" description="CLM-2026-0142 · Sent 12 Nov 2026" badge={<Badge variant="warning" showDot>Changes requested</Badge>} />
+        <ListRowCard href="/claims/CLM-2026-0142" icon="receipt-text" title="Maternity leave" description="CLM-2026-0142 · Sent 12 Nov 2026" badge={<Badge tone="warning" showDot>Changes requested</Badge>} />
       </ListRowCardGroup>
     </div>
   );
@@ -196,7 +196,7 @@ import { TableEmpty } from "@/components/ui/table";
 export function NoMatchingClaims({ query, onClear }: { query: string; onClear: () => void }) {
   return (
     <TableEmpty>
-      <EmptyState size="sm" variant="no-results" media={<NoResultsIllustration />} title={`No claims match "${query}"`} description="Check the spelling, or clear the search." actions={<Button variant="secondary" onClick={onClear}>Clear search</Button>} />
+      <EmptyState size="sm" kind="no-results" media={<NoResultsIllustration />} title={`No claims match "${query}"`} description="Check the spelling, or clear the search." actions={<Button variant="secondary" onClick={onClear}>Clear search</Button>} />
     </TableEmpty>
   );
 }
@@ -213,7 +213,7 @@ import { TableEmpty } from "@/components/ui/table";
 export function ClaimsError({ onRetry }: { onRetry: () => void }) {
   return (
     <TableEmpty>
-      <EmptyState size="sm" variant="error" media={<CouldNotLoadIllustration />} title="Claims could not load" description="Your claims are safe. Check your connection and try again." actions={<Button variant="secondary" leadingIcon="refresh" onClick={onRetry}>Try again</Button>} />
+      <EmptyState size="sm" kind="error" media={<CouldNotLoadIllustration />} title="Claims could not load" description="Your claims are safe. Check your connection and try again." actions={<Button variant="secondary" leadingIcon="refresh" onClick={onRetry}>Try again</Button>} />
     </TableEmpty>
   );
 }
@@ -241,7 +241,7 @@ export function Claims() {
 }
 ```
 
-Fix: a SearchField in the TableToolbar, a Table with a TableCaption, the reference as the link in the primary cell, the status as `<Badge variant="error" showDot>Rejected</Badge>` (`pattern/list-raw-table`, `pattern/list-clickable-row`, `pattern/list-status-colour-only`).
+Fix: a SearchField in the TableToolbar, a Table with a TableCaption, the reference as the link in the primary cell, the status as `<Badge tone="error" showDot>Rejected</Badge>` (`pattern/list-raw-table`, `pattern/list-clickable-row`, `pattern/list-status-colour-only`).
 
 ### The same loud button on every row (review only)
 

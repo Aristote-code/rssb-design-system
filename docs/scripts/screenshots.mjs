@@ -2,11 +2,11 @@
 // Usage: node scripts/screenshots.mjs [baseUrl] [--t5 | --t6]
 //   --t5  only the T5 foundations review set, into _review/t5/
 //   --t6  only the T6 Button review set (page + close-ups), into _review/t6/
-// Playwright: uses a local `playwright` install if present, else PLAYWRIGHT_PATH
-// (for example the copy that ships with the extract-site skill).
+// Playwright: docs/node_modules (npm ci), or PLAYWRIGHT_PATH (scripts/lib/browser-deps.mjs).
 import { mkdirSync } from "node:fs";
 import path from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { fileURLToPath } from "node:url";
+import { loadPlaywright } from "./lib/browser-deps.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const t5 = process.argv.includes("--t5");
@@ -14,15 +14,6 @@ const t6 = process.argv.includes("--t6");
 const out = path.join(here, "..", "_review", t5 ? "t5" : t6 ? "t6" : "");
 mkdirSync(out, { recursive: true });
 
-async function loadPlaywright() {
-  try {
-    return await import("playwright");
-  } catch {
-    const p = process.env.PLAYWRIGHT_PATH;
-    if (!p) throw new Error("Playwright not found. Set PLAYWRIGHT_PATH to a playwright package folder.");
-    return import(pathToFileURL(path.join(p, "index.mjs")).href);
-  }
-}
 
 const base = process.argv.slice(2).find((a) => !a.startsWith("--")) ?? "http://localhost:3310";
 const pages = [

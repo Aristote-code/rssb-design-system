@@ -1,8 +1,7 @@
 // User chip checks, run by npm run test:components (scaffolded by npm run new:component).
 // Anatomy and sizes (DECISIONS-display D-AV5), the APG menu button keyboard and the identity block
 // (D-AV6), truncation, the phone layout, states, console and axe (menu closed and open).
-import { existsSync } from "node:fs";
-import { axe, check, done, loadPlaywright, noConsoleErrors, open, registryUsesPreset, section } from "./_lib.mjs";
+import { axe, axeCheck, check, done, loadPlaywright, noConsoleErrors, open, registryUsesPreset, section } from "./_lib.mjs";
 
 section("SOURCE");
 await registryUsesPreset("user-chip");
@@ -354,20 +353,16 @@ await axe(browser, "/components/user-chip");
 /* An open menu is modal: Radix hides the rest of the page (aria-hidden), so page-level rules do not
    describe what a person meets. As in dropdown-menu.test.mjs, check the open menu itself (with the
    identity block), opened with the keyboard, light and dark, 1440 and 390. */
-if (process.env.AXE_PATH && existsSync(process.env.AXE_PATH)) {
-  for (const colorScheme of ["light", "dark"])
-    for (const width of [1440, 390]) {
-      const { ctx, page } = await open(browser, FIXTURES, { colorScheme, width });
-      await page.getByTestId("chip").focus();
-      await page.keyboard.press("Enter");
-      await page.locator(MENU).waitFor();
-      await page.waitForTimeout(400);
-      await page.addScriptTag({ path: process.env.AXE_PATH });
-      const v = await page.evaluate(async (sel) => (await window.axe.run({ include: [[sel]] }, { resultTypes: ["violations"] })).violations.map((x) => `${x.id}: ${x.nodes[0]?.target}`), MENU);
-      check(v.length === 0, `axe on the open menu (identity block and items), opened with Enter, ${colorScheme} ${width}: ${v.length} violations`, v);
-      await ctx.close();
-    }
-} else console.log("skip  axe on the open menu: AXE_PATH not set");
+for (const colorScheme of ["light", "dark"])
+  for (const width of [1440, 390]) {
+    const { ctx, page } = await open(browser, FIXTURES, { colorScheme, width });
+    await page.getByTestId("chip").focus();
+    await page.keyboard.press("Enter");
+    await page.locator(MENU).waitFor();
+    await page.waitForTimeout(400);
+    await axeCheck(page, `the open menu (identity block and items), opened with Enter, ${colorScheme} ${width}`, { include: MENU });
+    await ctx.close();
+  }
 
 await browser.close();
 done("User chip");

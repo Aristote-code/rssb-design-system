@@ -2,7 +2,7 @@
 // and 390), every page has its markdown twin, rendered pages and twins carry no draft / audit /
 // provenance wording, the shell pins the sidebar left and the rail right and centres only the
 // content (1920, 2560), the Components nav is grouped from spec-meta, the Preview/Code tabs swap
-// one panel in place (APG keys), and Introduction, Colour, Button and Icons pass axe (AXE_PATH).
+// one panel in place (APG keys), and Introduction, Colour, Button and Icons pass axe.
 import { axe, base, check, components, done, loadPlaywright, noConsoleErrors, open, routes, section } from "./_lib.mjs";
 
 const all = routes();
@@ -32,11 +32,12 @@ for (const url of all.filter((u) => !OWNED_ELSEWHERE.has(u))) {
   const hits = prose(twins.get(url)).split("\n").filter((l) => BANNED.test(l));
   check(hits.length === 0, `${url}.md has no draft / proposal / Figma-audit wording`, hits.slice(0, 3));
   const { ctx, page } = await open(browser, url);
-  // Rendered text only: drop code (samples may say "Save draft") and scripts (the RSC payload), then
+  // Rendered text only: drop code (samples may say "Save draft"), scripts (the RSC payload) and
+  // status values (a component's "Draft" badge and its line, data-doc-status: lib/status.ts), then
   // read innerText from the live page so lines stay lines.
   const text = await page.evaluate(() => {
     const hide = document.createElement("style");
-    hide.textContent = "pre, code { display: none !important; }";
+    hide.textContent = "pre, code, [data-doc-status] { display: none !important; }";
     document.head.append(hide);
     const t = document.body.innerText;
     hide.remove();
@@ -120,7 +121,8 @@ section("GROUPED COMPONENT NAV");
     Object.fromEntries(
       [...document.querySelectorAll(".docs-sidebar [data-nav-categories] > [data-nav-group]")].map((g) => [
         g.querySelector("button").textContent.trim(),
-        [...g.querySelectorAll("a")].map((a) => a.textContent.trim()),
+        // The title only: a status badge (data-doc-status) follows the title of a component that is not approved.
+        [...g.querySelectorAll("a")].map((a) => [...a.childNodes].filter((n) => !(n instanceof Element && n.hasAttribute("data-doc-status"))).map((n) => n.textContent).join("").trim()),
       ]),
     ),
   );

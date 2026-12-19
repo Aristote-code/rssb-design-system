@@ -32,7 +32,7 @@ Spacing: icon to text 16, title to description 8 (`md`) or 4 (`sm`), text to act
 
 ## Rules
 
-1. **Variant by what happened.** `empty`: nothing has been created or received yet. `no-results`: a search or filter matched nothing. `error`: the content could not load. Never show any of them while the data is loading: show a Skeleton, then the empty state.
+1. **Kind by what happened.** `empty`: nothing has been created or received yet. `no-results`: a search or filter matched nothing. `error`: the content could not load. Never show any of them while the data is loading: show a Skeleton, then the empty state.
 2. **Title says what is (not) here,** in the person's words, sentence case, no full stop: "No claims yet", "No members match “Uwase”", "Statements could not load". Never "No data", "Nothing to see here", "Oops" or "Something went wrong" alone.
 3. **Description: why, and what happens next,** in one or two sentences. For `no-results`, name the search or filters and how to widen them. For `error`, what to do, and that the data is safe when it is.
 4. **Actions: at most one primary and one secondary Button,** the secondary first in the DOM. No action when the person cannot change anything. A help route is a link, `<Button asChild variant="tertiary"><a href=…>`, never a second main button. `error`: Try again (primary, `loading` while it retries) and Contact RSSB support (link). `no-results`: Clear search or Clear filters (secondary); with two or three filters on, one `outline` "Remove …" Button per filter instead.
@@ -89,7 +89,7 @@ export function MemberSearch({ members }: { members: { id: string; name: string 
       {found.length === 0 && (
         <EmptyState
           size="sm"
-          variant="no-results"
+          kind="no-results"
           title={`No members match “${query.trim()}”`}
           description="Check the spelling, or search by member ID."
           actions={
@@ -119,7 +119,7 @@ import { EmptyState } from "@/components/ui/empty-state";
 export function HistoryFailed({ retrying, onRetry }: { retrying: boolean; onRetry: () => void }) {
   return (
     <EmptyState
-      variant="error"
+      kind="error"
       titleAs="h3"
       title="Your contribution history could not load"
       description="Your contributions are safe. Try again in a few minutes. If it keeps happening, contact RSSB support."
@@ -179,7 +179,7 @@ import { EmptyState } from "@/components/ui/empty-state";
 export function NoMatchingPayments({ onRemove }: { onRemove: (filter: "month" | "status") => void }) {
   return (
     <EmptyState
-      variant="no-results"
+      kind="no-results"
       title="No payments match these filters"
       description="There is no pending payment for March 2025. Remove a filter to see more."
       actions={
@@ -269,11 +269,23 @@ Fix: `<EmptyState icon="document-text" title="No statements for 2025" descriptio
 import { EmptyState } from "@/components/ui/empty-state";
 
 export function NoEmployees() {
-  return <EmptyState size="lg" variant="info" title="No employees declared" />;
+  return <EmptyState size="lg" kind="info" title="No employees declared" />;
 }
 ```
 
-Fix: `size` is `sm` or `md`, `variant` is `empty`, `no-results` or `error`: `<EmptyState icon="people" title="No employees declared" />`.
+Fix: `size` is `sm` or `md`, `kind` is `empty`, `no-results` or `error`: `<EmptyState icon="people" title="No employees declared" />`.
+
+### The old prop name
+
+```tsx bad unknown-prop
+import { EmptyState } from "@/components/ui/empty-state";
+
+export function NoMatches() {
+  return <EmptyState variant="no-results" title="No members match Uwase" description="Check the spelling or search by RSSB number." />;
+}
+```
+
+Fix: `kind="no-results"`. What the region shows is its `kind`; `variant` still works for one release, and `npm run lint:usage` names the new prop.
 
 ### Two primary buttons and a joke
 
@@ -286,7 +298,7 @@ import { EmptyState } from "@/components/ui/empty-state";
 export function MembersFailed() {
   return (
     <EmptyState
-      variant="error"
+      kind="error"
       title="Oops!"
       actions={
         <>

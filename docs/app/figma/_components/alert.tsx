@@ -11,7 +11,7 @@ import { ContributionsWithAlert } from "@/app/components/alert/_examples/contrib
 import { DismissibleNotice } from "@/app/components/alert/_examples/dismissible";
 import { EmployerBanner } from "@/app/components/alert/_examples/banner-actions";
 import { MaintenanceBanner } from "@/app/components/alert/_examples/banner";
-import { Alert, type AlertLayout, type AlertVariant } from "@/registry/ui/alert";
+import { Alert, type AlertLayout, type AlertTone } from "@/registry/ui/alert";
 import { Button } from "@/registry/ui/button";
 import { Card, CardHeader, CardTitle } from "@/registry/ui/card";
 import { DescriptionItem, DescriptionList } from "@/registry/ui/description-list";
@@ -50,12 +50,12 @@ import { liveDonts } from "./alert-donts";
 const SPEC = readSpec("alert") as Spec & { words: { items: { name: string; description: string; default: string }[] } };
 
 /* Variants and layouts come from the spec, in its order. */
-const variantsOf = (spec: Spec) => spec.variants.map((x) => x.name as AlertVariant);
+const variantsOf = (spec: Spec) => spec.variants.map((x) => x.name as AlertTone);
 const layoutsOf = (spec: Spec) => (spec.props.find((p) => p.name === "layout")?.values ?? []) as AlertLayout[];
 const liveOf = (spec: Spec) => spec.props.find((p) => p.name === "live")?.values ?? [];
 
 /* What each variant says in RSSB screens: a title, a message, an action. */
-const WORDS: Record<AlertVariant, { title: string; message: string; action: string; banner: string }> = {
+const WORDS: Record<AlertTone, { title: string; message: string; action: string; banner: string }> = {
   info: { title: "Statements ready", message: "Your 2026 pension statement is ready to download.", action: "Download statement", banner: "Offices are closed on 25 and 26 December." },
   success: { title: "Claim submitted", message: "We will reply within 10 working days.", action: "Track this claim", banner: "Your November declaration is accepted." },
   warning: { title: "Contribution due soon", message: "Pay 45,000 RWF by 15 December.", action: "Pay contribution", banner: "Planned maintenance on Saturday from 22:00 to 02:00." },
@@ -99,7 +99,7 @@ export function OverviewStage() {
             </span>
           </div>
           <Alert
-            variant="warning"
+            tone="warning"
             title={w.title}
             actions={
               <Button variant="link" size="sm" tabIndex={-1}>
@@ -200,9 +200,9 @@ const INLINE_W = "w-full";
 const BANNER_W = "w-full";
 
 /* Only news that can be put away is dismissible (rule 5): info and success. A warning or an error stays until it is fixed. */
-const DISMISSIBLE: AlertVariant[] = ["info", "success"];
+const DISMISSIBLE: AlertTone[] = ["info", "success"];
 
-function InlineCell({ variant, row }: { variant: AlertVariant; row: InlineRow }) {
+function InlineCell({ variant, row }: { variant: AlertTone; row: InlineRow }) {
   const w = WORDS[variant];
   const title = row === "message" ? undefined : w.title;
   const actions =
@@ -217,17 +217,17 @@ function InlineCell({ variant, row }: { variant: AlertVariant; row: InlineRow })
       {w.message}
     </DismissibleAlert>
   ) : (
-    <Alert variant={variant} title={title} actions={actions} className={INLINE_W}>
+    <Alert tone={variant} title={title} actions={actions} className={INLINE_W}>
       {w.message}
     </Alert>
   );
 }
 
-function BannerCell({ variant, full }: { variant: AlertVariant; full: boolean }) {
+function BannerCell({ variant, full }: { variant: AlertTone; full: boolean }) {
   const w = WORDS[variant];
   if (!full)
     return (
-      <Alert layout="banner" variant={variant} className={BANNER_W}>
+      <Alert layout="banner" tone={variant} className={BANNER_W}>
         {w.banner}
       </Alert>
     );
@@ -241,7 +241,7 @@ function BannerCell({ variant, full }: { variant: AlertVariant; full: boolean })
       {w.message}
     </DismissibleAlert>
   ) : (
-    <Alert layout="banner" variant={variant} title={w.title} actions={actions} className={BANNER_W}>
+    <Alert layout="banner" tone={variant} title={w.title} actions={actions} className={BANNER_W}>
       {w.message}
     </Alert>
   );
@@ -250,8 +250,8 @@ function BannerCell({ variant, full }: { variant: AlertVariant; full: boolean })
 export const FRAME_TITLES = { matrix: "Variants and layouts", "matrix-dark": "Variants and layouts on the dark theme" };
 
 export function MatrixFrame({ spec, theme }: { spec: DocSpec; theme?: "dark" }) {
-  const inline: MatrixCell = ({ row, group }) => <InlineCell variant={group as AlertVariant} row={row as InlineRow} />;
-  const banner: MatrixCell = ({ row, column }) => <BannerCell variant={row as AlertVariant} full={column === "full"} />;
+  const inline: MatrixCell = ({ row, group }) => <InlineCell variant={group as AlertTone} row={row as InlineRow} />;
+  const banner: MatrixCell = ({ row, column }) => <BannerCell variant={row as AlertTone} full={column === "full"} />;
   return (
     <MatrixFrameShell
       spec={spec}
@@ -303,7 +303,7 @@ export function propertyExamples(spec: Spec): Record<string, PropExample[]> {
     variant: variantsOf(spec).map((v) => ({
       caption: v,
       node: (
-        <Alert variant={v} title={WORDS[v].title} className={PROP_W}>
+        <Alert tone={v} title={WORDS[v].title} className={PROP_W}>
           {WORDS[v].message}
         </Alert>
       ),
@@ -311,7 +311,7 @@ export function propertyExamples(spec: Spec): Record<string, PropExample[]> {
     layout: layoutsOf(spec).map((l) => ({
       caption: l,
       node: (
-        <Alert layout={l} variant="warning" title="Planned maintenance" className={l === "banner" ? "w-[calc(var(--rssb-space-64)_*_11)]" : PROP_W}>
+        <Alert layout={l} tone="warning" title="Planned maintenance" className={l === "banner" ? "w-[calc(var(--rssb-space-64)_*_11)]" : PROP_W}>
           Online services are unavailable on Saturday from 22:00 to 02:00.
         </Alert>
       ),
@@ -338,7 +338,7 @@ export function propertyExamples(spec: Spec): Record<string, PropExample[]> {
       {
         caption: "one sentence",
         node: (
-          <Alert variant="success" className={PROP_W}>
+          <Alert tone="success" className={PROP_W}>
             Your contact details are saved.
           </Alert>
         ),
@@ -346,7 +346,7 @@ export function propertyExamples(spec: Spec): Record<string, PropExample[]> {
       {
         caption: "with a link",
         node: (
-          <Alert variant="warning" className={PROP_W}>
+          <Alert tone="warning" className={PROP_W}>
             Pension payments are on hold until your bank account is verified.{" "}
             <a href={frameHref("properties")} tabIndex={-1} className="text-caption-bold text-link underline">
               Add bank details
@@ -360,7 +360,7 @@ export function propertyExamples(spec: Spec): Record<string, PropExample[]> {
         caption: "inline: link Buttons",
         node: (
           <Alert
-            variant="warning"
+            tone="warning"
             title={w.title}
             actions={
               <Button variant="link" size="sm" tabIndex={-1}>
@@ -400,7 +400,7 @@ export function propertyExamples(spec: Spec): Record<string, PropExample[]> {
       {
         caption: "none",
         node: (
-          <Alert variant="error" title={WORDS.error.title} className={PROP_W}>
+          <Alert tone="error" title={WORDS.error.title} className={PROP_W}>
             {WORDS.error.message}
           </Alert>
         ),
@@ -429,7 +429,7 @@ export function propertyExamples(spec: Spec): Record<string, PropExample[]> {
       {
         caption: '"off": on the page when it loads',
         node: (
-          <Alert variant="warning" className={PROP_W}>
+          <Alert tone="warning" className={PROP_W}>
             {w.message}
           </Alert>
         ),
@@ -437,7 +437,7 @@ export function propertyExamples(spec: Spec): Record<string, PropExample[]> {
       {
         caption: '"polite": announced when it changes',
         node: (
-          <Alert variant="success" className={PROP_W}>
+          <Alert tone="success" className={PROP_W}>
             Your contact details are saved.
           </Alert>
         ),
@@ -445,7 +445,7 @@ export function propertyExamples(spec: Spec): Record<string, PropExample[]> {
       {
         caption: '"assertive": announced at once',
         node: (
-          <Alert variant="error" className={PROP_W}>
+          <Alert tone="error" className={PROP_W}>
             The payment could not be sent. Check your connection and try again.
           </Alert>
         ),
@@ -486,7 +486,7 @@ export function SpacingFrame({ spec, tokenTable, sharedTokens }: { spec: DocSpec
             <div className={SIZE_STAGE}>
               <Redline segments={[{ label: "16px", className: "w-16" }, { label: "20px", className: "w-icon-20" }, { label: "12px", className: "w-12" }, { label: "14px/20px", className: "flex-1" }, { label: "16px", className: "w-16" }]}>
                 <Alert
-                  variant="warning"
+                  tone="warning"
                   title={w.title}
                   actions={
                     <Button variant="link" size="sm" tabIndex={-1}>
@@ -508,7 +508,7 @@ export function SpacingFrame({ spec, tokenTable, sharedTokens }: { spec: DocSpec
           <div className={`${COL} flex flex-col gap-24`}>
             <div className={SIZE_STAGE}>
               <Redline segments={[{ label: "24px", className: "w-24" }, { label: "20px", className: "w-icon-20" }, { label: "12px", className: "w-12" }, { label: "14px/20px", className: "flex-1" }, { label: "24px", className: "w-24" }]}>
-                <Alert layout="banner" variant="warning" title="Maintenance" className="w-[calc(var(--rssb-space-64)_*_7)]">
+                <Alert layout="banner" tone="warning" title="Maintenance" className="w-[calc(var(--rssb-space-64)_*_7)]">
                   on Saturday from 22:00.
                 </Alert>
               </Redline>
@@ -564,9 +564,9 @@ export function spacingTokens(): string[] {
 }
 
 export function tokenSample(variant: string) {
-  const w = WORDS[variant as AlertVariant];
+  const w = WORDS[variant as AlertTone];
   return (
-    <Alert variant={variant as AlertVariant} title={w.title} className="w-full">
+    <Alert tone={variant as AlertTone} title={w.title} className="w-full">
       {w.message}
     </Alert>
   );
@@ -578,7 +578,7 @@ function SaveResult() {
   return (
     <div className="flex w-full flex-col gap-16">
       <Input label="Email address" type="email" name="email" defaultValue={MEMBER.email} hideNecessity />
-      <Alert variant="success" live="polite">
+      <Alert tone="success" live="polite">
         Your contact details are saved.
       </Alert>
     </div>
@@ -614,17 +614,17 @@ export function liveExamples(): LiveExamples {
     bad: liveDonts(),
     fix: {
       "Restyled with a literal colour": (
-        <Alert variant="error" className="w-full">
+        <Alert tone="error" className="w-full">
           Payment failed.
         </Alert>
       ),
       "A free icon": (
-        <Alert variant="warning" title="Bank account not verified" className="w-full">
+        <Alert tone="warning" title="Bank account not verified" className="w-full">
           Pension payments are on hold until it is.
         </Alert>
       ),
       "A variant that does not exist": (
-        <Alert variant="error" className="w-full">
+        <Alert tone="error" className="w-full">
           Payment failed.
         </Alert>
       ),
@@ -651,9 +651,7 @@ export function screens(): Screen[] {
       node: (
         <MemberShell id="figma-alert-contributions" current="payments">
           <PageHeader titleAs="h2" title="Payments" description="Voluntary pension savings, newest first." />
-          <Card>
-            <ContributionsWithAlert />
-          </Card>
+          <ContributionsWithAlert />
         </MemberShell>
       ),
     },
@@ -664,12 +662,10 @@ export function screens(): Screen[] {
         <EmployerShell id="figma-alert-banner" current="declarations">
           <MaintenanceBanner />
           <PageHeader titleAs="h2" title="Declarations" description={`Monthly salary declarations for ${EMPLOYER.name}.`} actions={<Button leadingIcon="add">New declaration</Button>} />
-          <Card>
-            <CardHeader>
-              <CardTitle as="h3">November 2026</CardTitle>
-            </CardHeader>
+          <section className="grid gap-16">
+            <h3 className="m-0 text-feature-bold text-primary">November 2026</h3>
             <Alert title="Declare November salaries">The declaration for 42 employees is due on 15 December.</Alert>
-          </Card>
+          </section>
         </EmployerShell>
       ),
     },
@@ -680,7 +676,7 @@ export function screens(): Screen[] {
         <MemberShell id="figma-alert-claim" current="claims">
           <PageHeader titleAs="h2" title={CLAIM.title} description={`Claim ${CLAIM.reference}, submitted on ${CLAIM.submitted}.`} />
           <Alert
-            variant="success"
+            tone="success"
             title="Claim submitted"
             actions={
               <Button variant="link" size="sm" tabIndex={-1}>
@@ -704,4 +700,78 @@ export function screens(): Screen[] {
       ),
     },
   ];
+}
+
+/* ---------- Figma component set: the kit ---------- */
+
+/* The words every kit variant carries; the data file names the layers by them. */
+export const KIT_WORDS = {
+  title: "Planned maintenance",
+  message: "Online services are unavailable on Saturday from 22:00 to 02:00.",
+  action: "View details",
+  second: "Remind me later",
+};
+
+/* Each action is drawn inside a holder whose name says which Button variant replaces it in Figma (its padding keeps
+   the holder a layer of its own in the import; the holder and its padding go when the instance takes its place). */
+function KitAction({ hierarchy, name, variant, children }: { hierarchy: string; name: string; variant: "link" | "outline" | "secondary"; children: string }) {
+  return (
+    <span aria-label={`Nest=Button, Hierarchy=${hierarchy}, Size=Small, State=Default, Name=${name}`} className="flex p-4">
+      <Button variant={variant} size="sm" tabIndex={-1}>
+        {children}
+      </Button>
+    </span>
+  );
+}
+
+const KIT_W: Record<AlertLayout, string> = { inline: "w-[calc(var(--rssb-space-64)_*_6)]", banner: "w-[calc(var(--rssb-space-64)_*_12)]" };
+
+export function Kit({ spec }: { spec: Spec }) {
+  const w = KIT_WORDS;
+  const actions = (layout: AlertLayout) =>
+    layout === "banner" ? (
+      <>
+        <KitAction hierarchy="Outline" name="Second action" variant="outline">
+          {w.second}
+        </KitAction>
+        <KitAction hierarchy="Secondary" name="Action" variant="secondary">
+          {w.action}
+        </KitAction>
+      </>
+    ) : (
+      <>
+        <KitAction hierarchy="Link" name="Action" variant="link">
+          {w.action}
+        </KitAction>
+        <KitAction hierarchy="Link" name="Second action" variant="link">
+          {w.second}
+        </KitAction>
+      </>
+    );
+  const body = variantsOf(spec).map((variant) => (
+    <div key={variant} className="flex items-start gap-24">
+      {layoutsOf(spec).map((layout) => (
+        <div key={layout} aria-label={`Variant=${titleOf(variant)}, Layout=${titleOf(layout)}`} className="flex p-4">
+          <DismissibleAlert variant={variant} layout={layout} title={w.title} actions={actions(layout)} className={KIT_W[layout]}>
+            {w.message}
+          </DismissibleAlert>
+        </div>
+      ))}
+    </div>
+  ));
+  return (
+    <>
+      {(["light", "dark"] as const).map((theme) => (
+        <section
+          key={theme}
+          data-frame={`alert-${theme}`}
+          data-theme={theme === "dark" ? "dark" : undefined}
+          aria-label={theme === "dark" ? "Alert / dark theme" : "Alert"}
+          className="inline-flex flex-col gap-32 bg-surface p-32"
+        >
+          {body}
+        </section>
+      ))}
+    </>
+  );
 }

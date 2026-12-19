@@ -171,10 +171,41 @@ export function SideNavigationProvider({ children, open: openProp, defaultOpen =
   );
 }
 
+/* ---- Words -------------------------------------------------------------------------------------- */
+
+/** The Side navigation's own words, from the translation files. English by default. Each part takes the keys it shows. */
+export type SideNavigationText = {
+  /** SideNavigationTrigger: the visible word on the button that opens the drawer: "Menu" (the same in Kinyarwanda and French). */
+  menu: string;
+  /** SideNavigation: the drawer's title, for screen readers: "Menu". */
+  drawerTitle: string;
+  /** SideNavigation: the name of the drawer's close button: "Close menu". */
+  close: string;
+  /** SideNavigation collapsible: the name of the collapse button while the panel is open: "Collapse menu". */
+  collapse: string;
+  /** SideNavigation collapsible: the name of the same button while the panel is collapsed: "Expand menu". */
+  expand: string;
+  /** SideNavigationHeader: the app switcher Button's name and the menu's heading: "Switch product". */
+  switchProduct: string;
+  /** SideNavigationHeader: read after the current product in the app switcher: "Current". */
+  current: string;
+};
+export const defaultSideNavigationText: SideNavigationText = {
+  menu: "Menu",
+  drawerTitle: "Menu",
+  close: "Close menu",
+  collapse: "Collapse menu",
+  expand: "Expand menu",
+  switchProduct: "Switch product",
+  current: "Current",
+};
+
 /* ---- Trigger ------------------------------------------------------------------------------------ */
 
 export type SideNavigationTriggerProps = Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "children"> & {
-  /** The visible word on the button. Default "Menu"; from the translation files ("Menu" in Kinyarwanda and French too). */
+  /** The words, from the translation files (text.menu, the visible word on the button); English by default. */
+  text?: Partial<SideNavigationText>;
+  /** @deprecated Use text.menu. Removed in the next minor version. */
   label?: string;
 };
 
@@ -185,9 +216,11 @@ export type SideNavigationTriggerProps = Omit<React.ButtonHTMLAttributes<HTMLBut
  * outside a SideNavigationProvider.
  */
 export const SideNavigationTrigger = React.forwardRef<HTMLButtonElement, SideNavigationTriggerProps>(function SideNavigationTrigger(
-  { label = "Menu", className, ...props },
+  { text: textProp, label, className, ...props },
   ref,
 ) {
+  // The words: text wins over the old label.
+  const text: SideNavigationText = { ...defaultSideNavigationText, ...(label !== undefined ? { menu: label } : {}), ...textProp };
   const ctx = React.useContext(ProviderContext);
   if (!ctx || ctx.mode === "panel") return null;
   return (
@@ -201,7 +234,7 @@ export const SideNavigationTrigger = React.forwardRef<HTMLButtonElement, SideNav
         {...props}
         className={cn(ctx.mode === "auto" && "lg:hidden", "shrink-0", className)}
       >
-        {label}
+        {text.menu}
       </Button>
     </DrawerTrigger>
   );
@@ -224,11 +257,15 @@ export type SideNavigationProps = Omit<React.HTMLAttributes<HTMLElement>, "child
   onCollapsedChange?: (collapsed: boolean) => void;
   /** The landmark's name. Default "Main". */
   "aria-label"?: string;
-  /** The collapse button's names, from the translation files. */
+  /** The words, from the translation files (text.collapse and text.expand, the collapse button's names; text.close and text.drawerTitle, the drawer's close button and title); English by default. */
+  text?: Partial<SideNavigationText>;
+  /** @deprecated Use text.collapse. Removed in the next minor version. */
   collapseLabel?: string;
+  /** @deprecated Use text.expand. Removed in the next minor version. */
   expandLabel?: string;
-  /** The drawer's close button's name and the drawer's title, from the translation files. */
+  /** @deprecated Use text.close. Removed in the next minor version. */
   closeLabel?: string;
+  /** @deprecated Use text.drawerTitle. Removed in the next minor version. */
   drawerTitle?: string;
 };
 
@@ -266,11 +303,9 @@ function Inner({
   collapsed,
   collapsible,
   onToggle,
-  collapseLabel,
-  expandLabel,
+  words,
   navId,
   drawer,
-  closeLabel,
 }: {
   header: React.ReactNode;
   body: React.ReactNode[];
@@ -278,11 +313,9 @@ function Inner({
   collapsed: boolean;
   collapsible: boolean;
   onToggle: () => void;
-  collapseLabel: string;
-  expandLabel: string;
+  words: SideNavigationText;
   navId?: string;
   drawer: boolean;
-  closeLabel: string;
 }) {
   /* Panel padding: space-16 across (space-12 collapsed, so the 56 rail holds the User chip's avatar).
      The header row: space-24 above the logo, the logo on the items' icon line (the panel's space-16
@@ -345,7 +378,7 @@ function Inner({
                 variant="ghost"
                 size="md"
                 iconOnly
-                aria-label={collapsed ? expandLabel : collapseLabel}
+                aria-label={collapsed ? words.expand : words.collapse}
                 aria-expanded={!collapsed}
                 aria-controls={navId}
                 onClick={onToggle}
@@ -370,16 +403,26 @@ export const SideNavigation = React.forwardRef<HTMLElement, SideNavigationProps>
     defaultCollapsed = false,
     onCollapsedChange,
     "aria-label": ariaLabel = "Main",
-    collapseLabel = "Collapse menu",
-    expandLabel = "Expand menu",
-    closeLabel = "Close menu",
-    drawerTitle = "Menu",
+    text: textProp,
+    collapseLabel,
+    expandLabel,
+    closeLabel,
+    drawerTitle,
     className,
     id,
     ...props
   },
   ref,
 ) {
+  // The words: text wins over the old collapseLabel, expandLabel, closeLabel and drawerTitle.
+  const words: SideNavigationText = {
+    ...defaultSideNavigationText,
+    ...(collapseLabel !== undefined ? { collapse: collapseLabel } : {}),
+    ...(expandLabel !== undefined ? { expand: expandLabel } : {}),
+    ...(closeLabel !== undefined ? { close: closeLabel } : {}),
+    ...(drawerTitle !== undefined ? { drawerTitle } : {}),
+    ...textProp,
+  };
   const provider = React.useContext(ProviderContext);
   const [collapsedState, setCollapsed] = useControllable(collapsedProp, defaultCollapsed, onCollapsedChange);
   const collapsed = collapsible && collapsedState;
@@ -446,11 +489,9 @@ export const SideNavigation = React.forwardRef<HTMLElement, SideNavigationProps>
               collapsed={collapsed}
               collapsible={collapsible}
               onToggle={() => setCollapsed(!collapsed)}
-              collapseLabel={collapseLabel}
-              expandLabel={expandLabel}
+              words={words}
               navId={navId}
               drawer={false}
-              closeLabel={closeLabel}
             />
           </nav>
         </TooltipProvider>
@@ -464,14 +505,14 @@ export const SideNavigation = React.forwardRef<HTMLElement, SideNavigationProps>
         <DrawerContent
           data-part="side-navigation-drawer"
           side="start"
-          closeLabel={closeLabel}
+          text={{ close: words.close }}
           className={drawerLayout}
           onClick={(e) => {
             /* Following a link closes the drawer. */
             if ((e.target as HTMLElement).closest("a[href]")) provider.setOpen(false);
           }}
         >
-          <DrawerTitle className="sr-only">{drawerTitle}</DrawerTitle>
+          <DrawerTitle className="sr-only">{words.drawerTitle}</DrawerTitle>
           <NavContext.Provider value={drawerCtx}>
             <nav aria-label={ariaLabel} data-rssb="side-navigation" data-mode="drawer" className="flex min-h-0 flex-1 flex-col">
               <Inner
@@ -481,10 +522,8 @@ export const SideNavigation = React.forwardRef<HTMLElement, SideNavigationProps>
                 collapsed={false}
                 collapsible={false}
                 onToggle={() => {}}
-                collapseLabel={collapseLabel}
-                expandLabel={expandLabel}
+                words={words}
                 drawer
-                closeLabel={closeLabel}
               />
             </nav>
           </NavContext.Provider>
@@ -504,7 +543,7 @@ export type SideNavigationApp = {
   href: string;
   /** A 16 linear icon before the name. Give every product one. */
   icon: IconName;
-  /** The product open now: listed with currentLabel after its name. */
+  /** The product open now: listed with text.current ("Current") after its name. */
   current?: boolean;
 };
 
@@ -519,17 +558,26 @@ export type SideNavigationHeaderProps = Omit<React.HTMLAttributes<HTMLDivElement
   href?: string;
   /** The other RSSB products this person can open (officers move between the claims desk, compliance and benefits tools). Adds the app switcher: a ghost icon Button (category) at the end of the header that opens a menu of the products. Two or more, the current one among them. */
   apps?: SideNavigationApp[];
-  /** The app switcher Button's name and the menu's heading. Default "Switch product"; from the translation files. */
+  /** The words, from the translation files (text.switchProduct, the app switcher's name and heading; text.current, read after the current product); English by default. */
+  text?: Partial<SideNavigationText>;
+  /** @deprecated Use text.switchProduct. Removed in the next minor version. */
   appsLabel?: string;
-  /** Read after the current product in the menu. Default "Current". */
+  /** @deprecated Use text.current. Removed in the next minor version. */
   currentLabel?: string;
 };
 
 /** The RSSB logo, the product's name and the organisation or role at the top of the navigation. Collapsed, only the logo shows. */
 export const SideNavigationHeader = React.forwardRef<HTMLDivElement, SideNavigationHeaderProps>(function SideNavigationHeader(
-  { logo, title, subtitle, href, apps, appsLabel = "Switch product", currentLabel = "Current", className, ...props },
+  { logo, title, subtitle, href, apps, text: textProp, appsLabel, currentLabel, className, ...props },
   ref,
 ) {
+  // The words: text wins over the old appsLabel and currentLabel.
+  const text: SideNavigationText = {
+    ...defaultSideNavigationText,
+    ...(appsLabel !== undefined ? { switchProduct: appsLabel } : {}),
+    ...(currentLabel !== undefined ? { current: currentLabel } : {}),
+    ...textProp,
+  };
   const { collapsed } = React.useContext(NavContext);
   if (process.env.NODE_ENV !== "production" && apps && apps.length < 2) console.warn("SideNavigationHeader: the app switcher needs two products or more.");
   React.useEffect(() => {
@@ -539,15 +587,15 @@ export const SideNavigationHeader = React.forwardRef<HTMLDivElement, SideNavigat
     apps && apps.length > 1 ? (
       <DropdownMenu>
         <DropdownMenuTrigger>
-          <Button variant="ghost" size="md" iconOnly aria-label={appsLabel} data-part="app-switcher" className="shrink-0">
+          <Button variant="ghost" size="md" iconOnly aria-label={text.switchProduct} data-part="app-switcher" className="shrink-0">
             <Icon name="category" />
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align={collapsed ? "start" : "end"}>
           <DropdownMenuGroup>
-            <DropdownMenuLabel>{appsLabel}</DropdownMenuLabel>
+            <DropdownMenuLabel>{text.switchProduct}</DropdownMenuLabel>
             {apps.map((app) => (
-              <DropdownMenuItem key={app.href} asChild leadingIcon={app.icon} trailingText={app.current ? currentLabel : undefined}>
+              <DropdownMenuItem key={app.href} asChild leadingIcon={app.icon} trailingText={app.current ? text.current : undefined}>
                 <a href={app.href} aria-current={app.current ? "page" : undefined}>
                   {app.label}
                 </a>
@@ -711,8 +759,11 @@ export const SideNavigationItem = React.forwardRef<HTMLAnchorElement, SideNaviga
       <span data-part="label" className={cn("min-w-0 flex-1 break-words", rail && "sr-only")}>
         {label}
       </span>
+      {/* A space between the label and the count, so the visible text ("Declarations 2") stays a part of
+          the accessible name ("Declarations, 2 new"), as WCAG 2.5.3 asks; a flex row does not draw it. */}
+      {hasCount && !rail ? " " : null}
       {hasCount && !rail ? (
-        <Badge data-part="count" variant={countTone === "error" ? "error" : "primary"} size="sm" aria-hidden="true" className="shrink-0">
+        <Badge data-part="count" tone={countTone === "error" ? "error" : "primary"} size="sm" aria-hidden="true" className="shrink-0">
           {count}
         </Badge>
       ) : null}

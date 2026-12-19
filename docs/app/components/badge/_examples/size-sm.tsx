@@ -4,16 +4,16 @@ export function SmallBadges() {
   return (
     <div className="flex flex-wrap items-center gap-8">
       <Badge>Dependant</Badge>
-      <Badge variant="primary">
+      <Badge tone="primary">
         Submitted
       </Badge>
-      <Badge variant="success">
+      <Badge tone="success">
         Approved
       </Badge>
-      <Badge variant="warning">
+      <Badge tone="warning">
         Incomplete
       </Badge>
-      <Badge variant="error">
+      <Badge tone="error">
         Rejected
       </Badge>
     </div>

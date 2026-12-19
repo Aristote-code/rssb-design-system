@@ -8,7 +8,7 @@ export function ClaimSummary() {
     <Card>
       <DescriptionList columns={2} aria-label="Claim summary">
         <DescriptionItem label="Status">
-          <Badge variant="warning" showIcon>
+          <Badge tone="warning" showIcon>
             Changes requested
           </Badge>
         </DescriptionItem>

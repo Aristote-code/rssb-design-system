@@ -22,7 +22,9 @@
 //                AGENTS.md, the AGENTS.md block and How rules are enforced is one the CLI has
 //                (checker/bin/rssb.mjs); the MCP tool names there are the server's (checker/src/mcp.mjs),
 //                and the Installation page lists every tool
-//   budget       DESIGN.md rules stay under 250 lines (the generated Components table is not counted)
+//   budget       DESIGN.md rules stay under 265 lines (the generated Components table is not counted)
+//   spacing      each DESIGN.md spacing-table row that names a component part (ROLE_PARTS) matches the
+//                spacing class of that part in docs/registry/ui
 import { existsSync, globSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -31,7 +33,7 @@ import { RULES as LINT_RULES } from "./lint-usage.mjs";
 const here = path.dirname(fileURLToPath(import.meta.url));
 const DOCS = path.join(here, "..");
 const ROOT = path.join(DOCS, "..");
-const MAX_DESIGN_LINES = 250;
+const MAX_DESIGN_LINES = 265; // 250, plus the Naming section (prop names and sizes)
 
 const tokens = JSON.parse(readFileSync(path.join(ROOT, "tokens", "tokens.json"), "utf8"));
 const tokenNames = new Set([
@@ -60,7 +62,7 @@ const button = specs.get("button");
 // Every component and part by its JSX name: { spec, props, name }.
 const byTag = new Map();
 for (const sp of specs.values()) {
-  if (sp.props) byTag.set(sp.name, { spec: sp, props: sp.props, name: sp.name });
+  if (sp.props) byTag.set(sp.propsOf ?? sp.name, { spec: sp, props: sp.props, name: sp.propsOf ?? sp.name });
   for (const part of sp.parts ?? []) byTag.set(part.name, { spec: sp, props: part.props, name: part.name });
 }
 /**
@@ -109,7 +111,7 @@ const CSS_KEYWORDS = new Set(["currentColor"]);
 
 const errors = [];
 const files = [path.join(ROOT, "DESIGN.md"), path.join(ROOT, "AGENTS.md"), ...globSync("*.md", { cwd: path.join(ROOT, "specs") }).map((f) => path.join(ROOT, "specs", f))];
-let counts = { tokens: 0, vars: 0, props: 0, values: 0, icons: 0, links: 0, commands: 0 };
+let counts = { tokens: 0, vars: 0, props: 0, values: 0, icons: 0, links: 0, commands: 0, spacing: 0 };
 
 for (const file of files) {
   const name = path.relative(ROOT, file);
@@ -174,7 +176,7 @@ for (const file of files) {
     } else {
       if (!["variant", "size", "type"].includes(prop)) continue;
       // Prose (`size="sm"`): the file's own component when it has the prop, else Button.
-      owner = [spec && byTag.get(spec.name), button && byTag.get(button.name)].find((o) => o?.props.some((p) => p.name === prop)) ?? null;
+      owner = [spec && byTag.get(spec.propsOf ?? spec.name), button && byTag.get(button.name)].find((o) => o?.props.some((p) => p.name === prop)) ?? null;
     }
     const p = owner?.props.find((x) => x.name === prop);
     if (!p?.values || (owner.spec.id === "icon" && prop === "name")) continue;
@@ -241,17 +243,65 @@ for (const file of files) {
   else {
     const page = readFileSync(INSTALL, "utf8");
     for (const t of tools) if (!page.includes(t)) errors.push(`docs/app/installation/page.tsx does not list the MCP tool ${t}`);
-    for (const c of ["init", "add", "mcp", "check", "fix", "layout"]) if (!new RegExp(`npx rssb ${c}\\b`).test(page)) errors.push(`docs/app/installation/page.tsx does not show npx rssb ${c}`);
+    for (const c of ["init", "add", "status", "version", "mcp", "check", "fix", "layout"]) if (!new RegExp(`npx rssb ${c}\\b`).test(page)) errors.push(`docs/app/installation/page.tsx does not show npx rssb ${c}`);
   }
   counts.commands += n;
   counts.tools = tools.size;
 }
 
+// ---- DESIGN.md spacing roles against the components ---------------------------------------------
+// Each row of the DESIGN.md spacing table that names a component part must match that part's class in
+// the registry source. ROLE_PARTS maps a phrase of the row's "Use" cell to a registry file and a
+// pattern that captures the part's class string; the part must use the row's token, as a preset class
+// (gap-4, px-12, sm:p-64) or as var(--rssb-space-N) where a calc() takes the border off.
+// ButtonGroup is not mapped: its items are joined into one bar, with no space between them.
+const ROLE_PARTS = [
+  { use: "label to field", part: "Field (label, box, hint)", file: "field.tsx", re: /data-rssb="field" className=\{cn\("([^"]+)"/ },
+  { use: "between buttons in a group", part: "TableToolbarActions", file: "table-toolbar.tsx", re: /data-part="actions" \{\.\.\.props\} className=\{cn\("([^"]+)"/ },
+  { use: "between buttons in a group", part: "TopBar actions", file: "top-bar.tsx", re: /data-part="actions" className=\{cn\("([^"]+)"/ },
+  { use: "input and menu item padding", part: "Input box (start)", file: "field.tsx", re: /const padStart = "([^"]+)"/ },
+  { use: "input and menu item padding", part: "Input box (end)", file: "field.tsx", re: /const padEnd = "([^"]+)"/ },
+  { use: "input and menu item padding", part: "DropdownMenuItem", file: "dropdown-menu.tsx", re: /"(group\/item relative flex[^"]+)"/ },
+  { use: "card and field padding", part: 'Card padding="md"', file: "card.tsx", re: /const paddings[^{]*\{[\s\S]*?\n\s*md: "([^"]+)"/ },
+  { use: "card and dialog padding", part: 'Card padding="responsive" (from sm)', file: "card.tsx", re: /const paddings[^{]*\{\s*responsive: "([^"]+)"/ },
+  { use: "card and dialog padding", part: "Modal header, body and footer inset", file: "modal.tsx", re: /const inset = "([^"]+)"/ },
+  { use: "empty state padding", part: 'EmptyState size="md" (from sm)', file: "empty-state.tsx", re: /\bmd: \{\s*root: "([^"]+)"/ },
+];
+{
+  const design = readFileSync(path.join(ROOT, "DESIGN.md"), "utf8");
+  const section = /## Spacing and layout\n([\s\S]*?)\n## /.exec(design)?.[1] ?? "";
+  const rows = [...section.matchAll(/^\| ([^|]+?) \| `(space-\d+)`[^|]*\|$/gm)].map((m) => ({ use: m[1].trim(), token: m[2], line: design.slice(0, design.indexOf(m[0])).split("\n").length }));
+  if (!rows.length) errors.push("DESIGN.md: could not read the spacing role table under ## Spacing and layout; update the reader in check-doc-names.mjs");
+  let n = 0;
+  for (const r of ROLE_PARTS) {
+    const row = rows.find((x) => x.use.toLowerCase().split(/;\s*/).some((c) => c === r.use));
+    if (!row) {
+      errors.push(`DESIGN.md spacing table: no row whose Use cell names "${r.use}" (ROLE_PARTS in check-doc-names.mjs maps it to ${r.part})`);
+      continue;
+    }
+    const rel = `docs/registry/ui/${r.file}`;
+    const src = readFileSync(path.join(DOCS, "registry", "ui", r.file), "utf8");
+    const found = r.re.exec(src)?.[1];
+    if (!found) {
+      errors.push(`DESIGN.md:${row.line} "${row.use}" = ${row.token}: ${rel} has no ${r.part} class string where check-doc-names.mjs looks for it; update ROLE_PARTS`);
+      continue;
+    }
+    n++;
+    const px = row.token.replace("space-", "");
+    const uses = new RegExp(`(?:^|[\\s:])(?:p|px|py|ps|pe|pt|pb|gap|gap-x|gap-y)-${px}(?![\\w-])|var\\(--rssb-${row.token}\\)`).test(found);
+    if (!uses) {
+      const spacing = found.split(/\s+/).filter((c) => /(?:^|:)(?:p[xytbse]?|gap(?:-[xy])?)-/.test(c));
+      errors.push(`DESIGN.md:${row.line} "${row.use}" = ${row.token}, but ${r.part} in ${rel} uses ${spacing.join(" ") || "no spacing class"} (looked for ${row.token.replace("space-", "gap-/p-")} or var(--rssb-${row.token}))`);
+    }
+  }
+  counts.spacing = n;
+}
+
 if (errors.length) {
   console.log(errors.join("\n"));
-  console.log(`\nFAIL  check:docs: ${errors.length} unknown name(s)`);
+  console.log(`\nFAIL  check:docs: ${errors.length} error(s)`);
   process.exit(1);
 }
 console.log(
-  `ok    check:docs: ${files.length} files; ${counts.tokens} token names, ${counts.vars} CSS variables, ${counts.props} props/values, ${counts.values} attribute values, ${counts.icons} icon names, ${counts.links} links, ${counts.commands} commands and the ${counts.tools} MCP tools all exist`,
+  `ok    check:docs: ${files.length} files; ${counts.tokens} token names, ${counts.vars} CSS variables, ${counts.props} props/values, ${counts.values} attribute values, ${counts.icons} icon names, ${counts.links} links, ${counts.commands} commands and the ${counts.tools} MCP tools all exist; ${counts.spacing} component parts use their DESIGN.md spacing role`,
 );

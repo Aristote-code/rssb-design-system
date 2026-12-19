@@ -12,6 +12,7 @@ import { Card, CardHeader, CardTitle } from "@/registry/ui/card";
 import { PageHeader } from "@/registry/ui/page-header";
 import { Switch, SwitchGroup, type SwitchLabelPosition, type SwitchSize } from "@/registry/ui/switch";
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "@/registry/ui/table";
+import { TableToolbar } from "@/registry/ui/table-toolbar";
 import {
   Block,
   Callout,
@@ -69,7 +70,7 @@ const START_W = "w-[calc(var(--rssb-space-64)_*_3)]";
 
 /** A Switch in a state: hover and pressed are forced (figma.css; pressed keeps the hover look),
     focus lays the ring over the track, the rest are its own props. */
-function StateSwitch({ size = "md", state, value, label = LABEL, description, position = "end" }: { size?: SwitchSize; state: State; value: Value; label?: string; description?: string; position?: SwitchLabelPosition }) {
+function StateSwitch({ size = "md", state, value, label = LABEL, description, position = "end", width }: { size?: SwitchSize; state: State; value: Value; label?: string; description?: string; position?: SwitchLabelPosition; width?: string }) {
   const sw = (
     <Switch
       size={size}
@@ -80,7 +81,7 @@ function StateSwitch({ size = "md", state, value, label = LABEL, description, po
       disabled={state === "disabled"}
       loading={state === "loading"}
       tabIndex={-1}
-      className={position === "start" ? START_W : undefined}
+      className={width ?? (position === "start" ? START_W : undefined)}
     />
   );
   if (state === "hover" || state === "pressed")
@@ -603,46 +604,98 @@ export function screens(): Screen[] {
     },
     {
       title: "Employer: contributions",
-      note: "A display preference beside the heading: Show amounts in RWF changes the table below at once, with no Save button.",
+      note: "A display preference in the table's toolbar: Show amounts in RWF changes the rows below at once, with no Save button.",
       node: (
         <EmployerShell id="figma-switch-contributions" current="contributions">
           <PageHeader titleAs="h2" title="Contributions" description={`November 2026, every employee of ${EMPLOYER.name}.`} />
-          <Card>
-            <div className="flex flex-col gap-16">
-              <div className="flex justify-end">
-                <Switch label="Show amounts in RWF" defaultChecked tabIndex={-1} />
-              </div>
-              <Table density="compact">
-                <TableCaption>Contributions for November 2026</TableCaption>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Employee</TableHead>
-                    <TableHead>Member ID</TableHead>
-                    <TableHead align="end">Amount (RWF)</TableHead>
-                    <TableHead>Status</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {EMPLOYEES.map((p) => (
-                    <TableRow key={p.id}>
-                      <TableCell primary>{p.name}</TableCell>
-                      <TableCell className="tabular-nums">{p.memberId}</TableCell>
-                      <TableCell align="end" className="tabular-nums">
-                        {p.amount}
-                      </TableCell>
-                      <TableCell>
-                        <Badge variant={p.status === "Paid" ? "success" : "error"} showDot>
-                          {p.status}
-                        </Badge>
-                      </TableCell>
-                    </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
-            </div>
-          </Card>
+          <Table
+            density="compact"
+            toolbar={
+              <TableToolbar label="Contributions">
+                <Switch size="sm" label="Show amounts in RWF" defaultChecked tabIndex={-1} />
+              </TableToolbar>
+            }
+          >
+            <TableCaption visuallyHidden>Contributions for November 2026</TableCaption>
+            <TableHeader>
+              <TableRow>
+                <TableHead>Employee</TableHead>
+                <TableHead>Member ID</TableHead>
+                <TableHead align="end">Amount (RWF)</TableHead>
+                <TableHead>Status</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {EMPLOYEES.map((p) => (
+                <TableRow key={p.id}>
+                  <TableCell primary>{p.name}</TableCell>
+                  <TableCell className="tabular-nums">{p.memberId}</TableCell>
+                  <TableCell align="end" className="tabular-nums">
+                    {p.amount}
+                  </TableCell>
+                  <TableCell>
+                    <Badge tone={p.status === "Paid" ? "success" : "error"} showDot>
+                      {p.status}
+                    </Badge>
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
         </EmployerShell>
       ),
     },
   ];
+}
+
+/* ---------- the component sheet for Figma (/figma/switch/kit) ---------- */
+
+/* Two sets on the light and the dark theme: "Switch" (the switch first and its label after it, the default) and
+   "Switch / Label first" (the label first and the switch at the end of a full-width row, for a settings list).
+   Rows are size and value (Off, On: the matrix's columns), columns the states; pressed keeps the hover look and
+   loading the default look, as in the matrix. The description is drawn in every variant for a property to show.
+   Plain strings, because figma-make-components-data.mjs reads them from this file to name the layers and the
+   Value axis. */
+export const KIT_WORDS = { label: "SMS reminders", description: "We text you 3 days before each due date", values: ["Off", "On"] };
+const KIT_W = "w-[calc(var(--rssb-space-64)_*_5)]";
+const KIT_STATES: Record<State, string> = { default: "Default", hover: "Hover", pressed: "Pressed", "focus-visible": "Focus", disabled: "Disabled", loading: "Loading" };
+const KIT_SETS: { name: string; position: SwitchLabelPosition }[] = [
+  { name: "Switch", position: "end" },
+  { name: "Switch / Label first", position: "start" },
+];
+
+export function Kit({ spec }: { spec: Spec }) {
+  const w = KIT_WORDS;
+  const name = (size: SwitchSize, value: Value, state: State) => `Size=${SIZE_TITLES[size]}, Value=${w.values[VALUES.indexOf(value)]}, State=${KIT_STATES[state]}`;
+  const body = (position: SwitchLabelPosition) =>
+    spec.sizes.flatMap((z) =>
+      VALUES.map((value) => (
+        <div key={`${z.name}-${value}`} className="flex items-start gap-24">
+          {statesOf(spec).map((state) => (
+            <div key={state} className="flex">
+              <div aria-label={name(z.name as SwitchSize, value, state)} className={`flex ${KIT_W}`}>
+                <StateSwitch size={z.name as SwitchSize} state={state} value={value} label={w.label} description={w.description} position={position} width={position === "start" ? "w-full" : undefined} />
+              </div>
+            </div>
+          ))}
+        </div>
+      )),
+    );
+  return (
+    <>
+      {KIT_SETS.flatMap((set) =>
+        (["light", "dark"] as const).map((theme) => (
+          <section
+            key={`${set.name}-${theme}`}
+            data-frame={`${set.position}-${theme}`}
+            data-theme={theme === "dark" ? "dark" : undefined}
+            aria-label={theme === "dark" ? `${set.name} / dark theme` : set.name}
+            className="inline-flex flex-col gap-32 bg-surface p-32"
+          >
+            {body(set.position)}
+          </section>
+        )),
+      )}
+    </>
+  );
 }

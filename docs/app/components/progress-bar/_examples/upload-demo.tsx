@@ -2,9 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/registry/ui/button";
-import { ProgressBar, type ProgressBarStatus } from "@/registry/ui/progress-bar";
+import { ProgressBar, type ProgressBarTone } from "@/registry/ui/progress-bar";
 
-type Upload = { value: number; status: ProgressBarStatus; hint: string };
+type Upload = { value: number; tone: ProgressBarTone; hint: string };
 
 export function PayslipUpload() {
   const [upload, setUpload] = useState<Upload | null>(null);
@@ -13,21 +13,21 @@ export function PayslipUpload() {
 
   const start = (failAt?: number) => {
     clearInterval(timer.current);
-    setUpload({ value: 0, status: "active", hint: "About 10 seconds left" });
+    setUpload({ value: 0, tone: "primary", hint: "About 10 seconds left" });
     timer.current = setInterval(() => {
       setUpload((u) => {
-        if (!u || u.status !== "active") return u;
+        if (!u || u.tone !== "primary") return u;
         const value = Math.min(100, u.value + 8);
         if (failAt !== undefined && value >= failAt) {
           clearInterval(timer.current);
-          return { value, status: "error", hint: "The connection was lost. Upload the file again" };
+          return { value, tone: "error", hint: "The connection was lost. Upload the file again" };
         }
         if (value === 100) {
           clearInterval(timer.current);
-          return { value, status: "success", hint: "Uploaded" };
+          return { value, tone: "success", hint: "Uploaded" };
         }
         const seconds = Math.max(1, Math.round(((100 - value) / 8) * 0.4));
-        return { value, status: "active", hint: seconds > 1 ? `About ${seconds} seconds left` : "About 1 second left" };
+        return { value, tone: "primary", hint: seconds > 1 ? `About ${seconds} seconds left` : "About 1 second left" };
       });
     }, 400);
   };
@@ -40,8 +40,8 @@ export function PayslipUpload() {
     <div className="grid gap-16 rounded-lg border border-default bg-surface p-24">
       {upload ? (
         <div className="flex items-start gap-8">
-          <ProgressBar className="flex-1" label="payslip-november.pdf" value={upload.value} status={upload.status} hint={upload.hint} />
-          {upload.status === "active" ? (
+          <ProgressBar className="flex-1" label="payslip-november.pdf" value={upload.value} tone={upload.tone} hint={upload.hint} />
+          {upload.tone === "primary" ? (
             <Button variant="ghost" size="sm" className="-my-8" onClick={cancel}>
               Cancel upload
             </Button>

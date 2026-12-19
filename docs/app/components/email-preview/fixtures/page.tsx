@@ -18,7 +18,7 @@ export default function EmailPreviewFixtures() {
         const e = renderEmail(layout);
         return (
           <div key={id} data-case={id} data-email={id}>
-            <EmailPreview from={{ name: "RSSB", address: "no-reply@rssb.rw" }} subject={e.subject} preheader={e.preheader} html={e.html} text={e.text} />
+            <EmailPreview from={{ name: "RSSB", address: "no-reply@rssb.rw" }} subject={e.subject} preheader={e.preheader} html={e.html} plainText={e.text} />
             <pre hidden data-part="raw-text">{e.text}</pre>
           </div>
         );

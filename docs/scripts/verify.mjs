@@ -16,9 +16,9 @@
 //                                         saved-preference state)
 //                     13 check:llms -- --no-build
 //
-// test:components needs Playwright: a local `playwright` install, PLAYWRIGHT_PATH, or the copy in
-// ~/.claude/skills/extract-site/node_modules/playwright (this machine's default). VERIFY_BASE=<url>
-// runs the browser tests against that server instead.
+// test:components and check:export need Playwright and axe-core, both devDependencies of docs/:
+// `npm ci`, then `npx playwright install chromium` (PLAYWRIGHT_PATH and AXE_PATH override them; see
+// scripts/lib/browser-deps.mjs). VERIFY_BASE=<url> runs the browser tests against that server instead.
 import { spawn, spawnSync } from "node:child_process";
 import path from "node:path";
 import { fileURLToPath } from "node:url";

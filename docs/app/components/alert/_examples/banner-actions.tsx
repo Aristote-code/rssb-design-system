@@ -7,7 +7,7 @@ export function EmployerBanner() {
   return (
     <Alert
       layout="banner"
-      variant="info"
+      tone="info"
       title="Declare November salaries"
       onDismiss={() => {}}
       actions={

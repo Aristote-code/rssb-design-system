@@ -18,7 +18,7 @@ export function EmployerDashboard() {
   return (
     <>
       <PageHeader title="Dashboard" hideTitle />
-      <Alert variant="warning" title="November declaration is due in 4 days" actions={<Button size="sm" variant="link" trailingIcon="arrow-right">Start declaration</Button>}>
+      <Alert tone="warning" title="November declaration is due in 4 days" actions={<Button size="sm" variant="link" trailingIcon="arrow-right">Start declaration</Button>}>
         Declare your employees&apos; salaries by 15 December 2026 to avoid a penalty.
       </Alert>
       <Grid as="ul" columns={3} aria-label="Your figures">
@@ -66,17 +66,17 @@ export function EmployerDashboard() {
             <TableRow>
               <TableCell primary>Oct 2026</TableCell>
               <TableCell align="end">2,096,500</TableCell>
-              <TableCell><Badge variant="success" showDot>Paid</Badge></TableCell>
+              <TableCell><Badge tone="success" showDot>Paid</Badge></TableCell>
             </TableRow>
             <TableRow>
               <TableCell primary>Sep 2026</TableCell>
               <TableCell align="end">2,012,500</TableCell>
-              <TableCell><Badge variant="success" showDot>Paid</Badge></TableCell>
+              <TableCell><Badge tone="success" showDot>Paid</Badge></TableCell>
             </TableRow>
             <TableRow>
               <TableCell primary>Aug 2026</TableCell>
               <TableCell align="end">1,988,000</TableCell>
-              <TableCell><Badge variant="success" showDot>Paid</Badge></TableCell>
+              <TableCell><Badge tone="success" showDot>Paid</Badge></TableCell>
             </TableRow>
           </TableBody>
         </Table>

@@ -16,8 +16,7 @@ export function ConfirmationInShell() {
         variant="member"
         persistCollapsed={false}
         mainId="confirmation-shell-main"
-        navigationLabel="Member navigation"
-        text={{ main: "Claim sent" }}
+        text={{ main: "Claim sent", navigation: "Member navigation" }}
         navigation={
           <>
             <SideNavigationHeader logo={<img src="/rssb-logo.svg" alt="" />} title="My RSSB" subtitle="Member" />

@@ -16,12 +16,12 @@ function Upload() {
         variant="outline"
         onClick={() => {
           setFailed(true);
-          toast({ variant: "error", title: "Upload failed", description: "The birth certificate is larger than 5 MB." });
+          toast({ tone: "error", title: "Upload failed", description: "The birth certificate is larger than 5 MB." });
         }}
       >
         Upload birth certificate
       </Button>
-      <Alert variant="error" open={failed}>
+      <Alert tone="error" open={failed}>
         The birth certificate is larger than 5 MB. Upload a smaller scan or photo.
       </Alert>
     </div>

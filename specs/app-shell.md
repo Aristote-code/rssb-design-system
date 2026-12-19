@@ -54,7 +54,7 @@ export function PortalShell({ children }: { children: React.ReactNode }) {
 5. **Every page uses one of the page layouts** (list, record, review and decide, form, dashboard, settings, first run, auth, error, print, confirmation). When a screen fits none, use the closest and leave an `RSSB-GAP` marker; never invent a layout.
 6. **Collapse only for staff,** and save it: leave `collapsed` out and the shell saves the choice in the browser, or pass `collapsed` and `onCollapsedChange` to save it with the person's preferences.
 7. **Focus on route change:** call `useRouteFocus(pathname)` with the router's path so focus moves to the new page's `h1`.
-8. **Words from the translation files:** `text` (skip link, menu names), `navigationLabel`, and the words of the parts you pass in.
+8. **Words from the translation files:** `text` (skip link, menu names, the navigation's name), and the words of the parts you pass in.
 9. **The side menu is part of the window, not a card in it.** From 1024 the shell draws the Side navigation full height, flush to the window's start edge (no margin, border or radius), starting with the RSSB logo (`SideNavigationHeader` `logo`), the product's name and the organisation or role. The PageHeader has no divider: space, not rules, separates the parts of the page. Lines are for rows of data and the edges of cards and fields.
 11. **One canvas, one panel, for staff, employer and member products.** From 1024 the window is one tinted canvas, `bg-canvas`: the side menu sits directly on it (no fill or edge of its own) and the Top bar is a thin strip on it (no fill, no line, `space-16` above and below its controls), with the breadcrumb at its start, `space-40` from the panel's start edge and the User chip at its end on the panel's end edge; the search and the chip are `bg-surface` there. The page is a panel set into the canvas: `bg-page`, `radius-xl` on all four corners, no border or shadow, from the menu's end edge, directly under the strip, `space-12` from the window's end and bottom, at least as tall as the window. Inside it: `space-40` at the start and the end, `space-32` above the first block, `space-48` under the last. The content fills the panel, `space-40` from each edge, up to a cap of 1600; on a wider panel it is centred, with equal room at the start and the end. The strip follows the panel, not the content: the breadcrumb starts `space-40` from the panel's start edge and the User chip ends on the panel's end edge at every width, so on a very wide window the breadcrumb and the content no longer share a start line, by design. The document scrolls, never the panel (find-in-page, anchors, the skip link and printing keep working); the panel keeps its rounded top corners under the strip while it scrolls. Below 1024 there is no canvas: the page is `bg-page` edge to edge. The public variant has no canvas. Never a coloured or filled bar across the top. The canvas is `bg-canvas`.
 12. **Forms keep a reading measure.** A page for filling in (a long form, a single task, a booking, a payment, a declaration, settings, a task list) sets `measure="form"`: its content is 944 at most (a 640 column of fields, the Form wizard's step width, plus a 272 Section nav or aside and the space-32 between them), centred in the panel like every page.
@@ -242,8 +242,7 @@ export function EmployerRw() {
     <AppShell
       lang="rw"
       variant="employer"
-      navigationLabel="Ibikubiyemo"
-      text={{ skipLink: "Simbukira ku bikubiyemo", closeMenu: "Funga menu" }}
+      text={{ skipLink: "Simbukira ku bikubiyemo", closeMenu: "Funga menu", navigation: "Ibikubiyemo" }}
       navigation={
         <>
           <SideNavigationHeader logo={<img src="/rssb-logo.svg" alt="" />} title="Ibiro by'ubusabe" subtitle="RSSB" />
@@ -255,8 +254,8 @@ export function EmployerRw() {
         </>
       }
       topBar={
-        <TopBar menuLabel="Menu">
-          <TopBarLanguage defaultValue="rw" label="Ururimi" />
+        <TopBar text={{ menu: "Menu" }}>
+          <TopBarLanguage defaultValue="rw" text={{ language: "Ururimi" }} />
         </TopBar>
       }
     >
@@ -441,3 +440,19 @@ export function TwoMenus() {
 ```
 
 Fix: a member app is `variant="member"`: the Bottom navigation replaces the drawer below 1024. Other variants never take `bottomNavigation` (the shell warns).
+
+### The navigation's name in its own prop
+
+```tsx bad unknown-prop
+import { AppShell } from "@/components/ui/app-shell";
+
+export function MemberApp({ navigation, children }: { navigation: React.ReactNode; children: React.ReactNode }) {
+  return (
+    <AppShell navigation={navigation} navigationLabel="Member services">
+      {children}
+    </AppShell>
+  );
+}
+```
+
+Fix: `text={{ navigation: "Member services" }}`, with the skip link and the menu names in the same `text`. The old prop still works for one release.

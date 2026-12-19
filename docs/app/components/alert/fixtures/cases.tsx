@@ -1,15 +1,15 @@
 "use client";
 
 import * as React from "react";
-import { Alert, type AlertLayout, type AlertVariant } from "@/registry/ui/alert";
+import { Alert, type AlertLayout, type AlertTone } from "@/registry/ui/alert";
 import { Button } from "@/registry/ui/button";
 
 /**
- * Test fixture (not in the nav, not indexed): every Alert variant x layout, with and without a
+ * Test fixture (not in the nav, not indexed): every Alert tone x layout, with and without a
  * title, actions and dismiss, a live alert that changes after a press, a controlled one, and long
  * translated text, one per [data-case], for tests/alert.test.mjs and the review screenshots.
  */
-const VARIANTS: AlertVariant[] = ["info", "success", "warning", "error"];
+const VARIANTS: AlertTone[] = ["info", "success", "warning", "error"];
 const LAYOUTS: AlertLayout[] = ["inline", "banner"];
 
 export function AlertCases() {
@@ -23,14 +23,14 @@ export function AlertCases() {
           <h2 className="text-content-bold">Layout {layout}</h2>
           {VARIANTS.map((v) => (
             <div key={v} data-case={`${v}-${layout}`}>
-              <Alert variant={v} layout={layout} title="November contribution">
+              <Alert tone={v} layout={layout} title="November contribution">
                 Pay 45,000 RWF by 15 December.
               </Alert>
             </div>
           ))}
           <div data-case={`full-${layout}`}>
             <Alert
-              variant="warning"
+              tone="warning"
               layout={layout}
               title="Bank account not verified"
               onDismiss={() => setDismissed((n) => n + 1)}
@@ -64,10 +64,10 @@ export function AlertCases() {
       </p>
       <section aria-label="Message only" className="grid gap-12">
         <div data-case="message-only">
-          <Alert variant="error">Payment failed.</Alert>
+          <Alert tone="error">Payment failed.</Alert>
         </div>
         <div data-case="title-only">
-          <Alert variant="success" title="Claim submitted" />
+          <Alert tone="success" title="Claim submitted" />
         </div>
       </section>
       <section aria-label="Live" className="grid gap-12">
@@ -75,24 +75,24 @@ export function AlertCases() {
           Save
         </Button>
         <div data-case="live">
-          <Alert live="polite" variant="success" open={saved}>
+          <Alert live="polite" tone="success" open={saved}>
             Contact details saved.
           </Alert>
         </div>
         <div data-case="assertive">
-          <Alert live="assertive" variant="error">
+          <Alert live="assertive" tone="error">
             Payment failed.
           </Alert>
         </div>
       </section>
       <section aria-label="Long text" className="grid gap-12">
         <div data-case="long-fr" lang="fr">
-          <Alert variant="warning" title="Cotisation de novembre à payer dans 3 jours" text={{ warning: "Avertissement", dismiss: "Fermer" }} onDismiss={() => {}}>
+          <Alert tone="warning" title="Cotisation de novembre à payer dans 3 jours" text={{ warning: "Avertissement", dismiss: "Fermer" }} onDismiss={() => {}}>
             Payez 45 000 RWF avant le 15 décembre pour éviter une pénalité de retard calculée chaque mois.
           </Alert>
         </div>
         <div data-case="long-banner-rw" lang="rw">
-          <Alert layout="banner" variant="info" title="Imirimo yo kuvugurura sisitemu" text={{ info: "Amakuru" }} actions={<Button variant="outline" size="sm">Menya byinshi</Button>}>
+          <Alert layout="banner" tone="info" title="Imirimo yo kuvugurura sisitemu" text={{ info: "Amakuru" }} actions={<Button variant="outline" size="sm">Menya byinshi</Button>}>
             Serivisi zo kuri interineti ntizizaboneka ku wa Gatandatu kuva saa yine z&apos;ijoro kugeza saa munani.
           </Alert>
         </div>

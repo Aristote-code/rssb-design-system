@@ -10,7 +10,7 @@ export function CaseHeaderWithReviewers() {
       icon="health"
       title="Occupational hazard claim"
       badge={
-        <Badge size="md" variant="primary" showIcon>
+        <Badge size="md" tone="primary" showIcon>
           In review
         </Badge>
       }

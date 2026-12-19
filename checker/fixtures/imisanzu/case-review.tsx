@@ -20,8 +20,8 @@ export default function CaseReview() {
         description="Workplace injury, Umucyo Builders Ltd"
         badge={
           <>
-            <Badge variant="warning" showDot>Pending</Badge>
-            <Badge variant="primary">Survivor</Badge>
+            <Badge tone="warning" showDot>Pending</Badge>
+            <Badge tone="primary">Survivor</Badge>
           </>
         }
       />

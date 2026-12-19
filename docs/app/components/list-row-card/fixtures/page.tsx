@@ -19,7 +19,7 @@ export default function ListRowCardFixtures() {
           icon="bank"
           title="Bank of Kigali"
           description="Account ending 4821"
-          badge={<Badge variant="success">Default</Badge>}
+          badge={<Badge tone="success">Default</Badge>}
           valueLabel="Monthly"
           value="RWF 412,300"
           action={
@@ -59,7 +59,7 @@ export default function ListRowCardFixtures() {
           icon="bank"
           title="Banque Populaire du Rwanda, agence de Nyabugogo"
           description="Compte se terminant par 4821 · Uwase Mutoni Claudine"
-          badge={<Badge variant="success">Compte par défaut</Badge>}
+          badge={<Badge tone="success">Compte par défaut</Badge>}
           action={
             <Button variant="tertiary" size="sm" aria-label="Modifier Banque Populaire du Rwanda">
               Modifier

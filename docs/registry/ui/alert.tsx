@@ -8,7 +8,7 @@
  * - `layout="banner"`, a full-width strip at the top of the page or of the main area, for a message
  *   about the whole service or account ("Planned maintenance on Saturday from 22:00").
  *
- *   <Alert variant="warning" title="November contribution overdue" actions={<Button variant="link" size="sm">Pay now</Button>}>
+ *   <Alert tone="warning" title="November contribution overdue" actions={<Button variant="link" size="sm">Pay now</Button>}>
  *     Pay 45,000 RWF by 15 December to avoid a penalty.
  *   </Alert>
  *
@@ -27,18 +27,20 @@ import { Button } from "./button";
 import { Icon, type IconName } from "./icon";
 
 /** The meaning: info (default), success, warning or error. */
-export type AlertVariant = "info" | "success" | "warning" | "error";
+export type AlertTone = "info" | "success" | "warning" | "error";
+/** @deprecated Use AlertTone. Removed in the next minor version. */
+export type AlertVariant = AlertTone;
 /** inline (default): a callout inside the content. banner: a full-width strip across the page. */
 export type AlertLayout = "inline" | "banner";
 
 /**
- * Colour classes per variant, read by npm run check:contrast and npm run specs. Each class is a
+ * Colour classes per tone, read by npm run check:contrast and npm run specs. Each class is a
  * semantic token of the same name. The fill is the status's subtle tint (DESIGN.md: banners and
  * badges); title and message stay text-primary so long text reads at full contrast; the icon takes
  * the status text colour (alertIconColours). No edge: the tint and the icon mark the box. An alert
  * has no hover, pressed or disabled state of its own (its Buttons have theirs).
  */
-const colours: Record<AlertVariant, { bg: string; fg: string }> = {
+const colours: Record<AlertTone, { bg: string; fg: string }> = {
   info: {
     bg: "bg-info-subtle",
     fg: "text-primary",
@@ -57,16 +59,16 @@ const colours: Record<AlertVariant, { bg: string; fg: string }> = {
   },
 };
 
-/** The status icon of each variant (one icon per meaning, as Badge and Toast). */
-export const alertIcons: Record<AlertVariant, IconName> = {
+/** The status icon of each tone (one icon per meaning, as Badge and Toast). */
+export const alertIcons: Record<AlertTone, IconName> = {
   info: "status-info",
   success: "status-success",
   warning: "status-warning",
   error: "status-error",
 };
 
-/** The icon colour of each variant: the status text token on its own tint (4.5:1 or more). */
-export const alertIconColours: Record<AlertVariant, string> = {
+/** The icon colour of each tone: the status text token on its own tint (4.5:1 or more). */
+export const alertIconColours: Record<AlertTone, string> = {
   info: "text-info",
   success: "text-success",
   warning: "text-warning",
@@ -110,7 +112,9 @@ const base = "flex items-start gap-12 font-sans text-caption-regular";
 
 export type AlertProps = Omit<React.HTMLAttributes<HTMLDivElement>, "title"> & {
   /** The meaning: info (default) for something to know, success for something done, warning for something to act on soon, error for something that failed or blocks the task. */
-  variant?: AlertVariant;
+  tone?: AlertTone;
+  /** @deprecated Use tone. Removed in the next minor version. */
+  variant?: AlertTone;
   /** inline (default): a callout beside the content it is about. banner: a full-width strip at the top of the page or main area, about the whole service or account. */
   layout?: AlertLayout;
   /** A short summary in sentence case, no full stop ("November contribution overdue"). Optional: a one-sentence alert needs none. */
@@ -142,7 +146,7 @@ function focusAround(el: HTMLElement) {
 }
 
 export const Alert = React.forwardRef<HTMLDivElement, AlertProps>(function Alert(
-  { variant = "info", layout = "inline", title, children, actions, onDismiss, open, live = "off", text, className, ...props },
+  { tone: toneProp, variant, layout = "inline", title, children, actions, onDismiss, open, live = "off", text, className, ...props },
   ref,
 ) {
   const words = { ...defaultAlertText, ...text };
@@ -158,11 +162,13 @@ export const Alert = React.forwardRef<HTMLDivElement, AlertProps>(function Alert
   );
   const shown = open ?? !hidden;
   if (!shown) return null;
+  // variant is the deprecated name of tone, kept for one release; tone wins.
+  const tone = toneProp ?? variant ?? "info";
 
-  const c = colours[variant] ?? colours.info;
+  const c = colours[tone] ?? colours.info;
   const role = live === "assertive" ? "alert" : live === "polite" ? "status" : undefined;
   const banner = layout === "banner";
-  const status = <span className="sr-only">{`${words[variant]}: `}</span>;
+  const status = <span className="sr-only">{`${words[tone]}: `}</span>;
 
   const dismiss = onDismiss ? (
     <Button
@@ -187,13 +193,13 @@ export const Alert = React.forwardRef<HTMLDivElement, AlertProps>(function Alert
       ref={setRef}
       role={role}
       data-rssb="alert"
-      data-variant={variant}
+      data-tone={tone}
       data-layout={layout}
       className={cn(base, layouts[layout] ?? layouts.inline, c.bg, c.fg, className)}
       {...props}
     >
-      <span aria-hidden="true" className={cn("flex shrink-0", alertIconColours[variant])}>
-        <Icon name={alertIcons[variant] ?? alertIcons.info} size={20} />
+      <span aria-hidden="true" className={cn("flex shrink-0", alertIconColours[tone])}>
+        <Icon name={alertIcons[tone] ?? alertIcons.info} size={20} />
       </span>
       {banner ? (
         <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-16 gap-y-8">

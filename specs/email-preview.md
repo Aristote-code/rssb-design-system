@@ -17,14 +17,14 @@ export function ReviewEmail() {
       followUrl: "https://www.rssb.rw/applications/PA2502A014",
     }),
   );
-  return <EmailPreview from={{ name: "RSSB", address: "no-reply@rssb.rw" }} subject={email.subject} preheader={email.preheader} html={email.html} text={email.text} />;
+  return <EmailPreview from={{ name: "RSSB", address: "no-reply@rssb.rw" }} subject={email.subject} preheader={email.preheader} html={email.html} plainText={email.text} />;
 }
 ```
 
 ## Rules
 
 1. **The email comes from the email templates** (renderEmail of a ready template, or of an EmailLayout built from the parts, in `docs/registry/email/`). Never hand it HTML written for the occasion, and never draw an email with screen components.
-2. **Show what the inbox shows first:** the sender, the subject and the first line (the preheader). Pass `text` so the plain-text twin can be checked too.
+2. **Show what the inbox shows first:** the sender, the subject and the first line (the preheader). Pass `plainText` so the plain-text twin can be checked too.
 3. **Check both widths and both colour schemes** before a new email goes out: `defaultWidth="phone"`, `colorScheme="dark"`.
 4. **The preview never sends.** Its links are inert. The Send button sits outside it, with the screen's other actions.
 5. **Never restyle.** `className` is for layout only (margin, width in its column).
@@ -37,7 +37,7 @@ export function ReviewEmail() {
 import { EmailPreview } from "@/components/ui/email-preview";
 
 export function Preview({ email }: { email: { subject: string; preheader: string; html: string; text: string } }) {
-  return <EmailPreview from={{ name: "RSSB", address: "no-reply@rssb.rw" }} subject={email.subject} preheader={email.preheader} html={email.html} text={email.text} />;
+  return <EmailPreview from={{ name: "RSSB", address: "no-reply@rssb.rw" }} subject={email.subject} preheader={email.preheader} html={email.html} plainText={email.text} />;
 }
 ```
 
@@ -76,7 +76,7 @@ export function CheckEmail({ email }: { email: { subject: string; preheader: str
         </h2>
         <Button leadingIcon="directbox-send">Send email</Button>
       </div>
-      <EmailPreview from={{ name: "RSSB", address: "no-reply@rssb.rw" }} subject={email.subject} preheader={email.preheader} html={email.html} text={email.text} />
+      <EmailPreview from={{ name: "RSSB", address: "no-reply@rssb.rw" }} subject={email.subject} preheader={email.preheader} html={email.html} plainText={email.text} />
     </section>
   );
 }
@@ -107,3 +107,24 @@ export function Preview({ html }: { html: string }) {
 ```
 
 Fix: leave the colours to the component: the frame is `bg-surface`, the email sits on `bg-canvas`.
+
+### The plain-text email in text, the words in labels
+
+```tsx bad unknown-prop unknown-value
+import { EmailPreview } from "@/components/ui/email-preview";
+
+export function Preview({ email }: { email: { subject: string; preheader: string; html: string; text: string } }) {
+  return (
+    <EmailPreview
+      from={{ name: "RSSB", address: "no-reply@rssb.rw" }}
+      subject={email.subject}
+      preheader={email.preheader}
+      html={email.html}
+      text={email.text}
+      labels={{ from: "De" }}
+    />
+  );
+}
+```
+
+Fix: `plainText={email.text}` for the plain-text twin and `text={{ from: "De" }}` for the preview's own words. The old props, and a string in `text`, still work for one release.

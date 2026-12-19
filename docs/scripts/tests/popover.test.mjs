@@ -7,7 +7,7 @@
 //    panel; Escape and Cancel close and return focus to the trigger; Tab out closes it; a press
 //    outside closes it.
 // 3. Look: bg-raised, border-default, radius-lg, shadow, 16 padding, 320 wide, 8 from the trigger;
-//    close button named "Close" (closeLabel); inside the viewport at 390.
+//    close button named "Close" (text.close); inside the viewport at 390.
 // 4. No console errors; axe on the page and on an open popover.
 import { axe, check, done, loadPlaywright, noConsoleErrors, open, registryUsesPreset, section } from "./_lib.mjs";
 
@@ -112,7 +112,7 @@ section("390 AND TRANSLATED");
     await page.waitForTimeout(100);
     const b = await page.locator(PANEL).evaluate((p) => ({ l: p.getBoundingClientRect().left, r: p.getBoundingClientRect().right, vw: innerWidth, close: p.querySelector("button")?.getAttribute("aria-label") }));
     check(b.l >= 0 && b.r <= b.vw, `${id}: inside the viewport at 390 (${Math.round(b.l)}-${Math.round(b.r)})`);
-    if (id === "fr") check(b.close === "Fermer", `closeLabel translates the close button (${b.close})`);
+    if (id === "fr") check(b.close === "Fermer", `text.close translates the close button (${b.close})`);
     await page.keyboard.press("Escape");
     await page.waitForTimeout(100);
   }

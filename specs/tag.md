@@ -26,7 +26,7 @@ export function ActiveFilters({ filters, remove }: { filters: string[]; remove: 
 2. **One kind per tag.** Removable or selectable, never both, never neither.
 3. **Always in a TagGroup** with a `label` that names the set ("Active filters"); it lays tags out with gap 8 and keeps focus in place when one is removed.
 4. **Size.** `md` (36, default) in filter bars beside sm Buttons and Selects and wherever people tap; `sm` (28) only in dense desktop toolbars.
-5. **Labels.** One to four words, sentence case, from the translation files. Name the filter with its value when the value alone is unclear ("Status: Overdue"). Translate `removeLabel` with the label when it is not plain text.
+5. **Labels.** One to four words, sentence case, from the translation files. Name the filter with its value when the value alone is unclear ("Status: Overdue"). Translate `text={{ remove }}` with the label; give it when the label is not plain text.
 6. **How many.** Chips for a handful of options seen at a glance; more than about eight is a Checkbox group or a Select. Offer "Clear all" as a ghost or link Button after two or more removable filters.
 7. **Never restyle.** No width, colour, height or truncation in `className`: the tag hugs its label and the group wraps.
 
@@ -130,7 +130,7 @@ import { Tag, TagGroup } from "@/components/ui/tag";
 export function FrenchFilter({ clear }: { clear: () => void }) {
   return (
     <TagGroup lang="fr" label="Filtres actifs">
-      <Tag removeLabel="Retirer Statut : en retard" onRemove={clear}>
+      <Tag text={{ remove: (label) => `Retirer ${label}` }} onRemove={clear}>
         Statut : en retard
       </Tag>
     </TagGroup>
@@ -176,7 +176,7 @@ export function Coloured({ clear }: { clear: () => void }) {
 }
 ```
 
-Fix: a Tag has one look; leave `variant` out. A red status is `<Badge variant="error">`.
+Fix: a Tag has one look; leave `variant` out. A red status is `<Badge tone="error">`.
 
 ### A literal colour
 
@@ -214,4 +214,22 @@ export function ClaimStatus() {
 }
 ```
 
-Fix: `<Badge variant="success">Paid</Badge>`. A tag that cannot be removed or toggled is a Badge.
+Fix: `<Badge tone="success">Paid</Badge>`. A tag that cannot be removed or toggled is a Badge.
+
+### The × button's name in its own prop
+
+```tsx bad unknown-prop
+import { Tag, TagGroup } from "@/components/ui/tag";
+
+export function FrenchFilter({ clear }: { clear: () => void }) {
+  return (
+    <TagGroup lang="fr" label="Filtres actifs">
+      <Tag removeLabel="Retirer Statut : en retard" onRemove={clear}>
+        Statut : en retard
+      </Tag>
+    </TagGroup>
+  );
+}
+```
+
+Fix: `` text={{ remove: (label) => `Retirer ${label}` }} ``: one function from the translation files names every tag's ×. `removeLabel` still works for one release.

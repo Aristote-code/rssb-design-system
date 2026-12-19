@@ -10,7 +10,7 @@ export function CoveredDependants() {
       <p className="text-caption-medium text-primary">Covered by this claim</p>
       <TagGroup label="Dependants covered by this claim">
         {people.map((p) => (
-          <Tag key={p} leadingIcon="user" onRemove={() => setPeople((all) => all.filter((x) => x !== p))} removeLabel={`Remove ${p.split(" (")[0]}`}>
+          <Tag key={p} leadingIcon="user" onRemove={() => setPeople((all) => all.filter((x) => x !== p))} text={{ remove: () => `Remove ${p.split(" (")[0]}` }}>
             {p}
           </Tag>
         ))}

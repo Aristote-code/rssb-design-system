@@ -12,7 +12,7 @@ export function BenefitReviewHeader() {
       title="Chantal Maombi"
       description="Survivor's benefit"
       badge={
-        <Badge size="md" variant="primary" showIcon>
+        <Badge size="md" tone="primary" showIcon>
           In review
         </Badge>
       }

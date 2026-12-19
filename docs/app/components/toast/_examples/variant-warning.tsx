@@ -6,7 +6,7 @@ import { ToastProvider, useToast } from "@/registry/ui/toast";
 function SavedWithWarningButton() {
   const { toast } = useToast();
   return (
-    <Button variant="outline" onClick={() => toast({ variant: "warning", title: "Phone number saved", description: "Verify it with the code we sent before you can sign in with it." })}>
+    <Button variant="outline" onClick={() => toast({ tone: "warning", title: "Phone number saved", description: "Verify it with the code we sent before you can sign in with it." })}>
       Save phone number
     </Button>
   );

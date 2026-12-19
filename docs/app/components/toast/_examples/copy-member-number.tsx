@@ -16,7 +16,7 @@ function MemberNumber() {
         leadingIcon="copy"
         onClick={() => {
           void navigator.clipboard?.writeText("40021734").catch(() => {});
-          toast({ variant: "success", title: "Member number copied" });
+          toast({ tone: "success", title: "Member number copied" });
         }}
       >
         Copy

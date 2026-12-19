@@ -15,7 +15,8 @@ type ControlSize = "sm" | "md" | "lg";
 export type ListOption = { value: string; label: string; disabled?: boolean; leadingIcon?: IconName };
 export type ListGroup = { label?: string; options: ListOption[] };
 
-export function OpenList({ size = "md", groups, chosen, highlighted = chosen, className = "" }: { size?: ControlSize; groups: ListGroup[]; chosen?: string; highlighted?: string; className?: string }) {
+/* rowNames (the Figma kit only): a name per option value, so the component script can put an instance of the option set in each row's place. */
+export function OpenList({ size = "md", groups, chosen, highlighted = chosen, className = "", rowNames }: { size?: ControlSize; groups: ListGroup[]; chosen?: string; highlighted?: string; className?: string; rowNames?: Record<string, string> }) {
   const c = selectOptionClasses(size);
   return (
     <div role="presentation" data-rssb="select-list" data-modality="pointer" className={`${selectListClasses.content} ${className}`}>
@@ -29,6 +30,7 @@ export function OpenList({ size = "md", groups, chosen, highlighted = chosen, cl
                 key={o.value}
                 role="option"
                 aria-selected={o.value === chosen}
+                aria-label={rowNames?.[o.value]}
                 aria-disabled={o.disabled || undefined}
                 data-highlighted={o.value === highlighted && !o.disabled ? "" : undefined}
                 data-disabled={o.disabled ? "" : undefined}
@@ -48,6 +50,31 @@ export function OpenList({ size = "md", groups, chosen, highlighted = chosen, cl
           </div>
         ))}
       </div>
+    </div>
+  );
+}
+
+/* One option row on its own, for the Figma kit's option set: the same classes as a row of the list, with a
+   leading icon and the tick drawn so each variant has every part (the set's properties hide them). */
+export function OptionRow({ size = "md", name, label, highlighted = false, disabled = false }: { size?: ControlSize; name: string; label: string; highlighted?: boolean; disabled?: boolean }) {
+  const c = selectOptionClasses(size);
+  return (
+    <div
+      role="option"
+      aria-selected="true"
+      aria-disabled={disabled || undefined}
+      aria-label={name}
+      data-highlighted={highlighted ? "" : undefined}
+      data-disabled={disabled ? "" : undefined}
+      className={c.option}
+    >
+      <span aria-hidden="true" className={`flex size-icon-16 shrink-0 text-icon-default group-data-[highlighted]/option:text-link group-data-[disabled]/option:text-neutral-disabled ${c.iconTop}`}>
+        <Icon name="location" size={16} />
+      </span>
+      <span className="min-w-0 flex-1 basis-0">{label}</span>
+      <span aria-hidden="true" className={`flex size-icon-16 shrink-0 ${c.iconTop}`}>
+        <Icon name="tick-circle" size={16} />
+      </span>
     </div>
   );
 }

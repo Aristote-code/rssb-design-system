@@ -7,7 +7,7 @@ export function DeadlineBanner() {
   return (
     <Alert
       layout="banner"
-      variant="warning"
+      tone="warning"
       title="Contribution deadline on 15 December"
       onDismiss={() => {}}
       actions={

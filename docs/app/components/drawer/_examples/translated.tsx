@@ -43,7 +43,7 @@ export function MemberDetailsTranslated() {
                 {w.trigger}
               </Button>
             </DrawerTrigger>
-            <DrawerContent lang={lang} closeLabel={w.close}>
+            <DrawerContent lang={lang} text={{ close: w.close }}>
               <DrawerHeader icon="user">
                 <DrawerTitle>Mugisha Eric</DrawerTitle>
                 <DrawerDescription>{w.description}</DrawerDescription>

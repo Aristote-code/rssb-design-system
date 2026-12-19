@@ -9,7 +9,7 @@
 //    Escape closes and focus returns to the trigger, or to the button that opened a controlled drawer.
 // 3. Dismissal: a scrim click closes a drawer without fields, not one with fields; dismissible={false}
 //    stops Escape and disables Close; the page does not scroll.
-// 4. Close button: ghost iconOnly md (40), top-end 16 from the edges as in Modal, named "Close" or closeLabel; none with hideClose.
+// 4. Close button: ghost iconOnly md (40), top-end 16 from the edges as in Modal, named "Close" or text.close; none with hideClose.
 // 5. Layout at 1440: a floating panel inset 12 from the top, end and bottom, radius-xl on every corner,
 //    md 480 by default (sm 400, lg 560); a border-default line under the header and over the footer, the
 //    body scrolling between them as a focusable region; footer primary at the end, layout="fill"
@@ -21,9 +21,8 @@
 //    z-overlay; reduced motion fades instead of sliding.
 // 6b. A date popover inside the drawer: opens above it, a day can be chosen, and Escape closes the
 //    calendar before the drawer.
-// 7. No console errors on the page and fixtures; axe on the page and on open drawers (AXE_PATH).
-import { existsSync } from "node:fs";
-import { axe, check, done, loadPlaywright, noConsoleErrors, open, registryUsesPreset, section } from "./_lib.mjs";
+// 7. No console errors on the page and fixtures; axe on the page and on open drawers.
+import { axe, axeCheck, check, done, loadPlaywright, noConsoleErrors, open, registryUsesPreset, section } from "./_lib.mjs";
 
 const PAGE = "/components/drawer";
 const FIX = "/components/drawer/fixtures";
@@ -144,7 +143,7 @@ const tokenColour = (page, token, prop = "color") =>
   });
   check(c.rssb === "button" && c.label === "Close" && c.w === 40 && c.h === 40 && c.top === 16 && c.end === 16, `RSSB Button 40, top-end 16 from the edges, "Close" (${JSON.stringify(c)})`);
   await openCase(page, "translated");
-  check((await page.locator(`${PANEL} [data-part="close"]`).getAttribute("aria-label")) === "Funga", "closeLabel names the close button");
+  check((await page.locator(`${PANEL} [data-part="close"]`).getAttribute("aria-label")) === "Funga", "text.close names the close button");
   await openCase(page, "hide-close");
   check((await page.locator(`${PANEL} [data-part="close"]`).count()) === 0, "hideClose leaves it out");
   await ctx.close();
@@ -324,18 +323,11 @@ await noConsoleErrors(browser, FIX);
 section("AXE");
 await axe(browser, PAGE);
 async function axeOpen(id) {
-  const axePath = process.env.AXE_PATH;
-  if (!axePath || !existsSync(axePath)) return console.log(`skip  axe open ${id}: AXE_PATH not set`);
   for (const colorScheme of ["light", "dark"])
     for (const width of [1440, 390]) {
       const { ctx, page } = await open(browser, FIX, { width, colorScheme });
       await openCase(page, id);
-      await page.addScriptTag({ path: axePath });
-      const res = await page.evaluate(async (sel) => {
-        const r = await window.axe.run({ include: [[sel]] }, { resultTypes: ["violations"] });
-        return { version: window.axe.version, v: r.violations.map((x) => `${x.id} (${x.nodes.length}): ${x.nodes[0]?.target}`) };
-      }, PANEL);
-      check(res.v.length === 0, `axe ${res.version} open drawer ${id} ${colorScheme} ${width}: ${res.v.length} violations`, res.v);
+      await axeCheck(page, `open drawer ${id} ${colorScheme} ${width}`, { include: PANEL });
       await ctx.close();
     }
 }

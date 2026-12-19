@@ -16,7 +16,7 @@
 // 2. Not in the nav, llms.txt or the markdown twins.
 // 3. The docs previews: a pattern page draws its screens in frames, the desktop one at 0.7 or more
 //    at 1440, with an "Open full page" link to the route; no crop (the frame is as tall as the page).
-// 4. axe on every screen, light and dark, at its own width (AXE_PATH).
+// 4. axe on every screen, light and dark, at its own width.
 import { axe, base, check, done, loadPlaywright, noConsoleErrors, open, routes, screenRoutes, section } from "./_lib.mjs";
 
 const screens = screenRoutes();

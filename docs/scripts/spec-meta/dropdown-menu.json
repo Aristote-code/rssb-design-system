@@ -1,6 +1,7 @@
 {
-  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/dropdown-menu.spec.json. Only judgement lives here; props, values, defaults, tokens and sizes are read from registry/ui/dropdown-menu.tsx and tokens/tokens.json. The spec's top-level props describe DropdownMenuItem (name and propsType below), the part agents get wrong most (variant, leadingIcon, onSelect); every other exported part (DropdownMenu, DropdownMenuTrigger, DropdownMenuContent ...) is generated into the spec's \"parts\" from its props type, and lint:usage checks the props and values of all of them. Set status to \"approved\" when the component is reviewed.",
-  "name": "DropdownMenuItem",
+  "$comment": "Hand-written input to scripts/build-specs.mjs for specs/dropdown-menu.spec.json. Only judgement lives here; props, values, defaults, tokens and sizes are read from registry/ui/dropdown-menu.tsx and tokens/tokens.json. The spec is named for the root export, DropdownMenu; its top-level props describe DropdownMenuItem (propsOf and propsType below), the part agents get wrong most (variant, leadingIcon, onSelect); every other exported part (DropdownMenu, DropdownMenuTrigger, DropdownMenuContent ...) is generated into the spec's \"parts\" from its props type, and lint:usage checks the props and values of all of them. Set status to \"approved\" when the component is reviewed.",
+  "name": "DropdownMenu",
+  "propsOf": "DropdownMenuItem",
   "title": "Dropdown menu",
   "propsType": "DropdownMenuItemProps",
   "status": "approved",

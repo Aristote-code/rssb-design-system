@@ -24,6 +24,7 @@ export function ComboList({
   loading = false,
   message,
   className = "",
+  rowNames,
 }: {
   size?: ControlSize;
   options?: ComboOption[];
@@ -33,6 +34,8 @@ export function ComboList({
   /** The row shown when there are no options: "No results for “…”", or the empty message. */
   message?: string;
   className?: string;
+  /** The Figma kit only: a name per option value, so the component script puts an instance of the option set in each row's place. */
+  rowNames?: Record<string, string>;
 }) {
   const c = selectOptionClasses(size);
   let lastGroup: string | undefined;
@@ -53,6 +56,7 @@ export function ComboList({
               <div
                 role="option"
                 aria-selected={selected}
+                aria-label={rowNames?.[o.value]}
                 aria-disabled={o.disabled || undefined}
                 data-highlighted={o.value === highlighted && !o.disabled ? "" : undefined}
                 data-disabled={o.disabled ? "" : undefined}

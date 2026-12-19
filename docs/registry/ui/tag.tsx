@@ -109,6 +109,15 @@ const textOf = (node: React.ReactNode): string =>
 
 // ---- Tag --------------------------------------------------------------------------------------
 
+/** The Tag's own words, from the translation files. English by default. */
+export type TagText = {
+  /** The accessible name of the × button, from the tag's label: "Remove Overdue" (French "Retirer Overdue"). Gets the label as plain text, "" when it is not. */
+  remove: (label: string) => string;
+};
+export const defaultTagText: TagText = {
+  remove: (label) => `Remove ${label}`,
+};
+
 export type TagProps = Omit<React.HTMLAttributes<HTMLElement>, "children" | "onChange"> & {
   /** "md" (36 tall, the default) in a filter bar beside sm Buttons and Selects; "sm" (28) in dense lists, tables and inside a field. Label 14/20 at both. */
   size?: TagSize;
@@ -118,7 +127,9 @@ export type TagProps = Omit<React.HTMLAttributes<HTMLElement>, "children" | "onC
   disabled?: boolean;
   /** Makes the tag removable: an × button at the end calls it (click, Enter, Space, Delete or Backspace). Remove the tag from your state here; TagGroup moves focus to the next tag. */
   onRemove?: () => void;
-  /** Accessible name of the × button, from the translation files. Default "Remove " + the label ("Remove Overdue"). */
+  /** The Tag's own words (the × button's name), from the translation files; English by default. */
+  text?: Partial<TagText>;
+  /** @deprecated Use text.remove. Removed in the next minor version. */
   removeLabel?: string;
   /** Makes the tag selectable (a toggle button, aria-pressed), controlled. Pair with onSelectedChange. */
   selected?: boolean;
@@ -131,7 +142,7 @@ export type TagProps = Omit<React.HTMLAttributes<HTMLElement>, "children" | "onC
 };
 
 export const Tag = React.forwardRef<HTMLElement, TagProps>(function Tag(
-  { size = "md", leadingIcon, disabled = false, onRemove, removeLabel, selected: selectedProp, defaultSelected = false, onSelectedChange, className, children, ...props },
+  { size = "md", leadingIcon, disabled = false, onRemove, text: textProp, removeLabel, selected: selectedProp, defaultSelected = false, onSelectedChange, className, children, ...props },
   ref,
 ) {
   const selectable = selectedProp !== undefined || onSelectedChange !== undefined || defaultSelected;
@@ -140,13 +151,16 @@ export const Tag = React.forwardRef<HTMLElement, TagProps>(function Tag(
   const selected = selectable ? (selectedProp ?? own) : false;
   const group = React.useContext(TagGroupContext);
   const label = textOf(children);
+  // The words: text wins over the old removeLabel.
+  const text: TagText = { ...defaultTagText, ...(removeLabel !== undefined ? { remove: () => removeLabel } : {}), ...textProp };
+  const named = Boolean(textProp?.remove ?? removeLabel);
 
   React.useEffect(() => {
     if (process.env.NODE_ENV === "production") return;
     if (selectable && removable) console.warn("Tag: a tag is removable (onRemove) or selectable (selected / onSelectedChange), not both.");
     if (!selectable && !removable) console.warn("Tag: a tag without onRemove or selected does nothing; a read-only status or category is a Badge.");
-    if (removable && !removeLabel && !label) console.warn('Tag: give removeLabel ("Remove Gasabo") when the label is not plain text.');
-  }, [selectable, removable, removeLabel, label]);
+    if (removable && !named && !label) console.warn('Tag: give text.remove ("Remove Gasabo") when the label is not plain text.');
+  }, [selectable, removable, named, label]);
 
   const c = selected ? colours.selected : colours.default;
   const s = sizes[size] ?? sizes.md;
@@ -201,7 +215,7 @@ export const Tag = React.forwardRef<HTMLElement, TagProps>(function Tag(
         <button
           type="button"
           data-tag-remove=""
-          aria-label={removeLabel ?? `Remove ${label}`}
+          aria-label={text.remove(label)}
           disabled={disabled}
           className={cn(removeBase, removeSizes[size], r.fg, !disabled && cn(r.bgHover, r.fgHover), r.fgDisabled)}
           onClick={(event) => remove(event.currentTarget)}

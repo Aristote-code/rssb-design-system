@@ -10,10 +10,10 @@ export function RecentClaimsCard() {
       </CardHeader>
       <ul className="grid gap-8 text-caption-regular text-primary">
         <li className="flex items-center justify-between gap-8">
-          CLM-2026-0142 · Hospital stay <Badge variant="primary">In review</Badge>
+          CLM-2026-0142 · Hospital stay <Badge tone="primary">In review</Badge>
         </li>
         <li className="flex items-center justify-between gap-8">
-          CLM-2026-0098 · Prescription <Badge variant="success">Paid</Badge>
+          CLM-2026-0098 · Prescription <Badge tone="success">Paid</Badge>
         </li>
       </ul>
       <CardFooter>

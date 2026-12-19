@@ -22,7 +22,7 @@ export function ClaimsTable() {
           <TableCell primary>CLM-2026-0142</TableCell>
           <TableCell align="end">184,500</TableCell>
           <TableCell>
-            <Badge variant="primary">In review</Badge>
+            <Badge tone="primary">In review</Badge>
           </TableCell>
         </TableRow>
       </TableBody>
@@ -121,14 +121,14 @@ export function Contributions() {
           <TableCell>November 2026</TableCell>
           <TableCell align="end">3,865,200</TableCell>
           <TableCell>
-            <Badge variant="success">Paid</Badge>
+            <Badge tone="success">Paid</Badge>
           </TableCell>
         </TableRow>
         <TableRow>
           <TableCell>October 2026</TableCell>
           <TableCell align="end">3,772,600</TableCell>
           <TableCell>
-            <Badge variant="error">Overdue</Badge>
+            <Badge tone="error">Overdue</Badge>
           </TableCell>
         </TableRow>
       </TableBody>
@@ -390,7 +390,7 @@ export function NoMatchingCases({ query, onClear }: { query: string; onClear: ()
         <TableEmpty>
           <EmptyState
             size="sm"
-            variant="no-results"
+            kind="no-results"
             titleAs="h3"
             title={`No cases match "${query}"`}
             description="Check the case number, or search by the member's name."
@@ -467,7 +467,7 @@ export function MemberClaims() {
           <TableCell>20 Nov 2026</TableCell>
           <TableCell align="end">184,500</TableCell>
           <TableCell>
-            <Badge variant="primary">In review</Badge>
+            <Badge tone="primary">In review</Badge>
           </TableCell>
         </TableRow>
       </TableBody>
@@ -580,7 +580,7 @@ export function OverdueRow() {
 }
 ```
 
-Fix: add a Status column with `<Badge variant="error">Overdue</Badge>`; rows keep their colours.
+Fix: add a Status column with `<Badge tone="error">Overdue</Badge>`; rows keep their colours.
 
 ### A row menu only on right-click
 

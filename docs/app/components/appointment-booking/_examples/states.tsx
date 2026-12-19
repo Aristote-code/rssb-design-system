@@ -35,7 +35,7 @@ export function BookingNoTimes() {
 export function BookingTaken() {
   return (
     <div className="flex flex-col gap-16">
-      <Alert variant="error" title="That time was just taken" live="assertive">
+      <Alert tone="error" title="That time was just taken" live="assertive">
         Your date is kept. Choose another time.
       </Alert>
       <SlotPicker legend="When can you come?" required getSlots={freeTimes} min={tomorrow()} isDateUnavailable={closed} error="Choose another time for the assessment" />
@@ -59,7 +59,7 @@ export function BookingNoAccess() {
 export function BookingAlreadyBooked() {
   return (
     <Alert
-      variant="info"
+      tone="info"
       title="Assessment booked for Thursday 10 December at 09:30"
       actions={
         <>

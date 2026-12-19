@@ -19,7 +19,7 @@ export default async function HoverCardFixtures({ searchParams }: { searchParams
             <Link href="#member">Uwase Diane</Link>
           </HoverCardTrigger>
           <HoverCardContent>
-            <HoverCardHeader avatar={{ name: "Uwase Diane" }} title="Uwase Diane" description="RSSB 1199 0800 1234 5678" badge={<Badge variant="success">Active</Badge>} />
+            <HoverCardHeader avatar={{ name: "Uwase Diane" }} title="Uwase Diane" description="RSSB 1199 0800 1234 5678" badge={<Badge tone="success">Active</Badge>} />
             <HoverCardDetails>
               <HoverCardDetail label="Employer">Umucyo Builders Ltd</HoverCardDetail>
               <HoverCardDetail label="Scheme">Medical, pension</HoverCardDetail>

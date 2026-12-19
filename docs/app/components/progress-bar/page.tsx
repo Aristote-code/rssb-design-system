@@ -286,7 +286,7 @@ export default function ProgressBarPage() {
           'Name what is progressing: "Uploading payslip.pdf", not "Upload in progress…".',
           'Give time left in words, rounded up: "About 15 seconds left". Leave the hint out rather than guess.',
           'Use steps when they mean more than a percent: valueText="2 of 3 files".',
-          'End with words: status="success" and a past-tense hint ("Uploaded"), or status="error" and what happened and how to fix it. The bar keeps its colour.',
+          'End with words: tone="success" and a past-tense hint ("Uploaded"), or tone="error" and what happened and how to fix it. The bar keeps its colour.',
           'Let people stop an upload or a long batch: a Button ghost sm ("Cancel upload") beside the bar, at the end of its label row.',
           "md (8) for one task; sm (4) when several bars stack in a list.",
           "Never a ProgressBar for progress you cannot measure (use Spinner), for profile completeness, or for a process that takes days (use a status Badge).",

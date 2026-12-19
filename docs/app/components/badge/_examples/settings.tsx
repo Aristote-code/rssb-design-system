@@ -8,7 +8,7 @@ export function ContactSettings() {
         <p className="text-caption-medium text-secondary">Phone number</p>
         <p className="flex flex-wrap items-center gap-8 text-content-regular text-primary">
           +250 788 123 456{" "}
-          <Badge variant="success" showIcon>
+          <Badge tone="success" showIcon>
             Verified
           </Badge>
         </p>
@@ -18,7 +18,7 @@ export function ContactSettings() {
           <p className="text-caption-medium text-secondary">Email address</p>
           <p className="flex flex-wrap items-center gap-8 text-content-regular text-primary">
             aline.uwase@example.rw{" "}
-            <Badge variant="warning" showIcon>
+            <Badge tone="warning" showIcon>
               Not verified
             </Badge>
           </p>

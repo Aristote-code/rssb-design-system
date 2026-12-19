@@ -9,7 +9,7 @@ export function WhatsNewFrench() {
     <Announcement
       release="2026-12"
       lang="fr"
-      labels={{
+      text={{
         next: "Suivant",
         back: "Retour",
         done: "Compris",

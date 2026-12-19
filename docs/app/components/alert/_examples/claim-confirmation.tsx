@@ -6,7 +6,7 @@ export function ClaimConfirmation() {
     <section className="grid gap-16">
       <h3 className="text-heading-4 text-primary">Maternity leave claim</h3>
       <Alert
-        variant="success"
+        tone="success"
         title="Claim submitted"
         actions={
           <Button variant="link" size="sm">

@@ -432,7 +432,7 @@ export const ChartTooltip = React.forwardRef<HTMLDivElement, ChartTooltipProps &
         <span className="flex items-center justify-between gap-12 whitespace-nowrap text-caption-medium">
           {title}
           {change ? (
-            <Badge data-part="change" variant={change.tone} size="sm">
+            <Badge data-part="change" tone={change.tone} size="sm">
               {change.label}
             </Badge>
           ) : null}

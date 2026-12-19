@@ -131,7 +131,7 @@ export function ClaimsReviewQueue() {
                 <TableCell>{date.format(c.submitted)}</TableCell>
                 <TableCell align="end">{rwf(c.amount)}</TableCell>
                 <TableCell>
-                  <Badge variant={badge[c.status]}>{c.status}</Badge>
+                  <Badge tone={badge[c.status]}>{c.status}</Badge>
                 </TableCell>
                 <TableCell>
                   <TableRowActions label={`claim ${c.id}`} contextMenu disabled={busy}>

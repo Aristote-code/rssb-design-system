@@ -9,7 +9,7 @@ export function TranslatedBanners() {
       <Alert
         lang="rw"
         layout="banner"
-        variant="warning"
+        tone="warning"
         title="Imirimo yo kuvugurura sisitemu ku wa Gatandatu tariki 6 Ukuboza"
         text={{ warning: "Iburira", dismiss: "Funga" }}
         onDismiss={() => {}}
@@ -24,7 +24,7 @@ export function TranslatedBanners() {
       <Alert
         lang="fr"
         layout="banner"
-        variant="warning"
+        tone="warning"
         title="Maintenance planifiée le samedi 6 décembre"
         text={{ warning: "Avertissement", dismiss: "Fermer" }}
         onDismiss={() => {}}

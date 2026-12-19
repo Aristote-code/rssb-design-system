@@ -108,16 +108,16 @@
     },
     {
       "name": "tone",
-      "type": "\"positive\" | \"negative\" | \"neutral\"",
+      "type": "\"success\" | \"error\" | \"neutral\"",
       "values": [
-        "positive",
-        "negative",
+        "success",
+        "error",
         "neutral"
       ],
       "default": null,
       "required": false,
       "source": "own",
-      "description": "card only: whether the change is good. Default: positive for up, negative for down, neutral for flat. Set it when down is good (fewer overdue declarations) or up is bad."
+      "description": "card only: whether the change is good. Default: success for up, error for down, neutral for flat. Set it when down is good (fewer overdue declarations) or up is bad."
     },
     {
       "name": "changeContext",
@@ -381,13 +381,13 @@
       "behaviour": "card: bg-surface with a border-default edge; label caption-medium in text-secondary; value hero-bold in text-primary; featured icon icon-brand (bulk) on bg-primary-subtle. tile: bg-subtle (bg-page in dark), value content-bold. The card has no hover or focus of its own: its action has."
     },
     {
-      "name": "change-positive",
-      "trigger": "change with trend up (the default tone), or tone=\"positive\".",
+      "name": "change-success",
+      "trigger": "change with trend up (the default tone), or tone=\"success\".",
       "behaviour": "The arrow and the amount in text-success, the hidden word \"Up\" (or \"Down\" when tone is set by hand) before the amount, the context in text-secondary."
     },
     {
-      "name": "change-negative",
-      "trigger": "change with trend down (the default tone), or tone=\"negative\".",
+      "name": "change-error",
+      "trigger": "change with trend down (the default tone), or tone=\"error\".",
       "behaviour": "The arrow and the amount in text-error, the hidden word before the amount, the context in text-secondary."
     },
     {
@@ -477,8 +477,8 @@
     "direction": "trend",
     "changeType": "tone",
     "sentiment": "tone",
-    "positive": "tone=\"positive\"",
-    "negative": "tone=\"negative\"",
+    "positive": "tone=\"success\"",
+    "negative": "tone=\"error\"",
     "comparison": "changeContext",
     "period": "changeContext",
     "subtitle": "changeContext",
@@ -509,11 +509,11 @@
       "same": "flat"
     },
     "tone": {
-      "success": "positive",
-      "good": "positive",
-      "error": "negative",
-      "bad": "negative",
-      "danger": "negative"
+      "positive": "success",
+      "good": "success",
+      "negative": "error",
+      "bad": "error",
+      "danger": "error"
     }
   },
   "htmlAttributes": [

@@ -9,7 +9,7 @@ import { TopBar, TopBarLanguage, TopBarNotifications } from "@/registry/ui/top-b
 
 /* Every word comes from the translation files: the skip link and the menu's names through text, the
    navigation's labels, the top bar's names. A docs preview: on a product screen leave contained,
-   mainId, navigationLabel, the Breadcrumbs label and titleAs out. */
+   mainId, text.main, text.navigation, the Breadcrumbs text and titleAs out. */
 export function KinyarwandaMember() {
   return (
     <div lang="rw" className="h-[calc(var(--rssb-space-64)_*_10)] w-full overflow-hidden rounded-lg border border-solid border-default">
@@ -17,8 +17,7 @@ export function KinyarwandaMember() {
         contained
         variant="member"
         mainId="rw-main"
-        navigationLabel="Serivisi z'abanyamuryango"
-        text={{ skipLink: "Simbukira ku bikubiyemo", main: "Ipaji ya serivisi" }}
+        text={{ skipLink: "Simbukira ku bikubiyemo", main: "Ipaji ya serivisi", navigation: "Serivisi z'abanyamuryango" }}
         navigation={
           <>
             <SideNavigationHeader logo={<img src="/rssb-logo.svg" alt="" />} title="Serivisi z'abanyamuryango" subtitle="Umunyamuryango" />
@@ -63,13 +62,13 @@ export function KinyarwandaMember() {
         topBar={
           <TopBar
             breadcrumbs={
-              <Breadcrumbs label="Kinyarwanda breadcrumb">
+              <Breadcrumbs text={{ navigation: "Kinyarwanda breadcrumb" }}>
                 <BreadcrumbItem>Imisanzu</BreadcrumbItem>
               </Breadcrumbs>
             }
           >
-            <TopBarLanguage defaultValue="rw" label="Ururimi" setDocumentLang={false} />
-            <TopBarNotifications count={1} label="Ubutumwa" countLabel="bushya" />
+            <TopBarLanguage defaultValue="rw" text={{ language: "Ururimi" }} setDocumentLang={false} />
+            <TopBarNotifications count={1} text={{ notifications: "Ubutumwa", unread: (count) => `${count} bushya` }} />
           </TopBar>
         }
       >

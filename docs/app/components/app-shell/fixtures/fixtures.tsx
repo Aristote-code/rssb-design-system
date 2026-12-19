@@ -56,9 +56,8 @@ export function Shell({ variant, layout = "auto", contained = false, defaultColl
       persistCollapsed={persist ? `${id}-collapsed` : false}
       defaultNavigationOpen={open}
       mainId={`${id}-main`}
-      navigationLabel={`${id} navigation`}
       lang={kin ? "rw" : undefined}
-      text={kin ? { skipLink: "Simbukira ku bikubiyemo", main: `${id} page`, menu: "Menu", closeMenu: "Funga menu", collapseMenu: "Hina menu", expandMenu: "Agura menu" } : { main: `${id} page` }}
+      text={{ ...(kin ? { skipLink: "Simbukira ku bikubiyemo", main: `${id} page`, menu: "Menu", closeMenu: "Funga menu", collapseMenu: "Hina menu", expandMenu: "Agura menu" } : { main: `${id} page` }), navigation: `${id} navigation` }}
       navigation={
         variant === "public" ? undefined : (
           <>

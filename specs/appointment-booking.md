@@ -164,7 +164,7 @@ import { Button } from "@/components/ui/button";
 
 export function AlreadyBooked() {
   return (
-    <Alert variant="info" title="Assessment booked for Thursday 10 December at 09:30" actions={<Button size="sm" variant="link">Change the time</Button>}>
+    <Alert tone="info" title="Assessment booked for Thursday 10 December at 09:30" actions={<Button size="sm" variant="link">Change the time</Button>}>
       At RSSB Kacyiru, Kigali. Reference APT-2026-01187.
     </Alert>
   );
@@ -195,7 +195,7 @@ Fix: one SlotPicker with `min` and the closed days; Book always works and the Sl
 import { Toast } from "@/components/ui/toast";
 
 export function Done() {
-  return <Toast variant="success" title="Booked!" />;
+  return <Toast tone="success" title="Booked!" />;
 }
 ```
 

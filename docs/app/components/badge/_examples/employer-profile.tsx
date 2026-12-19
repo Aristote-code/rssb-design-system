@@ -7,7 +7,7 @@ export function EmployerProfile() {
         <h4 id="employer-name" className="text-feature-bold text-primary">
           Inyange Industries Ltd
         </h4>
-        <Badge size="md" variant="success">
+        <Badge size="md" tone="success">
           Active
         </Badge>
       </div>

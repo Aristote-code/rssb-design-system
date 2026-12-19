@@ -263,6 +263,13 @@ export function propertyExamples(): Record<string, PropExample[]> {
       { caption: "2: a short reason", node: field({ label: "Name of the hospital or clinic", rows: 2 }) },
       { caption: `${DEFAULT_ROWS}: the default`, node: field({ label: "Your message", rows: DEFAULT_ROWS }) },
     ],
+    maxRows: [
+      { caption: "not set: a handle to drag", node: field({ label: "Your message", rows: 2, defaultValue: "My pension for November has not arrived." }) },
+      {
+        caption: "4: grows with the text to 4 rows",
+        node: field({ label: "Your message", rows: 2, maxRows: 4, defaultValue: "My pension for November has not arrived. I changed my bank account in October and I think it went to the old account." }),
+      },
+    ],
     characterLimit: [
       { caption: "500: within it", node: field({ label: "Your message", hint: "Do not include your PIN or password", characterLimit: 500, defaultValue: "I changed my bank account in October and my pension for November went to the old account." }) },
       { caption: `${LIMIT}: over it`, node: field({ label: LABEL, characterLimit: LIMIT, defaultValue: LONG }) },
@@ -643,4 +650,66 @@ export function screens(): Screen[] {
       ),
     },
   ];
+}
+
+/* ---------- the component sheet for Figma (/figma/textarea/kit) ---------- */
+
+/* The words of the set: the matrix's medical bill claim (LABEL, REASON, LONG), with a limit of 80 so the count is drawn
+   in every state (a property hides it), and the hint that says the limit (rule 09). Plain strings, because
+   figma-make-components-data.mjs reads them from this file to name the layers. */
+export const KIT_WORDS = { label: "Reason for the claim", value: "The bill was for my son, who is on my medical scheme.", errorValue: "Son", long: "The bill was for my son, who is on my medical scheme. He was treated at Kibagabaga Hospital on 2 November 2026.", hint: "Up to 80 characters", error: "Say who the bill was for and why it should be paid", limit: 80 };
+const KIT_W = "w-[calc(var(--rssb-space-64)_*_5)]";
+
+function KitTextarea({ state }: { state: State }) {
+  const w = KIT_WORDS;
+  const name = `State=${stateTitle(state)}`;
+  const value = state === "error" ? w.errorValue : state === "over-limit" ? w.long : w.value;
+  const field = (
+    <Textarea
+      label={w.label}
+      hint={w.hint}
+      error={state === "error" ? w.error : undefined}
+      required
+      rows={DEFAULT_ROWS}
+      characterLimit={w.limit}
+      defaultValue={value}
+      disabled={state === "disabled"}
+      readOnly={state === "read-only"}
+      name="kit-textarea"
+      tabIndex={-1}
+      className="w-full"
+    />
+  );
+  return (
+    <div aria-label={name} className={`flex ${KIT_W}`}>
+      {state === "hover" || state === "focus" ? (
+        <div data-figma-force={state} className="flex w-full">
+          {field}
+        </div>
+      ) : (
+        field
+      )}
+    </div>
+  );
+}
+
+/** One sheet, "Textarea", on the light and the dark theme: every spec state at the default 4 rows. */
+export function Kit({ spec }: { spec: Spec }) {
+  return (
+    <>
+      {(["light", "dark"] as const).map((theme) => (
+        <section
+          key={theme}
+          data-frame={`textarea-${theme}`}
+          data-theme={theme === "dark" ? "dark" : undefined}
+          aria-label={theme === "dark" ? "Textarea / dark theme" : "Textarea"}
+          className="inline-flex items-start gap-24 bg-surface p-32"
+        >
+          {statesOf(spec).map((state) => (
+            <KitTextarea key={state} state={state} />
+          ))}
+        </section>
+      ))}
+    </>
+  );
 }

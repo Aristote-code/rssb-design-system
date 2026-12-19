@@ -47,7 +47,7 @@ export function WhatsNew({ open, onOpenChange, onSeen }: { open: boolean; onOpen
 
 1. **Once per release, after sign-in.** Open it on the home page when the person has not seen the release; save the release in `onSeen` (it fires however the window closes) with their account, not the browser. Offer a "What's new" item in the User chip menu to see it again. Never open it over another modal, in the middle of a task, or for something the person must act on (that is a Modal or an Alert).
 2. **One feature per step, at most four.** Lead with the change people will use most.
-3. **Words.** The title says what is new in six words or fewer ("Filter claims by status"); the text says the benefit and where it lives, in one or two sentences. Every word is in the title and text, never in the clip, so Kinyarwanda, English and French read the same clip. Translate the buttons and the step count with `labels`.
+3. **Words.** The title says what is new in six words or fewer ("Filter claims by status"); the text says the benefit and where it lives, in one or two sentences. Every word is in the title and text, never in the clip, so Kinyarwanda, English and French read the same clip. Translate the buttons and the step count with `text`.
 4. **Show the whole screen, then the change.** Clips are silent and wordless, 6 to 12 seconds, 16:10 (1280 x 800 or larger), MP4 (H.264) in the video `src` with an optional WebM alongside, and a poster frame. Start on the whole screen, ease into the changed area, show the tap and the result. An image is a 16:10 still with alt text that says what the screen shows. A live demo is any React node: build it from RSSB components and read the clock with `useAnnouncementPlayback()` so pause stops it.
 5. **Motion is pausable.** The component always shows Pause / Play when something moves (WCAG 2.2.2) and, under prefers-reduced-motion, plays nothing on its own and never advances. Do not hide the button or autoplay with sound; use `reducedMotion` for a product's own motion setting.
 6. **The action goes where the feature lives** ("Open claims"), one per step at most. Next and Got it never navigate.
@@ -143,7 +143,7 @@ export function NouveautesEmployeur({ open, onOpenChange, steps, motionOff }: { 
       release="2026-12-employer"
       lang="fr"
       reducedMotion={motionOff}
-      labels={{
+      text={{
         next: "Suivant",
         back: "Retour",
         done: "Compris",
@@ -214,3 +214,15 @@ export function WhatsNew() {
 ```
 
 Fix (review only: no rule can catch it): at most four steps, one feature each; a title of six words or fewer that names the feature, and a sentence on the benefit; no captions or words in the clip; alt text that says what the screen shows.
+
+### The words in labels
+
+```tsx bad unknown-prop
+import { Announcement } from "@/components/ui/announcement";
+
+export function WhatsNew({ steps }: { steps: React.ComponentProps<typeof Announcement>["steps"] }) {
+  return <Announcement steps={steps} release="2026-12" lang="rw" labels={{ next: "Ibikurikira" }} />;
+}
+```
+
+Fix: `text={{ next: "Ibikurikira" }}`. Every fixed word of a component is in `text`; The old prop and its type still work for one release.

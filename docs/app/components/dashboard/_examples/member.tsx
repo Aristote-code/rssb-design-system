@@ -1,6 +1,6 @@
 "use client";
 
-import { Badge, badgeStatusVariants } from "@/registry/ui/badge";
+import { Badge, badgeStatusTones } from "@/registry/ui/badge";
 import { Button } from "@/registry/ui/button";
 import { Card, CardDescription, CardFooter, CardHeader, CardTitle } from "@/registry/ui/card";
 import { Grid } from "@/registry/ui/grid";
@@ -22,7 +22,7 @@ const novemberDetails = (
       </PopoverDetailRow>
       <PopoverDetailRow icon="calendar">Working period: 8 Aug 2020 to today</PopoverDetailRow>
       <PopoverStatusRow label="Status">
-        <Badge variant="warning">No contribution paid yet</Badge>
+        <Badge tone="warning">No contribution paid yet</Badge>
       </PopoverStatusRow>
     </PopoverBody>
     <PopoverFooter>
@@ -79,8 +79,8 @@ export function MemberHome() {
         </CardFooter>
       </Card>
       <ListRowCardGroup aria-label="Recent claims">
-        <ListRowCard href="#claim-0142" icon="receipt-text" title="Maternity leave" description="CLM-2026-0142 · Sent 12 Nov 2026" badge={<Badge variant={badgeStatusVariants["changes-requested"]} showDot>Changes requested</Badge>} />
-        <ListRowCard href="#claim-0117" icon="receipt-text" title="Medical refund" description="CLM-2026-0117 · Sent 3 Oct 2026" badge={<Badge variant={badgeStatusVariants.paid} showDot>Paid</Badge>} />
+        <ListRowCard href="#claim-0142" icon="receipt-text" title="Maternity leave" description="CLM-2026-0142 · Sent 12 Nov 2026" badge={<Badge tone={badgeStatusTones["changes-requested"]} showDot>Changes requested</Badge>} />
+        <ListRowCard href="#claim-0117" icon="receipt-text" title="Medical refund" description="CLM-2026-0117 · Sent 3 Oct 2026" badge={<Badge tone={badgeStatusTones.paid} showDot>Paid</Badge>} />
       </ListRowCardGroup>
     </>
   );

@@ -26,7 +26,7 @@
 //    (an error keeps border-error); hover turns the edge border-primary.
 // 7. Layout: a long translated label, hint and error wrap at 390 wide with no sideways overflow; a long
 //    option ends in an ellipsis inside the box, and wraps in the open list, which stays on screen.
-// 8. No console errors on the page and fixtures; axe (AXE_PATH) on the page and fixtures, light and dark,
+// 8. No console errors on the page and fixtures; axe on the page and fixtures, light and dark,
 //    1440 and 390.
 import { axe, check, done, loadPlaywright, noConsoleErrors, open, registryUsesPreset, section } from "./_lib.mjs";
 

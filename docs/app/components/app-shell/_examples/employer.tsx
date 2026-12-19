@@ -16,7 +16,7 @@ import {
 import { TopBar, TopBarLanguage, TopBarNotifications } from "@/registry/ui/top-bar";
 import { UserChip } from "@/registry/ui/user-chip";
 
-/* A docs preview: on a product screen leave contained, mainId, navigationLabel, the Breadcrumbs label, text and titleAs out. */
+/* A docs preview: on a product screen leave contained, mainId, text, the Breadcrumbs text and titleAs out. */
 export function EmployerPortal() {
   return (
     <div className="h-[calc(var(--rssb-space-64)_*_10)] w-full overflow-hidden rounded-lg border border-solid border-default">
@@ -24,8 +24,7 @@ export function EmployerPortal() {
         contained
         variant="employer"
         mainId="employer-main"
-        navigationLabel="Employer portal"
-        text={{ main: "Employer portal page" }}
+        text={{ main: "Employer portal page", navigation: "Employer portal" }}
         navigation={
           <>
             <SideNavigationHeader logo={<img src="/rssb-logo.svg" alt="" />} title="Employer portal" subtitle="Umucyo Builders Ltd" href="#home" />
@@ -55,7 +54,7 @@ export function EmployerPortal() {
         topBar={
           <TopBar
             breadcrumbs={
-              <Breadcrumbs label="Employer portal breadcrumb">
+              <Breadcrumbs text={{ navigation: "Employer portal breadcrumb" }}>
                 <BreadcrumbItem>Declarations</BreadcrumbItem>
               </Breadcrumbs>
             }
@@ -79,7 +78,7 @@ export function EmployerPortal() {
             icon="document-text"
             title="November 2026"
             description="48 employees · RWF 3,412,000 due by 15 December"
-            badge={<Badge variant="warning" showDot>Due soon</Badge>}
+            badge={<Badge tone="warning" showDot>Due soon</Badge>}
             action={
               <Button variant="tertiary" size="sm" aria-label="Continue November 2026">
                 Continue
@@ -90,13 +89,13 @@ export function EmployerPortal() {
             icon="document-text"
             title="October 2026"
             description="47 employees · RWF 3,356,500 paid on 12 November"
-            badge={<Badge variant="success" showDot>Paid</Badge>}
+            badge={<Badge tone="success" showDot>Paid</Badge>}
           />
           <ListRowCard
             icon="document-text"
             title="September 2026"
             description="47 employees · RWF 3,356,500 paid on 14 October"
-            badge={<Badge variant="success" showDot>Paid</Badge>}
+            badge={<Badge tone="success" showDot>Paid</Badge>}
           />
         </ListRowCardGroup>
       </AppShell>

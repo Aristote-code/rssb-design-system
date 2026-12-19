@@ -1,0 +1,1 @@
+ok    check:docs: 126 files; 426 token names, 5 CSS variables, 1419 props/values, 1097 attribute values, 338 icon names, 643 links, 90 commands and the 7 MCP tools all exist

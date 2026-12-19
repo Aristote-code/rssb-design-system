@@ -17,8 +17,7 @@ export function ForbiddenInShell() {
         variant="staff"
         persistCollapsed={false}
         mainId="error-shell-main"
-        navigationLabel="Claims desk navigation"
-        text={{ main: "No access" }}
+        text={{ main: "No access", navigation: "Claims desk navigation" }}
         navigation={
           <>
             <SideNavigationHeader logo={<img src="/rssb-logo.svg" alt="" />} title="Claims desk" subtitle="RSSB" />

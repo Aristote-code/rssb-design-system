@@ -19,8 +19,8 @@ import { CheckingEligibility } from "./_examples/size-20";
 import { LoadingBeneficiaries } from "./_examples/size-24";
 import { StatementsList } from "./_examples/statements-list";
 import { ContributionsTiming } from "./_examples/timing";
-import { LoadingPayments } from "./_examples/tone-brand";
-import { CheckingNationalId } from "./_examples/tone-current";
+import { LoadingPayments } from "./_examples/variant-primary";
+import { CheckingNationalId } from "./_examples/variant-current";
 import { WhichOneTable } from "./which-one-table";
 
 export const metadata: Metadata = { title: "Spinner" };
@@ -54,7 +54,6 @@ const PARTS: { name: string; kind: string; what: string }[] = [
   { name: "LOADING_DELAY_MS", kind: "constant", what: "1000. A region indicator waits this long before it appears, so answers under a second show nothing." },
   { name: "LOADING_MIN_VISIBLE_MS", kind: "constant", what: "500. Once shown, a region indicator stays at least this long, so it never flickers." },
   { name: "SpinnerSize", kind: "type", what: "16 | 20 | 24: the icon boxes icon-16, icon-20 and icon-24." },
-  { name: "SpinnerTone", kind: "type", what: '"brand" | "current".' },
 ];
 
 function Parts() {
@@ -126,28 +125,28 @@ export default function SpinnerPage() {
       ),
     },
 
-    /* ---- Tones ---- */
+    /* ---- Variants ---- */
     {
-      id: "tone-brand",
-      title: "Brand tone",
+      id: "variant-primary",
+      title: "Primary",
       notes: ["The default: an indigo arc (bg-progress) turning on a grey ring (bg-muted), the ProgressBar's colours, with the label in text-secondary."],
-      code: source("tone-brand"),
+      code: source("variant-primary"),
       render: (
-        <ExampleWidth id="tone-brand">
+        <ExampleWidth id="variant-primary">
           <LoadingPayments />
         </ExampleWidth>
       ),
     },
     {
-      id: "tone-current",
-      title: "Current tone",
+      id: "variant-current",
+      title: "Current",
       notes: [
         "Arc, ring and label take the text colour around them, for a spinner inside coloured text, such as this information callout. The ring is the same colour at 30%, as in the Button's loading state.",
         "Inside a Button, use the Button's loading prop instead of a Spinner.",
       ],
-      code: source("tone-current"),
+      code: source("variant-current"),
       render: (
-        <ExampleWidth id="tone-current" width="field">
+        <ExampleWidth id="variant-current" width="field">
           <CheckingNationalId />
         </ExampleWidth>
       ),

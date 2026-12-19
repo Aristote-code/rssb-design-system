@@ -386,3 +386,21 @@ export function Cluttered() {
 ```
 
 Fix: counts are only for work that needs action; a single list needs no heading; global search goes in the TopBar.
+
+### The menu's fixed words in their own props
+
+```tsx bad unknown-prop
+import { SideNavigation, SideNavigationItem } from "@/components/ui/side-navigation";
+
+export function MemberMenu() {
+  return (
+    <SideNavigation lang="rw" collapseLabel="Hina menu" expandLabel="Agura menu" closeLabel="Funga menu">
+      <SideNavigationItem href="/ahabanza" icon="home">
+        Ahabanza
+      </SideNavigationItem>
+    </SideNavigation>
+  );
+}
+```
+
+Fix: `text={{ collapse: "Hina menu", expand: "Agura menu", close: "Funga menu" }}`. The drawer's title, the Menu button's name (SideNavigationTrigger) and the product switcher's words (SideNavigationHeader) are in `text` too. The old props still work for one release.

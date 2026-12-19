@@ -11,7 +11,7 @@ import { useToast } from "@/components/ui/toast";
 export function CopyMemberNumber() {
   const { toast } = useToast();
   return (
-    <Button variant="outline" size="sm" leadingIcon="copy" onClick={() => toast({ variant: "success", title: "Member number copied" })}>
+    <Button variant="outline" size="sm" leadingIcon="copy" onClick={() => toast({ tone: "success", title: "Member number copied" })}>
       Copy
     </Button>
   );
@@ -59,7 +59,7 @@ export function useSaveBankDetails() {
   const { toast } = useToast();
   return async (details: FormData) => {
     await fetch("/api/bank-details", { method: "POST", body: details });
-    toast({ variant: "success", title: "Bank details saved" });
+    toast({ tone: "success", title: "Bank details saved" });
   };
 }
 ```
@@ -96,12 +96,12 @@ export function UploadCertificate() {
         variant="outline"
         onClick={() => {
           setFailed(true);
-          toast({ variant: "error", title: "Upload failed", description: "The birth certificate is larger than 5 MB." });
+          toast({ tone: "error", title: "Upload failed", description: "The birth certificate is larger than 5 MB." });
         }}
       >
         Upload birth certificate
       </Button>
-      <Alert variant="error" open={failed}>
+      <Alert tone="error" open={failed}>
         The birth certificate is larger than 5 MB. Upload a smaller scan or photo.
       </Alert>
     </div>
@@ -121,9 +121,9 @@ export function useStatementDownload(download: () => Promise<void>) {
   const run = async () => {
     try {
       await download();
-      toast({ id: "statement", variant: "success", title: "Statement downloaded" });
+      toast({ id: "statement", tone: "success", title: "Statement downloaded" });
     } catch {
-      toast({ id: "statement", variant: "error", title: "Statement not downloaded", action: { label: "Try again", onClick: run } });
+      toast({ id: "statement", tone: "error", title: "Statement not downloaded", action: { label: "Try again", onClick: run } });
     }
   };
   return run;
@@ -160,23 +160,35 @@ Fix: leave placement to the provider (bottom right; bottom on phones).
 import { Toast } from "@/components/ui/toast";
 
 export function Restyled() {
-  return <Toast className="bg-[#e7f8ee]" variant="success" title="Saved" />;
+  return <Toast className="bg-[#e7f8ee]" tone="success" title="Saved" />;
 }
 ```
 
-Fix: leave the look to the component; the variant draws its icon.
+Fix: leave the look to the component; the tone draws its icon.
 
-### A variant that does not exist
+### A tone that does not exist
 
 ```tsx bad unknown-value
 import { Toast } from "@/components/ui/toast";
 
 export function Danger() {
-  return <Toast variant="danger" title="Payment failed" />;
+  return <Toast tone="danger" title="Payment failed" />;
 }
 ```
 
-Fix: `variant="error"`, and show the error where it happened too.
+Fix: `tone="error"`, and show the error where it happened too.
+
+### The old prop name
+
+```tsx bad unknown-prop
+import { Toast } from "@/components/ui/toast";
+
+export function Saved() {
+  return <Toast variant="success" title="Bank details saved" />;
+}
+```
+
+Fix: `tone="success"`, in `toast()` too (`toast({ tone: "success", title: "Bank details saved" })`). `variant` still works for one release, and `npm run lint:usage` names the new prop.
 
 ### The only report of a failed payment (review only)
 

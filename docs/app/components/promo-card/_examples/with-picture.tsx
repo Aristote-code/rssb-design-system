@@ -10,7 +10,7 @@ export function WithPicture() {
   return (
     <div className="pt-48">
       <PromoCard
-        size="banner"
+        variant="banner"
         title="Pay your contributions by mobile money"
         description="Link your phone once and pay each month in a few taps."
         action={<Button variant="on-brand">Link my phone</Button>}

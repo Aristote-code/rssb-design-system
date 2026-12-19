@@ -14,7 +14,7 @@
 // 5. Server search: loading row + aria-busy, emptyMessage before typing, results after.
 // 6. Sizes and states: box heights 36/40/48, panel as wide as the box, highlight colours (light and
 //    dark), error and disabled; 390 without sideways scroll.
-// 7. No console errors on the page and fixtures; axe (AXE_PATH).
+// 7. No console errors on the page and fixtures; axe.
 import { axe, check, done, loadPlaywright, noConsoleErrors, open, registryUsesPreset, section } from "./_lib.mjs";
 
 const PAGE = "/components/combobox";

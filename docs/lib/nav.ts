@@ -7,6 +7,9 @@
 export type IconName =
   | "intro"
   | "install"
+  | "localisation"
+  | "status"
+  | "changelog"
   | "colour"
   | "gradients"
   | "typography"
@@ -14,7 +17,8 @@ export type IconName =
   | "radius"
   | "shadow"
   | "icons"
-  | "illustration";
+  | "illustration"
+  | "accessibility";
 
 export type NavItem = {
   title: string;
@@ -24,6 +28,8 @@ export type NavItem = {
   keywords?: string[];
   /** A component still being built (spec-meta status "draft"). */
   draft?: boolean;
+  /** The spec-meta status when it is not "approved": the sidebar shows it as a badge (lib/status.ts). */
+  status?: string;
 };
 
 /** A component category inside the Components section (spec-meta `group`), collapsible in the sidebar. */
@@ -56,7 +62,7 @@ export const COMPONENT_GROUP_TITLES: Record<string, string> = {
   navigation: "Navigation",
   layout: "Layout",
 };
-const groupTitle = (g: string) => COMPONENT_GROUP_TITLES[g] ?? g.charAt(0).toUpperCase() + g.slice(1);
+export const groupTitle = (g: string) => COMPONENT_GROUP_TITLES[g] ?? g.charAt(0).toUpperCase() + g.slice(1);
 
 const FIXED: NavGroup[] = [
   {
@@ -66,6 +72,9 @@ const FIXED: NavGroup[] = [
     items: [
       { title: "Introduction", href: "/introduction", icon: "intro", keywords: ["overview", "start"] },
       { title: "Installation", href: "/installation", icon: "install", keywords: ["install", "setup", "set up", "npm", "cli", "rssb init", "rssb add", "mcp", "mcp server", "skill", "agents.md", "claude", "cursor", "vs code", "codex", "get started"] },
+      { title: "Localisation", href: "/localisation", icon: "localisation", keywords: ["localisation", "localization", "translation", "translate", "i18n", "language", "languages", "kinyarwanda", "french", "english", "text prop", "lang", "intl", "currency", "rwf", "dates"] },
+      { title: "Status", href: "/status", icon: "status", keywords: ["status", "approved", "draft", "safe to use", "ready", "which components", "component status", "can I use"] },
+      { title: "Changelog", href: "/changelog", icon: "changelog", keywords: ["changelog", "change log", "release", "releases", "version", "what changed", "release notes", "rssb status", "rssb version", "update"] },
     ],
   },
   {
@@ -81,6 +90,7 @@ const FIXED: NavGroup[] = [
       { title: "Shadow", href: "/foundations/shadow", icon: "shadow", keywords: ["elevation", "depth"] },
       { title: "Icons", href: "/foundations/icons", icon: "icons", keywords: ["icon", "iconography", "svg", "glyph", "iconsax", "vuesax"] },
       { title: "Illustration", href: "/foundations/illustration", icon: "illustration", keywords: ["illustrations", "art", "empty state", "picture", "image"] },
+      { title: "Accessibility", href: "/foundations/accessibility", icon: "accessibility", keywords: ["a11y", "wcag", "wcag 2.2", "aa", "axe", "screen reader", "talkback", "voiceover", "nvda", "keyboard", "focus", "contrast", "target size", "reduced motion", "zoom"] },
     ],
   },
 ];
@@ -122,23 +132,25 @@ const GUIDES: (NavItem & { group: string; order?: number })[] = [
 ];
 export const GUIDE_PAGES: ComponentEntry[] = GUIDES.map((g) => ({ id: g.href.split("/").pop() ?? g.href, name: g.title, group: g.group, page: g.href, status: "approved", keywords: g.keywords ?? [], ...(g.order ? { order: g.order } : {}) }));
 
+/** Sidebar order: the component groups, then Patterns, then Messages, any other group after them; guides first in their group (order), then by name. */
+const ORDER = [...COMPONENT_GROUPS, "patterns", "messages"];
+const rank = (g: string) => (ORDER.includes(g) ? ORDER.indexOf(g) : ORDER.length);
+export const compareEntries = (a: ComponentEntry, b: ComponentEntry) =>
+  rank(a.group) - rank(b.group) || a.group.localeCompare(b.group) || (a.order ?? Infinity) - (b.order ?? Infinity) || a.name.localeCompare(b.name);
+
 /**
  * The full nav: fixed groups plus one Components section from the discovered components, grouped
  * by their spec-meta `group` (Actions, Forms, ...). `components` holds only components whose page
  * exists (lib/nav-server.ts), so a planned component never shows.
  */
 export function buildNav(components: ComponentEntry[]): NavGroup[] {
-  // The component groups, then Patterns, then Messages; any other group after them.
-  const ORDER = [...COMPONENT_GROUPS, "patterns", "messages"];
-  const rank = (g: string) => (ORDER.includes(g) ? ORDER.indexOf(g) : ORDER.length);
-  const sorted = [...components, ...GUIDE_PAGES]
-    .filter((c) => c.page.startsWith("/components/"))
-    .sort((a, b) => rank(a.group) - rank(b.group) || a.group.localeCompare(b.group) || (a.order ?? Infinity) - (b.order ?? Infinity) || a.name.localeCompare(b.name));
+  const sorted = [...components, ...GUIDE_PAGES].filter((c) => c.page.startsWith("/components/")).sort(compareEntries);
   const item = (c: ComponentEntry): NavItem => ({
     title: c.name,
     href: c.page,
     keywords: [c.group, ...c.keywords],
     ...(c.status === "draft" ? { draft: true } : {}),
+    ...(c.status !== "approved" ? { status: c.status } : {}),
   });
   const categories: NavCategory[] = [];
   for (const c of sorted) {
@@ -163,5 +175,6 @@ export function getPrevNext(nav: NavGroup[], href: string) {
 
 export const SITE = {
   name: "RSSB Design System",
-  version: "v0.1",
+  /** The root package.json version, passed in by next.config.ts: "v0.1.0". */
+  version: `v${process.env.RSSB_VERSION}`,
 };

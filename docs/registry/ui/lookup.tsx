@@ -251,7 +251,7 @@ export const LookupResult = React.forwardRef<HTMLElement, LookupResultProps>(fun
       <section ref={ref} {...props} data-rssb="lookup-result" data-status={status} className={cn(panel, className)}>
         <EmptyState
           size="sm"
-          variant="no-results"
+          kind="no-results"
           titleAs={Title}
           title={eligibility?.title ?? query}
           description={eligibility?.description}
@@ -271,13 +271,13 @@ export const LookupResult = React.forwardRef<HTMLElement, LookupResultProps>(fun
           </Title>
           {meta ? <p className={cn("m-0 text-caption-regular", colours.meta.fg)}>{meta}</p> : null}
         </div>
-        <Badge variant={eligible ? "success" : "warning"} size="md" showIcon>
+        <Badge tone={eligible ? "success" : "warning"} size="md" showIcon>
           {badge}
         </Badge>
       </div>
       {children ? <div data-part="details">{children}</div> : null}
       {eligibility ? (
-        <Alert variant={eligible ? "success" : "warning"} title={eligibility.title}>
+        <Alert tone={eligible ? "success" : "warning"} title={eligibility.title}>
           {eligibility.description}
         </Alert>
       ) : null}

@@ -42,7 +42,7 @@ export function ClaimRowActions() {
               <TableCell>{c.patient}</TableCell>
               <TableCell align="end">{c.amount.toLocaleString("en-US")}</TableCell>
               <TableCell>
-                <Badge variant={c.status === "Paid" ? "success" : c.status === "Needs documents" ? "warning" : "primary"}>{c.status}</Badge>
+                <Badge tone={c.status === "Paid" ? "success" : c.status === "Needs documents" ? "warning" : "primary"}>{c.status}</Badge>
               </TableCell>
               <TableCell>
                 <TableRowActions

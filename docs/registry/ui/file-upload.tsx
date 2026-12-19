@@ -454,7 +454,7 @@ export const FileUploadItem = React.forwardRef<HTMLLIElement, FileUploadItemProp
         <Icon name={fileIcons[fileType ?? fileTypeOf(name)]} variant="bulk" size={24} />
       </span>
       <div className="flex min-w-0 flex-col gap-8">
-        <ProgressBar size="sm" label={name} value={pct} status={status === "uploading" ? "active" : status === "complete" ? "success" : "error"} hint={hint} />
+        <ProgressBar size="sm" label={name} value={pct} tone={status === "uploading" ? "primary" : status === "complete" ? "success" : "error"} hint={hint} />
         {status === "error" && onRetry ? (
           <div>
             <Button variant="link" size="sm" onClick={onRetry} aria-label={`${t.retry}: ${name}`}>

@@ -53,8 +53,8 @@ Each is checkable. `lint` is caught in the source, `render` in a browser, `revie
 |---|---|
 | Loading | A Skeleton of the header and the first Card, never a spinner over the whole page. |
 | Empty | A tab with nothing yet keeps its place and shows an EmptyState `sm` with its drawing. |
-| No results | A search inside a tab that matches nothing: `<EmptyState variant="no-results">` under the kept search. |
-| Error | One tab or card could not load: `<EmptyState variant="error">` in its place with Try again; the rest still works. |
+| No results | A search inside a tab that matches nothing: `<EmptyState kind="no-results">` under the kept search. |
+| Error | One tab or card could not load: `<EmptyState kind="error">` in its place with Try again; the rest still works. |
 | Permission denied | A restricted part: an EmptyState with NoAccessIllustration saying who can read it. The whole record not theirs: `<ErrorPage kind="forbidden" inShell>`. |
 | Not found | `<ErrorPage kind="not-found" inShell>` with a way to search. |
 
@@ -106,7 +106,7 @@ export function MemberHeader() {
     <PageHeader
       icon="profile-circle"
       title="Kamikazi Eliane"
-      badge={<Badge size="md" variant="success" showIcon>Receiving pension</Badge>}
+      badge={<Badge size="md" tone="success" showIcon>Receiving pension</Badge>}
       meta={["RSSB number 10467015E", "National ID 1 1958 8 0023450 0 22"]}
       actions={<Button variant="outline" leadingIcon="edit">Edit details</Button>}
      

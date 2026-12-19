@@ -441,7 +441,7 @@ const ComboboxControl = React.forwardRef<HTMLInputElement, CoreProps>(function C
                         key={v}
                         size="sm"
                         disabled={field.disabled}
-                        removeLabel={text.remove(label)}
+                        text={{ remove: () => text.remove(label) }}
                         onRemove={() => {
                           setValues(
                             values.filter((x) => x !== v),

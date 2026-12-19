@@ -26,11 +26,12 @@
     "the RSSB Icon (docs/registry/ui/icon.tsx + icon-data.ts), for showIcon",
     "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)"
   ],
+  "variantsProp": "tone",
   "variants": {
     "neutral": {
       "intent": "A category or a state with no urgency: bg-muted fill, text-primary label. The default.",
       "use": "Dependant, Employer, Not sent, Voluntary scheme, Not started.",
-      "avoid": "A status that needs action (use warning or error). On a bg-muted or bg-subtle surface it blends: put it on bg-surface or use another variant."
+      "avoid": "A status that needs action (use warning or error). On a bg-muted or bg-subtle surface it blends: put it on bg-surface or use another tone."
     },
     "primary": {
       "intent": "In progress, submitted, new or informational, and counts of new or pending items: bg-info-subtle fill, text-info label. Icon clock.",
@@ -55,7 +56,7 @@
   },
   "sizes": {
     "sm": {
-      "use": "24 tall: caption-medium label (14/20), 2 above and below, 8 left and right; icon 16. The default: table cells, list rows, counts, inline after a name or an amount."
+      "use": "24 tall: caption-medium label (14/20), 2 above and below, 8 left and right; icon 16. The default: table cells, list rows, counts, inline after a name or an amount. sm is the default because most badges sit in a table cell or a list row, where md would make the row taller."
     },
     "md": {
       "use": "28 tall: caption-medium label (14/20), 4 above and below, 12 left and right; icon 16. Beside a record's title, in a card header or a summary."
@@ -67,13 +68,13 @@
       "behaviour": "Read-only: no hover, focus, pressed, disabled or loading state. A badge that needs one is a Button or a future Tag."
     },
     "solid": {
-      "trigger": "appearance=\"solid\".",
+      "trigger": "variant=\"solid\".",
       "behaviour": "The tone's strong fill with white text: bg-primary with text-on-primary, bg-error with text-on-error, bg-success-strong with text-on-success, bg-warning-strong with text-on-warning, bg-neutral-strong with text-on-primary; the dot and the icon take the white."
     }
   },
   "slots": {
     "children": "The children: the status in one to three words, sentence case, no full stop: \"Paid\", \"In review\", \"Overdue\". An adjective or a state, never an action or a date. From the translation files; the badge hugs it on one line and never truncates it.",
-    "showIcon": "Optional, with showIcon: the variant's own icon at 16, before the label and 4 from it (status-success, status-warning, status-error, or clock for primary; neutral has none). Decorative (aria-hidden) and drawn in the label colour. It repeats the word, never replaces it.",
+    "showIcon": "Optional, with showIcon: the tone's own icon at 16, before the label and 4 from it (status-success, status-warning, status-error, or clock for primary; neutral has none). Decorative (aria-hidden) and drawn in the label colour. It repeats the word, never replaces it.",
     "showDot": "Optional, with showDot: a 6 dot (half of space-12) centred in an 8 box before the label, so the word sits 5 after it; in the label colour, text-muted for neutral. Decorative (aria-hidden). The status badge of a list or a table; a record page and its header take showIcon instead. Not with showIcon."
   },
   "inheritedProps": {
@@ -93,7 +94,7 @@
   },
   "accessibility": [
     "A plain <span>: no role, not focusable, no keyboard behaviour. Screen readers read the label in reading order, with the text around it.",
-    "The word carries the status, never the colour alone: every variant needs its label. The icon repeats it and is aria-hidden.",
+    "The word carries the status, never the colour alone: every tone needs its label. The icon repeats it and is aria-hidden.",
     "Every label is at least 4.5:1 on its fill in light and dark (check:contrast checks each pair).",
     "Do not add aria-label to a badge: the visible word is what is read. Where the badge sits away from what it describes (the end of a table row), the row or the column header gives the context.",
     "A count needs its noun: write 3 with a visually hidden \" new messages\" in the badge, or put the count in the accessible name of the link or button it sits in.",
@@ -107,7 +108,7 @@
     },
     {
       "id": "icon",
-      "relation": "showIcon draws the variant's RSSB status icon; never pass another icon."
+      "relation": "showIcon draws the tone's RSSB status icon; never pass another icon."
     },
     {
       "id": "error-summary",
@@ -115,13 +116,12 @@
     }
   ],
   "propAliases": {
-    "color": "variant",
-    "colour": "variant",
-    "tone": "variant",
-    "status": "variant",
-    "intent": "variant",
-    "type": "variant",
-    "icon": "showIcon (the variant's own icon; no free icon)",
+    "color": "tone",
+    "colour": "tone",
+    "status": "tone",
+    "intent": "tone",
+    "type": "tone",
+    "icon": "showIcon (the tone's own icon; no free icon)",
     "iconLeading": "showIcon",
     "leadingIcon": "showIcon",
     "startIcon": "showIcon",
@@ -132,12 +132,13 @@
     "onClose": "nothing: a badge is not removable (a future Tag)",
     "onRemove": "nothing: a badge is not removable (a future Tag)",
     "dismissible": "nothing: a badge is not removable (a future Tag)",
-    "filled": "appearance=\"solid\"",
-    "solid": "appearance=\"solid\"",
-    "asChild": "nothing: a badge is always a span"
+    "filled": "variant=\"solid\"",
+    "solid": "variant=\"solid\"",
+    "asChild": "nothing: a badge is always a span",
+    "appearance": "variant"
   },
   "valueAliases": {
-    "variant": {
+    "tone": {
       "default": "neutral",
       "gray": "neutral",
       "grey": "neutral",
@@ -156,6 +157,36 @@
       "failed": "error",
       "negative": "error"
     },
+    "variant": {
+      "neutral": "tone=\"neutral\"",
+      "primary": "tone=\"primary\"",
+      "success": "tone=\"success\"",
+      "warning": "tone=\"warning\"",
+      "error": "tone=\"error\"",
+      "gray": "tone=\"neutral\"",
+      "grey": "tone=\"neutral\"",
+      "secondary": "tone=\"neutral\"",
+      "info": "tone=\"primary\"",
+      "brand": "tone=\"primary\"",
+      "pending": "tone=\"primary\"",
+      "in-progress": "tone=\"primary\"",
+      "completed": "tone=\"success\"",
+      "positive": "tone=\"success\"",
+      "caution": "tone=\"warning\"",
+      "attention": "tone=\"warning\"",
+      "destructive": "tone=\"error\"",
+      "danger": "tone=\"error\"",
+      "critical": "tone=\"error\"",
+      "failed": "tone=\"error\"",
+      "negative": "tone=\"error\"",
+      "filled": "solid",
+      "strong": "solid",
+      "bold": "solid",
+      "light": "soft",
+      "tinted": "soft",
+      "subtle": "soft",
+      "default": "soft"
+    },
     "size": {
       "small": "sm",
       "medium": "md",
@@ -163,14 +194,6 @@
       "xs": "sm",
       "lg": "md (a badge has sm and md)",
       "large": "md"
-    },
-    "appearance": {
-      "filled": "solid",
-      "strong": "solid",
-      "bold": "solid",
-      "light": "soft",
-      "tinted": "soft",
-      "subtle": "soft"
     }
   }
 }

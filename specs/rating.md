@@ -7,14 +7,14 @@ Stars out of five: a question as a radio group with a word for each value, or re
 import { Rating } from "@/components/ui/rating";
 
 export function RateVisit() {
-  return <Rating label="How was the service at the facility?" labels={["Very poor", "Poor", "Okay", "Good", "Excellent"]} required />;
+  return <Rating label="How was the service at the facility?" text={{ stars: ["Very poor", "Poor", "Okay", "Good", "Excellent"] }} required />;
 }
 ```
 
 ## Rules
 
 1. **For how good something was:** a facility visit, how a claim was handled. A yes or no, or named options, is a `Radio` group.
-2. **Five stars, one question.** The label is the question; `labels` gives a word to each value so the meaning is not the stars alone.
+2. **Five stars, one question.** The label is the question; `text={{ stars }}` gives a word to each value so the meaning is not the stars alone.
 3. **Read-only shows the figure and the count:** `readOnly value={4.5} count={128}`. Halves are drawn; anything else rounds to the nearest half.
 4. **Size by place:** `sm` in a list row or table (read-only), `md` in a form, `lg` when it is the one question on the screen.
 5. **Validate on submit.** Never disable the submit button until a star is chosen; show `error` under the stars.
@@ -30,7 +30,7 @@ export function RateVisit() {
 import { Rating } from "@/components/ui/rating";
 
 export function FacilityFeedback() {
-  return <Rating label="How was the service at Kibagabaga Hospital?" size="lg" labels={["Very poor", "Poor", "Okay", "Good", "Excellent"]} required />;
+  return <Rating label="How was the service at Kibagabaga Hospital?" size="lg" text={{ stars: ["Very poor", "Poor", "Okay", "Good", "Excellent"] }} required />;
 }
 ```
 
@@ -73,7 +73,7 @@ export function RequiredRating({ tried, value, onChange }: { tried: boolean; val
 import { Rating } from "@/components/ui/rating";
 
 export function RateVisitRw() {
-  return <Rating label="Serivisi wahawe ku ivuriro yari imeze ite?" labels={["Mbi cyane", "Mbi", "Biringaniye", "Nziza", "Nziza cyane"]} text={{ star: (v) => `Inyenyeri ${v}` }} required />;
+  return <Rating label="Serivisi wahawe ku ivuriro yari imeze ite?" text={{ star: (v) => `Inyenyeri ${v}`, stars: ["Mbi cyane", "Mbi", "Biringaniye", "Nziza", "Nziza cyane"] }} required />;
 }
 ```
 
@@ -114,3 +114,15 @@ export function Hearts() {
 ```
 
 Fix: a rating is stars. Use a `Radio` group for another kind of scale.
+
+### The star words in labels
+
+```tsx bad unknown-prop
+import { Rating } from "@/components/ui/rating";
+
+export function Service() {
+  return <Rating label="How was the service at the facility?" labels={["Very poor", "Poor", "Okay", "Good", "Excellent"]} required />;
+}
+```
+
+Fix: `text={{ stars: ["Very poor", "Poor", "Okay", "Good", "Excellent"] }}`, beside the other rating words. The old prop still works for one release.

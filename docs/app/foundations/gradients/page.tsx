@@ -28,7 +28,7 @@ const usageCode = `import { MemberSummary } from "@/components/ui/member-summary
 
 // A promotional card: the PromoCard draws the brand gradient; its one action is on-brand.
 <PromoCard
-  size="banner"
+  variant="banner"
   title="Save for your retirement"
   description="Join the voluntary scheme from 500 RWF a month."
   action={<Button variant="on-brand">Join the scheme</Button>}

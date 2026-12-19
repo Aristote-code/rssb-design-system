@@ -238,6 +238,50 @@ if (run("CLI")) {
   check(r.status === 0 && ["button.tsx", "icon.tsx", "icon-data.ts"].every((f) => existsSync(path.join(product, "components", "ui", f))) && /@radix-ui\/react-slot/.test(r.stdout), "add button copies button.tsx with icon.tsx and icon-data.ts, and names its npm dependency");
   r = cli("add", "no-such-thing", "--dir", product);
   check(r.status === 2, `add of an unknown component exits 2 (${r.status})`);
+
+  // Copied files carry the system version (the root package.json's) and their repository path.
+  const VERSION = JSON.parse(readFileSync(path.join(ROOT, "package.json"), "utf8")).version;
+  const ui = (f) => path.join(product, "components", "ui", f);
+  const first = (f) => readFileSync(f, "utf8").split("\n")[0];
+  const headers = {
+    [ui("button.tsx")]: `// RSSB design system v${VERSION} · docs/registry/ui/button.tsx · copied by rssb add`,
+    [ui("icon-data.ts")]: `// RSSB design system v${VERSION} · docs/registry/ui/icon-data.ts · copied by rssb add`,
+    [path.join(product, "app", "tokens.css")]: `/* RSSB design system v${VERSION} · docs/app/tokens.css · copied by rssb init */`,
+    [path.join(product, "rssb-preset.cjs")]: `// RSSB design system v${VERSION} · docs/registry/tailwind/rssb-preset.cjs · copied by rssb init`,
+    [path.join(product, "lib", "cn.ts")]: `// RSSB design system v${VERSION} · docs/lib/cn.ts · copied by rssb init`,
+  };
+  const wrong = Object.entries(headers).filter(([f, h]) => first(f) !== h).map(([f, h]) => `${path.relative(product, f)}: "${first(f)}", want "${h}"`);
+  check(!wrong.length, "init and add start each copied file with the version header, in the file's comment syntax (.tsx, .ts, .css, .cjs)", wrong);
+  check(readFileSync(ui("button.tsx"), "utf8") === `${headers[ui("button.tsx")]}\n${readFileSync(path.join(DOCS, "registry", "ui", "button.tsx"), "utf8")}`, "the copy is the registry file unchanged below its header");
+  r = cli("add", "button", "--dir", product);
+  check(r.status === 0 && /up to date\s+\S*button\.tsx/.test(r.stdout), "add again: an unchanged copy is up to date");
+  r = cli("add", "button", "--dir", product, "--force");
+  const count = (readFileSync(ui("button.tsx"), "utf8").match(/RSSB design system v/g) ?? []).length;
+  check(r.status === 0 && count === 1 && first(ui("button.tsx")) === headers[ui("button.tsx")], `add --force replaces the header, never doubles it (${count} header line(s))`);
+  r = cli("version");
+  check(r.status === 0 && r.stdout.trim() === `RSSB design system v${VERSION}`, `version prints the root package.json version (${r.stdout.trim()})`);
+  r = cli("--help");
+  check(r.stdout.includes(`RSSB design system v${VERSION}`), "--help names the version");
+  r = cli("status", product, "--json");
+  json = null;
+  try {
+    json = JSON.parse(r.stdout);
+  } catch {}
+  check(r.status === 0 && json?.version === VERSION && json.files.length === 7 && json.files.every((f) => f.state === "current") && !json.update.length, `status: the 7 fresh copies are current, nothing to update (${json?.files.map((f) => `${f.file}:${f.state}`).join(", ")})`);
+  writeFileSync(ui("icon.tsx"), readFileSync(ui("icon.tsx"), "utf8").replace(`v${VERSION}`, "v0.0.1"));
+  writeFileSync(path.join(product, "lib", "cn.ts"), `${readFileSync(path.join(product, "lib", "cn.ts"), "utf8")}// edited\n`);
+  writeFileSync(ui("badge.tsx"), readFileSync(path.join(DOCS, "registry", "ui", "badge.tsx"), "utf8"));
+  r = cli("status", product, "--json");
+  json = JSON.parse(r.stdout);
+  const state = (f) => json.files.find((x) => x.file === f)?.state;
+  check(state("components/ui/icon.tsx") === "older" && state("lib/cn.ts") === "differs" && state("components/ui/badge.tsx") === "no-header" && state("components/ui/button.tsx") === "current", `status finds an older copy, an edited one and one with no header (${["components/ui/icon.tsx", "lib/cn.ts", "components/ui/badge.tsx"].map(state).join(", ")})`);
+  check(json.update.includes("npx rssb init --force") && json.update.includes("npx rssb add badge icon --force"), `status names the commands that update them (${json.update.join("; ")})`);
+  r = cli("status", product);
+  check(r.status === 0 && /older\s+v0\.0\.1\s+\S*icon\.tsx/.test(r.stdout) && /npx rssb add badge icon --force/.test(r.stdout), "status lists each copy with its version and prints the update command");
+  r = cli("add", "icon", "--dir", product);
+  check(r.status === 0 && first(ui("icon.tsx")) === `// RSSB design system v${VERSION} · docs/registry/ui/icon.tsx · copied by rssb add`, "add again refreshes the header of a copy whose content is unchanged");
+  r = cli("status", path.join(tmp, "no-such-folder"));
+  check(r.status === 2, `status of a missing folder exits 2 (${r.status})`);
   rmSync(tmp, { recursive: true, force: true });
 }
 

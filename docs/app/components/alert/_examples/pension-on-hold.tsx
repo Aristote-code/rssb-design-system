@@ -4,7 +4,7 @@ import { Button } from "@/registry/ui/button";
 export function PensionOnHold() {
   return (
     <Alert
-      variant="warning"
+      tone="warning"
       title="Proof of life needed by 31 January"
       actions={
         <>

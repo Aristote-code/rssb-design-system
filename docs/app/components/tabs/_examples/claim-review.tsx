@@ -8,7 +8,7 @@ export function ClaimReview() {
         <h3 id="claim-title" className="m-0 text-feature-bold text-primary">
           Claim CLM-2026-0142
         </h3>
-        <Badge variant="primary">In review</Badge>
+        <Badge tone="primary">In review</Badge>
       </div>
       <Tabs defaultValue="patient">
         <TabsList aria-labelledby="claim-title">

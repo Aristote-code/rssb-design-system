@@ -186,7 +186,7 @@ export function DrawerCases() {
                   Uwase Diane
                 </DrawerDetail>
                 <DrawerDetail icon="status-info" label="Status">
-                  <Badge variant="warning">In review</Badge>
+                  <Badge tone="warning">In review</Badge>
                 </DrawerDetail>
                 <DrawerDetail icon="profile-circle" label="Assigned to">
                   <Avatar size="xs" name="Niyonzima Patrick" decorative />
@@ -256,7 +256,7 @@ export function DrawerCases() {
       <div data-case="translated">
         <Drawer>
           <Trigger id="translated" label="Open Kinyarwanda" />
-          <DrawerContent lang="rw" closeLabel="Funga">
+          <DrawerContent lang="rw" text={{ close: "Funga" }}>
             <DrawerHeader>
               <DrawerTitle>Amakuru y’umunyamuryango n’abo afasha bose</DrawerTitle>
               <DrawerDescription>Nimero y’umunyamuryango RSSB-1048 2291</DrawerDescription>

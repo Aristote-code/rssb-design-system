@@ -33,7 +33,7 @@ const read = (page, c) =>
       tileHidden: part("tile").getAttribute("aria-hidden"),
       tileSize: part("tile").getBoundingClientRect().width,
       name: part("name").textContent,
-      badge: part("status") ? { text: part("status").textContent, variant: part("status").dataset.variant } : null,
+      badge: part("status") ? { text: part("status").textContent, tone: part("status").dataset.tone } : null,
       meta: part("meta")?.textContent ?? null,
       note: part("note") ? { text: part("note").textContent, colour: getComputedStyle(part("note")).color } : null,
       actions,
@@ -63,9 +63,9 @@ for (const colorScheme of ["light", "dark"]) {
   check(p.bg === surface && p.edge === edge && p.border === "1px" && p.pad === "16px" && p.radius !== "0px", `${colorScheme}: bg-surface row, border-default edge, padding 16, rounded`);
   check(p.tileIcon === "document-text" && p.tileBulk === "bulk" && p.tileHidden === "true" && p.tileSize === 40, `${colorScheme}: 40 tile, bulk document-text, hidden`);
   check(p.meta === "PDF, 85 KB·12 Nov 2026" && p.badge === null && p.actions.length === 0, `${colorScheme}: meta "PDF, 85 KB · 12 Nov 2026", no badge, no actions`);
-  for (const [c, text, variant] of [["to-review", "To review", "warning"], ["reviewed", "Reviewed", "success"], ["rejected", "Rejected", "error"]]) {
+  for (const [c, text, tone] of [["to-review", "To review", "warning"], ["reviewed", "Reviewed", "success"], ["rejected", "Rejected", "error"]]) {
     const r = await read(page, c);
-    check(r.badge?.text === text && r.badge?.variant === variant, `${colorScheme}: status ${c} is a ${variant} Badge "${text}"`);
+    check(r.badge?.text === text && r.badge?.tone === tone, `${colorScheme}: status ${c} is a ${tone} Badge "${text}"`);
   }
   const rej = await read(page, "rejected");
   check(rej.note?.text.startsWith("The scan is blurred") && rej.note.colour === error, `${colorScheme}: the rejection note is in text-error`);

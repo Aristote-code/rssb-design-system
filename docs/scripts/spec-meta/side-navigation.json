@@ -66,7 +66,7 @@
     },
     "app-switcher": {
       "trigger": "apps on SideNavigationHeader (two or more products).",
-      "behaviour": "A ghost icon Button md (category) at the end of the header, under the logo when collapsed, opening a Dropdown menu: appsLabel as the group heading, then each product as a link with its 16 icon, the current one with \"Current\" at the end."
+      "behaviour": "A ghost icon Button md (category) at the end of the header, under the logo when collapsed, opening a Dropdown menu: text.switchProduct as the group heading, then each product as a link with its 16 icon, the current one with \"Current\" at the end."
     }
   },
   "slots": {
@@ -89,7 +89,7 @@
     "Collapsed: labels are visually hidden, not removed, so each link keeps its name (and count); a tooltip shows the label on hover and keyboard focus. The collapse button is named \"Collapse menu\" / \"Expand menu\" with aria-expanded and aria-controls, and keeps focus after it changes.",
     "Items are at least 48 tall (control-lg-height: space-12 above and below a 24 line), space-4 apart, and fill the panel's width; long Kinyarwanda and French labels wrap, never cut.",
     "Motion (width change, drawer slide, chevron turn) is duration-fast with ease-standard and off under reduced motion.",
-    "The app switcher is an APG menu button named by appsLabel (\"Switch product\"); its items are links (role menuitem) to each product, the current one with aria-current=\"page\" and \"Current\" read as part of its name."
+    "The app switcher is an APG menu button named by text.switchProduct (\"Switch product\"); its items are links (role menuitem) to each product, the current one with aria-current=\"page\" and \"Current\" read as part of its name."
   ],
   "related": [
     {
@@ -146,7 +146,11 @@
     "search": "nothing: search belongs in the TopBar (TopBarSearchTrigger)",
     "appSwitcher": "apps (on SideNavigationHeader)",
     "products": "apps (on SideNavigationHeader)",
-    "workspaces": "apps (on SideNavigationHeader)"
+    "workspaces": "apps (on SideNavigationHeader)",
+    "collapseLabel": "text={{ collapse: \"...\" }}",
+    "expandLabel": "text={{ expand: \"...\" }}",
+    "closeLabel": "text={{ close: \"...\" }}",
+    "drawerTitle": "text={{ drawerTitle: \"...\" }}"
   },
   "valueAliases": {
     "mode": {
@@ -156,6 +160,15 @@
       "mobile": "drawer",
       "rail": "panel with collapsible",
       "bottom": "drawer (there is no bottom navigation)"
+    }
+  },
+  "partPropAliases": {
+    "SideNavigationTrigger": {
+      "label": "text={{ menu: \"...\" }}"
+    },
+    "SideNavigationHeader": {
+      "appsLabel": "text={{ switchProduct: \"...\" }}",
+      "currentLabel": "text={{ current: \"...\" }}"
     }
   }
 }

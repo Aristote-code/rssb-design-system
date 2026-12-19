@@ -5,7 +5,7 @@ const WEIGHT: Record<number, string> = { 400: "Regular", 500: "Medium", 600: "Se
 const px = (v: string) => String(parseFloat(v));
 
 /** Sample text by size: a word for display sizes, a phrase for headings, a sentence for body. */
-function sample(size: number) {
+export function sample(size: number) {
   if (size >= 90) return "Pension";
   if (size >= 32) return "Your contributions";
   if (size >= 18) return "Your pension is paid every month.";

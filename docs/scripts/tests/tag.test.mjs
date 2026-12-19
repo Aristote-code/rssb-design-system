@@ -65,7 +65,7 @@ section("REMOVABLE (span + named × button)");
     check(log === `removed sm #${before + 1}`, `${key === " " ? "Space" : key} on × removes`, [log]);
   }
   const at = await page.locator('[data-case="attrs"] [data-rssb="tag"]').evaluate((el) => ({ id: el.id, title: el.title, ms: getComputedStyle(el).marginInlineStart, name: el.querySelector("button").getAttribute("aria-label") }));
-  check(at.id === "tag-attrs" && at.title === "District" && at.ms === "8px" && at.name === "Remove the Gasabo district", "attributes, className and removeLabel", [JSON.stringify(at)]);
+  check(at.id === "tag-attrs" && at.title === "District" && at.ms === "8px" && at.name === "Remove the Gasabo district", "attributes, className and text.remove", [JSON.stringify(at)]);
   await ctx.close();
 }
 

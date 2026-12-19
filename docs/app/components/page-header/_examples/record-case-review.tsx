@@ -1,4 +1,4 @@
-import { Badge, badgeStatusVariants } from "@/registry/ui/badge";
+import { Badge, badgeStatusTones } from "@/registry/ui/badge";
 import { Button } from "@/registry/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/registry/ui/dropdown-menu";
 import { Icon } from "@/registry/ui/icon";
@@ -13,7 +13,7 @@ export function CaseReviewHeader() {
       icon="health"
       title="Occupational hazard claim"
       badge={
-        <Badge size="md" variant={badgeStatusVariants["in-review"]} showIcon>
+        <Badge size="md" tone={badgeStatusTones["in-review"]} showIcon>
           In review
         </Badge>
       }

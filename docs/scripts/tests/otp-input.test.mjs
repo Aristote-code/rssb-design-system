@@ -24,7 +24,7 @@
 //    clock the status speaks only at 1 minute, 30 seconds and the end.
 // 7. Layout: a long French label, hint and error wrap at 390 with no sideways overflow (8 characters
 //    included); at 360 the lg cells shrink evenly (40 to 48), stay square and the row never wraps.
-// 8. No console errors on the page and fixtures; axe on the page (AXE_PATH), light and dark, 1440 and 390.
+// 8. No console errors on the page and fixtures; axe on the page, light and dark, 1440 and 390.
 import { axe, check, done, loadPlaywright, noConsoleErrors, open, registryUsesPreset, section } from "./_lib.mjs";
 
 const PAGE = "/components/otp-input";

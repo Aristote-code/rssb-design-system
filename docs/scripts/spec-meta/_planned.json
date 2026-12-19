@@ -1,4 +1,4 @@
 {
-  "$comment": "Components planned from the RSSB Figma inventory (plan: Order to finish the DS). build-specs.mjs lists those without a spec-meta file as 'Not in the system yet' in DESIGN.md. Only the design-system owner edits this list; a new component never needs to.",
+  "$comment": "Components planned from the RSSB Figma inventory (plan: Order to finish the DS). build-specs.mjs lists those without a spec-meta file as 'Not in the system' in DESIGN.md. Only the design-system owner edits this list; a new component never needs to.",
   "planned": []
 }

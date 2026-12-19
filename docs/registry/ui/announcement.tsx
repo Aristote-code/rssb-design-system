@@ -98,14 +98,19 @@ export type AnnouncementStep = {
   action?: { label: string; href?: string; onClick?: () => void };
 };
 
-/** Every word the component prints or announces, for translation. */
-export type AnnouncementLabels = {
+/** Every word the component prints or announces, from the translation files. English by default. */
+export type AnnouncementText = {
+  /** The main button before the last step: "Next". */
   next: string;
+  /** The button back to the step before: "Back". */
   back: string;
-  /** The last step's main button, which closes. */
+  /** The last step's main button, which closes: "Got it". */
   done: string;
+  /** The name of the button that starts a paused demo: "Play". */
   play: string;
+  /** The name of the button that pauses a playing demo: "Pause". */
   pause: string;
+  /** The name of the close button: "Close". */
   close: string;
   /** The footer's step count: (2, 3) => "2 of 3". */
   stepOf: (step: number, total: number) => string;
@@ -113,7 +118,10 @@ export type AnnouncementLabels = {
   stepAnnouncement: (step: number, total: number, title: string) => string;
 };
 
-const DEFAULT_LABELS: AnnouncementLabels = {
+/** @deprecated Use AnnouncementText. Removed in the next minor version. */
+export type AnnouncementLabels = AnnouncementText;
+
+export const defaultAnnouncementText: AnnouncementText = {
   next: "Next",
   back: "Back",
   done: "Got it",
@@ -184,8 +192,10 @@ export type AnnouncementProps = Omit<React.HTMLAttributes<HTMLDivElement>, "chil
   release: string;
   /** Called with the release when the announcement closes, however it closes. Store it per person. */
   onSeen?: (release: string) => void;
-  /** Translated words (see AnnouncementLabels); anything left out stays English. */
-  labels?: Partial<AnnouncementLabels>;
+  /** The words, from the translation files (see AnnouncementText); anything left out stays English. */
+  text?: Partial<AnnouncementText>;
+  /** @deprecated Use text. Removed in the next minor version. */
+  labels?: Partial<AnnouncementText>;
   /** Treat motion as reduced whatever the system says (a product setting): no autoplay, no auto-advance. Default: follows prefers-reduced-motion. */
   reducedMotion?: boolean;
 };
@@ -196,10 +206,11 @@ export type AnnouncementProps = Omit<React.HTMLAttributes<HTMLDivElement>, "chil
  * its text. Focus opens on Next and returns to the trigger (or the element that opened it).
  */
 export const Announcement = React.forwardRef<HTMLDivElement, AnnouncementProps>(function Announcement(
-  { steps, open: openProp, defaultOpen = false, onOpenChange, trigger, release, onSeen, labels: labelsProp, reducedMotion: reducedProp, className, onKeyDown, ...props },
+  { steps, open: openProp, defaultOpen = false, onOpenChange, trigger, release, onSeen, text: textProp, labels: labelsProp, reducedMotion: reducedProp, className, onKeyDown, ...props },
   ref,
 ) {
-  const labels = { ...DEFAULT_LABELS, ...labelsProp };
+  // The words: text wins over the old labels, key by key.
+  const words: AnnouncementText = { ...defaultAnnouncementText, ...labelsProp, ...textProp };
   const systemReduced = usePrefersReducedMotion();
   const reduced = reducedProp ?? systemReduced;
 
@@ -263,11 +274,11 @@ export const Announcement = React.forwardRef<HTMLDivElement, AnnouncementProps>(
       setIndex(to);
       setProgress(0);
       setVideoFailed(false);
-      setMessage(labels.stepAnnouncement(to + 1, total, steps[to].title));
+      setMessage(words.stepAnnouncement(to + 1, total, steps[to].title));
     },
-    // labels is rebuilt each render; the functions it holds are what matter.
+    // words is rebuilt each render; the functions it holds are what matter.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [total, steps, labelsProp],
+    [total, steps, labelsProp, textProp],
   );
 
   // The clock: a video reports its own time; an image or a node fills over `duration`.
@@ -361,7 +372,7 @@ export const Announcement = React.forwardRef<HTMLDivElement, AnnouncementProps>(
         ref={ref}
         {...props}
         size="xl"
-        closeLabel={labels.close}
+        text={{ close: words.close }}
         data-rssb-announcement=""
         data-step={index + 1}
         data-playing={playing ? "" : undefined}
@@ -450,7 +461,7 @@ export const Announcement = React.forwardRef<HTMLDivElement, AnnouncementProps>(
                   variant={poster ? "primary" : "outline"}
                   size={poster ? "lg" : "sm"}
                   iconOnly
-                  aria-label={playing ? labels.pause : labels.play}
+                  aria-label={playing ? words.pause : words.play}
                   data-part="play"
                   onClick={togglePlay}
                 >
@@ -484,7 +495,7 @@ export const Announcement = React.forwardRef<HTMLDivElement, AnnouncementProps>(
           <div data-part="footer" className={cn("flex shrink-0 flex-col gap-12 pt-24 sm:flex-row sm:items-center", inset)}>
             {total > 1 && (
               <p data-part="step" className={cn("m-0 text-center text-caption-regular sm:me-auto sm:text-start", colours.description.fg)}>
-                {labels.stepOf(index + 1, total)}
+                {words.stepOf(index + 1, total)}
               </p>
             )}
             <div className={cn("flex flex-col-reverse gap-12 sm:flex-row sm:items-center", total === 1 && "sm:ms-auto")}>
@@ -503,11 +514,11 @@ export const Announcement = React.forwardRef<HTMLDivElement, AnnouncementProps>(
               <div className="flex gap-12 [&>*]:flex-1 sm:[&>*]:flex-none">
                 {index > 0 && (
                   <Button variant="outline" data-part="back" onClick={back}>
-                    {labels.back}
+                    {words.back}
                   </Button>
                 )}
                 <Button ref={nextRef} data-part="next" onClick={next}>
-                  {last ? labels.done : labels.next}
+                  {last ? words.done : words.next}
                 </Button>
               </div>
             </div>

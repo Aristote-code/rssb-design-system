@@ -32,7 +32,7 @@ export function EmployeeDetail() {
               4 March 2019
             </DrawerDetail>
             <DrawerDetail icon="shield-tick" label="Contributions">
-              <Badge variant="success">Up to date</Badge>
+              <Badge tone="success">Up to date</Badge>
             </DrawerDetail>
             <DrawerDetail icon="call" label="Phone number">
               078 555 0192

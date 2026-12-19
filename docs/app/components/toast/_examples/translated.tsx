@@ -9,7 +9,7 @@ function Save() {
     <Button
       variant="outline"
       lang="fr"
-      onClick={() => toast({ variant: "success", title: "Coordonnées bancaires enregistrées", description: "Les pensions seront versées sur le compte se terminant par 4821." })}
+      onClick={() => toast({ tone: "success", title: "Coordonnées bancaires enregistrées", description: "Les pensions seront versées sur le compte se terminant par 4821." })}
     >
       Enregistrer
     </Button>

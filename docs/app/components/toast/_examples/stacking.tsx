@@ -1,13 +1,13 @@
 "use client";
 
 import { Button } from "@/registry/ui/button";
-import { ToastProvider, useToast, type ToastVariant } from "@/registry/ui/toast";
+import { ToastProvider, useToast, type ToastTone } from "@/registry/ui/toast";
 
-const NOTICES: { variant: ToastVariant; title: string }[] = [
-  { variant: "success", title: "Receipt RCT-0931 downloaded" },
-  { variant: "info", title: "Export started" },
-  { variant: "success", title: "Member number copied" },
-  { variant: "info", title: "Filters cleared" },
+const NOTICES: { tone: ToastTone; title: string }[] = [
+  { tone: "success", title: "Receipt RCT-0931 downloaded" },
+  { tone: "info", title: "Export started" },
+  { tone: "success", title: "Member number copied" },
+  { tone: "info", title: "Filters cleared" },
 ];
 
 function Many() {

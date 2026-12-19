@@ -73,7 +73,7 @@ function Rows({ selected = [] as string[] }) {
           <TableCell>{r.name}</TableCell>
           <TableCell align="end">{r.amount.toLocaleString("en-US")}</TableCell>
           <TableCell>
-            <Badge variant={r.status === "Paid" ? "success" : r.status === "Refused" ? "error" : "primary"}>{r.status}</Badge>
+            <Badge tone={r.status === "Paid" ? "success" : r.status === "Refused" ? "error" : "primary"}>{r.status}</Badge>
           </TableCell>
           <TableCell>
             <TableRowActions label={`claim ${r.id}`}>
@@ -255,7 +255,7 @@ export function TableCases() {
           <Head />
           <TableBody>
             <TableEmpty>
-              <EmptyState size="sm" variant="error" titleAs="h2" title="Claims could not load" actions={<Button variant="secondary">Try again</Button>} />
+              <EmptyState size="sm" kind="error" titleAs="h2" title="Claims could not load" actions={<Button variant="secondary">Try again</Button>} />
             </TableEmpty>
           </TableBody>
         </Table>

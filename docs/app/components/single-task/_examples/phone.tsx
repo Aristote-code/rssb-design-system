@@ -14,7 +14,7 @@ export function LifeCertificatePhone() {
   return (
     <form lang="rw" noValidate className="flex flex-col gap-24" onSubmit={(e) => e.preventDefault()}>
       <PageHeader title="Ohereza icyemezo cy'uko uriho" description="Rimwe mu mwaka, kugira ngo dukomeze kukwishyura pansiyo." />
-      <Alert variant="warning" title="Bitarenze 31 Ukuboza 2026">
+      <Alert tone="warning" title="Bitarenze 31 Ukuboza 2026">
         Nitutakibona, pansiyo yawe izahagarara kugeza ucyohereje.
       </Alert>
       <PhotoCapture

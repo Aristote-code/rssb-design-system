@@ -21,7 +21,7 @@ export function FeedbackForm() {
       }}
       noValidate
     >
-      <Rating label="How was the service at Kibagabaga Hospital?" size="lg" labels={words} value={value} onValueChange={setValue} error={tried && value === 0 ? "Choose a rating from 1 to 5 stars" : undefined} required />
+      <Rating label="How was the service at Kibagabaga Hospital?" size="lg" text={{ stars: words }} value={value} onValueChange={setValue} error={tried && value === 0 ? "Choose a rating from 1 to 5 stars" : undefined} required />
       <Textarea label="What could the facility do better?" rows={3} />
       <div className="flex flex-wrap items-center gap-16">
         <Button type="submit">Send feedback</Button>

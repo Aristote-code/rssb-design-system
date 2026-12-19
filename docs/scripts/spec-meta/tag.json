@@ -78,7 +78,7 @@
   },
   "accessibility": [
     "A tag is removable or selectable, never both and never neither: a read-only status or category is a Badge.",
-    "Removable: the tag is a <span>; its × is a real <button> named \"Remove <label>\" (removeLabel, from the translation files), so each one says what it removes. Enter, Space, Delete or Backspace on it removes the tag.",
+    "Removable: the tag is a <span>; its × is a real <button> named \"Remove <label>\" (text.remove, from the translation files), so each one says what it removes. Enter, Space, Delete or Backspace on it removes the tag.",
     "Selectable: the tag is a toggle <button> with aria-pressed; the tick and the tinted fill both show the on state, so it is never colour alone.",
     "Put tags in a TagGroup: role=\"group\" with an aria-label (\"Active filters\") names the set, and a list says how many there are.",
     "When a tag is removed, focus moves to the × button of the tag that took its place, else the one before it, else the group itself (which announces its name), so keyboard users never lose their place.",
@@ -116,15 +116,15 @@
     "icon": "leadingIcon",
     "startIcon": "leadingIcon",
     "label": "children",
-    "text": "children",
     "variant": "nothing: one look (selected is a state)",
     "color": "nothing: one look",
     "colour": "nothing: one look",
-    "closeLabel": "removeLabel",
-    "dismissLabel": "removeLabel",
+    "closeLabel": "text={{ remove: (label) => \"...\" }}",
+    "dismissLabel": "text={{ remove: (label) => \"...\" }}",
     "avatar": "nothing: label and optional leadingIcon only",
     "dot": "nothing: use leadingIcon",
-    "count": "nothing: put the count in the label (\"Overdue (3)\")"
+    "count": "nothing: put the count in the label (\"Overdue (3)\")",
+    "removeLabel": "text={{ remove: (label) => \"...\" }}"
   },
   "valueAliases": {
     "size": {

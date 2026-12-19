@@ -133,7 +133,7 @@ import { Alert } from "@/components/ui/alert";
 
 export function Saved() {
   return (
-    <Alert variant="info" title="Saved on 27 November 2026">
+    <Alert tone="info" title="Saved on 27 November 2026">
       Your registration stays open for 30 days, until 27 December 2026.
     </Alert>
   );
@@ -149,7 +149,7 @@ import { TaskList, TaskListItem } from "@/components/ui/task-list";
 export function SentBack() {
   return (
     <div className="flex flex-col gap-16">
-      <Alert variant="warning" title="RSSB asked you to change one task">
+      <Alert tone="warning" title="RSSB asked you to change one task">
         The TIN certificate is not readable. Upload a clearer copy by 10 December 2026.
       </Alert>
       <TaskList title="Your employees" titleAs="h3" showSummary={false}>

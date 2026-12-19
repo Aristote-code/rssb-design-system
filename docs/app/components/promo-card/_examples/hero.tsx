@@ -8,7 +8,7 @@ export function WantToGoFurther() {
   return (
     <div className="flex w-sidenav-width max-w-full flex-col bg-canvas p-16">
       <PromoCard
-        size="compact"
+        variant="compact"
         title="Want to go further?"
         description="Contribute voluntarily and build a stronger pension."
         action={

@@ -8,7 +8,7 @@ export function PensionSummary() {
         <h4 id="pension-title" className="text-content-bold text-primary">
           Old-age pension
         </h4>
-        <Badge size="md" variant="success" showIcon>
+        <Badge size="md" tone="success" showIcon>
           Approved
         </Badge>
       </div>

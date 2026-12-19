@@ -254,7 +254,7 @@ export const CommentThread = React.forwardRef<HTMLDivElement, CommentThreadProps
                   <span className="inline-flex flex-wrap items-center gap-x-8 gap-y-4">
                     <span>{note.author.role ? `${note.author.name}, ${note.author.role}` : note.author.name}</span>
                     {note.internal ? (
-                      <Badge data-part="internal" variant="warning">
+                      <Badge data-part="internal" tone="warning">
                         {text.internal}
                       </Badge>
                     ) : null}

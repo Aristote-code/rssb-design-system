@@ -52,7 +52,7 @@ export default function PageHeaderFixtures() {
           title="Chantal Maombi"
           description="Deceased member"
           badge={
-            <Badge size="md" variant="primary" showIcon>
+            <Badge size="md" tone="primary" showIcon>
               In review
             </Badge>
           }
@@ -66,7 +66,7 @@ export default function PageHeaderFixtures() {
           icon="health"
           title="Occupational hazard claim"
           badge={
-            <Badge size="md" variant="primary" showIcon>
+            <Badge size="md" tone="primary" showIcon>
               In review
             </Badge>
           }
@@ -80,7 +80,7 @@ export default function PageHeaderFixtures() {
           backLabel="Retour aux demandes de pension de survivant"
           avatar={<Avatar size="xl" name="Habimana Jean Bosco" decorative />}
           title="Demande de pension de survivant pour les ayants droit du membre décédé"
-          badge={<Badge size="md" variant="warning" showIcon>Modifications demandées</Badge>}
+          badge={<Badge size="md" tone="warning" showIcon>Modifications demandées</Badge>}
           description="Vérifiez les informations du membre décédé, puis choisissez la part de chaque ayant droit."
           meta={["Numéro RSSB 11998800234", "Pension de survivant", "Conjoint"]}
           actions={

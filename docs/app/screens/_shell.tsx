@@ -98,7 +98,7 @@ function navigation(variant: Variant, current: string) {
           variant === "member" ? (
             /* Member products only: one invitation, at the foot of the menu. */
             <PromoCard
-              size="compact"
+              variant="compact"
               title="Want to go further?"
               description="Contribute voluntarily and build a stronger pension."
               action={

@@ -94,7 +94,7 @@ export function NovemberDeclaration() {
                       <TableCell primary>{e.name}</TableCell>
                       <TableCell>{e.problem}</TableCell>
                       <TableCell>
-                        <Badge variant="error" showIcon>Error</Badge>
+                        <Badge tone="error" showIcon>Error</Badge>
                       </TableCell>
                     </TableRow>
                   ))}

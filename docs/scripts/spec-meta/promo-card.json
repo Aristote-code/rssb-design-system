@@ -22,15 +22,19 @@
     "@/lib/cn (docs/lib/cn.ts)",
     "tokens.css (docs/app/tokens.css) and the RSSB Tailwind preset (docs/registry/tailwind/rssb-preset.cjs)"
   ],
-  "variants": {},
-  "sizes": {
+  "variants": {
     "compact": {
-      "use": "The side menu's card: brand gradient, radius-md, the hard indigo underline (shadow-brand-underline), padding 16, title content-bold, one sentence caption-regular, one on-brand action, Dismiss at the top end. Dismissible by default. Use: Want to go further? Contribute voluntarily. Start contributing, in a member's SideNavigationFooter promo. Avoid: A staff (back office) menu. A second card in the menu. The collapsed rail (it is not shown there)."
+      "intent": "The side menu's card: brand gradient, radius-md, the hard indigo underline (shadow-brand-underline), padding 16, title content-bold, one sentence caption-regular, one on-brand action, Dismiss at the top end. Dismissible by default.",
+      "use": "Want to go further? Contribute voluntarily. Start contributing, in a member's SideNavigationFooter promo.",
+      "avoid": "A staff (back office) menu. A second card in the menu. The collapsed rail (it is not shown there)."
     },
     "banner": {
-      "use": "One band in the content: brand gradient, radius-xl, padding 24 (16 below 640), title highlight-medium, one sentence, one on-brand action, an optional picture at the end that may rise past the top edge (hidden below 768). Use: Save for your retirement: join the voluntary scheme, on a member's services page. Avoid: Beside a MemberSummary or another gradient surface in the content (global/two-gradients). Promoting what the menu card already promotes. More than one action."
+      "intent": "One band in the content: brand gradient, radius-xl, padding 24 (16 below 640), title highlight-medium, one sentence, one on-brand action, an optional picture at the end that may rise past the top edge (hidden below 768).",
+      "use": "Save for your retirement: join the voluntary scheme, on a member's services page.",
+      "avoid": "Beside a MemberSummary or another gradient surface in the content (global/two-gradients). Promoting what the menu card already promotes. More than one action."
     }
   },
+  "sizes": {},
   "states": {
     "default": {
       "trigger": "At rest.",
@@ -53,7 +57,7 @@
   },
   "accessibility": [
     "The compact card is a group named by its title (the menu's own headings are not interrupted); the banner is a section named by its h2 (titleAs for another level).",
-    "Dismiss is an icon-only on-brand-ghost Button named \"Dismiss\" (dismissLabel), 36 square, with the white focus ring; the action is an on-brand Button with the white focus ring, so both rings show on the gradient.",
+    "Dismiss is an icon-only on-brand-ghost Button named \"Dismiss\" (text.dismiss), 36 square, with the white focus ring; the action is an on-brand Button with the white focus ring, so both rings show on the gradient.",
     "When the card is dismissed, focus moves to the next focusable element, never to the page's start.",
     "Every word is text-on-primary, 4.5:1 or more on every stop of the gradient (npm run check:contrast).",
     "The picture (media) is decorative: alt=\"\" and hidden from screen readers."
@@ -63,6 +67,9 @@
     "button",
     "member-summary"
   ],
-  "propAliases": {},
+  "propAliases": {
+    "size": "variant",
+    "dismissLabel": "text={{ dismiss: \"...\" }}"
+  },
   "valueAliases": {}
 }

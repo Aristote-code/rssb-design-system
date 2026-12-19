@@ -29,17 +29,11 @@
     }
   },
   "include": [
+    "next-env.d.ts",
     "**/*.ts",
     "**/*.tsx",
-    ".next-build/types/**/*.ts",
-    ".next-switch-review/types/**/*.ts",
-    ".next-t13b-build/types/**/*.ts",
-    ".next-t13b/types/**/*.ts",
-    ".next-t7e/types/**/*.ts",
     ".next/types/**/*.ts",
-    "next-env.d.ts",
-    "node_modules/.cache/rssb-t7e-dev/types/**/*.ts",
-    ".next-d8/types/**/*.ts"
+    ".next-build/types/**/*.ts"
   ],
   "exclude": [
     "node_modules",

@@ -108,8 +108,8 @@ export default function RuleEnforcementPage() {
 
       <H2 id="checker">The checker</H2>
       <P>
-        One engine, three ways in, in <Code>checker/</Code>. It checks code (React and Tailwind, or CSS) and running screens (a local server, a URL, or a .tsx screen it renders itself). It needs Node 22 and this repository; render checks need
-        Playwright, and axe runs when <Code>AXE_PATH</Code> points at axe-core&apos;s <Code>axe.min.js</Code>.
+        One engine, three ways in, in <Code>checker/</Code>. It checks code (React and Tailwind, or CSS) and running screens (a local server, a URL, or a .tsx screen it renders itself). It needs Node 22 and this repository; render checks use
+        the Playwright and axe-core in <Code>docs/node_modules</Code> (<Code>npm ci</Code> in <Code>docs/</Code>), and axe runs its WCAG 2.2 A and AA rules on every render check.
       </P>
       <P>
         To install it in a product and connect it to your AI tools, see{" "}

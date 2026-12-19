@@ -11,7 +11,7 @@ export function BenefitReview() {
         </DescriptionItem>
         <DescriptionItem label="Benefit">Survivor's benefit</DescriptionItem>
         <DescriptionItem label="Status">
-          <Badge variant="primary" showIcon>
+          <Badge tone="primary" showIcon>
             In review
           </Badge>
         </DescriptionItem>

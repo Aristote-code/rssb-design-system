@@ -23,7 +23,7 @@
  *
  * The change is never colour alone: the arrow (arrow-up, arrow-down or minus) and the visually
  * hidden word before the amount ("Up", "Down", "No change") say the direction; the colour says
- * whether that is good. tone follows the trend by default (up positive, down negative) and is set
+ * whether that is good. tone follows the trend by default (up success, down error) and is set
  * by hand when down is good (fewer overdue declarations).
  *
  * The label and value are a <dl> (<dt> and <dd>), so the figure is read with its name.
@@ -48,8 +48,11 @@ import { Icon, type IconName } from "./icon";
 export type StatCardVariant = "card" | "tile" | "banner";
 /** The direction of the change: up (arrow-up), down (arrow-down) or flat (minus). */
 export type StatCardTrend = "up" | "down" | "flat";
-/** Whether the change is good (positive, text-success), bad (negative, text-error) or neither (neutral, text-secondary). */
-export type StatCardTone = "positive" | "negative" | "neutral";
+/** Whether the change is good (success, text-success), bad (error, text-error) or neither (neutral, text-secondary). */
+export type StatCardTone = "success" | "error" | "neutral";
+/** @deprecated The tone values before success and error: use success for positive, error for negative. Removed in the next minor version. */
+export type StatCardLegacyTone = "positive" | "negative";
+const legacyTones: Record<StatCardLegacyTone, StatCardTone> = { positive: "success", negative: "error" };
 
 /**
  * Colour tokens per variant, read by npm run check:contrast and npm run specs: the fill each variant
@@ -82,8 +85,8 @@ const colours: Record<StatCardVariant, { bg: string; bgDark?: string; fg: string
 const parts = {
   label: "text-secondary",
   value: "text-primary",
-  positive: "text-success",
-  negative: "text-error",
+  success: "text-success",
+  error: "text-error",
   neutral: "text-secondary",
   context: "text-secondary",
   icon: "text-icon-default",
@@ -91,12 +94,12 @@ const parts = {
 };
 
 const toneClasses: Record<StatCardTone, string> = {
-  positive: parts.positive,
-  negative: parts.negative,
+  success: parts.success,
+  error: parts.error,
   neutral: parts.neutral,
 };
 const trendIcons: Record<StatCardTrend, IconName> = { up: "arrow-up", down: "arrow-down", flat: "minus" };
-const trendTones: Record<StatCardTrend, StatCardTone> = { up: "positive", down: "negative", flat: "neutral" };
+const trendTones: Record<StatCardTrend, StatCardTone> = { up: "success", down: "error", flat: "neutral" };
 
 /* The figure's type per variant: it leads its tile. card: heading-4 (32/38) from 640, hero-bold
    (28/36) below; banner, the page's hero figure: heading-3 (40/48) from 640, heading-4 below; tile:
@@ -138,8 +141,8 @@ export type StatCardProps = Omit<React.HTMLAttributes<HTMLDivElement>, "children
   change?: React.ReactNode;
   /** card only: the direction of the change: up, down or flat (default). Draws the arrow and the hidden word before the amount. */
   trend?: StatCardTrend;
-  /** card only: whether the change is good. Default: positive for up, negative for down, neutral for flat. Set it when down is good (fewer overdue declarations) or up is bad. */
-  tone?: StatCardTone;
+  /** card only: whether the change is good. Default: success for up, error for down, neutral for flat. Set it when down is good (fewer overdue declarations) or up is bad. */
+  tone?: StatCardTone | StatCardLegacyTone;
   /** card only: what the change is compared with, after it: "vs last month", "from yesterday". */
   changeContext?: React.ReactNode;
   /** card: one action at the end of the label row: a "View all" Link, or a ghost sm icon Button that opens a Dropdown menu. banner: the page's next step at the end, the page's one filled Button ("Open my queue"). */
@@ -154,10 +157,11 @@ export type StatCardProps = Omit<React.HTMLAttributes<HTMLDivElement>, "children
 
 /** A dashboard figure with its label and, optionally, an icon on its label line, how it changed and an action. */
 export const StatCard = React.forwardRef<HTMLDivElement, StatCardProps>(function StatCard(
-  { variant = "card", label, info, value, icon, change, trend = "flat", tone, changeContext, action, description, chart, text, className, ...props },
+  { variant = "card", label, info, value, icon, change, trend = "flat", tone: toneProp, changeContext, action, description, chart, text, className, ...props },
   ref,
 ) {
   const words = { ...defaultStatCardText, ...text };
+  const tone = toneProp && toneProp in legacyTones ? legacyTones[toneProp as StatCardLegacyTone] : (toneProp as StatCardTone | undefined);
   const tile = variant === "tile";
   const banner = variant === "banner";
   if (process.env.NODE_ENV !== "production" && tile && (icon || change !== undefined || action)) {

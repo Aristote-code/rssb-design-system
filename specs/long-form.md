@@ -171,7 +171,7 @@ import { Input } from "@/components/ui/input";
 export function SentReport() {
   return (
     <>
-      <Alert variant="info" title="Submitted on 28 Nov 2026 by Mugisha Patrick">
+      <Alert tone="info" title="Submitted on 28 Nov 2026 by Mugisha Patrick">
         The report is read only. To correct it, add a note on the case.
       </Alert>
       <Input readOnly label="Site" defaultValue="Kimihurura residential block C" />

@@ -1,6 +1,6 @@
-import { Badge, badgeStatusVariants, type BadgeStatus } from "@/registry/ui/badge";
+import { Badge, badgeStatusTones, type BadgeStatus } from "@/registry/ui/badge";
 
-/* The words come from the translation files; the variant always comes from badgeStatusVariants. */
+/* The words come from the translation files; the tone always comes from badgeStatusTones. */
 const statuses: { status: BadgeStatus; label: string }[] = [
   { status: "pending", label: "Pending" },
   { status: "in-review", label: "In review" },
@@ -15,7 +15,7 @@ export function CaseStatuses() {
     <ul aria-label="Case statuses" className="m-0 flex list-none flex-wrap items-center gap-8 p-0">
       {statuses.map(({ status, label }) => (
         <li key={status} className="flex">
-          <Badge variant={badgeStatusVariants[status]} showDot>
+          <Badge tone={badgeStatusTones[status]} showDot>
             {label}
           </Badge>
         </li>

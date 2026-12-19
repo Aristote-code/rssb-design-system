@@ -36,7 +36,7 @@ export function EmployerPaymentsScroll() {
             <TableCell>{p.channel}</TableCell>
             <TableCell>{p.date}</TableCell>
             <TableCell>
-              <Badge variant={p.status === "Paid" ? "success" : p.status === "Overdue" ? "error" : "warning"}>{p.status}</Badge>
+              <Badge tone={p.status === "Paid" ? "success" : p.status === "Overdue" ? "error" : "warning"}>{p.status}</Badge>
             </TableCell>
           </TableRow>
         ))}

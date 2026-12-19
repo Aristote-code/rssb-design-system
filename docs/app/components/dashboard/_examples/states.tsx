@@ -49,7 +49,7 @@ export function DashboardCardError() {
       </CardHeader>
       <EmptyState
         size="sm"
-        variant="error"
+        kind="error"
         titleAs="h4"
         media={<CouldNotLoadIllustration />}
         title="Declarations could not load"

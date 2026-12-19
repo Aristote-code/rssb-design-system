@@ -25,13 +25,13 @@ export function Header() {
 ## Rules
 
 1. **One per page, passed to the App shell (its top bar slot).** In staff and employer products the bar starts with the Menu button below 1024 (it opens the Side navigation drawer). In member apps (the App shell's member variant) it has no Menu button: the Bottom navigation is the menu below 1024. Never add your own hamburger.
-2. **Start: where you are.** In the App shell the bar starts with `breadcrumbs`: the RSSB Breadcrumbs from the menu's section to this page ("Applications › Pension applications"; "Home" alone on the home page; a record or a step last: "Members › Kamikazi Eliane"). It starts `space-40` from the page panel's start edge at every window width (the content's start line, until the content reaches its 1600 cap and centres), shows from 1024 (below, the bar keeps the Menu button, the search and the chip) and is not a heading: the PageHeader's title is the page's `h1`, so leave `title` out. On a page that shows its own title the trail ends at the parent (the Breadcrumbs' parentsOnly), so it never repeats the title; a trail that does not fit folds its parents before its last item is cut (never below 160). Only a screen with no PageHeader (a phone sub-screen) uses `title`, and it is then the `h1`.
+2. **Start: where you are.** In the App shell the bar starts with `breadcrumbs`: the RSSB Breadcrumbs from the menu's section to this page ("Applications › Pension applications"; "Home" alone on the home page; a record or a step last: "Members › Kamikazi Eliane"). It starts `space-40` from the page panel's start edge at every window width (the content's start line, until the content reaches its 1600 cap and centres), shows from 1024 (below, the bar keeps the Menu button, the search and the chip) and is not a heading: the PageHeader's title is the page's `h1`, so leave `title` out. On a page that shows its own title the trail ends at the parent (the Breadcrumbs' parentsOnly), so it never repeats the title; a trail that does not fit folds its parents before its last item is cut (never below 160). When even the folded trail does not fit (from 1024 up to about 1150 with the Side navigation open), the bar leaves it out and the PageHeader's title says where the person is. Only a screen with no PageHeader (a phone sub-screen) uses `title`, and it is then the `h1`.
 3. **End, in this order:** the search (with a breadcrumb at the start; without one the search starts the bar), `TopBarLanguage`, `TopBarNotifications`, then the `UserChip`, which ends on the page panel's end edge. Search is `TopBarSearchTrigger` (opens the product's search; ⌘K / Ctrl K) or a `SearchField` with `hideLabel` that filters one list. Leave out the language menu in a one-language product and notifications in a product without them.
 3b. **Three places from 1024: start, centre, end.** With a breadcrumb the bar is three columns whose side columns are equal: the trail at the start (`space-40` from the page panel's start edge in the App shell), the search on the bar's true centre at its own width (`top-bar-search-max-width`), and the notifications, language and User chip at the end (on the panel's end edge). The centre does not move with the widths of the sides; a long trail folds or cuts its current page before it comes within `space-24` of the search. A product with no search in the bar has an empty centre. Below 1024 the bar is one wrapping row as before.
 4. **A quiet bar.** In the App shell from 1024 the bar is a thin strip on the canvas (`bg-canvas`): no fill of its own, no line, `space-16` above and below its controls. There the search is `bg-surface` with a `border-default` hairline and the User chip a `bg-surface` pill with no edge, so they stand off the tint; elsewhere (below 1024, outside the shell) the search is a quiet `bg-subtle` field with no edge at rest and the chip a `bg-subtle` pill. The search is 40 tall; the `border-primary` edge shows on hover, and with the focus ring on keyboard focus. Nothing in the bar casts a shadow, and the bar is never a coloured or filled band.
 5. **Search words say what can be found:** "Search by application number, name or ID", not a bare "Search…".
 6. **Page actions stay in the page.** Pay, Submit declaration and Export belong under the title in the page, not in the bar.
-7. **Never restyle.** `className` is for layout only (sticky top-0 z-sticky). Words come from the translation files: `label` on the language menu, `label` and `countLabel` on notifications, `menuLabel` on the bar.
+7. **Never restyle.** `className` is for layout only (sticky top-0 z-sticky). Words come from the translation files: `text` on the bar (`menu`), on the language menu (`language`) and on notifications (`notifications`, `unread`).
 
 ## Good examples
 
@@ -206,9 +206,9 @@ import { TopBar, TopBarLanguage, TopBarNotifications } from "@/components/ui/top
 
 export function KinyarwandaHeader() {
   return (
-    <TopBar lang="rw" menuLabel="Menu">
-      <TopBarLanguage defaultValue="rw" label="Ururimi" />
-      <TopBarNotifications count={2} label="Ubutumwa" countLabel="bushya" />
+    <TopBar lang="rw" text={{ menu: "Menu" }}>
+      <TopBarLanguage defaultValue="rw" text={{ language: "Ururimi" }} />
+      <TopBarNotifications count={2} text={{ notifications: "Ubutumwa", unread: (count) => `${count} bushya` }} />
     </TopBar>
   );
 }
@@ -302,3 +302,20 @@ export function TwoTitles() {
 ```
 
 Fix: the PageHeader's title is the page's `h1`; leave the TopBar's `title` out and put a search there instead.
+
+### The bar's fixed words in their own props
+
+```tsx bad unknown-prop
+import { TopBar, TopBarLanguage, TopBarNotifications } from "@/components/ui/top-bar";
+
+export function KinyarwandaBar() {
+  return (
+    <TopBar lang="rw" menuLabel="Menu">
+      <TopBarLanguage defaultValue="rw" label="Ururimi" />
+      <TopBarNotifications count={2} label="Ubutumwa" countLabel="bushya" />
+    </TopBar>
+  );
+}
+```
+
+Fix: `<TopBar text={{ menu: "Menu" }}>`, `<TopBarLanguage text={{ language: "Ururimi" }} />` and `` <TopBarNotifications text={{ notifications: "Ubutumwa", unread: (count) => `${count} bushya` }} /> ``. The old props still work for one release.

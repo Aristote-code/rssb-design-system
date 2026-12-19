@@ -3,7 +3,7 @@ import { BreadcrumbItem, Breadcrumbs } from "@/registry/ui/breadcrumbs";
 export function SecuritySettingsPage() {
   return (
     <header className="grid gap-8">
-      <Breadcrumbs label="Security settings breadcrumb">
+      <Breadcrumbs text={{ navigation: "Security settings breadcrumb" }}>
         <BreadcrumbItem href="#settings">Settings</BreadcrumbItem>
         <BreadcrumbItem>Security</BreadcrumbItem>
       </Breadcrumbs>

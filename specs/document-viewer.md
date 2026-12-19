@@ -23,7 +23,7 @@ export function MedicalReport({ pages }: { pages: { src: string; alt: string }[]
 2. **Name it with `label`:** the document's title or file name.
 3. **Pages:** `{ src, alt }` images (what the server renders a PDF into, scans and photos), each with alt text saying what the page shows; or `{ content }` React pages (the product's own, or pages rendered by pdf.js). Never an `<iframe>` of the PDF: the browser's viewer has its own toolbar, names and colours.
 4. **Download whenever the file can be kept** (`downloadHref` with `fileName`); **Print** (`onPrint`) when people need paper. In a Modal put them in `ModalFooter` and leave them out of the viewer.
-5. **Loading and failure:** `loading` while pages are fetched; `error` with an EmptyState in its error variant (the CouldNotLoad illustration) and Download when the file cannot be shown.
+5. **Loading and failure:** `loading` while pages are fetched; `error` with an EmptyState of kind error (the CouldNotLoad illustration) and Download when the file cannot be shown.
 6. **Size:** the viewer fills the width it is given; the pages scroll within dialog-max-height (640), or the parent's height with `fill`. Thumbnails show from 640 wide; leave them on unless the space is tight (`thumbnails={false}`).
 7. **Words from the translation files** through `text`.
 
@@ -126,7 +126,7 @@ export function BrokenReport() {
       pages={[]}
       downloadHref="/files/medical-report.pdf"
       fileName="medical-report.pdf"
-      error={<EmptyState size="sm" variant="error" media={<CouldNotLoadIllustration />} title="We could not show this document" titleAs="h3" description="You can still download it." />}
+      error={<EmptyState size="sm" kind="error" media={<CouldNotLoadIllustration />} title="We could not show this document" titleAs="h3" description="You can still download it." />}
     />
   );
 }

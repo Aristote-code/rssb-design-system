@@ -78,6 +78,15 @@ function useSplit() {
   return split;
 }
 
+/** The Master-detail's own words, from the translation files. English by default. */
+export type MasterDetailText = {
+  /** The accessible name of the Drawer's close button below 1024: "Close" (Kinyarwanda "Funga", French "Fermer"). */
+  close: string;
+};
+export const defaultMasterDetailText: MasterDetailText = {
+  close: "Close",
+};
+
 export type MasterDetailProps = Omit<React.HTMLAttributes<HTMLDivElement>, "title" | "defaultValue"> & {
   /** The selected row's value (controlled). null: nothing selected. */
   value?: string | null;
@@ -97,15 +106,19 @@ export type MasterDetailProps = Omit<React.HTMLAttributes<HTMLDivElement>, "titl
   detailActions?: React.ReactNode;
   /** What the detail pane shows while nothing is selected: an EmptyState sm ("Select a claim"). */
   empty?: React.ReactNode;
-  /** The Drawer's close button name (translated). Default "Close". */
+  /** The Master-detail's own words (the Drawer's close button), from the translation files; English by default. */
+  text?: Partial<MasterDetailText>;
+  /** @deprecated Use text.close. Removed in the next minor version. */
   closeLabel?: string;
 };
 
 /** A queue of records and the selected one's details: side by side from 1024, the details in a Drawer below. */
 export const MasterDetail = React.forwardRef<HTMLDivElement, MasterDetailProps>(function MasterDetail(
-  { value: valueProp, defaultValue = null, onValueChange, list, detailTitle, detailDescription, detail, detailActions, empty, closeLabel, className, ...props },
+  { value: valueProp, defaultValue = null, onValueChange, list, detailTitle, detailDescription, detail, detailActions, empty, text: textProp, closeLabel, className, ...props },
   ref,
 ) {
+  // The words: text wins over the old closeLabel.
+  const text: MasterDetailText = { ...defaultMasterDetailText, ...(closeLabel !== undefined ? { close: closeLabel } : {}), ...textProp };
   const split = useSplit();
   const [inner, setInner] = React.useState<string | null>(defaultValue);
   const value = valueProp !== undefined ? valueProp : inner;
@@ -180,7 +193,7 @@ export const MasterDetail = React.forwardRef<HTMLDivElement, MasterDetailProps>(
               if (!open) setValue(null);
             }}
           >
-            <DrawerContent closeLabel={closeLabel}>
+            <DrawerContent text={{ close: text.close }}>
               <DrawerHeader>
                 <DrawerTitle>{detailTitle}</DrawerTitle>
                 {detailDescription ? <DrawerDescription>{detailDescription}</DrawerDescription> : null}

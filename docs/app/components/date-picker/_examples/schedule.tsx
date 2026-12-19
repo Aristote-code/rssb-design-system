@@ -38,7 +38,7 @@ export function ScheduleAppointment() {
             </ModalHeader>
             <ModalBody>
               <div className="flex flex-col gap-16">
-                {error ? <Alert variant="error" title={error} /> : null}
+                {error ? <Alert tone="error" title={error} /> : null}
                 <div className="flex flex-col gap-24 sm:flex-row">
                   <Calendar label="Appointment date" value={date} onChange={(d) => { setDate(d); setTime(null); setError(undefined); }} min={new Date()} isDateUnavailable={weekend} showToday={false} />
                   <div className="min-w-0 flex-1">

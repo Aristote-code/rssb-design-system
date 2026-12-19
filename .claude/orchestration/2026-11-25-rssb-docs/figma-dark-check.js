@@ -1,11 +1,13 @@
-// use_figma script (read-only): the dark-mode measurement for ONE component page. Replace __PAGE__ with the page id.
+// use_figma script (read-only): the dark-mode measurement for ONE component or foundation page. Replace __PAGE__ with the page id.
 // For every paired, visible, opaque paint in the light (03) and dark (04) frames it compares the dark value of the
 // light paint's variable with the dark frame's colour. Pass = mismatch 0 and structureDiffers 0. lightUnbound is the logo.
 const PAGE = "__PAGE__";
+// __PAIR__: the numbers of the light and dark frames, "03,04" when left as it is (component pages).
+const PAIR = "__PAIR__".startsWith("__") ? ["03", "04"] : "__PAIR__".split(",");
 const page = await figma.getNodeByIdAsync(PAGE);
 await figma.setCurrentPageAsync(page);
 const frames = page.children.filter((c) => c.type === "FRAME");
-const light = frames.find((f) => / \/ 03 /.test(f.name)), dark = frames.find((f) => / \/ 04 /.test(f.name));
+const light = frames.find((f) => f.name.includes(` / ${PAIR[0]} `)), dark = frames.find((f) => f.name.includes(` / ${PAIR[1]} `));
 const all = await figma.variables.getLocalVariablesAsync();
 const cols = await figma.variables.getLocalVariableCollectionsAsync();
 const colour = cols.find((c) => c.name === "Colour");

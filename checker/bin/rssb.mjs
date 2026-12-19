@@ -1,15 +1,17 @@
 #!/usr/bin/env node
 // rssb: check a product's code and screens against the RSSB design system, fix what is certain,
-// resolve a request to its layout, set a product up, copy components, or serve the MCP tools.
+// resolve a request to its layout, set a product up, copy components and see which copies are older
+// than the repository, or serve the MCP tools.
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { check, collectFiles, isUrl } from "../src/check.mjs";
 import { annotation, formatText, score, scoreFiles, summary } from "../src/findings.mjs";
 import { fixFiles } from "../src/fix.mjs";
 import { findLayout } from "../src/layout.mjs";
-import { add, init } from "../src/scaffold.mjs";
+import { add, init, status } from "../src/scaffold.mjs";
+import { VERSION } from "../src/version.mjs";
 
-const HELP = `rssb: the RSSB design system checker
+const HELP = `rssb: the RSSB design system checker, RSSB design system v${VERSION}
 
   rssb check <path|url>...   lint rules on files; render rules on a URL, an .html file, or with --render
       --render               also render .tsx screens (or open URLs) and run the render rules
@@ -31,6 +33,11 @@ const HELP = `rssb: the RSSB design system checker
   rssb layout "<prompt>"     the intent, layout, pattern and components for a request (--json)
   rssb init [dir]            copy tokens.css, the preset, cn and the AGENTS.md block (--force)
   rssb add <component>...    copy registry components into components/ui (--dir <dir>, --force)
+                             init and add start each copied file with a header line: the system
+                             version and the file's path in the repository
+  rssb status [dir]          the copied RSSB files, their version, and which are older than this
+                             repository, with the command that updates them (--json)
+  rssb version               the version of the RSSB design system in this repository
   rssb mcp                   the MCP server on stdio (for .mcp.json)
 
 Exit codes: 0 clean (below --fail-on), 1 findings, 2 usage or runtime error.`;
@@ -53,7 +60,7 @@ const failing = (findings, failOn) => (failOn === "never" ? [] : findings.filter
 
 async function cmdCheck(o) {
   if (!o._.length) throw usage("rssb check <path|url>...");
-  const res = await check(o._, { render: o.render, pattern: o.pattern, scope: o.scope, theme: o.theme ?? "light", axe: process.env.AXE_PATH });
+  const res = await check(o._, { render: o.render, pattern: o.pattern, scope: o.scope, theme: o.theme ?? "light" });
   if (!res.files.length && !res.urls.length) throw usage(`no files match ${o._.join(" ")}`);
   const ci = o.ci || process.env.GITHUB_ACTIONS === "true";
   const s = summary(res.findings);
@@ -122,7 +129,7 @@ async function cmdReport(o) {
         let shots = [];
         try {
           await renderTsx(file, { out: html, theme, title: `${name} (${tag})` });
-          const r = await checkPage(html, { shots: path.join(out, "shots"), label: `${name}-${tag}`, browser, theme, pattern, axe: process.env.AXE_PATH });
+          const r = await checkPage(html, { shots: path.join(out, "shots"), label: `${name}-${tag}`, browser, theme, pattern });
           findings.push(...r.findings.map((x) => ({ ...x, where: `${shown} ${x.selector}`, file: shown })));
           shots = r.shots;
         } catch (e) {
@@ -149,7 +156,7 @@ async function cmdReport(o) {
       console.log(`${label}: ${score(before.findings)}${after ? ` -> ${score(after.findings)}` : ""}${rebuild ? ` -> rebuild ${score(rebuild.findings)}` : ""} (${before.findings.length}${after ? ` -> ${after.findings.length}` : ""} findings, ${applied.length} fixes${fx?.rolledBack ? ", ROLLED BACK by the visual guard" : ""}; scale ${fx?.scale?.scale ?? "?"})`);
     }
     for (const u of o._.filter(isUrl)) {
-      const r = await checkPage(u, { shots: path.join(out, "shots"), label: u.replace(/\W+/g, "_"), browser, theme, scope: o.scope, pattern: o.pattern ?? null, axe: process.env.AXE_PATH });
+      const r = await checkPage(u, { shots: path.join(out, "shots"), label: u.replace(/\W+/g, "_"), browser, theme, scope: o.scope, pattern: o.pattern ?? null });
       screens.push({ name: u, file: u, pattern: o.pattern ?? null, before: r, after: null, applied: [] });
       console.log(`${u}: ${score(r.findings)} (${r.findings.length} findings)`);
     }
@@ -190,6 +197,28 @@ function cmdInit(o) {
   return 0;
 }
 
+function cmdStatus(o) {
+  const dir = path.resolve(o._[0] ?? ".");
+  if (!existsSync(dir)) throw usage(`rssb status [dir]: no such folder ${o._[0]}`);
+  const r = status(dir);
+  if (o.json) return console.log(JSON.stringify({ ...r, files: r.files.map((f) => ({ ...f, file: path.relative(dir, f.file) })) }, null, 2)), 0;
+  console.log(`RSSB design system v${r.version} (this repository)\n`);
+  const LABEL = { current: "up to date", older: "older", differs: "differs", newer: "newer", "no-source": "not in repo", "no-header": "no version" };
+  for (const f of r.files) console.log(`${LABEL[f.state].padEnd(12)} ${(f.version ? `v${f.version}` : "-").padEnd(8)} ${path.relative(process.cwd(), f.file).padEnd(36)} ${f.source}`);
+  const count = (s) => r.files.filter((f) => f.state === s).length;
+  const parts = Object.keys(LABEL).filter((s) => count(s)).map((s) => `${count(s)} ${LABEL[s]}`);
+  console.log(`\n${r.files.length} copied file(s)${parts.length ? `: ${parts.join(", ")}` : ""}.`);
+  if (count("differs")) console.log("differs: the content is not the repository's. Copy it again; never edit a copied file.");
+  if (count("no-header")) console.log("no version: copied by hand or before v0.1.0, so its version is unknown.");
+  if (r.update.length) console.log(`Update:\n${r.update.map((c) => `  ${c}`).join("\n")}`);
+  return 0;
+}
+
+function cmdVersion() {
+  console.log(`RSSB design system v${VERSION}`);
+  return 0;
+}
+
 function cmdAdd(o) {
   if (!o._.length) throw usage("rssb add <component>...");
   const r = add(o._, path.resolve(o.dir ?? "."), { force: o.force });
@@ -207,8 +236,9 @@ const usage = (m) => new Usage(m);
 
 const [cmd, ...rest] = process.argv.slice(2);
 const o = parseArgs(rest);
-const commands = { check: cmdCheck, fix: cmdFix, report: cmdReport, layout: cmdLayout, init: cmdInit, add: cmdAdd };
+const commands = { check: cmdCheck, fix: cmdFix, report: cmdReport, layout: cmdLayout, init: cmdInit, add: cmdAdd, status: cmdStatus, version: cmdVersion };
 try {
+  if (cmd === "--version") process.exit(cmdVersion());
   if (!cmd || cmd === "help" || cmd === "--help" || o.help) {
     console.log(HELP);
     process.exit(cmd ? 0 : 2);

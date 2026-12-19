@@ -116,7 +116,7 @@ export function RejectedClaim() {
     <div className="flex items-center gap-12">
       <FeaturedIcon icon="close-circle" tone="error" size="sm" />
       <span className="flex-1 text-caption-bold text-primary">CLM-2026-0131</span>
-      <Badge variant="error">Rejected</Badge>
+      <Badge tone="error">Rejected</Badge>
     </div>
   );
 }
@@ -175,4 +175,4 @@ export function ClaimRow() {
 }
 ```
 
-Fix: say the status in words beside it, with a Badge: `<Badge variant="error">Rejected</Badge>`. The icon is hidden from screen readers.
+Fix: say the status in words beside it, with a Badge: `<Badge tone="error">Rejected</Badge>`. The icon is hidden from screen readers.

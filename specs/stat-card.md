@@ -16,7 +16,7 @@ export function ToReview() {
 2. **In a list:** an unordered list with one list item (`className="grid"`) per card, in a grid (`sm:grid-cols-2 lg:grid-cols-4`), named by a heading or `aria-label`. Cards fill their cell; never fix their width or height.
 3. **Label** says what is counted and when ("Approved this month"); **value** is formatted as people read it ("RWF 4.2B", "94%", "1,046"), the same unit across a row.
 4. **Change** needs `trend` and `changeContext` ("vs last month"). No comparison, no change. The direction is the arrow and a hidden word, never the colour alone.
-5. **Tone by meaning:** `tone="positive"` when down is good (fewer overdue declarations), `"negative"` when up is bad, `"neutral"` for a count that is neither.
+5. **Tone by meaning:** `tone="success"` when down is good (fewer overdue declarations), `"error"` when up is bad, `"neutral"` for a count that is neither.
 6. **The number leads.** The card is a fill tile (`bg-subtle`, no edge, no shadow, `radius-xl`): the figure is the boldest thing in it, `heading-4` (32/38) from 640 and `hero-bold` below, in tabular figures. Never wrap a StatCard in a Card or give it an edge.
 7. **Icon** names the subject (document-text for applications, wallet-money for payments): a 20 outline icon on the label's line, 8 before it, in `icon-default`. Never a round two-tone disc. On every card in a row or on none. The comparison line ("12 vs last week") sits under the figure in `caption-regular`; on a phone the card keeps the same layout, so a row of figures stays short.
 8. **One action** at most, at the top end: a standalone sm Link ("View all"), or a ghost sm icon Button opening a Dropdown menu, named for the figure.
@@ -51,7 +51,7 @@ export function ApplicationFigures() {
 import { StatCard } from "@/components/ui/stat-card";
 
 export function Overdue() {
-  return <StatCard label="Overdue declarations" value="37" change="12" trend="down" tone="positive" changeContext="vs last month" />;
+  return <StatCard label="Overdue declarations" value="37" change="12" trend="down" tone="success" changeContext="vs last month" />;
 }
 ```
 
@@ -171,7 +171,19 @@ export function Wrong() {
 }
 ```
 
-Fix: `trend="down" tone="positive"`, and say what it is compared with in `changeContext`.
+Fix: `trend="down" tone="success"`, and say what it is compared with in `changeContext`.
+
+### The old tone values
+
+```tsx bad unknown-value
+import { StatCard } from "@/components/ui/stat-card";
+
+export function Overdue() {
+  return <StatCard label="Overdue declarations" value="37" change="12" trend="down" tone="positive" changeContext="vs last month" />;
+}
+```
+
+Fix: `tone="success"` (and `"error"` where `"negative"` was). The tone values are the same as every other component's; the old ones still work for one release, and `npm run lint:usage` names the new ones.
 
 ### Colour alone and a restyled value (review only)
 

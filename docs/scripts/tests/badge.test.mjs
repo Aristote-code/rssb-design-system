@@ -1,9 +1,9 @@
 // Badge checks, run by npm run test:components (or: npm run test:components -- --only badge).
-// Fixtures: /components/badge/fixtures, one [data-case] per variant x size, with and without the
+// Fixtures: /components/badge/fixtures, one [data-case] per tone x size, with and without the
 // icon, plus defaults, counts, long translated labels, a narrow row and pass-through attributes.
 // A badge is read-only (no WAI-ARIA pattern applies): it is a <span>, never focusable, with no role.
 // Covers element and keyboard (not in the tab order), sizes (24 / 28, 14/20 label at both, padding, radius),
-// the fixed icon per variant (aria-hidden, 16, gap 4, none for neutral), rendered colours
+// the fixed icon per tone (aria-hidden, 16, gap 4, none for neutral), rendered colours
 // against the source's colour table in both themes, one line that is never truncated, attributes
 // passed through, the docs page (every example in the rail and the markdown twin), console errors
 // and axe.
@@ -15,7 +15,7 @@ import { parseStateTable } from "../lib/state-table.mjs";
 const FIX = "/components/badge/fixtures";
 const PAGE = "/components/badge";
 const table = Object.fromEntries(parseStateTable(readFileSync(path.join(DOCS, "registry/ui/badge.tsx"), "utf8")).map((v) => [v.name, v.c]));
-const VARIANTS = ["neutral", "primary", "success", "warning", "error"];
+const TONES = ["neutral", "primary", "success", "warning", "error"];
 const ICONS = { neutral: null, primary: "clock", success: "status-success", warning: "status-warning", error: "status-error" };
 const SIZES = {
   sm: { h: 24, font: "14px", line: "20px", weight: "500", px: "8px", py: "2px", icon: 16 },
@@ -24,7 +24,7 @@ const SIZES = {
 
 section("SOURCE");
 await registryUsesPreset("badge");
-check(VARIANTS.every((v) => table[v]?.bg && table[v]?.fg), "the colour table has a fill and a label for every variant", [JSON.stringify(table)]);
+check(TONES.every((v) => table[v]?.bg && table[v]?.fg), "the colour table has a fill and a label for every tone", [JSON.stringify(table)]);
 check(Object.values(table).every((c) => !c.border && !c.bgHover && !c.bgDisabled), "no edge, hover or disabled colours: a badge is read-only");
 check(table.primary?.fg !== "text-link", "primary's label is not text-link (indigo text-link means a link)", [table.primary?.fg]);
 
@@ -91,8 +91,8 @@ section("ELEMENT AND KEYBOARD (read-only: no role, not focusable)");
     hit ||= await page.evaluate(() => !!document.activeElement?.closest('[data-rssb="badge"]'));
   }
   check(!hit, "Tab never moves focus to a badge");
-  const d = await badge(page, "default").evaluate((el) => ({ v: el.dataset.variant, s: el.dataset.size }));
-  check(d.v === "neutral" && d.s === "sm", "defaults: variant neutral, size sm", [JSON.stringify(d)]);
+  const d = await badge(page, "default").evaluate((el) => ({ t: el.dataset.tone, v: el.dataset.variant, s: el.dataset.size }));
+  check(d.t === "neutral" && d.v === "soft" && d.s === "sm", "defaults: tone neutral, variant soft, size sm", [JSON.stringify(d)]);
   const count = await page.locator('[data-case="count"]').evaluate((el) => el.textContent.replace(/\s+/g, " ").trim());
   check(count === "Messages 3 new", 'a count carries its noun for screen readers ("Messages 3 new")', [count]);
   await ctx.close();
@@ -102,7 +102,7 @@ section("SIZES (sm 24, md 28; 14/20 label at both; padding, radius-sm 4, no edge
 {
   const { ctx, page } = await open(browser, FIX);
   for (const [size, want] of Object.entries(SIZES))
-    for (const v of VARIANTS) {
+    for (const v of TONES) {
       const m = await metrics(badge(page, `${v}-${size}`));
       const ok = m.h === want.h && m.font === want.font && m.line === want.line && m.weight === want.weight && m.pl === want.px && m.pr === want.px && m.pt === want.py && m.pb === want.py && m.radius === "4px" && (m.border === "0px" || m.border === "");
       check(ok, `${v} ${size}: ${m.h} tall, ${m.font}/${m.line}/${m.weight}, padding ${m.pt} ${m.pl}, radius ${m.radius}, no edge`, [JSON.stringify(m)]);
@@ -110,11 +110,11 @@ section("SIZES (sm 24, md 28; 14/20 label at both; padding, radius-sm 4, no edge
   await ctx.close();
 }
 
-section("ICON (showIcon: the variant's own icon, aria-hidden, 16 at both sizes, 4 from the label)");
+section("ICON (showIcon: the tone's own icon, aria-hidden, 16 at both sizes, 4 from the label)");
 {
   const { ctx, page } = await open(browser, FIX);
   for (const size of Object.keys(SIZES))
-    for (const v of VARIANTS) {
+    for (const v of TONES) {
       const m = await metrics(badge(page, `${v}-${size}-icon`));
       const plain = await metrics(badge(page, `${v}-${size}`));
       if (!ICONS[v]) {
@@ -133,7 +133,7 @@ section("DOT (showDot: a 6 dot in an 8 box, label colour, text-muted for neutral
   const { ctx, page } = await open(browser, FIX);
   const muted = await page.evaluate(() => { const e = document.createElement("span"); e.style.color = "var(--rssb-text-muted)"; document.body.append(e); const c = getComputedStyle(e).color; e.remove(); return c; });
   for (const size of Object.keys(SIZES))
-    for (const v of VARIANTS) {
+    for (const v of TONES) {
       const d = await badge(page, `${v}-${size}-dot`).evaluate((el) => {
         const box = el.querySelector('[data-part="dot"]');
         const dot = box?.firstElementChild;
@@ -144,16 +144,16 @@ section("DOT (showDot: a 6 dot in an 8 box, label colour, text-muted for neutral
       const want = v === "neutral" ? muted : d?.fg;
       check(d && d.first && d.hidden === "true" && d.box === 8 && d.dot.join() === "6,6" && d.colour === want && d.h === SIZES[size].h && !d.icon, `${v} ${size}: a 6 dot in an 8 box, first, aria-hidden, ${v === "neutral" ? "text-muted" : "label colour"}, height kept`, [JSON.stringify(d)]);
     }
-  const statuses = await page.evaluate(() => Object.fromEntries([...document.querySelectorAll('[data-case^="status-"] [data-rssb="badge"]')].map((b) => [b.textContent, b.getAttribute("data-variant") + (b.querySelector('[data-part="dot"]') ? "+dot" : "")])));
+  const statuses = await page.evaluate(() => Object.fromEntries([...document.querySelectorAll('[data-case^="status-"] [data-rssb="badge"]')].map((b) => [b.textContent, b.getAttribute("data-tone") + (b.querySelector('[data-part="dot"]') ? "+dot" : "")])));
   const want = { pending: "neutral+dot", "in-review": "primary+dot", "changes-requested": "warning+dot", approved: "success+dot", rejected: "error+dot", paid: "success+dot" };
-  check(JSON.stringify(statuses) === JSON.stringify(want), `case statuses take their variant from badgeStatusVariants (${JSON.stringify(statuses)})`);
+  check(JSON.stringify(statuses) === JSON.stringify(want), `case statuses take their tone from badgeStatusTones (${JSON.stringify(statuses)})`);
   await ctx.close();
 }
 
 section("COLOURS (rendered against the colour table, light and dark)");
 for (const colorScheme of ["light", "dark"]) {
   const { ctx, page } = await open(browser, FIX, { colorScheme });
-  for (const v of VARIANTS) {
+  for (const v of TONES) {
     const m = await metrics(badge(page, `${v}-md`));
     const bg = await tokenColour(page, table[v].bg, "backgroundColor");
     const fg = await tokenColour(page, table[v].fg);
@@ -162,7 +162,7 @@ for (const colorScheme of ["light", "dark"]) {
   await ctx.close();
 }
 
-section("SOLID (appearance=\"solid\": every tone takes its strong fill with white text, at least 4.5:1)");
+section("SOLID (variant=\"solid\": every tone takes its strong fill with white text, at least 4.5:1)");
 for (const colorScheme of ["light", "dark"]) {
   const { ctx, page } = await open(browser, FIX, { colorScheme });
   const SOLID = [
@@ -175,7 +175,7 @@ for (const colorScheme of ["light", "dark"]) {
   for (const [v, bgT, fgT] of SOLID) {
     check(table[v].bgSolid === bgT && table[v].fgSolid === fgT, `${v}: the colour table names ${bgT} / ${fgT} for solid (${table[v].bgSolid} / ${table[v].fgSolid})`);
     const m = await metrics(badge(page, `solid-${v}`));
-    const app = await badge(page, `solid-${v}`).getAttribute("data-appearance");
+    const app = await badge(page, `solid-${v}`).getAttribute("data-variant");
     check(app === "solid" && m.bg === (await tokenColour(page, bgT, "backgroundColor")) && m.fg === (await tokenColour(page, fgT)), `${colorScheme} ${v} solid: fill ${bgT}, label ${fgT}`, [`got ${m.bg} / ${m.fg}`]);
     const ratio = await badge(page, `solid-${v}`).evaluate((el) => {
       const lum = (c) => {
@@ -214,7 +214,7 @@ for (const colorScheme of ["light", "dark"]) {
 }
 {
   const { ctx, page } = await open(browser, "/screens/record-detail/employer-sections");
-  const r = await page.evaluate(() => [...document.querySelectorAll('[data-rssb="badge"][data-appearance="solid"]')].map((b) => b.textContent));
+  const r = await page.evaluate(() => [...document.querySelectorAll('[data-rssb="badge"][data-variant="solid"]')].map((b) => b.textContent));
   check(r.length === 1 && r[0].includes("Declaration overdue"), `real page /screens/record-detail/employer-sections: one solid badge, on the record header (${r.join(", ")})`);
   await ctx.close();
 }

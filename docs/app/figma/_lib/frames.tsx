@@ -10,6 +10,7 @@
  * (.fd-lead), hairlines between sections, and components on large quiet stages with even gutters.
  * Nothing in the chrome is bold or black-on-white loud, so the components carry the contrast.
  */
+import { Fragment } from "react";
 import type * as React from "react";
 import { Badge } from "@/registry/ui/badge";
 import { Icon } from "@/registry/ui/icon";
@@ -103,7 +104,8 @@ export function Captioned({ caption, children }: { caption: React.ReactNode; chi
 /** A colour swatch for a token: its fill is the token itself, so it follows the theme. */
 export function Swatch({ token }: { token: TokenRef | undefined }) {
   if (!token?.var) return <span aria-hidden="true" className="inline-block size-icon-20 shrink-0 rounded-full border border-dashed border-strong" />;
-  const style = token.var.includes("shadow") ? { boxShadow: `var(${token.var})` } : { backgroundColor: `var(${token.var})` };
+  /* A gradient token is an image, so it is the swatch's background, not its colour. */
+  const style = token.var.includes("shadow") ? { boxShadow: `var(${token.var})` } : token.var.includes("gradient") ? { backgroundImage: `var(${token.var})` } : { backgroundColor: `var(${token.var})` };
   return <span aria-hidden="true" className="inline-block size-icon-20 shrink-0 rounded-full border border-solid border-default" style={style} />;
 }
 
@@ -252,7 +254,13 @@ const HERO_SIDE = "flex w-[calc(var(--rssb-space-64)_*_6.5)] shrink-0 flex-col g
 
 /** The hero illustration on its dark pill stage: a drawing (public/figma/<id>-hero.svg), not the
     component. The real component starts in the next frame. */
-export function HeroArt({ id, alt }: { id: string; alt: string }) {
+export function HeroArt({ id, alt, live }: { id: string; alt: string; /** A component with no hero art yet: its live specimen on the same dark stage. */ live?: React.ReactNode }) {
+  if (live)
+    return (
+      <div data-theme="dark" role="img" aria-label={alt} className="fd-art flex items-center justify-center p-48">
+        {live}
+      </div>
+    );
   return (
     <div data-theme="dark" className="fd-art">
       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -262,17 +270,34 @@ export function HeroArt({ id, alt }: { id: string; alt: string }) {
 }
 
 /** Three columns parted by hairlines: what it is, the component on its dark stage, what is inside. */
-export function HeroFrame({ spec, groupTitle, description, art, glance }: { spec: DocSpec; groupTitle: string; description: string[]; art: React.ReactNode; glance: Feature[] }) {
+export function HeroFrame({
+  spec,
+  groupTitle,
+  description,
+  art,
+  glance,
+  crumbs = ["Components", groupTitle],
+}: {
+  spec: DocSpec;
+  groupTitle: string;
+  description: string[];
+  art: React.ReactNode;
+  glance: Feature[];
+  /** Where the page sits, shown in the strip before its name (a foundation: ["Foundations"]). */
+  crumbs?: string[];
+}) {
   const f = frameOf(spec, "overview");
   return (
     <section data-frame={frameKey(f)} id={`frame-${f.slug}`} aria-label={`${spec.name} / ${f.n} ${f.title}`} className="figma-frame overflow-hidden rounded-xl bg-surface text-primary">
       <Strip
         right={
           <>
-            <span>Components</span>
-            <Icon name="arrow-right" size={16} className="text-icon-default" />
-            <span>{groupTitle}</span>
-            <Icon name="arrow-right" size={16} className="text-icon-default" />
+            {crumbs.map((c) => (
+              <Fragment key={c}>
+                <span>{c}</span>
+                <Icon name="arrow-right" size={16} className="text-icon-default" />
+              </Fragment>
+            ))}
             <span className="text-primary">{spec.name}</span>
           </>
         }
@@ -303,11 +328,14 @@ export function HeroFrame({ spec, groupTitle, description, art, glance }: { spec
             <h1 className="fd-soft m-0 text-heading-3 text-primary">{spec.name}</h1>
           </div>
           <div className="flex w-full flex-1 items-center">{art}</div>
-          <div className="flex flex-col items-center gap-12">
-            <Badge variant={spec.status === "approved" ? "success" : "neutral"} showDot>
-              {spec.status.charAt(0).toUpperCase() + spec.status.slice(1)}
-            </Badge>
-          </div>
+          {/* A foundation has no status of its own: no badge. */}
+          {spec.status ? (
+            <div className="flex flex-col items-center gap-12">
+              <Badge tone={spec.status === "approved" ? "success" : "neutral"} showDot>
+                {spec.status.charAt(0).toUpperCase() + spec.status.slice(1)}
+              </Badge>
+            </div>
+          ) : null}
         </div>
 
         <div className={`${HERO_SIDE} pe-64 ps-48`}>
@@ -659,7 +687,7 @@ export function PropertiesFrame({
 
 /* ---------- 06 spacing and tokens ---------- */
 
-const PARTS = ["background", "label", "border", "shadow", "outline"] as const;
+const PARTS = ["background", "veil", "fallback", "label", "border", "shadow", "outline"] as const;
 export const STATE_TITLES: Record<string, string> = {
   default: "Default",
   hover: "Hover",
@@ -672,12 +700,13 @@ export const STATE_TITLES: Record<string, string> = {
   checked: "Ticked",
   indeterminate: "Mixed",
   "read-only": "Read-only",
+  success: "Success",
 };
 
 export const titleOf = (name: string) => name.charAt(0).toUpperCase() + name.slice(1).replace(/-/g, " ");
 
 /* What each part of a colour token set is, in a designer's words. */
-const PART_TITLES: Record<string, string> = { background: "fill", label: "label", border: "edge", shadow: "shadow", outline: "focus ring" };
+const PART_TITLES: Record<string, string> = { background: "fill", veil: "veil over the fill", fallback: "solid fill without the gradient", label: "label", border: "edge", shadow: "shadow", outline: "focus ring" };
 
 /** A colour that draws nothing: "transparent", or a hex colour with zero alpha (eight digits ending in 00, as tokens.css writes it). */
 const isTransparent = (value: string | undefined) => value === "transparent" || /^#(?:[0-9a-f]{3}0|[0-9a-f]{6}00)$/i.test(value ?? "");
@@ -912,13 +941,16 @@ export function TokenTable({
               <h4 className="m-0 text-highlight-medium text-primary">{titleOf(v.name)}</h4>
             </div>
             <div className="flex h-[calc(var(--rssb-space-64)_*_2)] items-center justify-center rounded-lg bg-subtle p-24">{sample(v.name)}</div>
+            {(extra?.(v.name) ?? []).map((x) => (
+              <TokenLine key={x.part} part={x.part} token={x.token} />
+            ))}
           </div>
           <div className="flex min-w-0 flex-1 flex-col gap-32">
             {rows(states, 3).map((line) => (
               <div key={line[0]} className="flex gap-32">
                 {line.map((s) => (
                   <div key={s} className={`${COL} flex flex-col gap-12`}>
-                    <span className="border-b border-solid border-default pb-8 text-caption-medium text-primary">{STATE_TITLES[s] ?? s}</span>
+                    <span className="border-b border-solid border-default pb-8 text-caption-medium text-primary">{STATE_TITLES[s] ?? titleOf(s)}</span>
                     {PARTS.filter((part) => v.tokens[s]?.[part]).map((part) => (
                       <TokenLine key={part} part={title(part)} token={v.tokens[s][part]} />
                     ))}
@@ -1206,7 +1238,7 @@ export function ScreensFrame({ spec, screens }: { spec: DocSpec; screens: Screen
 
 /* ---------- 09 footer ---------- */
 
-export function FooterFrame({ spec, date }: { spec: DocSpec; date: string }) {
+export function FooterFrame({ spec, date, kind = "Component" }: { spec: DocSpec; date: string; /** What the page documents: "Component" or "Foundation". */ kind?: string }) {
   const f = frameOf(spec, "footer");
   return (
     <section data-frame={frameKey(f)} id={`frame-${f.slug}`} aria-label={`${spec.name} / ${f.n} ${f.title}`} className="figma-frame overflow-hidden rounded-xl bg-surface">
@@ -1220,7 +1252,7 @@ export function FooterFrame({ spec, date }: { spec: DocSpec; date: string }) {
         </div>
         <dl className="m-0 flex gap-64">
           <div className="flex flex-col gap-4">
-            <dt className="text-caption-regular text-muted">Component</dt>
+            <dt className="text-caption-regular text-muted">{kind}</dt>
             <dd className="m-0 text-content-accent text-primary">{spec.name}</dd>
           </div>
           <div className="flex flex-col gap-4">

@@ -37,7 +37,7 @@ export function BenefitsError() {
           <TableEmpty>
             <EmptyState media={<CouldNotLoadIllustration />}
               size="sm"
-              variant="error"
+              kind="error"
               titleAs="h3"
               title="We couldn't load benefits"
               description="Check your connection and try again."
@@ -58,7 +58,7 @@ export function BenefitsError() {
               <TableCell>{c.benefit}</TableCell>
               <TableCell align="end">{c.amount.toLocaleString("en-US")}</TableCell>
               <TableCell>
-                <Badge variant={c.status === "Approved" ? "success" : "primary"}>{c.status}</Badge>
+                <Badge tone={c.status === "Approved" ? "success" : "primary"}>{c.status}</Badge>
               </TableCell>
             </TableRow>
           ))

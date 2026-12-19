@@ -26,7 +26,7 @@ export function Example() {
 2. **The label names the task:** "Uploading payslip.pdf", "Sending payslips", "Downloading statement for 2024". Never "Upload in progress…" or a bare percent.
 3. **Value:** the percent by default; `valueText` for steps when they mean more ("2 of 3 files", "48 of 120 payslips"). It is the progressbar's spoken value too.
 4. **Hint while it runs:** time left in words, rounded up: "About 15 seconds left", "About 2 minutes left". Never "15s". Leave the hint out rather than guess. A long task may add one short instruction ("You can leave this page", "Keep this page open").
-5. **End with words.** `status="success"` with a past-tense hint ("Uploaded"); `status="error"` with what happened and how to fix it ("The file is larger than 5 MB. Choose a smaller file"). The bar keeps its colour: the status icon and the words carry the outcome, and they are announced once. Never a green or red bar alone.
+5. **End with words.** `tone="success"` with a past-tense hint ("Uploaded"); `tone="error"` with what happened and how to fix it ("The file is larger than 5 MB. Choose a smaller file"). The bar keeps its colour: the status icon and the words carry the outcome, and they are announced once. Never a green or red bar alone.
 6. **Let people stop it.** An upload or long batch gets a Button `variant="ghost"` `size="sm"` beside the bar, at the end of its label row ("Cancel upload", "Stop sending"), with `className="-my-8"` so the row keeps its height. It is composition, not a prop.
 7. **Size:** `md` (8, default) for one task; `sm` (4) when several bars stack in a list (claim attachments).
 8. **Fill the container.** The bar takes the width it is given; text wraps above and below it. Never fix its width.
@@ -69,7 +69,7 @@ export function SendingPayslips() {
 import { ProgressBar } from "@/components/ui/progress-bar";
 
 export function PayslipUploaded() {
-  return <ProgressBar status="success" label="payslip.pdf" value={100} hint="Uploaded" />;
+  return <ProgressBar tone="success" label="payslip.pdf" value={100} hint="Uploaded" />;
 }
 ```
 
@@ -79,7 +79,7 @@ export function PayslipUploaded() {
 import { ProgressBar } from "@/components/ui/progress-bar";
 
 export function ScanTooLarge() {
-  return <ProgressBar status="error" label="birth certificate scan.pdf" value={38} hint="The file is larger than 5 MB. Choose a smaller file" />;
+  return <ProgressBar tone="error" label="birth certificate scan.pdf" value={38} hint="The file is larger than 5 MB. Choose a smaller file" />;
 }
 ```
 
@@ -92,7 +92,7 @@ export function ClaimAttachments() {
   return (
     <ul className="grid gap-16">
       <li>
-        <ProgressBar size="sm" status="success" label="hospital invoice.pdf" value={100} hint="Uploaded" />
+        <ProgressBar size="sm" tone="success" label="hospital invoice.pdf" value={100} hint="Uploaded" />
       </li>
       <li>
         <ProgressBar size="sm" label="Uploading medical report.pdf" value={64} hint="About 15 seconds left" />
@@ -114,17 +114,29 @@ export function StatementDownload({ percent }: { percent: number }) {
 
 ## Bad examples, with the fix
 
-### A status that does not exist
+### A tone that does not exist
 
 ```tsx bad unknown-value
 import { ProgressBar } from "@/components/ui/progress-bar";
 
 export function Done() {
-  return <ProgressBar status="complete" label="payslip.pdf" value={100} hint="Uploaded" />;
+  return <ProgressBar tone="complete" label="payslip.pdf" value={100} hint="Uploaded" />;
 }
 ```
 
-Fix: `status="success"`.
+Fix: `tone="success"`.
+
+### The old prop name
+
+```tsx bad unknown-prop
+import { ProgressBar } from "@/components/ui/progress-bar";
+
+export function Failed() {
+  return <ProgressBar status="error" label="payslip.pdf" value={38} hint="The connection was lost. Upload the file again" />;
+}
+```
+
+Fix: `tone="error"` (and leave `tone` out, or `tone="primary"`, while it runs). The old name still works for one release, and `npm run lint:usage` names the new one.
 
 ### A colour prop
 
@@ -136,7 +148,7 @@ export function Done() {
 }
 ```
 
-Fix: `status="success"` with `hint="Uploaded"`: the icon and the words say it, the bar keeps its colour.
+Fix: `tone="success"` with `hint="Uploaded"`: the icon and the words say it, the bar keeps its colour.
 
 ### Recoloured and resized
 

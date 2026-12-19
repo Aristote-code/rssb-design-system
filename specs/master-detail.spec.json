@@ -112,12 +112,12 @@
       "description": "What the detail pane shows while nothing is selected: an EmptyState sm (\"Select a claim\")."
     },
     {
-      "name": "closeLabel",
-      "type": "string",
+      "name": "text",
+      "type": "Partial<MasterDetailText>",
       "default": null,
       "required": false,
       "source": "own",
-      "description": "The Drawer's close button name (translated). Default \"Close\"."
+      "description": "The Master-detail's own words (the Drawer's close button), from the translation files; English by default."
     },
     {
       "name": "className",
@@ -237,6 +237,19 @@
       }
     }
   ],
+  "words": {
+    "type": "MasterDetailText",
+    "defaults": "defaultMasterDetailText",
+    "provider": "MasterDetailTextProvider",
+    "items": [
+      {
+        "name": "close",
+        "type": "string",
+        "description": "The accessible name of the Drawer's close button below 1024: \"Close\" (Kinyarwanda \"Funga\", French \"Fermer\").",
+        "default": "Close"
+      }
+    ]
+  },
   "variants": [],
   "sizes": [],
   "states": [
@@ -333,7 +346,8 @@
     "onSelect": "onValueChange",
     "items": "list (MasterDetailList with MasterDetailItems)",
     "placeholder": "empty",
-    "actions": "detailActions"
+    "actions": "detailActions",
+    "closeLabel": "text={{ close: \"...\" }}"
   },
   "valueAliases": {},
   "htmlAttributes": [

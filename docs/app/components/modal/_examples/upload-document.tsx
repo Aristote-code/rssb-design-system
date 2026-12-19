@@ -16,7 +16,10 @@ export function UploadMedicalReport() {
   const timer = React.useRef<number | undefined>(undefined);
   // The body scrolls on short screens: keep the file's row in view as it appears and when it fails.
   const row = React.useRef<HTMLLIElement>(null);
-  React.useEffect(() => row.current?.scrollIntoView({ block: "nearest" }), [upload?.name, upload?.status]);
+  // In braces: newer Chromium returns a Promise from scrollIntoView, and React would call it as the cleanup.
+  React.useEffect(() => {
+    row.current?.scrollIntoView({ block: "nearest" });
+  }, [upload?.name, upload?.status]);
 
   const stop = () => window.clearInterval(timer.current);
   React.useEffect(() => stop, []);

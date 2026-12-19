@@ -103,12 +103,12 @@
       "description": "Draw the Menu button that opens the Side navigation drawer (inside a SideNavigationProvider, below 1024). Default true."
     },
     {
-      "name": "menuLabel",
-      "type": "string",
+      "name": "text",
+      "type": "Partial<TopBarText>",
       "default": null,
       "required": false,
       "source": "own",
-      "description": "The Menu button's visible word, from the translation files. Default \"Menu\"."
+      "description": "The words, from the translation files (text.menu, the Menu button's visible word); English by default."
     },
     {
       "name": "className",
@@ -201,12 +201,12 @@
           "description": "The languages offered. Default Kinyarwanda, English, Français."
         },
         {
-          "name": "label",
-          "type": "string",
-          "default": "Language",
+          "name": "text",
+          "type": "Partial<TopBarText>",
+          "default": null,
           "required": false,
           "source": "own",
-          "description": "The menu's heading and the start of the button's name (\"Language: English\"), from the translation files. Default \"Language\"."
+          "description": "The words, from the translation files (text.language, the menu's heading and the start of the button's name); English by default."
         },
         {
           "name": "setDocumentLang",
@@ -217,7 +217,10 @@
           "description": "Sets lang on <html> when the person picks a language. Default true."
         }
       ],
-      "htmlAttributes": null
+      "htmlAttributes": null,
+      "propAliases": {
+        "label": "text={{ language: \"...\" }}"
+      }
     },
     {
       "name": "TopBarNotifications",
@@ -236,25 +239,52 @@
           "description": "Unread notifications. Above 0, a dot shows on the bell and the count joins the button's name."
         },
         {
-          "name": "label",
-          "type": "string",
-          "default": "Notifications",
+          "name": "text",
+          "type": "Partial<TopBarText>",
+          "default": null,
           "required": false,
           "source": "own",
-          "description": "The button's name. Default \"Notifications\"; from the translation files."
-        },
-        {
-          "name": "countLabel",
-          "type": "string",
-          "default": "new",
-          "required": false,
-          "source": "own",
-          "description": "Read after the count: \"Notifications, 3 new\". Default \"new\"."
+          "description": "The words, from the translation files (text.notifications, the button's name; text.unread, read after it while some are unread); English by default."
         }
       ],
-      "htmlAttributes": null
+      "htmlAttributes": null,
+      "propAliases": {
+        "label": "text={{ notifications: \"...\" }}",
+        "countLabel": "text={{ unread: (count) => \"...\" }}"
+      }
     }
   ],
+  "words": {
+    "type": "TopBarText",
+    "defaults": "defaultTopBarText",
+    "provider": "TopBarTextProvider",
+    "items": [
+      {
+        "name": "menu",
+        "type": "string",
+        "description": "TopBar: the visible word on the Menu button that opens the Side navigation drawer: \"Menu\".",
+        "default": "Menu"
+      },
+      {
+        "name": "notifications",
+        "type": "string",
+        "description": "TopBarNotifications: the button's name: \"Notifications\" (Kinyarwanda \"Ubutumwa\").",
+        "default": "Notifications"
+      },
+      {
+        "name": "unread",
+        "type": "(count: number) => string",
+        "description": "TopBarNotifications: read after the name while some are unread: \"3 new\" gives \"Notifications, 3 new\".",
+        "default": "(count) => `${count} new`"
+      },
+      {
+        "name": "language",
+        "type": "string",
+        "description": "TopBarLanguage: the menu's heading and the start of the button's name (\"Language: English\").",
+        "default": "Language"
+      }
+    ]
+  },
   "variants": [],
   "sizes": [],
   "states": [
@@ -304,7 +334,7 @@
     },
     {
       "name": "children",
-      "description": "The actions at the end, in order: TopBarLanguage (value/defaultValue/onValueChange, languages, label), TopBarNotifications (count, label, countLabel), then the UserChip."
+      "description": "The actions at the end, in order: TopBarLanguage (value/defaultValue/onValueChange, languages, text), TopBarNotifications (count, text), then the UserChip."
     }
   ],
   "sharedTokens": [],
@@ -359,7 +389,8 @@
     "hotkey": "shortcut (on TopBarSearchTrigger)",
     "locale": "value (on TopBarLanguage)",
     "badge": "count (on TopBarNotifications)",
-    "unread": "count (on TopBarNotifications)"
+    "unread": "count (on TopBarNotifications)",
+    "menuLabel": "text={{ menu: \"...\" }}"
   },
   "valueAliases": {},
   "htmlAttributes": [

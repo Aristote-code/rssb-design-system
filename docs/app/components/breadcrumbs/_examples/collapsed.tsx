@@ -2,7 +2,7 @@ import { BreadcrumbItem, Breadcrumbs } from "@/registry/ui/breadcrumbs";
 
 export function CollapsedTrail() {
   return (
-    <Breadcrumbs label="Correction breadcrumb">
+    <Breadcrumbs text={{ navigation: "Correction breadcrumb" }}>
       <BreadcrumbItem href="#employers">Employers</BreadcrumbItem>
       <BreadcrumbItem href="#employers/EMP-104233">EMP-104233</BreadcrumbItem>
       <BreadcrumbItem href="#employers/EMP-104233/declarations">Declarations</BreadcrumbItem>

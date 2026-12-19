@@ -20,7 +20,7 @@ export function ContributionDetails() {
           </PopoverDetailRow>
           <PopoverDetailRow icon="calendar">Working period: 8 Aug 2020 to today</PopoverDetailRow>
           <PopoverStatusRow label="Status">
-            <Badge variant="warning">No contribution paid</Badge>
+            <Badge tone="warning">No contribution paid</Badge>
           </PopoverStatusRow>
         </PopoverBody>
         <PopoverFooter>

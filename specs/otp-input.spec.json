@@ -325,7 +325,7 @@
     {
       "name": "lg",
       "default": true,
-      "use": "48 cells (control-lg-height), feature-bold characters. The default: codes are mostly typed on phones, beside the lg Verify Button. 6 digits take 336 wide; on a narrower screen the cells shrink evenly to 40, and the row never wraps.",
+      "use": "48 cells (control-lg-height), feature-bold characters. The default. lg is the default because codes are mostly typed on phones, beside the lg Verify Button. 6 digits take 336 wide; on a narrower screen the cells shrink evenly to 40, and the row never wraps.",
       "height": {
         "token": "control-lg-height",
         "var": "--rssb-control-lg-height",

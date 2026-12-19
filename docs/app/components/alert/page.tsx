@@ -5,7 +5,7 @@ import { ComponentDocPage, type ComponentExample } from "@/components/docs/Compo
 import { CellText, Chip, DocTable } from "@/components/docs/DocTable";
 import { ExampleWidth } from "@/components/docs/ExampleWidth";
 import { Code } from "@/components/docs/Typography";
-import { alertIcons, alertIconColours, type AlertVariant } from "@/registry/ui/alert";
+import { alertIcons, alertIconColours, type AlertTone } from "@/registry/ui/alert";
 import { AlertStatuses } from "./_examples/hero";
 import { StatementsReady } from "./_examples/variant-info";
 import { ClaimSubmitted } from "./_examples/variant-success";
@@ -42,12 +42,12 @@ function source(file: string) {
 }
 
 const PARTS: { name: string; kind: string; what: string }[] = [
-  { name: "AlertVariant", kind: "type", what: '"info" | "success" | "warning" | "error".' },
+  { name: "AlertTone", kind: "type", what: '"info" | "success" | "warning" | "error".' },
   { name: "AlertLayout", kind: "type", what: '"inline" | "banner".' },
   { name: "AlertText", kind: "type", what: "The words the alert reads or prints: info, success, warning, error (the hidden status word) and dismiss." },
   { name: "defaultAlertText", kind: "const", what: 'English defaults: "Information", "Success", "Warning", "Error", "Dismiss".' },
-  { name: "alertIcons", kind: "const", what: "The status icon of each variant: status-info, status-success, status-warning, status-error." },
-  { name: "alertIconColours", kind: "const", what: "The icon colour of each variant: text-info, text-success, text-warning, text-error." },
+  { name: "alertIcons", kind: "const", what: "The status icon of each tone: status-info, status-success, status-warning, status-error." },
+  { name: "alertIconColours", kind: "const", what: "The icon colour of each tone: text-info, text-success, text-warning, text-error." },
 ];
 
 function Parts() {
@@ -66,14 +66,14 @@ function Parts() {
         }))}
       />
       <DocTable
-        caption="Alert variants: icon and colours"
+        caption="Alert tones: icon and colours"
         columns={[
-          { label: "Variant", width: "20%" },
+          { label: "Tone", width: "20%" },
           { label: "Icon", width: "30%" },
           { label: "Icon colour", width: "25%" },
           { label: "Fill", width: "25%" },
         ]}
-        rows={(Object.keys(alertIcons) as AlertVariant[]).map((v) => ({
+        rows={(Object.keys(alertIcons) as AlertTone[]).map((v) => ({
           key: v,
           cells: [<Chip key="v">{v}</Chip>, <Chip key="i">{alertIcons[v]}</Chip>, <Chip key="c">{alertIconColours[v]}</Chip>, <Chip key="f">{`bg-${v}-subtle`}</Chip>],
         }))}
@@ -88,7 +88,7 @@ import { Button } from "@/components/ui/button";
 export function OverdueNotice() {
   return (
     <Alert
-      variant="error"
+      tone="error"
       title="October contribution overdue"
       actions={<Button variant="link" size="sm">Pay 45,000 RWF</Button>}
     >
@@ -362,7 +362,7 @@ export default function AlertPage() {
         code: usageCode,
         intro: (
           <>
-            An alert stays on the page while its message applies. Choose the <Code>variant</Code> by meaning and the <Code>layout</Code> by scope: inline beside
+            An alert stays on the page while its message applies. Choose the <Code>tone</Code> by meaning and the <Code>layout</Code> by scope: inline beside
             the content it is about, a banner for the whole service or account.
           </>
         ),

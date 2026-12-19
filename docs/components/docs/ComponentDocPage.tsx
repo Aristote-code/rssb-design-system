@@ -35,11 +35,17 @@ type Spec = {
   summary: string;
   element: string;
   import: { dependencies: string[] };
+  /** The component whose props are the top-level props, when it is not the root export (DrawerContent for Drawer). */
+  propsOf?: string;
   props: { name: string; type: string; default: unknown; required: boolean; source: "own" | "inherited"; description: string }[];
+  /** The prop the variants describe, when it is not variant (Badge and Alert: tone; EmptyState: kind). */
+  variantsProp?: string;
   variants: { name: string; default: boolean; intent?: string; tokens: Record<string, { background: { token: string | null }; label: { token: string | null }; border?: { token: string | null } }> }[];
   sizes: { name: string; default: boolean; use: string }[];
   states: { name: string; trigger?: string; behaviour?: string }[];
   accessibility: string[];
+  /** The component's own words: its exported <Name>Text type, one item per key (the text prop). */
+  words?: { type: string; items: { name: string; type: string; description: string; default: string | null }[] };
 };
 
 export type ComponentExample = {
@@ -63,12 +69,27 @@ export function loadSpec(id: string): Spec {
 }
 
 const fmt = (v: unknown) => (v === null || v === undefined ? undefined : typeof v === "string" ? `"${v}"` : String(v));
-const propRow = (p: Spec["props"][number]): PropRow => ({
+const propRow = (p: Spec["props"][number], words?: Spec["words"]): PropRow => ({
   prop: p.name,
   type: p.type.split(" | "),
   ...(fmt(p.default) ? { default: fmt(p.default) } : {}),
   required: p.required,
-  description: p.description,
+  // The text prop names its keys, so the table says which words can be passed.
+  description:
+    p.name === "text" && words && p.type.includes(`Partial<${words.type}>`) ? (
+      <>
+        {p.description} Keys:{" "}
+        {words.items.map((w, i) => (
+          <Fragment key={w.name}>
+            {i > 0 ? ", " : ""}
+            <Code>{w.name}</Code>
+          </Fragment>
+        ))}
+        .
+      </>
+    ) : (
+      p.description
+    ),
 });
 
 export function ComponentDocPage({
@@ -90,6 +111,10 @@ export function ComponentDocPage({
 }) {
   const spec = loadSpec(id);
   const title = spec.title ?? spec.name;
+  // The component the props, matrices and code below are about, and the prop its variants set.
+  const main = spec.propsOf ?? spec.name;
+  const axis = spec.variantsProp ?? "variant";
+  const axisLabel = { variant: "variants", tone: "tones", kind: "kinds" }[axis] ?? `${axis} values`;
   const href = `/components/${id}`;
   const variants = spec.variants.map((v) => ({ id: v.name, label: v.name }));
   const sizes = spec.sizes.map((s) => ({ id: s.name, label: s.name }));
@@ -122,13 +147,13 @@ export function ComponentDocPage({
     ...(cell && states.length > 1 ? [{ id: "states", title: "States", level: 3 as const }] : []),
     ...(spec.accessibility.length ? [{ id: "accessibility", title: "Accessibility", level: 2 as const }] : []),
     { id: "api-reference", title: "API reference", level: 2 },
-    { id: `${id}-props`, title: spec.name, level: 3 },
+    { id: `${id}-props`, title: main, level: 3 },
     ...(api ? [{ id: `${id}-parts`, title: "Other parts", level: 3 as const }] : []),
   ];
 
   return (
     <DocPage href={href} toc={toc}>
-      <PageHeader eyebrow="Components" title={title} lead={spec.summary} />
+      <PageHeader eyebrow="Components" title={title} lead={spec.summary} status={spec.status} />
 
       <div className="mt-24">
         <ComponentPreview code={hero.code} label={title}>
@@ -171,13 +196,13 @@ export function ComponentDocPage({
             </>
           ))}
           code={(variants.length ? variants : [{ id: "default", label: "default" }])
-            .map((v) => sizes.map((s) => `<${spec.name}${v.id !== "default" ? ` variant="${v.id}"` : ""} size="${s.id}" />`).join("\n"))
+            .map((v) => sizes.map((s) => `<${main}${v.id !== "default" ? ` ${axis}="${v.id}"` : ""} size="${s.id}" />`).join("\n"))
             .join("\n\n")}
-          label={`${spec.name} variants by size`}
-          after={hasSizeTokens ? <SizeSpecTable component={`rssb-${id}`} caption={`${spec.name} size specification`} sizes={sizes} /> : undefined}
+          label={`${main} ${axisLabel} by size`}
+          after={hasSizeTokens ? <SizeSpecTable component={`rssb-${id}`} caption={`${main} size specification`} sizes={sizes} /> : undefined}
         >
           <VariantMatrix
-            caption={`${spec.name} variants by size`}
+            caption={`${main} ${axisLabel} by size`}
             rows={variants.length ? variants : [{ id: "default", label: "default" }]}
             columns={sizes}
             cell={(v, s) => cell({ variant: v, size: s })}
@@ -195,12 +220,12 @@ export function ComponentDocPage({
             </>
           ))}
           code={`// Hover, focus-visible and pressed follow the pointer and keyboard; the table draws them statically.`}
-          label={`${spec.name} states`}
+          label={`${main} states`}
           after={
             spec.variants.length ? (
               <DocTable
-                caption={`${spec.name} colour tokens by variant and state`}
-                columns={[{ label: "Variant · state", width: "28%" }, { label: "Fill", width: "38%" }, { label: "Label", width: "34%" }]}
+                caption={`${main} colour tokens by ${axis} and state`}
+                columns={[{ label: `${axis[0].toUpperCase()}${axis.slice(1)} · state`, width: "28%" }, { label: "Fill", width: "38%" }, { label: "Label", width: "34%" }]}
                 rows={spec.variants.flatMap((v) =>
                   Object.entries(v.tokens)
                     .filter(([state]) => state !== "focus-visible" && state !== "loading")
@@ -220,7 +245,7 @@ export function ComponentDocPage({
           }
         >
           <VariantMatrix
-            caption={`${spec.name} variants by state`}
+            caption={`${main} ${axisLabel} by state`}
             rows={variants.length ? variants : [{ id: "default", label: "default" }]}
             columns={states}
             cell={(v, s) => cell({ variant: v, state: s, forced: forced(v, s) })}
@@ -231,7 +256,7 @@ export function ComponentDocPage({
       {spec.accessibility.length > 0 && (
         <>
           <H2 id="accessibility">Accessibility</H2>
-          <Callout title="Accessibility" label={`Accessibility: ${spec.name}`}>
+          <Callout title="Accessibility" label={`Accessibility: ${main}`}>
             <ul className="list-disc pl-16">
               {spec.accessibility.map((a, i) => (
                 <li key={i}>{a}</li>
@@ -242,14 +267,14 @@ export function ComponentDocPage({
       )}
 
       <H2 id="api-reference">API reference</H2>
-      <H3 id={`${id}-props`}>{spec.name}</H3>
+      <H3 id={`${id}-props`}>{main}</H3>
       <P>
         Based on the <Code>{`<${spec.element}>`}</Code> element. Props marked with an asterisk are required.
       </P>
-      <PropsTable rows={own.map(propRow)} caption={`${spec.name} props`} />
+      <PropsTable rows={own.map((p) => propRow(p, spec.words))} caption={`${main} props`} />
       <InheritedProps
         from={`<${spec.element}>`}
-        rows={inherited.map(propRow)}
+        rows={inherited.map((p) => propRow(p))}
         note={
           <>
             Also accepts the global HTML attributes (such as <Code>id</Code>, <Code>className</Code> and <Code>data-*</Code>) and

@@ -66,7 +66,7 @@
     "title": "The page's <h1>, sentence case, highlight-medium.",
     "logo": "The product's logo, for a product without a Side navigation.",
     "search": "TopBarSearchTrigger (label says what can be found; shortcut letter for ⌘/Ctrl, default k), or a SearchField with hideLabel.",
-    "children": "The actions at the end, in order: TopBarLanguage (value/defaultValue/onValueChange, languages, label), TopBarNotifications (count, label, countLabel), then the UserChip."
+    "children": "The actions at the end, in order: TopBarLanguage (value/defaultValue/onValueChange, languages, text), TopBarNotifications (count, text), then the UserChip."
   },
   "inheritedProps": {
     "className": {
@@ -121,7 +121,17 @@
     "hotkey": "shortcut (on TopBarSearchTrigger)",
     "locale": "value (on TopBarLanguage)",
     "badge": "count (on TopBarNotifications)",
-    "unread": "count (on TopBarNotifications)"
+    "unread": "count (on TopBarNotifications)",
+    "menuLabel": "text={{ menu: \"...\" }}"
   },
-  "valueAliases": {}
+  "valueAliases": {},
+  "partPropAliases": {
+    "TopBarNotifications": {
+      "label": "text={{ notifications: \"...\" }}",
+      "countLabel": "text={{ unread: (count) => \"...\" }}"
+    },
+    "TopBarLanguage": {
+      "label": "text={{ language: \"...\" }}"
+    }
+  }
 }

@@ -30,7 +30,7 @@ export function CreateVoucher() {
             <div className="flex flex-col gap-16">
               <div className="flex flex-wrap items-center gap-8">
                 <span className="text-content-bold text-primary">Mugisha Eric</span>
-                <Badge variant="success">Eligible</Badge>
+                <Badge tone="success">Eligible</Badge>
               </div>
               <DescriptionList columns={2}>
                 {MEMBER.map(([term, value]) => (

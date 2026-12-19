@@ -4,10 +4,10 @@ export function ContributionStatuses() {
   return (
     <div className="flex flex-wrap items-center gap-8">
       <Badge>Not sent</Badge>
-      <Badge variant="primary">In review</Badge>
-      <Badge variant="success">Paid</Badge>
-      <Badge variant="warning">Due soon</Badge>
-      <Badge variant="error">Overdue</Badge>
+      <Badge tone="primary">In review</Badge>
+      <Badge tone="success">Paid</Badge>
+      <Badge tone="warning">Due soon</Badge>
+      <Badge tone="error">Overdue</Badge>
     </div>
   );
 }

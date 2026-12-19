@@ -33,7 +33,7 @@ export function ReviewEmail() {
       followUrl: "https://www.rssb.rw/applications/PA2502A014",
     }),
   );
-  return <EmailPreview from={{ name: "RSSB", address: "no-reply@rssb.rw" }} subject={email.subject} preheader={email.preheader} html={email.html} text={email.text} />;
+  return <EmailPreview from={{ name: "RSSB", address: "no-reply@rssb.rw" }} subject={email.subject} preheader={email.preheader} html={email.html} plainText={email.text} />;
 }`;
 
 export default function EmailPreviewPage() {

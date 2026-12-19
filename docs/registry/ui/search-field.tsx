@@ -81,6 +81,15 @@ const nativeSearchReset = [
   "[&::-webkit-search-results-decoration]:hidden",
 ].join(" ");
 
+/** The Search field's own words, from the translation files. English by default. */
+export type SearchFieldText = {
+  /** The accessible name of Clear: "Clear search", or what is searched ("Clear member search"). Left out, FieldTextProvider's clearSearch. */
+  clear: string;
+};
+export const defaultSearchFieldText: SearchFieldText = {
+  clear: "Clear search",
+};
+
 export type SearchFieldProps = Omit<
   React.InputHTMLAttributes<HTMLInputElement>,
   "size" | "type" | "value" | "defaultValue" | "required" | "readOnly" | "disabled" | "children"
@@ -107,7 +116,9 @@ export type SearchFieldProps = Omit<
   onSearch?: (value: string) => void;
   /** Runs after Clear or Escape empties the box (onValueChange has already run with ""). */
   onClear?: () => void;
-  /** Accessible name of Clear when it should name what is searched ("Clear member search"). Defaults to clearSearch from FieldTextProvider ("Clear search"), so one provider translates it. */
+  /** The Search field's own words (Clear's name), from the translation files. Without text.clear, Clear takes clearSearch from FieldTextProvider ("Clear search"), so one provider translates it. */
+  text?: Partial<SearchFieldText>;
+  /** @deprecated Use text.clear. Removed in the next minor version. */
   clearLabel?: string;
   /** The label of a submit Button beside the box, a verb ("Search", "Find member"). Leave it out for a live search that filters as people type. */
   submitLabel?: string;
@@ -121,10 +132,10 @@ export type SearchFieldProps = Omit<
 
 type ControlProps = Omit<
   SearchFieldProps,
-  "label" | "hideLabel" | "hint" | "error" | "invalid" | "disabled" | "landmark" | "className" | "style" | "size" | "clearLabel" | "submitVariant"
+  "label" | "hideLabel" | "hint" | "error" | "invalid" | "disabled" | "landmark" | "className" | "style" | "size" | "text" | "clearLabel" | "submitVariant"
 > & {
   size: ControlSize;
-  clearLabel: string;
+  clearName: string;
   submitVariant: SearchSubmitVariant;
 };
 
@@ -137,7 +148,7 @@ const SearchControl = React.forwardRef<HTMLInputElement, ControlProps>(function 
     onValueChange,
     onSearch,
     onClear,
-    clearLabel,
+    clearName,
     submitLabel,
     submitVariant,
     onChange,
@@ -189,7 +200,7 @@ const SearchControl = React.forwardRef<HTMLInputElement, ControlProps>(function 
     <FieldAction
       size={size}
       icon="close-circle"
-      aria-label={clearLabel}
+      aria-label={clearName}
       aria-controls={field.id}
       // A pointer press keeps focus in the box; from the keyboard, focus goes back to the box below.
       onMouseDown={(event) => event.preventDefault()}
@@ -279,6 +290,7 @@ export const SearchField = React.forwardRef<HTMLInputElement, SearchFieldProps>(
     size = "md",
     disabled = false,
     landmark = true,
+    text: textProp,
     clearLabel,
     submitVariant = "primary",
     id,
@@ -288,7 +300,9 @@ export const SearchField = React.forwardRef<HTMLInputElement, SearchFieldProps>(
   },
   ref,
 ) {
-  const text = useFieldText();
+  const fieldText = useFieldText();
+  // Clear's name: text wins over the old clearLabel; then the form controls' words.
+  const clear = textProp?.clear ?? clearLabel ?? fieldText.clearSearch;
   const auto = React.useId();
   const controlId = id ?? `${auto}-search`;
   // Field names its label `${controlId}-label`: the landmark takes its name from it.
@@ -312,7 +326,7 @@ export const SearchField = React.forwardRef<HTMLInputElement, SearchFieldProps>(
       style={style}
     >
       <Field label={label} hideLabel={hideLabel} hideNecessity hint={hint} error={error} invalid={invalid} disabled={disabled} controlId={controlId}>
-        <SearchControl ref={ref} size={size} clearLabel={clearLabel ?? text.clearSearch} submitVariant={submitVariant} {...props} />
+        <SearchControl ref={ref} size={size} clearName={clear} submitVariant={submitVariant} {...props} />
       </Field>
     </Root>
   );

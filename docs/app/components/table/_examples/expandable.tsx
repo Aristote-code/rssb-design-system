@@ -75,7 +75,7 @@ export function SurvivorBeneficiaries() {
                 <TableCell>{b.relation}</TableCell>
                 <TableCell align="end">{b.share}</TableCell>
                 <TableCell>
-                  <Badge variant={b.status === "Verified" ? "success" : "warning"}>{b.status}</Badge>
+                  <Badge tone={b.status === "Verified" ? "success" : "warning"}>{b.status}</Badge>
                 </TableCell>
               </TableRow>
               <TableExpandedRow id={panel} expanded={expanded}>

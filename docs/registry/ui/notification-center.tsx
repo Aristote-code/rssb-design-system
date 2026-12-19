@@ -309,7 +309,7 @@ export function NotificationCenter({
     <>
       <Primitive.Root open={open && !phone} onOpenChange={setOpen} modal={false}>
         <Primitive.Trigger asChild aria-haspopup="dialog" aria-expanded={open}>
-          <TopBarNotifications ref={bell} count={unreadCount} label={text.title} countLabel={text.countLabel} data-part="bell" />
+          <TopBarNotifications ref={bell} count={unreadCount} text={{ notifications: text.title, unread: (n) => `${n} ${text.countLabel}` }} data-part="bell" />
         </Primitive.Trigger>
         <Primitive.Portal>
           <Primitive.Content
@@ -360,7 +360,7 @@ export function NotificationCenter({
         </Primitive.Portal>
       </Primitive.Root>
       <Drawer open={open && phone} onOpenChange={setOpen}>
-        <DrawerContent ref={sheetRef} size="sm" closeLabel={text.close} data-layout="sheet">
+        <DrawerContent ref={sheetRef} size="sm" text={{ close: text.close }} data-layout="sheet">
           <DrawerHeader>
             <DrawerTitle>{text.title}</DrawerTitle>
             {markAllButton(() => sheetRef.current) ? <div className="flex">{markAllButton(() => sheetRef.current)}</div> : null}

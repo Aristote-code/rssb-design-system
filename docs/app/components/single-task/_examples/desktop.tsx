@@ -33,7 +33,7 @@ export function LifeCertificate() {
   return (
     <>
       <PageHeader title="Send your life certificate" description="Once a year, so we keep paying your pension." />
-      <Alert variant="warning" title="Due by 31 December 2026">
+      <Alert tone="warning" title="Due by 31 December 2026">
         If we do not have it by then, your pension payments pause until you send it.
       </Alert>
       <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-24">

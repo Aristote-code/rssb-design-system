@@ -1,0 +1,56 @@
+# Runs every design-system check (docs/scripts/verify.mjs: tokens, contrast, icons, specs, docs,
+# lint, the checker, the build, the browser tests with axe, the static export and llms.txt) on every
+# pull request and on every push to main. A failure uploads the test output.
+name: verify
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: docs
+    env:
+      # The helper tests fake its brain at this address (scripts/tests/helper-flow.test.mjs); the build
+      # must point the helper there, as a local build does. Nothing answers on it in CI but the fake.
+      NEXT_PUBLIC_HELPER_URL: http://localhost:3341
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: docs/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Chromium for Playwright
+        run: npx playwright install --with-deps chromium
+
+      - name: Verify
+        run: npm run verify 2>&1 | tee verify.log; exit "${PIPESTATUS[0]}"
+        shell: bash
+
+      - name: Upload the test output
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verify-output
+          path: docs/verify.log
+          if-no-files-found: ignore
+          retention-days: 14

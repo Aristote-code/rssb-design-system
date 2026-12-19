@@ -13,7 +13,7 @@ export function FieldRecordPhone() {
       <PageHeader
         icon="profile-circle"
         title="Kamikazi Eliane"
-        badge={<Badge size="md" variant="success" showIcon>Receiving pension</Badge>}
+        badge={<Badge size="md" tone="success" showIcon>Receiving pension</Badge>}
         meta={["10467015E"]}
       />
       <DescriptionList aria-label="Pension">

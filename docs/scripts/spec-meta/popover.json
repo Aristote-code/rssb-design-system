@@ -42,7 +42,7 @@
     }
   },
   "slots": {
-    "children": "PopoverTrigger (one RSSB Button), then PopoverContent: title (names the dialog, content-bold), optional description (caption-regular, text-secondary), the interactive body, an optional footer of sm Buttons (safe choice first, inside PopoverClose; main action last) and the close button (showClose, named by closeLabel)."
+    "children": "PopoverTrigger (one RSSB Button), then PopoverContent: title (names the dialog, content-bold), optional description (caption-regular, text-secondary), the interactive body, an optional footer of sm Buttons (safe choice first, inside PopoverClose; main action last) and the close button (showClose, named by text.close)."
   },
   "inheritedProps": {},
   "accessibility": [
@@ -81,5 +81,13 @@
     "arrow": "nothing: the panel has no arrow",
     "width": "nothing: 320, or the room on screen"
   },
-  "valueAliases": {}
+  "valueAliases": {},
+  "partPropAliases": {
+    "PopoverContent": {
+      "closeLabel": "text={{ close: \"...\" }}"
+    },
+    "PopoverHeader": {
+      "closeLabel": "text={{ close: \"...\" }}"
+    }
+  }
 }

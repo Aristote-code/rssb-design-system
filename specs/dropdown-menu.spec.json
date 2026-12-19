@@ -1,5 +1,6 @@
 {
-  "name": "DropdownMenuItem",
+  "name": "DropdownMenu",
+  "propsOf": "DropdownMenuItem",
   "title": "Dropdown menu",
   "id": "dropdown-menu",
   "status": "approved",
@@ -22,7 +23,7 @@
     "dark": "PROPOSAL, not yet in Figma (tokens/PROPOSALS.md section 1). Use the semantic tokens; never hard-code a dark value."
   },
   "import": {
-    "statement": "import { DropdownMenuItem } from \"@/components/ui/dropdown-menu\";",
+    "statement": "import { DropdownMenu } from \"@/components/ui/dropdown-menu\";",
     "path": "@/components/ui/dropdown-menu",
     "registry": "docs/registry/ui/dropdown-menu.tsx",
     "howToInstall": "Copy docs/registry/ui/dropdown-menu.tsx to components/ui/dropdown-menu.tsx unchanged.",

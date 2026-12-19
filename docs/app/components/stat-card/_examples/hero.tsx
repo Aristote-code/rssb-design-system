@@ -13,7 +13,7 @@ export function ApplicationFigures() {
         <StatCard icon="tick-circle" label="Approved this month" value="312" change="8%" trend="up" changeContext="vs last month" />
       </li>
       <li className="grid">
-        <StatCard icon="close-circle" label="Rejected this month" value="19" change="4" trend="down" tone="positive" changeContext="vs last month" />
+        <StatCard icon="close-circle" label="Rejected this month" value="19" change="4" trend="down" tone="success" changeContext="vs last month" />
       </li>
     </ul>
   );

@@ -2,7 +2,7 @@
 
 import { AppShell } from "@/registry/ui/app-shell";
 import { BreadcrumbItem, Breadcrumbs } from "@/registry/ui/breadcrumbs";
-import { Badge, badgeStatusVariants, type BadgeStatus } from "@/registry/ui/badge";
+import { Badge, badgeStatusTones, type BadgeStatus } from "@/registry/ui/badge";
 import { Button } from "@/registry/ui/button";
 import { DropdownMenuItem } from "@/registry/ui/dropdown-menu";
 import { PageHeader } from "@/registry/ui/page-header";
@@ -26,7 +26,7 @@ const CASES: { id: string; member: string; benefit: string; received: string; st
 
 /* A docs preview: contained draws the shell in this box, and the ids, names and the h2 title keep
    the docs page's own landmarks and outline. On a product screen leave contained, mainId,
-   navigationLabel, the Breadcrumbs label, text and titleAs out. */
+   text, the Breadcrumbs text and titleAs out. */
 export function ClaimsOfficerQueue() {
   return (
     <div className="h-[calc(var(--rssb-space-64)_*_10)] w-full overflow-hidden rounded-lg border border-solid border-default">
@@ -35,8 +35,7 @@ export function ClaimsOfficerQueue() {
         variant="staff"
         persistCollapsed={false}
         mainId="hero-main"
-        navigationLabel="Claims desk"
-        text={{ main: "Claims desk page" }}
+        text={{ main: "Claims desk page", navigation: "Claims desk" }}
         navigation={
           <>
             <SideNavigationHeader logo={<img src="/rssb-logo.svg" alt="" />}
@@ -79,7 +78,7 @@ export function ClaimsOfficerQueue() {
         topBar={
           <TopBar
             breadcrumbs={
-              <Breadcrumbs label="Claims desk breadcrumb">
+              <Breadcrumbs text={{ navigation: "Claims desk breadcrumb" }}>
                 <BreadcrumbItem>My queue</BreadcrumbItem>
               </Breadcrumbs>
             }
@@ -123,7 +122,7 @@ export function ClaimsOfficerQueue() {
                 <TableCell>{c.benefit}</TableCell>
                 <TableCell>{c.received}</TableCell>
                 <TableCell>
-                  <Badge variant={badgeStatusVariants[c.status]} showDot>
+                  <Badge tone={badgeStatusTones[c.status]} showDot>
                     {c.label}
                   </Badge>
                 </TableCell>

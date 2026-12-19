@@ -4,16 +4,16 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import readline from "node:readline";
-import { CHECKER, DOCS, ROOT, SPECS } from "./paths.mjs";
+import { DOCS, ROOT, SPECS } from "./paths.mjs";
+import { VERSION } from "./version.mjs";
 
-const pkg = JSON.parse(readFileSync(path.join(CHECKER, "package.json"), "utf8"));
 const PROTOCOLS = ["2025-06-18", "2025-03-26", "2024-11-05"];
 
 const str = (description) => ({ type: "string", description });
 export const TOOLS = [
   { name: "rssb_find_layout", description: "Resolve a screen request to the closest intent of the RSSB catalogue: its layout (L1 to L12), its pattern, the components to build from and the pattern's Don'ts. Steps 1 and 2 of the resolution procedure. A weak match says to leave an RSSB-GAP marker.", inputSchema: { type: "object", properties: { prompt: str("What the screen is for, in the user's words") }, required: ["prompt"] } },
   { name: "rssb_check_code", description: "Static check of RSSB product code (React/Tailwind or CSS): the lint-usage rules plus the global/ and pattern/ rules that can be read from the source. Pass code (with a filename for its type) or paths. Returns findings { rule, severity, where, found, expected, fix } and a score.", inputSchema: { type: "object", properties: { code: str("Source text to check"), filename: str("Name of the code's file, e.g. app/claims/page.tsx (default screen.tsx)"), paths: { type: "array", items: { type: "string" }, description: "Files, folders or globs to check instead of code" }, pattern: str("The pattern the screen follows (list-page, dashboard ...); detected when left out") } } },
-  { name: "rssb_check_url", description: "Render check of a running screen (a local dev server or a URL) in Chromium at 1440 and 390: computed colours against tokens, spacing, radius, type, control heights, contrast, focus, headings, main, skip link, overlays, and axe when AXE_PATH is set.", inputSchema: { type: "object", properties: { url: str("http(s) URL or a local .html file"), scope: str("CSS selector to limit the colour, spacing and focus rules to"), theme: { type: "string", enum: ["light", "dark"] }, pattern: str("The pattern the screen follows") }, required: ["url"] } },
+  { name: "rssb_check_url", description: "Render check of a running screen (a local dev server or a URL) in Chromium at 1440 and 390: computed colours against tokens, spacing, radius, type, control heights, contrast, focus, headings, main, skip link, overlays, and axe-core's WCAG 2.2 A and AA rules.", inputSchema: { type: "object", properties: { url: str("http(s) URL or a local .html file"), scope: str("CSS selector to limit the colour, spacing and focus rules to"), theme: { type: "string", enum: ["light", "dark"] }, pattern: str("The pattern the screen follows") }, required: ["url"] } },
   { name: "rssb_fix", description: "Apply the safe mechanical fixes. A file in stock Tailwind units (p-4 = 16px, text-sm, bg-white) is translated whole to the RSSB classes of the same value (p-16, text-caption-regular, bg-surface), never snapped; the scale found is returned. Also: colour literal to its token class, off-scale spacing to the nearest step, raw table to Table parts, raw button to Button, another icon library to Icon, truncate and uppercase removed, focus ring kept, z-index tokens). uppercase status words in sentence case, restyling classes removed from RSSB components. With paths, each file is rendered before and after and rolled back when it got smaller (rolledBack, with the reasons). It never rebuilds a screen: that is the skill's check-and-fix mode. Pass code (returns the fixed code) or paths (fixed in place unless write is false).", inputSchema: { type: "object", properties: { code: str("Source text to fix"), filename: str("Name of the code's file (default screen.tsx)"), paths: { type: "array", items: { type: "string" } }, write: { type: "boolean", description: "Write fixed paths back (default true)" } } } },
   { name: "rssb_get_component", description: "A component's machine spec (props, values, sizes, states, tokens, a11y), its rules and good and bad examples (specs/<id>.md), and the registry source to copy.", inputSchema: { type: "object", properties: { id: str("Component id or name: button, Button, date-picker"), source: { type: "boolean", description: "Include the registry source (default true)" } }, required: ["id"] } },
   { name: "rssb_get_pattern", description: "A pattern's page for agents (specs/<pattern>.md): its layout, components, Don'ts with rule ids, anatomy, states and examples. Without id: the list of patterns and the global rules.", inputSchema: { type: "object", properties: { id: str("Pattern id: list-page, review-and-decide, dashboard ...") } } },
@@ -44,7 +44,7 @@ async function callTool(name, args = {}) {
       const { checkPage } = await import("./render.mjs");
       const { score, summary } = await import("./findings.mjs");
       if (!args.url) throw new Error("url is required");
-      const r = await checkPage(args.url, { scope: args.scope, theme: args.theme ?? "light", pattern: args.pattern ?? null, axe: process.env.AXE_PATH });
+      const r = await checkPage(args.url, { scope: args.scope, theme: args.theme ?? "light", pattern: args.pattern ?? null });
       return text({ score: score(r.findings), summary: summary(r.findings), findings: r.findings });
     }
     case "rssb_fix": {
@@ -97,7 +97,7 @@ function resolveComponent(idOrName) {
   if (existsSync(path.join(SPECS, `${kebab}.spec.json`))) return kebab;
   for (const f of readdirSync(SPECS).filter((x) => x.endsWith(".spec.json"))) {
     const s = JSON.parse(readFileSync(path.join(SPECS, f), "utf8"));
-    if (s.name === idOrName || (s.parts ?? []).some((p) => (p.name ?? p) === idOrName)) return f.replace(".spec.json", "");
+    if (s.name === idOrName || s.propsOf === idOrName || (s.parts ?? []).some((p) => (p.name ?? p) === idOrName)) return f.replace(".spec.json", "");
   }
   return null;
 }
@@ -116,7 +116,7 @@ export async function handle(msg) {
   const reply = (result) => ({ jsonrpc: "2.0", id, result });
   switch (method) {
     case "initialize":
-      return reply({ protocolVersion: PROTOCOLS.includes(params?.protocolVersion) ? params.protocolVersion : PROTOCOLS[0], capabilities: { tools: { listChanged: false }, resources: { listChanged: false } }, serverInfo: { name: "rssb", version: pkg.version }, instructions: "RSSB design system. Before building a screen call rssb_find_layout; build only from the components it names (rssb_get_component); after each screen call rssb_check_code (and rssb_check_url when it runs), then rssb_fix, and fix the rest by hand." });
+      return reply({ protocolVersion: PROTOCOLS.includes(params?.protocolVersion) ? params.protocolVersion : PROTOCOLS[0], capabilities: { tools: { listChanged: false }, resources: { listChanged: false } }, serverInfo: { name: "rssb", version: VERSION }, instructions: "RSSB design system. Before building a screen call rssb_find_layout; build only from the components it names (rssb_get_component); after each screen call rssb_check_code (and rssb_check_url when it runs), then rssb_fix, and fix the rest by hand." });
     case "ping":
       return reply({});
     case "tools/list":

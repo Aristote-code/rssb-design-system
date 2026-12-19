@@ -37,7 +37,7 @@ export function ReviewNoDocuments() {
 export function ReviewOwnCase() {
   return (
     <div className="flex flex-col gap-16">
-      <Alert variant="info" title="You prepared this case">
+      <Alert tone="info" title="You prepared this case">
         Another officer must approve it. It is in the approval queue of the benefits team.
       </Alert>
       <ActionFooter>
@@ -52,7 +52,7 @@ export function ReviewOwnCase() {
 /* Someone else has the case open: read only until they close it. */
 export function ReviewLocked() {
   return (
-    <Alert variant="warning" title="Mukamana Grace has this case open">
+    <Alert tone="warning" title="Mukamana Grace has this case open">
       Since 10:12. You can read it; the decision is hers until she closes it.
     </Alert>
   );
@@ -61,7 +61,7 @@ export function ReviewLocked() {
 /* The decision did not save: the Modal stays open with the note kept, and says what to do. */
 export function ReviewSaveFailed() {
   return (
-    <Alert variant="error" title="The decision was not saved" live="assertive">
+    <Alert tone="error" title="The decision was not saved" live="assertive">
       Check your connection and press Approve claim again. Your note is kept.
     </Alert>
   );

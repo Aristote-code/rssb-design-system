@@ -30,7 +30,7 @@ export function ContributionFilters() {
       </p>
       {shown.length === 0 ? (
         <EmptyState media={<NoResultsIllustration />}
-          variant="no-results"
+          kind="no-results"
           title="No payments match these filters"
           description="There is no pending payment for March 2025. Remove a filter to see more."
           actions={active.map((f) => (

@@ -17,7 +17,7 @@
 //    FieldsetReset: fields inside show their own "(Optional)" and error; disabled carries through.
 // 4. FieldTextProvider: translated "(Facultatif)" and "Erreur :"; one provider translates every form
 //    control (ErrorSummary, Input, CheckboxGroup, SearchField, Textarea, OtpInput).
-// 5. No console errors on the page and fixtures; axe on the Field page (AXE_PATH).
+// 5. No console errors on the page and fixtures; axe on the Field page.
 import { axe, check, done, loadPlaywright, noConsoleErrors, open, registryUsesPreset, section } from "./_lib.mjs";
 
 const PAGE = "/components/field";

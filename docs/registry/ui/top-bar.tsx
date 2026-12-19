@@ -8,7 +8,10 @@
  * takes its short form, one back link to the parent, on a row of its own under the controls.
  *
  * With a breadcrumb, from 1024, the bar has three places: the trail at the start, the search on the
- * bar's true centre (equal side columns), the notifications, language and User chip at the end.
+ * bar's true centre (equal side columns), the notifications, language and User chip at the end. When
+ * the start is too narrow for the trail even with its parents folded (the current page would get less
+ * than 160, or a parent would run under the search), the bar leaves the trail out; the page's own
+ * heading still says where the person is.
  *
  * In the App shell (from 1024) the bar is a thin strip on the canvas (bg-canvas): no fill, no line,
  * space-16 above and below its controls; the search and the User chip take bg-surface there (the
@@ -103,6 +106,33 @@ const colours = {
   },
 };
 
+/* The current page's least width in the bar's trail (specs/top-bar.md): below it, with every parent
+   folded, the trail is left out. */
+const TRAIL_CURRENT_MIN = 160;
+
+/* useLayoutEffect in the browser, nothing on the server (the trail is measured after it is drawn). */
+const useIsoLayoutEffect = typeof window === "undefined" ? () => {} : React.useLayoutEffect;
+
+/* ---- Words -------------------------------------------------------------------------------------- */
+
+/** The Top bar's own words, from the translation files. English by default. Each part takes the keys it shows. */
+export type TopBarText = {
+  /** TopBar: the visible word on the Menu button that opens the Side navigation drawer: "Menu". */
+  menu: string;
+  /** TopBarNotifications: the button's name: "Notifications" (Kinyarwanda "Ubutumwa"). */
+  notifications: string;
+  /** TopBarNotifications: read after the name while some are unread: "3 new" gives "Notifications, 3 new". */
+  unread: (count: number) => string;
+  /** TopBarLanguage: the menu's heading and the start of the button's name ("Language: English"). */
+  language: string;
+};
+export const defaultTopBarText: TopBarText = {
+  menu: "Menu",
+  notifications: "Notifications",
+  unread: (count) => `${count} new`,
+  language: "Language",
+};
+
 /* ---- Bar ---------------------------------------------------------------------------------------- */
 
 export type TopBarProps = Omit<React.HTMLAttributes<HTMLElement>, "title"> & {
@@ -120,16 +150,49 @@ export type TopBarProps = Omit<React.HTMLAttributes<HTMLElement>, "title"> & {
   children?: React.ReactNode;
   /** Draw the Menu button that opens the Side navigation drawer (inside a SideNavigationProvider, below 1024). Default true. */
   menuButton?: boolean;
-  /** The Menu button's visible word, from the translation files. Default "Menu". */
+  /** The words, from the translation files (text.menu, the Menu button's visible word); English by default. */
+  text?: Partial<TopBarText>;
+  /** @deprecated Use text.menu. Removed in the next minor version. */
   menuLabel?: string;
 };
 
 /** The product header: Menu button (below 1024), logo or title, search, then language, notifications and the User chip. */
 export const TopBar = React.forwardRef<HTMLElement, TopBarProps>(function TopBar(
-  { title, titleAs: TitleTag = "h1", logo, breadcrumbs, search, children, menuButton = true, menuLabel, className, ...props },
+  { title, titleAs: TitleTag = "h1", logo, breadcrumbs, search, children, menuButton = true, text: textProp, menuLabel, className, ...props },
   ref,
 ) {
+  // The words: text wins over the old menuLabel.
+  const text: TopBarText = { ...defaultTopBarText, ...(menuLabel !== undefined ? { menu: menuLabel } : {}), ...textProp };
   const c = colours.bar;
+  /* From breakpoint-lg: does the trail fit its column? Measured after the Breadcrumbs have folded
+     what they can (a fold changes the list, so the MutationObserver sees it), and again when the bar's
+     width changes. The trail is hidden with visibility, so its column and its width stay the same and
+     the measure does not swing. */
+  const trailRef = React.useRef<HTMLDivElement>(null);
+  const [trailFits, setTrailFits] = React.useState(true);
+  const hasBreadcrumbs = Boolean(breadcrumbs);
+  useIsoLayoutEffect(() => {
+    const box = trailRef.current;
+    if (!box) return;
+    const check = () => {
+      const trail = box.querySelector<HTMLElement>('[data-part="trail"]');
+      if (!trail || !trail.getClientRects().length) return setTrailFits(true);
+      const label = trail.querySelector<HTMLElement>('[aria-current] [data-part="label"]');
+      const over = trail.scrollWidth > Math.min(trail.clientWidth, box.clientWidth) + 1;
+      const short = label ? label.clientWidth + 1 < Math.min(label.scrollWidth, TRAIL_CURRENT_MIN) : false;
+      setTrailFits(!over && !short);
+    };
+    check();
+    if (typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(check);
+    ro.observe(box);
+    const mo = new MutationObserver(check);
+    mo.observe(box, { childList: true, subtree: true });
+    return () => {
+      ro.disconnect();
+      mo.disconnect();
+    };
+  }, [hasBreadcrumbs]);
   return (
     <header
       ref={ref}
@@ -148,7 +211,7 @@ export const TopBar = React.forwardRef<HTMLElement, TopBarProps>(function TopBar
         className,
       )}
     >
-      {menuButton ? <SideNavigationTrigger label={menuLabel} /> : null}
+      {menuButton ? <SideNavigationTrigger text={{ menu: text.menu }} /> : null}
       {logo ? (
         <div data-part="logo" className="flex h-logo-height shrink-0 items-center [&>img]:h-full [&>img]:w-auto">
           {logo}
@@ -163,8 +226,9 @@ export const TopBar = React.forwardRef<HTMLElement, TopBarProps>(function TopBar
         /* From breakpoint-lg the trail takes the start, on one line: the parents keep their names and
            the current page is cut (Breadcrumbs folds the middle first). Below it the
            Breadcrumbs take their short form, one back link to the parent, on a row of its own under
-           the Menu button, the search and the chip; a page the menu opens has no parent, so no row. */
-        <div data-part="breadcrumbs" className="hidden min-w-0 items-center has-[[data-part=back]]:flex max-lg:order-last max-lg:w-full lg:col-start-1 lg:row-start-1 lg:flex lg:flex-1 lg:[&_[data-part=trail]>li:not(:has([aria-current]))]:shrink-0 lg:[&_[data-part=trail]]:flex-nowrap">
+           the Menu button, the search and the chip; a page the menu opens has no parent, so no row.
+           A trail that still does not fit from breakpoint-lg is hidden (data-fits="false"). */
+        <div ref={trailRef} data-part="breadcrumbs" data-fits={trailFits ? undefined : "false"} className="hidden min-w-0 lg:data-[fits=false]:invisible items-center has-[[data-part=back]]:flex max-lg:order-last max-lg:w-full lg:col-start-1 lg:row-start-1 lg:flex lg:flex-1 lg:[&_[data-part=trail]>li:has([aria-current])]:min-w-0 lg:[&_[data-part=trail]>li:not(:has([aria-current]))]:shrink-0 lg:[&_[data-part=trail]]:flex-nowrap lg:[&_[aria-current]_[data-part=label]]:block lg:[&_[aria-current]_[data-part=label]]:truncate">
           {React.isValidElement<BreadcrumbsProps>(breadcrumbs) && breadcrumbs.type === Breadcrumbs ? React.cloneElement(breadcrumbs, { collapseBelow: "lg" }) : breadcrumbs}
         </div>
       ) : null}
@@ -284,7 +348,9 @@ export type TopBarLanguageProps = {
   onValueChange?: (value: string) => void;
   /** The languages offered. Default Kinyarwanda, English, Français. */
   languages?: TopBarLanguageOption[];
-  /** The menu's heading and the start of the button's name ("Language: English"), from the translation files. Default "Language". */
+  /** The words, from the translation files (text.language, the menu's heading and the start of the button's name); English by default. */
+  text?: Partial<TopBarText>;
+  /** @deprecated Use text.language. Removed in the next minor version. */
   label?: string;
   /** Sets lang on <html> when the person picks a language. Default true. */
   setDocumentLang?: boolean;
@@ -296,7 +362,9 @@ export type TopBarLanguageProps = {
  * opening a Dropdown menu with one radio item per language, each named in its own language with
  * lang on it. Picking one sets lang on <html>.
  */
-export function TopBarLanguage({ value, defaultValue = "en", onValueChange, languages = TOP_BAR_LANGUAGES, label = "Language", setDocumentLang = true }: TopBarLanguageProps) {
+export function TopBarLanguage({ value, defaultValue = "en", onValueChange, languages = TOP_BAR_LANGUAGES, text: textProp, label, setDocumentLang = true }: TopBarLanguageProps) {
+  // The words: text wins over the old label.
+  const text: TopBarText = { ...defaultTopBarText, ...(label !== undefined ? { language: label } : {}), ...textProp };
   return (
     <LanguageSwitcher
       data-part="top-bar-language"
@@ -304,7 +372,7 @@ export function TopBarLanguage({ value, defaultValue = "en", onValueChange, lang
       defaultValue={defaultValue}
       onValueChange={onValueChange}
       languages={languages}
-      label={label}
+      label={text.language}
       setDocumentLang={setDocumentLang}
     />
   );
@@ -315,21 +383,30 @@ export function TopBarLanguage({ value, defaultValue = "en", onValueChange, lang
 export type TopBarNotificationsProps = Omit<ButtonProps, "children" | "variant" | "size" | "iconOnly" | "leadingIcon" | "trailingIcon" | "loading"> & {
   /** Unread notifications. Above 0, a dot shows on the bell and the count joins the button's name. */
   count?: number;
-  /** The button's name. Default "Notifications"; from the translation files. */
+  /** The words, from the translation files (text.notifications, the button's name; text.unread, read after it while some are unread); English by default. */
+  text?: Partial<TopBarText>;
+  /** @deprecated Use text.notifications. Removed in the next minor version. */
   label?: string;
-  /** Read after the count: "Notifications, 3 new". Default "new". */
+  /** @deprecated Use text.unread. Removed in the next minor version. */
   countLabel?: string;
 };
 
 /** The notifications button: a ghost icon Button md with the notification icon, a bg-error dot when there are unread ones, and the count in its name. */
 export const TopBarNotifications = React.forwardRef<HTMLButtonElement, TopBarNotificationsProps>(function TopBarNotifications(
-  { count = 0, label = "Notifications", countLabel = "new", className, ...props },
+  { count = 0, text: textProp, label, countLabel, className, ...props },
   ref,
 ) {
+  // The words: text wins over the old label and countLabel ("Notifications, 3 new").
+  const text: TopBarText = {
+    ...defaultTopBarText,
+    ...(label !== undefined ? { notifications: label } : {}),
+    ...(countLabel !== undefined ? { unread: (n: number) => `${n} ${countLabel}` } : {}),
+    ...textProp,
+  };
   const unread = count > 0;
   return (
     <span data-part="top-bar-notifications" className={cn("relative inline-flex shrink-0", className)}>
-      <Button ref={ref} variant="ghost" size="md" iconOnly aria-label={unread ? `${label}, ${count} ${countLabel}` : label} {...props}>
+      <Button ref={ref} variant="ghost" size="md" iconOnly aria-label={unread ? `${text.notifications}, ${text.unread(count)}` : text.notifications} {...props}>
         <Icon name="notification" />
       </Button>
       {unread ? <span data-part="dot" aria-hidden="true" className="pointer-events-none absolute right-8 top-8 rounded-full bg-error p-4" /> : null}

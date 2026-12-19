@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 import { ProgressBar } from "@/registry/ui/progress-bar";
 import { StatusHarness } from "./status-harness";
 
-/** Test fixture (not in the nav, not indexed): every size x status, with and without a hint, one per [data-case] cell. */
+/** Test fixture (not in the nav, not indexed): every size x tone, with and without a hint, one per [data-case] cell. */
 export const metadata: Metadata = { title: "Progress bar fixtures", robots: { index: false } };
 
 const SIZES = ["sm", "md"] as const;
 const CASES = [
-  { status: "active", value: 64, hint: "About 15 seconds left" },
-  { status: "success", value: 100, hint: "Uploaded" },
-  { status: "error", value: 38, hint: "The file is larger than 5 MB. Choose a smaller file" },
+  { tone: "primary", value: 64, hint: "About 15 seconds left" },
+  { tone: "success", value: 100, hint: "Uploaded" },
+  { tone: "error", value: 38, hint: "The file is larger than 5 MB. Choose a smaller file" },
 ] as const;
 
 export default function ProgressBarFixtures() {
@@ -19,8 +19,8 @@ export default function ProgressBarFixtures() {
       <div className="grid max-w-measure-narrow gap-24">
         {SIZES.map((size) =>
           CASES.map((c) => (
-            <div key={`${size}-${c.status}`} data-case={`${size}-${c.status}`}>
-              <ProgressBar size={size} status={c.status} value={c.value} label="payslip.pdf" hint={c.hint} />
+            <div key={`${size}-${c.tone}`} data-case={`${size}-${c.tone}`}>
+              <ProgressBar size={size} tone={c.tone} value={c.value} label="payslip.pdf" hint={c.hint} />
             </div>
           )),
         )}

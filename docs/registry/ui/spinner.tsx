@@ -19,7 +19,7 @@ import { cn } from "@/lib/cn";
 
 /** The icon sizes: 16 beside caption text, 20 beside body text (default), 24 on its own in a region. */
 export type SpinnerSize = 16 | 20 | 24;
-/** brand: the bg-progress arc on a bg-muted ring. current: arc and ring take the text colour around them. */
+/** @deprecated Use the variant prop: primary (was brand) or current. Removed in the next minor version. */
 export type SpinnerTone = "brand" | "current";
 
 /**
@@ -27,8 +27,8 @@ export type SpinnerTone = "brand" | "current";
  * sits on (bg-transparent). The arc (bg-progress on bg-muted) is checked from its token note. A
  * "current" spinner takes the colour of the text around it, so it has no row here.
  */
-const colours: Record<"brand", { bg: string; fg: string }> = {
-  brand: {
+const colours: Record<"primary", { bg: string; fg: string }> = {
+  primary: {
     bg: "bg-transparent",
     fg: "text-secondary",
   },
@@ -49,10 +49,10 @@ const labelStyles: Record<SpinnerSize, string> = {
   24: "text-content-accent",
 };
 
-/* Ring and arc strokes per tone. brand reads bg-progress (a fill token: the arc is a filled stroke,
+/* Ring and arc strokes per variant. primary reads bg-progress (a fill token: the arc is a filled stroke,
    never text) over the bg-muted ring, as the ProgressBar draws its indicator on its track. */
-const strokes: Record<SpinnerTone, { ring: string; arc: string; ringOpacity?: number }> = {
-  brand: { ring: "stroke-[color:var(--rssb-bg-muted)]", arc: "stroke-[color:var(--rssb-bg-progress)]" },
+const strokes: Record<"primary" | "current", { ring: string; arc: string; ringOpacity?: number }> = {
+  primary: { ring: "stroke-[color:var(--rssb-bg-muted)]", arc: "stroke-[color:var(--rssb-bg-progress)]" },
   current: { ring: "stroke-current", arc: "stroke-current", ringOpacity: 0.3 },
 };
 
@@ -65,28 +65,33 @@ export type SpinnerProps = React.HTMLAttributes<HTMLSpanElement> & {
   showLabel?: boolean;
   /** Icon size of the spinner: 16 beside caption text, 20 beside body text (default), 24 on its own in a region. The label style follows it. */
   size?: 16 | 20 | 24;
-  /** "brand" (default): the indigo arc on a grey ring, label text-secondary. "current": arc, ring and label take the text colour around them, for a spinner inside coloured text. */
+  /** "primary" (default): the indigo arc on a grey ring, label text-secondary. "current": arc, ring and label take the text colour around them, for a spinner inside coloured text. */
+  variant?: "primary" | "current";
+  /** @deprecated Use variant (brand is now primary). Removed in the next minor version. */
   tone?: SpinnerTone;
 };
 
 export const Spinner = React.forwardRef<HTMLSpanElement, SpinnerProps>(function Spinner(
-  { label, showLabel = true, size = 20, tone = "brand", className, ...props },
+  { label, showLabel = true, size = 20, variant: variantProp, tone, className, ...props },
   ref,
 ) {
+  // tone is the deprecated name of variant (brand is primary), kept for one release; variant wins.
+  const legacyVariant = tone === "brand" ? "primary" : tone;
+  const variant = variantProp ?? legacyVariant ?? "primary";
   React.useEffect(() => {
     if (process.env.NODE_ENV === "production") return;
     if (!label?.trim()) console.warn('Spinner: label is required and says what is loading ("Loading contributions").');
   }, [label]);
 
-  const s = strokes[tone];
+  const s = strokes[variant];
   return (
     <span
       ref={ref}
       role="status"
       {...props}
       data-rssb="spinner"
-      data-tone={tone}
-      className={cn(base, labelStyles[size], tone === "brand" ? colours.brand.fg : undefined, className)}
+      data-variant={variant}
+      className={cn(base, labelStyles[size], variant === "primary" ? colours.primary.fg : undefined, className)}
     >
       {/* The drawing turns inside its box (origin-center: the middle of the 16 grid), so the box itself
           never grows or shifts while it spins. */}

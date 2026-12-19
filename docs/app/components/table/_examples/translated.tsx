@@ -45,7 +45,7 @@ export function ContributionsInFrench() {
               <TableCell align="end">{c.montant.toLocaleString("en-US")}</TableCell>
               <TableCell>{c.payeLe ?? <TableNoValue />}</TableCell>
               <TableCell>
-                <Badge variant={c.statut === "Payée" ? "success" : "error"}>{c.statut}</Badge>
+                <Badge tone={c.statut === "Payée" ? "success" : "error"}>{c.statut}</Badge>
               </TableCell>
             </TableRow>
           ))}

@@ -5,7 +5,7 @@ import { PromoCard } from "@/registry/ui/promo-card";
 export function VoluntaryScheme() {
   return (
     <PromoCard
-      size="banner"
+      variant="banner"
       title="Save for your retirement"
       description="Join the voluntary scheme from 500 RWF a month, on top of what your employer pays."
       action={

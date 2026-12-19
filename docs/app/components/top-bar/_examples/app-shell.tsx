@@ -48,7 +48,7 @@ export function AppShell() {
         <div className="flex min-w-0 flex-1 flex-col bg-surface">
           <TopBar
             breadcrumbs={
-              <Breadcrumbs label="Employer portal breadcrumb">
+              <Breadcrumbs text={{ navigation: "Employer portal breadcrumb" }}>
                 <BreadcrumbItem>Declarations</BreadcrumbItem>
               </Breadcrumbs>
             }

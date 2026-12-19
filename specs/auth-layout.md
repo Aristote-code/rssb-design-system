@@ -84,7 +84,7 @@ import { Input } from "@/components/ui/input";
 export function SignInFailed() {
   return (
     <AuthLayout logo={<img src="/rssb-logo.svg" alt="RSSB" />} title="Sign in">
-      <Alert variant="error" live="assertive" title="National ID or password is wrong">
+      <Alert tone="error" live="assertive" title="National ID or password is wrong">
         Check both and try again. After 2 more tries your account is locked for 30 minutes.
       </Alert>
       <Input required label="National ID" inputMode="numeric" autoComplete="username" />

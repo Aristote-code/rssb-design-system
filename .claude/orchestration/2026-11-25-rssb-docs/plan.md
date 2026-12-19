@@ -536,3 +536,60 @@ Owner: the comet was "not smooth"; use the border-beam library (github.com/Jakub
 
 ## 2026-12-02: the launcher's seat (done directly)
 Owner, pointing at the launcher: "the border can't be this black". The seat was `bg-guide` (primary-900), a near-black ring round the orb. Now `colours.launcher` = `bg-raised` / `text-primary` / `border-soft` with `shadow-float`: a light disc with a soft edge (the dark raised surface in dark). The open state's chevron takes `text-primary`. `guide-panel.test.mjs`: the panel-page axe check now waits for finite animations to end (it measured mid-fade on the dev server). Full verification (14 steps, 133 test files) passed before this change; after it: specs, contrast, types, check:docs and `guide-panel.test.mjs` pass. Pictures: `docs/_review/launcher-seat/sheet-light1.png`.
+
+## 2026-12-02: release of the Helper (commit e442ccb)
+Owner: "Yes, release". Recheck after the launcher change (static steps 1 to 10b, production build, guide-panel, guide, helper-flow, helper-brain, site, app-shell) passed; committed and pushed `e442ccb` to main; export build in the release worktree (298 pages, no env file, no key, no local brain address); deployed to Netlify and Vercel. Live check in a browser on both: launcher present with the light seat, panel opens, "install checkbox" brings the beam with its outside glow, no console errors, no brain requests, no launcher on `/screens/*`, `/.env.local` 404.
+**Open:** on the Netlify site, Netlify's own "Powered by Netlify" badge (`#nl-badge-frame`, 202 x 64, fixed bottom right, injected by `/.netlify/scripts/hud`) covers the launcher: the pointer cannot reach it (keyboard still opens it). Vercel is fine. Waiting for the owner: move the launcher above the badge on that host, or remove the badge in Netlify.
+Review recordings (`docs/_review/**/*.webm`) are now gitignored.
+
+## F6 Figma pilot (2026-12-03)
+Owner: "can we now move to putting the documentation to figma". Decisions: keep DS TEST; **real Figma components with each page**; refresh first (variables, styles, foundations, the 15 built pages), then roll out 5 at a time, then patterns.
+State found: export route still renders today's components (gradient buttons, flags); hand-written text and hero art are stale (Button "Eight variants" vs 10). In Figma: 10 bound pages (29 Nov), batch 3 built but never audited or sent, 92 components + 8 foundations + 26 patterns not started; 11 newer components have no page (guide, guide-panel, flag, promo-card, email-preview, sms-preview, info-tip, month-status, member-summary, icon, _planned).
+Brief `f6-figma-pilot-brief.md`: A token sync script (variables, text/effect/paint styles), B Button page current + re-sent, C Button and Button / Icon only as component sets from a code sheet + saved conversion script, D ROLLOUT.md. Boss redraws button-hero.svg for the gradient button.
+
+## Overnight Figma rollout mandate (2026-12-03, owner asleep)
+Owner: "go through all the documentations ... do all the pages that you can ... when the tokens reach 85% of the weekly, stop there ... keep going in Figma and do the whole process perfectly."
+- Weekly usage at start: 65% (all models). **Stop launching new work at 85% weekly** (check get_usage before each new worker); finish/park cleanly and leave MORNING-REPORT in docs/_review/f6-figma-pilot/.
+- Order: pilot (F6, Button) → my review → foundations → 15 built pages re-sent with component sets → remaining components 5 per batch → patterns.
+- Still one agent at a time; DS TEST only; no commit/push/deploy overnight.
+- F6 pilot done (Button 299:2–307:2, sets 282:21 / 282:43). F7 foundations done (8 pages incl. new Gradients 323:2; 159 Icon components 375:2); weekly 67% after F7.
+- F7 note for morning: an agent's `pgrep -fl` printed the npm process env (two API keys) into its own tool output; not copied or stored. Tell the owner; future briefs forbid env-printing listings.
+- F8 batch 1 started: input, textarea, select, checkbox, radio. Next batches: (2) switch, badge, alert, search-field, phone-input; (3) amount-input, combobox, date-picker, button-group + first new component.
+- F8 batch 1 done (input 68:30, textarea 68:46, select 68:40, checkbox 68:20, radio 68:36; 8 sets, all 100% bound, dark 0 mismatch). Weekly 72% after it (~5% per batch) → at most 2 more batches before 85%.
+- Decided (boss, no benchmark needed — standard Figma library practice): default variant = spec default size, first in each set; follow the checker on box-in-box (no outline Card around a table in 08 frames).
+- F8 batch 2 started: switch, badge, alert, search-field, phone-input + the two housekeeping fixes.
+- F8 batch 2 done (switch 68:44, badge 68:54, alert 68:83, search-field 68:39, phone-input 68:34; default-first rule applied to all sets; box-in-box removed). Weekly 76%.
+- Needs hero art (mine): badge, search-field, phone-input. Open: Flag component set for phone input; phone-input spec lacks Success state.
+- F8 batch 3 started: amount-input, combobox, date-picker, button-group + checkbox/radio min-height regression check.
+- F8 batch 3 done (amount-input 68:19, combobox 68:21, date-picker 68:22, button-group 68:16; checkbox/radio regression fixed, picture 38). Weekly 80%.
+- F8 batch 4 (last tonight, small): tag, spinner, divider (new modules). After it: stop, write MORNING-REPORT.md in docs/_review/f8-figma-batches/.
+- F8 batch 4 done (tag 68:77, spinner 68:72, divider 68:60; new modules; live-specimen heroes). Weekly 82% → STOPPED (next batch would pass 85%). Morning report: docs/_review/f8-figma-batches/MORNING-REPORT.md.
+- Next run: remaining ~80 components 4–5 per batch (~4% each), then 26 patterns. Hero art owed: badge, search-field, phone-input, tag, spinner, divider. Make hand fixes (spinner margin, divider sizes, dark live hero) engine options before re-runs.
+
+## G1 fresh-eyes audit → fix plan (owner approved 2026-12-06: "Yes, in that order")
+Audit: docs/_review/g1-fresh-audit/AUDIT.md (3 Blocker, 10 Major, 11 Minor). Start after the weekly reset (2026-12-08 13:00 UTC); Figma paused; saved posts parked.
+Order (AUDIT §5): 1 README one install story + repo clean-up (keep HISTORY.md, move to handover/) → 2 v0.1.0 tag, CHANGELOG, status in sidebar/header + Status page → 3 Playwright + axe devDeps, axe on by default, CI verify on PRs, Accessibility page → 4 DESIGN.md label gap / dialog padding + role-table check, drop "yet" → 5 naming pass (variant/tone, text, events/booleans, field contract, PromoCard, spec names) with aliases → 6 sidebar re-arrangement, /patterns/ with redirects, Button on shared template, one section set → 7 owner decision: dark theme + non-Figma light values (approve or beta) → 8 foundation pages (Theming, Localisation, Motion, Layout, Content, Data viz, browser support, ownership) → 9 email client tests, Table toolbar, Helper overlap → 10 later items.
+Small steps (1, 4) I do myself; workers for 2–3, 5, 6, 8; one at a time; commit only when asked.
+
+## Helper voice (2026-12-15)
+The owner approved the VoxCPM2 English voice ("Yes, keep it"). The samples are in docs/_review/voice-samples/ (index.html plays them), and the reference clip is helper-voice-reference.wav/.txt. Kinyarwanda would use OmniVoice, whose weights are CC-BY-NC, so RSSB legal must approve it first; 3 of its lines are still missing.
+Next: pre-generate the Helper's lines (about 70 fixed lines, plus page-name lines for about 130 pages) as small audio files and serve them through speakText. Blocked on generation capacity: the Mac has about 3.5 GB free and needs about 10 GB, or the owner signs in to Hugging Face.
+**Cancelled the same day (2026-12-15, 15:2x):** the owner said "I just changed my mind delete it". Generation was stopped at 359/1396 clips. The Helper code changes were reverted with git, so the Helper is silent again, as released in e442ccb. Everything else went to ~/.Trash/rssb-helper-voice-20261215-1524: the clips, the scripts and test, the review folders, the samples, the brief, the VoxCPM2 model and the ~/.local/share/rssb-helper-voice venv. Don't resume this unless the owner asks.
+
+## 2026-12-16 Audit fixes, steps 2 and 3 (H2, H3)
+- H2 done: one version (root package.json 0.1.0), CHANGELOG (Unreleased folded into 0.1.0 by boss), RELEASING, rssb header + status + version, draft badges, /status, /changelog. Report: docs/_review/h2-version-status/REPORT.md.
+- H3 done: playwright 1.66.0 + axe-core 4.14.1 devDeps, shared loader, axe by default (WCAG 2.2 A/AA, light+dark), .github/workflows/verify.yml (not run on GitHub yet), /foundations/accessibility, Installation Testing, DESIGN.md spacing check (ROLE_PARTS). Paused once for CPU at owner's request.
+- Boss fixes after H3: check:tokens false alarm in app/figma/_lib/site.ts; TopBar current breadcrumb truncates from lg.
+- Open for owner: "between buttons in a group" is space-8 in DESIGN.md but footers use gap-12; check:export location-select timed out once under load (rerun).
+
+### 2026-12-16 Top bar trail fix (owner: "Yes, hide it")
+- top-bar.tsx: from lg, the bar measures whether the trail fits its column (ResizeObserver + MutationObserver, after Breadcrumbs fold); if a parent overflows or the current page gets < 160, the trail is hidden with `invisible` (`data-fits="false"`), so the layout does not swing.
+- breadcrumbs.tsx: a current label cut on one line (truncate) now counts as cut, so a parent folds first.
+- Top bar page: "Where you are" drawn in DesktopFrame width 1024 so the trail shows; notes updated. specs/top-bar.md and CHANGELOG [Unreleased] Fixed updated.
+- Passed: top-bar (axe light/dark 1440/390), breadcrumbs, app-shell, page-header, screens, release, check:docs, specs --check, test:lint-usage, test:checker, helper:knowledge --check, tsc.
+
+## 2026-12-16 Audit step 5: naming pass (N1 to N4, one worker at a time)
+- N1 variant/tone/kind/status (M3), PromoCard size->variant (m8), spec names (m10): done, reviewed. Report docs/_review/n1-variant-tone/REPORT.md. DESIGN.md Naming section; budget raised 250->265 (accepted). Old names work for one release, lint hints verified by probe. specs --check, check:docs, tsc rechecked by me.
+- Left for N3 (decided): Chart variant (bar/line/donut) -> kind; AppShell variant (staff/employer/member/public) -> kind; FieldAction iconTone (strong/quiet) -> variant.
+- N2 (M4 text + Localisation page): brief n2-text-brief.md, started.
+- 2026-12-16 PAUSED by owner ("stop, I will tell you when to proceed"). N2 worker stopped mid-testing (its last note: "Site and release next"), so its component edits and the Localisation page are on disk, but nothing is checked or reviewed. On resume: continue the same N2 worker by SendMessage (it keeps its context), finish site + release tests, build, report; then review. Server 3330 stopped, tsconfig restored, .next-n2 deleted. Disk 7.2 GiB free.

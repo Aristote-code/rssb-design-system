@@ -39,7 +39,7 @@
   ],
   "props": [
     {
-      "name": "variant",
+      "name": "tone",
       "type": "\"info\" | \"success\" | \"warning\" | \"error\"",
       "values": [
         "info",
@@ -196,6 +196,7 @@
       }
     ]
   },
+  "variantsProp": "tone",
   "variants": [
     {
       "name": "info",
@@ -451,7 +452,7 @@
     }
   ],
   "accessibility": [
-    "The status is never colour alone: each variant has its own status icon (D-C1) and a visually hidden word before the message (\"Warning: \", from text), and the words say what happened.",
+    "The status is never colour alone: each tone has its own status icon (D-C1) and a visually hidden word before the message (\"Warning: \", from text), and the words say what happened.",
     "Static by default: an alert on the page when it loads has no role and is read in reading order. Set live=\"polite\" (role=\"status\") for a result that appears after an action; live=\"assertive\" (role=\"alert\") only for an error that appears after an action and blocks the task. Render the alert first, then change its message, so it is announced.",
     "The dismiss button is a ghost icon-only Button named \"Dismiss\" (text.dismiss). After it is pressed, focus moves to the next control on the page, never to the page body.",
     "Title and message are text-primary on the subtle fill (4.5:1 or more); the icon is the status text colour on the same fill.",
@@ -477,13 +478,12 @@
     }
   ],
   "propAliases": {
-    "status": "variant",
-    "type": "variant",
-    "tone": "variant",
-    "intent": "variant",
-    "severity": "variant",
-    "color": "variant",
-    "colour": "variant",
+    "status": "tone",
+    "type": "tone",
+    "intent": "tone",
+    "severity": "tone",
+    "color": "tone",
+    "colour": "tone",
     "heading": "title",
     "message": "children",
     "description": "children",
@@ -493,12 +493,13 @@
     "variant=\"banner\"": "layout",
     "banner": "layout=\"banner\"",
     "fullWidth": "layout=\"banner\"",
-    "icon": "nothing: each variant draws its own status icon",
+    "icon": "nothing: each tone draws its own status icon",
     "role": "live",
-    "action": "actions"
+    "action": "actions",
+    "variant": "tone"
   },
   "valueAliases": {
-    "variant": {
+    "tone": {
       "default": "info",
       "information": "info",
       "neutral": "info",

@@ -11,7 +11,7 @@
 // and fixtures, axe with the helper open.
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { DOCS, axe as axePage, base, check, done, loadPlaywright, noConsoleErrors, registryUsesPreset, screenRoutes, section } from "./_lib.mjs";
+import { DOCS, axe as axePage, axeCheck, base, check, done, loadPlaywright, noConsoleErrors, registryUsesPreset, screenRoutes, section } from "./_lib.mjs";
 
 console.log(`server ${base}`);
 section("SOURCE");
@@ -547,21 +547,18 @@ section("LAYOUT, CONSOLE, AXE");
 await noConsoleErrors(browser, "/components/guide");
 await noConsoleErrors(browser, "/components/guide/fixtures");
 await axePage(browser, "/components/guide");
-if (process.env.AXE_PATH) {
+{
   for (const colorScheme of ["light", "dark"]) {
     const { ctx, page } = await fresh("/components/checkbox", { colorScheme });
     await page.click(ORB);
     await page.waitForSelector('[data-part="ask"] input');
     // The panel grows out of the launcher (300 ms): check it once it has arrived, not mid-fade.
     await page.waitForFunction(() => !document.querySelector('[data-part="panel"]').getAnimations().length);
-    await page.addScriptTag({ path: process.env.AXE_PATH });
-    const a = await page.evaluate(async () => (await window.axe.run(document, { resultTypes: ["violations"] })).violations.map((x) => `${x.id}: ${x.nodes[0]?.target}`));
-    check(a.length === 0, `axe ${colorScheme}: the page with the panel open`, a);
+    await axeCheck(page, `${colorScheme}: the page with the panel open`);
     await page.keyboard.press("Escape");
     await ask(page, "install this");
     await say(page, "Here's how to install it.");
-    const b = await page.evaluate(async () => (await window.axe.run(document, { resultTypes: ["violations"] })).violations.map((x) => `${x.id}: ${x.nodes[0]?.target}`));
-    check(b.length === 0, `axe ${colorScheme}: the page with the cloud and the ring`, b);
+    await axeCheck(page, `${colorScheme}: the page with the cloud and the ring`);
     await ctx.close();
   }
 }

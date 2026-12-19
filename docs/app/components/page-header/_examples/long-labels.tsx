@@ -23,7 +23,7 @@ export function TranslatedHeaders() {
         lang="rw"
         avatar={<Avatar size="xl" name="Habimana Jean Bosco" decorative />}
         title="Habimana Jean Bosco"
-        badge={<Badge size="md" variant="warning" showIcon>Bisaba guhindurwa</Badge>}
+        badge={<Badge size="md" tone="warning" showIcon>Bisaba guhindurwa</Badge>}
         meta={["Nimero ya RSSB 11998800234", "Pansiyo y'izabukuru"]}
       />
     </div>

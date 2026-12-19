@@ -10,8 +10,8 @@ const TRENDS = [
   { trend: "up", tone: undefined },
   { trend: "down", tone: undefined },
   { trend: "flat", tone: undefined },
-  { trend: "down", tone: "positive" },
-  { trend: "up", tone: "negative" },
+  { trend: "down", tone: "success" },
+  { trend: "up", tone: "error" },
   { trend: "up", tone: "neutral" },
 ] as const;
 

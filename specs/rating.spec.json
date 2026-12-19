@@ -116,14 +116,6 @@
       "description": "Shows the stars only, as an image named \"4.5 out of 5 stars\" with the figure beside them."
     },
     {
-      "name": "labels",
-      "type": "string[]",
-      "default": null,
-      "required": false,
-      "source": "own",
-      "description": "One word per value, shown beside the stars for the chosen or pointed star: [\"Very poor\", \"Poor\", \"Okay\", \"Good\", \"Excellent\"]."
-    },
-    {
       "name": "showValue",
       "type": "boolean",
       "default": true,
@@ -185,7 +177,7 @@
       "default": null,
       "required": false,
       "source": "own",
-      "description": "The words, from the translation files."
+      "description": "The words, from the translation files (the stars' names, the read-only summary and count, and text.stars, the word for each value); English by default."
     },
     {
       "name": "className",
@@ -219,6 +211,13 @@
         "type": "(count: number) => string",
         "description": "The count beside a read-only rating: \"128 reviews\".",
         "default": "(n) => (n === 1 ? \"1 review\" : `${n.toLocaleString(\"en-US\")} reviews`)"
+      },
+      {
+        "name": "stars",
+        "type": "string[]",
+        "optional": true,
+        "description": "One word per value, shown beside the stars for the chosen or pointed star and read after each star's name: [\"Very poor\", \"Poor\", \"Okay\", \"Good\", \"Excellent\"]. None by default.",
+        "default": null
       }
     ]
   },
@@ -304,8 +303,8 @@
       "description": "The question (\"How was the service at the facility?\"), or what is rated when read-only."
     },
     {
-      "name": "labels",
-      "description": "One word per value: [\"Very poor\", \"Poor\", \"Okay\", \"Good\", \"Excellent\"]."
+      "name": "text",
+      "description": "The words, from the translation files; text.stars is one word per value: [\"Very poor\", \"Poor\", \"Okay\", \"Good\", \"Excellent\"]."
     }
   ],
   "sharedTokens": [],
@@ -339,8 +338,9 @@
     "total": "max",
     "stars": "max",
     "reviews": "count",
-    "words": "labels",
-    "allowClear": "clearable"
+    "words": "text={{ stars: [\"...\", ...] }}",
+    "allowClear": "clearable",
+    "labels": "text={{ stars: [\"...\", ...] }}"
   },
   "valueAliases": {
     "size": {

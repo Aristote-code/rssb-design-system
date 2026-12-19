@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
+import { statusInfo } from "@/lib/status";
 import { PageMarkdownActions } from "./PageMarkdownActions";
+import { StatusBadge } from "./StatusBadge";
 
 /** H2 section heading: 20/28 semibold (Untitled 20/30), mt 32 (40 from 768), AlignUI bottom border, anchor link. */
 export function H2({ id, children, className }: { id: string; children: ReactNode; className?: string }) {
@@ -59,20 +61,30 @@ export function PageHeader({
   eyebrow,
   title,
   lead,
+  status,
   children,
 }: {
   eyebrow?: string;
   title: string;
   lead?: ReactNode;
+  /** A component's spec-meta status: anything but "approved" shows its badge beside the title and one line under it. */
+  status?: string;
   children?: ReactNode;
 }) {
+  const s = status && status !== "approved" ? statusInfo(status) : null;
   return (
     <header>
       {eyebrow && <p className="mb-8 text-sm font-medium tracking-label text-accent-text">{eyebrow}</p>}
       <div className="flex flex-wrap items-center gap-x-12 gap-y-4">
         <h1 className="text-2xl font-semibold tracking-heading text-text-strong">{title}</h1>
+        {s && <StatusBadge status={status!} />}
         <PageMarkdownActions />
       </div>
+      {s && (
+        <p data-doc-status={status} className="mt-8 text-sm font-medium tracking-label text-text-strong">
+          {s.label}: {s.note}
+        </p>
+      )}
       {lead && <p data-measure="" className="mt-8 text-md tracking-body text-text">{lead}</p>}
       {children}
       <div aria-hidden="true" className="divider-dashed mt-24" />

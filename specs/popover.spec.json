@@ -162,12 +162,12 @@
           "description": "Shows the close button (close icon) at the end of the title row. Default true."
         },
         {
-          "name": "closeLabel",
-          "type": "string",
-          "default": "Close",
+          "name": "text",
+          "type": "Partial<PopoverText>",
+          "default": null,
           "required": false,
           "source": "own",
-          "description": "The close button's accessible name, from the translation files."
+          "description": "The Popover's own words (the close button's name), from the translation files; English by default."
         },
         {
           "name": "arrow",
@@ -194,7 +194,10 @@
           "description": "Detail form only: what the pop-over is showing now (a month: \"2026-11\"). Changing it while open glides the panel to its new anchor and fades the new content in, instead of closing and opening. Never on a pop-over that holds a form."
         }
       ],
-      "htmlAttributes": null
+      "htmlAttributes": null,
+      "propAliases": {
+        "closeLabel": "text={{ close: \"...\" }}"
+      }
     },
     {
       "name": "PopoverAnchor",
@@ -263,12 +266,12 @@
           "description": "One line under it (\"Your contribution for this month\"); describes the dialog."
         },
         {
-          "name": "closeLabel",
-          "type": "string",
-          "default": "Close",
+          "name": "text",
+          "type": "Partial<PopoverText>",
+          "default": null,
           "required": false,
           "source": "own",
-          "description": "The close button's accessible name. Default \"Close\"."
+          "description": "The Popover's own words (the close button's name), from the translation files; English by default."
         }
       ],
       "htmlAttributes": {
@@ -277,6 +280,9 @@
         "omit": [
           "title"
         ]
+      },
+      "propAliases": {
+        "closeLabel": "text={{ close: \"...\" }}"
       }
     },
     {
@@ -422,6 +428,19 @@
       "htmlAttributes": null
     }
   ],
+  "words": {
+    "type": "PopoverText",
+    "defaults": "defaultPopoverText",
+    "provider": "PopoverTextProvider",
+    "items": [
+      {
+        "name": "close",
+        "type": "string",
+        "description": "The accessible name of the close button: \"Close\" (Kinyarwanda \"Funga\", French \"Fermer\").",
+        "default": "Close"
+      }
+    ]
+  },
   "variants": [],
   "sizes": [],
   "states": [
@@ -444,7 +463,7 @@
   "slots": [
     {
       "name": "children",
-      "description": "PopoverTrigger (one RSSB Button), then PopoverContent: title (names the dialog, content-bold), optional description (caption-regular, text-secondary), the interactive body, an optional footer of sm Buttons (safe choice first, inside PopoverClose; main action last) and the close button (showClose, named by closeLabel)."
+      "description": "PopoverTrigger (one RSSB Button), then PopoverContent: title (names the dialog, content-bold), optional description (caption-regular, text-secondary), the interactive body, an optional footer of sm Buttons (safe choice first, inside PopoverClose; main action last) and the close button (showClose, named by text.close)."
     }
   ],
   "sharedTokens": [],

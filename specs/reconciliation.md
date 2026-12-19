@@ -117,7 +117,7 @@ export function CompareRecords() {
             <TableCell primary>{r.field}</TableCell>
             <TableCell>{r.a}</TableCell>
             <TableCell>{r.b}</TableCell>
-            <TableCell>{r.a === r.b ? <Badge variant="neutral" showIcon>Same</Badge> : <Badge variant="warning" showIcon>Differs</Badge>}</TableCell>
+            <TableCell>{r.a === r.b ? <Badge tone="neutral" showIcon>Same</Badge> : <Badge tone="warning" showIcon>Differs</Badge>}</TableCell>
           </TableRow>
         ))}
       </TableBody>
@@ -212,7 +212,7 @@ Fix: a Badge Same or Differs on each row, and a RadioGroup of CardSelectable opt
 import { Toast } from "@/components/ui/toast";
 
 export function AutoMerged() {
-  return <Toast variant="success" title="Duplicate found and merged" />;
+  return <Toast tone="success" title="Duplicate found and merged" />;
 }
 ```
 

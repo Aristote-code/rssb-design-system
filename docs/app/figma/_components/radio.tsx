@@ -67,14 +67,14 @@ const DISABLED = { label: "Mobile money", description: "Add a phone number to yo
 /** One option in a state, in a group of its own (a Radio always sits in a RadioGroup); the
     question is read by screen readers only, so the cell shows the option alone. Hover and focus
     are forced (figma.css), the rest are the group's own props. */
-function StateRadio({ size = "md", state, value, label = "Bank account", description }: { size?: RadioSize; state: State; value: Value; label?: string; description?: string }) {
+function StateRadio({ size = "md", state, value, label = "Bank account", description, error = ERROR }: { size?: RadioSize; state: State; value: Value; label?: string; description?: string; error?: string }) {
   const group = (
     <RadioGroup
       legend={<span className="sr-only">Payment method</span>}
       hideNecessity
       size={size}
       defaultValue={value === "chosen" ? "bank" : undefined}
-      error={state === "error" ? ERROR : undefined}
+      error={state === "error" ? error : undefined}
       disabled={state === "disabled"}
     >
       <Radio value="bank" label={label} description={description} tabIndex={-1} />
@@ -176,12 +176,12 @@ export function overviewParts(): Part[] {
 }
 
 export const RULES: Rule[] = [
-  { title: "Radios for one answer", text: "One answer from two options, or from three to seven that people compare. Eight or more scannable options are a select; several answers, or one consent box, are checkboxes; a setting that applies at once, with no Save, is a switch. Yes and No that answer a question are radios, never two buttons." },
-  { title: "Choose nothing for them", text: "A question starts with nothing chosen. Only a setting with a safe, likely default may start chosen, such as the language of letters, never a question with legal weight. Offer I do not know as the last option when it is a valid answer." },
+  { title: "Radios for one answer", text: "One answer from two options, or from three to seven that people compare. Eight or more scannable options are a select; several answers, or one consent box, are checkboxes; a setting that applies at once, with no Save, is a switch. \"Yes\" and \"No\" that answer a question are radios, never two buttons." },
+  { title: "Choose nothing for them", text: "A question starts with nothing chosen. Only a setting with a safe, likely default may start chosen, such as the language of letters, never a question with legal weight. Offer \"I do not know\" as the last option when it is a valid answer." },
   { title: "The legend is the question", text: "Drawn as a field label, in sentence case, with a question mark when it is one. An optional group's legend ends with (Optional); a required group shows no mark, and the options never show it." },
-  { title: "Labels are answers", text: "Short, sentence case, no full stop and parallel in form, such as Every month, Every 3 months, Once a year. What tells options apart goes in the description. Order them as people expect, by size or time, otherwise alphabetically; I do not know and Another way go last." },
-  { title: "Stacked by default", text: "Side by side only for exactly two short options such as Yes and No. Any other group stays stacked, and so does any group with a follow-up field; a pair stacks on narrow screens." },
-  { title: "Errors on the group", text: "One message under the options, in the words of the question: Select how you want to receive your pension. Never Invalid, Please select or This field is required. Check on submit and move focus to the first option, or to the error summary on a form of more than three fields; clear the error once an option is chosen. Never disable the submit button instead." },
+  { title: "Labels are answers", text: "Short, sentence case, no full stop and parallel in form, such as \"Every month\", \"Every 3 months\", \"Once a year\". What tells options apart goes in the description. Order them as people expect, by size or time, otherwise alphabetically; \"I do not know\" and \"Another way\" go last." },
+  { title: "Stacked by default", text: "Side by side only for exactly two short options such as \"Yes\" and \"No\". Any other group stays stacked, and so does any group with a follow-up field; a pair stacks on narrow screens." },
+  { title: "Errors on the group", text: "One message under the options, in the words of the question: \"Select how you want to receive your pension\". Never \"Invalid\", \"Please select\" or \"This field is required\". Check on submit and move focus to the first option, or to the error summary on a form of more than three fields; clear the error once an option is chosen. Never disable the submit button instead." },
   { title: "Size by context", text: `Medium in every form and on every touch screen; small only in dense desktop tools used with a pointer, beside small controls. Set the size on the group. Both rows are at least ${v("control-md-height")} tall and the whole row is the target.` },
   { title: "One follow-up field", text: "A chosen option may show one simple field under it, such as a phone number. It is its own question, with its own (Optional) and its own error; anything longer is the next page. A radio never submits, navigates or opens a dialog." },
   { title: "Disable only with a reason", text: "Disable an option only when it cannot be chosen now, with the reason in its description. Disable a whole group only to show an answer someone else sets, saying who can change it in the hint. Often it is clearer to leave the option out." },
@@ -202,7 +202,7 @@ export const PROPERTY_NOTES: Record<string, string> = {
   hideNecessity: "Hides (Optional) on the legend, for a filter in a toolbar.",
   disabled: "Disables every option, drawn faded. Only to show an answer someone else sets; say who in the hint.",
   size: "Small (16px circle) or medium (20px circle, the default), set on the group. The row is at least 40px tall at both.",
-  orientation: "Stacked, or side by side for exactly two short options such as Yes and No. Any other group stays stacked.",
+  orientation: "Stacked, or side by side for exactly two short options such as \"Yes\" and \"No\". Any other group stays stacked.",
   name: "The form field name the chosen option is sent under.",
   value: "The chosen option, set by the screen. Nothing chosen for a question.",
   defaultValue: "The option chosen at first. Only for a setting with a safe, likely default, never for a question.",
@@ -310,7 +310,7 @@ export const PART_DOCS: PartDocs = {
           ),
         },
       ],
-      reveal: [{ caption: "shown once Mobile money is chosen", node: <RefundDestination chosen /> }],
+      reveal: [{ caption: "shown once \"Mobile money\" is chosen", node: <RefundDestination chosen /> }],
     },
   },
 };
@@ -614,13 +614,13 @@ function ClaimFor() {
 const TEXT: Record<string, string> = {
   "A required question, nothing chosen": "Every circle starts empty, so the question stays visibly unanswered until the person chooses.",
   "Options with descriptions": "What tells the options apart goes in the description, not in a longer label.",
-  "Checked on submit, focus to the first option": "As it looks after Save and continue was pressed with nothing chosen: one message under the options, in the words of the question. Focus moves to the first option.",
+  "Checked on submit, focus to the first option": "As it looks after \"Save and continue\" was pressed with nothing chosen: one message under the options, in the words of the question. Focus moves to the first option.",
   "Yes or No side by side": "Exactly two short answers may sit side by side; on narrow screens they stack.",
-  "A follow-up field under the chosen option": "Drawn once the person has chosen Mobile money: one field under the option, with its own hint. It is hidden and not sent while the other option is chosen.",
+  "A follow-up field under the chosen option": "Drawn once the person has chosen \"Mobile money\": one field under the option, with its own hint. It is hidden and not sent while the other option is chosen.",
   "A setting with a safe default": "A setting, not a question, so it may start chosen: the language of letters.",
-  '"I do not know" as a valid answer': "I do not know is the last option, with a description that says what happens next.",
-  "A dense desktop filter": "The small size in a pointer-first desktop tool, beside a small button. A filter hides (Optional) and starts on All claims.",
-  "A question answered for the person": "A question with legal weight starts with Single already chosen.",
+  '"I do not know" as a valid answer': "\"I do not know\" is the last option, with a description that says what happens next.",
+  "A dense desktop filter": "The small size in a pointer-first desktop tool, beside a small button. A filter hides (Optional) and starts on \"All claims\".",
+  "A question answered for the person": "A question with legal weight starts with \"Single\" already chosen.",
   "Hand-built radios": "Plain browser radios side by side, with a colour typed in and no question above them.",
   "Props from another library": "Names from another library: a label in place of the legend, a change handler of another name, a large size radios do not have, and a row layout.",
   "Yes and No as two buttons": "Two buttons that act at once: no chosen state, no required state, no error and no way to change the answer before moving on.",
@@ -629,7 +629,7 @@ const FIX_TEXT: Record<string, string> = {
   "A question answered for the person": "Start with nothing chosen, so people answer the question rather than pass it by.",
   "Hand-built radios": "A radio group with the question as its legend and one radio per option. The hand-built version has no question, no required state, no error, rows under 40px tall, sits side by side for no reason and uses its own colour.",
   "Props from another library": "Use the RSSB names: a legend for the question, the RSSB change handler, which receives the chosen answer, the medium size (radios come in small and medium), and side by side only for two short options.",
-  "Yes and No as two buttons": "A side by side radio group and one Continue button. Buttons act, radios answer.",
+  "Yes and No as two buttons": "A side by side radio group and one \"Continue\" button. Buttons act, radios answer.",
 };
 
 export function liveExamples(): LiveExamples {
@@ -745,4 +745,53 @@ export function screens(): Screen[] {
       ),
     },
   ];
+}
+
+/* ---------- the component sheet for Figma (/figma/radio/kit) ---------- */
+
+/* One set, "Radio" (one option: the circle, its label, and a description a property shows), on the light and the
+   dark theme. Rows are size and value, columns the states. Value is the matrix's Empty and Chosen. The Error
+   variants carry the group's message under the option (a property shows it, for the last option of a group).
+   Plain strings, because figma-make-components-data.mjs reads them from this file to name the layers and the
+   Value axis. */
+export const KIT_WORDS = {
+  label: "Bank account",
+  description: "Paid on the 25th to an account in your name",
+  error: "Select how you want to receive your pension",
+  values: ["Empty", "Chosen"],
+};
+const KIT_W = "w-[calc(var(--rssb-space-64)_*_5)]";
+const KIT_STATES: Record<State, string> = { default: "Default", hover: "Hover", "focus-visible": "Focus", error: "Error", disabled: "Disabled" };
+
+export function Kit({ spec }: { spec: Spec }) {
+  const w = KIT_WORDS;
+  const name = (size: RadioSize, value: Value, state: State) => `Size=${SIZE_TITLES[size]}, Value=${w.values[VALUES.indexOf(value)]}, State=${KIT_STATES[state]}`;
+  const body = spec.sizes.flatMap((z) =>
+    VALUES.map((value) => (
+      <div key={`${z.name}-${value}`} className="flex items-start gap-24">
+        {statesOf(spec).map((state) => (
+          <div key={state} className="flex">
+            <div aria-label={name(z.name as RadioSize, value, state)} className={`flex ${KIT_W}`}>
+              <StateRadio size={z.name as RadioSize} state={state} value={value} label={w.label} description={w.description} error={w.error} />
+            </div>
+          </div>
+        ))}
+      </div>
+    )),
+  );
+  return (
+    <>
+      {(["light", "dark"] as const).map((theme) => (
+        <section
+          key={theme}
+          data-frame={`radio-${theme}`}
+          data-theme={theme === "dark" ? "dark" : undefined}
+          aria-label={theme === "dark" ? "Radio / dark theme" : "Radio"}
+          className="inline-flex flex-col gap-32 bg-surface p-32"
+        >
+          {body}
+        </section>
+      ))}
+    </>
+  );
 }

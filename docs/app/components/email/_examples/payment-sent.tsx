@@ -15,5 +15,5 @@ export function PaymentSentEmail() {
       statementUrl: "https://www.rssb.rw/statements",
     }),
   );
-  return <EmailPreview from={{ name: "RSSB", address: "no-reply@rssb.rw" }} subject={email.subject} preheader={email.preheader} html={email.html} text={email.text} />;
+  return <EmailPreview from={{ name: "RSSB", address: "no-reply@rssb.rw" }} subject={email.subject} preheader={email.preheader} html={email.html} plainText={email.text} />;
 }

@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { Avatar } from "@/registry/ui/avatar";
-import { Badge, type BadgeVariant } from "@/registry/ui/badge";
+import { Badge, type BadgeTone } from "@/registry/ui/badge";
 import { Button } from "@/registry/ui/button";
 import { DropdownMenuItem, DropdownMenuSeparator } from "@/registry/ui/dropdown-menu";
 import { Pagination, PaginationPageSize, PaginationSummary } from "@/registry/ui/pagination";
@@ -27,7 +27,7 @@ import { Link } from "@/registry/ui/link";
 type Status = "Pending" | "In review" | "Changes requested" | "Approved" | "Rejected";
 type Application = { id: string; name: string; rssbNumber: string; benefit: string; submitted: string; day: number; pension: number; status: Status };
 
-const STATUS: Record<Status, BadgeVariant> = { Pending: "neutral", "In review": "primary", "Changes requested": "warning", Approved: "success", Rejected: "error" };
+const STATUS: Record<Status, BadgeTone> = { Pending: "neutral", "In review": "primary", "Changes requested": "warning", Approved: "success", Rejected: "error" };
 const NAMES = ["Uwase Aline", "Habimana Eric", "Mukamana Grace", "Niyonzima Jean", "Ingabire Diane", "Mugisha Patrick", "Uwimana Claudine", "Nshimiyimana Joseph"];
 const BENEFITS = ["Old age pension", "Invalidity pension", "Survivor's pension"];
 const STATUSES: Status[] = ["Pending", "In review", "Changes requested", "Approved", "Rejected"];
@@ -162,7 +162,7 @@ export function PensionApplications() {
             <TableCell>{a.submitted}</TableCell>
             <TableCell align="end">{a.pension.toLocaleString("en-US")}</TableCell>
             <TableCell>
-              <Badge variant={STATUS[a.status]}>{a.status}</Badge>
+              <Badge tone={STATUS[a.status]}>{a.status}</Badge>
             </TableCell>
             <TableCell>
               <TableRowActions

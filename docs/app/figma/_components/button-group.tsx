@@ -11,12 +11,12 @@ import type * as React from "react";
 import { Badge } from "@/registry/ui/badge";
 import { Button } from "@/registry/ui/button";
 import { ButtonGroup, ButtonGroupItem, type ButtonGroupSize } from "@/registry/ui/button-group";
-import { Card } from "@/registry/ui/card";
 import { Icon, type IconName } from "@/registry/ui/icon";
 import { PageHeader } from "@/registry/ui/page-header";
 import { SearchField } from "@/registry/ui/search-field";
 import { SegmentedControl, SegmentedControlItem } from "@/registry/ui/segmented-control";
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "@/registry/ui/table";
+import { TableToolbar, TableToolbarActions } from "@/registry/ui/table-toolbar";
 import {
   Block,
   Callout,
@@ -466,9 +466,9 @@ function ClaimActions() {
   );
 }
 
-function EmployeeListActions() {
+function EmployeeListActions({ size }: { size?: "sm" }) {
   return (
-    <ButtonGroup aria-label="Employee list">
+    <ButtonGroup aria-label="Employee list" size={size}>
       <ButtonGroupItem leadingIcon="import" tabIndex={-1}>
         Import
       </ButtonGroupItem>
@@ -589,76 +589,231 @@ export function screens(): Screen[] {
       node: (
         <MemberShell id="figma-button-group-statement" current="payments">
           <PageHeader titleAs="h2" title="Statements" />
-          <Card>
-            <div className="flex flex-col gap-24">
-              <div className="flex flex-wrap items-center justify-between gap-16">
+          <Table
+            density="compact"
+            toolbar={
+              <TableToolbar label="Statement">
                 <div className="flex items-center gap-12">
                   <MonthSteps />
                   <span className="text-content-accent text-primary">November 2026</span>
                 </div>
-                <StatementActions />
-              </div>
-              <Table density="compact">
-                <TableCaption>Contributions for November 2026</TableCaption>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Employer</TableHead>
-                    <TableHead align="end">Amount (RWF)</TableHead>
-                    <TableHead>Status</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  <TableRow>
-                    <TableCell primary>{EMPLOYER.name}</TableCell>
-                    <TableCell align="end" className="tabular-nums">
-                      {member.amount}
-                    </TableCell>
-                    <TableCell>
-                      <Badge variant="success" showDot>
-                        {member.status}
-                      </Badge>
-                    </TableCell>
-                  </TableRow>
-                </TableBody>
-              </Table>
-            </div>
-          </Card>
+                <TableToolbarActions>
+                  <StatementActions />
+                </TableToolbarActions>
+              </TableToolbar>
+            }
+          >
+            <TableCaption visuallyHidden>Contributions for November 2026</TableCaption>
+            <TableHeader>
+              <TableRow>
+                <TableHead>Employer</TableHead>
+                <TableHead align="end">Amount (RWF)</TableHead>
+                <TableHead>Status</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              <TableRow>
+                <TableCell primary>{EMPLOYER.name}</TableCell>
+                <TableCell align="end" className="tabular-nums">
+                  {member.amount}
+                </TableCell>
+                <TableCell>
+                  <Badge tone="success" showDot>
+                    {member.status}
+                  </Badge>
+                </TableCell>
+              </TableRow>
+            </TableBody>
+          </Table>
         </MemberShell>
       ),
     },
     {
       title: "Employer: employees",
-      note: "Import and Export as one group at the medium size, beside the search field, above the list they act on.",
+      note: "Import and Export as one small group at the end of the table's toolbar, beside a small search, above the list they act on.",
       node: (
         <EmployerShell id="figma-button-group-employees" current="employees">
           <PageHeader titleAs="h2" title="Employees" description={`Everyone who works for ${EMPLOYER.name}.`} />
-          <Card>
-            <div className="flex flex-col gap-16">
-              <div className="flex flex-wrap items-end justify-between gap-12">
-                <SearchField label="Search employees" placeholder="Name or RSSB number" />
-                <EmployeeListActions />
-              </div>
-              <Table density="compact">
-                <TableCaption>Employees</TableCaption>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Employee</TableHead>
-                    <TableHead>Member ID</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {EMPLOYEES.map((p) => (
-                    <TableRow key={p.id}>
-                      <TableCell primary>{p.name}</TableCell>
-                      <TableCell className="tabular-nums">{p.memberId}</TableCell>
-                    </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
-            </div>
-          </Card>
+          <Table
+            density="compact"
+            toolbar={
+              <TableToolbar label="Employees">
+                <SearchField size="sm" landmark={false} label="Search employees" placeholder="Name or RSSB number" />
+                <TableToolbarActions>
+                  <EmployeeListActions size="sm" />
+                </TableToolbarActions>
+              </TableToolbar>
+            }
+          >
+            <TableCaption visuallyHidden>Employees</TableCaption>
+            <TableHeader>
+              <TableRow>
+                <TableHead>Employee</TableHead>
+                <TableHead>Member ID</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {EMPLOYEES.map((p) => (
+                <TableRow key={p.id}>
+                  <TableCell primary>{p.name}</TableCell>
+                  <TableCell className="tabular-nums">{p.memberId}</TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
         </EmployerShell>
       ),
     },
   ];
+}
+
+/* ---------- the Figma kit (KITS["button-group"]): the item sets and the group, on both themes ----------
+   Two item sets, Size x Position x State: one item with a label and its leading icon, and one with an icon alone.
+   Position (First, Middle, Last) is the item's place in the bar, which rounds its outer corners only: the kit draws
+   the item alone and squares the corners its place shares with a neighbour, on the item and on its focus ring (the
+   registry's first-child and last-child rules, as inline styles: the export keeps no hidden neighbours). Hover is forced, focus is the ring the docs draw, pressed and disabled are the
+   item's own props. The group set, Size x Content, holds five items, each in a holder named so the component
+   script puts an instance of an item set in its place (its place, state, icon and words from the holder's name; the
+   holder's padding, for the conversion only, keeps it from merging into the item);
+   the three middle items show and hide with the group's booleans. */
+export const KIT_WORDS = {
+  label: "Print",
+  icon: "printer",
+  positions: ["First", "Middle", "Last"],
+  contents: ["Label", "Label and icon", "Icon only"],
+  items: [
+    ["Assign", "user-add"],
+    ["Ask for documents", "document-upload"],
+    ["Download", "document-download"],
+    ["Edit", "edit"],
+    ["Print", "printer"],
+  ],
+  icons: [
+    ["Bold", "text-bold"],
+    ["Italic", "text-italic"],
+    ["Copy", "copy"],
+    ["Translate", "translate"],
+    ["Link", "link"],
+  ],
+};
+const KIT_STATES: Record<State, string> = { default: "Default", hover: "Hover", "focus-visible": "Focus", pressed: "Pressed", disabled: "Disabled" };
+type Position = "First" | "Middle" | "Last";
+/* The names of the group's five items, first to last; the middle three are the group's booleans. */
+const KIT_ITEM_NAMES = ["First item", "Item 2", "Item 3", "Item 4", "Last item"];
+
+/* The corners an item's place shares with a neighbour: square on the item and on its ring. */
+const SHARED_CORNERS: Record<Position, React.CSSProperties> = {
+  First: { borderStartEndRadius: 0, borderEndEndRadius: 0 },
+  Middle: { borderRadius: 0 },
+  Last: { borderStartStartRadius: 0, borderEndStartRadius: 0 },
+};
+
+function KitItem({ size, position, state, iconOnly }: { size: ButtonGroupSize; position: Position; state: State; iconOnly: boolean }) {
+  const w = KIT_WORDS;
+  const name = `Size=${SIZE_TITLES[size]}, Position=${position}, State=${KIT_STATES[state]}`;
+  const props = {
+    tabIndex: -1,
+    disabled: state === "disabled",
+    pressed: state === "pressed" ? true : undefined,
+    "data-figma-force": state === "hover" ? "hover" : undefined,
+    "aria-label": name,
+    style: SHARED_CORNERS[position],
+  };
+  const ring = state === "focus-visible" ? <span aria-hidden="true" className="figma-item-ring" style={SHARED_CORNERS[position]} /> : null;
+  const item = iconOnly ? (
+    <ButtonGroupItem iconOnly {...props}>
+      <Icon name={w.icon as IconName} />
+      {ring}
+    </ButtonGroupItem>
+  ) : (
+    <ButtonGroupItem leadingIcon={w.icon as IconName} {...props}>
+      {w.label}
+      {ring}
+    </ButtonGroupItem>
+  );
+  return (
+    <ButtonGroup size={size} aria-label="Kit item">
+      {item}
+    </ButtonGroup>
+  );
+}
+
+function KitGroup({ size, content }: { size: ButtonGroupSize; content: string }) {
+  const w = KIT_WORDS;
+  const iconOnly = content === w.contents[2];
+  const words = iconOnly ? w.icons : w.items;
+  return (
+    <ButtonGroup size={size} aria-label={`Size=${SIZE_TITLES[size]}, Content=${content}`}>
+      {words.map(([label, icon], i) => {
+        const position = i === 0 ? "First" : i === words.length - 1 ? "Last" : "Middle";
+        const nest = iconOnly
+          ? `Nest=Button group / Icon only item, Position=${position}, State=Default, Icon=${icon}, Name=${KIT_ITEM_NAMES[i]}`
+          : `Nest=Button group / Item, Position=${position}, State=Default, Show leading icon=${content === w.contents[1]}, Leading icon=${icon}, Name=${KIT_ITEM_NAMES[i]}`;
+        return (
+          <span key={label} aria-label={nest} className="flex p-4">
+            {iconOnly ? (
+              <ButtonGroupItem iconOnly aria-label={label} tabIndex={-1}>
+                <Icon name={icon as IconName} />
+              </ButtonGroupItem>
+            ) : (
+              <ButtonGroupItem leadingIcon={content === w.contents[1] ? (icon as IconName) : undefined} tabIndex={-1}>
+                {label}
+              </ButtonGroupItem>
+            )}
+          </span>
+        );
+      })}
+    </ButtonGroup>
+  );
+}
+
+export function Kit({ spec }: { spec: Spec }) {
+  const sizes = spec.sizes.map((z) => z.name as ButtonGroupSize);
+  const positions = KIT_WORDS.positions as Position[];
+  const sheets = [
+    { id: "item", title: "Button group / Item", iconOnly: false },
+    { id: "icon-only-item", title: "Button group / Icon only item", iconOnly: true },
+  ];
+  return (
+    <>
+      {(["light", "dark"] as const).flatMap((theme) => [
+        ...sheets.map((sheet) => (
+          <section
+            key={`${sheet.id}-${theme}`}
+            data-frame={`button-group-${sheet.id}-${theme}`}
+            data-theme={theme === "dark" ? "dark" : undefined}
+            aria-label={theme === "dark" ? `${sheet.title} / dark theme` : sheet.title}
+            className="inline-flex flex-col gap-24 bg-surface p-32"
+          >
+            {sizes.flatMap((size) =>
+              positions.map((position) => (
+                <div key={`${size}-${position}`} className="flex items-center gap-24">
+                  {statesOf(spec).map((state) => (
+                    <div key={state} className="flex w-[calc(var(--rssb-space-64)_*_2)] items-center">
+                      <KitItem size={size} position={position} state={state} iconOnly={sheet.iconOnly} />
+                    </div>
+                  ))}
+                </div>
+              )),
+            )}
+          </section>
+        )),
+        <section
+          key={`group-${theme}`}
+          data-frame={`button-group-${theme}`}
+          data-theme={theme === "dark" ? "dark" : undefined}
+          aria-label={theme === "dark" ? "Button group / dark theme" : "Button group"}
+          className="inline-flex flex-col gap-24 bg-surface p-32"
+        >
+          {sizes.map((size) => (
+            <div key={size} className="flex items-center gap-48">
+              {KIT_WORDS.contents.map((content) => (
+                <KitGroup key={content} size={size} content={content} />
+              ))}
+            </div>
+          ))}
+        </section>,
+      ])}
+    </>
+  );
 }

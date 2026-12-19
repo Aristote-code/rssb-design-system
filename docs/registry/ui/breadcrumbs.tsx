@@ -98,9 +98,26 @@ const FORMS = {
   lg: { full: "max-lg:hidden", short: "lg:hidden" },
 } as const;
 
+// ---- Words ------------------------------------------------------------------------------------
+
+/** The Breadcrumbs' own words, from the translation files. English by default. Breadcrumbs passes its text to its items. */
+export type BreadcrumbsText = {
+  /** The accessible name of the nav landmark: "Breadcrumb" (French "Fil d'Ariane"). */
+  navigation: string;
+  /** The accessible name of the "more" Button, by the number of levels it hides: "Show 2 more levels", "Show 1 more level". */
+  moreLevels: (count: number) => string;
+  /** Read after the current page in an item's siblings menu: "Current". */
+  current: string;
+};
+export const defaultBreadcrumbsText: BreadcrumbsText = {
+  navigation: "Breadcrumb",
+  moreLevels: (count) => (count === 1 ? "Show 1 more level" : `Show ${count} more levels`),
+  current: "Current",
+};
+
 // ---- BreadcrumbItem ---------------------------------------------------------------------------
 
-type ItemContext = { current: boolean };
+type ItemContext = { current: boolean; text?: Partial<BreadcrumbsText> };
 const BreadcrumbItemContext = React.createContext<ItemContext>({ current: false });
 
 /** A page beside an item, for its siblings menu. */
@@ -119,14 +136,16 @@ export type BreadcrumbItemProps = Omit<React.AnchorHTMLAttributes<HTMLAnchorElem
   siblings?: BreadcrumbSibling[];
   /** The siblings Button's name, from the translation files. Default "Pages beside this one". */
   siblingsLabel?: string;
-  /** Read after the current page in the siblings menu, as the Side navigation's app switcher does. Default "Current". */
+  /** The words, from the translation files (text.current, read after the current page in the siblings menu); Breadcrumbs passes its own. English by default. */
+  text?: Partial<BreadcrumbsText>;
+  /** @deprecated Use text.current. Removed in the next minor version. */
   currentLabel?: string;
   /** The exact title of the page, sentence case, as its h1 says ("Claims", "CLM-2026-0142"). */
   children: React.ReactNode;
 };
 
 /* The menu of the pages beside an item: a ghost sm icon Button (chevron-down), an APG menu button. */
-function Siblings({ siblings, label, currentLabel }: { siblings: BreadcrumbSibling[]; label: string; currentLabel: string }) {
+function Siblings({ siblings, label, current }: { siblings: BreadcrumbSibling[]; label: string; current: string }) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger>
@@ -136,7 +155,7 @@ function Siblings({ siblings, label, currentLabel }: { siblings: BreadcrumbSibli
       </DropdownMenuTrigger>
       <DropdownMenuContent align="start">
         {siblings.map((s) => (
-          <DropdownMenuItem key={s.href} asChild trailingText={s.current ? currentLabel : undefined}>
+          <DropdownMenuItem key={s.href} asChild trailingText={s.current ? current : undefined}>
             <a href={s.href} aria-current={s.current ? "page" : undefined}>
               {s.label}
             </a>
@@ -149,17 +168,19 @@ function Siblings({ siblings, label, currentLabel }: { siblings: BreadcrumbSibli
 
 /** One level of the trail: a link to an ancestor page, or the current page as text. */
 export const BreadcrumbItem = React.forwardRef<HTMLAnchorElement, BreadcrumbItemProps>(function BreadcrumbItem(
-  { href, current: currentProp, asChild = false, icon, siblings, siblingsLabel = "Pages beside this one", currentLabel = "Current", className, children, ...props },
+  { href, current: currentProp, asChild = false, icon, siblings, siblingsLabel = "Pages beside this one", text: textProp, currentLabel, className, children, ...props },
   ref,
 ) {
   const ctx = React.useContext(BreadcrumbItemContext);
+  // The words: the item's text wins over the old currentLabel, which wins over the trail's text.
+  const words: BreadcrumbsText = { ...defaultBreadcrumbsText, ...ctx.text, ...(currentLabel !== undefined ? { current: currentLabel } : {}), ...textProp };
   const current = currentProp ?? ctx.current;
   const glyph = icon ? (
     <span aria-hidden="true" className={cn("flex shrink-0", separatorColour)}>
       <Icon name={icon} size={20} />
     </span>
   ) : null;
-  const more = siblings && siblings.length > 1 ? <Siblings siblings={siblings} label={siblingsLabel} currentLabel={currentLabel} /> : null;
+  const more = siblings && siblings.length > 1 ? <Siblings siblings={siblings} label={siblingsLabel} current={words.current} /> : null;
   if (current) {
     const text = asChild && React.isValidElement<{ children?: React.ReactNode }>(children) ? children.props.children : children;
     return (
@@ -198,11 +219,13 @@ export type BreadcrumbsProps = Omit<React.HTMLAttributes<HTMLElement>, "children
   collapseBelow?: "sm" | "lg";
   /** The most items shown before the middle ones fold into the "more" menu: the first and the last maxItems - 1 stay. Default 3; at least 3. */
   maxItems?: number;
-  /** Accessible name of the nav landmark, from the translation files. Default "Breadcrumb". */
+  /** The Breadcrumbs' own words (the landmark's name, the "more" Button's name, "Current"), from the translation files; English by default. Passed on to the items. */
+  text?: Partial<BreadcrumbsText>;
+  /** @deprecated Use text.navigation. Removed in the next minor version. */
   label?: string;
-  /** Accessible name of the "more" Button, from the translation files; {count} is replaced by the number of hidden levels. Default "Show {count} more levels". */
+  /** @deprecated Use text.moreLevels. Removed in the next minor version. */
   moreLabel?: string;
-  /** The same name when one level is hidden, from the translation files. Default "Show 1 more level". */
+  /** @deprecated Use text.moreLevels. Removed in the next minor version. */
   moreLabelOne?: string;
   /** The trail ends at the parent: every item is a link, the last one the way back. For a page that shows its own title under the trail (a record, a step of a flow, a form), so the trail never repeats it. The short form links to the last item. */
   parentsOnly?: boolean;
@@ -210,9 +233,17 @@ export type BreadcrumbsProps = Omit<React.HTMLAttributes<HTMLElement>, "children
 
 /** The trail of links to the pages above this one (WAI-ARIA APG Breadcrumb), and its short form, one back link. */
 export const Breadcrumbs = React.forwardRef<HTMLElement, BreadcrumbsProps>(function Breadcrumbs(
-  { children, layout = "auto", collapseBelow = "sm", maxItems = 3, label = "Breadcrumb", moreLabel = "Show {count} more levels", moreLabelOne = "Show 1 more level", parentsOnly = false, className, ...props },
+  { children, layout = "auto", collapseBelow = "sm", maxItems = 3, text: textProp, label, moreLabel, moreLabelOne, parentsOnly = false, className, ...props },
   ref,
 ) {
+  // The words: text wins over the old label, moreLabel and moreLabelOne ({count} in moreLabel is the number).
+  const legacy: Partial<BreadcrumbsText> = {
+    ...(label !== undefined ? { navigation: label } : {}),
+    ...(moreLabel !== undefined || moreLabelOne !== undefined
+      ? { moreLevels: (count: number) => (count === 1 ? (moreLabelOne ?? "Show 1 more level") : (moreLabel ?? "Show {count} more levels").replace("{count}", String(count))) }
+      : {}),
+  };
+  const words: BreadcrumbsText = { ...defaultBreadcrumbsText, ...legacy, ...textProp };
   const items = React.Children.toArray(children).filter(React.isValidElement) as React.ReactElement<BreadcrumbItemProps>[];
   const marked = items.findIndex((item) => item.props.current);
   const currentIndex = parentsOnly ? items.length : marked >= 0 ? marked : items.length - 1;
@@ -237,7 +268,7 @@ export const Breadcrumbs = React.forwardRef<HTMLElement, BreadcrumbsProps>(funct
     if (!ol || layout === "compact" || !ol.getClientRects().length) return;
     const last = ol.lastElementChild as HTMLElement | null;
     const label = last?.querySelector<HTMLElement>('[data-part="label"]');
-    const cut = Boolean(label && label.scrollHeight > label.clientHeight + 1);
+    const cut = Boolean(label && (label.scrollHeight > label.clientHeight + 1 || label.scrollWidth > label.clientWidth + 1));
     const over = ol.scrollWidth > ol.clientWidth + 1;
     if ((over || cut) && items.length >= max && max > 2) setFit(max - 1);
   });
@@ -276,7 +307,7 @@ export const Breadcrumbs = React.forwardRef<HTMLElement, BreadcrumbsProps>(funct
             {entry === "more" ? (
               <DropdownMenu>
                 <DropdownMenuTrigger>
-                  <Button variant="ghost" size="sm" iconOnly aria-label={hidden.length === 1 ? moreLabelOne : moreLabel.replace("{count}", String(hidden.length))} className="-my-4">
+                  <Button variant="ghost" size="sm" iconOnly aria-label={words.moreLevels(hidden.length)} className="-my-4">
                     <Icon name="more" />
                   </Button>
                 </DropdownMenuTrigger>
@@ -289,7 +320,7 @@ export const Breadcrumbs = React.forwardRef<HTMLElement, BreadcrumbsProps>(funct
                 </DropdownMenuContent>
               </DropdownMenu>
             ) : (
-              <BreadcrumbItemContext.Provider value={{ current: isCurrent }}>{entry}</BreadcrumbItemContext.Provider>
+              <BreadcrumbItemContext.Provider value={{ current: isCurrent, text: textProp }}>{entry}</BreadcrumbItemContext.Provider>
             )}
           </li>
         );
@@ -319,7 +350,7 @@ export const Breadcrumbs = React.forwardRef<HTMLElement, BreadcrumbsProps>(funct
         if (typeof ref === "function") ref(node);
         else if (ref) (ref as React.MutableRefObject<HTMLElement | null>).current = node;
       }}
-      aria-label={label} data-rssb="breadcrumbs" data-layout={layout} {...props} className={cn("min-w-0", className)}>
+      aria-label={words.navigation} data-rssb="breadcrumbs" data-layout={layout} {...props} className={cn("min-w-0", className)}>
       {layout !== "compact" ? full : null}
       {layout !== "full" ? compact : null}
     </nav>

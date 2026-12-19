@@ -61,7 +61,7 @@ export default function LinkFixtures() {
           </Link>
         </div>
         <div data-case="translated" lang="fr">
-          <Link variant="standalone" external newTabLabel="(s'ouvre dans un nouvel onglet)" href="https://irembo.gov.rw">
+          <Link variant="standalone" external text={{ newTab: "(s'ouvre dans un nouvel onglet)" }} href="https://irembo.gov.rw">
             Obtenir un acte de naissance sur Irembo
           </Link>
         </div>

@@ -32,7 +32,7 @@ export function HubReady() {
 export function HubReturned() {
   return (
     <div className="flex flex-col gap-16">
-      <Alert variant="warning" title="RSSB asked you to change one task">
+      <Alert tone="warning" title="RSSB asked you to change one task">
         The TIN certificate is not readable. Upload a clearer copy by 10 December 2026.
       </Alert>
       <TaskList title="Your employees" titleAs="h3" showSummary={false}>
@@ -45,7 +45,7 @@ export function HubReturned() {
 /* A task could not save: the work is kept on the device and the task stays in progress. */
 export function HubSaveFailed() {
   return (
-    <Alert variant="error" title="Bank account not saved" live="assertive" actions={<Button size="sm" variant="link">Try again</Button>}>
+    <Alert tone="error" title="Bank account not saved" live="assertive" actions={<Button size="sm" variant="link">Try again</Button>}>
       We kept what you typed on this device. The task stays in progress until it saves.
     </Alert>
   );

@@ -22,7 +22,7 @@
 //    the submit Button keeps its whole label inside the row; Clear's name from FieldTextProvider.
 //    In a 328 row (a 360 phone) a short submit label sits beside the box and a long one wraps under
 //    it; the box keeps search-field-min-width (192), or the whole row when the row is narrower.
-// 7. No console errors on the page and fixtures; axe on the page (AXE_PATH), light and dark, 1440 and 390.
+// 7. No console errors on the page and fixtures; axe on the page, light and dark, 1440 and 390.
 import { axe, check, done, loadPlaywright, noConsoleErrors, open, registryUsesPreset, section } from "./_lib.mjs";
 
 const PAGE = "/components/search-field";

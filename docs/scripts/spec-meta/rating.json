@@ -65,7 +65,7 @@
   },
   "slots": {
     "label": "The question (\"How was the service at the facility?\"), or what is rated when read-only.",
-    "labels": "One word per value: [\"Very poor\", \"Poor\", \"Okay\", \"Good\", \"Excellent\"]."
+    "text": "The words, from the translation files; text.stars is one word per value: [\"Very poor\", \"Poor\", \"Okay\", \"Good\", \"Excellent\"]."
   },
   "inheritedProps": {
     "className": {
@@ -98,8 +98,9 @@
     "total": "max",
     "stars": "max",
     "reviews": "count",
-    "words": "labels",
-    "allowClear": "clearable"
+    "words": "text={{ stars: [\"...\", ...] }}",
+    "allowClear": "clearable",
+    "labels": "text={{ stars: [\"...\", ...] }}"
   },
   "valueAliases": {
     "size": {

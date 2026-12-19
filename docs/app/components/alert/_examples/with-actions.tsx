@@ -4,7 +4,7 @@ import { Button } from "@/registry/ui/button";
 export function OverdueWithActions() {
   return (
     <Alert
-      variant="error"
+      tone="error"
       title="October contribution overdue"
       actions={
         <>

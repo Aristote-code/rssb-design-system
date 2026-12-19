@@ -138,7 +138,7 @@ export function ModalCases() {
       <Case id="hide-close">
         <Modal>
           <Trigger id="hide-close" label="Open without close" />
-          <ModalContent hideClose closeLabel="Funga">
+          <ModalContent hideClose text={{ close: "Funga" }}>
             <ModalHeader>
               <ModalTitle>Your session ends in 2 minutes</ModalTitle>
             </ModalHeader>
@@ -150,7 +150,7 @@ export function ModalCases() {
       <Case id="close-label">
         <Modal>
           <Trigger id="close-label" label="Open translated close" />
-          <ModalContent closeLabel="Funga" lang="rw">
+          <ModalContent text={{ close: "Funga" }} lang="rw">
             <ModalHeader>
               <ModalTitle>Urashaka gusohoka?</ModalTitle>
             </ModalHeader>

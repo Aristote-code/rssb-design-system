@@ -37,7 +37,7 @@ const rows = (page, k) =>
         status: li.dataset.status,
         link: Boolean(a),
         describedBy: a ? a.getAttribute("aria-describedby").split(" ").map((id) => document.getElementById(id)?.textContent).join(" | ") : null,
-        badge: badge ? `${badge.dataset.variant}${badge.dataset.dot === "" ? "+dot" : ""}` : null,
+        badge: badge ? `${badge.dataset.tone}${badge.dataset.dot === "" ? "+dot" : ""}` : null,
         statusText: status.textContent,
         statusColor: getComputedStyle(status.firstElementChild).color,
         nameColor: getComputedStyle(li.querySelector('[data-part="name"]')).color,

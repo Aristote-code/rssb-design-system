@@ -776,3 +776,104 @@ export function screens(): Screen[] {
     },
   ];
 }
+
+/* ---------- the Figma kit ---------- */
+
+/* Two sets, each Size x State from the spec, on the light and the dark theme: "Combobox" (one value) and
+   "Combobox / Multiple" (several values, each a Tag in the box). Open draws the list under the box, its rows named
+   so the component script puts an instance of "Select / Option" in each row's place (the same row classes);
+   Loading and Empty draw the list's one message row. Hover and focus are forced; Open, Loading and Empty keep the
+   focus look while the list shows. The words are the matrix's: the sector in Gasabo, the sectors served in Huye. */
+export const KIT_WORDS = {
+  label: "Sector",
+  placeholder: "Search sectors",
+  value: "Kimironko",
+  hint: "The sector in Gasabo where you live",
+  error: "Select the sector you live in",
+  disabledHint: "Choose your district first",
+  searching: "Searching",
+  empty: "No results",
+  multipleLabel: "Sectors served",
+  multipleHint: "The sectors whose members this health facility treats",
+  multipleError: "Select the sectors you serve",
+  first: "Ngoma",
+  second: "Tumba",
+};
+/* 320 for one value (the Select's width); 384 for several, so two tags and the text input share one line, as in a form. */
+const KIT_W: Record<Option, string> = { one: "w-[calc(var(--rssb-space-64)_*_5)]", several: "w-[calc(var(--rssb-space-64)_*_6)]" };
+/* The rows the open list shows: five of Gasabo's sectors around the chosen one; five of Huye's around Ngoma (Tumba,
+   chosen too, is further down the scrolling list). */
+const KIT_ONE_ROWS = SECTORS.slice(6, 11);
+const HUYE = sectorOptions("Huye");
+const KIT_SEVERAL_ROWS = HUYE.slice(5, 10);
+const KIT_CHOSEN = { one: [KIMIRONKO], several: [`Huye/${KIT_WORDS.first}`, `Huye/${KIT_WORDS.second}`] };
+const optionName = (value: string, chosen: string[], highlighted: string) => `Nest=Select / Option, State=${value === highlighted ? "Highlighted" : "Default"}, Chosen=${chosen.includes(value)}`;
+
+function KitCombo({ size, state, option }: { size: ControlSize; state: State; option: Option }) {
+  const w = KIT_WORDS;
+  const one = option === "one";
+  const listShown = LIST_STATES.includes(state);
+  const filled = state === "filled" || state === "hover" || state === "focus" || state === "open" || (!one && state === "disabled");
+  const common = {
+    size,
+    label: one ? w.label : w.multipleLabel,
+    required: true,
+    placeholder: w.placeholder,
+    hint: state === "error" || listShown ? undefined : state === "disabled" ? w.disabledHint : one ? w.hint : w.multipleHint,
+    error: state === "error" ? (one ? w.error : w.multipleError) : undefined,
+    disabled: state === "disabled",
+    leadingIcon: "location" as const,
+    options: one ? SECTORS : HUYE,
+    tabIndex: -1,
+    className: "w-full",
+  };
+  const field = one ? <Combobox {...common} defaultValue={filled ? KIT_CHOSEN.one[0] : undefined} /> : <ComboboxMultiple {...common} defaultValue={filled ? KIT_CHOSEN.several : undefined} />;
+  const rows = one ? KIT_ONE_ROWS : KIT_SEVERAL_ROWS;
+  const chosen = one ? KIT_CHOSEN.one : KIT_CHOSEN.several;
+  return (
+    <div aria-label={`Size=${SIZE_TITLES[size]}, State=${stateTitle(state)}`} className={`flex flex-col gap-4 ${KIT_W[option]}`}>
+      {state === "hover" || state === "focus" || listShown ? (
+        <div data-figma-force={state === "hover" ? "hover" : "focus"} className="flex w-full">
+          {field}
+        </div>
+      ) : (
+        field
+      )}
+      {state === "open" ? <ComboList size={size} options={rows} chosen={chosen} highlighted={chosen[0]} rowNames={Object.fromEntries(rows.map((o) => [o.value, optionName(o.value, chosen, chosen[0])]))} /> : null}
+      {state === "loading" ? <ComboList size={size} loading /> : null}
+      {state === "empty" ? <ComboList size={size} message={w.empty} /> : null}
+    </div>
+  );
+}
+
+export function Kit({ spec }: { spec: Spec }) {
+  const sizes = spec.sizes.map((z) => z.name as ControlSize);
+  const sheets = OPTIONS.map((option) => ({
+    id: option === "one" ? "combobox" : "combobox-multiple",
+    title: option === "one" ? "Combobox" : "Combobox / Multiple",
+    body: sizes.map((size) => (
+      <div key={size} className="flex items-start gap-24">
+        {statesOf(spec).map((state) => (
+          <KitCombo key={state} size={size} state={state} option={option} />
+        ))}
+      </div>
+    )),
+  }));
+  return (
+    <>
+      {sheets.flatMap((sheet) =>
+        (["light", "dark"] as const).map((theme) => (
+          <section
+            key={`${sheet.id}-${theme}`}
+            data-frame={`${sheet.id}-${theme}`}
+            data-theme={theme === "dark" ? "dark" : undefined}
+            aria-label={theme === "dark" ? `${sheet.title} / dark theme` : sheet.title}
+            className="inline-flex flex-col gap-32 bg-surface p-32"
+          >
+            {sheet.body}
+          </section>
+        )),
+      )}
+    </>
+  );
+}

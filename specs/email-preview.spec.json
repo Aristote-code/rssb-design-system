@@ -72,7 +72,7 @@
       "description": "The complete HTML document (EmailTemplate from registry/email). Shown in a sandboxed iframe."
     },
     {
-      "name": "text",
+      "name": "plainText",
       "type": "string",
       "default": null,
       "required": false,
@@ -104,12 +104,12 @@
       "description": "Force the email's light or dark colours (its own prefers-color-scheme block); left out, the device decides."
     },
     {
-      "name": "labels",
-      "type": "Partial<EmailPreviewText>",
+      "name": "text",
+      "type": "Partial<EmailPreviewText> | string",
       "default": null,
       "required": false,
       "source": "own",
-      "description": "The words, from the translation files; English by default."
+      "description": "The words, from the translation files; English by default. (A string here is the plain-text twin, as before: use plainText. Removed in the next minor version.)"
     },
     {
       "name": "className",
@@ -137,55 +137,55 @@
       {
         "name": "from",
         "type": "string",
-        "description": "",
+        "description": "The label of the sender's row: \"From\".",
         "default": "From"
       },
       {
         "name": "subject",
         "type": "string",
-        "description": "",
+        "description": "The label of the subject's row: \"Subject\".",
         "default": "Subject"
       },
       {
         "name": "firstLine",
         "type": "string",
-        "description": "",
+        "description": "The label of the preheader's row: \"First line\".",
         "default": "First line"
       },
       {
         "name": "width",
         "type": "string",
-        "description": "",
+        "description": "The name of the width control: \"Width\".",
         "default": "Width"
       },
       {
         "name": "phone",
         "type": "string",
-        "description": "",
+        "description": "The width control's phone option: \"Phone\".",
         "default": "Phone"
       },
       {
         "name": "desktop",
         "type": "string",
-        "description": "",
+        "description": "The width control's desktop option: \"Desktop\".",
         "default": "Desktop"
       },
       {
         "name": "view",
         "type": "string",
-        "description": "",
+        "description": "The name of the view control (with plainText given): \"View\".",
         "default": "View"
       },
       {
         "name": "email",
         "type": "string",
-        "description": "",
+        "description": "The view control's email option: \"Email\".",
         "default": "Email"
       },
       {
         "name": "plainText",
         "type": "string",
-        "description": "",
+        "description": "The view control's plain-text option: \"Plain text\".",
         "default": "Plain text"
       },
       {
@@ -211,7 +211,7 @@
     },
     {
       "name": "plain-text",
-      "trigger": "Plain text chosen (only when text is given).",
+      "trigger": "Plain text chosen (only when plainText is given).",
       "behaviour": "The text twin in place of the email, text-primary, wrapped."
     },
     {
@@ -247,9 +247,9 @@
     "sender": "from",
     "preview": "preheader",
     "previewText": "preheader",
-    "plainText": "text",
     "width": "defaultWidth",
-    "theme": "colorScheme"
+    "theme": "colorScheme",
+    "labels": "text"
   },
   "valueAliases": {},
   "htmlAttributes": [

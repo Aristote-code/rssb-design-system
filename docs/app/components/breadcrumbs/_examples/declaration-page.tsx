@@ -3,7 +3,7 @@ import { BreadcrumbItem, Breadcrumbs } from "@/registry/ui/breadcrumbs";
 export function DeclarationPage() {
   return (
     <header className="grid gap-8">
-      <Breadcrumbs label="November declaration breadcrumb">
+      <Breadcrumbs text={{ navigation: "November declaration breadcrumb" }}>
         <BreadcrumbItem href="#contributions">Contributions</BreadcrumbItem>
         <BreadcrumbItem href="#contributions/2026">2026</BreadcrumbItem>
         <BreadcrumbItem>November declaration</BreadcrumbItem>

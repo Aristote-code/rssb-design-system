@@ -5,7 +5,7 @@ export function AccountSuspendedBanner() {
   return (
     <Alert
       layout="banner"
-      variant="error"
+      tone="error"
       title="Account suspended"
       actions={
         <>

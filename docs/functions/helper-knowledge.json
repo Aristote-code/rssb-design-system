@@ -42,6 +42,10 @@
      "Check your work"
     ],
     [
+     "testing",
+     "Testing"
+    ],
+    [
      "keep-up-to-date",
      "Keep up to date"
     ],
@@ -68,6 +72,93 @@
     "vs code",
     "codex",
     "get started"
+   ]
+  },
+  {
+   "id": "/localisation",
+   "title": "Localisation",
+   "group": "getting-started",
+   "sections": [
+    [
+     "three-languages",
+     "Three languages"
+    ],
+    [
+     "component-words",
+     "A component's own words"
+    ],
+    [
+     "product-words",
+     "The product's words"
+    ],
+    [
+     "numbers-money-dates",
+     "Numbers, money and dates"
+    ]
+   ],
+   "what": "",
+   "aliases": [
+    "localisation",
+    "localization",
+    "translation",
+    "translate",
+    "i18n",
+    "language",
+    "languages",
+    "kinyarwanda",
+    "french",
+    "english",
+    "text prop",
+    "lang",
+    "intl",
+    "currency",
+    "rwf",
+    "dates"
+   ]
+  },
+  {
+   "id": "/status",
+   "title": "Status",
+   "group": "getting-started",
+   "sections": [
+    [
+     "what-each-status-means",
+     "What each status means"
+    ],
+    [
+     "every-component-and-pattern",
+     "Every component and pattern"
+    ]
+   ],
+   "what": "",
+   "aliases": [
+    "status",
+    "approved",
+    "draft",
+    "safe to use",
+    "ready",
+    "which components",
+    "component status",
+    "can I use"
+   ]
+  },
+  {
+   "id": "/changelog",
+   "title": "Changelog",
+   "group": "getting-started",
+   "sections": [],
+   "what": "",
+   "aliases": [
+    "changelog",
+    "change log",
+    "release",
+    "releases",
+    "version",
+    "what changed",
+    "release notes",
+    "rssb status",
+    "rssb version",
+    "update"
    ]
   },
   {
@@ -384,6 +475,51 @@
     "empty state",
     "picture",
     "image"
+   ]
+  },
+  {
+   "id": "/foundations/accessibility",
+   "title": "Accessibility",
+   "group": "foundations",
+   "sections": [
+    [
+     "target",
+     "Target"
+    ],
+    [
+     "checks",
+     "Checked on every pull request"
+    ],
+    [
+     "components",
+     "Built into every component"
+    ],
+    [
+     "your-screens",
+     "Checked by your team"
+    ],
+    [
+     "in-your-product",
+     "In your product"
+    ]
+   ],
+   "what": "",
+   "aliases": [
+    "a11y",
+    "wcag",
+    "wcag 2.2",
+    "aa",
+    "axe",
+    "screen reader",
+    "talkback",
+    "voiceover",
+    "nvda",
+    "keyboard",
+    "focus",
+    "contrast",
+    "target size",
+    "reduced motion",
+    "zoom"
    ]
   },
   {
@@ -2561,7 +2697,7 @@
     },
     {
      "page": "/foundations/icons",
-     "why": "showIcon draws the variant's RSSB status icon; never pass another icon."
+     "why": "showIcon draws the tone's RSSB status icon; never pass another icon."
     },
     {
      "page": "/components/error-summary",

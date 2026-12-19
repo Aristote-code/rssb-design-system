@@ -73,7 +73,7 @@ export function ClaimDrawer({ claim }: { claim: Claim }) {
             <DrawerDetail icon="user" label="Member">{claim.member}</DrawerDetail>
             <DrawerDetail icon="money" label="Amount">{claim.amount}</DrawerDetail>
             <DrawerDetail icon="status-info" label="Status">
-              <Badge variant="warning">In review</Badge>
+              <Badge tone="warning">In review</Badge>
             </DrawerDetail>
           </DrawerDetails>
         </DrawerBody>
@@ -253,7 +253,7 @@ export default function DrawerPage() {
       notes: [
         <>
           French and Kinyarwanda run longer: labels and values wrap in their columns, and footer buttons that do not fit side by side wrap onto a row each. Set{" "}
-          <Code>lang</Code> on the content when it differs from the page, and translate the close button&apos;s name with <Code>closeLabel</Code>.
+          <Code>lang</Code> on the content when it differs from the page, and translate the close button&apos;s name with <Code>text.close</Code>.
         </>,
       ],
       code: source("translated"),

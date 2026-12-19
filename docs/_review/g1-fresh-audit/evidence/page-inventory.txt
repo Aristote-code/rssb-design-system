@@ -1,0 +1,128 @@
+_patterns NOPAGE
+accordion ComponentDocPage, meta spec md reg approved display      440
+action-footer ComponentDocPage, meta spec md reg approved layout      204
+alert ComponentDocPage, meta spec md reg approved feedback      384
+amount-input ComponentDocPage, meta spec md reg approved forms      260
+announcement ComponentDocPage, meta spec md reg draft overlay      248
+app-shell ComponentDocPage, meta spec md reg approved layout      193
+appointment-booking PatternDocPage,   md        102
+auth-layout ComponentDocPage, meta spec md reg approved patterns       58
+avatar-group ComponentDocPage, meta spec md reg approved display      223
+avatar ComponentDocPage, meta spec md reg approved display      273
+badge ComponentDocPage, meta spec md reg approved display      447
+bottom-navigation ComponentDocPage, meta spec md reg approved navigation      151
+breadcrumbs ComponentDocPage, meta spec md reg approved navigation      201
+button-group ComponentDocPage, meta spec md reg approved actions      257
+button DocPage, meta spec md reg approved actions      926
+card ComponentDocPage, meta spec md reg approved display      809
+carousel ComponentDocPage, meta spec md reg approved display       68
+chart ComponentDocPage, meta spec md reg approved display      327
+checkbox ComponentDocPage, meta spec md reg approved forms      519
+combobox ComponentDocPage, meta spec md reg approved forms      299
+command-menu ComponentDocPage, meta spec md reg approved overlay      167
+comment-thread ComponentDocPage, meta spec md reg approved display      112
+confirmation ComponentDocPage, meta spec md reg approved patterns      157
+dashboard PatternDocPage,   md        127
+date-picker ComponentDocPage, meta spec md reg approved forms      422
+description-list ComponentDocPage, meta spec md reg approved display      366
+divider ComponentDocPage, meta spec md reg approved display      108
+document-item ComponentDocPage, meta spec md reg approved display      310
+document-viewer ComponentDocPage, meta spec md reg approved display      191
+drawer ComponentDocPage, meta spec md reg approved overlay      302
+dropdown-menu ComponentDocPage, meta spec md reg approved overlay     1079
+editable-card ComponentDocPage, meta spec md reg approved forms      205
+email-preview ComponentDocPage, meta spec md reg approved display       93
+email DocPage,           157
+empty-state ComponentDocPage, meta spec md reg approved display      419
+error-page ComponentDocPage, meta spec md reg approved patterns       56
+error-summary ComponentDocPage, meta spec md reg approved forms      305
+featured-icon ComponentDocPage, meta spec md reg approved display      241
+field ComponentDocPage, meta spec md reg approved forms      447
+file-upload ComponentDocPage, meta spec md reg approved forms      296
+filter-bar ComponentDocPage, meta spec md reg approved forms      100
+first-run PatternDocPage,   md        120
+flag ComponentDocPage, meta spec md reg approved display      121
+form-section ComponentDocPage, meta spec md reg approved forms      175
+form-wizard ComponentDocPage, meta spec md reg approved patterns       52
+grid ComponentDocPage, meta spec md reg approved layout      143
+guide-panel ComponentDocPage, meta spec md reg approved patterns      121
+guide ComponentDocPage, meta spec md reg approved patterns      185
+hover-card ComponentDocPage, meta spec md reg approved overlay      163
+id-number-input ComponentDocPage, meta spec md reg approved forms      142
+info-tip ComponentDocPage, meta spec md reg approved overlay       89
+input ComponentDocPage, meta spec md reg approved forms      523
+kbd ComponentDocPage, meta spec md reg approved display      187
+language-switcher ComponentDocPage, meta spec md reg approved navigation      148
+link ComponentDocPage, meta spec md reg approved navigation      127
+list-page PatternDocPage,   md        103
+list-row-card ComponentDocPage, meta spec md reg approved display      251
+location-select ComponentDocPage, meta spec md reg approved forms      137
+long-form PatternDocPage,   md        124
+lookup ComponentDocPage, meta spec md reg approved patterns       58
+master-detail ComponentDocPage, meta spec md reg approved patterns       52
+member-summary ComponentDocPage, meta spec md reg approved display      117
+modal ComponentDocPage, meta spec md reg approved overlay      605
+month-status ComponentDocPage, meta spec md reg approved display      157
+monthly-declaration PatternDocPage,   md        103
+notification-center ComponentDocPage, meta spec md reg approved overlay      158
+otp-input ComponentDocPage, meta spec md reg approved forms      440
+page-header ComponentDocPage, meta spec md reg approved display      433
+page-layouts DocPage,           302
+pagination ComponentDocPage, meta spec md reg approved navigation      285
+password-strength ComponentDocPage, meta spec md reg approved forms      229
+patterns-overview DocPage,   md        121
+payment-flow PatternDocPage,   md        102
+phone-input ComponentDocPage, meta spec md reg approved forms      272
+photo-capture ComponentDocPage, meta spec md reg approved forms       72
+popover ComponentDocPage, meta spec md reg approved overlay      368
+print-document ComponentDocPage, meta spec md reg approved patterns       48
+progress-bar ComponentDocPage, meta spec md reg approved display      298
+progress-circle ComponentDocPage, meta spec md reg approved display      210
+promo-card ComponentDocPage, meta spec md reg approved display      109
+prompt-to-layout DocPage,   md        319
+qr-code ComponentDocPage, meta spec md reg approved display       89
+radio ComponentDocPage, meta spec md reg approved forms      514
+rating ComponentDocPage, meta spec md reg approved forms       76
+reconciliation PatternDocPage,   md        102
+record-detail PatternDocPage,   md        129
+review-and-decide PatternDocPage,   md        128
+rich-text-editor ComponentDocPage, meta spec md reg approved forms       71
+rule-enforcement DocPage,           221
+scroll-area ComponentDocPage, meta spec md reg approved layout      202
+search-field ComponentDocPage, meta spec md reg approved forms      296
+section-nav ComponentDocPage, meta spec md reg approved navigation      142
+segmented-control ComponentDocPage, meta spec md reg approved navigation      437
+select ComponentDocPage, meta spec md reg approved forms      495
+settings PatternDocPage,   md        121
+side-navigation ComponentDocPage, meta spec md reg approved navigation      282
+signature-pad ComponentDocPage, meta spec md reg approved forms       70
+single-task PatternDocPage,   md        101
+skeleton ComponentDocPage, meta spec md reg approved display      338
+skip-link ComponentDocPage, meta spec md reg approved layout       76
+slider ComponentDocPage, meta spec md reg approved forms       83
+slot-picker ComponentDocPage, meta spec md reg approved forms      118
+sms-preview ComponentDocPage, meta spec md reg approved display       50
+spinner ComponentDocPage, meta spec md reg approved display      318
+stat-card ComponentDocPage, meta spec md reg approved display      350
+statements PatternDocPage,   md        100
+stepper ComponentDocPage, meta spec md reg approved navigation      340
+summary-total ComponentDocPage, meta spec md reg approved display      190
+support-record PatternDocPage,   md         98
+switch ComponentDocPage, meta spec md reg approved forms      531
+table-toolbar ComponentDocPage, meta spec md reg approved display       91
+table ComponentDocPage, meta spec md reg approved display      409
+tabs ComponentDocPage, meta spec md reg approved navigation      460
+tag-input ComponentDocPage, meta spec md reg approved forms      125
+tag ComponentDocPage, meta spec md reg approved display      151
+task-list-hub PatternDocPage,   md        100
+task-list ComponentDocPage, meta spec md reg approved navigation      160
+text-message DocPage,           114
+textarea ComponentDocPage, meta spec md reg approved forms      423
+time-input ComponentDocPage, meta spec md reg approved forms      243
+timeline ComponentDocPage, meta spec md reg approved display      260
+toast ComponentDocPage, meta spec md reg approved feedback      292
+tooltip ComponentDocPage, meta spec md reg approved overlay      247
+top-bar ComponentDocPage, meta spec md reg approved navigation      238
+tree-view ComponentDocPage, meta spec md reg approved forms       65
+user-chip ComponentDocPage, meta spec md reg approved display      207
+video-player ComponentDocPage, meta spec md reg approved display       67

@@ -82,9 +82,8 @@ Use semantic tokens only. Primitives (`primary-600`, `neutral-500`, `error-700`,
 - A token whose note says "Fill only: never a text colour" is never text.
 - `brand-navy` is for the RSSB logo artwork only, never UI.
 - A gradient ([Gradients](docs/app/foundations/gradients/page.tsx)) is a surface with a job, only where the table above names it: one in the content panel, plus the side menu's one promo card (`global/two-gradients`); never the Top bar, a table, a field or text. A gradient fill only through the `primary` Button and the gradient surfaces. Every gradient is eased (no visible end) by `npm run tokens`. Text on a brand gradient is `text-on-primary`; its one action is the `on-brand` Button (flat: a gradient button would vanish on it) and a quiet control is `on-brand-ghost`, both with the white focus ring, and both only on a gradient (lint `on-brand-surface`). Never write one by hand (lint `hand-gradient`): `bg-gradient-brand`, never a Tailwind gradient class.
-  Do: `<PromoCard size="compact" title="Want to go further?" description="Contribute voluntarily and build a stronger pension." action={<Button variant="on-brand">Start contributing</Button>} />`
+  Do: `<PromoCard variant="compact" title="Want to go further?" description="Contribute voluntarily and build a stronger pension." action={<Button variant="on-brand">Start contributing</Button>} />`
 - Status is never colour alone: always a word ("Paid", "Overdue"); an icon, if any, is its `status-*` icon beside the word.
-- Red is for errors and for deleting or irreversible actions only, never for emphasis. Sign out, Cancel and Close are not destructive.
 - A callout is its status fill, its status border and its status text: `bg-info-subtle border border-info text-info`. Body copy inside it can be `text-primary`.
 
 ## Type
@@ -117,7 +116,7 @@ Font: `font-sans` (DM Sans) for all product text. `font-mono` is for code in dev
 - In a product screen the `PageHeader` title is the page's one `h1`; the `TopBar` carries no `h1` unless the screen has no PageHeader (a phone sub-screen). Never restyle a page title bigger.
   Do: `<PageHeader title="Claims" />` under a `<TopBar />` with no title
   Don't: `<h1 className="text-heading-3 text-primary">Claims</h1>` in a product screen
-- There is one type ramp (no mobile ramp yet). Do not invent in-between sizes; report the need.
+- There is one type ramp, the same on every screen size. Do not invent in-between sizes; report the need.
 - Every number that is compared uses tabular figures (`tabular-nums`): figures, amounts, counts, dates, numeric table cells, pagination; a numeric table column aligns to the end, its header too (`align="end"`).
 
 ## Spacing and layout
@@ -126,12 +125,12 @@ Spacing is on a 4px grid: `space-0`, `space-4`, `space-8`, `space-12`, `space-16
 
 | Use | Token |
 |---|---|
-| Icon to text in small controls | `space-4` |
-| Label to field; between buttons in a group | `space-8` |
+| Icon to text in small controls; label to field | `space-4` |
+| Between buttons in a group | `space-8` |
 | Input and menu item padding | `space-12` |
 | Card and field padding; between related fields | `space-16` |
-| Card padding; between form groups | `space-24` |
-| Dialog padding; between sections | `space-32` |
+| Card and dialog padding; between form groups | `space-24` |
+| Between sections | `space-32` |
 | Large section gaps | `space-40`, `space-48` |
 | Empty state padding; page-level gaps | `space-64` |
 
@@ -152,9 +151,8 @@ Controls in the same row share one height: sm 36 (`control-sm-height`), md 40 (`
 
 - Do: `<Button size="sm">Filter</Button>` in a toolbar of sm controls
   Don't: `<Button className="h-button-sm-height">Filter</Button>`
-- md is the default for forms, pages and dialogs; lg for mobile forms and one main action on a mobile screen. sm only in dense desktop tables and toolbars used with a pointer: on touch screens use md or larger.
 - Set size with the component's `size` prop. Never set height, padding or font size on a component.
-- A control the Components table does not list yet: report it; do not build your own.
+- A control the Components table does not list: report it; do not build your own.
 
 ## Radius
 
@@ -243,6 +241,22 @@ The RSSB illustration set (`docs/registry/illustrations`, [Illustration](docs/ap
   Do: `<span className="tabular-nums">RWF&nbsp;694,842</span>`
   Don't: `<span>694,842.00 Frw</span>`
 - All text comes from the translation files (rw, en, fr). No text in images; leave room for longer strings (principle 4).
+
+## Naming
+
+| Prop | What it says | Values |
+|---|---|---|
+| `variant` | How it looks | `primary`, `outline`, `ghost`, `soft`, `solid`, `card`, `tile` |
+| `tone` | What it means: the status colour | `neutral`, `primary`, `info`, `success`, `warning`, `error` (each component takes some) |
+| `kind` | What it is | Avatar `person` or `organisation`; ErrorPage `not-found`; IdNumberInput `national-id` |
+| `status` | Where a record is in its process | DocumentItem `to-upload`; UserChip; MemberSummary |
+
+- Danger: an action that deletes or cannot be undone is `variant="destructive"` (Button, DropdownMenuItem); a message or state about a problem is `tone="error"`. Red is for these two only, never for emphasis; Sign out, Cancel and Close are not destructive.
+- Fixed words go in `text`; see [Localisation](docs/app/localisation/page.tsx).
+- `size` is `sm`, `md` or `lg`; `md` is the default unless the component's spec says why not.
+  - `md`: forms, pages and dialogs.
+  - `lg`: mobile forms and one main action on a mobile screen.
+  - `sm`: only dense desktop tables and toolbars used with a pointer; on touch screens use `md` or larger.
 
 ## Components
 
@@ -356,7 +370,7 @@ The RSSB illustration set (`docs/registry/illustrations`, [Illustration](docs/ap
 | Video player | display | [specs/video-player.md](specs/video-player.md) | [specs/video-player.spec.json](specs/video-player.spec.json) | `docs/registry/ui/video-player.tsx` |
 | Icon | foundations | [specs/icon.md](specs/icon.md) | [specs/icon.spec.json](specs/icon.spec.json) | `docs/registry/ui/icon.tsx` + `docs/registry/ui/icon-data.ts` |
 
-In progress (draft, do not use yet): Announcement.
+Draft, not for products until approved: Announcement.
 
-Not in the system yet: none. Report the need; do not build them.
+Not in the system: none. Report the need; do not build them.
 <!-- components:end -->

@@ -1,0 +1,14 @@
+colour   200 (95 primitives, 105 semantic)
+type     22 styles in 4 groups, 3 fonts, 3 families
+spacing  77
+radius   7
+border   5
+motion   10
+breakpoint 3
+layer    4
+shadow   11
+gradient 9
+blur     1
+figma    43 light primitives equal Figma; not exact (listed in PROPOSALS.md): primary-75, primary-800, primary-900, neutral-600, neutral-700, neutral-800, neutral-950, error-750, error-800, error-900, warning-300, warning-800, warning-900, success-800, success-900, chart-amber, chart-magenta, chart-green, chart-violet, chart-orange, chart-blue, chart-teal, disabled-grey, disabled-indigo, disabled-red, disabled-red-dark, text-on-brand-disabled, border-guide-light, bg-guide-row-hover, bg-action-hover, bg-action-pressed, bg-on-brand-hover, bg-on-brand-pressed, border-action, border-action-edge, border-on-brand-edge, border-flag-ring, bg-sms-android-screen, bg-sms-android-bubble, text-sms-android-bubble, text-sms-android-link, bg-sms-android-field, bg-sms-ios-screen, bg-sms-ios-bubble, text-sms-ios-bubble, text-sms-ios-link, border-sms-ios-field, text-sms-meta, text-sms-ios-meta, text-sms-name, border-selection-on, border-selection-on-disabled
+
+tokens.json is valid

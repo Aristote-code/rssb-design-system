@@ -8,11 +8,11 @@ export function MuKinyarwanda() {
   return (
     <div lang="rw" className="flex w-sidenav-width max-w-full flex-col bg-canvas p-16">
       <PromoCard
-        size="compact"
+        variant="compact"
         title="Murashaka gukomeza?"
         description="Mutange imisanzu ku bushake mwubake pansiyo ikomeye."
         action={<Button variant="on-brand">Tangira gutanga</Button>}
-        dismissLabel="Funga"
+        text={{ dismiss: "Funga" }}
       />
     </div>
   );

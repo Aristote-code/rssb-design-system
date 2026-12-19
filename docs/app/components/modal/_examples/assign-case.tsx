@@ -18,7 +18,7 @@ const OFFICERS = [
 ];
 
 // The workload in words and a tone: officers with fewer open cases are easier to pick.
-const load = (n: number) => (n >= 12 ? { variant: "error" as const, text: `${n} open cases` } : n >= 8 ? { variant: "warning" as const, text: `${n} open cases` } : { variant: "success" as const, text: `${n} open cases` });
+const load = (n: number) => (n >= 12 ? { tone: "error" as const, text: `${n} open cases` } : n >= 8 ? { tone: "warning" as const, text: `${n} open cases` } : { tone: "success" as const, text: `${n} open cases` });
 
 export function AssignCase() {
   const [open, setOpen] = React.useState(false);
@@ -90,7 +90,7 @@ export function AssignCase() {
                                     <span>{o.name}</span>
                                     <span className="text-caption-regular text-secondary">{o.role}</span>
                                   </span>
-                                  <Badge variant={l.variant} size="sm">
+                                  <Badge tone={l.tone} size="sm">
                                     {l.text}
                                   </Badge>
                                 </span>

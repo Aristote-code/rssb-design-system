@@ -208,7 +208,7 @@ export function CommandMenu({ open, onOpenChange, label, query, onQueryChange, l
   return (
     <Modal open={open} onOpenChange={onOpenChange}>
       {/* The parts pad themselves: the panel's own space-24 / space-32 is taken off top and bottom. */}
-      <ModalContent size="lg" align="start" hideClose closeLabel={text.close} lang={lang} data-command-menu="" className="pb-0 pt-0 sm:pb-0 sm:pt-0">
+      <ModalContent size="lg" align="start" hideClose text={{ close: text.close }} lang={lang} data-command-menu="" className="pb-0 pt-0 sm:pb-0 sm:pt-0">
         <ModalTitle className="sr-only">{label}</ModalTitle>
         <MenuContext.Provider value={ctx}>
           <div data-part="search" className={cn("flex shrink-0 items-center gap-12 border-b py-4 pe-8 ps-16", colours.panel.border)}>
@@ -439,7 +439,7 @@ export const CommandMenuEmpty = React.forwardRef<HTMLDivElement, CommandMenuEmpt
   const { text } = useMenu("CommandMenuEmpty");
   return (
     <div ref={ref} data-part="empty" {...props} className={cn("py-24", className)}>
-      <EmptyState variant="no-results" size="sm" titleAs="h3" title={title ?? text.emptyTitle(query)} description={description ?? text.emptyDescription} />
+      <EmptyState kind="no-results" size="sm" titleAs="h3" title={title ?? text.emptyTitle(query)} description={description ?? text.emptyDescription} />
     </div>
   );
 });

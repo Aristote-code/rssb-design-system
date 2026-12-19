@@ -1,4 +1,4 @@
-import { Badge, badgeStatusVariants, type BadgeStatus } from "@/registry/ui/badge";
+import { Badge, badgeStatusTones, type BadgeStatus } from "@/registry/ui/badge";
 import { ListRowCard, ListRowCardGroup } from "@/registry/ui/list-row-card";
 
 const cases: { id: string; member: string; type: string; status: BadgeStatus; label: string }[] = [
@@ -19,7 +19,7 @@ export function CaseList() {
           title={c.member}
           description={`${c.id} · ${c.type}`}
           badge={
-            <Badge variant={badgeStatusVariants[c.status]} showDot>
+            <Badge tone={badgeStatusTones[c.status]} showDot>
               {c.label}
             </Badge>
           }

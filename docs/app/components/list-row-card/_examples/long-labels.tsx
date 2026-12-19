@@ -9,7 +9,7 @@ export function LongLabels() {
       icon="bank"
       title="Banque Populaire du Rwanda, agence de Nyabugogo"
       description="Compte se terminant par 4821 · Uwase Mutoni Claudine"
-      badge={<Badge variant="success">Compte par défaut</Badge>}
+      badge={<Badge tone="success">Compte par défaut</Badge>}
       action={
         <Button variant="tertiary" size="sm" aria-label="Modifier Banque Populaire du Rwanda">
           Modifier

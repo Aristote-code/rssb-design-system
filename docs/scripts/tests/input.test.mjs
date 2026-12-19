@@ -21,7 +21,7 @@
 //    button on a read-only field only, the clipboard gets the value, a tick for 2 seconds, "Copied"
 //    announced; a refused clipboard shows and announces "Could not copy").
 // 5. Layout: a long translated label, hint and error wrap at 390 wide with no sideways overflow.
-// 6. No console errors on the page and fixtures; axe on the Input page (AXE_PATH), light and dark,
+// 6. No console errors on the page and fixtures; axe on the Input page, light and dark,
 //    1440 and 390.
 import { axe, check, done, loadPlaywright, noConsoleErrors, open, registryUsesPreset, section } from "./_lib.mjs";
 

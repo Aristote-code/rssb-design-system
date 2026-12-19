@@ -9,18 +9,21 @@
 //   --out    the folder to write (default <repo>/figma/<id>)
 //   --shots  also screenshot every frame of the written folder (opened from disk) into this folder
 //
+// A page whose [data-figma-doc] carries data-figma-today="YYYY-MM-DD" is drawn with the browser's clock
+// fixed to that day (a date picker's today), so its pictures do not change with the day of the export.
+//
 // Output: index.html (the canvas: the frame nav and the frames, no scripts), single.html (the same
 // page with figma.css and every image inlined, for Figma's HTML import), figma.css (only the
 // CSS rules the canvas uses, from the live page; DM Sans and DM Mono from Google Fonts) and assets/ (images).
 // Icons are inline SVG inside index.html: the folder is for the RSSB Figma file only, never a
 // public site (ICONS-LICENSE.md), so <repo>/figma/ is git-ignored.
 //
-// Playwright: a local install, PLAYWRIGHT_PATH, or ~/.claude/skills/extract-site/node_modules/playwright.
+// Playwright: docs/node_modules (npm ci), or PLAYWRIGHT_PATH (scripts/lib/browser-deps.mjs).
 import { spawn } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
-import os from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { loadPlaywright } from "./lib/browser-deps.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const DOCS = path.join(here, "..");
@@ -40,16 +43,6 @@ let base = (opt("base") ?? "http://localhost:3310").replace(/\/$/, "");
 const out = path.resolve(opt("out") ?? path.join(ROOT, "figma", id));
 const shots = opt("shots") ? path.resolve(opt("shots")) : null;
 
-async function loadPlaywright() {
-  for (const p of [null, process.env.PLAYWRIGHT_PATH, path.join(os.homedir(), ".claude/skills/extract-site/node_modules/playwright")]) {
-    try {
-      return p ? await import(pathToFileURL(path.join(p, "index.mjs")).href) : await import("playwright");
-    } catch {
-      /* try the next */
-    }
-  }
-  throw new Error("Playwright not found: install it, or set PLAYWRIGHT_PATH to a playwright package folder.");
-}
 
 const answers = async (url) => {
   try {
@@ -95,6 +88,15 @@ try {
   page.on("pageerror", (e) => errors.push(String(e)));
   const res = await page.goto(`${base}/figma/${id}`, { waitUntil: "networkidle", timeout: 180000 });
   if (!res?.ok()) throw new Error(`/figma/${id} answered ${res?.status()}`);
+  // A page that names the day its pictures are drawn on (data-figma-today, for a component that reads
+  // today from the clock) is read again with the browser's clock fixed to that day, at noon.
+  const today = await page.evaluate(() => document.querySelector("[data-figma-doc]")?.getAttribute("data-figma-today") ?? null);
+  if (today) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(today)) throw new Error(`data-figma-today must be YYYY-MM-DD, not ${today}`);
+    await page.clock.setFixedTime(new Date(`${today}T12:00:00`));
+    const again = await page.reload({ waitUntil: "networkidle", timeout: 180000 });
+    if (!again?.ok()) throw new Error(`/figma/${id} answered ${again?.status()} on the second read`);
+  }
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(500);
 
@@ -155,8 +157,54 @@ try {
     }
 
     // The canvas markup: no scripts, every image listed so it can be copied next to the page.
+    // What Figma's HTML import gets wrong, marked on the live page (where styles are computed) and fixed on the
+    // copy: it draws elements the browser does not (the hidden attribute, display none) and drops a text cut with
+    // line-clamp (-webkit-box with a line clamp), such as a breadcrumb's current page.
+    const HTML_NS = "http://www.w3.org/1999/xhtml";
+    for (const el of doc.querySelectorAll("*")) {
+      if (el.namespaceURI !== HTML_NS) continue;
+      const cs = getComputedStyle(el);
+      if (el.hidden || cs.display === "none") el.setAttribute("data-figma-gone", "");
+      else if (cs.webkitLineClamp && cs.webkitLineClamp !== "none") el.setAttribute("data-figma-clamp", el.scrollHeight > el.clientHeight + 1 ? `${el.clientHeight}:${cs.webkitLineClamp}` : "fits");
+    }
     const clone = doc.cloneNode(true);
+    for (const el of doc.querySelectorAll("[data-figma-gone], [data-figma-clamp]")) el.removeAttribute("data-figma-gone"), el.removeAttribute("data-figma-clamp");
+    clone.querySelectorAll("[data-figma-gone]").forEach((el) => el.remove());
+    clone.querySelectorAll("[data-figma-clamp]").forEach((el) => {
+      const [height, lines] = el.getAttribute("data-figma-clamp").split(":");
+      el.removeAttribute("data-figma-clamp");
+      // A text that fits draws as a plain block; one that is cut keeps its height (one line: with an ellipsis).
+      const cut = lines ? (lines === "1" ? ";white-space:nowrap;overflow:hidden;text-overflow:ellipsis" : `;overflow:hidden;max-height:${height}px`) : "";
+      el.setAttribute("style", `${el.getAttribute("style") ?? ""};display:block;-webkit-line-clamp:none${cut}`);
+    });
     clone.querySelectorAll("script, template, noscript").forEach((n) => n.remove());
+    // Figma's HTML import leaves a password field's value out: draw it as the dots the browser shows.
+    clone.querySelectorAll('input[type="password"]').forEach((input) => {
+      const value = input.getAttribute("value");
+      if (!value) return;
+      input.setAttribute("type", "text");
+      input.setAttribute("value", "•".repeat(value.length));
+    });
+    // A fieldset's legend is laid out by its own rules (shrink-to-fit, outside the flow), which Figma's import
+    // turns into a centred block: the group's legend, hint and error came out in the middle. As plain blocks they
+    // draw the same in the browser and import in place (only where the fieldset is a plain block, so its
+    // legend does not become a flex or grid item).
+    const asDiv = (el) => {
+      const div = document.createElement("div");
+      for (const { name, value } of el.attributes) div.setAttribute(name, value);
+      div.setAttribute("data-element", el.tagName.toLowerCase());
+      div.replaceChildren(...el.childNodes);
+      el.replaceWith(div);
+    };
+    const liveSets = [...doc.querySelectorAll("fieldset")];
+    [...clone.querySelectorAll("fieldset")].forEach((set, i) => {
+      if (getComputedStyle(liveSets[i]).display !== "block") return;
+      // A disabled fieldset disables the controls inside it (their :disabled look): say it on each control instead.
+      if (set.hasAttribute("disabled")) set.querySelectorAll("input, button, select, textarea").forEach((c) => c.setAttribute("disabled", ""));
+      const legend = [...set.children].find((c) => c.tagName === "LEGEND");
+      if (legend) asDiv(legend);
+      asDiv(set);
+    });
     const images = [...new Set([...clone.querySelectorAll("img[src]")].map((img) => img.getAttribute("src")))];
     return { html: clone.outerHTML, css, images, title: document.title };
   });

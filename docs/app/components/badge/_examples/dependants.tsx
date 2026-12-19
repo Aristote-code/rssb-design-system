@@ -14,7 +14,7 @@ export function Dependants() {
           <p className="flex flex-wrap items-center gap-8 text-content-accent text-primary">
             {d.name}{" "}
             {d.suspended ? (
-              <Badge variant="warning">
+              <Badge tone="warning">
                 Suspended
               </Badge>
             ) : null}

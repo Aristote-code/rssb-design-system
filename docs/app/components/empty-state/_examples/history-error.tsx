@@ -9,7 +9,7 @@ export function ContributionHistoryFailed() {
         Contribution history
       </h2>
       <EmptyState
-        variant="error"
+        kind="error"
         media={<CouldNotLoadIllustration />}
         titleAs="h3"
         title="Your contribution history could not load"

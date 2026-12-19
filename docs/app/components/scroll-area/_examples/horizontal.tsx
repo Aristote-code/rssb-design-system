@@ -18,7 +18,7 @@ export function MonthsRow() {
         {MONTHS.map(([m, s]) => (
           <li key={m} className="flex w-avatar-64 shrink-0 flex-col items-center gap-8 rounded-lg border border-default bg-surface px-16 py-12">
             <span className="text-caption-bold text-primary">{m}</span>
-            <Badge variant={s === "Paid" ? "success" : s === "Late" ? "error" : "warning"}>{s}</Badge>
+            <Badge tone={s === "Paid" ? "success" : s === "Late" ? "error" : "warning"}>{s}</Badge>
           </li>
         ))}
       </ul>

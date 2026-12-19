@@ -51,9 +51,9 @@ Each is checkable. `lint` is caught in the source, `render` in a browser, `revie
 |---|---|
 | Loading | A Skeleton, never the empty state while data is on its way. |
 | Empty | Nothing yet: the page's drawing and the first action. |
-| No results | `<EmptyState variant="no-results">`: what was searched, how to widen it, Clear. |
-| Error | `<EmptyState variant="error">`: the data is safe, Try again. |
-| Offline | `<EmptyState variant="error">` with OfflineIllustration: what comes back when the phone is online. |
+| No results | `<EmptyState kind="no-results">`: what was searched, how to widen it, Clear. |
+| Error | `<EmptyState kind="error">`: the data is safe, Try again. |
+| Offline | `<EmptyState kind="error">` with OfflineIllustration: what comes back when the phone is online. |
 | Permission denied | NoAccessIllustration, who can help, no action. A whole page they may not open is `<ErrorPage kind="forbidden" inShell>`. |
 | Waiting | AwaitingReviewIllustration: what RSSB is doing and when it changes, no action. |
 
@@ -129,7 +129,7 @@ import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 
 export function NoMatches({ query, onClear }: { query: string; onClear: () => void }) {
-  return <EmptyState variant="no-results" media={<NoResultsIllustration />} title={`No employees match "${query}"`} description="Check the spelling, or search by National ID." actions={<Button variant="secondary" onClick={onClear}>Clear search</Button>} />;
+  return <EmptyState kind="no-results" media={<NoResultsIllustration />} title={`No employees match "${query}"`} description="Check the spelling, or search by National ID." actions={<Button variant="secondary" onClick={onClear}>Clear search</Button>} />;
 }
 ```
 
@@ -141,7 +141,7 @@ import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 
 export function Offline({ onRetry }: { onRetry: () => void }) {
-  return <EmptyState variant="error" media={<OfflineIllustration />} title="You are offline" description="Your claims show again when your phone is back online." actions={<Button variant="secondary" leadingIcon="refresh" onClick={onRetry}>Try again</Button>} />;
+  return <EmptyState kind="error" media={<OfflineIllustration />} title="You are offline" description="Your claims show again when your phone is back online." actions={<Button variant="secondary" leadingIcon="refresh" onClick={onRetry}>Try again</Button>} />;
 }
 ```
 
@@ -185,4 +185,4 @@ export function Claims({ failed }: { failed: boolean }) {
 }
 ```
 
-Fix: a failed load is `<EmptyState variant="error">` with CouldNotLoadIllustration and Try again (`pattern/empty-wrong-variant`).
+Fix: a failed load is `<EmptyState kind="error">` with CouldNotLoadIllustration and Try again (`pattern/empty-wrong-variant`).

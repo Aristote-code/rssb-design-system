@@ -62,7 +62,7 @@ export function EmployeesSelection() {
             <TableCell className="tabular-nums">{e.id}</TableCell>
             <TableCell>{e.category}</TableCell>
             <TableCell>
-              <Badge variant={e.status === "Declared" ? "success" : "warning"}>{e.status}</Badge>
+              <Badge tone={e.status === "Declared" ? "success" : "warning"}>{e.status}</Badge>
             </TableCell>
           </TableRow>
         ))}

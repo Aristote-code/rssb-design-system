@@ -16,7 +16,7 @@ export function EmployerAccount() {
         icon="building"
         title="Umucyo Builders Ltd"
         // The one thing staff must see first on this record: a solid badge (overdue is the error tone).
-        badge={<Badge size="md" variant="error" appearance="solid" showIcon>Declaration overdue</Badge>}
+        badge={<Badge size="md" tone="error" variant="solid" showIcon>Declaration overdue</Badge>}
         meta={["Employer number 102938", "TIN 103 445 829"]}
         actions={<Button variant="outline" leadingIcon="edit">Edit details</Button>}
       />

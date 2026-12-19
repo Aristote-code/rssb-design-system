@@ -29,3 +29,15 @@ docs/out/
 
 # review recordings are large too
 docs/_review/**/*.webm
+
+# working files (reviews, audits) are kept in the repository as notes; their images stay local (size)
+audit/**/*.png
+audit/**/*.jpg
+audit/**/*.webp
+audit/**/*.webm
+audit/**/*.gif
+audit/**/*.mp4
+docs/_review/**/*.gif
+docs/_review/**/*.mp4
+docs/_review/**/*.mov
+docs/dbg.png

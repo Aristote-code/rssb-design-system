@@ -1,11 +1,11 @@
-import { Badge, type BadgeVariant } from "@/registry/ui/badge";
+import { Badge, type BadgeTone } from "@/registry/ui/badge";
 
-const MONTHS: { id: string; period: string; amount: string; status: string; variant: BadgeVariant }[] = [
-  { id: "2026-11", period: "November 2026", amount: "45,000 RWF", status: "Due soon", variant: "warning" },
-  { id: "2026-10", period: "October 2026", amount: "45,000 RWF", status: "Processing", variant: "primary" },
-  { id: "2026-09", period: "September 2026", amount: "42,500 RWF", status: "Overdue", variant: "error" },
-  { id: "2026-08", period: "August 2026", amount: "42,500 RWF", status: "Paid", variant: "success" },
-  { id: "2026-07", period: "July 2026", amount: "42,500 RWF", status: "Paid", variant: "success" },
+const MONTHS: { id: string; period: string; amount: string; status: string; tone: BadgeTone }[] = [
+  { id: "2026-11", period: "November 2026", amount: "45,000 RWF", status: "Due soon", tone: "warning" },
+  { id: "2026-10", period: "October 2026", amount: "45,000 RWF", status: "Processing", tone: "primary" },
+  { id: "2026-09", period: "September 2026", amount: "42,500 RWF", status: "Overdue", tone: "error" },
+  { id: "2026-08", period: "August 2026", amount: "42,500 RWF", status: "Paid", tone: "success" },
+  { id: "2026-07", period: "July 2026", amount: "42,500 RWF", status: "Paid", tone: "success" },
 ];
 
 export function MonthlyContributions() {
@@ -35,7 +35,7 @@ export function MonthlyContributions() {
               </th>
               <td className="whitespace-nowrap px-12 py-8 text-end text-caption-regular text-primary">{m.amount}</td>
               <td className="px-12 py-8">
-                <Badge variant={m.variant} showDot>
+                <Badge tone={m.tone} showDot>
                   {m.status}
                 </Badge>
               </td>

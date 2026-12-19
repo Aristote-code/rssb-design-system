@@ -46,7 +46,7 @@ export function BenefitsNoResults() {
           <TableEmpty>
             <EmptyState media={<NoResultsIllustration />}
               size="sm"
-              variant="no-results"
+              kind="no-results"
               titleAs="h3"
               title={`No cases match "${query}"`}
               description="Check the case number, or search by the member's name."

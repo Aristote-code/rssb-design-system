@@ -45,7 +45,7 @@ export function ClaimDetail() {
               4 November 2026, 10:42
             </DrawerDetail>
             <DrawerDetail icon="status-info" label="Status">
-              <Badge variant="warning">In review</Badge>
+              <Badge tone="warning">In review</Badge>
             </DrawerDetail>
             <DrawerDetail icon="profile-circle" label="Assigned to">
               <Avatar size="xs" name="Niyonzima Patrick" decorative />

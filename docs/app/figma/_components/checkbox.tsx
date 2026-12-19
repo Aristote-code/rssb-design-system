@@ -11,7 +11,8 @@ import { MaternityDocuments } from "@/app/components/checkbox/_examples/document
 import { EmployerRoster } from "@/app/components/checkbox/_examples/employer-roster";
 import { Button } from "@/registry/ui/button";
 import { Card } from "@/registry/ui/card";
-import { Checkbox, CheckboxGroup, type CheckboxSize, type CheckedState } from "@/registry/ui/checkbox";
+import { Checkbox, CheckboxGroup, CheckboxIndicator, type CheckboxSize, type CheckedState } from "@/registry/ui/checkbox";
+import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "@/registry/ui/table";
 import { PageHeader } from "@/registry/ui/page-header";
 import {
   Block,
@@ -155,19 +156,19 @@ export function overviewParts(): Part[] {
     { name: "Label", description: "What ticking it means, in sentence case, no full stop: 14px medium text at small, 16px at medium, 8px or 12px from the box." },
     { name: "Description", description: "Optional: one line under the label that explains the option, in 14px muted grey. It stays readable when disabled." },
     { name: "Focus ring", description: `On keyboard focus only: ${tokenValue("focus-ring-width")} wide and ${tokenValue("focus-ring-offset")} away, in indigo, around the box and not the label. Never removed.` },
-    { name: "Legend", description: "In a group: the question, drawn as a field label, with the hint under it (Select all that apply). It ends with (Optional) when an answer is not required." },
+    { name: "Legend", description: "In a group: the question, drawn as a field label, with the hint under it (\"Select all that apply\"). It ends with (Optional) when an answer is not required." },
     { name: "Group error", description: "One message under the options that says what to do. Every empty box turns red; the hint stays." },
   ];
 }
 
 export const RULES: Rule[] = [
   { title: "It waits for the form", text: "A checkbox is an answer sent with Submit, Save or Continue: a declaration, a consent, a preference or several answers to one question. A setting that applies at once is a switch, one answer from several is a radio, an action is a button." },
-  { title: "Several answers form a group", text: "The question is the group's legend, ending with a question mark when it is one, and the hint under it is usually Select all that apply. Without an answer required, the legend ends with (Optional); the options never do." },
-  { title: "Errors say what to do", text: "A group shows one error under its options, such as Select at least one benefit, and every empty box turns red. A single checkbox shows its error under its row. Never This field is required." },
+  { title: "Several answers form a group", text: "The question is the group's legend, ending with a question mark when it is one, and the hint under it is usually \"Select all that apply\". Without an answer required, the legend ends with (Optional); the options never do." },
+  { title: "Errors say what to do", text: "A group shows one error under its options, such as \"Select at least one benefit\", and every empty box turns red. A single checkbox shows its error under its row. Never \"This field is required\"." },
   { title: "Never force a tick", text: "Never disable the submit button to force a tick, and never pre-tick a question or a consent. A saved preference in a settings form may start ticked." },
   { title: "None is an answer", text: "When none of these is a valid answer, it is the last option and looks like the others. Ticking it clears the others, and ticking another clears it." },
   { title: "Mixed only for select all", text: "The mixed state is only for a select all over rows when some rows are ticked, never a third answer." },
-  { title: "Label always visible", text: "Every checkbox has visible label text, except a row checkbox in a table, which has a name for screen readers such as Select Uwase Aline." },
+  { title: "Label always visible", text: "Every checkbox has visible label text, except a row checkbox in a table, which has a name for screen readers such as \"Select Uwase Aline\"." },
   { title: "Size by context", text: `Medium in forms, settings and on every touch screen; small only in dense desktop tables and filters. Set the size on the group, not on each option. Both rows are at least ${tokenValue("control-md-height")} tall and the whole row is the target.` },
   { title: "Disable only with a reason", text: "Disable an option only when it cannot apply here, and say why in its description. Often it is better to leave the option out." },
   { title: "One follow-up question", text: "An option may reveal one follow-up question under it, never more options." },
@@ -212,7 +213,7 @@ export const PART_DOCS: PartDocs = {
     lead: "Several answers to one question: the legend is the question, the hint sits under it, and the group's one error sits under the options.",
     notes: {
       legend: "The question, in sentence case, ending with a question mark when it is one. Drawn as a field label.",
-      hint: "One short sentence under the legend, usually Select all that apply. It stays while the group shows an error.",
+      hint: "One short sentence under the legend, usually \"Select all that apply\". It stays while the group shows an error.",
       error: "The group's one message, under the options, saying what to do. Every empty box turns red; the hint stays.",
       required: "At least one option must be ticked. No visible mark; without it the legend ends with (Optional).",
       hideNecessity: "Hides (Optional) on the legend.",
@@ -227,6 +228,15 @@ export const PART_DOCS: PartDocs = {
     },
     examples: {
       legend: [{ caption: "a question", node: <Group id="legend" hint="Select all that apply" /> }],
+      hint: [
+        { caption: "none", node: <Group id="no-hint" hideNecessity /> },
+        { caption: '"Select all that apply"', node: <Group id="hint" hideNecessity hint="Select all that apply" /> },
+      ],
+      hideNecessity: [
+        { caption: "false: (Optional)", node: <Group id="necessity-shown" /> },
+        { caption: "true: hidden", node: <Group id="necessity-hidden" hideNecessity /> },
+      ],
+      defaultValue: [{ caption: '["email"]: a saved preference', node: <Group id="default-value" hideNecessity defaultValue={["email"]} /> }],
       error: [{ caption: "a message", node: <Group id="error" hint="Select all that apply" required error="Select at least one way" /> }],
       required: [
         { caption: "false: (Optional)", node: <Group id="optional" /> },
@@ -249,6 +259,21 @@ export const PART_DOCS: PartDocs = {
       checked: "Ticked, empty or mixed.",
       size: "16px (small) or 20px (medium, the default).",
       disabled: "Drawn faded, as a disabled checkbox.",
+    },
+    examples: {
+      checked: [
+        { caption: "false", node: <CheckboxIndicator checked={false} /> },
+        { caption: "true", node: <CheckboxIndicator checked /> },
+        { caption: '"indeterminate"', node: <CheckboxIndicator checked="indeterminate" /> },
+      ],
+      size: [
+        { caption: '"sm"', node: <CheckboxIndicator checked size="sm" /> },
+        { caption: '"md"', node: <CheckboxIndicator checked /> },
+      ],
+      disabled: [
+        { caption: "empty", node: <CheckboxIndicator checked={false} disabled /> },
+        { caption: "ticked", node: <CheckboxIndicator checked disabled /> },
+      ],
     },
   },
 };
@@ -509,14 +534,34 @@ function ContactPreferences() {
   );
 }
 
-/* Shown with one row ticked, so the select all above the rows is mixed. */
+/* Shown with one row ticked, so the select all in the header is mixed. */
 function RosterSelection() {
   return (
-    <div className="flex flex-col">
-      <Checkbox size="sm" label="Select all employees" checked="indeterminate" tabIndex={-1} />
-      <Checkbox size="sm" name="employees" value="1198580123456" aria-label="Select Uwase Aline" tabIndex={-1} />
-      <Checkbox size="sm" name="employees" value="1199270654321" aria-label="Select Mugisha Eric" defaultChecked tabIndex={-1} />
-    </div>
+    <Table density="compact" className="w-full">
+      <TableCaption visuallyHidden>Employees, November 2026 contributions</TableCaption>
+      <TableHeader>
+        <TableRow>
+          <TableHead>
+            <Checkbox size="sm" aria-label="Select all employees" checked="indeterminate" tabIndex={-1} />
+          </TableHead>
+          <TableHead>Employee</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        <TableRow>
+          <TableCell>
+            <Checkbox size="sm" name="employees" value="1198580123456" aria-label="Select Uwase Aline" tabIndex={-1} />
+          </TableCell>
+          <TableCell primary>Uwase Aline</TableCell>
+        </TableRow>
+        <TableRow selected>
+          <TableCell>
+            <Checkbox size="sm" name="employees" value="1199270654321" aria-label="Select Mugisha Eric" defaultChecked tabIndex={-1} />
+          </TableCell>
+          <TableCell primary>Mugisha Eric</TableCell>
+        </TableRow>
+      </TableBody>
+    </Table>
   );
 }
 
@@ -539,7 +584,7 @@ function DeclarationRw() {
 
 /* The fix text, in designer words (the md's is written for developers). */
 const FIX_TEXT: Record<string, string> = {
-  "An error on every option, and a disabled submit button": "Put the options in a group with the question as its legend and one specific error under the options, such as Select at least one benefit. Keep Continue enabled and check on submit.",
+  "An error on every option, and a disabled submit button": "Put the options in a group with the question as its legend and one specific error under the options, such as \"Select at least one benefit\". Keep Continue enabled and check on submit.",
   "A checkbox that acts at once": "A setting that is saved the moment it changes is a switch. Checkboxes are for answers sent with Submit or Save.",
   "Pre-ticked consent": "Consent and questions start empty; the person ticks them.",
   "Words around the options": "Drop both. A required question shows no mark, and the none of these answer is simply the last option. Keep the label, an optional description and one message under the group.",
@@ -593,7 +638,7 @@ export function screens(): Screen[] {
   return [
     {
       title: "Member: apply for a benefit",
-      note: "A required group: the question as the legend, Select all that apply under it, and None as the last, exclusive option.",
+      note: "A required group: the question as the legend, \"Select all that apply\" under it, and None as the last, exclusive option.",
       node: (
         <MemberShell id="figma-checkbox-benefits" current="claims" heightClass={SHELL_HEIGHTS[11]}>
           <PageHeader titleAs="h2" title="Apply for a benefit" description="Step 1 of 3: what you are applying for." />
@@ -626,7 +671,7 @@ export function screens(): Screen[] {
       title: "Member: contact preferences",
       note: "A settings form with a Save button, so a saved preference may start ticked; each option explains itself in its description.",
       node: (
-        <MemberShell id="figma-checkbox-settings" current="card" heightClass={SHELL_HEIGHTS[10]}>
+        <MemberShell id="figma-checkbox-settings" current="profile" heightClass={SHELL_HEIGHTS[10]}>
           <PageHeader titleAs="h2" title="Settings" description="How we reach you about your contributions." />
           <Card>
             <ContactPreferences />
@@ -635,4 +680,69 @@ export function screens(): Screen[] {
       ),
     },
   ];
+}
+
+/* ---------- the component sheet for Figma (/figma/checkbox/kit) ---------- */
+
+/* Two sets, each on the light and the dark theme: "Checkbox" (the row with its label, and a description a property
+   shows) and "Checkbox / Without label" (a row checkbox in a table: the 40 by 40 target with the box in its centre,
+   drawn in a 2px spacer so the import keeps its named wrapper; the set drops the spacer).
+   Rows are size and value, columns the states. Value is the matrix's Empty, Ticked and Mixed. Plain strings, because
+   figma-make-components-data.mjs reads them from this file to name the layers and the Value axis. */
+export const KIT_WORDS = { label: "Pension", description: "From the age of 60", values: ["Empty", "Ticked", "Mixed"] };
+const KIT_W = "w-[calc(var(--rssb-space-64)_*_5)]";
+const KIT_STATES: Record<State, string> = { default: "Default", hover: "Hover", "focus-visible": "Focus", error: "Error", disabled: "Disabled" };
+
+export function Kit({ spec }: { spec: Spec }) {
+  const w = KIT_WORDS;
+  const name = (size: CheckboxSize, check: Check, state: State) => `Size=${SIZE_TITLES[size]}, Value=${w.values[CHECKS.indexOf(check)]}, State=${KIT_STATES[state]}`;
+  const grid = (cell: (size: CheckboxSize, check: Check, state: State) => React.ReactNode) =>
+    sizesOf(spec).flatMap((size) =>
+      CHECKS.map((check) => (
+        <div key={`${size}-${check}`} className="flex items-start gap-24">
+          {statesOf(spec).map((state) => (
+            <div key={state} className="flex">
+              {cell(size, check, state)}
+            </div>
+          ))}
+        </div>
+      )),
+    );
+  const sheets = [
+    {
+      id: "checkbox",
+      title: "Checkbox",
+      body: grid((size, check, state) => (
+        <div aria-label={name(size, check, state)} className={`flex ${KIT_W}`}>
+          <StateCheckbox size={size} state={state} check={check} label={w.label} description={w.description} />
+        </div>
+      )),
+    },
+    {
+      id: "checkbox-bare",
+      title: "Checkbox / Without label",
+      body: grid((size, check, state) => (
+        <div aria-label={name(size, check, state)} className="flex p-2">
+          <StateCheckbox size={size} state={state} check={check} />
+        </div>
+      )),
+    },
+  ];
+  return (
+    <>
+      {sheets.flatMap((sheet) =>
+        (["light", "dark"] as const).map((theme) => (
+          <section
+            key={`${sheet.id}-${theme}`}
+            data-frame={`${sheet.id}-${theme}`}
+            data-theme={theme === "dark" ? "dark" : undefined}
+            aria-label={theme === "dark" ? `${sheet.title} / dark theme` : sheet.title}
+            className="inline-flex flex-col gap-32 bg-surface p-32"
+          >
+            {sheet.body}
+          </section>
+        )),
+      )}
+    </>
+  );
 }

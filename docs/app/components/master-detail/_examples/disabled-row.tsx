@@ -22,7 +22,7 @@ export function DisabledRow() {
           <DescriptionItem label="Facility">King Faisal Hospital</DescriptionItem>
           <DescriptionItem label="Amount" amount={86500} />
           <DescriptionItem label="Status">
-            <Badge variant="warning">In review</Badge>
+            <Badge tone="warning">In review</Badge>
           </DescriptionItem>
         </DescriptionList>
       }

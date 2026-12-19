@@ -10,7 +10,7 @@ export function MemberDetails() {
       </DescriptionItem>
       <DescriptionItem label="Date of birth" date="1958-03-14" />
       <DescriptionItem label="Pension status">
-        <Badge variant="success" showIcon>
+        <Badge tone="success" showIcon>
           Paid monthly
         </Badge>
       </DescriptionItem>

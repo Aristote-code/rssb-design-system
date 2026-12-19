@@ -25,7 +25,7 @@ export default function RichTextEditorFixtures() {
         <RichTextEditor label="Disabled" defaultValue="<p>Read only now.</p>" rows={2} disabled />
       </div>
       <div data-case="rw" lang="rw">
-        <RichTextEditor label="Igitekerezo cy'umukozi" text={{ bulletList: "Urutonde", numberedList: "Nimero", bold: "Inyuguti zibyibushye" }} rows={2} required />
+        <RichTextEditor label="Igitekerezo cy'umukozi" text={{ bulletList: "Urutonde", numberedList: "Nimero", bulletListLabel: "Urutonde rw'utudomo", numberedListLabel: "Urutonde rwa nimero", bold: "Inyuguti zibyibushye" }} rows={2} required />
       </div>
     </main>
   );
